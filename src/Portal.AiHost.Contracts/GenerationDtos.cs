@@ -55,6 +55,28 @@ public static class GenerationLimits
 
     /// <summary>Finished jobs remembered per host; older ones are forgotten (their files stay).</summary>
     public const int MaxRememberedJobs = 200;
+
+    /// <summary>Largest start, end or reference picture, in bytes after decoding (PNG or JPEG).</summary>
+    public const int MaxInputImageBytes = 16 * 1024 * 1024;
+
+    /// <summary>Most reference pictures a request may list (a model's own limit may be lower).</summary>
+    public const int MaxReferenceImages = 4;
+}
+
+/// <summary>Ids in <c>generation.video_features</c> and in the <c>features</c> of a video model (an open set).</summary>
+public static class VideoFeatureNames
+{
+    /// <summary>Start a clip from a picture (<c>init_image</c>).</summary>
+    public const string ImageToVideo = "video.i2v";
+
+    /// <summary>Start and end the clip on given pictures (<c>init_image</c> and <c>end_image</c>).</summary>
+    public const string FirstLastFrame = "video.flf2v";
+
+    /// <summary>Continue a finished clip (<c>extend_from</c>); needs an image-to-video model and ffmpeg.</summary>
+    public const string Extend = "video.extend";
+
+    /// <summary>Keep a subject from reference pictures (<c>reference_images</c>).</summary>
+    public const string Reference = "video.reference";
 }
 
 /// <summary>POST /host/image/jobs and POST /host/video/jobs.</summary>
@@ -97,6 +119,24 @@ public sealed class GenerationJobRequest
     /// picture upload id. White pixels are repainted, black pixels are kept.
     /// </summary>
     public string? MaskImage { get; set; }
+
+    /// <summary>
+    /// Video only: the last frame, base64 PNG or JPEG or the id of a picture upload. Needs <see cref="InitImage"/> (or
+    /// <see cref="ExtendFrom"/>) and a model with <c>video.flf2v</c>.
+    /// </summary>
+    public string? EndImage { get; set; }
+
+    /// <summary>
+    /// Video only: the id of a finished video job, join or video upload of this app to continue. The host takes its
+    /// last frame as the start picture. Cannot be combined with <see cref="InitImage"/>.
+    /// </summary>
+    public string? ExtendFrom { get; set; }
+
+    /// <summary>With <see cref="ExtendFrom"/>: the result is the old clip followed by the new part (default true, an MP4).</summary>
+    public bool? JoinPrevious { get; set; }
+
+    /// <summary>Video only: reference pictures (base64 or upload ids) for a model with <c>video.reference</c>.</summary>
+    public List<string>? ReferenceImages { get; set; }
 
     /// <summary>Image to image: how much of the start picture is replaced, 0 to 1.</summary>
     public double? Strength { get; set; }
@@ -143,6 +183,9 @@ public sealed class GenerationResultInfo
     public int? Frames { get; init; }
 
     public long Seed { get; init; }
+
+    /// <summary>Video extended with <c>join_previous</c>: true when the file is the old clip followed by the new part.</summary>
+    public bool? Joined { get; init; }
 }
 
 /// <summary>GET /host/{kind}/jobs/{id} (also the answer of POST and DELETE).</summary>
@@ -155,6 +198,9 @@ public sealed class GenerationJob
     public string Kind { get; set; } = "";
 
     public string Model { get; set; } = "";
+
+    /// <summary>Video jobs made with <c>extend_from</c>: the id of the clip that was extended.</summary>
+    public string? ExtendFrom { get; set; }
 
     /// <summary>See <see cref="GenerationJobStates"/>.</summary>
     public string State { get; set; } = GenerationJobStates.Queued;
@@ -218,6 +264,12 @@ public sealed class GenerationAvailability
     /// <summary>True when POST /host/video/joins is available (ffmpeg is installed and a video model can run).</summary>
     public bool VideoJoins { get; init; }
 
+    /// <summary>
+    /// What at least one installed, runnable video model can do, as <see cref="VideoFeatureNames"/> ids (video.i2v,
+    /// video.flf2v, video.extend, video.reference). Present while a video model can run.
+    /// </summary>
+    public List<string>? VideoFeatures { get; init; }
+
     /// <summary>True when GET /host/media/encoders and the <c>encode</c> object are available (ffmpeg is installed).</summary>
     public bool MediaEncoders { get; init; }
 
@@ -280,6 +332,12 @@ public sealed class GenerationModelInfo
 
     /// <summary>True for the model a job uses when it names none.</summary>
     public bool Default { get; set; }
+
+    /// <summary>Video models: what this model can do (<see cref="VideoFeatureNames"/>). Null for image models.</summary>
+    public List<string>? Features { get; set; }
+
+    /// <summary>Video models: how many reference pictures a job may give (0 when the model takes none).</summary>
+    public int? MaxReferenceImages { get; set; }
 }
 
 /// <summary>GET /host/{kind}/jobs: the calling app's jobs of that kind, newest first.</summary>

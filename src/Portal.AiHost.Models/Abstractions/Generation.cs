@@ -195,6 +195,12 @@ public sealed record GenerationLaunch
     /// <summary>A start picture the host wrote into the job's own work folder, or null.</summary>
     public string? InitImagePath { get; init; }
 
+    /// <summary>Video: the last-frame picture (first-last-frame models), in the job's own work folder, or null.</summary>
+    public string? EndImagePath { get; init; }
+
+    /// <summary>Video: reference pictures of a VACE model, in the job's own work folder (the engine takes at most one).</summary>
+    public IReadOnlyList<string> ReferenceImagePaths { get; init; } = [];
+
     public double? Strength { get; init; }
 
     /// <summary>Inpaint mask (a PNG the host wrote into the job's work folder; white = repaint), or null. Image jobs with an init image only.</summary>

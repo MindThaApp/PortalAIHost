@@ -235,6 +235,58 @@ public sealed class SdCppArgsTests
         Assert.DoesNotContain("--max-ram", args);
     }
 
+    private static GenerationLaunch WanLaunch(params GenerationComponent[] extra) =>
+        Launch(GenerationFamilies.Wan, "video", new GenerationPlacement { OffloadToCpu = true },
+            [new GenerationComponent(GenerationFileRoles.Diffusion, @"C:\m\wan2.1-flf2v-14b-720p-Q4_K_M.gguf", 1),
+             new GenerationComponent(GenerationFileRoles.Vae, @"C:\m\wan_2.1_vae.safetensors", 1),
+             new GenerationComponent(GenerationFileRoles.T5xxl, @"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", 1), .. extra]) with
+        {
+            Width = 480, Height = 832, Frames = 33, Fps = 16, FlowShift = 3, CfgScale = 6, Sampler = "euler",
+        };
+
+    [Fact]
+    public void FirstLastFrameGivesTheStartPictureAndTheEndPictureWithTheImageEncoder()
+    {
+        var launch = WanLaunch(new GenerationComponent(GenerationFileRoles.ClipVision, @"C:\m\clip_vision_h.safetensors", 1)) with
+        {
+            InitImagePath = @"C:\work\gen_00000000000000000000000000000000\init.png",
+            EndImagePath = @"C:\work\gen_00000000000000000000000000000000\end.jpg",
+        };
+        var args = SdCppArgs.Build(launch);
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\init.png", ValueOf(args, "-i"));
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\end.jpg", ValueOf(args, "--end-img"));
+        Assert.Equal(@"C:\m\clip_vision_h.safetensors", ValueOf(args, "--clip_vision"));
+        Assert.Equal("33", ValueOf(args, "--video-frames"));
+        Assert.Equal(1, args.Count(a => a == "-i"));
+        Assert.DoesNotContain("--strength", args);
+    }
+
+    [Fact]
+    public void AReferencePictureOfAVaceModelIsTheOnePictureOfTheRun()
+    {
+        var launch = WanLaunch() with { ReferenceImagePaths = [@"C:\work\gen_00000000000000000000000000000000\ref0.png"] };
+        var args = SdCppArgs.Build(launch);
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\ref0.png", ValueOf(args, "-i"));
+        Assert.DoesNotContain("--end-img", args);
+        Assert.DoesNotContain("-r", args);
+    }
+
+    [Fact]
+    public void BadPictureCombinationsAreRefusedByTheBuilder()
+    {
+        const string p = @"C:\work\gen_00000000000000000000000000000000\x.png";
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(WanLaunch() with { EndImagePath = p })); // No start picture.
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(WanLaunch() with { ReferenceImagePaths = [p, p] })); // One only.
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(WanLaunch() with { ReferenceImagePaths = [p], InitImagePath = p }));
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(WanLaunch() with { ReferenceImagePaths = ["x.png"] }));
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(WanLaunch() with { InitImagePath = p, EndImagePath = "end.png" }));
+        var image = Launch(GenerationFamilies.Sd15, "image", new GenerationPlacement()) with { EndImagePath = p, InitImagePath = p };
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(image));
+        var ok = WanLaunch() with { InitImagePath = p };
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(ok, new SdCppOptions { ExtraArgs = ["--end-img"] })); // Inputs are not tunable.
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(ok, new SdCppOptions { ExtraArgs = ["-i"] }));
+    }
+
     [Fact]
     public void Wan22TextAndPictureToVideoUsesOneDiffusionFileTheNewVaeAndTheTextEncoder()
     {

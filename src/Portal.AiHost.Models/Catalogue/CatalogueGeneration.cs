@@ -30,6 +30,12 @@ public sealed class CatalogueGeneration
     /// <summary>Video: the model can start from a picture.</summary>
     public bool ImageToVideo { get; init; }
 
+    /// <summary>Video: the model takes a first and a last picture (<c>--end-img</c>, Wan FLF2V).</summary>
+    public bool FirstLastFrame { get; init; }
+
+    /// <summary>Video: how many reference pictures the model takes (Wan VACE: 1). 0 or missing: none.</summary>
+    public int ReferenceImages { get; init; }
+
     /// <summary>Largest side accepted, in pixels.</summary>
     public int? MaxSide { get; init; }
 

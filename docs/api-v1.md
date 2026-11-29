@@ -570,6 +570,7 @@ must allow the model; the device's pause, quiet hours, gaming mode and daily req
 **What can run:** `/host/status` and `/host/capabilities` carry `"generation": { "image": true, "video": false, "queued": 0, "running": 0 }`.
 `image` and `video` are true only when the engine is installed and an available model of that kind is installed;
 the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed).
+`generation.video_features` lists what the installed video models can do (see "Video director modes").
 Older hosts leave `generation` out.
 
 To send people to the right place when no model of a kind is installed, open `portal-ai-host:models?category=image`
@@ -629,6 +630,7 @@ the engine's defaults for the model family.
   each is copied into the job's own work folder, the engine reads that copy, and the copy is removed with the job. The
   result is always a new file in the host's `images` folder under a unique name; the caller's picture is never
   changed. A picture too big for a request goes through `POST /host/uploads` first.
+- `end_image`, `extend_from`, `join_previous` and `reference_images` are video only: see "Video director modes" below.
 - `container` (video only): `avi` (default, motion JPEG, what older hosts always return) or `mp4` (H.264, plays
   everywhere). `mp4` needs ffmpeg on the host: the host lists `"video_containers": ["avi", "mp4"]` in `generation`
   while it is there, and answers `400 unsupported_parameter` (`param: "container"`) for `mp4` otherwise. The clip is
@@ -682,6 +684,106 @@ the engine's defaults for the model family.
   folder) under new unique names; nothing is ever overwritten. A job's partial output stays in its own work folder
   until it finishes, and cancel or failure delete only that partial file. Model files are never touched.
 - Poll `GET /host/{kind}/jobs/{id}` every 1-2 seconds while a job runs, and less often while it is queued.
+
+### Video director modes (start and end frames, extend, references)
+
+Extra inputs of `POST /host/video/jobs` for a storyboard or "director" app. Every mode is optional and every output is
+a new file. All of them are checked at `POST`, before the job is queued.
+
+**What can be used.** `generation.video_features` in `/host/status` and `/host/capabilities` lists what at least one
+installed, runnable video model can do (an open set, ignore unknown ids):
+
+| Id | Meaning | Request fields |
+|---|---|---|
+| `video.i2v` | Start from a picture (image to video). | `init_image` |
+| `video.flf2v` | First and last frame: the clip starts at one picture and ends at another. | `init_image` and `end_image` |
+| `video.extend` | Continue a finished clip. Needs an `i2v` model and ffmpeg on the host. | `extend_from`, `join_previous` |
+| `video.reference` | Keep a character or object from one or more pictures (VACE models). | `reference_images` |
+
+`GET /host/video/models` adds `features` to each model with the ids that model supports (`video.extend` only while
+ffmpeg is installed), and `max_reference_images` (0 when it takes none). Enable a UI control only for the model the
+user picked; the list in `generation` is the union over all models. A request a model cannot do is
+`400 unsupported_parameter` with `param` naming the field.
+
+```json
+{ "object": "list", "data": [
+  { "id": "wan2.2-ti2v-5b-q4", "display_name": "Wan 2.2 Text/Picture-to-Video 5B (compact)", "category": "video",
+    "kind": "video", "family": "wan", "size_bytes": 8497662272, "fits_this_pc": true, "runnable": true, "default": true,
+    "features": ["video.i2v", "video.extend"], "max_reference_images": 0 },
+  { "id": "wan2.1-flf2v-14b-q4", "kind": "video", "family": "wan", "features": ["video.flf2v"], "max_reference_images": 0 },
+  { "id": "wan2.1-vace-1.3b-q8", "kind": "video", "family": "wan", "features": ["video.reference"], "max_reference_images": 1 } ] }
+```
+
+(`display_name`, `category`, sizes and flags are shortened in the last two rows.)
+
+**Picture inputs** (`init_image`, `end_image`, each of `reference_images`) take one of:
+- base64 PNG or JPEG (a `data:image/png;base64,` prefix is accepted), counted in `max_request_bytes`; or
+- the id of one of this app's finished picture uploads (`"upl_..."`, `POST /host/uploads`, apps on this PC only).
+  Use this for a big picture. The upload is copied into the job's own work folder, so it can expire or be deleted
+  once the job is queued. Another app's id, an unfinished upload or a video is `404 not_found`.
+
+Every picture must be PNG or JPEG (checked by its first bytes; WebP is `400 invalid_request`) and at most 16 MiB
+(`400 invalid_request`, `param` names the field). The host scales a picture to the clip size, so give the clip
+`width` and `height` of the same shape as the picture (a different shape is cropped).
+
+**Start picture, image to video**
+
+```json
+{ "model": "wan2.2-ti2v-5b-q4", "prompt": "the cat turns its head and blinks", "init_image": "upl_0123...", "frames": 33 }
+```
+
+**First and last frame**
+
+```json
+{ "model": "wan2.1-flf2v-14b-q4", "prompt": "a glass flower blossoms", "init_image": "<base64>", "end_image": "<base64>" }
+```
+
+`end_image` needs `init_image` (`400 invalid_request`). A model that only does first-last-frame (`video.flf2v`
+without `video.i2v`) needs both pictures; a start picture alone is `400 unsupported_parameter`.
+
+**Extend a clip**
+
+```json
+{ "model": "wan2.2-ti2v-5b-q4", "prompt": "the camera follows her as she walks on", "extend_from": "gen_6f1c...", "join_previous": true }
+```
+
+- `extend_from`: the id of one of this app's finished video jobs or joins, or of a finished video upload. The host
+  takes the last frame of that clip (ffmpeg) as the start picture, so `init_image` cannot be given as well
+  (`400 invalid_request`). An unknown, unfinished or another app's id is `404 not_found`; no ffmpeg is
+  `503 engine_missing`; a model without `video.i2v` is `400 unsupported_parameter`.
+- `end_image` may be combined with `extend_from` only on a model that has both `video.i2v` and `video.flf2v` (continue
+  towards a given last frame); no model shipped with the host has both yet.
+- `width` and `height`, when omitted, follow the extended clip (rounded down to a multiple of 16, within the model's
+  limit), so the join looks consistent. `fps` and `frames` come from the model as usual; the new part's first frame is
+  the extended clip's last picture.
+- `join_previous` (default `true`): the result is the old clip followed by the new part, joined with a cut, as an
+  MP4 (`result.joined` is `true`). Set `false` to get only the new part, in `container` as usual. The old clip is
+  never changed; the joined clip is a new file.
+- The job reports `extend_from` (the id given). Chain extensions by passing the new job's id as the next `extend_from`.
+
+**Reference pictures (character consistency)**
+
+```json
+{ "model": "wan2.1-vace-1.3b-q8", "prompt": "a red fox runs through a snowy forest", "reference_images": ["<base64>"] }
+```
+
+- Only for `video.reference` models; at most `max_reference_images` pictures (1 for the VACE 1.3B model; more is
+  `400 invalid_request`, an empty list is ignored).
+- A reference model uses the picture as the look of the subject, not as the first frame: `init_image` and
+  `extend_from` on such a model are `400 unsupported_parameter`.
+- Quality note: a reference keeps the subject recognisable, not identical. Describe the subject in the prompt too.
+
+**Models that bring the modes** (catalogue 4, Models page, category video): Wan 2.2 TI2V 5B (`wan2.2-ti2v-5b-q4`,
+`wan2.2-ti2v-5b-q8`): `video.i2v`, `video.extend`. Wan 2.1 first-last-frame 14B (`wan2.1-flf2v-14b-q4`, a 12 GB card
+or more): `video.flf2v`. Wan 2.1 VACE 1.3B (`wan2.1-vace-1.3b-q8`, 6 GB or more): `video.reference`, one picture.
+Wan 2.1 T2V 1.3B takes text only. Always read `features` instead of matching ids.
+
+**Not available with this engine version:** control video (video to video), several references on one model,
+audio-driven clips, and a first-last-frame on the compact 5B model. Ask `features` before showing a control.
+
+**Errors at `POST`** (in addition to the list above): `400 invalid_request` (`param`: `init_image`, `end_image`,
+`reference_images[i]`, `extend_from`), `400 unsupported_parameter` (the model cannot do the mode), `404 not_found`
+(upload or clip id), `503 engine_missing` (extend without ffmpeg).
 
 ### MP4 output, last picture and joins (needs ffmpeg)
 

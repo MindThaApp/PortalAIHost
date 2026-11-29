@@ -19,6 +19,8 @@ public sealed partial class GenerationOutputFolder
     public const string PreviewName = "preview.png";
     public const string ConvertingName = "converting.mp4";
     public const string InitStem = "init";
+    public const string EndStem = "end";
+    public const string ReferenceStem = "ref";
 
     /// <summary>File name stem of the inpaint mask in the work folder (always a PNG written by the host).</summary>
     public const string MaskStem = "mask";
@@ -38,6 +40,8 @@ public sealed partial class GenerationOutputFolder
 
     /// <summary>The engine failed: an output here may or may not be usable, so a sweep keeps it.</summary>
     public const string StateFailed = "failed";
+
+    private const int MaxReferenceStems = 8;
 
     private static readonly string[] OwnedExtensions = [".png", ".avi", ".mp4", ".jpg"];
 
@@ -106,13 +110,25 @@ public sealed partial class GenerationOutputFolder
     }
 
     /// <summary>Writes the start picture into the job's work folder (atomic, new file) and returns its path.</summary>
-    public string WriteInitImage(string workDir, ReadOnlySpan<byte> bytes, string extension)
+    public string WriteInitImage(string workDir, ReadOnlySpan<byte> bytes, string extension) =>
+        WriteInputImage(workDir, InitStem, bytes, extension);
+
+    /// <summary>
+    /// Writes an input picture (start, end or reference: <paramref name="stem"/> is one of the stems above, with an index
+    /// for references) into the job's work folder as a new file (atomic) and returns its path.
+    /// </summary>
+    public string WriteInputImage(string workDir, string stem, ReadOnlySpan<byte> bytes, string extension)
     {
         RequireWorkDir(workDir);
-        var path = Path.Combine(workDir, InitStem + extension);
+        if (stem is not (InitStem or EndStem) && !(stem.StartsWith(ReferenceStem, StringComparison.Ordinal) && stem.Length <= 8))
+        {
+            throw new ArgumentException("Unknown input picture name.", nameof(stem));
+        }
+
+        var path = Path.Combine(workDir, stem + extension);
         if (File.Exists(path))
         {
-            throw new IOException("The start picture of this job exists already.");
+            throw new IOException("An input picture of this job exists already.");
         }
 
         AtomicFile.WriteAllBytes(path, bytes);
@@ -178,6 +194,11 @@ public sealed partial class GenerationOutputFolder
         foreach (var ext in OwnedExtensions)
         {
             TryDelete(Path.Combine(workDir, InitStem + ext));
+            TryDelete(Path.Combine(workDir, EndStem + ext));
+            for (var i = 0; i < MaxReferenceStems; i++)
+            {
+                TryDelete(Path.Combine(workDir, ReferenceStem + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + ext));
+            }
         }
 
         TryDelete(Path.Combine(workDir, MaskStem + ".png"));

@@ -1,5 +1,6 @@
 using System.Text;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Catalogue;
 
 namespace Portal.AiHost.Core.Tests.Models;
@@ -73,7 +74,7 @@ public class CatalogueCategoryTests
     public void Video_and_image_entries_are_available_pinned_and_kept_to_the_generation_engine()
     {
         var media = Gen().Models.Where(m => m.Kind is "video" or "image").ToList();
-        Assert.Equal(["sd-1.5", "wan2.1-t2v-1.3b", "wan2.2-ti2v-5b-q4", "wan2.2-ti2v-5b-q8"], media.Select(m => m.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["sd-1.5", "wan2.1-flf2v-14b-q4", "wan2.1-t2v-1.3b", "wan2.1-vace-1.3b-q8", "wan2.2-ti2v-5b-q4", "wan2.2-ti2v-5b-q8"], media.Select(m => m.Id).Order(StringComparer.Ordinal));
         Assert.All(media, m =>
         {
             Assert.True(m.Available, m.Id);
@@ -95,6 +96,50 @@ public class CatalogueCategoryTests
         Assert.Equal("city96/umt5-xxl-encoder-gguf", wan.Files[2].HfRepo);
         Assert.All(wan.Files, f => Assert.True(f.HasPinnedSource));
         Assert.Equal(4, Gen().Models.Single(m => m.Id == "sd-1.5").MinVramGb);
+    }
+
+    [Fact]
+    public void The_first_last_frame_entry_pins_its_four_files_and_reports_the_ability()
+    {
+        var m = Gen().Models.Single(e => e.Id == "wan2.1-flf2v-14b-q4");
+        Assert.Equal(["diffusion_model", "vae", "text_encoder", "text_encoder"], m.Files.Select(f => f.Role));
+        Assert.Equal(["wan2.1-flf2v-14b-720p-Q4_K_M.gguf", "wan_2.1_vae.safetensors", "clip_vision_h.safetensors", "umt5-xxl-encoder-Q4_K_M.gguf"],
+            m.Files.Select(f => f.Name));
+        Assert.Equal("city96/Wan2.1-FLF2V-14B-720P-gguf", m.HfRepo);
+        Assert.Equal("0fef557a0a13cbe66000526d2161436e693de93a", m.HfCommit);
+        Assert.Equal(11_343_816_128L, m.Files[0].Size);
+        Assert.Equal("7652d7d8b0795009ff21ed83d806af762aae8a8faa8640dd07b3a67e4dfab445", m.Files[0].Sha256);
+        Assert.All(m.Files, f => Assert.True(f.HasPinnedSource && f.HasVerifiedHash, f.Name));
+        Assert.Equal(m.Files.Sum(f => f.Size), m.Memory.WeightsBytes);
+        Assert.True(m.Generation!.FirstLastFrame);
+        Assert.False(m.Generation.ImageToVideo);
+        Assert.Equal(0, m.Generation.ReferenceImages);
+        Assert.Equal((12, 16), (m.MinVramGb, m.RecommendedVramGb));
+        Assert.True(m.Licence.CommercialOk);
+        // The picture encoder is told apart by its name, the rest by role.
+        Assert.Equal(GenerationFileRoles.ClipVision, GenerationFileRoles.FromCatalogue(m.Files[2].Role, m.Files[2].Name, m.Files.Count));
+        Assert.Equal(GenerationFileRoles.T5xxl, GenerationFileRoles.FromCatalogue(m.Files[3].Role, m.Files[3].Name, m.Files.Count));
+    }
+
+    [Fact]
+    public void The_vace_entry_takes_one_reference_picture_and_is_not_a_start_picture_model()
+    {
+        var m = Gen().Models.Single(e => e.Id == "wan2.1-vace-1.3b-q8");
+        Assert.Equal(["diffusion_model", "vae", "text_encoder"], m.Files.Select(f => f.Role));
+        Assert.Equal("samuelchristlie/Wan2.1-VACE-1.3B-GGUF", m.HfRepo);
+        Assert.Equal("839f67aa27bb81ce7f0dc6005132d32df64e14df", m.HfCommit);
+        Assert.Equal(2_317_975_232L, m.Files[0].Size);
+        Assert.Equal("bbde4d08c4eeaaf8eaa68731878788b6ff0117cc22b3c3b489c1860b49c560a1", m.Files[0].Sha256);
+        Assert.All(m.Files, f => Assert.True(f.HasPinnedSource && f.HasVerifiedHash, f.Name));
+        Assert.Equal(m.Files.Sum(f => f.Size), m.Memory.WeightsBytes);
+        Assert.Equal(1, m.Generation!.ReferenceImages);
+        Assert.False(m.Generation.ImageToVideo);
+        Assert.False(m.Generation.FirstLastFrame);
+        Assert.Equal((6, 8), (m.MinVramGb, m.RecommendedVramGb));
+        // The VAE and the text encoder are the same pinned files the other Wan 2.1 entries use.
+        var t2v = Gen().Models.Single(e => e.Id == "wan2.1-t2v-1.3b");
+        Assert.Equal(t2v.Files[1].Sha256, m.Files[1].Sha256);
+        Assert.Equal(t2v.Files[2].Sha256, m.Files[2].Sha256);
     }
 
     [Fact]

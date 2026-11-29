@@ -12,6 +12,7 @@ internal sealed class FakeMediaTools : IMediaTools
 {
     public bool Present { get; set; } = true;
     public bool FailConvert { get; set; }
+    public bool FailJoin { get; set; }
     public TaskCompletionSource? JoinGate { get; set; }
     public List<string> Converted { get; } = [];
     public List<MediaJoinPlan> Joins { get; } = [];
@@ -51,6 +52,11 @@ internal sealed class FakeMediaTools : IMediaTools
     public async Task JoinAsync(MediaJoinPlan plan, string outputPath, IProgress<double>? progress, CancellationToken ct)
     {
         Joins.Add(plan);
+        if (FailJoin)
+        {
+            throw new EngineException(ErrorCodes.EngineError, "join failed");
+        }
+
         progress?.Report(0.5);
         if (JoinGate is { } gate)
         {
