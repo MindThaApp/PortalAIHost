@@ -1,23 +1,41 @@
 {
-  "note": "Download-on-demand engine flavours for NVIDIA cards (CUDA 12.8 line). They are not packed into the MSIX: scripts/build-msix.ps1 writes these entries into engine\\flavours.json inside the package, and the host downloads a flavour only after the user agrees (size and licence shown). The first URL is the upstream release, the second a copy in a release of the project's own public repository. Every tag, asset, URL, sha256, size, driver version and file list below is a placeholder: the host refuses to install an entry that still holds one, and so does any script. Replace them with the values of the real release assets (zip SHA-256 and size, unpacked size, and the SHA-256 and size of every file in the zip) before a build ships these flavours. llama-cuda12 and sd-cuda12 need cudart12 (cudart, cuBLAS and cuBLASLt, NVIDIA CUDA EULA Attachment A, redistributed unmodified; see docs/THIRD-PARTY-NOTICES.md).",
+  "note": "Download-on-demand engine flavours for NVIDIA cards. They are not packed into the MSIX: scripts/build-msix.ps1 writes these entries into engine\flavours.json inside the package, and the host downloads a flavour only after the user agrees (size and licence shown). Every entry is a real upstream release asset: tag, asset name, zip SHA-256 and size, unpacked size, and the SHA-256 and size of every file in the zip were measured on the downloaded zip, never copied from a web page. Re-measure all of them when a tag changes. The engines use the same upstream releases as the Vulkan and processor pins (engine.lock.json b12600, sdcpp.lock.json master-1142-908965d). llama-cuda12 is the upstream CUDA 12.4 build (the only Windows CUDA 12 build llama.cpp publishes for b12600); sd-cuda12 is built with CUDA 12.8. Both engines share one runtime, cudart12 (CUDA 12.8 cudart, cuBLAS and cuBLASLt from the stable-diffusion.cpp release, NVIDIA CUDA EULA Attachment A, redistributed unmodified; see docs/THIRD-PARTY-NOTICES.md). CUDA 12.x libraries are minor-version compatible, so the 12.4 llama build runs on the 12.8 runtime; min_driver is the CUDA 12.8 floor for Windows.",
   "schema": 1,
   "flavours": [
     {
       "id": "cudart12",
       "engine": "cudart",
       "arch": "x64",
-      "tag": "PLACEHOLDER-TAG",
-      "asset": "PLACEHOLDER-cudart-win-cuda-12.8-x64.zip",
+      "tag": "master-1142-908965d",
+      "asset": "cudart-sd-bin-win-cu12-x64.zip",
       "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-cudart-win-cuda-12.8-x64.zip",
-        "https://github.com/MindThaApp/PLACEHOLDER-REPO/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-cudart-win-cuda-12.8-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1142-908965d/cudart-sd-bin-win-cu12-x64.zip"
       ],
-      "sha256": "PLACEHOLDER-SHA256",
-      "size": 0,
-      "unpacked_size": 0,
-      "files": [],
-      "min_driver": "PLACEHOLDER",
-      "compute_capability": { "min": "PLACEHOLDER", "max": "PLACEHOLDER" },
+      "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d",
+      "size": 563452046,
+      "unpacked_size": 788957696,
+      "files": [
+        {
+          "path": "cublas64_12.dll",
+          "sha256": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99",
+          "size": 113716224
+        },
+        {
+          "path": "cublasLt64_12.dll",
+          "sha256": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7",
+          "size": 674667520
+        },
+        {
+          "path": "cudart64_12.dll",
+          "sha256": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344",
+          "size": 573952
+        }
+      ],
+      "min_driver": "572.61",
+      "compute_capability": {
+        "min": "5.0",
+        "max": "12.0"
+      },
       "licence": "LicenseRef-NVIDIA-CUDA-EULA",
       "notice": "NVIDIA CUDA runtime",
       "requires": []
@@ -26,41 +44,451 @@
       "id": "llama-cuda12",
       "engine": "llama",
       "arch": "x64",
-      "tag": "PLACEHOLDER-TAG",
-      "asset": "PLACEHOLDER-llama-bin-win-cuda-12.8-x64.zip",
+      "tag": "b12600",
+      "asset": "llama-b12600-bin-win-cuda-12.4-x64.zip",
       "urls": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-llama-bin-win-cuda-12.8-x64.zip",
-        "https://github.com/MindThaApp/PLACEHOLDER-REPO/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-llama-bin-win-cuda-12.8-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12600/llama-b12600-bin-win-cuda-12.4-x64.zip"
       ],
-      "sha256": "PLACEHOLDER-SHA256",
-      "size": 0,
-      "unpacked_size": 0,
-      "files": [],
-      "min_driver": "PLACEHOLDER",
-      "compute_capability": { "min": "PLACEHOLDER", "max": "PLACEHOLDER" },
+      "sha256": "6a8e0d292d387195087b3810f3675cf612fb86542378adccbafec808dd3511a7",
+      "size": 357942901,
+      "unpacked_size": 833264413,
+      "files": [
+        {
+          "path": "ggml-base.dll",
+          "sha256": "f43910d13cde9d2d1a3e2f678e76f43ef2a9b123c96dfccfe99660fe217a8ebe",
+          "size": 840704
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "sha256": "c9124662597b60e47e97e9ab1ae40e73e5bbefe26738fc4b174c83c477e6ba23",
+          "size": 1496576
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "sha256": "e27fdf27fc004a5560463c51ba4860bf895a81bbdf1ab390bda3c5a3650ffac1",
+          "size": 1731584
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "sha256": "fa6994d9a41564d71ea744515c511596a2c17e5fc9ed689c02cb5284c1d02053",
+          "size": 1700352
+        },
+        {
+          "path": "ggml-cpu-cooperlake.dll",
+          "sha256": "88ae2e433f43f3f468322e2222aad5cf33d486a2ebe1fa82473d90a2a25a3b21",
+          "size": 1709568
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "sha256": "132de0814ea587f7ba64c83b6130ba378fcf1d053f84d8ee4c48032f5fb9283e",
+          "size": 1503232
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "sha256": "eff327efd6c3b8c4fe1453fbef8488c0419df1d4a04e65a456ae483ce62f21ce",
+          "size": 1709056
+        },
+        {
+          "path": "ggml-cpu-ivybridge.dll",
+          "sha256": "dd5534cf65e3e583198aa58905e3bd7d59217b8d1bfdc960bba3d224686fe88b",
+          "size": 1370624
+        },
+        {
+          "path": "ggml-cpu-piledriver.dll",
+          "sha256": "f0e7fb61298584e052fad0abafc5675dd3e5a35b2b5b4ae00442b8394d792264",
+          "size": 1365504
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "sha256": "cead7e343998b823d611260d013ac65aa0c65bb3e9c0f06987caa0d273dbde8c",
+          "size": 1340416
+        },
+        {
+          "path": "ggml-cpu-sapphirerapids.dll",
+          "sha256": "1b6fa8455d404135271535355d7e5dd3acdbcc1f87b9dd7433873a1e1808ad2b",
+          "size": 1988608
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "sha256": "10582b6c1ac063c63463db7aec56cd42dcc58e04b261e4d817ef160ea6bad991",
+          "size": 1722880
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "sha256": "9a54546edb344d11a9a864582e1723b04b5a552c91e8fcd8af6c3fddb41f4d9b",
+          "size": 963584
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "sha256": "ae1b629781a2073cc92a0e09070ad8648bdca761c54e130833aea2ef0974827e",
+          "size": 956928
+        },
+        {
+          "path": "ggml-cpu-zen4.dll",
+          "sha256": "b3402fd5db37a3e997fb31f93ec1f515a3516fb80e11e4b3ec80e4996142dfd0",
+          "size": 1718272
+        },
+        {
+          "path": "ggml-cuda.dll",
+          "sha256": "acf47bb947d2604400eb248dbb52f9e5209abfca0ede773a43ab4a5057d69732",
+          "size": 767581696
+        },
+        {
+          "path": "ggml-rpc-server.exe",
+          "sha256": "7e8f92234f0e45587b6c5478176bf078bb7d16b5938e07ebbbb90343f9b69d47",
+          "size": 121344
+        },
+        {
+          "path": "ggml-rpc.dll",
+          "sha256": "f514bb510976957dbee14b16456f9b84b08b6c5454b6005d88639411e512d0dd",
+          "size": 234496
+        },
+        {
+          "path": "ggml.dll",
+          "sha256": "7d6559acc78886b9c9c32c234bd145c93f1fbd5543d405fb0a99fe93b5f2285b",
+          "size": 78848
+        },
+        {
+          "path": "libomp.dll",
+          "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+          "size": 856064
+        },
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+          "size": 19741
+        },
+        {
+          "path": "llama-batched-bench-impl.dll",
+          "sha256": "359c52e599f07f4fc8fe4f792c8097a7c6ad74529366d6f55e54ebfc5ad0d7cc",
+          "size": 62464
+        },
+        {
+          "path": "llama-batched-bench.exe",
+          "sha256": "564ebd80b1293116fa54a8a7a01c723a582b1640bb51503f28b4642009381815",
+          "size": 10240
+        },
+        {
+          "path": "llama-bench-impl.dll",
+          "sha256": "57a205148e702f96475170ab29dc48f18c27358660c5f7beaf9204f9229052b5",
+          "size": 408576
+        },
+        {
+          "path": "llama-bench.exe",
+          "sha256": "58f9ea0a9029153b486c707c5295c11fa48e785c67ba2983fb40ec19b3ae0679",
+          "size": 9728
+        },
+        {
+          "path": "llama-cli-impl.dll",
+          "sha256": "cbadd4a47771bac05bc20522946a208153dbc38aa3b15f93782fc3825d75cfff",
+          "size": 3417088
+        },
+        {
+          "path": "llama-cli.exe",
+          "sha256": "0310f139335131af1cf8ad1752ecf97e122dd24adba8024ff0a9f4bb8fa83daa",
+          "size": 9728
+        },
+        {
+          "path": "llama-common.dll",
+          "sha256": "ea2f93c653cf3a31cccafa8886b20c1cc41c36753018fec12a6f3d2f4ba3c322",
+          "size": 8622592
+        },
+        {
+          "path": "llama-completion-impl.dll",
+          "sha256": "c7ddf0fc5185c3ad7157965c76851cdd4933c5a3d386b50af071fa25ee2acfde",
+          "size": 140800
+        },
+        {
+          "path": "llama-completion.exe",
+          "sha256": "3c52661e88b4b60395d711bc99897e22a6686ca422c16ac8b40c9fd550987dd8",
+          "size": 10240
+        },
+        {
+          "path": "llama-connect.exe",
+          "sha256": "9f2bdd778f96971995a80add8d6b2478c156f799933337a19dbf80cdaad21b1d",
+          "size": 11473920
+        },
+        {
+          "path": "llama-fit-params-impl.dll",
+          "sha256": "93d2d8a06467072a2b760d7b0f3e6a8d188f450d4cc36dc4e2ee74677cc15e1f",
+          "size": 48128
+        },
+        {
+          "path": "llama-fit-params.exe",
+          "sha256": "d5f503b73422ae075fcfabcb5463d161b664bf5501f46aa123eea624e676664a",
+          "size": 10240
+        },
+        {
+          "path": "llama-gemma3-cli.exe",
+          "sha256": "1d937b6a72afa61acee3fa3b16d597173b542ead8703a1edf5511acdc7a69531",
+          "size": 27648
+        },
+        {
+          "path": "llama-gguf-split.exe",
+          "sha256": "7329026fcd042688f8cd545f3bc0ba53d1de63ee9e687cf037bb3713d77613be",
+          "size": 61952
+        },
+        {
+          "path": "llama-imatrix.exe",
+          "sha256": "4c735dbd99055006771b2de79a0b791f96e5f77f0dde6c617d34cfe85e11298b",
+          "size": 254976
+        },
+        {
+          "path": "llama-llava-cli.exe",
+          "sha256": "1d937b6a72afa61acee3fa3b16d597173b542ead8703a1edf5511acdc7a69531",
+          "size": 27648
+        },
+        {
+          "path": "llama-minicpmv-cli.exe",
+          "sha256": "1d937b6a72afa61acee3fa3b16d597173b542ead8703a1edf5511acdc7a69531",
+          "size": 27648
+        },
+        {
+          "path": "llama-mtmd-cli.exe",
+          "sha256": "c12019b054c84b572041a144bea185abfbf6fdba32a46a4257972f295511198b",
+          "size": 98304
+        },
+        {
+          "path": "llama-mtmd-debug.exe",
+          "sha256": "580f4d711b4a8f2ed88af527292e26a9a3b43c8ee361001caa59cb4b635f96bd",
+          "size": 57344
+        },
+        {
+          "path": "llama-perplexity-impl.dll",
+          "sha256": "2a8f394a96177fcfd372a6478d6f003243c641a17147f9ab2f8914ed8a8b8659",
+          "size": 198656
+        },
+        {
+          "path": "llama-perplexity.exe",
+          "sha256": "6c5b474430dd0413894ace823236e18835535853d898cd147604cd569d0f661f",
+          "size": 10240
+        },
+        {
+          "path": "llama-quantize-impl.dll",
+          "sha256": "6a738dccbd15bee8cad5d745c93fd22cae166e04c2c83b887a64aa1ec09a3c40",
+          "size": 141312
+        },
+        {
+          "path": "llama-quantize.exe",
+          "sha256": "4438ba7b6fdc6bd1f65c207464ec8626928e6267eea5ae717edbaf88bbe0e3ea",
+          "size": 10240
+        },
+        {
+          "path": "llama-qwen2vl-cli.exe",
+          "sha256": "1d937b6a72afa61acee3fa3b16d597173b542ead8703a1edf5511acdc7a69531",
+          "size": 27648
+        },
+        {
+          "path": "llama-results.exe",
+          "sha256": "ed2e9dd0b4e3ea734106347af288a6d2eca4dfca75f46c45a818212b6e229460",
+          "size": 48128
+        },
+        {
+          "path": "llama-server-impl.dll",
+          "sha256": "0ad6405c0cd62218c07dd7c3f5ad08c50d46a74bf0d47ed4d0b2dbba6a999cf6",
+          "size": 9830400
+        },
+        {
+          "path": "llama-server.exe",
+          "sha256": "0f8ec28998ac8f3eb2648d6432ef176817c44e6e81aa5d54ec95d331e76ef781",
+          "size": 10240
+        },
+        {
+          "path": "llama-tokenize.exe",
+          "sha256": "980ff0aa4ce544e25092e009347ee0ab27b4fadc57a4078a359c1573f3f3c853",
+          "size": 60416
+        },
+        {
+          "path": "llama-tts.exe",
+          "sha256": "62f0aaf99bbd48ae0e477fec24386ea31985914ca8dee4c282e3cfde04669c4c",
+          "size": 49664
+        },
+        {
+          "path": "llama.dll",
+          "sha256": "546d0488de5d28efea671ada731487af962c82d8ecf970bbcc0f33e7458bdcbd",
+          "size": 3981824
+        },
+        {
+          "path": "llama.exe",
+          "sha256": "e841f3de33393e76b377b26ebe445e155065465925d9c13b52a176707fafc1c0",
+          "size": 105984
+        },
+        {
+          "path": "mtmd.dll",
+          "sha256": "dd706effbbcb8565aad1e3b0ce963e7de9611775a74a2f4764d21ccd27fb30bc",
+          "size": 3000320
+        }
+      ],
+      "min_driver": "572.61",
+      "compute_capability": {
+        "min": "6.1",
+        "max": "9.0"
+      },
       "licence": "MIT",
       "notice": "llama.cpp",
-      "requires": [ "cudart12" ]
+      "requires": [
+        "cudart12"
+      ]
     },
     {
       "id": "sd-cuda12",
       "engine": "sdcpp",
       "arch": "x64",
-      "tag": "PLACEHOLDER-TAG",
-      "asset": "PLACEHOLDER-sd-bin-win-cuda-12.8-x64.zip",
+      "tag": "master-1142-908965d",
+      "asset": "sd-master-908965d-bin-win-cuda12-x64.zip",
       "urls": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-sd-bin-win-cuda-12.8-x64.zip",
-        "https://github.com/MindThaApp/PLACEHOLDER-REPO/releases/download/PLACEHOLDER-TAG/PLACEHOLDER-sd-bin-win-cuda-12.8-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1142-908965d/sd-master-908965d-bin-win-cuda12-x64.zip"
       ],
-      "sha256": "PLACEHOLDER-SHA256",
-      "size": 0,
-      "unpacked_size": 0,
-      "files": [],
-      "min_driver": "PLACEHOLDER",
-      "compute_capability": { "min": "PLACEHOLDER", "max": "PLACEHOLDER" },
+      "sha256": "32f8bc88ce28f144e347d98367890784f60cbe3488788d60ba84e10a0576a1b9",
+      "size": 412903603,
+      "unpacked_size": 512772707,
+      "files": [
+        {
+          "path": "cutlass.txt",
+          "sha256": "6b9e8b964c2a90f7743107a23bccec9ebc6f5a47d4a8fa3d986aa6f51f86da68",
+          "size": 1574
+        },
+        {
+          "path": "ggml-base.dll",
+          "sha256": "9631cbd846f1b8f976873ce8b2f46195c4fdd8e8699d42ac28ba31d58cdfe6f6",
+          "size": 742912
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "sha256": "a2e43a3dd37db607e109422950ebfcdf4ac06b8b87409fafc0e59cf8ba677b1c",
+          "size": 992768
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "sha256": "ea4d743bee74801597e49b30b72c7d3d5fb98e2528b70a0bf9cc5a97a22c912b",
+          "size": 1038336
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "sha256": "827e0ef513636916bce848da2308a782c780bc003b852ed7a29519f3bc2ed068",
+          "size": 1039872
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "sha256": "cd2b35e687e7958b91a27962dd74f7c4ea32301f9d17b477fcdba2582690b3be",
+          "size": 994304
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "sha256": "d41144aa5e51416d5e3423af23c71824446eee8e5f4506c6b8982b7cd70697f3",
+          "size": 1039872
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "sha256": "d2bafed0f6b4c464f5c5b1ceafd0c42b35edb6e6bf073de7713e7ddcd26d4249",
+          "size": 1014784
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "sha256": "3b60e0ba591cce4e74af1dfd4ac2b534aa43811b7376ef56d933e2fd45bd74a7",
+          "size": 1038336
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "sha256": "5813f4109ed1997b5457bbfb3627f2a5b1e9a116ad1d0eaca011d9adc89d5012",
+          "size": 852992
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "sha256": "385816c096cd5007dbc119c6ecbfab3bd6675b0dfff87856f4a9cf8611d9322d",
+          "size": 854016
+        },
+        {
+          "path": "ggml-cuda.dll",
+          "sha256": "11da82f30a8d20954a81139c3048dfc521c8a4bffc79406cd82ea6c72f172596",
+          "size": 382631424
+        },
+        {
+          "path": "ggml.dll",
+          "sha256": "747cd6bd3adbe3872b73b96eec47f070659c31c3a7931f80be30891b179e1593",
+          "size": 58368
+        },
+        {
+          "path": "ggml.txt",
+          "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "size": 1099
+        },
+        {
+          "path": "libsharpyuv.dll",
+          "sha256": "dc8178b9ea12d66a1b646cc08115d6d0803623a71908962883fe71814ae02845",
+          "size": 24576
+        },
+        {
+          "path": "libwebm.txt",
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb",
+          "size": 1526
+        },
+        {
+          "path": "libwebp.dll",
+          "sha256": "efbaba1ee7fe13551a590e9b613233928faf70b5e0a4c298e3be43ed412b8dee",
+          "size": 373248
+        },
+        {
+          "path": "libwebp.txt",
+          "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb",
+          "size": 1526
+        },
+        {
+          "path": "libwebpdemux.dll",
+          "sha256": "a428c0535adf7ae41f7a4b4fe3718983925c809419406963f865741aca8756f0",
+          "size": 20480
+        },
+        {
+          "path": "libwebpmux.dll",
+          "sha256": "400eeec4982b6a4c40a22535d0325de9a719e243fea19a753517ab7c64c4f8e4",
+          "size": 41984
+        },
+        {
+          "path": "sd-cli.exe",
+          "sha256": "703d7d450296ee7d4f11f7267fa51a43baff3d3c33c080df8782e026ac6f2cb4",
+          "size": 584192
+        },
+        {
+          "path": "sd-server.exe",
+          "sha256": "3938d05aee38419a4443877ca956fc3a575ba6a3f0b37799df287cd38efddf49",
+          "size": 2031104
+        },
+        {
+          "path": "stable-diffusion.cpp.txt",
+          "sha256": "4e76049398df734a97db46f3bd4b5cbc460cb5f6bfaf737cdc3d6fbb8ab3de27",
+          "size": 1082
+        },
+        {
+          "path": "stable-diffusion.dll",
+          "sha256": "16fad103cbd2e14ef7198526f0ff36b0fa3ec303180f940637595699008505e8",
+          "size": 117061632
+        },
+        {
+          "path": "start-server.bat",
+          "sha256": "5b30356ccffc41b74843a5136b545db8591eef1672e6b997b7e25399b6e45510",
+          "size": 1127
+        },
+        {
+          "path": "start-server.sh",
+          "sha256": "3d409c246e2002a8028cac6ca8b67b87a6eab1a1ddcb93f5ebf62c0c92c6991f",
+          "size": 1381
+        },
+        {
+          "path": "webm.dll",
+          "sha256": "771b78ec4ecb43adacfb51539a3544687cc9d94bd6278ec68e3a4c2293d47eaf",
+          "size": 328192
+        }
+      ],
+      "min_driver": "572.61",
+      "compute_capability": {
+        "min": "6.1",
+        "max": "12.0"
+      },
       "licence": "MIT",
       "notice": "stable-diffusion.cpp",
-      "requires": [ "cudart12" ]
+      "requires": [
+        "cudart12"
+      ]
     }
   ]
 }
