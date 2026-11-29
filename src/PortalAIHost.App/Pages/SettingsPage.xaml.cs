@@ -164,4 +164,12 @@ public sealed partial class SettingsPage : Page
         AppModels.Dispose();
         ViewModel.Dispose();
     }
+
+    private void OnDownloadEngine(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        if (sender is Microsoft.UI.Xaml.Controls.Button { Tag: EngineRowViewModel row })
+        {
+            ViewModel.DownloadEngineCommand.Execute(row);
+        }
+    }
 }

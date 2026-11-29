@@ -986,4 +986,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将外观设置恢复为默认值</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将外观设置恢复为默认值</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>运行状况检查</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>引擎下载</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>让你的 AI 更快或更强的额外引擎。按需下载；每个引擎在使用前都会经过校验，也不会替换你已有的文件。</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>下载</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>聊天引擎</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>图像引擎</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA 运行库</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>放大器</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>引擎</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>可下载</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>被 Windows 阻止</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows（智能应用控制）不允许此引擎在这台电脑上运行。被 Windows 阻止。你的其他引擎照常工作。</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>即将推出</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>此引擎尚未发布，准备好后会显示在这里。</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>下载失败。点按“下载”重试。</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>正在开始...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>正在校验下载内容...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>正在准备...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>正在下载 {0} / {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>下载 {0}。使用前会先校验。</value></data>
 </root>

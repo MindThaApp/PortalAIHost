@@ -986,4 +986,24 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemeriksaan kesehatan</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Unduhan mesin</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Mesin tambahan yang membuat AI Anda lebih cepat atau lebih mampu. Unduh yang Anda mau; tiap mesin diperiksa sebelum dipakai dan tidak pernah menimpa berkas yang sudah ada.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Unduh</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Mesin obrolan</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Mesin gambar</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Pembesar gambar</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Mesin</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Siap diunduh</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Diblokir Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) tidak mengizinkan mesin ini berjalan di PC ini. Diblokir Windows. Mesin Anda yang lain tetap berfungsi seperti biasa.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Segera hadir</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Mesin ini belum dirilis. Akan muncul di sini saat siap.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Unduhan gagal. Tekan Unduh untuk mencoba lagi.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Memulai...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Memeriksa unduhan...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Menyiapkan...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Mengunduh {0} dari {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Unduh {0}. Diperiksa sebelum dipakai.</value></data>
 </root>

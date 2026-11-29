@@ -983,4 +983,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Devuelve la configuración de apariencia a sus valores predeterminados</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Devuelve la configuración de apariencia a sus valores predeterminados</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Comprobaciones de estado</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Descargas de motores</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Motores adicionales que hacen tu IA más rápida o más capaz. Descarga los que quieras; cada uno se comprueba antes de usarse y nunca reemplaza un archivo que ya tengas.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Descargar</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Motor de chat</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Motor de imágenes</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime de NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Ampliador</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Motor</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Instalado</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Listo para descargar</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Bloqueado por Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) no permite que este motor se ejecute en este PC. Bloqueado por Windows. Tus otros motores siguen funcionando con normalidad.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Próximamente</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Este motor aún no está publicado. Aparecerá aquí cuando esté listo.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>La descarga falló. Pulsa Descargar para intentarlo de nuevo.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Empezando...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Comprobando la descarga...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Preparándolo...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Descargando {0} de {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Descargar {0}. Se comprueba antes de usarse.</value></data>
 </root>
