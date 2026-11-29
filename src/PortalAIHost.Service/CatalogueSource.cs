@@ -55,7 +55,13 @@ internal static class CatalogueSource
                 return null;
             }
 
-            return WithGenerationList(result.Catalogue.Models, Path.Combine(baseDirectory, "catalogue", GenerationFileName), verifier);
+            IReadOnlyList<CatalogueEntry> all = result.Catalogue.Models;
+            foreach (var extra in ExtraFileNames)
+            {
+                all = WithExtraList(all, Path.Combine(baseDirectory, "catalogue", extra), verifier);
+            }
+
+            return all;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
         {
@@ -66,11 +72,16 @@ internal static class CatalogueSource
     /// <summary>The image and video list, signed on its own so a problem with it never costs the main list.</summary>
     public const string GenerationFileName = "catalogue-gen.json";
 
+    /// <summary>The upscale model list (image and video), signed on its own like the generation list.</summary>
+    public const string UpscaleFileName = "catalogue-upscale.json";
+
+    private static readonly string[] ExtraFileNames = [GenerationFileName, UpscaleFileName];
+
     /// <summary>
-    /// Adds the entries of catalogue-gen.json (own signature) to the main list. A missing, unreadable, badly signed or
+    /// Adds the entries of an extra catalogue file (own signature) to the list. A missing, unreadable, badly signed or
     /// invalid file adds nothing; the main list is returned as it is. Entries whose id the main list already has are skipped.
     /// </summary>
-    private static IReadOnlyList<CatalogueEntry> WithGenerationList(List<CatalogueEntry> main, string path, CatalogueVerifier verifier)
+    private static IReadOnlyList<CatalogueEntry> WithExtraList(IReadOnlyList<CatalogueEntry> main, string path, CatalogueVerifier verifier)
     {
         try
         {

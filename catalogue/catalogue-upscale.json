@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalogue_version": 1,
   "published": "2026-11-29",
-  "note": "DRAFT, unsigned. Every entry is available:false. The owner pins hashes and signs with scriptssign-catalogue.ps1.",
+  "note": "Fast and Balanced tier models, each pinned by Hugging Face commit, size and SHA-256.",
   "models": [
     {
       "id": "realesr-general-x4v3",
@@ -11,7 +11,7 @@
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "BSD-3-Clause",
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
@@ -27,14 +27,14 @@
       "files": [
         {
           "name": "realesr-general-x4v3.onnx",
-          "size": 5000000,
-          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "size": 4866428,
+          "sha256": "a946f7a9397021b9b6b7e71df3d2821b04cc09ff244423b7ca79cb191ce4a00e",
           "urls": [
-            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesr-general-x4v3.onnx"
+            "https://huggingface.co/skillsafe-ai/realesr-general-x4v3/resolve/042a40bc4c918349ad3e2e607a68ae509a4c27b5/model.onnx"
           ]
         }
       ],
-      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+      "notes": "ONNX export of the Real-ESRGAN weights (BSD-3-Clause), dynamic input size, pinned to a fixed commit of skillsafe-ai/realesr-general-x4v3."
     },
     {
       "id": "realesr-animevideov3",
@@ -43,7 +43,7 @@
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "BSD-3-Clause",
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
@@ -59,14 +59,14 @@
       "files": [
         {
           "name": "realesr-animevideov3.onnx",
-          "size": 2500000,
-          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "size": 2492908,
+          "sha256": "78baa685a1a92cac6e14ab2af2a8ad0ef56fa48629563b1414e3a7acc54d86e2",
           "urls": [
-            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesr-animevideov3.onnx"
+            "https://huggingface.co/skillsafe-ai/realesr-animevideov3/resolve/185e9142d439d17e3fb99395600fb7d08af09de5/model.onnx"
           ]
         }
       ],
-      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+      "notes": "ONNX export of the Real-ESRGAN weights (BSD-3-Clause), dynamic input size, pinned to a fixed commit of skillsafe-ai/realesr-animevideov3."
     },
     {
       "id": "realesrgan-x4plus",
@@ -75,7 +75,7 @@
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "BSD-3-Clause",
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
@@ -91,14 +91,14 @@
       "files": [
         {
           "name": "realesrgan-x4plus.onnx",
-          "size": 67000000,
-          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "size": 67051650,
+          "sha256": "4851ec156207d271f5328605d0582eeb851e656227da8aca093ced9e60789291",
           "urls": [
-            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesrgan-x4plus.onnx"
+            "https://huggingface.co/skillsafe-ai/realesrgan-x4plus/resolve/107475e49b7d46412cc966481efccc3500955801/model.onnx"
           ]
         }
       ],
-      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+      "notes": "ONNX export of the Real-ESRGAN weights (BSD-3-Clause), dynamic input size, pinned to a fixed commit of skillsafe-ai/realesrgan-x4plus."
     },
     {
       "id": "realesrgan-x4plus-anime-6b",
@@ -107,7 +107,7 @@
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "BSD-3-Clause",
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
@@ -123,14 +123,14 @@
       "files": [
         {
           "name": "realesrgan-x4plus-anime-6b.onnx",
-          "size": 18000000,
-          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "size": 17939975,
+          "sha256": "9a029dae374b2cd4c3eb2dbbed857e22e6d785687c767aa12828e7356b9fb378",
           "urls": [
-            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesrgan-x4plus-anime-6b.onnx"
+            "https://huggingface.co/skillsafe-ai/realesrgan-x4plus-anime-6b/resolve/c001be50fae1c7a2bae8b2b4dec5e6fcbdbcca96/model.onnx"
           ]
         }
       ],
-      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+      "notes": "ONNX export of the Real-ESRGAN weights (BSD-3-Clause), dynamic input size, pinned to a fixed commit of skillsafe-ai/realesrgan-x4plus-anime-6b."
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Sign:     ./scripts/sign-catalogue.ps1 -PrivateKeyPath D:\keys\catalogue-current.pem
-            Signs catalogue.json and catalogue-gen.json (the image and video list) by default; each gets its own .sig.
+            Signs catalogue.json, catalogue-gen.json (the image and video list) and catalogue-upscale.json by default; each gets its own .sig.
             Pass -CataloguePath to sign only the files you name.
   New key:  ./scripts/sign-catalogue.ps1 -NewKeyPair -OutDir D:\keys
 
@@ -21,7 +21,8 @@ param(
     [Parameter(ParameterSetName = 'Sign')]
     [string[]] $CataloguePath = @(
         (Join-Path $PSScriptRoot '..\catalogue\catalogue.json'),
-        (Join-Path $PSScriptRoot '..\catalogue\catalogue-gen.json')),
+        (Join-Path $PSScriptRoot '..\catalogue\catalogue-gen.json'),
+        (Join-Path $PSScriptRoot '..\catalogue\catalogue-upscale.json')),
 
     [Parameter(Mandatory, ParameterSetName = 'NewKey')]
     [switch] $NewKeyPair,
