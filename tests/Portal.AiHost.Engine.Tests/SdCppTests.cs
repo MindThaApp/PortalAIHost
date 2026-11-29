@@ -197,6 +197,67 @@ public sealed class SdCppArgsTests
     }
 
     [Fact]
+    public void Wan22TextAndPictureToVideoUsesOneDiffusionFileTheNewVaeAndTheTextEncoder()
+    {
+        var launch = Launch(GenerationFamilies.Wan, "video", new GenerationPlacement { FlashAttention = true, VaeTiling = true },
+            new GenerationComponent(GenerationFileRoles.Vae, @"C:\m\Wan2.2_VAE.safetensors", 1),
+            new GenerationComponent(GenerationFileRoles.T5xxl, @"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", 1),
+            new GenerationComponent(GenerationFileRoles.Diffusion, @"C:\m\Wan2.2-TI2V-5B-Q4_K_M.gguf", 1)) with
+        {
+            Width = 832, Height = 480, Frames = 33, Fps = 24, FlowShift = 3, CfgScale = 6, Sampler = "euler",
+            InitImagePath = @"C:\work\gen_00000000000000000000000000000000\init.png",
+        };
+        var args = SdCppArgs.Build(launch);
+        Assert.Equal(["-M", "vid_gen", "--diffusion-model"], args.Take(3));
+        Assert.Equal(@"C:\m\Wan2.2-TI2V-5B-Q4_K_M.gguf", ValueOf(args, "--diffusion-model"));
+        Assert.Equal(@"C:\m\Wan2.2_VAE.safetensors", ValueOf(args, "--vae"));
+        Assert.Equal(@"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", ValueOf(args, "--t5xxl"));
+        Assert.DoesNotContain("--high-noise-diffusion-model", args); // A14B only
+        Assert.DoesNotContain("--clip_vision", args);
+        Assert.Equal("24", ValueOf(args, "--fps"));
+        Assert.Equal("3", ValueOf(args, "--flow-shift"));
+        Assert.Equal("euler", ValueOf(args, "--sampling-method"));
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\init.png", ValueOf(args, "-i"));
+        Assert.Contains("--vae-tiling", args);
+        Assert.Equal("off", ValueOf(args, "--auto-fit"));
+        Assert.DoesNotContain("--offload-to-cpu", args);
+    }
+
+    [Fact]
+    public void Wan22OnASmallCardStreamsTheWeightsAndKeepsTheEncoderAndVaeOnTheProcessor()
+    {
+        var launch = Launch(GenerationFamilies.Wan, "video",
+            new GenerationPlacement
+            {
+                ClipOnCpu = true, VaeOnCpu = true, OffloadToCpu = true, FlashAttention = true, VaeTiling = true, MaxVramBytes = 5L << 30,
+            },
+            new GenerationComponent(GenerationFileRoles.Diffusion, @"C:\m\Wan2.2-TI2V-5B-Q4_K_M.gguf", 1),
+            new GenerationComponent(GenerationFileRoles.T5xxl, @"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", 1),
+            new GenerationComponent(GenerationFileRoles.Vae, @"C:\m\Wan2.2_VAE.safetensors", 1)) with
+        {
+            Width = 832, Height = 480, Frames = 33, Fps = 24,
+        };
+        var args = SdCppArgs.Build(launch);
+        Assert.Contains("--offload-to-cpu", args);
+        Assert.Equal("te=cpu,vae=cpu", ValueOf(args, "--backend"));
+        Assert.Equal("5.0", ValueOf(args, "--max-vram"));
+        Assert.DoesNotContain("--auto-fit", args);
+        Assert.Contains("--vae-tiling", args);
+        Assert.Equal("auto,diffusion=on", ValueOf(args, "--flash-attn"));
+        Assert.Equal("33", ValueOf(args, "--video-frames"));
+    }
+
+    [Fact]
+    public void Wan22CatalogueFileNamesGetTheRightRoles()
+    {
+        Assert.Equal(GenerationFileRoles.Diffusion, GenerationFileRoles.FromCatalogue("diffusion_model", "Wan2.2-TI2V-5B-Q4_K_M.gguf", 3));
+        Assert.Equal(GenerationFileRoles.Diffusion, GenerationFileRoles.FromCatalogue("diffusion_model", "Wan2.2-TI2V-5B-Q8_0.gguf", 3));
+        Assert.Equal(GenerationFileRoles.Vae, GenerationFileRoles.FromCatalogue("vae", "Wan2.2_VAE.safetensors", 3));
+        Assert.Equal(GenerationFileRoles.T5xxl, GenerationFileRoles.FromCatalogue("text_encoder", "umt5-xxl-encoder-Q4_K_M.gguf", 3));
+        Assert.Equal(GenerationFamilies.Wan, GenerationFamilies.Normalize("wan"));
+    }
+
+    [Fact]
     public void TextEncoderThatDoesNotFitMovesToTheProcessorOnly()
     {
         var args = SdCppArgs.Build(Launch(GenerationFamilies.Wan, "video", new GenerationPlacement { ClipOnCpu = true, FlashAttention = true, VaeTiling = true, MaxVramBytes = 6L << 30 },
