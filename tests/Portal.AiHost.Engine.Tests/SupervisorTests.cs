@@ -32,9 +32,13 @@ internal static class Stub
     public static string Exe => Path.Combine(AppContext.BaseDirectory, "StubChild.exe");
 
     public static EngineSupervisorOptions Options(
-        Func<EngineLaunchSpec, bool, EngineBinary>? resolve = null, TimeSpan? idle = null, int maxCrashes = 3) => new()
+        Func<EngineLaunchSpec, bool, EngineBinary>? resolve = null, TimeSpan? idle = null, int maxCrashes = 3,
+        Hardware.FlavourMarks? marks = null) => new()
     {
         ResolveBinary = resolve ?? ((_, _) => new EngineBinary("cpu", Exe)),
+        Marks = marks,
+        EngineTag = "b1",
+        CudaDriverVersion = () => "576.52",
         HealthPollInterval = TimeSpan.FromMilliseconds(50),
         LoadTimeout = TimeSpan.FromSeconds(20),
         HeartbeatInterval = TimeSpan.FromMilliseconds(200),
@@ -236,6 +240,75 @@ public class SupervisorTests
         Assert.Equal("cpu", s.Current!.Placement.Backend);
         Assert.Equal(0, s.Current.Placement.GpuLayers);
         Assert.NotNull(notice);
+    }
+
+    /// <summary>Resolver like the host's: CUDA while it is not marked bad, then Vulkan (unless forced to CPU), then CPU.</summary>
+    private static Func<EngineLaunchSpec, bool, EngineBinary> Ladder(Hardware.FlavourMarks marks, string cudaExe, string vulkanExe) =>
+        (_, forceCpu) => forceCpu ? new EngineBinary("cpu", Stub.Exe)
+            : !marks.IsBad("cuda", "b1", "576.52") ? new EngineBinary("cuda", cudaExe, @"C:\cudart")
+            : new EngineBinary("vulkan", vulkanExe);
+
+    [Fact]
+    public async Task CudaThatCannotStartFallsBackToVulkanAndMarksCudaBad()
+    {
+        var marks = new Hardware.FlavourMarks();
+        var missing = Path.Combine(Path.GetTempPath(), "pah-no-such-" + Guid.NewGuid().ToString("N") + ".exe");
+        var a = new StubAdapter();
+        await using var s = Make(a, Stub.Options(Ladder(marks, missing, Stub.Exe), marks: marks));
+        string? notice = null;
+        s.BackendFallback += (_, m) => notice = m;
+
+        await s.StartAsync(Stub.Spec("cuda"), CancellationToken.None);
+
+        Assert.Equal(EngineState.Ready, s.State);
+        Assert.True(marks.IsBad("cuda", "b1", "576.52"));
+        Assert.False(s.VulkanMarkedBad);
+        Assert.Contains("CUDA", notice);
+        Assert.Equal(1, a.Launches);
+        Assert.Equal("cuda", s.Current!.Placement.Backend); // the request is kept; the placement still asks for the card
+    }
+
+    [Fact]
+    public async Task CudaAndVulkanBothFailingEndsOnTheCpuBuild()
+    {
+        var marks = new Hardware.FlavourMarks();
+        var missing = Path.Combine(Path.GetTempPath(), "pah-no-such-" + Guid.NewGuid().ToString("N") + ".exe");
+        await using var s = Make(new StubAdapter(), Stub.Options(Ladder(marks, missing, missing), marks: marks));
+
+        await s.StartAsync(Stub.Spec("cuda"), CancellationToken.None);
+
+        Assert.Equal(EngineState.Ready, s.State);
+        Assert.True(marks.IsBad("cuda", "b1", "576.52"));
+        Assert.True(s.VulkanMarkedBad);
+        Assert.Equal("cpu", s.Current!.Placement.Backend);
+        Assert.Equal(0, s.Current.Placement.GpuLayers);
+    }
+
+    [Fact]
+    public async Task CudaCrashRestartsOnVulkanNotCpu()
+    {
+        using var trigger = new CrashTrigger();
+        var marks = new Hardware.FlavourMarks();
+        var a = new StubAdapter { Extra = n => n == 1 ? new[] { "--crash-file", trigger.Path } : Array.Empty<string>() };
+        await using var s = Make(a, Stub.Options(Ladder(marks, Stub.Exe, Stub.Exe), marks: marks));
+        await s.StartAsync(Stub.Spec("cuda"), CancellationToken.None);
+        trigger.Crash();
+
+        await Stub.WaitFor(() => marks.IsBad("cuda", "b1", "576.52"));
+        await Stub.WaitFor(() => s.State == EngineState.Ready && a.Launches == 2);
+        Assert.False(s.VulkanMarkedBad);
+        Assert.Equal("cuda", s.Current!.Placement.Backend);
+    }
+
+    [Fact]
+    public async Task WithoutMarksTheCudaFallbackIsOff()
+    {
+        // No mark store (voice and tests): a failing start is reported, never retried on another build.
+        var missing = Path.Combine(Path.GetTempPath(), "pah-no-such-" + Guid.NewGuid().ToString("N") + ".exe");
+        await using var s = Make(new StubAdapter(), Stub.Options((_, _) => new EngineBinary("cuda", missing)));
+
+        await Assert.ThrowsAsync<EngineException>(() => s.StartAsync(Stub.Spec("cuda"), CancellationToken.None));
+        Assert.Equal(EngineState.Failed, s.State);
     }
 
     [Fact]

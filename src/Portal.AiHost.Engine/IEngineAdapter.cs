@@ -9,8 +9,11 @@ public sealed record EngineEndpoint(int Port, string ApiKey)
     public Uri BaseAddress => new($"http://{Host}:{Port}/");
 }
 
-/// <summary>A resolved engine executable: flavour name (vulkan, cpu) and its path.</summary>
-public sealed record EngineBinary(string Flavour, string ExePath);
+/// <summary>
+/// A resolved engine executable: flavour name (cuda, vulkan, cpu) and its path. <paramref name="PathPrepend"/> is a folder
+/// put in front of the child's PATH so it finds the shared CUDA runtime (null for builds that carry everything).
+/// </summary>
+public sealed record EngineBinary(string Flavour, string ExePath, string? PathPrepend = null);
 
 /// <summary>
 /// Per engine kind knowledge: how to build the argument list and which HTTP routes the engine

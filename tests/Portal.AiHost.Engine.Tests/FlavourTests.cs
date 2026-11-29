@@ -320,8 +320,12 @@ public sealed class FlavourTests : IDisposable
     [Fact]
     public async Task PlaceholderPinsAreRefused()
     {
-        var pins = FlavourManifest.Parse(File.ReadAllBytes(Path.Combine(RepoRoot(), "engine", "cuda.lock.json")));
-        Assert.Equal(new[] { "cudart12", "llama-cuda12", "sd-cuda12" }, pins.Select(p => p.Id).Order());
+        // A pin that still holds placeholder values (as the CUDA lock file did before the real assets were pinned).
+        FlavourEntry[] pins =
+        [
+            new() { Id = "cudart12", Engine = "cudart", Tag = "PLACEHOLDER-TAG", Asset = "PLACEHOLDER-cudart.zip", Sha256 = "PLACEHOLDER-SHA256", Urls = ["https://github.com/x/PLACEHOLDER-cudart.zip"] },
+            new() { Id = "llama-cuda12", Engine = "llama", Tag = "PLACEHOLDER-TAG", Asset = "PLACEHOLDER-llama.zip", Sha256 = "PLACEHOLDER-SHA256", Urls = ["https://github.com/x/PLACEHOLDER-llama.zip"], Requires = ["cudart12"] },
+        ];
         Assert.All(pins, p => Assert.Equal("placeholder", FlavourManifest.Problem(p)));
         Assert.Equal(new[] { "cudart12", "llama-cuda12" }, FlavourManifest.InstallOrder(pins, "llama-cuda12").Select(p => p.Id));
 
@@ -348,19 +352,6 @@ public sealed class FlavourTests : IDisposable
         Assert.NotNull(FlavourManifest.Problem(Entry(Zip(DefaultFiles), files: new Dictionary<string, byte[]> { ["x.dll:ads"] = [1] })));
         Assert.NotNull(FlavourManifest.Problem(Entry(Zip(DefaultFiles), files: new Dictionary<string, byte[]> { ["con.dll"] = [1] })));
         Assert.Throws<InvalidDataException>(() => FlavourManifest.Parse("{\"schema\":2,\"flavours\":[]}"u8));
-    }
-
-    private static string RepoRoot()
-    {
-        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
-        {
-            if (File.Exists(Path.Combine(d.FullName, "PortalAIHost.slnx")))
-            {
-                return d.FullName;
-            }
-        }
-
-        throw new InvalidOperationException("Repository root not found.");
     }
 
     private sealed class SyncProgress(Action<FlavourProgress> report) : IProgress<FlavourProgress>

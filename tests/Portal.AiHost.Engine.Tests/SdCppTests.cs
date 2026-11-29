@@ -365,6 +365,50 @@ public sealed class SdCppEngineTests : IDisposable
     }
 
     [Fact]
+    public async Task CudaThatCannotStartRunsTheJobOnVulkanAndMarksCudaBad()
+    {
+        using var fixture = new CudaFixture("sd-cuda12", "sd-cli.exe"); // the installed sd-cli.exe is not a program: starting it fails
+        var marks = new Portal.AiHost.Engine.Hardware.FlavourMarks();
+        var cuda = fixture.Resolver(marks: marks);
+        var engine = new SdCppEngine(new SdCppEngineOptions { ResolveExe = f => f == SdCppEngine.Vulkan ? FakeExe : null, Cuda = cuda, KillWait = TimeSpan.FromSeconds(5) });
+
+        await engine.RunAsync(Launch("a harbour"), null, default);
+
+        Assert.Equal(0x89, (await File.ReadAllBytesAsync(Path.Combine(_work, "output.png")))[0]);
+        Assert.True(marks.IsBad("cuda", cuda.EngineTag, cuda.DriverVersion()));
+        Assert.Null(cuda.Resolve()); // the next job goes straight to Vulkan
+        Assert.Equal("The CUDA engine failed to load on this driver.", cuda.LastSkipReason);
+    }
+
+    [Fact]
+    public async Task WithoutAnNvidiaCardTheJobRunsOnVulkanAndNothingIsMarked()
+    {
+        using var fixture = new CudaFixture("sd-cuda12", "sd-cli.exe");
+        var marks = new Portal.AiHost.Engine.Hardware.FlavourMarks();
+        var cuda = fixture.Resolver(Portal.AiHost.Engine.Hardware.NvmlResult.None(), marks: marks);
+        var engine = new SdCppEngine(new SdCppEngineOptions { ResolveExe = f => f == SdCppEngine.Vulkan ? FakeExe : null, Cuda = cuda });
+
+        await engine.RunAsync(Launch("a harbour"), null, default);
+
+        Assert.True(File.Exists(Path.Combine(_work, "output.png")));
+        Assert.Empty(marks.Snapshot());
+    }
+
+    [Fact]
+    public async Task CudaIsNotTriedForAProcessorRun()
+    {
+        using var fixture = new CudaFixture("sd-cuda12", "sd-cli.exe");
+        var marks = new Portal.AiHost.Engine.Hardware.FlavourMarks();
+        var engine = new SdCppEngine(new SdCppEngineOptions { ResolveExe = f => FakeExe, Cuda = fixture.Resolver(marks: marks) });
+        var launch = Launch("cpu run");
+        launch = launch with { Placement = launch.Placement with { Backend = SdCppEngine.Cpu } };
+
+        await engine.RunAsync(launch, null, default);
+
+        Assert.Empty(marks.Snapshot());
+    }
+
+    [Fact]
     public async Task CancelKillsTheProcessAndLeavesThePartialForTheHostToRemove()
     {
         var progress = new Collect();
