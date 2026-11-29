@@ -252,6 +252,18 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, await runtime.BuildHealthAsync(shell.Server is not null, ct).ConfigureAwait(false),
                     AiHostJsonContext.Default.HealthReport);
 
+            case ControlTypes.ListEngines:
+                return Ok(id, shell.Engines?.List() ?? new EngineListing(), AiHostJsonContext.Default.EngineListing);
+
+            case ControlTypes.DownloadEngine:
+            {
+                var engines = shell.Engines
+                    ?? throw new ControlPipeException(ErrorCodes.FeatureDisabled, "Engine downloads are not available.");
+                var command = Payload(r, AiHostJsonContext.Default.DownloadEngineCommand)!;
+                engines.Start(command.Id);
+                return ControlPipe.Ok(id);
+            }
+
             case ControlTypes.TryItChat:
             {
                 var tryIt = Payload(r, AiHostJsonContext.Default.TryItRequest)!;

@@ -70,6 +70,8 @@ internal static class Program
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
                 OpenPreviousStores = OpenPreviousStores,
                 Catalogue = catalogue,
+                EngineManifest = LoadEngineManifest(),
+                EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),
                 HostVersion = typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
                 // engine\ffmpeg\ffmpeg.exe beside the host, present only when scripts\fetch-ffmpeg.ps1 put it in the package.
@@ -198,6 +200,20 @@ internal static class Program
     private static readonly Lazy<HttpClient> Http = new(() => new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
 
     /// <summary>The voice feature: library and speech jobs under the data root, a supervised voice helper, and ffmpeg for MP3 samples. The helper and models are fetched separately; without them the capability reports false.</summary>
+    /// <summary>The pinned engine downloads that ship beside the host; an empty list when there is none or it is unreadable.</summary>
+    private static IReadOnlyList<Portal.AiHost.Engine.Flavours.FlavourEntry> LoadEngineManifest()
+    {
+        var path = Portal.AiHost.Engine.Flavours.FlavourManifest.PackagedPath(AppContext.BaseDirectory);
+        try
+        {
+            return File.Exists(path) ? Portal.AiHost.Engine.Flavours.FlavourManifest.Load(path) : [];
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or System.Text.Json.JsonException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
     private static VoiceService CreateVoice(string dataRoot, HardwareProfile? hardware)
     {
         var engineDir = Path.Combine(AppContext.BaseDirectory, "engine");
