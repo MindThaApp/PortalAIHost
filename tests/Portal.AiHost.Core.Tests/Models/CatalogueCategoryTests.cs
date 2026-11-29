@@ -70,15 +70,15 @@ public class CatalogueCategoryTests
     }
 
     [Fact]
-    public void Video_and_image_entries_are_listed_but_never_downloadable()
+    public void Video_and_image_entries_are_available_pinned_and_kept_to_the_generation_engine()
     {
         var media = Gen().Models.Where(m => m.Kind is "video" or "image").ToList();
-        Assert.Equal(["sd-1.5", "wan2.1-t2v-1.3b"], media.Select(m => m.Id).Order(StringComparer.Ordinal));
+        Assert.Equal(["sd-1.5", "wan2.1-t2v-1.3b", "wan2.2-ti2v-5b-q4", "wan2.2-ti2v-5b-q8"], media.Select(m => m.Id).Order(StringComparer.Ordinal));
         Assert.All(media, m =>
         {
-            Assert.False(m.Available, m.Id);
-            Assert.False(m.IsDownloadable, m.Id);
-            Assert.False(CatalogueValidator.IsSupported(m), m.Id);
+            Assert.True(m.Available, m.Id);
+            Assert.True(m.IsDownloadable, m.Id);
+            Assert.False(CatalogueValidator.IsSupported(m), m.Id); // the chat engine does not run them
             Assert.NotNull(m.MinVramGb);
             Assert.True(m.RecommendedVramGb >= m.MinVramGb);
             Assert.All(m.Files, f => Assert.True(f.HasVerifiedHash, m.Id + "/" + f.Name));
@@ -95,6 +95,27 @@ public class CatalogueCategoryTests
         Assert.Equal("city96/umt5-xxl-encoder-gguf", wan.Files[2].HfRepo);
         Assert.All(wan.Files, f => Assert.True(f.HasPinnedSource));
         Assert.Equal(4, Gen().Models.Single(m => m.Id == "sd-1.5").MinVramGb);
+    }
+
+    [Fact]
+    public void The_wan_22_five_b_entries_share_the_text_encoder_and_pin_the_vae_and_a_gguf()
+    {
+        var compact = Gen().Models.Single(m => m.Id == "wan2.2-ti2v-5b-q4");
+        var high = Gen().Models.Single(m => m.Id == "wan2.2-ti2v-5b-q8");
+        Assert.Equal(6, compact.MinVramGb);
+        Assert.Equal(8, high.MinVramGb);
+        Assert.All(new[] { compact, high }, m =>
+        {
+            Assert.Equal(["diffusion_model", "vae", "text_encoder"], m.Files.Select(f => f.Role));
+            Assert.Equal("Apache-2.0", m.Licence.Spdx);
+            Assert.True(m.Licence.CommercialOk);
+            Assert.True(m.Generation!.ImageToVideo);
+            Assert.Equal(24, m.Generation.Fps);
+            Assert.Equal(m.Files.Sum(f => f.Size), m.Memory.WeightsBytes);
+            Assert.Equal("Wan2.2_VAE.safetensors", m.Files[1].Name);
+        });
+        Assert.Equal(Gen().Models.Single(m => m.Id == "wan2.1-t2v-1.3b").Files[2].Sha256, compact.Files[2].Sha256);
+        Assert.Equal(3_433_116_000L + 1_409_400_960L + 3_655_145_312L, compact.TotalBytes);
     }
 
     [Fact]
@@ -125,9 +146,9 @@ public class CatalogueCategoryTests
         Assert.True(c.Models.Single(m => m.Id == "qwen3-8b-q4km").Available);
         var again = CatalogueValidator.Parse(Encoding.UTF8.GetBytes(CatalogueValidator.Serialize(c))).Catalogue!;
         Assert.Equal(c.Models.Count, again.Models.Count);
-        Assert.Equal(["image", "video"], again.Models.Where(m => !m.Available).Select(m => m.Category!).Order(StringComparer.Ordinal));
+        Assert.All(again.Models.Where(m => m.Category is "image" or "video"), m => Assert.True(m.Available, m.Id));
         Assert.Equal("video", again.Models.Single(m => m.Id == "wan2.1-t2v-1.3b").Category);
-        Assert.False(again.Models.Single(m => m.Id == "wan2.1-t2v-1.3b").Available);
+        Assert.True(again.Models.Single(m => m.Id == "wan2.1-t2v-1.3b").Available);
         Assert.Equal(8, again.Models.Single(m => m.Id == "wan2.1-t2v-1.3b").MinVramGb);
         Assert.Equal("text_encoder", again.Models.Single(m => m.Id == "wan2.1-t2v-1.3b").Files[2].Role);
     }

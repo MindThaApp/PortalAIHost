@@ -21,6 +21,37 @@ public sealed class GenerationPlannerTests
         new(GenerationFileRoles.Vae, @"C:\m\vae.safetensors", 250 * MiB),
     ], GenerationFamilies.Wan, video: true, 832, 480, 33);
 
+    private static GenerationNeeds Wan22(long diffusion) => GenerationPlanner.Estimate(
+    [
+        new(GenerationFileRoles.Diffusion, @"C:\m\Wan2.2-TI2V-5B.gguf", diffusion),
+        new(GenerationFileRoles.T5xxl, @"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", 3_655_145_312),
+        new(GenerationFileRoles.Vae, @"C:\m\Wan2.2_VAE.safetensors", 1_409_400_960),
+    ], GenerationFamilies.Wan, video: true, 832, 480, 33);
+
+    [Fact]
+    public void Wan22FiveBCompactFitsA6GbCardByStreamingAndAn8GbCardWithoutStreaming()
+    {
+        // Q4_K_M diffusion file: 3,433,116,000 bytes. A 6 GB card leaves about 5 GiB of budget.
+        var small = GenerationPlanner.Plan(Wan22(3_433_116_000), Budget(16, 5.0), "auto", gpuBuild: true, 832 * 480, minVramBytes: 6 * GiB);
+        Assert.True(small.Fits);
+        Assert.True(small.Placement!.OffloadToCpu && small.Placement.ClipOnCpu && small.Placement.VaeOnCpu);
+        Assert.Equal(["text_encoder", "vae", "weights"], small.OnCpu);
+        Assert.True(small.GpuBytes <= (long)(5.0 * GiB));
+
+        var mid = GenerationPlanner.Plan(Wan22(3_433_116_000), Budget(16, 6.7), "auto", gpuBuild: true, 832 * 480, minVramBytes: 6 * GiB);
+        Assert.True(mid.Fits);
+        Assert.False(mid.Placement!.OffloadToCpu);
+    }
+
+    [Fact]
+    public void Wan22FiveBDoesNotFitA2GbBudgetOrASmallSystemMemory()
+    {
+        var tiny = GenerationPlanner.Plan(Wan22(3_433_116_000), Budget(16, 2.0), "auto", gpuBuild: true, 832 * 480);
+        Assert.False(tiny.Fits);
+        var noRam = GenerationPlanner.Plan(Wan22(3_433_116_000), Budget(6, 5.0), "auto", gpuBuild: true, 832 * 480, minVramBytes: 6 * GiB);
+        Assert.False(noRam.Fits);
+    }
+
     [Fact]
     public void ASmallPictureModelRunsWhollyOnTheCard()
     {
