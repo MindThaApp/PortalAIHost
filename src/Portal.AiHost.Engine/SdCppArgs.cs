@@ -27,6 +27,10 @@ public static class SdCppFlags
     public const string Frames = "frames";
     public const string Fps = "fps";
     public const string InitImage = "init_image";
+    public const string EndImage = "end_image";
+
+    /// <summary>The reference picture of a Wan VACE model: the engine reads it from the same flag as the start picture.</summary>
+    public const string ReferenceImage = "reference_image";
     public const string Strength = "strength";
     public const string Output = "output";
     public const string Threads = "threads";
@@ -78,6 +82,8 @@ public static class SdCppFlags
         new(Frames, "--video-frames", true),
         new(Fps, "--fps", true),
         new(InitImage, "-i", true),
+        new(EndImage, "--end-img", true),
+        new(ReferenceImage, "-i", true),
         new(Strength, "--strength", true),
         new(Output, "-o", true),
         new(Threads, "-t", true),
@@ -134,6 +140,9 @@ public static class SdCppArgs
         "video" => family is GenerationFamilies.Wan,
         _ => false,
     };
+
+    /// <summary>Reference pictures the pinned engine takes for one Wan VACE run (the one <c>-i</c> picture).</summary>
+    public const int MaxReferenceImages = 1;
 
     /// <summary>File extension of the output of a kind (sd.cpp writes an MJPEG .avi for video).</summary>
     public static string OutputExtension(string kind) => kind == "video" ? ".avi" : ".png";
@@ -208,6 +217,47 @@ public static class SdCppArgs
         {
             args.AddRange([SdCppFlags.Of(SdCppFlags.Frames), I(Math.Max(1, launch.Frames))]);
             args.AddRange([SdCppFlags.Of(SdCppFlags.Fps), I(Math.Max(1, launch.Fps))]);
+        }
+
+        if (!video && (launch.EndImagePath is not null || launch.ReferenceImagePaths.Count > 0))
+        {
+            throw new ArgumentException("End and reference pictures are for video jobs.", nameof(launch));
+        }
+
+        if (launch.ReferenceImagePaths.Count > 0)
+        {
+            // Wan VACE: the one picture given to -i is the subject to keep, not the first frame.
+            if (launch.ReferenceImagePaths.Count > MaxReferenceImages)
+            {
+                throw new ArgumentException($"The engine takes at most {MaxReferenceImages} reference picture(s).", nameof(launch));
+            }
+
+            if (launch.InitImagePath is not null || launch.EndImagePath is not null)
+            {
+                throw new ArgumentException("A reference picture cannot be combined with a start or end picture.", nameof(launch));
+            }
+
+            if (!Path.IsPathFullyQualified(launch.ReferenceImagePaths[0]))
+            {
+                throw new ArgumentException("The reference picture path must be a full path.", nameof(launch));
+            }
+
+            args.AddRange([SdCppFlags.Of(SdCppFlags.ReferenceImage), launch.ReferenceImagePaths[0]]);
+        }
+
+        if (launch.EndImagePath is { } end)
+        {
+            if (launch.InitImagePath is null)
+            {
+                throw new ArgumentException("An end picture needs a start picture.", nameof(launch));
+            }
+
+            if (!Path.IsPathFullyQualified(end))
+            {
+                throw new ArgumentException("The end picture path must be a full path.", nameof(launch));
+            }
+
+            args.AddRange([SdCppFlags.Of(SdCppFlags.EndImage), end]);
         }
 
         if (launch.InitImagePath is { } init)
@@ -293,7 +343,8 @@ public static class SdCppArgs
             args.AddRange([SdCppFlags.Of(SdCppFlags.Preview), SdCppFlags.Of(SdCppFlags.PreviewMethod), SdCppFlags.Of(SdCppFlags.PreviewPath), preview]);
         }
 
-        var protectedFlags = new[] { SdCppFlags.Of(SdCppFlags.Output), SdCppFlags.Of(SdCppFlags.Mode), SdCppFlags.Of(SdCppFlags.Backend), SdCppFlags.Of(SdCppFlags.MaxVram), SdCppFlags.Of(SdCppFlags.AutoFit) }
+        var protectedFlags = new[] { SdCppFlags.Of(SdCppFlags.Output), SdCppFlags.Of(SdCppFlags.Mode), SdCppFlags.Of(SdCppFlags.Backend), SdCppFlags.Of(SdCppFlags.MaxVram), SdCppFlags.Of(SdCppFlags.AutoFit),
+            SdCppFlags.Of(SdCppFlags.InitImage), SdCppFlags.Of(SdCppFlags.EndImage) }
             .Concat(SdCppFlags.Table.Where(e => e.Option.StartsWith(SdCppFlags.FilePrefix, StringComparison.Ordinal)).Select(e => e.Flag))
             .ToHashSet(StringComparer.Ordinal);
         foreach (var extra in options.ExtraArgs)

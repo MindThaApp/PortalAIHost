@@ -250,9 +250,9 @@ public sealed partial class GenerationService
     /// Turns a clip reference into the file of one of the caller's finished video jobs (or joins). Only a job id is
     /// accepted: a file name, a path, a drive, a folder or the id of another app is refused and nothing is read.
     /// </summary>
-    internal string ResolveClip((string AppId, string DeviceId) owner, string reference, int index)
+    internal string ResolveClip((string AppId, string DeviceId) owner, string reference, int index, string? paramName = null)
     {
-        var param = $"clips[{index.ToString(CultureInfo.InvariantCulture)}]";
+        var param = paramName ?? $"clips[{index.ToString(CultureInfo.InvariantCulture)}]";
         var text = reference?.Trim() ?? "";
         if (UploadService.IsUploadId(text))
         {

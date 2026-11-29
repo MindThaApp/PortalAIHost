@@ -96,7 +96,7 @@ public sealed partial class GenerationService : IAsyncDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private int _disposed;
 
-    private int _availableBits; // 1: image, 2: video, 4: engine installed
+    private int _availableBits; // 1: image, 2: video, 4: engine installed, 8: i2v, 16: flf2v, 32: reference (of an installed video model)
     private long _availableAt = long.MinValue;
     private int _refreshing;
 
@@ -125,6 +125,7 @@ public sealed partial class GenerationService : IAsyncDisposable
 
         var bits = Volatile.Read(ref _availableBits);
         var (image, video, engine) = ((bits & 1) != 0, (bits & 2) != 0, (bits & 4) != 0);
+        var videoFeatures = video ? FeaturesFromBits(bits >> 3, MediaAvailable) : null;
         var states = _jobs.Values.Select(j => j.SnapshotState()).ToList();
         var running = states.Count(s => s == GenerationJobStates.Running);
         string Detail(bool ready) => !engine ? GenerationDetailStates.NoEngine
@@ -136,6 +137,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             Video = video,
             VideoContainers = VideoContainersNow(video),
             VideoJoins = MediaAvailable,
+            VideoFeatures = videoFeatures,
             MediaEncoders = MediaAvailable,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
@@ -156,8 +158,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         {
             var present = _o.Engine.Check().Present;
             var image = present && await HasModelAsync(ModelKinds.Image).ConfigureAwait(false);
-            var video = present && await HasModelAsync(ModelKinds.Video).ConfigureAwait(false);
-            var next = (image ? 1 : 0) | (video ? 2 : 0) | (present ? 4 : 0);
+            var videoBits = present ? await VideoFeatureBitsAsync().ConfigureAwait(false) : -1;
+            var video = videoBits >= 0;
+            var next = (image ? 1 : 0) | (video ? 2 : 0) | (present ? 4 : 0) | (video ? videoBits << 3 : 0);
             if (Interlocked.Exchange(ref _availableBits, next) != next)
             {
                 _o.Runtime.NoteGenerationChanged();
@@ -174,6 +177,66 @@ public sealed partial class GenerationService : IAsyncDisposable
             Volatile.Write(ref _refreshing, 0);
         }
     }
+
+    /// <summary>The union of the features of the installed, runnable video models (bit 0 i2v, 1 flf2v, 2 reference), or -1 when there is none.</summary>
+    private async Task<int> VideoFeatureBitsAsync()
+    {
+        var bits = -1;
+        foreach (var m in await _o.Models.ListAsync(ModelKinds.Video, _lifetime.Token).ConfigureAwait(false))
+        {
+            if (GenerationFamilies.Normalize(m.Entry?.Family ?? m.Family, m.Id + " " + m.DisplayName) is { } f &&
+                _o.Engine.SupportsFamily(f, ModelKinds.Video))
+            {
+                var caps = VideoCapsOf(m);
+                bits = Math.Max(bits, 0) | (caps.I2v ? 1 : 0) | (caps.Flf2v ? 2 : 0) | (caps.References > 0 ? 4 : 0);
+            }
+        }
+
+        return bits;
+    }
+
+    /// <summary>What a video model can do with input pictures, from its catalogue entry.</summary>
+    internal readonly record struct VideoCaps(bool I2v, bool Flf2v, int References);
+
+    internal static VideoCaps VideoCapsOf(GenerationModel model)
+    {
+        var g = model.Entry?.Generation;
+        var refs = Math.Max(0, g?.ReferenceImages ?? 0);
+        var flf2v = g?.FirstLastFrame == true;
+        // An old entry without the flags that ships an image encoder (Wan 2.1 image to video) starts from a picture.
+        var i2v = g?.ImageToVideo == true || (!flf2v && refs == 0 && model.Components.Any(c => c.Role == GenerationFileRoles.ClipVision));
+        return new VideoCaps(i2v, flf2v, refs);
+    }
+
+    /// <summary>The <see cref="VideoFeatureNames"/> ids of a set of capabilities; extend needs image to video and ffmpeg.</summary>
+    internal static List<string> FeaturesOf(VideoCaps caps, bool ffmpeg)
+    {
+        var list = new List<string>(4);
+        if (caps.I2v)
+        {
+            list.Add(VideoFeatureNames.ImageToVideo);
+        }
+
+        if (caps.Flf2v)
+        {
+            list.Add(VideoFeatureNames.FirstLastFrame);
+        }
+
+        if (caps.I2v && ffmpeg)
+        {
+            list.Add(VideoFeatureNames.Extend);
+        }
+
+        if (caps.References > 0)
+        {
+            list.Add(VideoFeatureNames.Reference);
+        }
+
+        return list;
+    }
+
+    private static List<string> FeaturesFromBits(int bits, bool ffmpeg) =>
+        FeaturesOf(new VideoCaps((bits & 1) != 0, (bits & 2) != 0, (bits & 4) != 0 ? 1 : 0), ffmpeg);
 
     private async Task<bool> HasModelAsync(string kind)
     {
@@ -307,13 +370,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                 retryAfterMs: 10_000);
         }
 
+        var inputs = await ResolveInputsAsync(owner, request, model, video, ct).ConfigureAwait(false);
         var settings = Resolve(request, model, family, video) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
-        var initBytes = DecodeInitImage(request.InitImage, out var initExt);
-        if (initBytes is not null && video && !(model.Entry?.Generation?.ImageToVideo == true ||
-            model.Components.Any(c => c.Role == GenerationFileRoles.ClipVision)))
-        {
-            throw new ApiException(ErrorCodes.UnsupportedParameter, "This model cannot start a clip from a picture.", "init_image");
-        }
 
         // Refuse at once when the run cannot fit even with no other image or video job running.
         var needs = Needs(model, family, video, settings);
@@ -330,9 +388,14 @@ public sealed partial class GenerationService : IAsyncDisposable
         var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now);
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
-        if (initBytes is not null)
+        try
         {
-            job.InitPath = _o.Output.WriteInitImage(work, initBytes, initExt!);
+            WriteInputs(job, inputs);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Guard(() => _o.Output.CleanWorkFolder(work));
+            throw new ApiException(ErrorCodes.InternalError, "The input pictures could not be stored on this PC.");
         }
 
         _jobs[job.Id] = job;
@@ -384,6 +447,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                 FitsThisPc = fits,
                 Runnable = runnable,
                 Default = list.Data.Count == 0,
+                Features = video && runnable ? FeaturesOf(VideoCapsOf(m), MediaAvailable) : video ? [] : null,
+                MaxReferenceImages = video ? VideoCapsOf(m).References : null,
             });
         }
 
@@ -460,6 +525,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw Bad("fps", $"fps must be 1-{GenerationLimits.MaxFps}.");
         }
 
+        ValidateDirectorInputs(r, video);
         if (r.Strength is { } strength && (video || r.InitImage is null || strength < 0 || strength > 1 || double.IsNaN(strength)))
         {
             throw Bad("strength", "strength (0-1) is for image jobs with an init_image.");
@@ -512,42 +578,6 @@ public sealed partial class GenerationService : IAsyncDisposable
         var compute = g?.ComputeBytes ?? (model.Entry?.Memory.ComputeOverheadBytes is > 0 ? model.Entry.Memory.ComputeOverheadBytes : null);
         var defaultPixels = (long)(g?.DefaultWidth ?? s.Width) * (g?.DefaultHeight ?? s.Height);
         return GenerationPlanner.Estimate(model.Components, family, video, s.Width, s.Height, s.Frames, compute, defaultPixels);
-    }
-
-    private static byte[]? DecodeInitImage(string? text, out string? extension)
-    {
-        extension = null;
-        if (text is null)
-        {
-            return null;
-        }
-
-        var comma = text.StartsWith("data:", StringComparison.Ordinal) ? text.IndexOf(',', StringComparison.Ordinal) : -1;
-        var b64 = comma >= 0 ? text[(comma + 1)..] : text;
-        byte[] bytes;
-        try
-        {
-            bytes = Convert.FromBase64String(b64);
-        }
-        catch (FormatException)
-        {
-            throw new ApiException(ErrorCodes.InvalidRequest, "init_image must be base64 PNG or JPEG.", "init_image");
-        }
-
-        if (bytes.Length > 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
-        {
-            extension = ".png";
-        }
-        else if (bytes.Length > 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
-        {
-            extension = ".jpg";
-        }
-        else
-        {
-            throw new ApiException(ErrorCodes.InvalidRequest, "init_image must be a PNG or JPEG picture.", "init_image");
-        }
-
-        return bytes;
     }
 
     private static string NewJobId() => "gen_" + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
@@ -648,6 +678,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                 Frames = s.Frames,
                 Fps = s.Fps,
                 InitImagePath = job.InitPath,
+                EndImagePath = job.EndPath,
+                ReferenceImagePaths = job.ReferencePaths,
                 Strength = s.Strength,
                 OutputPath = partial,
                 PreviewPath = GenerationOutputFolder.PreviewPath(job.WorkDir!),
@@ -667,7 +699,9 @@ public sealed partial class GenerationService : IAsyncDisposable
 
             // From here the output is complete: a crash before the move leaves it to the start sweep to publish.
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
-            partial = await ConvertIfAskedAsync(job, partial, ct).ConfigureAwait(false);
+            partial = job.ExtendClipPath is not null && job.JoinPrevious
+                ? await JoinExtendedAsync(job, partial, ct).ConfigureAwait(false)
+                : await ConvertIfAskedAsync(job, partial, ct).ConfigureAwait(false);
             var final = _o.Output.Publish(partial, job.Kind, job.Id, job.CreatedAt);
             partial = null;
             publish = () => job.Update(j =>
@@ -931,6 +965,16 @@ public sealed partial class GenerationService : IAsyncDisposable
         public Task? Task { get; set; }
         public string? WorkDir { get; set; }
         public string? InitPath { get; set; }
+        public string? EndPath { get; set; }
+        public List<string> ReferencePaths { get; } = [];
+
+        /// <summary>extend_from: the id given, and the file of that clip (read only; the new part is joined after it).</summary>
+        public string? ExtendFromId { get; set; }
+        public string? ExtendClipPath { get; set; }
+        public bool JoinPrevious { get; set; }
+
+        /// <summary>Guarded by the lock: true once the result is the old clip plus the new part.</summary>
+        public bool Joined { get; set; }
 
         // Guarded by _lock.
         public string State { get; set; } = GenerationJobStates.Queued;
@@ -988,6 +1032,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                     Id = Id,
                     Kind = Kind,
                     Model = Model.Id,
+                    ExtendFrom = ExtendFromId,
                     State = State,
                     Stage = State == GenerationJobStates.Running ? Stage : null,
                     Progress = Math.Round(Fraction, 4),
@@ -1012,6 +1057,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                         Height = Settings.Height,
                         Frames = Kind == ModelKinds.Video ? Settings.Frames : null,
                         Seed = Settings.Seed,
+                        Joined = ExtendClipPath is not null && JoinPrevious ? Joined : null,
                     } : null,
                     Error = Error,
                 };
