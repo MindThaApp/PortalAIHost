@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Descargas de motores</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Motores adicionales que hacen tu IA más rápida o más capaz. Descarga los que quieras; cada uno se comprueba antes de usarse y nunca reemplaza un archivo que ya tengas.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Descargar</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Tarjeta NVIDIA encontrada</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Tu tarjeta gráfica NVIDIA puede usar un motor más rápido. Consíguelo para respuestas e imágenes más ágiles.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Motor de chat</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Motor de imágenes</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime de NVIDIA</value></data>

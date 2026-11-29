@@ -989,6 +989,9 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Unduhan mesin</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Mesin tambahan yang membuat AI Anda lebih cepat atau lebih mampu. Unduh yang Anda mau; tiap mesin diperiksa sebelum dipakai dan tidak pernah menimpa berkas yang sudah ada.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Unduh</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Kartu NVIDIA ditemukan</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Kartu grafis NVIDIA Anda bisa menjalankan mesin yang lebih cepat. Ambil untuk jawaban dan gambar yang lebih cepat.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Mesin obrolan</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Mesin gambar</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime NVIDIA</value></data>

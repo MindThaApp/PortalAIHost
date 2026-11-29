@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>引擎下載</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>讓你的 AI 更快或更強的額外引擎。依需求下載；每個引擎在使用前都會經過驗證，也不會取代你已有的檔案。</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>下載</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>發現 NVIDIA 顯示卡</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>你的 NVIDIA 顯示卡可以執行更快的引擎。下載後回答和圖片都會更快。</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>查看</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>聊天引擎</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>影像引擎</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA 執行階段</value></data>

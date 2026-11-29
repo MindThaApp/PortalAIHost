@@ -14,7 +14,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 4 | Candidate backend selector, per-flavour bad marks | built | `98956c5`, `Engine/Hardware/BackendSelector.cs` | - | Settings combos: check |
 | 5 | CUDA 12 pins for llama.cpp, sd.cpp, cudart | partly | `48fe713`: pins are placeholders | S per pin | Real release URLs and hashes; EULA accepted 27/11 |
 | 6 | sd.cpp CUDA flavour, retry on Vulkan | partly | selector covers it; no real CUDA build pinned | M | 5 |
-| 7 | Re-probe on fingerprint change, "NVIDIA card found" InfoBar, Engine downloads list | partly | Engine downloads card in Settings (list, Download, progress); re-probe on fingerprint change and the "NVIDIA card found" InfoBar are not done | M | 3, 4 |
+| 7 | Re-probe on fingerprint change, "NVIDIA card found" InfoBar, Engine downloads list | done | Engine downloads card in Settings; `EngineCenter.RefreshHardwareAsync` re-probes on each list (30 s throttle) and starts afresh when the fingerprint changes; Settings InfoBar suggests the CUDA engine once per fingerprint (`EngineTipStore`) | - | 3, 4 |
 | 8 | Encoder probe, `/host/media/encoders`, `encode` object | built | `87c4b10`, merge `d9e688f` | - | Media card in Settings: check |
 | 9 | Smart App Control detection, "blocked by Windows" path | done | `Engine/Hardware/SmartAppControl.cs`: registry probe, blocked-load recognition, selector skips CUDA with "Blocked by Windows"; the Settings engine list shows the "Blocked by Windows" state with its tooltip | S | 4, 7 |
 | 10 | `/host/uploads` with limits, expiry, ffprobe check | built | `1184bdc`, `5f64372` | - | - |

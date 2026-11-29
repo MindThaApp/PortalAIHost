@@ -960,6 +960,15 @@ public sealed class EngineListing
 
     /// <summary>The host's own engines folder.</summary>
     public string? Folder { get; init; }
+
+    /// <summary>Fingerprint of the hardware the list was made for; it changes with the GPU or its driver.</summary>
+    public string? Fingerprint { get; init; }
+
+    /// <summary>True when an NVIDIA card is present.</summary>
+    public bool NvidiaFound { get; init; }
+
+    /// <summary>Id of the faster NVIDIA engine that is ready to download here, or null when there is none to suggest.</summary>
+    public string? SuggestedEngine { get; init; }
 }
 
 /// <summary>Payload of engines.download.</summary>

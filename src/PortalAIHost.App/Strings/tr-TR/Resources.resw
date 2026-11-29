@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Motor indirmeleri</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Yapay zekanızı daha hızlı ve yetenekli yapan ek motorlar. İstediklerinizi indirin; her biri kullanılmadan önce denetlenir ve var olan bir dosyanın yerine asla geçmez.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>İndir</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA kartı bulundu</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>NVIDIA ekran kartınız daha hızlı bir motoru çalıştırabilir. Daha hızlı yanıtlar ve görseller için indirin.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Sohbet motoru</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Görüntü motoru</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA çalışma zamanı</value></data>

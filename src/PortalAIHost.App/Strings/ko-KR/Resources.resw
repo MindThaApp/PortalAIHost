@@ -989,6 +989,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>엔진 다운로드</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>AI를 더 빠르고 더 유능하게 만드는 추가 엔진입니다. 원하는 것을 다운로드하세요. 각 엔진은 사용 전에 검사되며 이미 있는 파일을 덮어쓰지 않습니다.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>다운로드</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA 카드를 찾았어요</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>NVIDIA 그래픽 카드에서 더 빠른 엔진을 쓸 수 있어요. 답변과 이미지가 더 빨라져요.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>보기</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>채팅 엔진</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>이미지 엔진</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA 런타임</value></data>

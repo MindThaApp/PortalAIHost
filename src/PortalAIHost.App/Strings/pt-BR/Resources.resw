@@ -986,6 +986,9 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Downloads de mecanismos</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Mecanismos extras que deixam sua IA mais rápida ou mais capaz. Baixe os que quiser; cada um é verificado antes do uso e nunca substitui um arquivo que você já tem.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Baixar</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Placa NVIDIA encontrada</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Sua placa de vídeo NVIDIA pode usar um motor mais rápido. Baixe-o para respostas e imagens mais ágeis.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Mecanismo de chat</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Mecanismo de imagens</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime da NVIDIA</value></data>
