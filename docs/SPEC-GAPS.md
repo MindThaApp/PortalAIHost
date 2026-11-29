@@ -24,7 +24,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 13 | Image upscale jobs and estimate route | partly (in flight) | upscale-jobs work, not on main | M | 10, 11, 12 |
 | 14 | Video upscale pipeline (segments, resume, audio, concat) | missing | - | L | 8, 13 |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
-| 16 | Benchmark, learned rates, `scriptsmeasure-upscale.ps1` | partly | `scripts/measure-upscale.ps1` drives the helper on a local model and picture and writes results to a new temp folder; learned rates wait on 13 | M (learned rates) | 13; owner runs the script |
+| 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | partly | `scripts/measure-upscale.ps1` drives the helper on a local model and picture and writes results to a new temp folder; learned rates wait on 13 | M (learned rates) | 13; owner runs the script |
 | 17 | Client library methods, api-v1.md upscale sections | missing | - | M | 13-16 |
 | 18 | CUDA test pass | held | - | M | NVIDIA card |
 | 19 | Best tier add-on | partly | `abff6b4`, `cd64526`, `Engine/Upscale/BestTierHardware.cs` | L | 18; 12 GB+ NVIDIA card for the live test |
