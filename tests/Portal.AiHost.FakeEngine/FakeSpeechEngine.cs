@@ -6,7 +6,7 @@ using Portal.AiHost.Core.Voice;
 namespace Portal.AiHost.FakeEngine;
 
 /// <summary>In-memory speech engine for tests: a short tone per chunk, optional gate to hold a chunk, no process.</summary>
-public sealed class FakeSpeechEngine : ISpeechEngine
+public sealed class FakeSpeechEngine : ISpeechEngine, ISpeechRecognizer
 {
     public VoiceAvailability Availability { get; set; } = new(
         Cloning: true,
@@ -21,6 +21,20 @@ public sealed class FakeSpeechEngine : ISpeechEngine
 
     /// <summary>Raised when a chunk starts, before the gate.</summary>
     public SemaphoreSlim Started { get; } = new(0);
+
+    public bool CanTranscribe { get; set; } = true;
+
+    /// <summary>What the next recording is read as.</summary>
+    public string Heard { get; set; } = "hello from the fake";
+
+    /// <summary>Every recording the engine was asked to read: its length in samples at 16 kHz and the language.</summary>
+    public ConcurrentQueue<(int Samples, string? Language)> Recordings { get; } = new();
+
+    public Task<string> TranscribeAsync(PcmAudio audio16k, string? language, CancellationToken ct)
+    {
+        Recordings.Enqueue((audio16k.Samples.Length, language));
+        return Task.FromResult(audio16k.SampleRate == 16000 ? Heard : "wrong rate");
+    }
 
     public async Task<PcmAudio> SynthesizeAsync(SpeechChunkRequest request, CancellationToken ct)
     {

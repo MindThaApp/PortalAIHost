@@ -103,6 +103,89 @@ public sealed class VoiceApiTests : IAsyncLifetime
         throw new TimeoutException();
     }
 
+    private async Task<(HttpStatusCode Status, JsonElement Body)> PostAudioAsync(HttpContent content)
+    {
+        using var req = _host.Authed(HttpMethod.Post, Routes.AudioTranscriptions, _token, null);
+        req.Content = content;
+        using var resp = await _host.Http.SendAsync(req);
+        var text = await resp.Content.ReadAsStringAsync();
+        return (resp.StatusCode, text.Length == 0 ? default : JsonDocument.Parse(text).RootElement.Clone());
+    }
+
+    [Fact]
+    public async Task TranscriptionAcceptsJsonAndResamplesTo16k()
+    {
+        var json = $"{{ \"audio_base64\": \"{Convert.ToBase64String(Tone(2))}\", \"language\": \"EN\" }}";
+        var (status, body) = await SendAsync(HttpMethod.Post, Routes.AudioTranscriptions, json);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("hello from the fake", body.GetProperty("text").GetString());
+        Assert.Equal(2.0, body.GetProperty("duration_seconds").GetDouble(), 1);
+        var (samples, language) = Assert.Single(_engine.Recordings);
+        Assert.Equal(32000, samples);
+        Assert.Equal("en", language);
+    }
+
+    [Fact]
+    public async Task TranscriptionAcceptsABareWavBody()
+    {
+        var bytes = new ByteArrayContent(Tone(1));
+        bytes.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("audio/wav");
+        var (status, body) = await PostAudioAsync(bytes);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("hello from the fake", body.GetProperty("text").GetString());
+    }
+
+    [Fact]
+    public async Task TranscriptionAcceptsAnOpenAiStyleForm()
+    {
+        using var form = new MultipartFormDataContent();
+        var file = new ByteArrayContent(Tone(1));
+        file.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("audio/wav");
+        form.Add(file, "file", "speech.wav");
+        form.Add(new StringContent("whisper-1"), "model");
+        form.Add(new StringContent("en"), "language");
+        var (status, body) = await PostAudioAsync(form);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("hello from the fake", body.GetProperty("text").GetString());
+        Assert.Equal("en", Assert.Single(_engine.Recordings).Language);
+    }
+
+    [Fact]
+    public async Task TranscriptionRefusesNonAudioAndMissingModel()
+    {
+        var notAudio = $"{{ \"audio_base64\": \"{Convert.ToBase64String("hello, not audio"u8.ToArray())}\" }}";
+        var (bad, badBody) = await SendAsync(HttpMethod.Post, Routes.AudioTranscriptions, notAudio);
+        Assert.Equal(HttpStatusCode.BadRequest, bad);
+        Assert.Equal("unsupported_audio", badBody.GetProperty("error").GetProperty("code").GetString());
+
+        var (empty, _) = await SendAsync(HttpMethod.Post, Routes.AudioTranscriptions, "{}");
+        Assert.Equal(HttpStatusCode.BadRequest, empty);
+
+        _engine.CanTranscribe = false;
+        var json = $"{{ \"audio_base64\": \"{Convert.ToBase64String(Tone(1))}\" }}";
+        var (none, noneBody) = await SendAsync(HttpMethod.Post, Routes.AudioTranscriptions, json);
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, none);
+        Assert.Equal("no_model", noneBody.GetProperty("error").GetProperty("code").GetString());
+    }
+
+    [Fact]
+    public async Task TranscriptionNeedsAToken()
+    {
+        using var req = new HttpRequestMessage(HttpMethod.Post, Routes.AudioTranscriptions) { Content = TestHost.Json("{}") };
+        using var resp = await _host.Http.SendAsync(req);
+        Assert.Equal(HttpStatusCode.Unauthorized, resp.StatusCode);
+    }
+
+    [Fact]
+    public void CapabilitiesSayWhetherTranscriptionWorks()
+    {
+        var voice = new VoiceService(new VoiceServiceOptions { VoicesDirectory = VoicesDir + "2", OutputDirectory = OutDir + "2" }, _engine);
+        Assert.True(voice.Capabilities().Transcription);
+        _engine.CanTranscribe = false;
+        Assert.False(voice.Capabilities().Transcription);
+        Assert.Equal(VoiceService.MaxTranscribeSeconds, voice.Capabilities().MaxTranscribeSeconds);
+    }
+
     [Fact]
     public async Task RoutesNeedAToken()
     {

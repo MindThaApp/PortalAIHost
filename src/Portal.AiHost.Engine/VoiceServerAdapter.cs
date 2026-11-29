@@ -97,13 +97,16 @@ public sealed class VoiceEngineOptions
 
     public const string CloningFolder = "cloning";
     public const string FixedFolder = "fixed";
+
+    /// <summary>Speech to text model (Whisper base.en through sherpa-onnx).</summary>
+    public const string SttFolder = "stt";
 }
 
 /// <summary>
 /// The real <see cref="ISpeechEngine"/>: starts the supervised voice helper when the first chunk arrives and sends it one
 /// text chunk at a time. The supervisor restarts it after a crash and unloads it when idle; the next chunk starts it again.
 /// </summary>
-public sealed class VoiceEngineClient : ISpeechEngine
+public sealed class VoiceEngineClient : ISpeechEngine, ISpeechRecognizer
 {
     private readonly EngineSupervisor _supervisor;
     private readonly VoiceEngineOptions _options;
@@ -129,6 +132,33 @@ public sealed class VoiceEngineClient : ISpeechEngine
             return cloning || fixedVoices
                 ? new VoiceAvailability(cloning, fixedVoices, fixedVoices ? _options.BuiltInVoices : [])
                 : VoiceAvailability.None;
+        }
+    }
+
+    public bool CanTranscribe =>
+        File.Exists(_options.ExePath) && Directory.Exists(Path.Combine(_options.ModelRoot, VoiceEngineOptions.SttFolder));
+
+    public async Task<string> TranscribeAsync(PcmAudio audio16k, string? language, CancellationToken ct)
+    {
+        await EnsureStartedAsync(ct).ConfigureAwait(false);
+        using var content = new ByteArrayContent(WavAudio.WritePcm16(audio16k));
+        content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("audio/wav");
+        var path = language is null ? "/v1/transcribe" : "/v1/transcribe?language=" + Uri.EscapeDataString(language);
+        using var result = await _supervisor.ForwardAsync(HttpMethod.Post, path, content, ct).ConfigureAwait(false);
+        if (!result.Response.IsSuccessStatusCode)
+        {
+            throw new EngineException(ErrorCodes.EngineError, "The voice engine could not read the recording.");
+        }
+
+        var bytes = await result.Response.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false);
+        try
+        {
+            using var doc = JsonDocument.Parse(bytes);
+            return doc.RootElement.TryGetProperty("text", out var t) ? t.GetString() ?? "" : "";
+        }
+        catch (JsonException)
+        {
+            throw new EngineException(ErrorCodes.EngineError, "The voice engine sent an answer the host could not read.");
         }
     }
 

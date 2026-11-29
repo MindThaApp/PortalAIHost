@@ -12,7 +12,8 @@ catch (ArgumentException e)
 }
 
 using var synth = SherpaSynthesizer.FromModelRoot(options.ModelDir, options.Threads);
-using var server = new VoiceHttpServer(options.Port, options.ApiKey, synth, Console.Out);
+using var transcriber = new SherpaTranscriber(options.ModelDir, options.Threads);
+using var server = new VoiceHttpServer(options.Port, options.ApiKey, synth, Console.Out, transcriber);
 using var done = new ManualResetEventSlim();
 Console.CancelKeyPress += (_, e) =>
 {

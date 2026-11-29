@@ -14,6 +14,7 @@ public sealed class VoiceHttpServer : IDisposable
     private readonly HttpListener _listener = new();
     private readonly string _apiKey;
     private readonly ISpeechSynthesizer _synth;
+    private readonly ITranscriber? _transcriber;
     private readonly SemaphoreSlim _one = new(1, 1);
     private readonly CancellationTokenSource _stop = new();
     private readonly TextWriter _log;
@@ -22,10 +23,11 @@ public sealed class VoiceHttpServer : IDisposable
     private static readonly TimeSpan BodyTimeout = TimeSpan.FromSeconds(10);
     private Task? _loop;
 
-    public VoiceHttpServer(int port, string apiKey, ISpeechSynthesizer synth, TextWriter log)
+    public VoiceHttpServer(int port, string apiKey, ISpeechSynthesizer synth, TextWriter log, ITranscriber? transcriber = null)
     {
         _apiKey = apiKey;
         _synth = synth;
+        _transcriber = transcriber;
         _log = log;
         _listener.Prefixes.Add($"http://127.0.0.1:{port}/");
     }
@@ -94,6 +96,10 @@ public sealed class VoiceHttpServer : IDisposable
             else if (ctx.Request.HttpMethod == "POST" && path == "/v1/speech")
             {
                 await SpeechAsync(ctx).ConfigureAwait(false);
+            }
+            else if (ctx.Request.HttpMethod == "POST" && path == "/v1/transcribe")
+            {
+                await TranscribeAsync(ctx).ConfigureAwait(false);
             }
             else
             {
@@ -203,6 +209,68 @@ public sealed class VoiceHttpServer : IDisposable
         ctx.Response.Close();
     }
 
+    private async Task TranscribeAsync(HttpListenerContext ctx)
+    {
+        if (_transcriber is not { Available: true })
+        {
+            await JsonAsync(ctx, 503, "speech to text is not installed").ConfigureAwait(false);
+            return;
+        }
+
+        float[] samples;
+        try
+        {
+            var wav = await ReadBodyAsync(ctx.Request, _stop.Token, TranscribeBody.MaxBodyBytes).ConfigureAwait(false);
+            samples = TranscribeBody.ToSamples(wav);
+        }
+        catch (FormatException e)
+        {
+            await JsonAsync(ctx, 400, e.Message).ConfigureAwait(false);
+            return;
+        }
+        catch (OperationCanceledException)
+        {
+            await JsonAsync(ctx, 408, "request body timed out").ConfigureAwait(false);
+            return;
+        }
+
+        try
+        {
+            if (!await _one.WaitAsync(QueueTimeout, _stop.Token).ConfigureAwait(false))
+            {
+                await JsonAsync(ctx, 503, "busy").ConfigureAwait(false);
+                return;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            await JsonAsync(ctx, 503, "shutting down").ConfigureAwait(false);
+            return;
+        }
+
+        string text;
+        try
+        {
+            text = await Task.Run(() => _transcriber.Transcribe(samples, SherpaTranscriber.SampleRate, ctx.Request.QueryString["language"])).ConfigureAwait(false);
+        }
+        catch (SpeechException e)
+        {
+            await JsonAsync(ctx, e.Status, e.Message).ConfigureAwait(false);
+            return;
+        }
+        finally
+        {
+            _one.Release();
+        }
+
+        var body = TranscribeBody.ResultJson(text);
+        ctx.Response.StatusCode = 200;
+        ctx.Response.ContentType = "application/json";
+        ctx.Response.ContentLength64 = body.Length;
+        await ctx.Response.OutputStream.WriteAsync(body).ConfigureAwait(false);
+        ctx.Response.Close();
+    }
+
     private bool Authorised(HttpListenerRequest r)
     {
         var h = r.Headers["Authorization"];
@@ -214,7 +282,7 @@ public sealed class VoiceHttpServer : IDisposable
         return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(h[7..]), Encoding.UTF8.GetBytes(_apiKey));
     }
 
-    private static async Task<byte[]> ReadBodyAsync(HttpListenerRequest r, CancellationToken stop)
+    private static async Task<byte[]> ReadBodyAsync(HttpListenerRequest r, CancellationToken stop, int maxBytes = SpeechRequest.MaxBodyBytes)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
         timeout.CancelAfter(BodyTimeout);
@@ -225,7 +293,7 @@ public sealed class VoiceHttpServer : IDisposable
         while ((n = await r.InputStream.ReadAsync(buf, ct).ConfigureAwait(false)) > 0)
         {
             ms.Write(buf, 0, n);
-            if (ms.Length > SpeechRequest.MaxBodyBytes)
+            if (ms.Length > maxBytes)
             {
                 throw new FormatException("The request body is too large.");
             }

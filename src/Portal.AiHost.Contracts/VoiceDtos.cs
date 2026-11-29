@@ -46,6 +46,12 @@ public sealed class VoiceCapabilities
     /// <summary>Set when Speech is false: see <see cref="UnavailableReasons"/>.</summary>
     public string? Reason { get; init; }
 
+    /// <summary>Speech to text is available (the listening model is installed and the engine is present). Absent on older hosts.</summary>
+    public bool? Transcription { get; init; }
+
+    /// <summary>The longest recording the host accepts for transcription, in seconds.</summary>
+    public int? MaxTranscribeSeconds { get; init; }
+
     /// <summary>Sample formats a voice can be created from (wav, and mp3 when the host can decode it).</summary>
     public List<string>? SampleFormats { get; init; }
 
@@ -174,4 +180,29 @@ public sealed class SpeechJobInfo
 
     public SpeechJobResult? Result { get; set; }
     public SpeechJobError? Error { get; set; }
+}
+
+/// <summary>
+/// POST /v1/audio/transcriptions as JSON. The route also takes the recording as the raw body (Content-Type audio/wav) and
+/// as the "file" part of an OpenAI-style multipart form.
+/// </summary>
+public sealed class TranscriptionRequest
+{
+    /// <summary>The recording (WAV, or MP3 when the host can decode it), base64 encoded.</summary>
+    public string AudioBase64 { get; set; } = "";
+
+    /// <summary>"wav" or "mp3". Optional: the host looks at the file itself.</summary>
+    public string? Format { get; set; }
+
+    /// <summary>Language code such as "en". Optional; the listening model decides when it is left out.</summary>
+    public string? Language { get; set; }
+}
+
+/// <summary>The answer of POST /v1/audio/transcriptions (OpenAI-compatible: "text").</summary>
+public sealed class TranscriptionResponse
+{
+    public string Text { get; set; } = "";
+
+    /// <summary>Length of the recording that was read, in seconds.</summary>
+    public double? DurationSeconds { get; set; }
 }
