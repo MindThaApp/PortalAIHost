@@ -259,6 +259,9 @@ public static class EndpointNames
     /// <summary>Listed while an upscale model and the helper are installed (POST /host/image/upscales).</summary>
     public const string ImageUpscales = "image.upscales";
 
+    /// <summary>Listed while ffmpeg, the upscale helper and an upscale model are installed (POST /host/video/upscales).</summary>
+    public const string VideoUpscales = "video.upscales";
+
     /// <summary>Listed while ffmpeg is installed (GET /host/media/encoders and the <c>encode</c> object).</summary>
     public const string MediaEncoders = "media.encoders";
     /// <summary>Listed while uploads work (POST /host/uploads; this PC's own apps only in v1).</summary>
@@ -301,6 +304,8 @@ public static class Routes
     public const string VideoJoins = "/host/video/joins";
 
     public const string ImageUpscales = "/host/image/upscales";
+
+    public const string VideoUpscales = "/host/video/upscales";
 
     /// <summary>GET: the encoders that passed the test encode on this PC.</summary>
     public const string MediaEncoders = "/host/media/encoders";

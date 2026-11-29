@@ -118,6 +118,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(GenerationModelList))]
 [JsonSerializable(typeof(VideoJoinRequest))]
 [JsonSerializable(typeof(UpscaleRequest))]
+[JsonSerializable(typeof(VideoUpscaleRequest))]
 [JsonSerializable(typeof(UpscaleEstimate))]
 [JsonSerializable(typeof(MediaEncoderList))]
 [JsonSerializable(typeof(UploadInfo))]

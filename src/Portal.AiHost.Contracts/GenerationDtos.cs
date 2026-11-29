@@ -12,6 +12,9 @@ public static class GenerationJobStates
     public const string Failed = "failed";
     public const string Cancelled = "cancelled";
 
+    /// <summary>A video upscale that stopped with its work kept; POST .../resume continues it. Not final.</summary>
+    public const string Paused = "paused";
+
     /// <summary>True for a state that never changes again.</summary>
     public static bool IsFinal(string state) => state is Succeeded or Failed or Cancelled;
 }
@@ -156,6 +159,15 @@ public sealed class GenerationJob
 
     /// <summary>While queued: 1 is next.</summary>
     public int? QueuePosition { get; init; }
+
+    /// <summary>Video upscale, state <c>paused</c>: why it stopped (a short stable word such as engine_error).</summary>
+    public string? PausedReason { get; init; }
+
+    /// <summary>Video upscale: frames and segments finished and in all (zero until the clip has been probed).</summary>
+    public long? FramesDone { get; init; }
+    public long? FramesTotal { get; init; }
+    public int? SegmentsDone { get; init; }
+    public int? SegmentsTotal { get; init; }
 
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset? StartedAt { get; init; }

@@ -49,6 +49,12 @@ public static class ErrorCodes
 
     /// <summary>No installed model of the needed kind, or the named model is not installed.</summary>
     public const string ModelNotInstalled = "model_not_installed";
+
+    /// <summary>The tier needs hardware or an add-on this PC does not have.</summary>
+    public const string TierUnavailable = "tier_unavailable";
+
+    /// <summary>Resume was asked for a job that is not paused.</summary>
+    public const string NotPaused = "not_paused";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -113,6 +119,8 @@ public static class ErrorCatalog
         [ErrorCodes.InternalError] = new(500, ErrorTypes.Server, true),
         [ErrorCodes.EngineMissing] = new(503, ErrorTypes.Unavailable, false),
         [ErrorCodes.ModelNotInstalled] = new(404, ErrorTypes.NotFound, false),
+        [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

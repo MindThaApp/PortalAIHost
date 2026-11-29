@@ -8,6 +8,7 @@
       "id": "realesr-general-x4v3",
       "display_name": "Real-ESRGAN general x4 (fast)",
       "maker": "Real-ESRGAN",
+      "family": "real-esrgan",
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
@@ -17,6 +18,25 @@
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
         "commercial_ok": true
       },
+      "params_total_b": 0.0012,
+      "params_active_b": 0.0012,
+      "quant": "fp32 ONNX",
+      "hf_repo": "skillsafe-ai/realesr-general-x4v3",
+      "hf_commit": "042a40bc4c918349ad3e2e607a68ae509a4c27b5",
+      "memory": {
+        "weights_bytes": 4866428,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
       "upscale": {
         "arch": "srvgg-compact",
         "scale": 4,
@@ -40,6 +60,7 @@
       "id": "realesr-animevideov3",
       "display_name": "Real-ESRGAN anime video v3 (fast)",
       "maker": "Real-ESRGAN",
+      "family": "real-esrgan",
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
@@ -49,6 +70,25 @@
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
         "commercial_ok": true
       },
+      "params_total_b": 0.0006,
+      "params_active_b": 0.0006,
+      "quant": "fp32 ONNX",
+      "hf_repo": "skillsafe-ai/realesr-animevideov3",
+      "hf_commit": "185e9142d439d17e3fb99395600fb7d08af09de5",
+      "memory": {
+        "weights_bytes": 2492908,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
       "upscale": {
         "arch": "srvgg-compact",
         "scale": 4,
@@ -72,6 +112,7 @@
       "id": "realesrgan-x4plus",
       "display_name": "Real-ESRGAN x4 plus (balanced)",
       "maker": "Real-ESRGAN",
+      "family": "real-esrgan",
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
@@ -81,6 +122,25 @@
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
         "commercial_ok": true
       },
+      "params_total_b": 0.0168,
+      "params_active_b": 0.0168,
+      "quant": "fp32 ONNX",
+      "hf_repo": "skillsafe-ai/realesrgan-x4plus",
+      "hf_commit": "107475e49b7d46412cc966481efccc3500955801",
+      "memory": {
+        "weights_bytes": 67051650,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
       "upscale": {
         "arch": "rrdb",
         "scale": 4,
@@ -104,6 +164,7 @@
       "id": "realesrgan-x4plus-anime-6b",
       "display_name": "Real-ESRGAN x4 plus anime 6B (balanced)",
       "maker": "Real-ESRGAN",
+      "family": "real-esrgan",
       "engine": "portal-upscale",
       "kind": "upscale",
       "category": "image",
@@ -113,6 +174,25 @@
         "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
         "commercial_ok": true
       },
+      "params_total_b": 0.0045,
+      "params_active_b": 0.0045,
+      "quant": "fp32 ONNX",
+      "hf_repo": "skillsafe-ai/realesrgan-x4plus-anime-6b",
+      "hf_commit": "c001be50fae1c7a2bae8b2b4dec5e6fcbdbcca96",
+      "memory": {
+        "weights_bytes": 17939975,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
       "upscale": {
         "arch": "rrdb",
         "scale": 4,
