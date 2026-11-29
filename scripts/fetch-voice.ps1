@@ -28,6 +28,8 @@ $engineRoot = Join-Path $repoRoot 'engine'
 $voiceRoot = Join-Path $engineRoot 'voice'
 $lock = Get-Content -Raw (Join-Path $engineRoot 'voice.lock.json') | ConvertFrom-Json
 $marker = '.engine-fetch'
+# -Models alone fetches the models only; the helper is fetched by default or when -Helper is given.
+if ($Models -and -not $PSBoundParameters.ContainsKey('Helper')) { $Helper = $false }
 
 function Test-Pinned($asset, $sha, $size) {
     return ("$asset$sha" -notmatch 'PLACEHOLDER') -and ("$sha" -match '^[0-9a-fA-F]{64}$') -and ([long]$size -gt 0)
@@ -49,16 +51,15 @@ if ($Helper) {
 }
 if ($Models) {
     if ([string]::IsNullOrWhiteSpace($ModelRoot)) { throw "-ModelRoot is required with -Models." }
-    foreach ($m in $lock.models) {
-        if (-not (Test-Pinned $m.asset $m.sha256 $m.size)) {
-            throw "$($m.folder): engine/voice.lock.json holds a placeholder asset, SHA-256 or size. Nothing was downloaded."
-        }
+    # A model that is still a placeholder is skipped (with a warning); the pinned ones are fetched.
+    if (-not ($lock.models | Where-Object { Test-Pinned $_.asset $_.sha256 $_.size })) {
+        throw "engine/voice.lock.json has no pinned speech model. Nothing was downloaded."
     }
 }
 
 $work = Join-Path ([IO.Path]::GetTempPath()) ("portalaihost-voice-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
-function Install-Archive($url, $asset, $sha, $size, $dest, $label, $requiredExe) {
+function Install-Archive($url, $asset, $sha, $size, $dest, $label, $requiredExe, $archive = 'zip', $strip = 0) {
     $markerPath = Join-Path $dest $marker
     if ((Test-Path $markerPath) -and -not $Force) {
         if ((Get-Content -Raw $markerPath).Trim() -eq "$asset $sha") { Write-Host "${label}: up to date"; return }
@@ -74,7 +75,14 @@ function Install-Archive($url, $asset, $sha, $size, $dest, $label, $requiredExe)
     $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
     if ($hash -ne $sha.ToLowerInvariant()) { throw "${asset}: SHA-256 mismatch (got $hash, expected $sha). Nothing was installed." }
     $stage = Join-Path $work ("stage-" + [guid]::NewGuid().ToString('N'))
-    Expand-Archive -Path $zip -DestinationPath $stage
+    if ($archive -eq 'tar.bz2') {
+        # bsdtar ships with Windows. The archive holds one top folder, which -strip removes.
+        New-Item -ItemType Directory -Path $stage | Out-Null
+        & (Join-Path $env:SystemRoot "System32/tar.exe") -xjf $zip -C $stage --strip-components=$strip
+        if ($LASTEXITCODE -ne 0) { throw "${asset}: could not be unpacked. Nothing was installed." }
+    } else {
+        Expand-Archive -Path $zip -DestinationPath $stage
+    }
     if ($requiredExe -and -not (Test-Path (Join-Path $stage $requiredExe))) { throw "${asset}: $requiredExe not found at the archive root." }
     Set-Content -Path (Join-Path $stage $marker) -Value "$asset $sha"
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest) | Out-Null
@@ -92,8 +100,11 @@ try {
     }
     if ($Models) {
         foreach ($m in $lock.models) {
+            if (-not (Test-Pinned $m.asset $m.sha256 $m.size)) { Write-Warning "$($m.folder): not pinned yet, skipped."; continue }
             $url = "$($m.source)/$($m.asset)"
-            Install-Archive $url $m.asset $m.sha256 $m.size (Join-Path $ModelRoot $m.folder) "model/$($m.folder)" $null
+            $archive = if ($m.archive) { "$($m.archive)" } else { 'zip' }
+            $strip = if ($m.strip) { [int]$m.strip } else { 0 }
+            Install-Archive $url $m.asset $m.sha256 $m.size (Join-Path $ModelRoot $m.folder) "model/$($m.folder)" $null $archive $strip
         }
     }
 }
