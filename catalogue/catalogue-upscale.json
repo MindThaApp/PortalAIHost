@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "catalogue_version": 1,
+  "published": "2026-11-29",
+  "note": "DRAFT, unsigned. Every entry is available:false. The owner pins hashes and signs with scriptssign-catalogue.ps1.",
+  "models": [
+    {
+      "id": "realesr-general-x4v3",
+      "display_name": "Real-ESRGAN general x4 (fast)",
+      "maker": "Real-ESRGAN",
+      "engine": "portal-upscale",
+      "kind": "upscale",
+      "category": "image",
+      "available": false,
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+        "commercial_ok": true
+      },
+      "upscale": {
+        "arch": "srvgg-compact",
+        "scale": 4,
+        "domain": "photo",
+        "tile": 256,
+        "temporal": false
+      },
+      "files": [
+        {
+          "name": "realesr-general-x4v3.onnx",
+          "size": 5000000,
+          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "urls": [
+            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesr-general-x4v3.onnx"
+          ]
+        }
+      ],
+      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+    },
+    {
+      "id": "realesr-animevideov3",
+      "display_name": "Real-ESRGAN anime video v3 (fast)",
+      "maker": "Real-ESRGAN",
+      "engine": "portal-upscale",
+      "kind": "upscale",
+      "category": "image",
+      "available": false,
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+        "commercial_ok": true
+      },
+      "upscale": {
+        "arch": "srvgg-compact",
+        "scale": 4,
+        "domain": "anime",
+        "tile": 256,
+        "temporal": false
+      },
+      "files": [
+        {
+          "name": "realesr-animevideov3.onnx",
+          "size": 2500000,
+          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "urls": [
+            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesr-animevideov3.onnx"
+          ]
+        }
+      ],
+      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+    },
+    {
+      "id": "realesrgan-x4plus",
+      "display_name": "Real-ESRGAN x4 plus (balanced)",
+      "maker": "Real-ESRGAN",
+      "engine": "portal-upscale",
+      "kind": "upscale",
+      "category": "image",
+      "available": false,
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+        "commercial_ok": true
+      },
+      "upscale": {
+        "arch": "rrdb",
+        "scale": 4,
+        "domain": "photo",
+        "tile": 192,
+        "temporal": false
+      },
+      "files": [
+        {
+          "name": "realesrgan-x4plus.onnx",
+          "size": 67000000,
+          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "urls": [
+            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesrgan-x4plus.onnx"
+          ]
+        }
+      ],
+      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+    },
+    {
+      "id": "realesrgan-x4plus-anime-6b",
+      "display_name": "Real-ESRGAN x4 plus anime 6B (balanced)",
+      "maker": "Real-ESRGAN",
+      "engine": "portal-upscale",
+      "kind": "upscale",
+      "category": "image",
+      "available": false,
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+        "commercial_ok": true
+      },
+      "upscale": {
+        "arch": "rrdb",
+        "scale": 4,
+        "domain": "anime",
+        "tile": 192,
+        "temporal": false
+      },
+      "files": [
+        {
+          "name": "realesrgan-x4plus-anime-6b.onnx",
+          "size": 18000000,
+          "sha256": "PLACEHOLDER_SHA256_AT_PIN",
+          "urls": [
+            "https://github.com/MindThaApp/portal-ai-host-models/releases/download/PLACEHOLDER_TAG/realesrgan-x4plus-anime-6b.onnx"
+          ]
+        }
+      ],
+      "notes": "Draft, unsigned. Size, hash and URL are placeholders until the ONNX export is published and pinned."
+    }
+  ]
+}

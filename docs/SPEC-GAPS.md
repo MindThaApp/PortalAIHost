@@ -20,7 +20,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 10 | `/host/uploads` with limits, expiry, ffprobe check | built | `1184bdc`, `5f64372` | - | - |
 | 11 | `portal-upscale.exe` helper and host client | built | `7b32e61`, `src/Portal.AiHost.UpscaleHelper` | - | - |
 | 11a | Upscaler wired into the app (Host routes, UI) | missing | client exists, no caller in App or Server | M | 12, 13 |
-| 12 | `catalogue-upscale.json`, ONNX files pinned | held | no `catalogue/catalogue-upscale.json` | S draft | Owner re-signs catalogue; ONNX files in a public repo release |
+| 12 | `catalogue-upscale.json`, ONNX files pinned | partly | unsigned draft in `catalogue/catalogue-upscale.json`, hashes are placeholders | S draft | Owner re-signs catalogue; ONNX files in a public repo release |
 | 13 | Image upscale jobs and estimate route | partly (in flight) | upscale-jobs work, not on main | M | 10, 11, 12 |
 | 14 | Video upscale pipeline (segments, resume, audio, concat) | missing | - | L | 8, 13 |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
