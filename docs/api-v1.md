@@ -568,6 +568,7 @@ must allow the model; the device's pause, quiet hours, gaming mode and daily req
 **What can run:** `/host/status` and `/host/capabilities` carry `"generation": { "image": true, "video": false, "queued": 0, "running": 0 }`.
 `image` and `video` are true only when the engine is installed and an available model of that kind is installed;
 the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed).
+`generation.video_features` lists what the installed video models can do (see "Video director modes").
 Older hosts leave `generation` out.
 
 To send people to the right place when no model of a kind is installed, open `portal-ai-host:models?category=image`
@@ -737,7 +738,8 @@ without `video.i2v`) needs both pictures; a start picture alone is `400 unsuppor
   takes the last frame of that clip (ffmpeg) as the start picture, so `init_image` cannot be given as well
   (`400 invalid_request`). An unknown, unfinished or another app's id is `404 not_found`; no ffmpeg is
   `503 engine_missing`; a model without `video.i2v` is `400 unsupported_parameter`.
-- `end_image` may be combined with `extend_from` on a `video.flf2v` model (continue towards a given last frame).
+- `end_image` may be combined with `extend_from` only on a model that has both `video.i2v` and `video.flf2v` (continue
+  towards a given last frame); no model shipped with the host has both yet.
 - `width` and `height`, when omitted, follow the extended clip (rounded down to a multiple of 16, within the model's
   limit), so the join looks consistent. `fps` and `frames` come from the model as usual; the new part's first frame is
   the extended clip's last picture.
@@ -757,6 +759,11 @@ without `video.i2v`) needs both pictures; a start picture alone is `400 unsuppor
 - A reference model uses the picture as the look of the subject, not as the first frame: `init_image` and
   `extend_from` on such a model are `400 unsupported_parameter`.
 - Quality note: a reference keeps the subject recognisable, not identical. Describe the subject in the prompt too.
+
+**Models that bring the modes** (catalogue 4, Models page, category video): Wan 2.2 TI2V 5B (`wan2.2-ti2v-5b-q4`,
+`wan2.2-ti2v-5b-q8`): `video.i2v`, `video.extend`. Wan 2.1 first-last-frame 14B (`wan2.1-flf2v-14b-q4`, a 12 GB card
+or more): `video.flf2v`. Wan 2.1 VACE 1.3B (`wan2.1-vace-1.3b-q8`, 6 GB or more): `video.reference`, one picture.
+Wan 2.1 T2V 1.3B takes text only. Always read `features` instead of matching ids.
 
 **Not available with this engine version:** control video (video to video), several references on one model,
 audio-driven clips, and a first-last-frame on the compact 5B model. Ask `features` before showing a control.
