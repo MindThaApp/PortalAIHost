@@ -143,6 +143,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     public ModelCenterHooks Hooks { get; init; } = new();
 
     /// <summary>False when no trusted model list was loaded (fail closed): only installed models are listed.</summary>
+    /// <summary>Image and video models for the stable-diffusion.cpp engine: they download like any other model.</summary>
+    private static bool IsGenerationModel(CatalogueEntry e) =>
+        e.Engine == EngineKinds.StableDiffusionCpp && (e.Kind == ModelKinds.Image || e.Kind == ModelKinds.Video);
+
     public bool CatalogueAvailable => _catalogue is not null;
 
     /// <summary>Recommended upgrade over the active chat model, from the last listing or status check.</summary>
@@ -169,7 +173,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             {
                 Id = e.Id, DisplayName = e.DisplayName, Kind = e.Kind, Engine = e.Engine, SizeBytes = e.TotalBytes,
                 Quality = e.Quality, Installed = installed, Active = _activeId(e.Kind) == e.Id,
-                Category = e.EffectiveCategory, ComingSoon = !e.Available || !CatalogueValidator.IsSupported(e),
+                Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e)),
                 MinVramGb = e.MinVramGb, RecommendedVramGb = e.RecommendedVramGb,
                 Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? true, Reason = c.Candidate?.Reason,
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },

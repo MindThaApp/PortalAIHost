@@ -11,7 +11,7 @@
       "engine": "stable-diffusion-cpp",
       "kind": "video",
       "category": "video",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "Apache-2.0",
         "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/main/LICENSE.txt",
@@ -92,7 +92,7 @@
       "engine": "stable-diffusion-cpp",
       "kind": "image",
       "category": "image",
-      "available": false,
+      "available": true,
       "licence": {
         "spdx": "CreativeML-OpenRAIL-M",
         "url": "https://huggingface.co/spaces/CompVis/stable-diffusion-license",
