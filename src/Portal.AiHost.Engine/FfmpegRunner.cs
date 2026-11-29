@@ -202,6 +202,28 @@ public sealed class FfmpegRunner : IMediaTools
         return png;
     }
 
+    /// <summary>ffprobe with the given arguments; its output text, or null when it failed.</summary>
+    public async Task<string?> ProbeTextAsync(IReadOnlyList<string> args, CancellationToken ct)
+    {
+        RequireAvailable();
+        var sink = new MemoryStream();
+        var code = await FfmpegProcess.RunAsync(ProbeExe, args, null, sink, null, _o.ProbeTimeout, _o.Priority, _o.KillWait, ct)
+            .ConfigureAwait(false);
+        return code == 0 ? Encoding.UTF8.GetString(sink.GetBuffer(), 0, (int)sink.Length) : null;
+    }
+
+    /// <summary>Runs ffmpeg with the arguments (built by the caller, with <c>-n</c> and new output paths). Throws <see cref="EngineException"/> on a failed exit.</summary>
+    public async Task RunToolAsync(IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct)
+    {
+        RequireAvailable();
+        var code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, null, null, timeout, _o.Priority, _o.KillWait, ct).ConfigureAwait(false);
+        if (code != 0)
+        {
+            _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
+            throw new EngineException(ErrorCodes.EngineError, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
+        }
+    }
+
     private async Task RunToFileAsync(IReadOnlyList<string> args, string outputPath, double totalSeconds, IProgress<double>? progress,
         TimeSpan timeout, CancellationToken ct)
     {
