@@ -67,6 +67,9 @@ try {
         if (Test-Path (Join-Path $catSrc $f)) { Copy-Item (Join-Path $catSrc $f) $catDest }
     }
 
+    # Voice: compile the helper from source and fetch the pinned models into engineoice (no download pin needed).
+    & (Join-Path $PSScriptRoot 'prepare-voice.ps1')
+
     $have = @()
     foreach ($e in @(@('vulkan', 'vulkan'), @('cpu', 'cpu'), @('ffmpeg', 'ffmpeg'), @('voice', 'voice'), @('upscale', 'upscale'),
                      @('sdcpp\vulkan', 'sdcpp\vulkan'), @('sdcpp\cpu', 'sdcpp\cpu'))) {

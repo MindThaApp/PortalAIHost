@@ -223,6 +223,8 @@ try {
             }
         }
 
+        # The voice helper is compiled from source and the pinned models are fetched (prepare-voice.ps1). x64 only.
+        if ($a -eq 'x64') { & (Join-Path $PSScriptRoot 'prepare-voice.ps1') }
         # The voice helper (built by scripts\build-voice.ps1) is x64 only; without it the voice feature reports itself off.
         $voiceSrc = Join-Path $repo 'engine\voice'
         if ($a -eq 'x64' -and (Test-Path (Join-Path $voiceSrc 'portal-voice-server.exe'))) {

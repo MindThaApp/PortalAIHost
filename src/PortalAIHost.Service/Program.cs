@@ -223,10 +223,12 @@ internal static class Program
     private static VoiceService CreateVoice(string dataRoot, HardwareProfile? hardware)
     {
         var engineDir = Path.Combine(AppContext.BaseDirectory, "engine");
+        // Models shipped in the package (engineoice\models) win; otherwise the host's own voice-models folder.
+        var packagedModels = Path.Combine(engineDir, "voice", "models");
         var options = new VoiceEngineOptions
         {
             ExePath = Path.Combine(engineDir, "voice", "portal-voice-server.exe"),
-            ModelRoot = Path.Combine(dataRoot, "voice-models"),
+            ModelRoot = Directory.Exists(packagedModels) ? packagedModels : Path.Combine(dataRoot, "voice-models"),
         };
         var supervisor = new EngineSupervisor(ModelKinds.Voice, new VoiceServerAdapter(), new EngineSupervisorOptions
         {
