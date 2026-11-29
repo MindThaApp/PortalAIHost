@@ -95,7 +95,7 @@
       "available": true,
       "licence": {
         "spdx": "Apache-2.0",
-        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/LICENSE.txt",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
         "commercial_ok": true
       },
       "quality": 55,
@@ -191,7 +191,7 @@
       "available": true,
       "licence": {
         "spdx": "Apache-2.0",
-        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/LICENSE.txt",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
         "commercial_ok": true
       },
       "quality": 58,
