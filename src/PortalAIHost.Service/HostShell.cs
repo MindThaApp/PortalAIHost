@@ -74,6 +74,18 @@ public sealed class HostShellOptions
     /// <summary>Creates the downloader for the opened store; null disables downloads.</summary>
     public Func<IModelStoreWriter, ModelDownloader?>? CreateDownloader { get; init; }
 
+    /// <summary>The pinned engine downloads (flavours.json). Null leaves the Engine downloads list out.</summary>
+    public IReadOnlyList<Portal.AiHost.Engine.Flavours.FlavourEntry>? EngineManifest { get; init; }
+
+    /// <summary>Client for engine downloads; the pinned URLs are the only ones used. Needed with <see cref="EngineManifest"/>.</summary>
+    public HttpClient? EngineHttp { get; init; }
+
+    /// <summary>Download options for engines (tests shorten the retry waits).</summary>
+    public Portal.AiHost.Engine.Flavours.FlavourDownloadOptions? EngineDownloadOptions { get; init; }
+
+    /// <summary>Reads Smart App Control; defaults to the registry probe.</summary>
+    public Func<Portal.AiHost.Engine.Hardware.SmartAppControlState>? SmartAppControl { get; init; }
+
     public string HostVersion { get; init; } = "1.0.0";
 
     public TimeSpan QuitGrace { get; init; } = TimeSpan.FromSeconds(5);
@@ -187,6 +199,9 @@ public sealed class HostShell : IAsyncDisposable
 
     /// <summary>Catalogue, downloads and remove for the models page.</summary>
     internal ModelCenter Models { get; private set; } = null!;
+
+    /// <summary>The Engine downloads list; null when no engine list is configured.</summary>
+    internal EngineCenter? Engines { get; private set; }
 
     /// <summary>Idle unload after this long for a kind, or null to keep it loaded: settings, and 5 minutes on battery.</summary>
     public TimeSpan? IdleUnloadFor(string kind)
@@ -368,6 +383,17 @@ public sealed class HostShell : IAsyncDisposable
                 DamagedReason = id => _notes?.DamagedReason(id),
             },
         }, ct).ConfigureAwait(false);
+
+        if (_o.EngineManifest is { } manifest && _o.EngineHttp is { } engineHttp)
+        {
+            var engineStore = new Portal.AiHost.Engine.Flavours.FlavourStore(
+                Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(root));
+            Engines = new EngineCenter(manifest, engineStore,
+                new Portal.AiHost.Engine.Flavours.FlavourDownloader(engineHttp, engineStore, options: _o.EngineDownloadOptions),
+                _o.SmartAppControl ?? (() => Portal.AiHost.Engine.Hardware.SmartAppControl.Read()), PushEngineDownloadAsync);
+            var engines = Engines;
+            Runtime.HardwareInfo = engines.Capabilities;
+        }
 
         await Runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
         Generation = CreateGeneration(root);
@@ -1157,6 +1183,10 @@ public sealed class HostShell : IAsyncDisposable
         {
         }
     }
+
+    private Task PushEngineDownloadAsync(EngineDownloadEvent e) =>
+        _pipe.BroadcastAsync(ControlTypes.EventEngineDownload,
+            JsonSerializer.SerializeToElement(e, AiHostJsonContext.Default.EngineDownloadEvent));
 
     internal Task PushStatusAsync() =>
         _pipe.BroadcastAsync(ControlTypes.EventStatusChanged,
