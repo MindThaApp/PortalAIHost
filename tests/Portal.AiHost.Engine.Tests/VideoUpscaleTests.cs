@@ -457,3 +457,87 @@ public sealed class VideoUpscalePipelineTests : IDisposable
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 }
+
+public sealed class OnnxUpscaleEngineTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "pah-onnx-" + Guid.NewGuid().ToString("N"));
+
+    public OnnxUpscaleEngineTests() => Directory.CreateDirectory(_root);
+
+    public void Dispose()
+    {
+        try
+        {
+            Directory.Delete(_root, recursive: true);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
+    private sealed class Frames(bool present = true) : IOnnxFrameUpscaler
+    {
+        public bool EnginePresent => present;
+
+        public List<string> Loaded { get; } = [];
+
+        public List<string> Done { get; } = [];
+
+        public Task LoadAsync(string modelPath, string device, CancellationToken ct)
+        {
+            Loaded.Add(modelPath + "@" + device);
+            return Task.CompletedTask;
+        }
+
+        public Task UpscaleFrameAsync(string input, string outputDir, string name, int scale, CancellationToken ct)
+        {
+            Done.Add(name);
+            File.WriteAllText(Path.Combine(outputDir, name + ".png"), "x" + scale);
+            return Task.CompletedTask;
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private (string In, string Out, string Model) Setup(int frames)
+    {
+        var inp = Path.Combine(_root, "in");
+        Directory.CreateDirectory(inp);
+        for (var i = 1; i <= frames; i++)
+        {
+            File.WriteAllText(Path.Combine(inp, $"{i:D6}.png"), "f");
+        }
+
+        var model = Path.Combine(_root, "m.onnx");
+        File.WriteAllText(model, "onnx");
+        return (inp, Path.Combine(_root, "out"), model);
+    }
+
+    [Fact]
+    public async Task UpscalesFramesUnderTheirNamesLoadsTheModelOnceAndSkipsFinishedFrames()
+    {
+        var (inp, outp, model) = Setup(3);
+        Directory.CreateDirectory(outp);
+        File.WriteAllText(Path.Combine(outp, "000002.png"), "done earlier");
+        var f = new Frames();
+        await using var e = new OnnxUpscaleEngine("fast", f, _ => model);
+
+        await e.UpscaleSegmentAsync(new UpscaleSegmentRequest(0, inp, outp, "m", 2), null, CancellationToken.None);
+        await e.UpscaleSegmentAsync(new UpscaleSegmentRequest(1, inp, Path.Combine(_root, "out2"), "m", 2), null, CancellationToken.None);
+
+        Assert.Equal(["000001", "000003", "000001", "000002", "000003"], f.Done);
+        Assert.Single(f.Loaded);
+        Assert.Equal("done earlier", File.ReadAllText(Path.Combine(outp, "000002.png")));
+    }
+
+    [Fact]
+    public async Task ReportsMissingHelperAndMissingModel()
+    {
+        var (inp, outp, _) = Setup(1);
+        await using var none = new OnnxUpscaleEngine("fast", new Frames(present: false), _ => null);
+        Assert.Equal(UpscaleEngineStatus.NotInstalled, (await none.CheckAsync(CancellationToken.None)).Status);
+        var ex = await Assert.ThrowsAsync<UpscaleEngineException>(() =>
+            none.UpscaleSegmentAsync(new UpscaleSegmentRequest(0, inp, outp, "m", 2), null, CancellationToken.None));
+        Assert.Equal("model_not_installed", ex.Code);
+    }
+}

@@ -753,6 +753,47 @@ Estimate: `{ "tier", "device", "available", "reason", "seconds_per_image", "warn
 (above 10 seconds per image) or `very_slow` (above 100 seconds per image). A slow tier is never hidden; clients show
 the warning and let the person decide.
 
+### Video upscales (planned)
+
+Not served yet: the Engine has the pipeline (segments, state file, resume, audio, join) and the routes arrive with
+the app wiring (SPEC-GAPS 11a). Until then `/host/capabilities` has no `video.upscales` endpoint and `upscale.video`
+is `false`. This is the contract the routes will follow.
+
+| Route | What it does |
+|---|---|
+| `POST /host/video/upscales` | Queues. `202` with the job (`object: "generation.upscale"`, `kind: "video"`) and `Location`. |
+| `POST /host/video/upscales/estimate` | Same body; returns the estimate without queueing. |
+| `GET /host/video/upscales`, `GET /host/video/upscales/{id}` | This app's video upscales, newest first; one upscale. |
+| `DELETE /host/video/upscales/{id}` | Cancels; answers once ended. A cancelled job's work folder is removed. |
+| `POST /host/video/upscales/{id}/resume` | Resumes a `paused` job from its last finished segment. `409 not_paused` otherwise. |
+| `GET /host/video/upscales/{id}/result` | The finished MP4 (Range requests). |
+
+Request: `{ "source": { "upload": "upl_..." } | { "job": "gen_..." }, "tier": "balanced", "scale": 2,
+"target_height": 1080, "steady": true, "range": { "start_seconds": 0, "end_seconds": 12.5 }, "audio": "copy",
+"encode": { ... }, "device": "auto" }`.
+- `source` is exactly one id: this app's video upload or finished video job. The source is only ever read.
+- `scale` 2, 3 or 4, or `target_height` 720 to 4320 (the model runs at its own scale, the result is resized with
+  lanczos). `steady` (default `true`) adds light de-flicker and noise reduction while each segment is encoded.
+- `audio`: `copy` (default; AAC, MP3 and AC-3 are copied, any other codec becomes AAC because MP4 cannot hold it),
+  `aac` or `none`. A source without sound gives a result without sound. `range` cuts the picture and the sound alike.
+- Limits (`400 unsupported_parameter` with `param`): 30 minutes in, 120 frames per second, 4320 lines out.
+  A file ffprobe cannot read is `400 invalid_request`.
+
+How it runs. The clip is probed and its frame rate made constant (the average rate), then split into segments of
+about 3 seconds (whole frames). Each segment is decoded to frames, upscaled, and encoded on its own (closed GOP); a
+state file in the job's folder records every finished segment with its size and SHA-256. After the last segment the
+segments are joined by stream copy together with the source's sound into a new file in `generated\upscaled\` under a
+unique name; nothing is ever overwritten.
+
+Resume. A job that was stopped (crash, restart, gaming mode, ease-off) keeps its folder. On `resume` a segment whose
+file still matches the state file is skipped, the first missing or changed one is redone, and frames an engine had
+already upscaled in the stopped segment are kept. At most one segment of work is lost. Changing the model, scale,
+range, rate or encode settings starts the job over.
+
+Job: `state` adds `paused` (with `paused_reason`); `stage` is `probing`, `upscaling`, `encoding`, `joining` or
+`saving`; `frames_done`, `frames_total`, `segments_done` and `segments_total` count the work. Errors:
+`503 engine_missing`, `404 model_not_installed`, `409 tier_unavailable`, `429 queue_full`.
+
 ### Voice: cloning and text to speech (host 1.1)
 
 Make a voice once from a short recording, then read any text with it. The library of voices lives in the host and is

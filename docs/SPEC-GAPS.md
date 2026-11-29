@@ -21,8 +21,8 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 11 | `portal-upscale.exe` helper and host client | built | `7b32e61`, `src/Portal.AiHost.UpscaleHelper` | - | - |
 | 11a | Upscaler wired into the app (Host routes, UI) | missing | client exists, no caller in App or Server | M | 12, 13 |
 | 12 | `catalogue-upscale.json`, ONNX files pinned | partly | unsigned draft in `catalogue/catalogue-upscale.json`, hashes are placeholders | S draft | Owner re-signs catalogue; ONNX files in a public repo release |
-| 13 | Image upscale jobs and estimate route | partly (in flight) | upscale-jobs work, not on main | M | 10, 11, 12 |
-| 14 | Video upscale pipeline (segments, resume, audio, concat) | missing | - | L | 8, 13 |
+| 13 | Image upscale jobs and estimate route | built | `db034fb`, `GenerationService.Upscale.cs`, `UpscaleJobTests.cs` | - | 12 for real models |
+| 14 | Video upscale pipeline (segments, resume, audio, concat) | partly | `Engine/Upscale/VideoUpscalePipeline.cs`, `OnnxUpscaleEngine.cs`, tests in `VideoUpscaleTests.cs`; no routes, no job persistence or gaming pause yet | M left | 11a; real engine pins (12) |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
 | 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | partly | `scripts/measure-upscale.ps1` parses but has not run against a real model; host benchmark and learned rates missing | M (script alone S) | 13; owner runs the script |
 | 17 | Client library methods, api-v1.md upscale sections | missing | - | M | 13-16 |
