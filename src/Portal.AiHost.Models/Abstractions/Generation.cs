@@ -197,6 +197,9 @@ public sealed record GenerationLaunch
 
     public double? Strength { get; init; }
 
+    /// <summary>Inpaint mask (a PNG the host wrote into the job's work folder; white = repaint), or null. Image jobs with an init image only.</summary>
+    public string? MaskImagePath { get; init; }
+
     /// <summary>The job's partial output file, inside the host's work folder. Must not exist before the run.</summary>
     public string OutputPath { get; init; } = "";
 

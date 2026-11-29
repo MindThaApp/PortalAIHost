@@ -28,6 +28,45 @@ public sealed class SdCppArgsTests
         Placement = placement ?? new GenerationPlacement(),
     };
 
+    private static readonly GenerationComponent Sd15File = new(GenerationFileRoles.Model, @"C:\m\sd15.safetensors", 1);
+
+    [Fact]
+    public void InpaintPassesTheStartPictureTheMaskAndTheStrength()
+    {
+        var launch = Launch(GenerationFamilies.Sd15, files: Sd15File) with
+        {
+            InitImagePath = @"C:\work\gen_00000000000000000000000000000000\init.png",
+            MaskImagePath = @"C:\work\gen_00000000000000000000000000000000\mask.png",
+            Strength = 0.6,
+        };
+        var args = SdCppArgs.Build(launch);
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\init.png", ValueOf(args, "-i"));
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\mask.png", ValueOf(args, "--mask"));
+        Assert.Equal("0.6", ValueOf(args, "--strength"));
+        Assert.Equal(Out, ValueOf(args, "-o"));
+    }
+
+    [Fact]
+    public void AMaskWithoutAStartPictureOrOnAVideoIsRefused()
+    {
+        var mask = @"C:\work\gen_00000000000000000000000000000000\mask.png";
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(Launch(GenerationFamilies.Sd15, files: Sd15File) with { MaskImagePath = mask }));
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(Launch(GenerationFamilies.Sd15, files: Sd15File) with { InitImagePath = @"C:\w\init.png", MaskImagePath = @"mask.png" }));
+        var video = Launch(GenerationFamilies.Wan, "video", null,
+            new GenerationComponent(GenerationFileRoles.Diffusion, @"C:\m\wan.gguf", 1)) with { InitImagePath = @"C:\w\init.png", MaskImagePath = mask };
+        Assert.Throws<ArgumentException>(() => SdCppArgs.Build(video));
+    }
+
+    [Fact]
+    public void ExtraArgumentsCannotSwapTheInputPictures()
+    {
+        var launch = Launch(GenerationFamilies.Sd15, files: Sd15File);
+        foreach (var flag in new[] { "--mask", "-i" })
+        {
+            Assert.Throws<ArgumentException>(() => SdCppArgs.Build(launch, new SdCppOptions { ExtraArgs = [flag, @"C:\Users\me\photo.png"] }));
+        }
+    }
+
     private static string ValueOf(IReadOnlyList<string> args, string flag)
     {
         var i = args.ToList().IndexOf(flag);

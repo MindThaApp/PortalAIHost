@@ -42,6 +42,11 @@ public static class GenerationLimits
     public const int MaxFps = 60;
     public const double MaxCfgScale = 30;
 
+    /// <summary>A start picture or mask (image to image, inpaint): file size, side and pixel limits.</summary>
+    public const int MaxInputImageBytes = 32 * 1024 * 1024;
+    public const int MaxInputSide = 4096;
+    public const long MaxInputPixels = 16_000_000;
+
     /// <summary>Jobs one app may have queued or running at once (all kinds together).</summary>
     public const int MaxOpenJobsPerApp = 8;
 
@@ -79,10 +84,16 @@ public sealed class GenerationJobRequest
     public int? Fps { get; set; }
 
     /// <summary>
-    /// Optional start picture, base64 PNG or JPEG (a <c>data:image/...;base64,</c> prefix is accepted). Video: the
+    /// Optional start picture: base64 PNG or JPEG (a <c>data:image/...;base64,</c> prefix is accepted) or the id of this app's picture upload (<c>upl_...</c>, for pictures over the request size limit). Video: the
     /// first frame (image to video). Image: the picture to rework (image to image, see <see cref="Strength"/>).
     /// </summary>
     public string? InitImage { get; set; }
+
+    /// <summary>
+    /// Inpaint (image jobs with an <see cref="InitImage"/> only): a PNG of the same size as the start picture, base64 or a
+    /// picture upload id. White pixels are repainted, black pixels are kept.
+    /// </summary>
+    public string? MaskImage { get; set; }
 
     /// <summary>Image to image: how much of the start picture is replaced, 0 to 1.</summary>
     public double? Strength { get; set; }

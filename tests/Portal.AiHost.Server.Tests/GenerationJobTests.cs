@@ -392,6 +392,55 @@ public sealed class GenerationJobTests : IAsyncLifetime
         Assert.Empty(WorkFolders());
     }
 
+    /// <summary>The first bytes of a PNG of the given size: all the host reads (it never decodes the picture).</summary>
+    private static string PngBase64(int width, int height)
+    {
+        byte[] b = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52,
+            (byte)(width >> 24), (byte)(width >> 16), (byte)(width >> 8), (byte)width,
+            (byte)(height >> 24), (byte)(height >> 16), (byte)(height >> 8), (byte)height, 8, 6, 0, 0, 0];
+        return Convert.ToBase64String(b);
+    }
+
+    [Fact]
+    public async Task AnInpaintJobGetsItsPictureAndMaskAsCopiesInTheWorkFolder()
+    {
+        var token = await _host.GetTokenAsync();
+        var body = $$"""{ "prompt": "a red door", "steps": 4, "seed": 7, "strength": 0.6, "init_image": "{{PngBase64(512, 384)}}", "mask_image": "{{PngBase64(512, 384)}}" }""";
+        var id = await CreateAsync(token, body: body);
+        await WaitAsync(token, id, GenerationJobStates.Succeeded);
+
+        var launch = Assert.Single(_engine.Launches);
+        Assert.StartsWith(_output.WorkRoot, launch.InitImagePath, StringComparison.OrdinalIgnoreCase);
+        Assert.StartsWith(_output.WorkRoot, launch.MaskImagePath, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0.6, launch.Strength);
+        Assert.Equal((512, 384), (launch.Width, launch.Height)); // the picture's own size when none is asked for
+        Assert.Empty(WorkFolders()); // inputs are removed with the job's work folder
+    }
+
+    [Fact]
+    public async Task InpaintInputsAreCheckedBeforeAnythingIsQueued()
+    {
+        var token = await _host.GetTokenAsync();
+        var png = PngBase64(512, 512);
+        foreach (var (json, param) in new[]
+        {
+            ($$"""{ "prompt": "x", "mask_image": "{{png}}" }""", "mask_image"),
+            ($$"""{ "prompt": "x", "init_image": "{{png}}", "mask_image": "{{PngBase64(256, 512)}}" }""", "mask_image"),
+            ($$"""{ "prompt": "x", "init_image": "{{png}}", "mask_image": "/9j/4AAQSkZJRgABAQEASABIAAD/2wBD" }""", "mask_image"),
+            ($$"""{ "prompt": "x", "init_image": "{{PngBase64(8192, 512)}}" }""", "init_image"),
+            ($$"""{ "prompt": "x", "init_image": "{{PngBase64(32, 32)}}" }""", "init_image"),
+            ("""{ "prompt": "x", "init_image": "upl_00000000000000000000000000000000" }""", "init_image"),
+        })
+        {
+            var (status, body) = await SendAsync(HttpMethod.Post, Routes.ImageJobs, token, json);
+            Assert.True(status is HttpStatusCode.BadRequest or HttpStatusCode.NotFound, json);
+            Assert.Equal(param, body.GetProperty("error").GetProperty("param").GetString());
+        }
+
+        Assert.Empty(_engine.Launches);
+        Assert.Empty(WorkFolders());
+    }
+
     [Fact]
     public async Task BadRequestsAreRefusedBeforeAnythingIsQueued()
     {
@@ -403,7 +452,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
             (ModelKinds.Image, """{ "prompt": "x", "steps": 0 }""", ErrorCodes.InvalidRequest, "steps"),
             (ModelKinds.Image, """{ "prompt": "x", "frames": 33 }""", ErrorCodes.UnsupportedParameter, "frames"),
             (ModelKinds.Image, """{ "prompt": "x", "init_image": "bm90IGEgcGljdHVyZQ==" }""", ErrorCodes.InvalidRequest, "init_image"),
-            (ModelKinds.Video, """{ "prompt": "x", "init_image": "iVBORw0KGgoAAAANSUhEUg==" }""", ErrorCodes.UnsupportedParameter, "init_image"),
+            (ModelKinds.Video, """{ "prompt": "x", "init_image": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAA=" }""", ErrorCodes.UnsupportedParameter, "init_image"),
             (ModelKinds.Image, """{ "prompt": "x", "sampler": "rm -rf" }""", ErrorCodes.InvalidRequest, "sampler"),
         })
         {

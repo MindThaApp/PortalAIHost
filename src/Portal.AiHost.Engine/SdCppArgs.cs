@@ -28,6 +28,7 @@ public static class SdCppFlags
     public const string Fps = "fps";
     public const string InitImage = "init_image";
     public const string Strength = "strength";
+    public const string Mask = "mask";
     public const string Output = "output";
     public const string Threads = "threads";
     public const string OffloadToCpu = "offload_to_cpu";
@@ -79,6 +80,7 @@ public static class SdCppFlags
         new(Fps, "--fps", true),
         new(InitImage, "-i", true),
         new(Strength, "--strength", true),
+        new(Mask, "--mask", true),
         new(Output, "-o", true),
         new(Threads, "-t", true),
 
@@ -224,6 +226,21 @@ public static class SdCppArgs
             }
         }
 
+        if (launch.MaskImagePath is { } mask)
+        {
+            if (video || launch.InitImagePath is null)
+            {
+                throw new ArgumentException("An inpaint mask needs an image job with a start picture.", nameof(launch));
+            }
+
+            if (!Path.IsPathFullyQualified(mask))
+            {
+                throw new ArgumentException("The mask path must be a full path.", nameof(launch));
+            }
+
+            args.AddRange([SdCppFlags.Of(SdCppFlags.Mask), mask]);
+        }
+
         args.AddRange([SdCppFlags.Of(SdCppFlags.Output), launch.OutputPath]);
         if (launch.Threads is > 0)
         {
@@ -293,7 +310,7 @@ public static class SdCppArgs
             args.AddRange([SdCppFlags.Of(SdCppFlags.Preview), SdCppFlags.Of(SdCppFlags.PreviewMethod), SdCppFlags.Of(SdCppFlags.PreviewPath), preview]);
         }
 
-        var protectedFlags = new[] { SdCppFlags.Of(SdCppFlags.Output), SdCppFlags.Of(SdCppFlags.Mode), SdCppFlags.Of(SdCppFlags.Backend), SdCppFlags.Of(SdCppFlags.MaxVram), SdCppFlags.Of(SdCppFlags.AutoFit) }
+        var protectedFlags = new[] { SdCppFlags.Of(SdCppFlags.Output), SdCppFlags.Of(SdCppFlags.Mode), SdCppFlags.Of(SdCppFlags.Mask), SdCppFlags.Of(SdCppFlags.InitImage), SdCppFlags.Of(SdCppFlags.Backend), SdCppFlags.Of(SdCppFlags.MaxVram), SdCppFlags.Of(SdCppFlags.AutoFit) }
             .Concat(SdCppFlags.Table.Where(e => e.Option.StartsWith(SdCppFlags.FilePrefix, StringComparison.Ordinal)).Select(e => e.Flag))
             .ToHashSet(StringComparer.Ordinal);
         foreach (var extra in options.ExtraArgs)
