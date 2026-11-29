@@ -969,4 +969,24 @@
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正常性チェック</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>エンジンのダウンロード</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>AI をより速く、より高性能にする追加エンジンです。必要なものをダウンロードしてください。各エンジンは使う前に検証され、既にあるファイルを置き換えることはありません。</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>チャットエンジン</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>画像エンジン</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA ランタイム</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>アップスケーラー</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>エンジン</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>ダウンロード可能</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Windows によりブロック</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) により、この PC ではこのエンジンを実行できません。Windows によりブロックされています。他のエンジンはこれまでどおり動作します。</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>近日公開</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>このエンジンはまだ公開されていません。準備ができたらここに表示されます。</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>ダウンロードに失敗しました。もう一度試すには「ダウンロード」を押してください。</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>開始しています...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>ダウンロードを検証しています...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>準備しています...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>{1} 中 {0} をダウンロード中</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>{0} をダウンロードします。使用前に検証されます。</value></data>
 </root>

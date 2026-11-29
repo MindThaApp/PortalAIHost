@@ -983,4 +983,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Health checks</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra engines that make your AI faster or more capable. Download the ones you want; each is checked before it is used and never replaces a file you already have.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Download</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chat engine</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Image engine</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA runtime</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Upscaler</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Engine</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Ready to download</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Blocked by Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) does not allow this engine to run on this PC. Blocked by Windows. Your other engines keep working as usual.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>This engine is not published yet. It will appear here when it is ready.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Download failed. Tap Download to try again.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Getting started...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Checking the download...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Getting it ready...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Downloading {0} of {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Download {0}. It is checked before it is used.</value></data>
 </root>

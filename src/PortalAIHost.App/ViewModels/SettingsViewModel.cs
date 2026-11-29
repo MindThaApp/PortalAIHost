@@ -49,6 +49,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
         InitHomePc();
+        InitEngines();
     }
 
     public void Dispose()
@@ -56,6 +57,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
         DisposeHomePc();
+        DisposeEngines();
     }
 
     /// <summary>After a new models folder is saved: offers to move the models already downloaded into it.</summary>
@@ -304,6 +306,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             });
             await RefreshRemoteAsync().ConfigureAwait(false);
             await LoadHomePcAsync().ConfigureAwait(false);
+            await LoadEnginesAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {

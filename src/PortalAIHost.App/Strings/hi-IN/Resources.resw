@@ -986,4 +986,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>दिखावट सेटिंग को उनके डिफ़ॉल्ट पर वापस लाएँ</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>दिखावट सेटिंग को उनके डिफ़ॉल्ट पर वापस लाएँ</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>हेल्थ जाँच</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>इंजन डाउनलोड</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>अतिरिक्त इंजन जो आपके AI को तेज़ या ज़्यादा सक्षम बनाते हैं। जो चाहें डाउनलोड करें; हर इंजन उपयोग से पहले जाँचा जाता है और आपकी मौजूदा फ़ाइल को कभी नहीं बदलता।</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>डाउनलोड करें</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>चैट इंजन</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>इमेज इंजन</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA रनटाइम</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>अपस्केलर</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>इंजन</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>इंस्टॉल है</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>डाउनलोड के लिए तैयार</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Windows ने रोका</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) इस इंजन को इस PC पर चलने नहीं देता। Windows ने रोका। आपके बाकी इंजन पहले की तरह काम करते रहेंगे।</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>जल्द आ रहा है</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>यह इंजन अभी प्रकाशित नहीं हुआ है। तैयार होते ही यहाँ दिखेगा।</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>डाउनलोड विफल रहा। दोबारा कोशिश के लिए डाउनलोड करें दबाएँ।</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>शुरू हो रहा है...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>डाउनलोड जाँचा जा रहा है...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>तैयार किया जा रहा है...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>{1} में से {0} डाउनलोड हो रहा है</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>{0} डाउनलोड करें। उपयोग से पहले इसकी जाँच होती है।</value></data>
 </root>

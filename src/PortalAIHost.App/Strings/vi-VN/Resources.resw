@@ -983,4 +983,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kiểm tra tình trạng</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Tải xuống công cụ</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Các công cụ bổ sung giúp AI của bạn nhanh hơn hoặc mạnh hơn. Hãy tải những gì bạn muốn; mỗi công cụ được kiểm tra trước khi dùng và không bao giờ ghi đè tệp bạn đã có.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Công cụ trò chuyện</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Công cụ hình ảnh</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Công cụ phóng to ảnh</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Công cụ</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Đã cài đặt</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Sẵn sàng tải xuống</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Bị Windows chặn</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) không cho phép công cụ này chạy trên máy tính này. Bị Windows chặn. Các công cụ khác của bạn vẫn hoạt động bình thường.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Sắp ra mắt</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Công cụ này chưa được phát hành. Nó sẽ xuất hiện ở đây khi sẵn sàng.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Tải xuống thất bại. Nhấn Tải xuống để thử lại.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Đang bắt đầu...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Đang kiểm tra bản tải xuống...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Đang chuẩn bị...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Đang tải {0} trên {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Tải xuống {0}. Được kiểm tra trước khi dùng.</value></data>
 </root>

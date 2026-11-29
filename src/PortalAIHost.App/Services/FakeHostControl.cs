@@ -85,6 +85,39 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     public event Action<TrayPopupEvent>? TrayPopup;
 #pragma warning restore CS0067
     public event Action<StoreProgressEvent>? StoreProgress;
+    public event Action<EngineDownloadEvent>? EngineDownload;
+
+    /// <summary>Engines the fake lists, by id (the state changes when a download finishes).</summary>
+    public List<EngineFlavourInfo> Engines { get; } =
+    [
+        new() { Id = "llama-vulkan", Engine = "llama", Size = 60L << 20, State = EngineFlavourStates.Installed },
+        new() { Id = "llama-cuda", Engine = "llama", Size = 220L << 20, State = EngineFlavourStates.Blocked, Reason = "Blocked by Windows (Smart App Control)." },
+        new() { Id = "sdcpp-vulkan", Engine = "sdcpp", Size = 45L << 20, State = EngineFlavourStates.Available },
+        new() { Id = "upscale", Engine = "upscale", Size = 30L << 20, State = EngineFlavourStates.Unavailable, Reason = "This engine is not published yet." },
+    ];
+
+    /// <summary>Ids sent to <see cref="DownloadEngineAsync"/>.</summary>
+    public List<string> EngineDownloads { get; } = new();
+
+    public Task<EngineListing> ListEnginesAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(new EngineListing { Engines = [.. Engines], Folder = "engines" });
+    }
+
+    public Task DownloadEngineAsync(string id, CancellationToken ct = default)
+    {
+        Require();
+        EngineDownloads.Add(id);
+        EngineDownload?.Invoke(new EngineDownloadEvent { Id = id, State = EngineFlavourStates.Downloading, Step = "downloading", BytesDone = 10, BytesTotal = 100 });
+        lock (_gate)
+        {
+            var i = Engines.FindIndex(e => e.Id == id);
+            if (i >= 0) Engines[i] = new EngineFlavourInfo { Id = id, Engine = Engines[i].Engine, Size = Engines[i].Size, State = EngineFlavourStates.Installed };
+        }
+        EngineDownload?.Invoke(new EngineDownloadEvent { Id = id, State = EngineFlavourStates.Installed, BytesDone = 100, BytesTotal = 100 });
+        return Task.CompletedTask;
+    }
 
     /// <summary>When set, the next remove is refused with this reason (after "removing" was announced).</summary>
     public string? RefuseNextRemove { get; set; }

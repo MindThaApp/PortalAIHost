@@ -983,4 +983,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sağlık denetimleri</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Motor indirmeleri</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Yapay zekanızı daha hızlı ve yetenekli yapan ek motorlar. İstediklerinizi indirin; her biri kullanılmadan önce denetlenir ve var olan bir dosyanın yerine asla geçmez.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>İndir</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Sohbet motoru</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Görüntü motoru</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA çalışma zamanı</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Büyütücü</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Motor</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Yüklendi</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>İndirmeye hazır</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Windows tarafından engellendi</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) bu motorun bu bilgisayarda çalışmasına izin vermiyor. Windows tarafından engellendi. Diğer motorlarınız her zamanki gibi çalışır.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Yakında</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Bu motor henüz yayımlanmadı. Hazır olduğunda burada görünecek.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>İndirme başarısız. Yeniden denemek için İndir'e basın.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Başlıyor...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>İndirme denetleniyor...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Hazırlanıyor...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>{0} / {1} indiriliyor</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>{0} indir. Kullanılmadan önce denetlenir.</value></data>
 </root>

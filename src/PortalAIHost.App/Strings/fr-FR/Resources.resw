@@ -986,4 +986,24 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vérifications d’état</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Téléchargements de moteurs</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Des moteurs supplémentaires qui rendent votre IA plus rapide ou plus capable. Téléchargez ceux que vous voulez ; chacun est vérifié avant utilisation et ne remplace jamais un fichier existant.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Moteur de discussion</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Moteur d'images</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Agrandisseur</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Moteur</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Installé</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Prêt à télécharger</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Bloqué par Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) n'autorise pas ce moteur sur ce PC. Bloqué par Windows. Vos autres moteurs continuent de fonctionner normalement.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Bientôt disponible</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Ce moteur n'est pas encore publié. Il apparaîtra ici dès qu'il sera prêt.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Échec du téléchargement. Appuyez sur Télécharger pour réessayer.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Démarrage...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Vérification du téléchargement...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Préparation...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Téléchargement de {0} sur {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Télécharger {0}. Il est vérifié avant utilisation.</value></data>
 </root>
