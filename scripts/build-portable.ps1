@@ -1,0 +1,101 @@
+<#
+.SYNOPSIS
+  Builds an unzip-and-run (unpackaged) x64 test build of Portal AI Host into builds\portable\<Name>\ and a .zip beside it.
+.DESCRIPTION
+  Same publish steps and engine layout as build-msix.ps1, but no package: the window (self-contained Windows App SDK)
+  and the NativeAOT host sit side by side, with a portable.marker file that makes both keep their data under
+  %LOCALAPPDATA%\PortalAIHost-portable. The engine folders (engine\vulkan, engine\cpu, optional ffmpeg, sdcpp, voice,
+  upscale) are copied from -EngineRoot (default: this checkout's engine\ folder).
+.PARAMETER Name
+  Output name, for example PortalAIHost-1.0.6-beta1-portable-x64.
+.PARAMETER EngineRoot
+  Folder with the fetched engine folders (the gitignored engine\ of the main checkout).
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Name,
+    [string]$EngineRoot
+)
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+if (-not $EngineRoot) { $EngineRoot = Join-Path $repo 'engine' }
+$appDir = Join-Path $repo 'src\PortalAIHost.App'
+$svcDir = Join-Path $repo 'src\PortalAIHost.Service'
+$vswhereDir = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
+if (Test-Path $vswhereDir) { $env:PATH = "$env:PATH;$vswhereDir" }
+$pathMap = "$repo=C:\src\PortalAIHost"
+$work = Join-Path ([IO.Path]::GetTempPath()) ('portalaihost-portable-' + [guid]::NewGuid().ToString('N'))
+$out = Join-Path $repo "builds\portable"
+$layout = Join-Path $out $Name
+if (Test-Path $layout) { throw "$layout already exists; pick a new -Name." }
+
+function Invoke-Publish([string]$project, [string[]]$extra) {
+    $log = & dotnet publish $project -c Release @extra '-p:CrashEnvironment=dev' -p:PathMap="$pathMap" -nologo -v q 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $log | Select-String 'error' | Select-Object -First 5 | ForEach-Object { Write-Host $_.Line.Trim() }
+        throw "dotnet publish failed: $project"
+    }
+}
+function Copy-Engine([string]$rel, [string]$destRel) {
+    $src = Join-Path $EngineRoot $rel
+    if (-not (Test-Path $src)) { Write-Warning "engine\$rel not found: left out."; return $false }
+    $dest = Join-Path $layout "engine\$destRel"
+    New-Item -ItemType Directory -Force $dest | Out-Null
+    Copy-Item (Join-Path $src '*') $dest -Recurse -Force
+    Remove-Item (Join-Path $dest '.engine-fetch') -Force -ErrorAction SilentlyContinue
+    return $true
+}
+
+try {
+    New-Item -ItemType Directory -Force $work, $layout | Out-Null
+    Invoke-Publish $svcDir @('-r', 'win-x64', '-o', (Join-Path $work 'svc'))
+    Invoke-Publish $appDir @('-r', 'win-x64', '-p:Platform=x64', '-o', (Join-Path $work 'app'))
+    Copy-Item (Join-Path $work 'app\*') $layout -Recurse -Force
+    Copy-Item (Join-Path $work 'svc\PortalAIHost.Service.exe') $layout
+    Get-ChildItem $layout -Recurse -Include *.pdb | Remove-Item -Force
+    Get-ChildItem $layout -Filter 'aspnetcorev2_inprocess.dll' | Remove-Item -Force
+    foreach ($exe in 'PortalAIHost.App.exe', 'PortalAIHost.Service.exe') {
+        if (-not (Test-Path (Join-Path $layout $exe))) { throw "$exe missing from the publish." }
+    }
+    [IO.File]::WriteAllText((Join-Path $layout 'portable.marker'), "Portable mode: data lives in %LOCALAPPDATA%\PortalAIHost-portable. Delete this file to use the normal folders.`r`n")
+
+    # Signed model lists (the host starts with downloads off without them).
+    $catSrc = Join-Path $repo 'catalogue'
+    $catDest = Join-Path $layout 'catalogue'
+    New-Item -ItemType Directory -Force $catDest | Out-Null
+    foreach ($f in 'catalogue.json', 'catalogue.json.sig', 'catalogue-gen.json', 'catalogue-gen.json.sig') {
+        if (Test-Path (Join-Path $catSrc $f)) { Copy-Item (Join-Path $catSrc $f) $catDest }
+    }
+
+    $have = @()
+    foreach ($e in @(@('vulkan', 'vulkan'), @('cpu', 'cpu'), @('ffmpeg', 'ffmpeg'), @('voice', 'voice'), @('upscale', 'upscale'),
+                     @('sdcpp\vulkan', 'sdcpp\vulkan'), @('sdcpp\cpu', 'sdcpp\cpu'))) {
+        if (Copy-Engine $e[0] $e[1]) { $have += $e[0] }
+    }
+
+    # engine\flavours.json: pins of the engine builds the host may download later (CUDA). Placeholder entries are listed
+    # but the host refuses to install them.
+    $list = @()
+    foreach ($lf in Get-ChildItem (Join-Path $repo 'engine') -Filter '*.lock.json') {
+        $l = Get-Content -Raw $lf.FullName | ConvertFrom-Json
+        if (-not $l.PSObject.Properties['flavours']) { continue }
+        foreach ($f in @($l.flavours)) {
+            if ("$($f.arch)" -ne 'x64') { continue }
+            $raw = ConvertTo-Json -InputObject $f -Depth 8 -Compress
+            $ph = ($raw -match 'PLACEHOLDER') -or ("$($f.sha256)" -notmatch '^[0-9a-fA-F]{64}$') -or ([long]$f.size -le 0) -or (@($f.files).Count -eq 0)
+            $f | Add-Member -NotePropertyName placeholder -NotePropertyValue ([bool]$ph) -Force
+            $list += $f
+        }
+    }
+    New-Item -ItemType Directory -Force (Join-Path $layout 'engine') | Out-Null
+    [IO.File]::WriteAllText((Join-Path $layout 'engine\flavours.json'),
+        (ConvertTo-Json -InputObject ([ordered]@{ schema = 1; flavours = @($list) }) -Depth 8), [Text.UTF8Encoding]::new($false))
+    $real = @($list | Where-Object { -not $_.placeholder }).Count
+
+    $zip = Join-Path $out "$Name.zip"
+    if (Test-Path $zip) { throw "$zip already exists." }
+    Compress-Archive -Path (Join-Path $layout '*') -DestinationPath $zip -CompressionLevel Optimal
+    Write-Host ("Engines: {0}. CUDA entries: {1} listed, {2} real (not placeholder)." -f ($have -join ', '), @($list).Count, $real)
+    Write-Host ("Zip: {0} ({1:N0} MB)" -f $zip, ((Get-Item $zip).Length / 1MB))
+}
+finally { Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue }

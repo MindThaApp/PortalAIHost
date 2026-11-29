@@ -20,7 +20,9 @@ public sealed partial class AboutPage : Page
 
     public AboutViewModel ViewModel { get; }
 
-    private static string DataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost");
+    private static string DataFolder => Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+        ? Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost");
 
     private static void CopyText(string text)
     {

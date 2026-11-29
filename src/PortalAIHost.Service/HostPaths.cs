@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using Portal.AiHost.Platform.Windows.Pipes;
+using Portal.AiHost.Platform.Windows.Portable;
 using Portal.AiHost.Server;
 
 namespace PortalAIHost.Service;
@@ -49,6 +50,11 @@ public sealed partial record HostPaths(string DataRoot, bool TestMode, string Di
     /// <summary>The packaged host's LocalState, or a per-user folder for unpackaged developer runs.</summary>
     private static string RealLocalState()
     {
+        if (PortableMode.IsPortable)
+        {
+            return Path.Combine(PortableMode.DataRoot, "LocalState");
+        }
+
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         if (PackageFamilyName() is { } pfn)
         {

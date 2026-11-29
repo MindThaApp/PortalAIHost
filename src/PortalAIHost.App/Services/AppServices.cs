@@ -60,7 +60,9 @@ public static class AppServices
                 async ct => (await pipe.GetStatusAsync(ct).ConfigureAwait(false)).Connected,
                 protocolStart: StartByProtocolAsync);
             Startup = new WindowsStartupControl();
-            stateFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
+            stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+                ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
             if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
         }
         EngineTip = new EngineTipStore(stateFolder);
