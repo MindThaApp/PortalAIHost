@@ -29,6 +29,19 @@ public interface ISpeechEngine
     Task<PcmAudio> SynthesizeAsync(SpeechChunkRequest request, CancellationToken ct);
 }
 
+/// <summary>
+/// An engine that also turns speech into text. The real voice engine does both; a fake or an older engine may only speak,
+/// and the host then leaves the transcription route switched off.
+/// </summary>
+public interface ISpeechRecognizer
+{
+    /// <summary>The listening model is installed and the engine is present.</summary>
+    bool CanTranscribe { get; }
+
+    /// <summary>Reads 16 kHz mono audio. Throws <see cref="Portal.AiHost.Core.Abstractions.EngineException"/> on engine failure.</summary>
+    Task<string> TranscribeAsync(PcmAudio audio16k, string? language, CancellationToken ct);
+}
+
 /// <summary>Turns a non-WAV sample (MP3) into a WAV file. Null when this host cannot decode it.</summary>
 public interface IAudioDecoder
 {

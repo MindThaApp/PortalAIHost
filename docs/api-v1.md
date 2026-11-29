@@ -847,6 +847,23 @@ overwrite another file. Every file the host makes carries a WAV `LIST/INFO` comm
 **Output formats.** WAV (16-bit mono, 24 kHz) only. MP3 output is not offered yet; the capability's `formats` list will say
 when it is.
 
+### Speech to text (host 1.1)
+
+**`POST /v1/audio/transcriptions`** turns a recording into text, on this PC, with Whisper base.en (English). It is
+OpenAI-compatible and needs a token like every other route. Send the recording in one of three ways:
+
+- JSON: `{ "audio_base64": "...", "format": "wav", "language": "en" }` (`format` and `language` are optional).
+- The bare file as the body with `Content-Type: audio/wav` (`?language=en` is optional).
+- An OpenAI-style `multipart/form-data` form with a `file` part (and an optional `language` part; `model` is ignored).
+
+The recording is a WAV file of any rate (it is converted to 16 kHz mono; MP3 works when `voice.sample_formats` lists
+`mp3`), at most `voice.max_transcribe_seconds` (120) long and within `max_request_bytes`. Answer `200`:
+`{ "text": "Hello there.", "duration_seconds": 2.4 }`; silence gives `"text": ""`. Errors: `400 unsupported_audio` (not a
+readable recording), `400 invalid_request` (missing audio, too long), `503 no_model` (the listening model is not
+installed) and `503 engine_error`. Check `voice.transcription` in `/host/capabilities` first; it is absent on older hosts
+and `false` while the model is not installed. The recording is held in memory only: the host never writes it to disk.
+Listening and speaking share one voice engine, one request at a time, so stop speech before you start listening.
+
 Client library: `GetVoiceCapabilitiesAsync`, `ListVoicesAsync`, `CreateVoiceAsync`, `RenameVoiceAsync`, `DeleteVoiceAsync`,
 `StartSpeechAsync`, `GetSpeechJobAsync`, `CancelSpeechAsync`, `DownloadSpeechAsync` and `SpeakAsync` (start, poll, download).
 
@@ -885,9 +902,6 @@ Everything a chat screen needs is in v1:
 
 ## 9. Reserved for later (do not use yet)
 
-- **Speech to text:** `POST /v1/audio/transcriptions` (OpenAI-compatible, optional and off by default). Until it is
-  enabled it returns `404 feature_disabled`. When enabled, a `transcription` section appears in
-  `/host/capabilities` and `/host/status`.
 - **Remote access over the internet:** the same endpoints and tokens, end-to-end encrypted through a relay, after
   the same one-time pairing. Not available yet.
 

@@ -21,6 +21,11 @@ The upscale models are downloaded by the user to the host's model folders; none 
 Text-to-speech model, multi-language v1.0 export for sherpa-onnx.
 Licence: Apache License 2.0. https://huggingface.co/hexgrad/Kokoro-82M
 
+## Whisper base.en (speech to text)
+
+Speech recognition model by OpenAI, ONNX export for sherpa-onnx (sherpa-onnx-whisper-base.en).
+Licence: MIT License. Copyright (c) 2022 OpenAI. https://github.com/openai/whisper
+
 ## Pocket TTS (voice cloning)
 
 Text-to-speech model by Kyutai. The model weights are licensed under Creative Commons Attribution 4.0 (CC-BY-4.0):

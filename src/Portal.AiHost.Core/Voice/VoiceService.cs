@@ -83,6 +83,8 @@ public sealed class VoiceService : IAsyncDisposable
             Formats = a.Speech ? ["wav"] : [],
             Reason = a.Speech ? null : a.Reason ?? UnavailableReasons.NoModel,
             SampleFormats = sampleFormats,
+            Transcription = _engine is ISpeechRecognizer ? CanTranscribe : null,
+            MaxTranscribeSeconds = _engine is ISpeechRecognizer ? MaxTranscribeSeconds : null,
             MaxSampleSeconds = (int)Library.MaxSampleSeconds,
             MaxTextChars = _options.Limits.MaxTextChars,
             MaxJobsPerApp = _options.Limits.MaxJobsPerApp,
@@ -103,6 +105,73 @@ public sealed class VoiceService : IAsyncDisposable
         pipeline.Map("GET", Routes.SpeechJobById, GetJobAsync);
         pipeline.Map("GET", Routes.SpeechJobAudio, GetJobAudioAsync);
         pipeline.Map("DELETE", Routes.SpeechJobById, CancelJobAsync);
+        if (_engine is ISpeechRecognizer)
+        {
+            // Replaces the "feature_disabled" placeholder. Raw body: JSON, a bare audio file or an OpenAI-style form.
+            pipeline.Map("POST", Routes.AudioTranscriptions, TranscribeAsync, rawBody: true);
+        }
+    }
+
+    /// <summary>The longest recording the transcription route accepts.</summary>
+    public const int MaxTranscribeSeconds = 120;
+    private const int TranscribeRate = 16000;
+
+    private bool CanTranscribe => _engine is ISpeechRecognizer { CanTranscribe: true };
+
+    // ---- transcription -------------------------------------------------------------------------
+
+    private async Task TranscribeAsync(ApiContext ctx)
+    {
+        var recognizer = (ISpeechRecognizer)_engine;
+        if (!recognizer.CanTranscribe)
+        {
+            throw new ApiException(ErrorCodes.NoModel, "No speech to text model is installed.");
+        }
+
+        var (audio, language) = TranscriptionInput.Read(ctx.Request);
+        byte[] wav;
+        if (WavAudio.LooksLikeWav(audio))
+        {
+            wav = audio;
+        }
+        else if (WavAudio.LooksLikeMp3(audio) && _decoder is not null && _decoder.Formats.Contains(VoiceSampleFormats.Mp3))
+        {
+            try
+            {
+                wav = await _decoder.DecodeToWavAsync(audio, VoiceSampleFormats.Mp3, ctx.Aborted).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidOperationException or AudioFormatException)
+            {
+                throw new ApiException(ErrorCodes.UnsupportedAudio, "The MP3 file could not be read.");
+            }
+        }
+        else
+        {
+            throw new ApiException(ErrorCodes.UnsupportedAudio, "The recording must be a WAV file.");
+        }
+
+        PcmAudio pcm;
+        try
+        {
+            pcm = WavAudio.ConvertToMono(wav, TranscribeRate);
+        }
+        catch (AudioFormatException)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedAudio, "The recording is not a WAV file the host can read.");
+        }
+
+        var seconds = pcm.Samples.Length / (double)TranscribeRate;
+        if (seconds > MaxTranscribeSeconds)
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest,
+                $"The recording is longer than {MaxTranscribeSeconds} seconds.");
+        }
+
+        var text = seconds < 0.2
+            ? ""
+            : await recognizer.TranscribeAsync(pcm, language, ctx.Aborted).ConfigureAwait(false);
+        await ctx.WriteJsonAsync(200, new TranscriptionResponse { Text = text.Trim(), DurationSeconds = Math.Round(seconds, 2) },
+            AiHostJsonContext.Default.TranscriptionResponse).ConfigureAwait(false);
     }
 
     public async ValueTask DisposeAsync()

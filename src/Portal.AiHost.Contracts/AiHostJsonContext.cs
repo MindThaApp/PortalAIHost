@@ -44,6 +44,8 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(VoiceRenameRequest))]
 [JsonSerializable(typeof(VoiceInfo))]
 [JsonSerializable(typeof(VoiceList))]
+[JsonSerializable(typeof(TranscriptionRequest))]
+[JsonSerializable(typeof(TranscriptionResponse))]
 [JsonSerializable(typeof(SpeechJobRequest))]
 [JsonSerializable(typeof(SpeechJobInfo))]
 [JsonSerializable(typeof(ControlEnvelope))]

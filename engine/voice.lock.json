@@ -1,5 +1,5 @@
 {
-  "note": "Pinned downloads for the voice engine: the voice helper (a small loopback server around sherpa-onnx, built from this repo) and the speech models. Every tag, asset, sha256 and size is a placeholder: scripts/fetch-voice.ps1 refuses to download until they are replaced with the values of real releases (owner approval needed for the download). Model licences are checked before a model is pinned: cloning = Pocket TTS (CC-BY-4.0, use needs the speaker's consent), fixed voices = Kokoro-82M (Apache-2.0).",
+  "note": "Pinned downloads for the voice engine: the voice helper (a small loopback server around sherpa-onnx, built from this repo; its release is still a placeholder until the owner publishes it) and the speech models. Models with real values are downloaded by scripts/fetch-voice.ps1 -Models; entries that are still placeholders are skipped with a warning. Model licences are checked before a model is pinned: fixed voices = Kokoro-82M (Apache-2.0), speech to text = Whisper base.en (MIT), cloning = Pocket TTS (CC-BY-4.0, use needs the speaker's consent; not pinned yet).",
   "helper": {
     "source": "https://github.com/MindThaApp/PortalAIHost/releases/download",
     "tag": "PLACEHOLDER-TAG",
@@ -27,10 +27,23 @@
       "folder": "fixed",
       "name": "Kokoro-82M (built-in voices)",
       "license": "Apache-2.0",
-      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download",
-      "asset": "PLACEHOLDER-kokoro-onnx.zip",
-      "sha256": "PLACEHOLDER-SHA256",
-      "size": 0
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models",
+      "asset": "kokoro-multi-lang-v1_0.tar.bz2",
+      "sha256": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4",
+      "size": 349886476,
+      "archive": "tar.bz2",
+      "strip": 1
+    },
+    {
+      "folder": "stt",
+      "name": "Whisper base.en (speech to text)",
+      "license": "MIT",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models",
+      "asset": "sherpa-onnx-whisper-base.en.tar.bz2",
+      "sha256": "475bc7052ce299c007f6d5d5407ba8601f819a2867f6eecee510ed17df581542",
+      "size": 208576005,
+      "archive": "tar.bz2",
+      "strip": 1
     }
   ]
 }
