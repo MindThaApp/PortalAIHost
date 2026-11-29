@@ -9,7 +9,7 @@ namespace Portal.AiHost.Core.Voice;
 
 public sealed class SpeechJobOptions
 {
-    /// <summary>Folder the host owns for result files. Files here are only ever created, never overwritten or deleted.</summary>
+    /// <summary>Folder the host owns for result files. Files are created under unique names, never overwritten. Old ones are swept (see <see cref="SpeechCleanup"/>).</summary>
     public required string OutputDirectory { get; init; }
 
     public int MaxTextChars { get; init; } = 20_000;
@@ -22,8 +22,75 @@ public sealed class SpeechJobOptions
     /// <summary>How many finished jobs stay in the list (the files stay on disk).</summary>
     public int MaxRememberedJobs { get; init; } = 200;
 
+    /// <summary>Result WAVs older than this are swept. All of them are swept when the host starts.</summary>
+    public TimeSpan ResultMaxAge { get; init; } = TimeSpan.FromHours(1);
+
+    /// <summary>How often the sweep runs while the host is up.</summary>
+    public TimeSpan SweepInterval { get; init; } = TimeSpan.FromMinutes(10);
+
     public double MinSpeed { get; init; } = 0.5;
     public double MaxSpeed { get; init; } = 2.0;
+}
+
+/// <summary>
+/// Removes spoken-answer WAVs the host made. Strictly scoped: only files directly inside the host's own output folder whose
+/// name matches the pattern the host writes (speech-*.wav), never links or folders, never anything deeper.
+/// </summary>
+public static class SpeechCleanup
+{
+    public const string FilePattern = "speech-*.wav";
+
+    /// <summary>Deletes matching files last written before <paramref name="cutoff"/> (null: all). Returns how many were removed.</summary>
+    public static int Sweep(string outputDirectory, DateTime? cutoffUtc)
+    {
+        var removed = 0;
+        try
+        {
+            var dir = new DirectoryInfo(outputDirectory);
+            if (!dir.Exists || dir.Attributes.HasFlag(FileAttributes.ReparsePoint))
+            {
+                return 0;
+            }
+
+            foreach (var file in dir.EnumerateFiles(FilePattern, SearchOption.TopDirectoryOnly))
+            {
+                try
+                {
+                    if (file.Attributes.HasFlag(FileAttributes.ReparsePoint) || file.LinkTarget is not null)
+                    {
+                        continue;
+                    }
+
+                    if (!string.Equals(file.DirectoryName, Path.TrimEndingDirectorySeparator(dir.FullName), StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    if (cutoffUtc is { } c && file.LastWriteTimeUtc >= c)
+                    {
+                        continue;
+                    }
+
+                    file.Delete();
+                    removed++;
+                }
+                catch (IOException)
+                {
+                }
+                catch (UnauthorizedAccessException)
+                {
+                }
+            }
+        }
+        catch (IOException)
+        {
+        }
+        catch (UnauthorizedAccessException)
+        {
+        }
+
+        return removed;
+    }
 }
 
 /// <summary>Splits text into pieces a voice engine reads well: sentence ends first, then spaces, never over the limit.</summary>
@@ -135,8 +202,31 @@ public sealed class SpeechJobManager : IAsyncDisposable
         _engine = engine;
         _options = options;
         _time = time ?? TimeProvider.System;
+        SpeechCleanup.Sweep(_options.OutputDirectory, null);
         _worker = Task.Run(RunAsync);
+        _sweeper = Task.Run(SweepLoopAsync);
     }
+
+    private readonly Task _sweeper;
+
+    private async Task SweepLoopAsync()
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(_options.SweepInterval, _time);
+            while (await timer.WaitForNextTickAsync(_stop.Token).ConfigureAwait(false))
+            {
+                SweepOld();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    /// <summary>Removes result files older than the configured age.</summary>
+    public int SweepOld() =>
+        SpeechCleanup.Sweep(_options.OutputDirectory, _time.GetUtcNow().UtcDateTime - _options.ResultMaxAge);
 
     public SpeechJobOptions Options => _options;
 
@@ -283,6 +373,14 @@ public sealed class SpeechJobManager : IAsyncDisposable
         try
         {
             await _worker.ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+
+        try
+        {
+            await _sweeper.ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
