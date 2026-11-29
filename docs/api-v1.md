@@ -722,7 +722,7 @@ user picked; the list in `generation` is the union over all models. A request a 
   Use this for a big picture. The upload is copied into the job's own work folder, so it can expire or be deleted
   once the job is queued. Another app's id, an unfinished upload or a video is `404 not_found`.
 
-Every picture must be PNG or JPEG (checked by its first bytes; WebP is `400 invalid_request`) and at most 16 MiB
+Every picture must be PNG or JPEG (checked by its first bytes; WebP is `400 invalid_request`) and at most 32 MiB
 (`400 invalid_request`, `param` names the field). The host scales a picture to the clip size, so give the clip
 `width` and `height` of the same shape as the picture (a different shape is cropped).
 

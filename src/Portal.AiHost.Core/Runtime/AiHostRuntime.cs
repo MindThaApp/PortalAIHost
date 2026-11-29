@@ -508,6 +508,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             {
                 MaxRequestBytes = _o.Pipeline.MaxRequestBytes,
                 MaxChatRequestBytes = _o.Pipeline.MaxChatRequestBytes,
+                MaxImageBytes = ApiLimits.MaxImageBytes,
+                MaxImagesPerRequest = ApiLimits.MaxImagesPerRequest,
                 MaxUploadBytes = UploadMaxBytes > 0 ? UploadMaxBytes : null,
             },
             Endpoints =

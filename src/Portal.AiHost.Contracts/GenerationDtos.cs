@@ -45,7 +45,7 @@ public static class GenerationLimits
     public const int MaxFps = 60;
     public const double MaxCfgScale = 30;
 
-    /// <summary>A start picture or mask (image to image, inpaint): file size, side and pixel limits.</summary>
+    /// <summary>Any input picture (start, end, mask or reference): file size, side and pixel limits.</summary>
     public const int MaxInputImageBytes = 32 * 1024 * 1024;
     public const int MaxInputSide = 4096;
     public const long MaxInputPixels = 16_000_000;
@@ -55,9 +55,6 @@ public static class GenerationLimits
 
     /// <summary>Finished jobs remembered per host; older ones are forgotten (their files stay).</summary>
     public const int MaxRememberedJobs = 200;
-
-    /// <summary>Largest start, end or reference picture, in bytes after decoding (PNG or JPEG).</summary>
-    public const int MaxInputImageBytes = 16 * 1024 * 1024;
 
     /// <summary>Most reference pictures a request may list (a model's own limit may be lower).</summary>
     public const int MaxReferenceImages = 4;
