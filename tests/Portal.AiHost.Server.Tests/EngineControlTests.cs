@@ -123,4 +123,71 @@ public sealed class EngineControlTests
         Assert.True(Directory.Exists(Path.Combine(root.Path, "engines", "llama-cuda12")));
         Assert.Empty(Directory.GetFiles(Path.Combine(root.Path, "engines", "llama-cuda12"), "*.part"));
     }
+
+    private sealed class StubProbe : Portal.AiHost.Core.Abstractions.IHardwareProbe
+    {
+        public string Vendor = "nvidia";
+        public string Fingerprint = "fp-1";
+        public int Probes;
+
+        public Task<Portal.AiHost.Core.Abstractions.HardwareProfile> ProbeAsync(CancellationToken ct)
+        {
+            Probes++;
+            return Task.FromResult(new Portal.AiHost.Core.Abstractions.HardwareProfile("windows", "x64", 8, 1L << 34,
+                [new Portal.AiHost.Core.Abstractions.GpuProfile("GPU", Vendor, "0", "1.0", 1L << 33, 1L << 33)], [], Fingerprint));
+        }
+
+        public Portal.AiHost.Core.Abstractions.MemorySnapshot GetMemory() => new(1, 1, []);
+
+        public bool IsOnBattery => false;
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task A_changed_hardware_fingerprint_is_picked_up_and_an_NVIDIA_card_suggests_the_cuda_engine()
+    {
+        using var root = new TestRoot();
+        var zip = Zip();
+        var store = new FlavourStore(Path.Combine(root.Path, "engines"));
+        var probe = new StubProbe { Vendor = "amd" };
+        var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var center = new EngineCenter([Entry("llama-vulkan", zip), Entry("llama-cuda12", zip)], store,
+            new FlavourDownloader(new HttpClient(new ZipHandler(zip)), store), () => SmartAppControlState.Off,
+            _ => Task.CompletedTask, probe, TimeSpan.FromSeconds(30), () => now);
+
+        await center.RefreshHardwareAsync(CancellationToken.None);
+        var first = center.List();
+        Assert.Equal("fp-1", first.Fingerprint);
+        Assert.False(first.NvidiaFound);
+        Assert.Null(first.SuggestedEngine);
+
+        // Within the interval nothing is probed again.
+        probe.Vendor = "nvidia";
+        probe.Fingerprint = "fp-2";
+        await center.RefreshHardwareAsync(CancellationToken.None);
+        Assert.Equal(1, probe.Probes);
+        Assert.Equal("fp-1", center.List().Fingerprint);
+
+        now += TimeSpan.FromMinutes(1);
+        await center.RefreshHardwareAsync(CancellationToken.None);
+        var second = center.List();
+        Assert.Equal(2, probe.Probes);
+        Assert.Equal("fp-2", second.Fingerprint);
+        Assert.True(second.NvidiaFound);
+        Assert.Equal("llama-cuda12", second.SuggestedEngine);
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task No_suggestion_when_Windows_blocks_the_cuda_engine()
+    {
+        using var root = new TestRoot();
+        var zip = Zip();
+        var store = new FlavourStore(Path.Combine(root.Path, "engines"));
+        var center = new EngineCenter([Entry("llama-cuda12", zip)], store,
+            new FlavourDownloader(new HttpClient(new ZipHandler(zip)), store), () => SmartAppControlState.On,
+            _ => Task.CompletedTask, new StubProbe());
+        await center.RefreshHardwareAsync(CancellationToken.None);
+        var list = center.List();
+        Assert.True(list.NvidiaFound);
+        Assert.Null(list.SuggestedEngine);
+    }
 }

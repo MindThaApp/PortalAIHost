@@ -96,13 +96,19 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         new() { Id = "upscale", Engine = "upscale", Size = 30L << 20, State = EngineFlavourStates.Unavailable, Reason = "This engine is not published yet." },
     ];
 
+    /// <summary>Hardware fingerprint the fake engine list reports.</summary>
+    public string EngineFingerprint { get; set; } = "fp-1";
+
+    /// <summary>Engine id the fake list suggests for an NVIDIA card, or null for none.</summary>
+    public string? EngineSuggested { get; set; }
+
     /// <summary>Ids sent to <see cref="DownloadEngineAsync"/>.</summary>
     public List<string> EngineDownloads { get; } = new();
 
     public Task<EngineListing> ListEnginesAsync(CancellationToken ct = default)
     {
         Require();
-        lock (_gate) return Task.FromResult(new EngineListing { Engines = [.. Engines], Folder = "engines" });
+        lock (_gate) return Task.FromResult(new EngineListing { Engines = [.. Engines], Folder = "engines", Fingerprint = EngineFingerprint, NvidiaFound = EngineSuggested is not null, SuggestedEngine = EngineSuggested });
     }
 
     public Task DownloadEngineAsync(string id, CancellationToken ct = default)

@@ -972,6 +972,9 @@
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>エンジンのダウンロード</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>AI をより速く、より高性能にする追加エンジンです。必要なものをダウンロードしてください。各エンジンは使う前に検証され、既にあるファイルを置き換えることはありません。</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA カードが見つかりました</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>お使いの NVIDIA グラフィックスカードで、より高速なエンジンを使えます。回答も画像も速くなります。</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>チャットエンジン</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>画像エンジン</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA ランタイム</value></data>

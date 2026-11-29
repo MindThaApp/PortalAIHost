@@ -390,7 +390,7 @@ public sealed class HostShell : IAsyncDisposable
                 Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(root));
             Engines = new EngineCenter(manifest, engineStore,
                 new Portal.AiHost.Engine.Flavours.FlavourDownloader(engineHttp, engineStore, options: _o.EngineDownloadOptions),
-                _o.SmartAppControl ?? (() => Portal.AiHost.Engine.Hardware.SmartAppControl.Read()), PushEngineDownloadAsync);
+                _o.SmartAppControl ?? (() => Portal.AiHost.Engine.Hardware.SmartAppControl.Read()), PushEngineDownloadAsync, _o.Hardware);
             var engines = Engines;
             Runtime.HardwareInfo = engines.Capabilities;
         }

@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Pobieranie silników</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Dodatkowe silniki, dzięki którym Twoja AI jest szybsza lub zdolniejsza. Pobierz te, które chcesz; każdy jest sprawdzany przed użyciem i nigdy nie zastępuje istniejącego pliku.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Znaleziono kartę NVIDIA</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Twoja karta graficzna NVIDIA może używać szybszego silnika. Pobierz go, aby odpowiedzi i obrazy powstawały szybciej.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Pokaż</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Silnik czatu</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Silnik obrazów</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Środowisko NVIDIA</value></data>

@@ -18,6 +18,19 @@ public sealed partial class SettingsViewModel
 
     [ObservableProperty] private bool _hasEngines;
 
+    private readonly IEngineTipState? _engineTip;
+    private string? _tipFingerprint;
+
+    /// <summary>True while the "NVIDIA card found: get the faster engine" bar shows (once per hardware fingerprint).</summary>
+    [ObservableProperty] private bool _showNvidiaTip;
+
+    /// <summary>Called when the person closes the bar: it stays away until the hardware changes.</summary>
+    public void DismissNvidiaTip()
+    {
+        if (_tipFingerprint is { } f) _engineTip?.SaveDismissed(f);
+        ShowNvidiaTip = false;
+    }
+
     private void InitEngines()
     {
         if (_enginesSubscribed) return;
@@ -42,11 +55,13 @@ public sealed partial class SettingsViewModel
                 Engines.Clear();
                 foreach (var e in list.Engines) Engines.Add(new EngineRowViewModel(e, _s));
                 HasEngines = Engines.Count > 0;
+                _tipFingerprint = list.Fingerprint;
+                ShowNvidiaTip = list is { NvidiaFound: true, SuggestedEngine: not null, Fingerprint: { } fp } && _engineTip?.DismissedFingerprint != fp;
             });
         }
         catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
         {
-            _ui.Post(() => { Engines.Clear(); HasEngines = false; });
+            _ui.Post(() => { Engines.Clear(); HasEngines = false; ShowNvidiaTip = false; });
         }
     }
 

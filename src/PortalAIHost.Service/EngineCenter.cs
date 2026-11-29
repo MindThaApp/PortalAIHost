@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Engine.Flavours;
@@ -22,10 +23,21 @@ internal sealed class EngineCenter
     private readonly Func<EngineDownloadEvent, Task> _push;
     private readonly ConcurrentDictionary<string, string> _busy = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, string> _failed = new(StringComparer.Ordinal);
+    private readonly IHardwareProbe? _probe;
+    private readonly TimeSpan _probeEvery;
+    private readonly Func<DateTime> _now;
+    private readonly SemaphoreSlim _probeGate = new(1, 1);
+    private DateTime _probedAt = DateTime.MinValue;
+    private volatile string? _fingerprint;
+    private volatile bool _nvidia;
 
     public EngineCenter(IReadOnlyList<FlavourEntry> manifest, FlavourStore store, FlavourDownloader downloader,
-        Func<SmartAppControlState> smartAppControl, Func<EngineDownloadEvent, Task> push)
+        Func<SmartAppControlState> smartAppControl, Func<EngineDownloadEvent, Task> push,
+        IHardwareProbe? probe = null, TimeSpan? probeEvery = null, Func<DateTime>? now = null)
     {
+        _probe = probe;
+        _probeEvery = probeEvery ?? TimeSpan.FromSeconds(30);
+        _now = now ?? (() => DateTime.UtcNow);
         _manifest = manifest;
         _store = store;
         _downloader = downloader;
@@ -52,6 +64,38 @@ internal sealed class EngineCenter
 
     private string? BlockedReason(FlavourEntry e) =>
         NeedsCuda(e) && _sac() == SmartAppControlState.On ? BackendSelector.BlockedByWindows : null;
+
+    /// <summary>
+    /// Probes the hardware again (at most once per interval). When the fingerprint differs from the last one, which means
+    /// a GPU or driver change, the failure notes are cleared so the list is made afresh for the new hardware.
+    /// </summary>
+    public async Task RefreshHardwareAsync(CancellationToken ct)
+    {
+        if (_probe is null) return;
+        await _probeGate.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            if (_now() - _probedAt < _probeEvery) return;
+            HardwareProfile profile;
+            try
+            {
+                profile = await _probe.ProbeAsync(ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                return; // Keep the last answer; try again next time.
+            }
+
+            _probedAt = _now();
+            if (_fingerprint is not null && _fingerprint != profile.Fingerprint) _failed.Clear();
+            _fingerprint = profile.Fingerprint;
+            _nvidia = profile.Gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            _probeGate.Release();
+        }
+    }
 
     public EngineListing List()
     {
@@ -91,7 +135,11 @@ internal sealed class EngineCenter
             engines.Add(new EngineFlavourInfo { Id = e.Id, Engine = e.Engine, Size = e.Size, State = state, Reason = reason, Requires = [.. e.Requires] });
         }
 
-        return new EngineListing { Engines = engines, Folder = _store.Root };
+        var suggested = _nvidia
+            ? engines.FirstOrDefault(e => e.Engine == "llama" && e.Id.Contains("cuda", StringComparison.OrdinalIgnoreCase)
+                && e.State == EngineFlavourStates.Available)?.Id
+            : null;
+        return new EngineListing { Engines = engines, Folder = _store.Root, Fingerprint = _fingerprint, NvidiaFound = _nvidia, SuggestedEngine = suggested };
     }
 
     /// <summary>The hardware block's flavour lists: installed flavours, and the ones this PC could still download.</summary>

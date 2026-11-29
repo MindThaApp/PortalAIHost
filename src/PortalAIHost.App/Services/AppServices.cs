@@ -20,6 +20,8 @@ public static class AppServices
     public static ShellViewModel Shell { get; private set; } = null!;
     /// <summary>Decides whether the "update available" bar shows. A no-op outside a packaged install.</summary>
     public static UpdateNudgeService UpdateNudge { get; private set; } = new(new NoUpdateSource(), new NoDismissState(), enabled: false);
+    /// <summary>Remembers the hardware fingerprint the "NVIDIA card found" tip was dismissed for.</summary>
+    public static IEngineTipState EngineTip { get; private set; } = new MemoryEngineTip();
     /// <summary>Opens a page by name (home, models, apps, tryit, settings) and moves the menu selection. Set by the window.</summary>
     public static Action<string>? NavigateTo { get; set; }
 
@@ -61,6 +63,7 @@ public static class AppServices
             stateFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
             if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
         }
+        EngineTip = new EngineTipStore(stateFolder);
         IAppState state = AppOptions.SkipFirstRun ? new FixedAppState(true) : new AppStateStore(stateFolder);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
             UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 }, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
@@ -102,6 +105,13 @@ public static class AppServices
     private sealed class NoUpdateSource : IUpdateSource
     {
         public Task<UpdateQueryResult> QueryAsync(CancellationToken ct) => Task.FromResult(UpdateQueryResult.NoUpdate);
+    }
+
+    private sealed class MemoryEngineTip : IEngineTipState
+    {
+        public string? DismissedFingerprint { get; private set; }
+
+        public void SaveDismissed(string fingerprint) => DismissedFingerprint = fingerprint;
     }
 
     private sealed class NoDismissState : IUpdateNudgeState

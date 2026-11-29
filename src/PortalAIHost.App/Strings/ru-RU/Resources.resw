@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Загрузка движков</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Дополнительные движки, которые делают ваш ИИ быстрее или способнее. Скачивайте нужные; каждый проверяется перед использованием и никогда не заменяет уже имеющийся файл.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Скачать</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Найдена видеокарта NVIDIA</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Ваша видеокарта NVIDIA может работать с более быстрым движком. Скачайте его, чтобы ответы и картинки появлялись быстрее.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Движок чата</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Движок изображений</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Среда NVIDIA</value></data>

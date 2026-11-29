@@ -986,6 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Tải xuống công cụ</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Các công cụ bổ sung giúp AI của bạn nhanh hơn hoặc mạnh hơn. Hãy tải những gì bạn muốn; mỗi công cụ được kiểm tra trước khi dùng và không bao giờ ghi đè tệp bạn đã có.</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Đã tìm thấy card NVIDIA</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Card đồ họa NVIDIA của bạn có thể chạy bộ máy nhanh hơn. Tải về để có câu trả lời và hình ảnh nhanh hơn.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Chỉ cho tôi</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>Công cụ trò chuyện</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Công cụ hình ảnh</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime NVIDIA</value></data>

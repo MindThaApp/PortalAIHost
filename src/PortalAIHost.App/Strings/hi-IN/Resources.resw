@@ -989,6 +989,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>इंजन डाउनलोड</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>अतिरिक्त इंजन जो आपके AI को तेज़ या ज़्यादा सक्षम बनाते हैं। जो चाहें डाउनलोड करें; हर इंजन उपयोग से पहले जाँचा जाता है और आपकी मौजूदा फ़ाइल को कभी नहीं बदलता।</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>डाउनलोड करें</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA कार्ड मिला</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>आपका NVIDIA ग्राफ़िक्स कार्ड तेज़ इंजन चला सकता है। तेज़ जवाबों और इमेज के लिए इसे लें।</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>दिखाएँ</value></data>
   <data name="Vm_Engine_Llama" xml:space="preserve"><value>चैट इंजन</value></data>
   <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>इमेज इंजन</value></data>
   <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA रनटाइम</value></data>

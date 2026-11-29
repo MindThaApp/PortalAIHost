@@ -253,6 +253,7 @@ internal sealed class ControlHandler(HostShell shell)
                     AiHostJsonContext.Default.HealthReport);
 
             case ControlTypes.ListEngines:
+                if (shell.Engines is { } listed) await listed.RefreshHardwareAsync(ct).ConfigureAwait(false);
                 return Ok(id, shell.Engines?.List() ?? new EngineListing(), AiHostJsonContext.Default.EngineListing);
 
             case ControlTypes.DownloadEngine:

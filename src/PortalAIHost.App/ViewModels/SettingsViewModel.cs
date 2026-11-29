@@ -29,8 +29,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private bool _loading;
     private bool _appearanceLoading;
 
-    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null)
+    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null)
     {
+        _engineTip = engineTip;
         _startup = startup ?? new UnavailableStartupControl();
         _applier = applier;
         _shell = shell;
