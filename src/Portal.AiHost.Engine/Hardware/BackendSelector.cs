@@ -40,6 +40,9 @@ public sealed class BackendRequest
     public FlavourMarks? Marks { get; init; }
 
     public string? EngineTag { get; init; }
+
+    /// <summary>Smart App Control state. When it is on, downloaded (unsigned) flavours such as CUDA are not offered.</summary>
+    public SmartAppControlState SmartAppControl { get; init; } = SmartAppControlState.Unknown;
 }
 
 /// <summary>The ordered candidates (first one that loads wins) and why the others were skipped.</summary>
@@ -54,6 +57,9 @@ public static class BackendSelector
     /// <summary>CUDA needs compute capability 6.1 or newer (Pascal and later).</summary>
     public const int MinComputeMajor = 6;
     public const int MinComputeMinor = 1;
+
+    /// <summary>Shown as the CUDA skip reason when Smart App Control stops the downloaded engine.</summary>
+    public const string BlockedByWindows = "Blocked by Windows (Smart App Control). The Vulkan engine is used instead.";
 
     public static BackendChoice Choose(BackendRequest r)
     {
@@ -122,6 +128,12 @@ public static class BackendSelector
         if (!r.IsInstalled(RuntimeProbe.Cuda))
         {
             why = "The CUDA engine is not installed.";
+            return null;
+        }
+
+        if (r.SmartAppControl == SmartAppControlState.On)
+        {
+            why = BlockedByWindows;
             return null;
         }
 

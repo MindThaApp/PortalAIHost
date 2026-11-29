@@ -25,14 +25,15 @@ public class HardwareProbeTests
         int minDriver = 528,
         FlavourMarks? marks = null,
         IReadOnlyList<ListedDevice>? cudaDevices = null,
-        Architecture arch = Architecture.X64)
+        Architecture arch = Architecture.X64,
+        SmartAppControlState sac = SmartAppControlState.Unknown)
     {
         var set = (installed ?? ["cpu", "vulkan", "cuda"]).ToHashSet();
         return new BackendRequest
         {
             Preference = pref, Nvml = nvml, IsInstalled = set.Contains, VulkanProbe = vulkan ?? GoodVulkan,
             MinCudaDriverMajor = minDriver, Marks = marks, EngineTag = "b1", VulkanDriver = "31.0", CudaDevices = cudaDevices,
-            Architecture = arch,
+            Architecture = arch, SmartAppControl = sac,
         };
     }
 
@@ -170,5 +171,54 @@ public class HardwareProbeTests
         Assert.False(m.IsBad("vulkan", "b1", "32.0"));
         Assert.Empty(FlavourMarks.FromLegacyVulkanBad(false, "b1", "31.0").Snapshot());
         Assert.True(new FlavourMarks(m.Snapshot()).IsBad("vulkan", "b1", "31.0"));
+    }
+
+    [Theory]
+    [InlineData(0, SmartAppControlState.Off)]
+    [InlineData(1, SmartAppControlState.On)]
+    [InlineData(2, SmartAppControlState.Evaluation)]
+    [InlineData(7, SmartAppControlState.Unknown)]
+    public void SmartAppControlValueIsParsed(int raw, SmartAppControlState expected)
+    {
+        Assert.Equal(expected, SmartAppControl.Read(() => raw));
+    }
+
+    [Fact]
+    public void SmartAppControlReadNeverThrows()
+    {
+        Assert.Equal(SmartAppControlState.Unknown, SmartAppControl.Read(() => throw new InvalidOperationException()));
+        Assert.Equal(SmartAppControlState.Unknown, SmartAppControl.Read(() => null));
+        Assert.Equal(SmartAppControlState.Unknown, SmartAppControl.Read(() => "x"));
+    }
+
+    [Fact]
+    public void BlockedLoadFailuresAreRecognised()
+    {
+        Assert.True(SmartAppControl.IsBlockedCode(1260));
+        Assert.True(SmartAppControl.IsBlockedCode(unchecked((int)0xC0E90002)));
+        Assert.False(SmartAppControl.IsBlockedCode(unchecked((int)0xC0000135)));
+        Assert.True(SmartAppControl.LooksBlocked("Error: This app has been blocked by your system administrator policy"));
+        Assert.True(SmartAppControl.LooksBlocked("Smart App Control blocked a file"));
+        Assert.False(SmartAppControl.LooksBlocked("CUDA driver version is insufficient"));
+        Assert.False(SmartAppControl.LooksBlocked(null));
+    }
+
+    [Fact]
+    public void SmartAppControlOnKeepsVulkanAndNamesWindows()
+    {
+        var c = BackendSelector.Choose(Req(nvml: Rtx(), sac: SmartAppControlState.On));
+        Assert.DoesNotContain("cuda", Flavours(c));
+        Assert.Contains("vulkan", Flavours(c));
+        Assert.Equal(BackendSelector.BlockedByWindows, c.Skipped["cuda"]);
+    }
+
+    [Theory]
+    [InlineData(SmartAppControlState.Off)]
+    [InlineData(SmartAppControlState.Evaluation)]
+    [InlineData(SmartAppControlState.Unknown)]
+    public void SmartAppControlNotEnforcingStillOffersCuda(SmartAppControlState state)
+    {
+        var c = BackendSelector.Choose(Req(nvml: Rtx(), sac: state));
+        Assert.Equal("cuda", c.First.Flavour);
     }
 }
