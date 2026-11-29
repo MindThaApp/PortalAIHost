@@ -16,7 +16,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 6 | sd.cpp CUDA flavour, retry on Vulkan | partly | selector covers it; no real CUDA build pinned | M | 5 |
 | 7 | Re-probe on fingerprint change, "NVIDIA card found" InfoBar, Engine downloads list | partly | selector text in `BackendSelector.cs`; no Engine downloads list in Settings | M | 3, 4 |
 | 8 | Encoder probe, `/host/media/encoders`, `encode` object | built | `87c4b10`, merge `d9e688f` | - | Media card in Settings: check |
-| 9 | Smart App Control detection, "blocked by Windows" path | missing | no match in `src/` | M | 4 |
+| 9 | Smart App Control detection, "blocked by Windows" path | partly | `Engine/Hardware/SmartAppControl.cs`: registry probe, blocked-load recognition, selector skips CUDA with "Blocked by Windows"; the tooltip waits on the Settings engine list (row 7) | S | 4, 7 |
 | 10 | `/host/uploads` with limits, expiry, ffprobe check | built | `1184bdc`, `5f64372` | - | - |
 | 11 | `portal-upscale.exe` helper and host client | built | `7b32e61`, `src/Portal.AiHost.UpscaleHelper` | - | - |
 | 11a | Upscaler wired into the app (Host routes, UI) | missing | client exists, no caller in App or Server | M | 12, 13 |
