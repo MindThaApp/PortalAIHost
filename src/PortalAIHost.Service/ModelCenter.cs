@@ -145,7 +145,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     /// <summary>False when no trusted model list was loaded (fail closed): only installed models are listed.</summary>
     /// <summary>Image and video models for the stable-diffusion.cpp engine: they download like any other model.</summary>
     private static bool IsGenerationModel(CatalogueEntry e) =>
-        e.Engine == EngineKinds.StableDiffusionCpp && (e.Kind == ModelKinds.Image || e.Kind == ModelKinds.Video);
+        (e.Engine == EngineKinds.StableDiffusionCpp && (e.Kind == ModelKinds.Image || e.Kind == ModelKinds.Video))
+        || (e.Engine == "portal-upscale" && e.Kind == "upscale");
 
     public bool CatalogueAvailable => _catalogue is not null;
 

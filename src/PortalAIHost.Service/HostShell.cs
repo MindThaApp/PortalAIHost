@@ -1136,6 +1136,11 @@ public sealed class HostShell : IAsyncDisposable
             Output = output,
             Media = _o.MediaTools,
             SpeechAudio = (appId, jobId) => _voice?.Jobs.ReadResult(appId, jobId),
+            VideoUpscaler = _o.MediaTools is Portal.AiHost.Engine.FfmpegRunner ffmpeg
+                ? new VideoUpscaleRunner(ffmpeg, Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"), () => _store,
+                    line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line))
+                : null,
+            UpscaleJobsFolder = Path.Combine(root, "jobs", "upscale"),
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         service.MapRoutes(Runtime.Pipeline);
