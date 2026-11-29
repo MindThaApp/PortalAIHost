@@ -43,13 +43,18 @@ internal static class Program
         }
 
         HostShell? shell = null;
+        // The downloaded CUDA builds live in the host's own engines folder (the same one the Engine downloads card fills).
+        var engineManifest = LoadEngineManifest();
+        var cudaStore = new Portal.AiHost.Engine.Flavours.FlavourStore(Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(paths.DataRoot));
+        var llamaCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "llama-cuda12", RuntimeProbe.ExeName);
+        var sdCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "sd-cuda12", "sd-cli.exe");
         var supervisors = new Dictionary<string, IEngineSupervisor>(StringComparer.Ordinal)
         {
-            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat)),
-            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding)),
+            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda),
+            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding), llamaCuda),
             // The second chat engine: a second llama-server process (own port, own Job object) that only a device with Model control fills.
             [ModelSlots.Second(ModelKinds.Chat)] = CreateSupervisor(ModelSlots.Second(ModelKinds.Chat),
-                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat))),
+                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
         };
         var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
         try
@@ -70,7 +75,7 @@ internal static class Program
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
                 OpenPreviousStores = OpenPreviousStores,
                 Catalogue = catalogue,
-                EngineManifest = LoadEngineManifest(),
+                EngineManifest = engineManifest,
                 EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),
                 HostVersion = typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
@@ -84,6 +89,7 @@ internal static class Program
                 GenerationEngine = new SdCppEngine(new SdCppEngineOptions
                 {
                     EngineRoot = Path.Combine(AppContext.BaseDirectory, "engine", "sdcpp"),
+                    Cuda = sdCuda,
                     Log = line => Trace.WriteLine("Portal AI Host: " + line),
                 }),
             }).ConfigureAwait(false);
@@ -241,12 +247,22 @@ internal static class Program
             owned: supervisor);
     }
 
-    private static EngineSupervisor CreateSupervisor(string kind, Func<TimeSpan?> idle) => new(kind, new LlamaServerAdapter(),
+    private static EngineSupervisor CreateSupervisor(string kind, Func<TimeSpan?> idle,
+        Portal.AiHost.Engine.Flavours.CudaFlavourResolver cuda) => new(kind, new LlamaServerAdapter(),
         new EngineSupervisorOptions
         {
             IdleUnloadPolicy = idle,
+            Marks = cuda.Marks,
+            EngineTag = cuda.EngineTag,
+            CudaDriverVersion = cuda.DriverVersion,
             ResolveBinary = (spec, cpu) =>
             {
+                // CUDA first when it is downloaded, verified and the card and driver suit it; otherwise Vulkan, then the processor.
+                if (!cpu && spec.Placement.Backend != RuntimeProbe.Cpu && cuda.Resolve() is { } c)
+                {
+                    return new EngineBinary(RuntimeProbe.Cuda, c.ExePath, c.CudartFolder);
+                }
+
                 var flavour = cpu || spec.Placement.Backend == RuntimeProbe.Cpu ? RuntimeProbe.Cpu : RuntimeProbe.Vulkan;
                 return new EngineBinary(flavour, Path.Combine(AppContext.BaseDirectory, "engine", flavour, RuntimeProbe.ExeName));
             },

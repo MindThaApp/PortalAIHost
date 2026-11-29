@@ -26,6 +26,9 @@ public sealed class EngineSupervisorOptions
 
     public Func<string?>? DriverVersion { get; init; }
 
+    /// <summary>NVIDIA driver version, the key of a CUDA bad mark. Null when the CUDA flavour is not used.</summary>
+    public Func<string?>? CudaDriverVersion { get; init; }
+
     public TimeSpan HealthPollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
 
     /// <summary>Load timeout; null means 60 s plus 10 s per GB of model files.</summary>
@@ -281,7 +284,16 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Run run;
             try
             {
-                run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                try
+                {
+                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                }
+                catch (EngineException) when (IsCudaAttempt(spec))
+                {
+                    // The CUDA build died while loading: mark it bad and retry on the next build (Vulkan, then CPU).
+                    MarkCudaBad("CUDA engine failed to load; using the Vulkan engine.");
+                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                }
             }
             catch (EngineException) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
             {
@@ -307,6 +319,15 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 
     private bool IsVulkanAttempt(EngineLaunchSpec spec) =>
         _o.ResolveBinary(spec, false).Flavour == RuntimeProbe.Vulkan;
+
+    private bool IsCudaAttempt(EngineLaunchSpec spec) =>
+        _o.Marks is not null && !VulkanMarkedBad && _o.ResolveBinary(spec, false).Flavour == RuntimeProbe.Cuda;
+
+    private void MarkCudaBad(string message)
+    {
+        _o.Marks?.Mark(RuntimeProbe.Cuda, _o.EngineTag, _o.CudaDriverVersion?.Invoke(), message);
+        BackendFallback?.Invoke(this, message);
+    }
 
     private void MarkVulkanBad(string message)
     {
@@ -351,6 +372,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             CreateNoWindow = true,
             WorkingDirectory = Path.GetDirectoryName(binary.ExePath)!,
         };
+        CudaPath.Apply(psi, binary.PathPrepend);
         foreach (var a in args)
         {
             psi.ArgumentList.Add(a);
@@ -749,6 +771,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             }
 
             var spec = _requested!;
+            if (crashed.Binary.Flavour == RuntimeProbe.Cuda)
+            {
+                MarkCudaBad("CUDA engine crashed; restarting on the Vulkan engine.");
+            }
+
             var wasVulkan = crashed.Binary.Flavour == RuntimeProbe.Vulkan;
             if (wasVulkan)
             {

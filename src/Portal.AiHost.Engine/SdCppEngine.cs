@@ -18,6 +18,12 @@ public sealed class SdCppEngineOptions
 
     public SdCppOptions Args { get; init; } = new();
 
+    /// <summary>
+    /// The downloaded CUDA build. When it is installed and usable a job starts on it first; if it fails to start the
+    /// failure is marked here and the same job runs again on the Vulkan build. Null means no CUDA build.
+    /// </summary>
+    public Flavours.CudaFlavourResolver? Cuda { get; init; }
+
     /// <summary>Host log sink. Receives exit codes and error kinds only, never prompt text.</summary>
     public Action<string>? Log { get; init; }
 
@@ -96,8 +102,12 @@ public sealed class SdCppEngine : IGenerationEngine
         ct.ThrowIfCancellationRequested();
         var cpu = string.Equals(launch.Placement.Backend, Cpu, StringComparison.OrdinalIgnoreCase);
         // A processor run uses the processor build when there is one, else the graphics-card build with --backend cpu.
-        var exe = (cpu ? ExeFor(Cpu) ?? ExeFor(Vulkan) : ExeFor(Vulkan))
-            ?? throw new EngineException(ErrorCodes.EngineMissing, "The image and video engine is not installed.");
+        var exe = cpu ? ExeFor(Cpu) ?? ExeFor(Vulkan) : ExeFor(Vulkan);
+        var cuda = cpu ? null : _o.Cuda?.Resolve();
+        if (exe is null && cuda is null)
+        {
+            throw new EngineException(ErrorCodes.EngineMissing, "The image and video engine is not installed.");
+        }
 
         // Never overwrite: the output path is a fresh name in the job's own work folder.
         if (File.Exists(launch.OutputPath) || Directory.Exists(launch.OutputPath))
@@ -113,6 +123,31 @@ public sealed class SdCppEngine : IGenerationEngine
             }
         }
 
+        if (cuda is not null)
+        {
+            try
+            {
+                await RunProcessAsync(cuda.ExePath, cuda.CudartFolder, launch, progress, ct).ConfigureAwait(false);
+                return;
+            }
+            catch (EngineException e) when (e.ErrorCode == ErrorCodes.EngineError && !File.Exists(launch.OutputPath))
+            {
+                // The CUDA build did not start or died while loading, and wrote nothing: mark it bad for this driver
+                // and run the same job again on the Vulkan build (never over a file the first run left behind).
+                _o.Cuda!.Marks.Mark(RuntimeProbe.Cuda, _o.Cuda.EngineTag, _o.Cuda.DriverVersion(), e.Message);
+                _o.Log?.Invoke("CUDA engine failed; using the Vulkan engine.");
+                if (exe is null)
+                {
+                    throw new EngineException(ErrorCodes.EngineMissing, "The image and video engine is not installed.");
+                }
+            }
+        }
+
+        await RunProcessAsync(exe!, null, launch, progress, ct).ConfigureAwait(false);
+    }
+
+    private async Task RunProcessAsync(string exe, string? pathPrepend, GenerationLaunch launch, IProgress<GenerationProgress>? progress, CancellationToken ct)
+    {
         var args = SdCppArgs.Build(launch, _o.Args);
         var psi = new ProcessStartInfo(exe)
         {
@@ -125,6 +160,7 @@ public sealed class SdCppEngine : IGenerationEngine
             // The job's work folder: the package folder is read-only, and any stray file lands with the job.
             WorkingDirectory = Path.GetDirectoryName(launch.OutputPath)!,
         };
+        CudaPath.Apply(psi, pathPrepend);
         foreach (var a in args)
         {
             psi.ArgumentList.Add(a);
