@@ -230,6 +230,10 @@ public static partial class CatalogueValidator
             {
                 errors.Add($"{p}: features must not be null");
             }
+            else if (m.Features.Vision && !(m.Files?.Any(f => f.Role == FileRoles.Mmproj) ?? false))
+            {
+                errors.Add($"{p}: a vision model needs a file with role mmproj");
+            }
 
             if (!RepoPattern().IsMatch(m.HfRepo ?? "") || (m.HfRepo ?? "").Contains("..", StringComparison.Ordinal))
             {

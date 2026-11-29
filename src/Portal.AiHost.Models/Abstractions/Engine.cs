@@ -57,6 +57,9 @@ public sealed record EngineLaunchSpec
     public bool SupportsTools { get; init; }
     public bool SupportsReasoning { get; init; }
 
+    /// <summary>Picture projector of a vision chat model (llama-server --mmproj), or null. Never listed in <see cref="ModelFiles"/>.</summary>
+    public string? MmprojFile { get; init; }
+
     /// <summary>Processor threads for generation (llama-server --threads), or null for the engine's own choice.</summary>
     public int? Threads { get; init; }
 

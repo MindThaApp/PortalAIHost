@@ -34,6 +34,8 @@ public sealed class AiHostServerOptions
 
     public int MaxRequestBytes { get; init; } = ApiLimits.MaxRequestBytes;
 
+    public int MaxChatRequestBytes { get; init; } = ApiLimits.MaxChatRequestBytes;
+
     public const int FirstPort = ApiInfo.DefaultPort;
     public const int FirstTestPort = 41890;
     public const int PortRange = 10;
@@ -163,7 +165,7 @@ public sealed class AiHostServer : IAsyncDisposable
             // Local apps only: a sane cap stops a runaway client from exhausting the host.
             k.Limits.MaxConcurrentConnections = MaxConnections;
             // Kestrel's own cap is a backstop one byte above ours, so our OpenAI-shaped 413 wins.
-            k.Limits.MaxRequestBodySize = (long)_options.MaxRequestBytes + 1;
+            k.Limits.MaxRequestBodySize = (long)Math.Max(_options.MaxRequestBytes, _options.MaxChatRequestBytes) + 1;
             k.Limits.MaxRequestHeadersTotalSize = 32 * 1024;
             k.Listen(IPAddress.Loopback, port);
             if (withIpv6)
@@ -219,11 +221,12 @@ public sealed class AiHostServer : IAsyncDisposable
             return;
         }
 
+        var bodyLimit = ApiLimits.BodyLimitFor(request.Method, request.Path.Value, _options.MaxRequestBytes, _options.MaxChatRequestBytes);
         RequestGuard.BodyResult result;
         byte[] body;
         try
         {
-            (result, body) = await RequestGuard.ReadBodyAsync(request, _options.MaxRequestBytes, http.RequestAborted)
+            (result, body) = await RequestGuard.ReadBodyAsync(request, bodyLimit, http.RequestAborted)
                 .ConfigureAwait(false);
         }
         catch (Exception ex) when (http.RequestAborted.IsCancellationRequested &&
@@ -247,7 +250,7 @@ public sealed class AiHostServer : IAsyncDisposable
         {
             http.Response.Headers.Connection = "close";
             await WriteErrorAsync(http, ErrorCodes.RequestTooLarge,
-                $"The request body is larger than {_options.MaxRequestBytes} bytes.").ConfigureAwait(false);
+                $"The request body is larger than {bodyLimit} bytes.").ConfigureAwait(false);
             return;
         }
 

@@ -292,7 +292,7 @@ the host re-plans memory; the revision number tells you when.
     "max_output_tokens": 8192,
     "parallel_slots": 2,
     "features": { "streaming": true, "system_prompt": true, "json_object": true, "json_schema": true,
-                  "tools": true, "reasoning": true },
+                  "tools": true, "reasoning": true, "vision": false },
     "placement": { "backend": "vulkan", "gpu_offload": "partial", "gpu_layers": 48, "total_layers": 48,
                    "moe_expert_layers_on_cpu": 30 },
     "speed_estimate": { "prompt_tokens_per_second": 350, "generation_tokens_per_second": 22 }
@@ -307,6 +307,9 @@ the host re-plans memory; the revision number tells you when.
   },
   "limits": {
     "max_request_bytes": 4194304,
+    "max_chat_request_bytes": 50331648,
+    "max_image_bytes": 8388608,
+    "max_images_per_request": 4,
     "max_queued_per_app": 8,
     "default_deadline_ms": { "interactive": 120000, "batch": 1800000 },
     "max_deadline_ms": 3600000
@@ -478,7 +481,7 @@ With `messages`, the count includes the chat template. Like any request, this lo
 ### `POST /v1/chat/completions`
 OpenAI request shape. **Supported:**
 - `messages`: roles `system`, `user`, `assistant` and `tool`. `content` is a string or an array of `{"type":"text"}`
-  parts.
+  and `{"type":"image_url"}` parts (pictures: see "Pictures" below).
 - `stream` and `stream_options.include_usage`.
 - `max_tokens` / `max_completion_tokens`, clamped to `max_output_tokens`.
 - `temperature`, `top_p`, `stop`, `seed`, `presence_penalty`, `frequency_penalty`.
@@ -489,7 +492,24 @@ OpenAI request shape. **Supported:**
   `content`.
 - `tools`, `tool_choice` and `parallel_tool_calls`: see section 7.
 
-**Not supported in v1:** `n > 1`, image or audio content parts, and `logprobs`. These return `400
+**Pictures (vision).** When `chat.features.vision` in `/host/capabilities` is `true`, the loaded model reads pictures. Add a
+part `{"type":"image_url","image_url":{"url":"data:image/png;base64,..."}}` to a `user` message (a bare string for
+`image_url` is accepted too). Rules, all checked before the engine sees anything:
+- Only base64 data URLs of PNG, JPEG, WebP or GIF; the first bytes must match the declared type. Web addresses, `file:`
+  URLs and paths are refused (`400 invalid_request`): the host never fetches or opens anything for a caller.
+- At most `limits.max_images_per_request` (4) pictures per request and `limits.max_image_bytes` (8 MiB) per picture,
+  decoded; more returns `413 request_too_large`.
+- A chat request may be up to `limits.max_chat_request_bytes` (48 MiB), because pictures travel as base64. Every other
+  endpoint keeps `limits.max_request_bytes`. Over the LAN, chat shares the 4 MiB `max_request_bytes`.
+- Pictures are only read. Nothing is stored, changed or written to disk; they live in the request and the engine's memory.
+- Pictures in `system`, `assistant` or `tool` messages, or sent to a model that is not vision-capable, return `400
+  unsupported_parameter`. Check `features.vision` (or the model's `category` of `vision` in `/host/models`) first.
+- A picture uses a few hundred to about a thousand tokens of the context, depending on its size.
+
+Vision models come with a second catalogue file with role `mmproj` (the picture projector); the host passes it to the engine
+as `--mmproj` and shows the model under `category: "vision"`.
+
+**Not supported in v1:** `n > 1`, audio content parts, and `logprobs`. These return `400
 unsupported_parameter`. Unknown fields are ignored.
 
 **Non-streaming response:** OpenAI shape (`id`, `object: "chat.completion"`, `created`, `model`, `choices[0]

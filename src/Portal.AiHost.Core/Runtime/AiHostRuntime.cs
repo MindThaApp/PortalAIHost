@@ -481,7 +481,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     Features = new ChatFeatures
                     {
                         Streaming = true, SystemPrompt = true, JsonObject = true, JsonSchema = true,
-                        Tools = chat.SupportsTools, Reasoning = chat.SupportsReasoning,
+                        Tools = chat.SupportsTools, Reasoning = chat.SupportsReasoning, Vision = VisionOf(chat).Mmproj is not null,
                     },
                     Placement = placement is null ? null : new PlacementInfo
                     {
@@ -507,6 +507,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             Limits = new CapabilityLimits
             {
                 MaxRequestBytes = _o.Pipeline.MaxRequestBytes,
+                MaxChatRequestBytes = _o.Pipeline.MaxChatRequestBytes,
                 MaxUploadBytes = UploadMaxBytes > 0 ? UploadMaxBytes : null,
             },
             Endpoints =
@@ -805,6 +806,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         }
 
         var (placement, plan) = decided;
+        var vision = VisionOf(model);
         void OnState(object? s, EngineStateChange c)
         {
             if (c.State == EngineState.Loading)
@@ -822,7 +824,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 Kind = kind,
                 ModelId = model.ModelId,
                 DisplayName = model.DisplayName,
-                ModelFiles = model.Files,
+                ModelFiles = vision.Weights,
+                MmprojFile = vision.Mmproj,
                 Placement = placement,
                 SupportsTools = model.SupportsTools,
                 SupportsReasoning = model.SupportsReasoning,
@@ -1165,12 +1168,32 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.EmbeddingsResponse).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Splits an active model's files into the weights and the picture projector (catalogue role "mmproj", matched by
+    /// file name). Mmproj is null for a text model, for a model with no catalogue entry, or when the projector file is missing.
+    /// </summary>
+    internal (IReadOnlyList<string> Weights, string? Mmproj) VisionOf(ActiveModel model)
+    {
+        var entry = model.Entry ?? _o.Catalogue?.FirstOrDefault(e => e.Id == model.ModelId);
+        return VisionFiles.Split(model.Files, entry);
+    }
+
+    private void RejectPicturesForTextModel(ChatCompletionRequest body, ActiveModel model)
+    {
+        if (body.Messages.Any(m => m.Content?.ImageCount > 0) && VisionOf(model).Mmproj is null)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                $"{model.DisplayName} cannot read pictures. Load a vision model, or send text only.", "messages");
+        }
+    }
+
     private async Task ChatAsync(ApiContext ctx)
     {
         var body = ctx.ReadJson(AiHostJsonContext.Default.ChatCompletionRequest);
         RequestValidator.ValidateChat(body);
         await AutoLoadNamedModelAsync(ctx, ModelKinds.Chat, body.Model).ConfigureAwait(false);
         var (slot, model, sup) = ResolveSlot(ModelKinds.Chat, body.Model);
+        RejectPicturesForTextModel(body, model);
         ApplyContextLimit(ctx, body, model);
         ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
         using var deadline = DeadlineToken(ctx);

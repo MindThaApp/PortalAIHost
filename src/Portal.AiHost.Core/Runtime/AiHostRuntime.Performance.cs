@@ -325,6 +325,8 @@ public sealed partial class AiHostRuntime
         foreach (var m in body.Messages)
         {
             chars += m.Content?.AsText().Length ?? 0;
+            // A picture costs a few hundred to a thousand tokens; count the high side.
+            chars += 3L * 1024 * (m.Content?.ImageCount ?? 0);
         }
 
         return (int)Math.Min(int.MaxValue / 2, chars / 3 + 4L * body.Messages.Count);

@@ -92,6 +92,10 @@ public sealed partial class CatalogueEntry
     [JsonIgnore]
     public long TotalBytes => Files.Sum(f => f.Size);
 
+    /// <summary>True for a vision chat model: marked vision and ships a projector file.</summary>
+    [JsonIgnore]
+    public bool IsVision => Features.Vision && Files.Any(f => f.Role == FileRoles.Mmproj);
+
     /// <summary>Mixture-of-experts: expert tensors can be kept on the CPU with --n-cpu-moe.</summary>
     [JsonIgnore]
     public bool IsMoe => Memory.ExpertBytes > 0 && ParamsActiveB > 0 && ParamsActiveB < ParamsTotalB;
@@ -150,6 +154,9 @@ public static class FileRoles
     public const string Vae = "vae";
     public const string TextEncoder = "text_encoder";
     public const string Checkpoint = "checkpoint";
+
+    /// <summary>The picture projector of a vision chat model (llama-server --mmproj). Not part of the weights.</summary>
+    public const string Mmproj = "mmproj";
 }
 
 public sealed class CatalogueLicence
@@ -205,6 +212,9 @@ public sealed class ModelFeatures
     public bool Tools { get; init; }
     public bool JsonSchema { get; init; }
     public bool Reasoning { get; init; }
+
+    /// <summary>The model reads pictures. Needs a file with role "mmproj".</summary>
+    public bool Vision { get; init; }
 }
 
 public sealed class RecommendedSampling

@@ -142,7 +142,7 @@
               },
               "role": {
                 "type": "string",
-                "description": "Part role for multi-file models: diffusion_model, vae, text_encoder or checkpoint."
+                "description": "Part role for multi-file models: diffusion_model, vae, text_encoder, checkpoint, or mmproj (the picture projector of a vision chat model)."
               },
               "hf_repo": {
                 "type": "string",
@@ -230,6 +230,10 @@
             },
             "reasoning": {
               "type": "boolean"
+            },
+            "vision": {
+              "type": "boolean",
+              "description": "Reads pictures. Needs a file with role mmproj, which the host passes as --mmproj."
             }
           }
         },

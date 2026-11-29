@@ -127,6 +127,7 @@ public static class RequestValidator
             throw Invalid("messages must contain at least one message.", "messages");
         }
 
+        var images = 0;
         for (var i = 0; i < request.Messages.Count; i++)
         {
             var m = request.Messages[i] ?? throw Invalid("A message is null.", $"messages[{i}]");
@@ -139,9 +140,28 @@ public static class RequestValidator
             {
                 for (var j = 0; j < parts.Count; j++)
                 {
-                    if (parts[j] is null || !string.Equals(parts[j].Type, "text", StringComparison.Ordinal))
+                    var part = parts[j];
+                    if (part is not null && string.Equals(part.Type, ContentPart.ImageType, StringComparison.Ordinal))
                     {
-                        throw Unsupported("Only text content parts are supported.", $"messages[{i}].content[{j}]");
+                        if (!string.Equals(m.Role, "user", StringComparison.Ordinal))
+                        {
+                            throw Unsupported("Pictures are only accepted in user messages.", $"messages[{i}].content[{j}]");
+                        }
+
+                        images++;
+                        if (images > ApiLimits.MaxImagesPerRequest)
+                        {
+                            throw new ApiException(ErrorCodes.RequestTooLarge,
+                                $"A request may carry at most {ApiLimits.MaxImagesPerRequest} pictures.", $"messages[{i}].content[{j}]");
+                        }
+
+                        ValidateImage(part.ImageUrl, $"messages[{i}].content[{j}].image_url");
+                        continue;
+                    }
+
+                    if (part is null || !string.Equals(part.Type, ContentPart.TextType, StringComparison.Ordinal))
+                    {
+                        throw Unsupported("Only text and image_url content parts are supported.", $"messages[{i}].content[{j}]");
                     }
                 }
             }
@@ -248,6 +268,66 @@ public static class RequestValidator
                 string.Create(CultureInfo.InvariantCulture, $"{param} must be between {min} and {max}."), param);
         }
     }
+
+    private static readonly string[] ImageMimeTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+
+    /// <summary>
+    /// A picture must be a base64 data URL of a PNG, JPEG, WebP or GIF, at most <see cref="ApiLimits.MaxImageBytes"/> decoded.
+    /// Web addresses and file paths are refused so the engine never fetches or opens anything on the caller's behalf.
+    /// </summary>
+    public static void ValidateImage(string? url, string param)
+    {
+        if (string.IsNullOrEmpty(url) || !url.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+        {
+            throw Invalid("A picture must be a base64 data URL (data:image/png;base64,...). Web addresses are not fetched.", param);
+        }
+
+        var comma = url.IndexOf(',');
+        if (comma < 0 || comma > 64)
+        {
+            throw Invalid("The picture data URL is malformed.", param);
+        }
+
+        var header = url.AsSpan(5, comma - 5);
+        var semi = header.IndexOf(';');
+        var mime = (semi < 0 ? header : header[..semi]).ToString().Trim().ToLowerInvariant();
+        if (Array.IndexOf(ImageMimeTypes, mime) < 0 || semi < 0 ||
+            !header[(semi + 1)..].Trim().Equals("base64", StringComparison.OrdinalIgnoreCase))
+        {
+            throw Invalid("Pictures must be base64 PNG, JPEG, WebP or GIF data URLs.", param);
+        }
+
+        var data = url.AsSpan(comma + 1);
+        var padding = data.EndsWith("==") ? 2 : data.EndsWith("=") ? 1 : 0;
+        var decoded = (long)data.Length / 4 * 3 - padding;
+        if (data.Length < 16 || data.Length % 4 != 0 || decoded <= 0)
+        {
+            throw Invalid("The picture is not valid base64.", param);
+        }
+
+        if (decoded > ApiLimits.MaxImageBytes)
+        {
+            throw new ApiException(ErrorCodes.RequestTooLarge,
+                $"A picture may be at most {ApiLimits.MaxImageBytes} bytes.", param);
+        }
+
+        // The first bytes must match the type the caller claims, so garbage never reaches the engine.
+        Span<byte> head = stackalloc byte[12];
+        if (!Convert.TryFromBase64Chars(data[..16], head, out var n) || n < 12 || !MatchesSignature(mime, head))
+        {
+            throw Invalid("The picture data does not match its type.", param);
+        }
+    }
+
+    private static bool MatchesSignature(string mime, ReadOnlySpan<byte> h) => mime switch
+    {
+        "image/png" => h[0] == 0x89 && h[1] == 0x50 && h[2] == 0x4E && h[3] == 0x47,
+        "image/jpeg" => h[0] == 0xFF && h[1] == 0xD8 && h[2] == 0xFF,
+        "image/gif" => h[0] == 0x47 && h[1] == 0x49 && h[2] == 0x46 && h[3] == 0x38,
+        "image/webp" => h[0] == 0x52 && h[1] == 0x49 && h[2] == 0x46 && h[3] == 0x46 &&
+            h[8] == 0x57 && h[9] == 0x45 && h[10] == 0x42 && h[11] == 0x50,
+        _ => false,
+    };
 
     private static ApiException Invalid(string message, string param) =>
         new(ErrorCodes.InvalidRequest, message, param);
