@@ -57,7 +57,7 @@ public sealed partial class AiHostClient
     /// </summary>
     public async Task<GenerationJob> ResumeVideoUpscaleAsync(string jobId, CancellationToken cancellationToken = default)
     {
-        using var resp = await SendCoreAsync(HttpMethod.Post, VideoUpscalePath(jobId) + "/resume", null, null, true, false, cancellationToken)
+        using var resp = await SendCoreAsync(HttpMethod.Post, VideoUpscalePath(jobId) + "/resume", "{}"u8.ToArray(), null, true, false, cancellationToken)
             .ConfigureAwait(false);
         return await ReadJsonAsync(resp, AiHostJsonContext.Default.GenerationJob, cancellationToken).ConfigureAwait(false);
     }

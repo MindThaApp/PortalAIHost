@@ -244,6 +244,7 @@ public sealed partial class GenerationService
                 j.StartedAt ??= _o.Time.GetUtcNow();
             });
             PersistVideoUpscale(job);
+            Directory.CreateDirectory(_o.Output.FinishedFolder(ModelKinds.Video));
             var output = AtomicFile.UniquePath(_o.Output.FinishedFolder(ModelKinds.Video),
                 $"{job.CreatedAt.ToLocalTime():yyyyMMdd-HHmmss}-{job.Id}-upscaled.mp4");
             var p = job.Params;
