@@ -1406,7 +1406,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
         }
     }
 
-    [GeneratedRegex("^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.(gguf|bin)$")]
+    [GeneratedRegex("^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.(gguf|bin|onnx)$")]
     private static partial Regex SafeFileName();
 
     [GeneratedRegex("[^a-z0-9]+")]
