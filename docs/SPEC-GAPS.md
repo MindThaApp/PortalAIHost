@@ -19,13 +19,13 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 9 | Smart App Control detection, "blocked by Windows" path | done | `Engine/Hardware/SmartAppControl.cs`: registry probe, blocked-load recognition, selector skips CUDA with "Blocked by Windows"; the Settings engine list shows the "Blocked by Windows" state with its tooltip | S | 4, 7 |
 | 10 | `/host/uploads` with limits, expiry, ffprobe check | built | `1184bdc`, `5f64372` | - | - |
 | 11 | `portal-upscale.exe` helper and host client | built | `7b32e61`, `src/Portal.AiHost.UpscaleHelper` | - | - |
-| 11a | Upscaler wired into the app (Host routes, UI) | missing | client exists, no caller in App or Server | M | 12, 13 |
-| 12 | `catalogue-upscale.json`, ONNX files pinned | partly | unsigned draft in `catalogue/catalogue-upscale.json`, hashes are placeholders | S draft | Owner re-signs catalogue; ONNX files in a public repo release |
+| 11a | Upscaler wired into the app (Host routes, UI) | partly | Host: video upscale routes, runner over ffmpeg and the helper, jobs/upscale registry; the image upscale still has no helper wiring in the Service; no UI | M | 12 |
+| 12 | `catalogue-upscale.json`, ONNX files pinned | partly | four Real-ESRGAN ONNX exports pinned by Hugging Face commit, size and SHA-256 (BSD-3-Clause); loaded with its own signature; the owner still has to sign it (sign-catalogue.ps1 -CataloguePath catalogue/catalogue-upscale.json); portal-upscale.exe is built by build-upscale.ps1, not pinned | S | Owner signs |
 | 13 | Image upscale jobs and estimate route | built | `db034fb`, `GenerationService.Upscale.cs`, `UpscaleJobTests.cs` | - | 12 for real models |
-| 14 | Video upscale pipeline (segments, resume, audio, concat) | partly | `Engine/Upscale/VideoUpscalePipeline.cs`, `OnnxUpscaleEngine.cs`, tests in `VideoUpscaleTests.cs`; no routes, no job persistence or gaming pause yet | M left | 11a; real engine pins (12) |
+| 14 | Video upscale pipeline (segments, resume, audio, concat) | built | pipeline, routes, job registry with resume at start, `VideoUpscaleJobTests.cs`; gaming-mode pause not built | S left | 12 |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
 | 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | partly | `scripts/measure-upscale.ps1` parses but has not run against a real model; host benchmark and learned rates missing | M (script alone S) | 13; owner runs the script |
-| 17 | Client library methods, api-v1.md upscale sections | missing | - | M | 13-16 |
+| 17 | Client library methods, api-v1.md upscale sections | partly | video upscale methods and docs done; image upscale methods missing | S | 13 |
 | 18 | CUDA test pass | held | - | M | NVIDIA card |
 | 19 | Best tier add-on | partly | `abff6b4`, `cd64526`, `Engine/Upscale/BestTierHardware.cs` | L | 18; 12 GB+ NVIDIA card for the live test |
 
