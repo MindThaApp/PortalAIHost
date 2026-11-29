@@ -456,7 +456,7 @@ public sealed class ModelControlTests
     {
         var target = Path.Combine(root.Path, "catalogue");
         Directory.CreateDirectory(target);
-        foreach (var name in new[] { "catalogue.json", "catalogue-gen.json" })
+        foreach (var name in new[] { "catalogue.json", "catalogue-gen.json", "catalogue-upscale.json" })
         {
             if (name == "catalogue-gen.json" && !copyGen) continue;
             var bytes = File.ReadAllBytes(Path.Combine(RepoCatalogueDir(), name));
@@ -479,6 +479,29 @@ public sealed class ModelControlTests
         Assert.Contains(models, m => m.Id == "wan2.1-t2v-1.3b");
         Assert.Contains(models, m => m.Id == "sd-1.5");
         Assert.Contains(models, m => m.Id == "qwen3-8b-q4km");
+    }
+
+    [Fact]
+    public void Upscale_list_with_its_own_signature_adds_pinned_upscale_models()
+    {
+        using var root = new TestRoot();
+        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var spki = SignedCopy(root, key, signGen: true);
+        var models = CatalogueSource.Load(root.Path, _ => null, [spki])!;
+        var bytes = File.ReadAllBytes(Path.Combine(root.Path, "catalogue", "catalogue-upscale.json"));
+        var check = new CatalogueVerifier([spki]).Check(bytes, File.ReadAllText(Path.Combine(root.Path, "catalogue", "catalogue-upscale.json.sig")), 0, null, new Version(1, 0, 0));
+        Assert.True(check.IsUsable, string.Join(" | ", check.Errors));
+        var up = models.Where(m => m.Kind == "upscale").ToList();
+        Assert.Equal(4, up.Count);
+        Assert.All(up, m => Assert.True(m.Available));
+        Assert.All(up, m => Assert.Matches("^[0-9a-f]{64}$", m.Files[0].Sha256));
+        Assert.All(up, m => Assert.Contains("/resolve/", m.Files[0].Urls[0]));
+
+        // A bad upscale signature costs only the upscale entries.
+        File.WriteAllText(Path.Combine(root.Path, "catalogue", "catalogue-upscale.json.sig"), Convert.ToBase64String(new byte[64]));
+        var without = CatalogueSource.Load(root.Path, _ => null, [spki])!;
+        Assert.DoesNotContain(without, m => m.Kind == "upscale");
+        Assert.Contains(without, m => m.Id == "sd-1.5");
     }
 
     [Fact]

@@ -63,7 +63,7 @@ try {
     $catSrc = Join-Path $repo 'catalogue'
     $catDest = Join-Path $layout 'catalogue'
     New-Item -ItemType Directory -Force $catDest | Out-Null
-    foreach ($f in 'catalogue.json', 'catalogue.json.sig', 'catalogue-gen.json', 'catalogue-gen.json.sig') {
+    foreach ($f in 'catalogue.json', 'catalogue.json.sig', 'catalogue-gen.json', 'catalogue-gen.json.sig', 'catalogue-upscale.json', 'catalogue-upscale.json.sig') {
         if (Test-Path (Join-Path $catSrc $f)) { Copy-Item (Join-Path $catSrc $f) $catDest }
     }
 

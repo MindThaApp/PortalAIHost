@@ -379,7 +379,7 @@ public static partial class CatalogueValidator
     [GeneratedRegex("^[a-z0-9][a-z0-9._-]{0,63}$")]
     private static partial Regex IdPattern();
 
-    [GeneratedRegex("^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.(gguf|bin|safetensors)$")]
+    [GeneratedRegex("^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.(gguf|bin|safetensors|onnx)$")]
     private static partial Regex FileNamePattern();
 
     [GeneratedRegex("-(\\d{5})-of-(\\d{5})\\.gguf$")]

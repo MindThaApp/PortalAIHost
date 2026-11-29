@@ -210,6 +210,8 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 500 | `internal_error` | `server_error` | once | Unexpected host error. Retry at most once, then fall back. |
 | 503 | `engine_missing` | `unavailable` | no | The engine the request needs is not part of this installation (today: the image and video engine). Tell the user; do not retry. `details.kind` is `image` or `video`. |
 | 404 | `model_not_installed` | `not_found_error` | no | Image and video jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image` or `video`. |
+| 409 | `tier_unavailable` | `conflict_error` | no | Video upscales: the tier needs hardware or an add-on this PC does not have. |
+| 409 | `not_paused` | `conflict_error` | no | Video upscales: `resume` was asked for a job that is not paused. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -783,6 +785,60 @@ Request: `{ "source": { "job": "gen_..." } | { "upload": "upl_..." }, "tier": "b
 Estimate: `{ "tier", "device", "available", "reason", "seconds_per_image", "warning" }`. `warning` is `none`, `slow`
 (above 10 seconds per image) or `very_slow` (above 100 seconds per image). A slow tier is never hidden; clients show
 the warning and let the person decide.
+
+### Video upscales
+
+Listed as `video.upscales` (and `generation.upscale.video` is `true`) while ffmpeg, the upscale helper and an
+upscale model for a tier are installed. Fast and Balanced tiers only; the Best tier does not run video yet.
+
+| Route | What it does |
+|---|---|
+| `POST /host/video/upscales` | Queues. `202` with the job (`object: "generation.upscale"`, `kind: "video"`) and `Location`. |
+| `POST /host/video/upscales/estimate` | Same body; returns the estimate without queueing. |
+| `GET /host/video/upscales`, `GET /host/video/upscales/{id}` | This app's video upscales, newest first; one upscale. |
+| `DELETE /host/video/upscales/{id}` | Cancels; answers once ended. A cancelled job's work folder is removed. |
+| `POST /host/video/upscales/{id}/resume` | Resumes a `paused` job from its last finished segment (body `{}`). `202` with the job. `409 not_paused` otherwise. |
+| `GET /host/video/upscales/{id}/result` | The finished MP4 (Range requests). |
+
+Request: `{ "source": { "upload": "upl_..." } | { "job": "gen_..." }, "tier": "balanced", "scale": 2,
+"target_height": 1080, "steady": true, "range": { "start_seconds": 0, "end_seconds": 12.5 }, "audio": "copy",
+"device": "auto" }`. (The `encode` object is not read yet: segments use the Host's default H.264 settings.)
+- `source` is exactly one id: this app's video upload or finished video job. The source is only ever read.
+- `scale` 2, 3 or 4, or `target_height` 720 to 4320 (the model runs at its own scale, the result is resized with
+  lanczos). `steady` (default `true`) adds light de-flicker and noise reduction while each segment is encoded.
+- `audio`: `copy` (default; AAC, MP3 and AC-3 are copied, any other codec becomes AAC because MP4 cannot hold it),
+  `aac` or `none`. A source without sound gives a result without sound. `range` cuts the picture and the sound alike.
+- Limits (`400 unsupported_parameter` with `param`): 30 minutes in, 120 frames per second, 4320 lines out.
+  A file ffprobe cannot read is `400 invalid_request`.
+
+How it runs. The clip is probed and its frame rate made constant (the average rate), then split into segments of
+about 3 seconds (whole frames). Each segment is decoded to frames, upscaled, and encoded on its own (closed GOP); a
+state file in the job's folder records every finished segment with its size and SHA-256. After the last segment the
+segments are joined by stream copy together with the source's sound into a new file in the Host's `generated\videos\`
+folder under a unique name; nothing is ever overwritten.
+
+Jobs are remembered. Each job has a folder `jobs\upscale\<id>` with a small record and its segments. A job that was
+queued or running when the Host stopped (quit, crash, restart) continues by itself at the next start; one that was
+`paused` stays paused until `resume`. A job whose source clip is gone (an expired upload) ends as `failed` with
+`not_found`. The segments are deleted once the result exists.
+
+Resume. A job that was stopped keeps its folder. On `resume` a segment whose
+file still matches the state file is skipped, the first missing or changed one is redone, and frames an engine had
+already upscaled in the stopped segment are kept. At most one segment of work is lost. Changing the model, scale,
+range, rate or encode settings starts the job over.
+
+A failure the person cannot fix by retrying (`invalid_request`, `unsupported_parameter`, `tier_unavailable`,
+`model_not_installed`, `not_found`) ends the job as `failed`; any other engine stop pauses it with the work kept
+(`paused_reason` is the code, for example `engine_error`). Pausing for gaming mode is not built yet.
+
+Estimate: the answer has `frames`, `seconds_total` and `seconds_per_image` (seconds per frame) beside `warning`.
+
+Job: `state` adds `paused` (with `paused_reason`); `stage` is `probing`, `upscaling`, `encoding`, `joining` or
+`saving`; `frames_done`, `frames_total`, `segments_done` and `segments_total` count the work. Errors:
+`503 engine_missing`, `404 model_not_installed`, `409 tier_unavailable`, `429 queue_full`.
+
+Client library: `CreateVideoUpscaleAsync`, `EstimateVideoUpscaleAsync`, `GetVideoUpscaleAsync`, `ListVideoUpscalesAsync`,
+`CancelVideoUpscaleAsync`, `ResumeVideoUpscaleAsync` and `DownloadVideoUpscaleResultAsync`.
 
 ### Voice: cloning and text to speech (host 1.1)
 

@@ -208,6 +208,10 @@ try {
             if ((Test-Path (Join-Path $catSrc 'catalogue-gen.json')) -and (Test-Path (Join-Path $catSrc 'catalogue-gen.json.sig'))) {
                 Copy-Item (Join-Path $catSrc 'catalogue-gen.json'), (Join-Path $catSrc 'catalogue-gen.json.sig') $catDest
             }
+            # The upscale list is optional and signed on its own too.
+            if ((Test-Path (Join-Path $catSrc 'catalogue-upscale.json')) -and (Test-Path (Join-Path $catSrc 'catalogue-upscale.json.sig'))) {
+                Copy-Item (Join-Path $catSrc 'catalogue-upscale.json'), (Join-Path $catSrc 'catalogue-upscale.json.sig') $catDest
+            }
         }
         elseif ($Store -and -not $PlaceholderIdentity) { throw 'Store build: catalogue\catalogue.json.sig is missing (sign the model list first).' }
         else { Write-Warning 'catalogue\catalogue.json.sig is missing: this package has no model list (downloads off).' }

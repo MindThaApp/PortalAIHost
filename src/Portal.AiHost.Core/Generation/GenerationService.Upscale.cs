@@ -55,6 +55,7 @@ public sealed partial class GenerationService
         return new UpscaleAvailability
         {
             Image = blocker is null,
+            Video = VideoUpscaleBlocker("balanced") is null || VideoUpscaleBlocker("fast") is null,
             Detail = ready,
             Tiers = new Dictionary<string, string> { ["fast"] = ready, ["balanced"] = ready, ["best"] = best },
         };

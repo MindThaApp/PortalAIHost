@@ -53,6 +53,15 @@ public sealed class GenerationServiceOptions
     /// <summary>The Host-owned folder with the upscale models (ONNX files). Null: none.</summary>
     public string? UpscaleModelFolder { get; init; }
 
+    /// <summary>The video upscale pipeline. Null: video upscales answer engine_missing.</summary>
+    public IVideoUpscaler? VideoUpscaler { get; init; }
+
+    /// <summary>
+    /// Host-owned folder for video upscale jobs (jobs/upscale): one folder per job with its record and segments.
+    /// Jobs found there at start resume. Null: no video upscales.
+    /// </summary>
+    public string? UpscaleJobsFolder { get; init; }
+
     /// <summary>True while the Best add-on is installed. Null: not installed.</summary>
     public Func<bool>? UpscaleBestInstalled { get; init; }
 
@@ -236,6 +245,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             if (kind == ModelKinds.Image)
             {
                 MapUpscaleRoutes(pipeline);
+                MapVideoUpscaleRoutes(pipeline);
             }
         }
     }
@@ -919,7 +929,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         await _lifetime.CancelAsync().ConfigureAwait(false);
-        var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).ToArray();
+        var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).Concat(RunningVideoUpscaleTasks()).ToArray();
         await Task.WhenAny(Task.WhenAll(running), Task.Delay(_o.CancelWait)).ConfigureAwait(false);
         _lifetime.Dispose();
     }
