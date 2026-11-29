@@ -59,6 +59,22 @@ public static class ApiLimits
     public const int DefaultInteractiveDeadlineMs = 120_000;
     public const int DefaultBatchDeadlineMs = 1_800_000;
     public const int MaxRequestBytes = 4 * 1024 * 1024;
+
+    /// <summary>Body limit of POST /v1/chat/completions: room for base64 pictures (see <see cref="MaxImageBytes"/>).</summary>
+    public const int MaxChatRequestBytes = 48 * 1024 * 1024;
+
+    /// <summary>Largest picture in a chat message, after base64 decoding.</summary>
+    public const int MaxImageBytes = 8 * 1024 * 1024;
+
+    /// <summary>Most pictures one chat request may carry.</summary>
+    public const int MaxImagesPerRequest = 4;
+
+    /// <summary>The body limit that applies to a request: the larger chat limit for POST /v1/chat/completions, else the general one.</summary>
+    public static int BodyLimitFor(string method, string? path, int general, int chat) =>
+        string.Equals(method, "POST", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(path?.TrimEnd('/'), Routes.ChatCompletions, StringComparison.Ordinal)
+            ? Math.Max(general, chat)
+            : general;
     public const int MaxQueuedPerApp = 8;
     public const int MaxClientRequestIdLength = 64;
     public const int AuthWaitMsDefault = 25_000;

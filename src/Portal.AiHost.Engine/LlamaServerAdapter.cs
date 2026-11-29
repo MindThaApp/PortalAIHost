@@ -39,7 +39,7 @@ public sealed class LlamaServerAdapter : IEngineAdapter
 public static class LlamaServerArgs
 {
     private static readonly string[] ForbiddenValues = { "0.0.0.0", "::", "[::]", "*" };
-    private static readonly string[] ProtectedFlags = { "--host", "--port", "--api-key", "--api-key-file", "-m", "--model" };
+    private static readonly string[] ProtectedFlags = { "--host", "--port", "--api-key", "--api-key-file", "-m", "--model", "--mmproj", "-mm" };
 
     public static IReadOnlyList<string> Build(EngineLaunchSpec spec, EngineEndpoint endpoint, LlamaServerArgsOptions? options = null)
     {
@@ -95,6 +95,14 @@ public static class LlamaServerArgs
         if (spec.Kind == ModelKinds.Embedding)
         {
             args.Add("--embeddings");
+        }
+
+        if (!string.IsNullOrWhiteSpace(spec.MmprojFile))
+        {
+            // A vision model: the projector turns pictures into tokens. Pictures only ever arrive as base64 in the request;
+            // llama-server is not given a media folder and never fetches web addresses (no --media-path, no private URLs).
+            args.Add("--mmproj");
+            args.Add(spec.MmprojFile!);
         }
 
         if (spec.SupportsTools || spec.SupportsReasoning)

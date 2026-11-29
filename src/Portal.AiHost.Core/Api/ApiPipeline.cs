@@ -10,6 +10,9 @@ public sealed class ApiPipelineOptions
 {
     public int MaxRequestBytes { get; init; } = ApiLimits.MaxRequestBytes;
 
+    /// <summary>Body limit of POST /v1/chat/completions, which may carry base64 pictures.</summary>
+    public int MaxChatRequestBytes { get; init; } = ApiLimits.MaxChatRequestBytes;
+
     /// <summary>Longest wait_ms accepted on GET /host/auth/requests/{id}.</summary>
     public int MaxAuthWaitMs { get; init; } = 60_000;
 
@@ -110,10 +113,11 @@ public sealed class ApiPipeline
             throw new ApiException(ErrorCodes.ForbiddenOrigin, "Browser requests are not accepted.");
         }
 
-        if (request.Body.Length > _options.MaxRequestBytes)
+        var bodyLimit = ApiLimits.BodyLimitFor(request.Method, request.Path, _options.MaxRequestBytes, _options.MaxChatRequestBytes);
+        if (request.Body.Length > bodyLimit)
         {
             throw new ApiException(ErrorCodes.RequestTooLarge,
-                $"The request body is larger than {_options.MaxRequestBytes} bytes.");
+                $"The request body is larger than {bodyLimit} bytes.");
         }
 
         var (route, values) = Match(request.Method, request.Path);

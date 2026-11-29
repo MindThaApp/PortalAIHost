@@ -111,7 +111,7 @@ public sealed class TestHost : IAsyncDisposable
                     : [new(ModelKinds.Chat, host.Chat), new(ModelKinds.Embedding, host.Embed), new(ModelSlots.Second(ModelKinds.Chat), host.Chat2)]),
             InstanceId = "6f1c2a9e4b7d4c0f9a51d3e8b2c47a10",
             ProgressInterval = TimeSpan.FromMilliseconds(200),
-            Pipeline = new() { MaxRequestBytes = maxRequestBytes },
+            Pipeline = new() { MaxRequestBytes = maxRequestBytes, MaxChatRequestBytes = Math.Max(maxRequestBytes, maxRequestBytes == ApiLimits.MaxRequestBytes ? ApiLimits.MaxChatRequestBytes : 0) },
             Settings = settings is null ? null : () => settings,
             EaseOffSensors = sensors,
             Hardware = hardware,
@@ -137,6 +137,7 @@ public sealed class TestHost : IAsyncDisposable
             CallerResolver = host.Resolver,
             DiscoveryPath = host.DiscoveryPath,
             MaxRequestBytes = maxRequestBytes,
+            MaxChatRequestBytes = maxRequestBytes == ApiLimits.MaxRequestBytes ? ApiLimits.MaxChatRequestBytes : maxRequestBytes,
         });
         host.Http = new HttpClient(new SocketsHttpHandler { MaxResponseDrainSize = 0 }) { BaseAddress = new Uri(host.Server.BaseUrl), Timeout = TimeSpan.FromSeconds(30) };
         return host;

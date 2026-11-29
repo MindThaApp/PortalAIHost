@@ -77,7 +77,7 @@ public sealed class ChatMessage
     public string? ReasoningContent { get; init; }
 }
 
-/// <summary>Message content: a plain string or an array of text parts.</summary>
+/// <summary>Message content: a plain string or an array of text and picture parts.</summary>
 [JsonConverter(typeof(ChatContentConverter))]
 public sealed class ChatContent
 {
@@ -94,15 +94,24 @@ public sealed class ChatContent
     /// <summary>All text, with parts concatenated.</summary>
     public string AsText() => Text ?? (Parts is null ? "" : string.Concat(Parts.Select(p => p.Text)));
 
+    /// <summary>Number of picture parts.</summary>
+    public int ImageCount => Parts?.Count(p => p.Type == ContentPart.ImageType) ?? 0;
+
     public static implicit operator ChatContent(string text) => new(text);
 }
 
 public sealed class ContentPart
 {
-    /// <summary>Only "text" is supported in v1; image and audio parts are refused.</summary>
+    /// <summary>"text" or "image_url"; audio parts are refused.</summary>
     public string Type { get; set; } = "text";
 
     public string? Text { get; init; }
+
+    /// <summary>For an "image_url" part: a base64 data URL (data:image/png;base64,...). Web addresses are refused.</summary>
+    public string? ImageUrl { get; init; }
+
+    public const string TextType = "text";
+    public const string ImageType = "image_url";
 }
 
 public sealed class ToolDefinition
@@ -332,7 +341,18 @@ internal sealed class ChatContentConverter : JsonConverter<ChatContent>
                     var text = item.TryGetProperty("text", out var x) && x.ValueKind == JsonValueKind.String
                         ? x.GetString()
                         : null;
-                    parts.Add(new ContentPart { Type = type, Text = text });
+                    string? imageUrl = null;
+                    if (item.TryGetProperty("image_url", out var iu))
+                    {
+                        // OpenAI form: { "url": "..." }; a bare string is accepted too.
+                        imageUrl = iu.ValueKind == JsonValueKind.String
+                            ? iu.GetString()
+                            : iu.ValueKind == JsonValueKind.Object && iu.TryGetProperty("url", out var u) && u.ValueKind == JsonValueKind.String
+                                ? u.GetString()
+                                : null;
+                    }
+
+                    parts.Add(new ContentPart { Type = type, Text = text, ImageUrl = imageUrl });
                 }
 
                 return new ChatContent { Parts = parts };
@@ -357,6 +377,13 @@ internal sealed class ChatContentConverter : JsonConverter<ChatContent>
             if (part.Text is not null)
             {
                 writer.WriteString("text", part.Text);
+            }
+
+            if (part.ImageUrl is not null)
+            {
+                writer.WriteStartObject("image_url");
+                writer.WriteString("url", part.ImageUrl);
+                writer.WriteEndObject();
             }
 
             writer.WriteEndObject();

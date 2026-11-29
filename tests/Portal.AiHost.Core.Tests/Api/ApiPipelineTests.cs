@@ -22,7 +22,7 @@ public sealed class ApiPipelineTests : IDisposable
     {
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = _dir.Path }, new FakeKeyProtector(), _time);
         _scheduler = new FairScheduler(time: _time);
-        _pipeline = new ApiPipeline(_registry, new ApiPipelineOptions { MaxRequestBytes = 1024 }, _time);
+        _pipeline = new ApiPipeline(_registry, new ApiPipelineOptions { MaxRequestBytes = 1024, MaxChatRequestBytes = 1024 }, _time);
         _pipeline.Map("GET", "/test/echo", ctx => ctx.WriteJsonAsync(200, ctx.Principal!.AppId, AiHostJsonContext.Default.String));
         _pipeline.Map("POST", "/test/slot", async ctx =>
         {

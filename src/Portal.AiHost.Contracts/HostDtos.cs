@@ -224,6 +224,9 @@ public sealed class ChatFeatures
     public bool JsonSchema { get; init; }
     public bool Tools { get; init; }
     public bool Reasoning { get; init; }
+
+    /// <summary>The loaded model reads pictures (image_url parts with base64 data URLs). Additive.</summary>
+    public bool Vision { get; init; }
 }
 
 public sealed class PlacementInfo
@@ -261,6 +264,15 @@ public sealed class EmbeddingModelInfo
 public sealed class CapabilityLimits
 {
     public int MaxRequestBytes { get; set; } = ApiLimits.MaxRequestBytes;
+
+    /// <summary>Body limit of POST /v1/chat/completions (room for pictures). Additive.</summary>
+    public int MaxChatRequestBytes { get; set; } = ApiLimits.MaxChatRequestBytes;
+
+    /// <summary>Largest picture, decoded, in a chat message. Additive.</summary>
+    public int MaxImageBytes { get; set; } = ApiLimits.MaxImageBytes;
+
+    /// <summary>Most pictures per chat request. Additive.</summary>
+    public int MaxImagesPerRequest { get; set; } = ApiLimits.MaxImagesPerRequest;
 
     /// <summary>Largest body of POST /host/uploads. Present while uploads work (additive).</summary>
     public long? MaxUploadBytes { get; set; }

@@ -26,6 +26,29 @@ public class ArgsTests
     }
 
     [Fact]
+    public void VisionModelPassesItsProjectorAndNothingElseAboutMedia()
+    {
+        var spec = Spec(null, @"C:\models\vl.gguf") with { MmprojFile = @"C:\models\mmproj-vl.gguf" };
+        var args = LlamaServerArgs.Build(spec, Ep).ToList();
+        Assert.Equal(@"C:\models\mmproj-vl.gguf", args[args.IndexOf("--mmproj") + 1]);
+        Assert.Equal(@"C:\models\vl.gguf", args[args.IndexOf("-m") + 1]);
+        Assert.DoesNotContain("--media-path", args);
+        Assert.DoesNotContain("--media-allow-private-urls", args);
+    }
+
+    [Fact]
+    public void TextModelGetsNoProjector() =>
+        Assert.DoesNotContain("--mmproj", LlamaServerArgs.Build(Spec(), Ep));
+
+    [Fact]
+    public void ExtraArgsCannotSwapTheProjector()
+    {
+        var spec = Spec(null, @"C:\models\vl.gguf") with { MmprojFile = @"C:\models\mmproj-vl.gguf" };
+        Assert.Throws<InvalidOperationException>(() => LlamaServerArgs.Build(spec, Ep,
+            new LlamaServerArgsOptions { ExtraArgs = ["--mmproj", @"C:\other.gguf"] }));
+    }
+
+    [Fact]
     public void CpuPlacementForcesZeroGpuLayers()
     {
         var args = LlamaServerArgs.Build(Spec(new Placement { Backend = "cpu", GpuLayers = 30, TotalLayers = 40, ContextTokens = 4096 }), Ep).ToList();

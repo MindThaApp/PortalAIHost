@@ -59,7 +59,7 @@ public class RequestValidatorTests
     [Theory]
     [InlineData("""{"messages":[]}""", "messages", ErrorCodes.InvalidRequest)]
     [InlineData("""{"messages":[{"role":"robot","content":"x"}]}""", "messages[0].role", ErrorCodes.InvalidRequest)]
-    [InlineData("""{"messages":[{"role":"user","content":[{"type":"image_url"}]}]}""", "messages[0].content[0]", ErrorCodes.UnsupportedParameter)]
+    [InlineData("""{"messages":[{"role":"user","content":[{"type":"input_audio"}]}]}""", "messages[0].content[0]", ErrorCodes.UnsupportedParameter)]
     [InlineData("""{"messages":[{"role":"user","content":"x"}],"n":2}""", "n", ErrorCodes.UnsupportedParameter)]
     [InlineData("""{"messages":[{"role":"user","content":"x"}],"logprobs":true}""", "logprobs", ErrorCodes.UnsupportedParameter)]
     [InlineData("""{"messages":[{"role":"user","content":"x"}],"max_tokens":0}""", "max_tokens", ErrorCodes.InvalidRequest)]
