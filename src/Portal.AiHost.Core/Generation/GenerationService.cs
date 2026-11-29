@@ -307,9 +307,23 @@ public sealed partial class GenerationService : IAsyncDisposable
                 retryAfterMs: 10_000);
         }
 
-        var settings = Resolve(request, model, family, video) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
-        var initBytes = DecodeInitImage(request.InitImage, out var initExt);
-        if (initBytes is not null && video && !(model.Entry?.Generation?.ImageToVideo == true ||
+        var init = ReadInput(request.InitImage, "init_image", owner);
+        var mask = ReadInput(request.MaskImage, "mask_image", owner);
+        if (mask is not null)
+        {
+            if (!mask.IsPng)
+            {
+                throw new ApiException(ErrorCodes.InvalidRequest, "mask_image must be a PNG picture.", "mask_image");
+            }
+
+            if (mask.Width != init!.Width || mask.Height != init.Height)
+            {
+                throw new ApiException(ErrorCodes.InvalidRequest, "mask_image must have the same size as init_image.", "mask_image");
+            }
+        }
+
+        var settings = Resolve(request, model, family, video, init) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
+        if (init is not null && video && !(model.Entry?.Generation?.ImageToVideo == true ||
             model.Components.Any(c => c.Role == GenerationFileRoles.ClipVision)))
         {
             throw new ApiException(ErrorCodes.UnsupportedParameter, "This model cannot start a clip from a picture.", "init_image");
@@ -330,9 +344,15 @@ public sealed partial class GenerationService : IAsyncDisposable
         var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now);
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
-        if (initBytes is not null)
+        if (init is not null)
         {
-            job.InitPath = _o.Output.WriteInitImage(work, initBytes, initExt!);
+            // The caller's picture is only ever read: the engine gets this copy in the job's own work folder.
+            job.InitPath = _o.Output.WriteInitImage(work, init.Bytes, init.Extension);
+        }
+
+        if (mask is not null)
+        {
+            job.MaskPath = _o.Output.WriteMaskImage(work, mask.Bytes);
         }
 
         _jobs[job.Id] = job;
@@ -460,6 +480,11 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw Bad("fps", $"fps must be 1-{GenerationLimits.MaxFps}.");
         }
 
+        if (r.MaskImage is not null && (video || r.InitImage is null))
+        {
+            throw Bad("mask_image", "mask_image (inpaint) is for image jobs with an init_image.");
+        }
+
         if (r.Strength is { } strength && (video || r.InitImage is null || strength < 0 || strength > 1 || double.IsNaN(strength)))
         {
             throw Bad("strength", "strength (0-1) is for image jobs with an init_image.");
@@ -471,12 +496,12 @@ public sealed partial class GenerationService : IAsyncDisposable
         double CfgScale, string? Sampler, double? FlowShift, int Frames, int Fps, double? Strength, string Container = GenerationContainers.Avi,
         MediaEncodeSettings? Encode = null);
 
-    private static JobSettings Resolve(GenerationJobRequest r, GenerationModel model, string family, bool video)
+    private static JobSettings Resolve(GenerationJobRequest r, GenerationModel model, string family, bool video, ImageInput? init = null)
     {
         var g = model.Entry?.Generation;
         var d = FamilyDefaults(family);
-        var width = r.Width ?? g?.DefaultWidth ?? d.Width;
-        var height = r.Height ?? g?.DefaultHeight ?? d.Height;
+        var width = r.Width ?? (!video ? FitSide(init?.Width) : null) ?? g?.DefaultWidth ?? d.Width;
+        var height = r.Height ?? (!video ? FitSide(init?.Height) : null) ?? g?.DefaultHeight ?? d.Height;
         if (g?.MaxSide is { } maxSide && (width > maxSide || height > maxSide))
         {
             throw new ApiException(ErrorCodes.InvalidRequest, $"This model accepts at most {maxSide} pixels per side.", width > maxSide ? "width" : "height");
@@ -514,40 +539,30 @@ public sealed partial class GenerationService : IAsyncDisposable
         return GenerationPlanner.Estimate(model.Components, family, video, s.Width, s.Height, s.Frames, compute, defaultPixels);
     }
 
-    private static byte[]? DecodeInitImage(string? text, out string? extension)
+    /// <summary>An edited picture keeps its own size: rounded down to the multiple of 16 the engine needs, within the side limits.</summary>
+    private static int? FitSide(int? side) =>
+        side is { } s ? Math.Clamp(s / GenerationLimits.SideMultiple * GenerationLimits.SideMultiple, GenerationLimits.MinSide, GenerationLimits.MaxSide) : null;
+
+    /// <summary>
+    /// A start picture or mask of a request: base64 PNG/JPEG, or the id of this app's own picture upload. Checked by
+    /// header and limits; null when the request has none.
+    /// </summary>
+    private ImageInput? ReadInput(string? text, string param, (string AppId, string DeviceId) owner)
     {
-        extension = null;
         if (text is null)
         {
             return null;
         }
 
-        var comma = text.StartsWith("data:", StringComparison.Ordinal) ? text.IndexOf(',', StringComparison.Ordinal) : -1;
-        var b64 = comma >= 0 ? text[(comma + 1)..] : text;
-        byte[] bytes;
-        try
+        var id = text.Trim();
+        if (UploadService.IsUploadId(id))
         {
-            bytes = Convert.FromBase64String(b64);
-        }
-        catch (FormatException)
-        {
-            throw new ApiException(ErrorCodes.InvalidRequest, "init_image must be base64 PNG or JPEG.", "init_image");
+            var path = _o.Uploads?.ResolveImage(owner, id)
+                ?? throw new ApiException(ErrorCodes.NotFound, $"No picture upload with the id given in {param}.", param);
+            return ImageInput.FromFile(path, param);
         }
 
-        if (bytes.Length > 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
-        {
-            extension = ".png";
-        }
-        else if (bytes.Length > 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
-        {
-            extension = ".jpg";
-        }
-        else
-        {
-            throw new ApiException(ErrorCodes.InvalidRequest, "init_image must be a PNG or JPEG picture.", "init_image");
-        }
-
-        return bytes;
+        return ImageInput.FromBase64(text, param);
     }
 
     private static string NewJobId() => "gen_" + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
@@ -648,6 +663,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                 Frames = s.Frames,
                 Fps = s.Fps,
                 InitImagePath = job.InitPath,
+                MaskImagePath = job.MaskPath,
                 Strength = s.Strength,
                 OutputPath = partial,
                 PreviewPath = GenerationOutputFolder.PreviewPath(job.WorkDir!),
@@ -931,6 +947,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         public Task? Task { get; set; }
         public string? WorkDir { get; set; }
         public string? InitPath { get; set; }
+        public string? MaskPath { get; set; }
 
         // Guarded by _lock.
         public string State { get; set; } = GenerationJobStates.Queued;

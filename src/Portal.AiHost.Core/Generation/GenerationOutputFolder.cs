@@ -20,6 +20,9 @@ public sealed partial class GenerationOutputFolder
     public const string ConvertingName = "converting.mp4";
     public const string InitStem = "init";
 
+    /// <summary>File name stem of the inpaint mask in the work folder (always a PNG written by the host).</summary>
+    public const string MaskStem = "mask";
+
     /// <summary>The job's state marker in its work folder: one of the <c>State*</c> words.</summary>
     public const string StateName = "job.state";
     public const string RecoveredFolderName = "recovered";
@@ -116,6 +119,20 @@ public sealed partial class GenerationOutputFolder
         return path;
     }
 
+    /// <summary>Writes the inpaint mask (PNG) into the job's work folder (atomic, new file) and returns its path.</summary>
+    public string WriteMaskImage(string workDir, ReadOnlySpan<byte> bytes)
+    {
+        RequireWorkDir(workDir);
+        var path = Path.Combine(workDir, MaskStem + ".png");
+        if (File.Exists(path))
+        {
+            throw new IOException("The mask of this job exists already.");
+        }
+
+        AtomicFile.WriteAllBytes(path, bytes);
+        return path;
+    }
+
     /// <summary>
     /// Moves the finished partial output to a new unique name in the finished folder and returns that path. The
     /// move stays on one volume (a rename) and never replaces a file: an existing name gets " (2)", " (3)" and so on.
@@ -162,6 +179,8 @@ public sealed partial class GenerationOutputFolder
         {
             TryDelete(Path.Combine(workDir, InitStem + ext));
         }
+
+        TryDelete(Path.Combine(workDir, MaskStem + ".png"));
 
         // The state marker goes only once no output is left, so a later sweep can still judge a leftover.
         if (!OwnedExtensions.Any(ext => File.Exists(PartialPath(workDir, ext))))

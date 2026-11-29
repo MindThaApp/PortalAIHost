@@ -593,9 +593,20 @@ the engine's defaults for the model family.
 - `width`, `height`: 64-2048, multiples of 16. `steps`: 1-150. `cfg_scale`: 0-30. `seed`: omitted or negative picks a
   random seed, which the result reports.
 - `frames` (1-241) and `fps` (1-60) are for video only (`400 unsupported_parameter` on an image job).
-- `init_image`: base64 PNG or JPEG (a `data:image/png;base64,` prefix is accepted), within `max_request_bytes`.
-  Video: the first frame (image to video), only for models that support it. Image: the picture to rework, with
-  `strength` (0-1).
+- `init_image`: base64 PNG or JPEG (a `data:image/png;base64,` prefix is accepted), within `max_request_bytes`, or
+  the id of this app's picture upload (`upl_...`, for pictures that do not fit the request limit; another app's id is
+  `404 not_found`). Video: the first frame (image to video), only for models that support it. Image: the picture to
+  rework (image to image), with `strength` (0-1: how much of it is replaced; omitted is 0.75). Image jobs without a
+  `width` and `height` keep the picture's size, rounded down to a multiple of 16.
+- `mask_image` (inpaint; image jobs with an `init_image` only): a PNG of exactly the same size as `init_image`, base64
+  or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
+  whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
+  is `400 invalid_request` (`param: "mask_image"`).
+- Start pictures and masks are PNG or JPEG only (by their first bytes, never by name), 64-4096 pixels per side, at
+  most 16 megapixels and 32 MiB; anything else is `400 invalid_request` naming the field. The host only reads them:
+  each is copied into the job's own work folder, the engine reads that copy, and the copy is removed with the job. The
+  result is always a new file in the host's `images` folder under a unique name; the caller's picture is never
+  changed. A picture too big for a request goes through `POST /host/uploads` first.
 - `container` (video only): `avi` (default, motion JPEG, what older hosts always return) or `mp4` (H.264, plays
   everywhere). `mp4` needs ffmpeg on the host: the host lists `"video_containers": ["avi", "mp4"]` in `generation`
   while it is there, and answers `400 unsupported_parameter` (`param: "container"`) for `mp4` otherwise. The clip is
