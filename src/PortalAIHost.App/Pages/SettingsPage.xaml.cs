@@ -12,7 +12,7 @@ public sealed partial class SettingsPage : Page
 {
     public SettingsPage()
     {
-        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance);
+        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
         CrashWhatsSent.NavigateUri = new Uri(Links.PrivacyUrl);
@@ -163,5 +163,20 @@ public sealed partial class SettingsPage : Page
     {
         AppModels.Dispose();
         ViewModel.Dispose();
+    }
+
+    private void OnNvidiaTipClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton) ViewModel.DismissNvidiaTip();
+    }
+
+    private void OnNvidiaTipShow(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => EnginesCard.StartBringIntoView();
+
+    private void OnDownloadEngine(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        if (sender is Microsoft.UI.Xaml.Controls.Button { Tag: EngineRowViewModel row })
+        {
+            ViewModel.DownloadEngineCommand.Execute(row);
+        }
     }
 }

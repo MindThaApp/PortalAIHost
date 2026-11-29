@@ -25,6 +25,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
     public event Action<StoreProgressEvent>? StoreProgress;
+    public event Action<EngineDownloadEvent>? EngineDownload;
     public event Action? RemoteChanged;
     public event Action<DeviceAlert>? DeviceAlerted;
 
@@ -136,6 +137,12 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public Task ActivateModelAsync(string catalogueId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.ActivateModel, new ActivateModelCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.ActivateModelCommand, ct);
+
+    public Task<EngineListing> ListEnginesAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.ListEngines, AiHostJsonContext.Default.EngineListing, ct);
+
+    public Task DownloadEngineAsync(string id, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.DownloadEngine, new DownloadEngineCommand { Id = id }, AiHostJsonContext.Default.DownloadEngineCommand, ct);
 
     public Task<HostSettings> GetSettingsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.GetSettings, AiHostJsonContext.Default.HostSettings, ct);
@@ -471,6 +478,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     break;
                 case ControlTypes.EventDownloadProgress when p.Deserialize(AiHostJsonContext.Default.DownloadProgressEvent) is { } d:
                     DownloadProgress?.Invoke(d);
+                    break;
+                case ControlTypes.EventEngineDownload when p.Deserialize(AiHostJsonContext.Default.EngineDownloadEvent) is { } ed:
+                    EngineDownload?.Invoke(ed);
                     break;
                 case ControlTypes.EventStoreProgress when p.Deserialize(AiHostJsonContext.Default.StoreProgressEvent) is { } sp:
                     StoreProgress?.Invoke(sp);

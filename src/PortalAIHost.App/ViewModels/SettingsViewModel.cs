@@ -29,8 +29,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private bool _loading;
     private bool _appearanceLoading;
 
-    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null)
+    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null)
     {
+        _engineTip = engineTip;
         _startup = startup ?? new UnavailableStartupControl();
         _applier = applier;
         _shell = shell;
@@ -49,6 +50,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
         InitHomePc();
+        InitEngines();
     }
 
     public void Dispose()
@@ -56,6 +58,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
         DisposeHomePc();
+        DisposeEngines();
     }
 
     /// <summary>After a new models folder is saved: offers to move the models already downloaded into it.</summary>
@@ -304,6 +307,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             });
             await RefreshRemoteAsync().ConfigureAwait(false);
             await LoadHomePcAsync().ConfigureAwait(false);
+            await LoadEnginesAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {

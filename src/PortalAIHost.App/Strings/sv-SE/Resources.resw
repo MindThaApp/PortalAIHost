@@ -983,4 +983,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ utseendeinställningarna till standardvärdena</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ utseendeinställningarna till standardvärdena</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hälsokontroller</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Motornedladdningar</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra motorer som gör din AI snabbare eller smartare. Ladda ner de du vill ha; varje motor kontrolleras före användning och ersätter aldrig en fil du redan har.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Ladda ner</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA-kort hittat</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Ditt NVIDIA-grafikkort kan köra en snabbare motor. Hämta den för snabbare svar och bilder.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Visa</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chattmotor</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Bildmotor</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA-runtime</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Uppskalare</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Motor</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Installerad</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Redo att laddas ner</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Blockerad av Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) tillåter inte att den här motorn körs på den här datorn. Blockerad av Windows. Dina andra motorer fungerar som vanligt.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Kommer snart</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Den här motorn är inte publicerad ännu. Den visas här när den är klar.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Nedladdningen misslyckades. Välj Ladda ner för att försöka igen.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Kommer igång...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Kontrollerar nedladdningen...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Gör klart...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Laddar ner {0} av {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Ladda ner {0}. Den kontrolleras före användning.</value></data>
 </root>

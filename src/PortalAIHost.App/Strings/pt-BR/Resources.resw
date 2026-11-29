@@ -983,4 +983,27 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Restaura as configurações de aparência para o padrão</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Restaura as configurações de aparência para o padrão</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Verificações de saúde</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Downloads de mecanismos</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Mecanismos extras que deixam sua IA mais rápida ou mais capaz. Baixe os que quiser; cada um é verificado antes do uso e nunca substitui um arquivo que você já tem.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Baixar</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Placa NVIDIA encontrada</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Sua placa de vídeo NVIDIA pode usar um motor mais rápido. Baixe-o para respostas e imagens mais ágeis.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Mostrar</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Mecanismo de chat</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Mecanismo de imagens</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Runtime da NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Ampliador</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Mecanismo</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Instalado</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Pronto para baixar</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Bloqueado pelo Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>O Windows (Smart App Control) não permite que este mecanismo execute neste PC. Bloqueado pelo Windows. Seus outros mecanismos continuam funcionando normalmente.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Em breve</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Este mecanismo ainda não foi publicado. Ele aparecerá aqui quando estiver pronto.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Falha no download. Toque em Baixar para tentar de novo.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Começando...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Verificando o download...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Preparando...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Baixando {0} de {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Baixar {0}. É verificado antes do uso.</value></data>
 </root>

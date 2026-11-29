@@ -55,6 +55,9 @@ public interface IHostControl
     event Action<DownloadProgressEvent>? DownloadProgress;
     event Action<EngineStateEvent>? EngineStateChanged;
 
+    /// <summary>Progress of an engine download started with <see cref="DownloadEngineAsync"/>.</summary>
+    event Action<EngineDownloadEvent>? EngineDownload;
+
     /// <summary>Progress of a models-folder move or a file check.</summary>
     event Action<StoreProgressEvent>? StoreProgress;
 
@@ -66,6 +69,12 @@ public interface IHostControl
 
     /// <summary>A new device paired, or a device connected from away (the host also shows a Windows notification unless that kind is muted).</summary>
     event Action<DeviceAlert>? DeviceAlerted;
+
+    /// <summary>The Engine downloads list: installed, available, blocked by Windows or not published yet.</summary>
+    Task<EngineListing> ListEnginesAsync(CancellationToken ct = default);
+
+    /// <summary>Starts one engine download in the host; progress arrives as <see cref="EngineDownload"/> events.</summary>
+    Task DownloadEngineAsync(string id, CancellationToken ct = default);
 
     Task<HostSnapshot> GetStatusAsync(CancellationToken ct = default);
 

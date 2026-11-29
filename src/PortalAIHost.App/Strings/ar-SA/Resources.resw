@@ -983,4 +983,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فحوصات الصحة</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>تنزيلات المحركات</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>محركات إضافية تجعل الذكاء الاصطناعي لديك أسرع أو أقدر. نزّل ما تريده؛ يُفحص كل محرك قبل استخدامه ولا يستبدل أبدًا ملفًا موجودًا لديك.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>تم العثور على بطاقة NVIDIA</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>يمكن لبطاقة الرسومات NVIDIA لديك تشغيل محرك أسرع. احصل عليه لإجابات وصور أسرع.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>أرني</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>محرك الدردشة</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>محرك الصور</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>بيئة NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>مكبّر الصور</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>محرك</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>جاهز للتنزيل</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>محظور من Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>لا يسمح Windows (Smart App Control) بتشغيل هذا المحرك على هذا الكمبيوتر. محظور من Windows. تستمر محركاتك الأخرى في العمل كالمعتاد.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>قريبًا</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>لم يُنشر هذا المحرك بعد. سيظهر هنا عندما يكون جاهزًا.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>فشل التنزيل. اضغط تنزيل للمحاولة مرة أخرى.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>جارٍ البدء...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>جارٍ فحص التنزيل...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>جارٍ التجهيز...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>جارٍ تنزيل {0} من {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>تنزيل {0}. يُفحص قبل استخدامه.</value></data>
 </root>

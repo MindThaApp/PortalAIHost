@@ -57,6 +57,12 @@ public static class ControlTypes
 
     /// <summary>Removes the items of an earlier scan the user confirmed (<see cref="CleanupCommand"/>); answers <see cref="CleanupResult"/>. Every item is checked again right before it is deleted.</summary>
     public const string RunCleanup = "store.cleanup";
+
+    /// <summary>Answers <see cref="EngineListing"/>: each engine download with its state. Read-only.</summary>
+    public const string ListEngines = "engines.list";
+
+    /// <summary>Downloads one engine into the host's own engines folder. Payload <see cref="DownloadEngineCommand"/>; progress arrives as <see cref="EventEngineDownload"/>.</summary>
+    public const string DownloadEngine = "engines.download";
     public const string GetSettings = "settings.get";
 
     /// <summary>
@@ -177,6 +183,9 @@ public static class ControlTypes
 
     /// <summary>Progress of a move or a check. Payload <see cref="StoreProgressEvent"/>.</summary>
     public const string EventStoreProgress = "event.store_progress";
+
+    /// <summary>Progress of an engine download. Payload <see cref="EngineDownloadEvent"/>.</summary>
+    public const string EventEngineDownload = "event.engine_download";
 
     /// <summary>The tray icon was clicked: show the small pop-up. Payload <see cref="TrayPopupEvent"/>.</summary>
     public const string EventTrayPopup = "event.tray_popup";
@@ -906,4 +915,79 @@ public sealed class TrayPopupEvent
 {
     public int X { get; init; }
     public int Y { get; init; }
+}
+
+/// <summary>State names of <see cref="EngineFlavourInfo"/> and <see cref="EngineDownloadEvent"/>.</summary>
+public static class EngineFlavourStates
+{
+    public const string Available = "available";
+    public const string Downloading = "downloading";
+    public const string Installed = "installed";
+
+    /// <summary>Windows stops it from loading here (Smart App Control). <see cref="EngineFlavourInfo.Reason"/> says why.</summary>
+    public const string Blocked = "blocked";
+
+    /// <summary>Listed but not downloadable yet (the release is not published).</summary>
+    public const string Unavailable = "unavailable";
+    public const string Failed = "failed";
+}
+
+/// <summary>One engine download in the Engine downloads list.</summary>
+public sealed class EngineFlavourInfo
+{
+    public string Id { get; init; } = "";
+
+    /// <summary>Engine family: llama, sdcpp, cudart, upscale.</summary>
+    public string Engine { get; init; } = "";
+
+    /// <summary>Size of the download in bytes.</summary>
+    public long Size { get; init; }
+
+    /// <summary><see cref="EngineFlavourStates"/> value.</summary>
+    public string State { get; init; } = EngineFlavourStates.Available;
+
+    /// <summary>Plain-language reason for the blocked and unavailable states.</summary>
+    public string? Reason { get; init; }
+
+    /// <summary>Other engine downloads this one needs.</summary>
+    public List<string> Requires { get; init; } = [];
+}
+
+/// <summary>Answer to engines.list.</summary>
+public sealed class EngineListing
+{
+    public List<EngineFlavourInfo> Engines { get; init; } = [];
+
+    /// <summary>The host's own engines folder.</summary>
+    public string? Folder { get; init; }
+
+    /// <summary>Fingerprint of the hardware the list was made for; it changes with the GPU or its driver.</summary>
+    public string? Fingerprint { get; init; }
+
+    /// <summary>True when an NVIDIA card is present.</summary>
+    public bool NvidiaFound { get; init; }
+
+    /// <summary>Id of the faster NVIDIA engine that is ready to download here, or null when there is none to suggest.</summary>
+    public string? SuggestedEngine { get; init; }
+}
+
+/// <summary>Payload of engines.download.</summary>
+public sealed class DownloadEngineCommand
+{
+    public string Id { get; set; } = "";
+}
+
+/// <summary>Progress of an engine download (event.engine_download).</summary>
+public sealed class EngineDownloadEvent
+{
+    public string Id { get; init; } = "";
+
+    /// <summary><see cref="EngineFlavourStates"/> value.</summary>
+    public string State { get; init; } = EngineFlavourStates.Downloading;
+
+    /// <summary>checking, downloading, verifying or extracting while downloading.</summary>
+    public string? Step { get; init; }
+    public long BytesDone { get; init; }
+    public long BytesTotal { get; init; }
+    public string? Message { get; init; }
 }

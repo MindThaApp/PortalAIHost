@@ -983,4 +983,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Przywróć ustawienia wyglądu do wartości domyślnych</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Przywróć ustawienia wyglądu do wartości domyślnych</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kontrole stanu</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Pobieranie silników</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Dodatkowe silniki, dzięki którym Twoja AI jest szybsza lub zdolniejsza. Pobierz te, które chcesz; każdy jest sprawdzany przed użyciem i nigdy nie zastępuje istniejącego pliku.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>Znaleziono kartę NVIDIA</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Twoja karta graficzna NVIDIA może używać szybszego silnika. Pobierz go, aby odpowiedzi i obrazy powstawały szybciej.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Pokaż</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Silnik czatu</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Silnik obrazów</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>Środowisko NVIDIA</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Powiększanie</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Silnik</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Zainstalowano</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Gotowy do pobrania</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Zablokowane przez system Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>System Windows (Smart App Control) nie pozwala uruchomić tego silnika na tym komputerze. Zablokowane przez system Windows. Pozostałe silniki działają jak zwykle.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Wkrótce</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Ten silnik nie został jeszcze opublikowany. Pojawi się tutaj, gdy będzie gotowy.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Pobieranie nie powiodło się. Wybierz Pobierz, aby spróbować ponownie.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Zaczynamy...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Sprawdzanie pobranego pliku...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Przygotowywanie...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Pobieranie {0} z {1}</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Pobierz: {0}. Zostanie sprawdzony przed użyciem.</value></data>
 </root>

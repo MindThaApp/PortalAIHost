@@ -103,6 +103,12 @@ public sealed class ControlPipeClient : IAsyncDisposable
     public Task<ModelListing> ListModelsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.ListModels, AiHostJsonContext.Default.ModelListing, ct);
 
+    public Task<EngineListing> ListEnginesAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.ListEngines, AiHostJsonContext.Default.EngineListing, ct);
+
+    public Task DownloadEngineAsync(string id, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.DownloadEngine, new DownloadEngineCommand { Id = id }, AiHostJsonContext.Default.DownloadEngineCommand, ct);
+
     public Task StartDownloadAsync(string catalogueId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.StartDownload, new DownloadCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.DownloadCommand, ct);
 

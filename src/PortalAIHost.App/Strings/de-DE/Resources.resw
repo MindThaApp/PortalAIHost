@@ -983,4 +983,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Die Darstellungseinstellungen auf Standard zurücksetzen</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Die Darstellungseinstellungen auf Standard zurücksetzen</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Integritätsprüfungen</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Engine-Downloads</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Zusätzliche Engines, die Ihre KI schneller oder leistungsfähiger machen. Laden Sie herunter, was Sie möchten; jede wird vor der Nutzung geprüft und ersetzt nie eine vorhandene Datei.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA-Karte gefunden</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Deine NVIDIA-Grafikkarte kann eine schnellere Engine nutzen. Hol sie dir für flottere Antworten und Bilder.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Zeig mir</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chat-Engine</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Bild-Engine</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA-Laufzeit</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Hochskalierer</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Engine</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Installiert</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Bereit zum Download</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Von Windows blockiert</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) lässt diese Engine auf diesem PC nicht laufen. Von Windows blockiert. Ihre anderen Engines funktionieren wie gewohnt weiter.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Demnächst</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Diese Engine ist noch nicht veröffentlicht. Sie erscheint hier, sobald sie bereit ist.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Download fehlgeschlagen. Wählen Sie Herunterladen, um es erneut zu versuchen.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Es geht los...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Download wird geprüft...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Wird vorbereitet...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>{0} von {1} heruntergeladen</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>{0} herunterladen. Wird vor der Nutzung geprüft.</value></data>
 </root>

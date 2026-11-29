@@ -983,4 +983,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gezondheidscontroles</value></data>
+  <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Engine-downloads</value></data>
+  <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra engines die je AI sneller of slimmer maken. Download wat je wilt; elke engine wordt gecontroleerd voor gebruik en vervangt nooit een bestand dat je al hebt.</value></data>
+  <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>Downloaden</value></data>
+  <data name="SettingsNvidiaTip.Title" xml:space="preserve"><value>NVIDIA-kaart gevonden</value></data>
+  <data name="SettingsNvidiaTip.Message" xml:space="preserve"><value>Je NVIDIA-videokaart kan een snellere engine draaien. Haal hem op voor snellere antwoorden en afbeeldingen.</value></data>
+  <data name="SettingsNvidiaTipShowText.Text" xml:space="preserve"><value>Toon</value></data>
+  <data name="Vm_Engine_Llama" xml:space="preserve"><value>Chat-engine</value></data>
+  <data name="Vm_Engine_Sdcpp" xml:space="preserve"><value>Beeld-engine</value></data>
+  <data name="Vm_Engine_Cudart" xml:space="preserve"><value>NVIDIA-runtime</value></data>
+  <data name="Vm_Engine_Upscale" xml:space="preserve"><value>Opschaler</value></data>
+  <data name="Vm_Engine_Other" xml:space="preserve"><value>Engine</value></data>
+  <data name="Vm_Engine_Installed" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="Vm_Engine_Available" xml:space="preserve"><value>Klaar om te downloaden</value></data>
+  <data name="Vm_Engine_Blocked" xml:space="preserve"><value>Geblokkeerd door Windows</value></data>
+  <data name="Vm_Engine_BlockedTip" xml:space="preserve"><value>Windows (Smart App Control) staat niet toe dat deze engine op deze pc draait. Geblokkeerd door Windows. Je andere engines werken gewoon door.</value></data>
+  <data name="Vm_Engine_Unavailable" xml:space="preserve"><value>Binnenkort</value></data>
+  <data name="Vm_Engine_UnavailableTip" xml:space="preserve"><value>Deze engine is nog niet gepubliceerd. Hij verschijnt hier zodra hij klaar is.</value></data>
+  <data name="Vm_Engine_Failed" xml:space="preserve"><value>Download mislukt. Kies Downloaden om het opnieuw te proberen.</value></data>
+  <data name="Vm_Engine_Checking" xml:space="preserve"><value>Aan de slag...</value></data>
+  <data name="Vm_Engine_Verifying" xml:space="preserve"><value>Download controleren...</value></data>
+  <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Klaarmaken...</value></data>
+  <data name="Vm_Engine_Downloading" xml:space="preserve"><value>{0} van {1} gedownload</value></data>
+  <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Download {0}. Wordt gecontroleerd voor gebruik.</value></data>
 </root>
