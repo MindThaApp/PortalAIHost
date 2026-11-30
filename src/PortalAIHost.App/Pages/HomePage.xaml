@@ -198,6 +198,16 @@
                     Visibility="{x:Bind ViewModel.CatalogueUnavailable, Mode=OneWay}" />
             </StackPanel>
 
+            <!-- Placeholder while the host has not answered yet: same card shape, so nothing jumps. -->
+            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.Loading, Mode=OneWay}"
+                    AutomationProperties.AccessibilityView="Raw">
+                <StackPanel Spacing="12">
+                    <Border Height="24" Width="220" CornerRadius="4" HorizontalAlignment="Left" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="14" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="14" CornerRadius="4" Width="320" HorizontalAlignment="Left" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="14" CornerRadius="4" Width="260" HorizontalAlignment="Left" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
             <!-- Running with a model: status card. -->
             <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowInstalled, Mode=OneWay}">
                 <StackPanel Spacing="12">
@@ -216,7 +226,7 @@
                         <TextBlock Text="{x:Bind ViewModel.AppsLine, Mode=OneWay}" TextWrapping="Wrap" />
                         <HyperlinkButton x:Uid="HomeSeeAppsLink" Click="OnSeeApps" Padding="0,2" />
                     </StackPanel>
-                    <Button x:Uid="HomeTryItButton" Click="OnTryIt" HorizontalAlignment="Left"
+                    <Button x:Uid="HomeTryItButton" Click="OnTryIt" HorizontalAlignment="Left" Style="{StaticResource AccentButtonStyle}"
                             IsEnabled="{x:Bind ViewModel.CanTryIt, Mode=OneWay}" />
                     <StackPanel Spacing="2">
                         <TextBlock x:Uid="HomeRequestsLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -231,7 +241,6 @@
                     <StackPanel Spacing="2">
                         <TextBlock Text="{x:Bind ViewModel.Live.ActivityTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind ViewModel.Live.SpeedLine, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.Live.HasSpeed, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.QueueLine, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.HasMemory, Mode=OneWay}">
                         <TextBlock x:Uid="HomeRamLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
