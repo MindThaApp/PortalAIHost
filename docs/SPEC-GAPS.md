@@ -24,7 +24,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 13 | Image upscale jobs and estimate route | partly (in flight) | upscale-jobs work, not on main | M | 10, 11, 12 |
 | 14 | Video upscale pipeline (segments, resume, audio, concat) | missing | - | L | 8, 13 |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
-| 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | missing | no script in `scripts/` | M (script alone S) | 13; owner runs the script |
+| 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | partly (skeleton done; benchmark and learned rates open) | `scripts/measure-upscale.ps1` | M (script alone S) | 13; owner runs the script |
 | 17 | Client library methods, api-v1.md upscale sections | missing | - | M | 13-16 |
 | 18 | CUDA test pass | held | - | M | NVIDIA card |
 | 19 | Best tier add-on | partly | `abff6b4`, `cd64526`, `Engine/Upscale/BestTierHardware.cs` | L | 18; 12 GB+ NVIDIA card for the live test |
@@ -65,7 +65,7 @@ Each item touches its own files, so several people can take one each at the same
    `Resources.resw` keys that `feat/localization` also changes.
 2. **Draft `catalogue-upscale.json`**: unsigned entries for the Real-ESRGAN ONNX files with the schema additions.
    Files: `catalogue/catalogue-upscale.json`, `catalogue/catalogue.schema.json`. Owner signs later.
-3. **`scripts\measure-upscale.ps1`**: measurement script skeleton that calls the helper on a local test image and
+3. **DONE. `scripts\measure-upscale.ps1`**: measurement script skeleton that calls the helper on a local test image and
    writes a result file. Files: `scripts/measure-upscale.ps1` only.
 4. **api-v1.md: uploads and encoders sections**: document `/host/uploads` and `/host/media/encoders` as built.
    Files: `docs/api-v1.md` only.
