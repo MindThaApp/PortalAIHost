@@ -50,7 +50,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 |---|---|---|---|---|---|
 | LAN pairing, authenticated requests, TLS pinning | remote-v1.md 1-9 | built | `Server/RemoteAccess.cs`, `Core/Remote/DeviceSessions.cs` | - | - |
 | Relay host side and device connector | remote-v1.md 10 | partly | `Server/RelayBridge.cs`, `Core/Remote/Client/RelayConnector.cs`; relay admission is off | M | Owner: deploy the relay and turn admission on |
-| What's new 1.0.3.0 | release text | partly (overclaims) | `b1a7ff9`: names MP4 video and the relay key, but sd.cpp is not in the Store package and admission is off | S | - |
+| What's new 1.0.3.0 | release text | done (quick-wins) | `b1a7ff9`: names MP4 video and the relay key, but sd.cpp is not in the Store package and admission is off | S | - |
 | api-v1.md sections for uploads, encoders, upscale | api-v1.md | partly | uploads and encoders built; upscale part waits on 13-17 | S now, M later | 13 |
 | UI strings in fr, ar, de | localization | partly (in flight) | branch `feat/localization` (`6e37b87`, `38471f5`, `5b758be`) | S to merge | Review RTL layout for Arabic |
 
@@ -60,7 +60,7 @@ Counts: S items 7, M items 12, L items 2.
 
 Each item touches its own files, so several people can take one each at the same time.
 
-1. **What's new 1.0.3.0 correction**: remove the MP4 video and relay key claims or mark them "coming later".
+1. **DONE. What's new 1.0.3.0 correction**: remove the MP4 video and relay key claims or mark them "coming later".
    Files: the What's new text source only (the What's new page strings and `docs/store` release notes), not
    `Resources.resw` keys that `feat/localization` also changes.
 2. **Draft `catalogue-upscale.json`**: unsigned entries for the Real-ESRGAN ONNX files with the schema additions.
