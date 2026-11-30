@@ -51,7 +51,7 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | LAN pairing, authenticated requests, TLS pinning | remote-v1.md 1-9 | built | `Server/RemoteAccess.cs`, `Core/Remote/DeviceSessions.cs` | - | - |
 | Relay host side and device connector | remote-v1.md 10 | partly | `Server/RelayBridge.cs`, `Core/Remote/Client/RelayConnector.cs`; relay admission is off | M | Owner: deploy the relay and turn admission on |
 | What's new 1.0.3.0 | release text | done (quick-wins) | `b1a7ff9`: names MP4 video and the relay key, but sd.cpp is not in the Store package and admission is off | S | - |
-| api-v1.md sections for uploads, encoders, upscale | api-v1.md | partly | uploads and encoders built; upscale part waits on 13-17 | S now, M later | 13 |
+| api-v1.md sections for uploads, encoders, upscale | api-v1.md | partly | uploads and encoders documented and checked against code (quick-wins); upscale part waits on 13-17 | S now, M later | 13 |
 | UI strings in fr, ar, de | localization | partly (in flight) | branch `feat/localization` (`6e37b87`, `38471f5`, `5b758be`) | S to merge | Review RTL layout for Arabic |
 
 Counts: S items 7, M items 12, L items 2.
@@ -67,7 +67,8 @@ Each item touches its own files, so several people can take one each at the same
    Files: `catalogue/catalogue-upscale.json`, `catalogue/catalogue.schema.json`. Owner signs later.
 3. **DONE. `scripts\measure-upscale.ps1`**: measurement script skeleton that calls the helper on a local test image and
    writes a result file. Files: `scripts/measure-upscale.ps1` only.
-4. **api-v1.md: uploads and encoders sections**: document `/host/uploads` and `/host/media/encoders` as built.
+4. **DONE. api-v1.md: uploads and encoders sections**: document `/host/uploads` and `/host/media/encoders` as built.
+   Checked against the code: the sections already on main match (limits, status codes, expiry, sweep, encoder probe and cache), so api-v1.md needed no change.
    Files: `docs/api-v1.md` only.
 5. **USER-GUIDE.md: honest feature list**: state that video needs the optional sd.cpp download and that the relay is
    not yet open. Files: `docs/USER-GUIDE.md` only.
