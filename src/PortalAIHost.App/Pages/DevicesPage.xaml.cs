@@ -18,5 +18,7 @@ public sealed partial class DevicesPage : Page
     // Reading the host happens off the UI thread; leaving the page cancels whatever is still being read.
     protected override void OnNavigatedTo(NavigationEventArgs e) => _ = Task.Run(ViewModel.LoadAsync);
 
+    private void OnPairClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => AppServices.NavigateTo?.Invoke("settings");
+
     protected override void OnNavigatedFrom(NavigationEventArgs e) => ViewModel.Dispose();
 }

@@ -986,4 +986,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Health checks</value></data>
+  <data name="DevicesEmptyTitle.Text" xml:space="preserve"><value>No devices paired yet</value></data>
+  <data name="DevicesEmptyBody.Text" xml:space="preserve"><value>Pair a laptop or phone to use this PC's AI from it.</value></data>
+  <data name="DevicesPairLabel.Text" xml:space="preserve"><value>Pair a device</value></data>
+  <data name="DevicesPairButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Settings to pair a device</value></data>
+  <data name="DevicesPairButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open Settings to pair a device</value></data>
 </root>
