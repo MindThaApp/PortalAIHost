@@ -1,7 +1,7 @@
 # Shared packages
 
 Four NuGet packages let other Portal apps reuse the model store, planner, catalogue and engine supervisor without
-the host. All are version `1.0.2-preview.2`, MIT licensed. `scripts\pack-shared.ps1` writes them to
+the host. All are version `1.0.2-preview.3`, MIT licensed. `scripts\pack-shared.ps1` writes them to
 `builds\packages`.
 
 | Package | Target | Holds |
@@ -21,7 +21,7 @@ Add the folder as a source (for example in `nuget.config`):
 </packageSources>
 ```
 
-Then `dotnet add package Portal.AiHost.Models --version 1.0.2-preview.2 --prerelease`.
+Then `dotnet add package Portal.AiHost.Models --version 1.0.2-preview.3 --prerelease`.
 
 ## The store-marker rule
 
