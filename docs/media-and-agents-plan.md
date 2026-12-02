@@ -332,7 +332,7 @@ Order notes:
 5. **Director default:** cloud director when a key exists and local otherwise, or local first?
 6. **Video quality bar:** is 480p draft quality acceptable for v1, with 720p only on stronger hardware?
 7. **ffmpeg:** ship it in the Store package (licence and patent review needed) or download it on first use?
-8. **Audio:** generated speech is decided (section 11). Is generated music wanted in a later phase?
+8. **Audio:** generated speech is decided (section 11). Generated music: yes, in a separate AI Music Portal app (owner 02/12, section 10).
 9. **Remote video:** may paired laptops run the director against the home PC's video engine in the first release, or
    later?
 10. **Price tables:** bundled and updated with app releases, or fetched from a small file the app checks (needs
@@ -348,6 +348,34 @@ The apps are split so that each one has one job and the engines live in one plac
 | **AI Portal** | Chat and agents | Chat, documents, cloud models, the lead model and consults (sections 2 and 3). Its lead model can use the Host's other engines as tools. |
 | **Voice Portal** | Voice | Dictation and transcription, plus voice cloning and text to speech: the screens for making a voice from a sample and reading text with it. |
 | **Studio Portal** (working name) | Images, video and the director | Image and video generation panels and the director workflow (section 5). |
+| **AI Music Portal** (new, owner 02/12; working name) | Music creation | Generates and edits music: songs or instrumentals from a description, continue or extend a track, change style or instruments, stems (split a song into vocals, drums, bass and the rest), loops and beds for videos and podcasts. Separate from the existing Music Portal (learning piano, violin and guitar with mic grading). Uses the Host's music, separation and voice engines. Model choice needs the same rules as voice: native on Windows, commercial licence for code AND weights (MusicGen weights are non-commercial, so rejected; Stable Audio Open needs a licence check). |
+
+## 10a. Task packs: users pick what they want to do, never a model (owner 02/12, all AI apps)
+
+Applies to every app that uses the Host: AI Portal, Voice Portal, Studio Portal / Media Studio, AI Music Portal and any later AI app.
+
+- **Packs, not models.** The Host groups models into task packs with plain names, e.g. "Speech to text", "Voice cloning and Read aloud", "Voice editing (change sentences, keep the background)", "Image generation", "Video generation", "Music creation", "Stems (split music)". A pack lists the models it needs; models shared by several packs are stored once.
+- **Asked for at the moment of use.** When a feature needs a pack that isn't installed, the app shows one card: what it lets you do (one sentence), size, whether it runs well on this PC, and one Install button. No model names unless the user opens "Details". Nothing downloads without that click.
+- **Catalogue with descriptions.** `GET /host/packs` (proposal) returns, per pack and per model:
+  - id and plain name;
+  - one-line purpose ("Separates voices from music");
+  - which apps and features use it;
+  - size on disk;
+  - measured speed on this PC (filled after a first run, "not measured yet" before);
+  - languages;
+  - licence and credit line;
+  - installed or not, last used, and what would stop working if it were removed.
+  Apps and AI Portal read this; it is the single source of truth.
+- **Models page** (section 7) shows packs first, grouped by what you can do, each with its description, the apps that use it and a "Remove if unused" action. Individual models stay under Details.
+- **Safe removal.** Removing a pack never removes a model another installed pack still needs, and says which features would stop working.
+- **Every app documents its packs** in its user guide (USER-GUIDE.md) with one short "What you need" table, so the assistant (below) can read it.
+
+## 10b. AI Portal as the guide (owner 02/12)
+
+- AI Portal reads the pack catalogue (10a) and every Portal app's user guide and tool list (through the shared Portal tool contract). It answers plain questions such as "I want to fix a mistake in my podcast" with the app and feature to use, the pack needed, its size, and an offer: "Install it and open the file in Voice Portal?"
+- It acts only after the user says yes: it installs packs through the Host and opens the right app on the right file (deep link). Every action shows in its activity list.
+- It does not retrain itself. It reads the current catalogue and guides each time, so answers stay correct after updates. It may remember preferences the user agrees to keep (e.g. "exports MP3").
+- The same applies to Studio Portal / Media Studio and AI Music Portal: their features and packs are in the catalogue, so AI Portal can point to them too.
 
 How they talk to each other:
 - Every app is a client of the Host. Each one calls the Host's own API (`docs/api-v1.md`) with its own access token;
