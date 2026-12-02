@@ -1,7 +1,6 @@
-# Spec gaps: specs against main
+# Spec gaps: specs against fix/pathmap
 
-Status as of main `b1a7ff9` (version 1.0.3). Open branch: `feat/localization` (French, Arabic, German strings).
-In flight elsewhere: upscale jobs (build plan step 13). Status words: built, partly, missing, held (waits on the
+Status as of `fix/pathmap` `54aa000` (version 1.0.5). Status words: built, partly, missing, held (waits on the
 owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or more).
 
 ## Hardware backends and upscaling (hardware-backends-and-upscaling.md, section 9)
@@ -19,9 +18,9 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 | 9 | Smart App Control detection, "blocked by Windows" path | missing | no match in `src/` | M | 4 |
 | 10 | `/host/uploads` with limits, expiry, ffprobe check | built | `1184bdc`, `5f64372` | - | - |
 | 11 | `portal-upscale.exe` helper and host client | built | `7b32e61`, `src/Portal.AiHost.UpscaleHelper` | - | - |
-| 11a | Upscaler wired into the app (Host routes, UI) | missing | client exists, no caller in App or Server | M | 12, 13 |
+| 11a | Upscaler wired into the app (Host routes, UI) | missing | Core/Contracts job service and `Routes.ImageUpscales` exist; no caller in `Portal.AiHost.Server` or `PortalAIHost.App` | M | 12, 13 |
 | 12 | `catalogue-upscale.json`, ONNX files pinned | held | no `catalogue/catalogue-upscale.json` | S draft | Owner re-signs catalogue; ONNX files in a public repo release |
-| 13 | Image upscale jobs and estimate route | partly (in flight) | upscale-jobs work, not on main | M | 10, 11, 12 |
+| 13 | Image upscale jobs and estimate route | built (Core/Contracts) | `GenerationService.Upscale.cs`, `UpscaleDtos.cs`, `Routes.ImageUpscales` (`/host/image/upscales`), `UpscaleJobTests.cs`; Server HTTP route wiring still open under 11a | - | 10, 11, 12 |
 | 14 | Video upscale pipeline (segments, resume, audio, concat) | missing | - | L | 8, 13 |
 | 15 | Scheduling: GPU slot vs processor lane, gaming pause | missing | - | M | 14 |
 | 16 | Benchmark, learned rates, `scripts\measure-upscale.ps1` | missing | no script in `scripts/` | M (script alone S) | 13; owner runs the script |
@@ -50,24 +49,20 @@ owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or 
 |---|---|---|---|---|---|
 | LAN pairing, authenticated requests, TLS pinning | remote-v1.md 1-9 | built | `Server/RemoteAccess.cs`, `Core/Remote/DeviceSessions.cs` | - | - |
 | Relay host side and device connector | remote-v1.md 10 | partly | `Server/RelayBridge.cs`, `Core/Remote/Client/RelayConnector.cs`; relay admission is off | M | Owner: deploy the relay and turn admission on |
-| What's new 1.0.3.0 | release text | partly (overclaims) | `b1a7ff9`: names MP4 video and the relay key, but sd.cpp is not in the Store package and admission is off | S | - |
-| api-v1.md sections for uploads, encoders, upscale | api-v1.md | partly | uploads and encoders built; upscale part waits on 13-17 | S now, M later | 13 |
-| UI strings in fr, ar, de | localization | partly (in flight) | branch `feat/localization` (`6e37b87`, `38471f5`, `5b758be`) | S to merge | Review RTL layout for Arabic |
+| What's new release text | release text | partly | `AboutViewModel.cs` removed `Vm_Wn2` and `Vm_Wn13` in `d6223a1`, but `Vm_Wn2Title` and `Vm_Wn13Title` in `src/PortalAIHost.App/Strings/en-US/Resources.resw` still overclaim (unused in UI) | S | - |
+| api-v1.md sections for uploads, encoders, upscale | api-v1.md | partly | uploads, encoders, and `/host/image/upscales` documented in `docs/api-v1.md`; Server route wiring (11a) and video upscale (14-17) remain open | S later | 11a, 14-17 |
+| UI localization (20 languages) | localization | built | `src/PortalAIHost.App/Strings/*` across 20 languages; `LanguagePicker` (`Controls/LanguagePicker.xaml`) wired in `SettingsPage.xaml`, `WelcomeWindow.xaml`, and `App.xaml.cs` (`9d90b0a`) | - | Review RTL layout for Arabic |
 
-Counts: S items 7, M items 12, L items 2.
+Counts: S items 6, M items 11, L items 2.
 
 ## Can be built tonight in about 20 minutes
 
 Each item touches its own files, so several people can take one each at the same time.
 
-1. **What's new 1.0.3.0 correction**: remove the MP4 video and relay key claims or mark them "coming later".
-   Files: the What's new text source only (the What's new page strings and `docs/store` release notes), not
-   `Resources.resw` keys that `feat/localization` also changes.
+1. **What's new `Resources.resw` cleanup**: `AboutViewModel.cs` no longer shows `Vm_Wn2` or `Vm_Wn13`, but `Vm_Wn2Title`/`Vm_Wn13Title` in `en-US/Resources.resw` (and other locales) still overclaim and can be removed or updated.
 2. **Draft `catalogue-upscale.json`**: unsigned entries for the Real-ESRGAN ONNX files with the schema additions.
    Files: `catalogue/catalogue-upscale.json`, `catalogue/catalogue.schema.json`. Owner signs later.
 3. **`scripts\measure-upscale.ps1`**: measurement script skeleton that calls the helper on a local test image and
    writes a result file. Files: `scripts/measure-upscale.ps1` only.
-4. **api-v1.md: uploads and encoders sections**: document `/host/uploads` and `/host/media/encoders` as built.
-   Files: `docs/api-v1.md` only.
-5. **USER-GUIDE.md: honest feature list**: state that video needs the optional sd.cpp download and that the relay is
+4. **USER-GUIDE.md: honest feature list**: state that video needs the optional sd.cpp download and that the relay is
    not yet open. Files: `docs/USER-GUIDE.md` only.
