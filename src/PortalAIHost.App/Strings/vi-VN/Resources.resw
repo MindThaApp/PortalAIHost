@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Khởi động lại</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đóng và mở lại ứng dụng bằng ngôn ngữ đã chọn</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khởi động lại</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Hiển thị trong thư mục</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở thư mục chứa tệp mô hình này và chọn tệp đó</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở thư mục chứa tệp mô hình này và chọn tệp đó</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Hiển thị {0} trong thư mục</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Dừng sử dụng</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa tệp</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa tệp</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Dừng sử dụng {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Dừng sử dụng mô hình này?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Dừng sử dụng</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} sẽ bị xóa khỏi danh sách. Tệp không bị xóa và vẫn ở nguyên vị trí:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Tệp sẽ được chuyển vào Thùng rác, vì vậy bạn có thể khôi phục tệp từ đó.</value></data>
 </root>

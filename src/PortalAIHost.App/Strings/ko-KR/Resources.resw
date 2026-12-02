@@ -994,4 +994,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>다시 시작</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>선택한 언어로 앱을 닫고 다시 엽니다</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다시 시작</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>폴더에서 보기</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 모델 파일이 선택된 상태로 폴더를 엽니다.</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 모델 파일이 선택된 상태로 폴더를 엽니다.</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>폴더에서 {0} 보기</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>사용 중지</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>파일을 삭제하지 않고 목록에서 이 모델을 제거합니다.</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>파일을 삭제하지 않고 목록에서 이 모델을 제거합니다.</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>{0} 사용 중지</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>이 모델 사용을 중지하시겠습니까?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>사용 중지</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0}이(가) 목록에서 제거됩니다. 파일은 삭제되지 않으며 현재 위치에 그대로 유지됩니다:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>파일이 휴지통으로 이동되므로 거기에서 복원할 수 있습니다.</value></data>
 </root>

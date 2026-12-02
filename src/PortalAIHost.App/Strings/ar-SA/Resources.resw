@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>إعادة التشغيل</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إغلاق التطبيق وإعادة فتحه باللغة المختارة</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة التشغيل</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>إظهار في المجلد</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح المجلد الذي يحتوي على ملف النموذج هذا تحديد الملف</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح المجلد الذي يحتوي على ملف النموذج هذا تحديد الملف</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>إظهار {0} في المجلد</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>إيقاف الاستخدام</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>إيقاف استخدام {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>إيقاف استخدام هذا النموذج؟</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>إيقاف الاستخدام</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>سيتم إزالة {0} من القائمة. لا يتم حذف الملف ويبقى في مكانه:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>ينتقل الملف إلى سلة المهملات، بحيث يمكنك استرداده من هناك.</value></data>
 </root>

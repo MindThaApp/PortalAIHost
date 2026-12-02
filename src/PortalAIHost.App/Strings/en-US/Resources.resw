@@ -1007,4 +1007,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Restart</value>
   </data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the folder containing this model file with the file selected</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open the folder containing this model file with the file selected</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Show {0} in folder</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Stop using</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Stop using {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Stop using this model?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Stop using</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} will be taken off the list. The file is not deleted and stays where it is:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>The file goes to the Recycle Bin, so you can restore it from there.</value></data>
 </root>

@@ -991,4 +991,17 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Reiniciar</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Feche e reabra o aplicativo no idioma escolhido</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Reiniciar</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Mostrar na pasta</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir a pasta que contém este arquivo de modelo com o arquivo selecionado</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Abrir a pasta que contém este arquivo de modelo com o arquivo selecionado</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Mostrar {0} na pasta</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Parar de usar</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remover este modelo da lista sem excluir o arquivo</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remover este modelo da lista sem excluir o arquivo</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Parar de usar {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Parar de usar este modelo?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Parar de usar</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} será removido da lista. O arquivo não é excluído e permanece onde está:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>O arquivo vai para a Lixeira, para que você possa restaurá-lo de lá.</value></data>
 </root>

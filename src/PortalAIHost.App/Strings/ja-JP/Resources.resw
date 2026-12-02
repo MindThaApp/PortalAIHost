@@ -977,4 +977,17 @@
   <data name="LanguageRestartLabel" xml:space="preserve"><value>再起動</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選択した言語でアプリを終了して再開します</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>再起動</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>フォルダーで表示</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このモデル ファイルが選択された状態でフォルダーを開きます</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このモデル ファイルが選択された状態でフォルダーを開きます</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>フォルダーで {0} を表示</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>使用を停止</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ファイルを削除せずに一覧からこのモデルを削除します</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ファイルを削除せずに一覧からこのモデルを削除します</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>{0} の使用を停止</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>このモデルの使用を停止しますか?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>使用を停止</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} は一覧から削除されます。ファイルは削除されず、現在の場所に残ります:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>ファイルはゴミ箱に移動されるため、そこから元に戻すことができます。</value></data>
 </root>

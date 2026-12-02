@@ -994,4 +994,17 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Redémarrer</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fermez et rouvrez l'application dans la langue choisie</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Redémarrer</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Afficher dans le dossier</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir le dossier contenant ce fichier de modèle avec le fichier sélectionné</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir le dossier contenant ce fichier de modèle avec le fichier sélectionné</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Afficher {0} dans le dossier</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Ne plus utiliser</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Retirer ce modèle de la liste sans supprimer le fichier</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Retirer ce modèle de la liste sans supprimer le fichier</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Ne plus utiliser {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Ne plus utiliser ce modèle ?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Ne plus utiliser</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} sera retiré de la liste. Le fichier n'est pas supprimé et reste là où il se trouve :
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Le fichier est envoyé dans la Corbeille, vous pouvez donc le restaurer à partir de là.</value></data>
 </root>

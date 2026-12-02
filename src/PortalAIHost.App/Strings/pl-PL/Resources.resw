@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Uruchom ponownie</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zamknij i otwórz ponownie aplikację w wybranym języku</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uruchom ponownie</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Pokaż w folderze</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Otwórz folder zawierający ten plik modelu z zaznaczonym plikiem</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Otwórz folder zawierający ten plik modelu z zaznaczonym plikiem</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Pokaż {0} w folderze</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Przestań używać</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usuń ten model z listy bez usuwania pliku</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Usuń ten model z listy bez usuwania pliku</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Przestań używać {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Przestać używać tego modelu?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Przestań używać</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} zostanie usunięty z listy. Plik nie zostanie usunięty i pozostanie w swoim miejscu:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Plik trafia do Kosza, skąd można go przywrócić.</value></data>
 </root>
