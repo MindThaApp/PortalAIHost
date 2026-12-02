@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將外觀設定恢復為預設值</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將外觀設定恢復為預設值</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>健康檢查</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>語言</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇應用程式的語言。Windows 預設值將跟隨您的 Windows 顯示語言。</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Windows 預設</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>跟隨 Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>重新啟動應用程式以使用新語言。</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>重新啟動</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>以選取的語言關閉並重新開啟應用程式</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新啟動</value></data>
 </root>

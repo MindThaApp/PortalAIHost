@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kiểm tra tình trạng</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn ngôn ngữ cho ứng dụng. Mặc định của Windows tuân theo ngôn ngữ hiển thị Windows của bạn.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Mặc định của Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Theo Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Khởi động lại ứng dụng để sử dụng ngôn ngữ mới.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Khởi động lại</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đóng và mở lại ứng dụng bằng ngôn ngữ đã chọn</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khởi động lại</value></data>
 </root>

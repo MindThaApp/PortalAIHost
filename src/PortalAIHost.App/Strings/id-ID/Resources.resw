@@ -986,4 +986,12 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemeriksaan kesehatan</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih bahasa untuk aplikasi. Default Windows mengikuti bahasa tampilan Windows Anda.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Default Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Mengikuti Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Mulai ulang aplikasi untuk menggunakan bahasa baru.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Mulai ulang</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tutup dan buka kembali aplikasi dalam bahasa yang dipilih</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mulai ulang</value></data>
 </root>
