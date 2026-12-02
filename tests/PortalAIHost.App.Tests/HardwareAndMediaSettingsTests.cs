@@ -203,4 +203,28 @@ public class HardwareAndMediaSettingsTests
         Assert.True(vm.MediaQualityVisible);
         Assert.False(vm.MediaBitrateVisible);
     }
+
+    [Fact]
+    public async Task Clearing_media_bitrate_box_to_nan_keeps_valid_label_and_does_not_save_invalid_bitrate()
+    {
+        var (rig, vm) = await StartAsync();
+        using var _ = rig;
+
+        vm.MediaRateModeIndex = 1; // bitrate
+        vm.MediaBitrateKbps = 15000;
+        await WaitForSavesAsync(rig, 2);
+        var savesBefore = rig.Host.SavedSettings.Count;
+
+        // WinUI NumberBox sets Value = double.NaN when the user clears the field.
+        vm.MediaBitrateKbps = double.NaN;
+        await Task.Delay(50);
+
+        Assert.Equal("Vm_Media_BitrateValue:15000", vm.MediaBitrateLabel);
+        Assert.Equal(savesBefore, rig.Host.SavedSettings.Count);
+
+        // Saving another setting while bitrate is NaN falls back to the last valid bitrate, never int.MinValue.
+        vm.MediaPresetIndex = 2; // best
+        await WaitForSavesAsync(rig, savesBefore + 1);
+        Assert.Equal(15000, rig.Host.SavedSettings[^1].Media.BitrateKbps);
+    }
 }

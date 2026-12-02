@@ -386,7 +386,16 @@ public sealed partial class SettingsViewModel
     partial void OnMediaBitrateKbpsChanged(double value)
     {
         RefreshMediaLabels();
+        if (!double.IsFinite(value)) return;
         MediaEdited();
+    }
+
+    private int SafeBitrateKbps(double value)
+    {
+        var fallback = Math.Clamp(_current.Media?.BitrateKbps ?? 12000, 500, EncodeValues.MaxKbps);
+        return double.IsFinite(value)
+            ? (int)Math.Round(Math.Clamp(value, 500, EncodeValues.MaxKbps))
+            : fallback;
     }
 
     private void RefreshMediaLabels()
@@ -394,7 +403,7 @@ public sealed partial class SettingsViewModel
         MediaQualityVisible = MediaRateModeIndex == 0;
         MediaBitrateVisible = MediaRateModeIndex == 1;
         MediaQualityLabel = ((int)Math.Round(Math.Clamp(MediaQualityValue, 1, 100))).ToString(CultureInfo.InvariantCulture);
-        MediaBitrateLabel = _s.Format("Vm_Media_BitrateValue", (int)Math.Round(Math.Clamp(MediaBitrateKbps, 500, EncodeValues.MaxKbps)));
+        MediaBitrateLabel = _s.Format("Vm_Media_BitrateValue", SafeBitrateKbps(MediaBitrateKbps));
     }
 
     private void MediaEdited()
@@ -446,7 +455,7 @@ public sealed partial class SettingsViewModel
                 Preset = MediaPresetValues[Math.Clamp(MediaPresetIndex, 0, MediaPresetValues.Length - 1)],
                 Mode = MediaModeValues[Math.Clamp(MediaRateModeIndex, 0, MediaModeValues.Length - 1)],
                 Quality = (int)Math.Round(Math.Clamp(MediaQualityValue, 1, 100)),
-                BitrateKbps = (int)Math.Round(Math.Clamp(MediaBitrateKbps, 500, EncodeValues.MaxKbps)),
+                BitrateKbps = SafeBitrateKbps(MediaBitrateKbps),
             };
         }
         else
