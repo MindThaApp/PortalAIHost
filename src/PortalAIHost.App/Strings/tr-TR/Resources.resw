@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sağlık denetimleri</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Dil</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Uygulama dilini seçin. Windows varsayılanı, Windows görüntüleme dilinizi izler.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Windows varsayılanı</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Windows'u izler</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Yeni dili kullanmak için uygulamayı yeniden başlatın.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Yeniden başlat</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uygulamayı seçilen dilde kapatıp yeniden açın</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yeniden başlat</value></data>
 </root>

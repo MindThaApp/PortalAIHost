@@ -969,4 +969,12 @@
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正常性チェック</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>言語</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリの言語を選択します。Windows の既定値は Windows の表示言語に従います。</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Windows の既定</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Windows に従う</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>新しい言語を使用するにはアプリを再起動してください。</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>再起動</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選択した言語でアプリを終了して再開します</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>再起動</value></data>
 </root>

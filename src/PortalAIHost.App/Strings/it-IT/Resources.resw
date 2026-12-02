@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Riporta le impostazioni Aspetto ai valori predefiniti</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Riporta le impostazioni Aspetto ai valori predefiniti</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Controlli dello stato</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Lingua</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli la lingua per l'app. Le impostazioni predefinite di Windows seguono la lingua di visualizzazione di Windows.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Predefinita di Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Segue Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Riavvia l'app per utilizzare la nuova lingua.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Riavvia</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chiudi e riapri l'app nella lingua scelta</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Riavvia</value></data>
 </root>

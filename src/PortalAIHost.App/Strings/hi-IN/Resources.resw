@@ -986,4 +986,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>दिखावट सेटिंग को उनके डिफ़ॉल्ट पर वापस लाएँ</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>दिखावट सेटिंग को उनके डिफ़ॉल्ट पर वापस लाएँ</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>हेल्थ जाँच</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>भाषा</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ऐप के लिए भाषा चुनें। विंडोज़ डिफ़ॉल्ट आपकी विंडोज़ डिस्प्ले भाषा का पालन करता है।</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>विंडोज़ डिफ़ॉल्ट</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>विंडोज़ का पालन करता है</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>नई भाषा का उपयोग करने के लिए ऐप को पुनः प्रारंभ करें।</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>पुनः प्रारंभ करें</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>चुनी गई भाषा में ऐप को बंद करें और फिर से खोलें</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>पुनः प्रारंभ करें</value></data>
 </root>

@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Вернуть параметры оформления к значениям по умолчанию</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вернуть параметры оформления к значениям по умолчанию</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Проверки состояния</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Язык</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите язык для приложения. По умолчанию используется язык интерфейса Windows.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>По умолчанию в Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Как в Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Перезапустите приложение, чтобы использовать новый язык.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Перезапустить</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Закрыть и снова открыть приложение на выбранном языке</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Перезапустить</value></data>
 </root>

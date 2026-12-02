@@ -986,4 +986,12 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vérifications d’état</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>Langue</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisissez la langue de l'application. Par défaut, Windows suit la langue d'affichage de Windows.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>Par défaut Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>Suit Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>Redémarrez l'application pour utiliser la nouvelle langue.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>Redémarrer</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fermez et rouvrez l'application dans la langue choisie</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Redémarrer</value></data>
 </root>

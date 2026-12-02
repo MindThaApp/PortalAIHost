@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فحوصات الصحة</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>اللغة</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر لغة التطبيق. يتبع افتراضي Windows لغة العرض في Windows.</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>افتراضي Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>يتبع Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>أعد تشغيل التطبيق لاستخدام اللغة الجديدة.</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>إعادة التشغيل</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إغلاق التطبيق وإعادة فتحه باللغة المختارة</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة التشغيل</value></data>
 </root>

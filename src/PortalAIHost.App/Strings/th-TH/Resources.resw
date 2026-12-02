@@ -983,4 +983,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่ารูปลักษณ์เป็นค่าเริ่มต้น</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่ารูปลักษณ์เป็นค่าเริ่มต้น</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การตรวจสอบสุขภาพ</value></data>
+  <data name="LanguagePicker.Header" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกภาษาสำหรับแอป ค่าเริ่มต้นของ Windows จะปฏิบัติตามภาษาแสดงผลของ Windows</value></data>
+  <data name="LanguageWindowsDefault" xml:space="preserve"><value>ค่าเริ่มต้นของ Windows</value></data>
+  <data name="LanguageWindowsDefaultHint" xml:space="preserve"><value>ตาม Windows</value></data>
+  <data name="LanguageRestartNote" xml:space="preserve"><value>รีสตาร์ทแอปเพื่อใช้ภาษาใหม่</value></data>
+  <data name="LanguageRestartLabel" xml:space="preserve"><value>รีสตาร์ท</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ปิดและเปิดแอปใหม่อีกครั้งในภาษาที่เลือก</value></data>
+  <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>รีสตาร์ท</value></data>
 </root>
