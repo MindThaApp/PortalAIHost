@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Starta om</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stäng och öppna appen igen på det valda språket</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Starta om</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Visa i mapp</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna mappen som innehåller den här modellfilen med filen markerad</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna mappen som innehåller den här modellfilen med filen markerad</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Visa {0} i mapp</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Sluta använda</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här modellen från listan utan att radera filen</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här modellen från listan utan att radera filen</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Sluta använda {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Sluta använda den här modellen?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Sluta använda</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} tas bort från listan. Filen raderas inte utan ligger kvar där den är:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Filen hamnar i Papperskorgen, så du kan återställa den därifrån.</value></data>
 </root>

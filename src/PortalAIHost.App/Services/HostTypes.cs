@@ -234,7 +234,19 @@ public interface IFolderOpener
     void Open(string path);
 
     /// <summary>Opens the folder that holds <paramref name="filePath"/> with that file selected.</summary>
-    void ShowFile(string filePath) => Open(Path.GetDirectoryName(filePath) ?? filePath);
+    void ShowFile(string filePath)
+    {
+        if (!Path.IsPathFullyQualified(filePath) || filePath.StartsWith(@"\\", StringComparison.Ordinal))
+        {
+            throw new IOException("Only a file on a local drive can be selected.");
+        }
+
+        var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+        // Explorer parses its own command line: /select,"path". ArgumentList would escape the inner quotes, so the
+        // line is written as is (a Windows path cannot contain a quote).
+        var start = new System.Diagnostics.ProcessStartInfo(explorer, $"/select,\"{filePath}\"") { UseShellExecute = false };
+        System.Diagnostics.Process.Start(start)?.Dispose();
+    }
 }
 
 /// <summary>Starts the host process when the control pipe is absent.</summary>

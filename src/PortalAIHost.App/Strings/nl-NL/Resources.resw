@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Opnieuw starten</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sluit de app en open deze opnieuw in de gekozen taal</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opnieuw starten</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Weergeven in map</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de map met dit modelbestand met het bestand geselecteerd</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de map met dit modelbestand met het bestand geselecteerd</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>{0} weergeven in map</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Stoppen met gebruiken</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dit model uit de lijst verwijderen zonder het bestand te verwijderen</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dit model uit de lijst verwijderen zonder het bestand te verwijderen</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Stoppen met gebruiken van {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Stoppen met gebruiken van dit model?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Stoppen met gebruiken</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} wordt uit de lijst verwijderd. Het bestand wordt niet verwijderd en blijft waar het is:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Het bestand gaat naar de Prullenbak, dus u kunt het van daaruit herstellen.</value></data>
 </root>

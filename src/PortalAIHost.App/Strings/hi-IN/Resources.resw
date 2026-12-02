@@ -994,4 +994,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>पुनः प्रारंभ करें</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>चुनी गई भाषा में ऐप को बंद करें और फिर से खोलें</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>पुनः प्रारंभ करें</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>फ़ोल्डर में दिखाएं</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस मॉडल फ़ाइल वाले फ़ोल्डर को फ़ाइल चयनित स्थिति में खोलें</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस मॉडल फ़ाइल वाले फ़ोल्डर को फ़ाइल चयनित स्थिति में खोलें</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>{0} को फ़ोल्डर में दिखाएं</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>उपयोग बंद करें</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>फ़ाइल को हटाए बिना इस मॉडल को सूची से हटाएं</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>फ़ाइल को हटाए बिना इस मॉडल को सूची से हटाएं</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>{0} का उपयोग बंद करें</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>क्या इस मॉडल का उपयोग बंद करना चाहते हैं?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>उपयोग बंद करें</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} को सूची से हटा दिया जाएगा। फ़ाइल हटाई नहीं जाएगी और जहाँ है वहीं रहेगी:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>फ़ाइल रीसायकल बिन में जाती है, इसलिए आप इसे वहाँ से पुनर्स्थापित कर सकते हैं।</value></data>
 </root>

@@ -109,9 +109,9 @@ public sealed partial class ModelRowViewModel : ObservableObject
     {
         get
         {
-            if (ExistingCopy) return _s.Format("Vm_StopUsingBody", Name, LocationText);
+            if (ExistingCopy) return _s.Format("Vm_StopUsingBody", Name, FilePath ?? "");
             var body = _s.Format(UserAdded ? "Vm_RemoveUserBody" : Active ? "Vm_RemoveActiveBody" : "Vm_RemoveBody", Name);
-            body += "\n\n" + _s.Format("Vm_RemoveDetails", SizeText, LocationText);
+            body += "\n\n" + _s.Get("Vm_RemoveRecycleNote");
             return FreesText.Length == 0 ? body : body + "\n\n" + FreesText;
         }
     }
@@ -139,7 +139,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
 
     /// <summary>The folder that holds the model file, shown privacy-safe.</summary>
     public string LocationText { get; }
-    public bool HasLocation => LocationText.Length > 0;
+    public bool HasLocation => FilePath is { Length: > 0 };
     public string AutoShowInFolder => _s.Format("Vm_AutoShowInFolder", Name);
     public string AutoStopUsing => _s.Format("Vm_AutoStopUsing", Name);
     public string AutoDownload => _s.Format("Vm_AutoDownload", Name);
@@ -164,6 +164,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _canActivate;
     [ObservableProperty] private bool _canRemove;
     [ObservableProperty] private bool _canStopUsing;
+    [ObservableProperty] private bool _canShowInFolder;
     [ObservableProperty] private bool _showProgress;
     [ObservableProperty] private bool _tooBig;
 
@@ -247,6 +248,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanRemove = InOldFolder || (Installed && !ExistingCopy && !busy && !Removing && !Checking);
         // A copy the host found in another place is never deleted: the host only stops using it.
         CanStopUsing = !InOldFolder && Installed && ExistingCopy && !busy && !Removing && !Checking;
+        CanShowInFolder = FilePath is { Length: > 0 } fp && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
         if (InOldFolder)

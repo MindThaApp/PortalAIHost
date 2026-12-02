@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>重新啟動</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>以選取的語言關閉並重新開啟應用程式</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新啟動</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>在資料夾中顯示</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟包含此模型檔案的資料夾並選取該檔案</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟包含此模型檔案的資料夾並選取該檔案</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>在資料夾中顯示 {0}</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>停止使用</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>從清單中移除此模型，但不刪除檔案</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>從清單中移除此模型，但不刪除檔案</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>停止使用 {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>停止使用此模型？</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>停止使用</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} 將從清單中移除。檔案不會被刪除，並會保留在原位置：
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>檔案會移至資源回收筒，因此您可以從該處還原它。</value></data>
 </root>

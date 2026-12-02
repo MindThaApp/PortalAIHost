@@ -70,6 +70,7 @@
                             <TextBlock Text="{x:Bind QualityText}" AutomationProperties.Name="{x:Bind QualityName}" />
                             <TextBlock Text="{x:Bind LastUsedText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
+                        <TextBlock Text="{x:Bind FilePath, Mode=OneWay}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ShowProgress, Mode=OneWay}" IsIndeterminate="{x:Bind Removing, Mode=OneWay}" />
@@ -95,6 +96,13 @@
                         <Button x:Uid="ModelRedownload" AutomationProperties.Name="{x:Bind AutoRedownload}" Command="{x:Bind RedownloadCommand}" Visibility="{x:Bind CanRedownload, Mode=OneWay}" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}" />
                         <Button x:Uid="ModelCheck" AutomationProperties.Name="{x:Bind AutoCheck}" Command="{x:Bind CheckCommand}" Visibility="{x:Bind CanCheck, Mode=OneWay}" HorizontalAlignment="Stretch" />
                         <Button x:Uid="ModelCancelCheck" Command="{x:Bind CancelCheckCommand}" Visibility="{x:Bind Checking, Mode=OneWay}" HorizontalAlignment="Stretch" />
+                        <Button x:Uid="ModelShowInFolder" AutomationProperties.Name="{x:Bind AutoShowInFolder, Mode=OneWay}" Command="{x:Bind ShowInFolderCommand}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsEnabled="{x:Bind CanShowInFolder, Mode=OneWay}" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                                <TextBlock x:Uid="ModelShowInFolderLabel" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Uid="ModelStopUsing" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanStopUsing, Mode=OneWay}" HorizontalAlignment="Stretch" />
                         <Button x:Uid="ModelRemove" AutomationProperties.Name="{x:Bind AutoRemove}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanRemove, Mode=OneWay}" HorizontalAlignment="Stretch" />
                     </StackPanel>
                 </Grid>

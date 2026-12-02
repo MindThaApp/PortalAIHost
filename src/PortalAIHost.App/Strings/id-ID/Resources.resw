@@ -994,4 +994,17 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="LanguageRestartLabel" xml:space="preserve"><value>Mulai ulang</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tutup dan buka kembali aplikasi dalam bahasa yang dipilih</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mulai ulang</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>Tampilkan di folder</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka folder yang berisi file model ini dengan file terpilih</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka folder yang berisi file model ini dengan file terpilih</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>Tampilkan {0} di folder</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>Berhenti menggunakan</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus file</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus file</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>Berhenti menggunakan {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>Berhenti menggunakan model ini?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>Berhenti menggunakan</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} akan dihapus dari daftar. Berkas tidak dihapus dan tetap berada di tempatnya:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>Berkas masuk ke Keranjang Sampah, sehingga Anda dapat memulihkannya dari sana.</value></data>
 </root>

@@ -991,4 +991,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="LanguageRestartLabel" xml:space="preserve"><value>รีสตาร์ท</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ปิดและเปิดแอปใหม่อีกครั้งในภาษาที่เลือก</value></data>
   <data name="LanguageRestartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>รีสตาร์ท</value></data>
+  <data name="ModelShowInFolderLabel.Text" xml:space="preserve"><value>แสดงในโฟลเดอร์</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดโฟลเดอร์ที่มีไฟล์โมเดลนี้และเลือกไฟล์นั้น</value></data>
+  <data name="ModelShowInFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดโฟลเดอร์ที่มีไฟล์โมเดลนี้และเลือกไฟล์นั้น</value></data>
+  <data name="Vm_AutoShowInFolder" xml:space="preserve"><value>แสดง {0} ในโฟลเดอร์</value></data>
+  <data name="ModelStopUsing.Content" xml:space="preserve"><value>เลิกใช้งาน</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบโมเดลนี้ออกจากรายการโดยไม่ลบไฟล์</value></data>
+  <data name="ModelStopUsing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบโมเดลนี้ออกจากรายการโดยไม่ลบไฟล์</value></data>
+  <data name="Vm_AutoStopUsing" xml:space="preserve"><value>เลิกใช้งาน {0}</value></data>
+  <data name="Vm_StopUsingTitle" xml:space="preserve"><value>ต้องการเลิกใช้งานโมเดลนี้หรือไม่?</value></data>
+  <data name="Vm_StopUsingVerb" xml:space="preserve"><value>เลิกใช้งาน</value></data>
+  <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} จะถูกลบออกจากรายการ ไฟล์จะไม่ถูกลบและยังคงอยู่ที่เดิม:
+{1}</value></data>
+  <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>ไฟล์จะไปที่ถังขยะ คุณจึงสามารถกู้คืนได้จากที่นั่น</value></data>
 </root>
