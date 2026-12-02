@@ -209,6 +209,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 500 | `engine_error` | `server_error` | once | The engine failed unexpectedly. Retry at most once, then fall back. |
 | 500 | `internal_error` | `server_error` | once | Unexpected host error. Retry at most once, then fall back. |
 | 503 | `engine_missing` | `unavailable` | no | The engine the request needs is not part of this installation (today: the image and video engine). Tell the user; do not retry. `details.kind` is `image` or `video`. |
+| 503 | `engine_blocked_by_windows` | `unavailable` | no | Windows Smart App Control or Application Control policy blocked the engine or helper from starting. Tell the user how to recover; do not retry automatically. |
 | 404 | `model_not_installed` | `not_found_error` | no | Image and video jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image` or `video`. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one

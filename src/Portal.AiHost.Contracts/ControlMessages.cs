@@ -67,6 +67,21 @@ public static class ControlTypes
 
     /// <summary>Answers <see cref="HealthReport"/>: the health checks. Read-only.</summary>
     public const string GetHealth = "health.get";
+
+    /// <summary>Answers <see cref="HardwareView"/>: detected GPUs, downloadable engine flavours, SAC state and probed encoders.</summary>
+    public const string GetHardware = "hardware.get";
+
+    /// <summary>Re-probes hardware and encoders, then answers <see cref="HardwareView"/>.</summary>
+    public const string ReprobeHardware = "hardware.reprobe";
+
+    /// <summary>Starts downloading an optional engine flavour. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string DownloadFlavour = "flavours.download";
+
+    /// <summary>Cancels an in-progress engine flavour download. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string CancelFlavourDownload = "flavours.cancel";
+
+    /// <summary>Removes an installed optional engine flavour. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string RemoveFlavour = "flavours.remove";
     public const string SetSettings = "settings.set";
     public const string TryItChat = "tryit.chat";
     public const string TryItCancel = "tryit.cancel";
@@ -711,6 +726,9 @@ public sealed class HostSettings
 
     /// <summary>Other devices on the home network (remote.enabled, remote.port).</summary>
     public RemoteSettings Remote { get; set; } = new();
+
+    /// <summary>Default MP4 / video encoding settings (encoder, codec, preset, rate mode, quality/bitrate).</summary>
+    public MediaEncodePreferences Media { get; set; } = new();
 
     /// <summary>Per model kind: keep loaded and idle timeout.</summary>
     public Dictionary<string, KindSettings> Kinds { get; set; } = new();

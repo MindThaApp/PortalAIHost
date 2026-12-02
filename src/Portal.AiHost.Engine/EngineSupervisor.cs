@@ -26,6 +26,9 @@ public sealed class EngineSupervisorOptions
 
     public Func<string?>? DriverVersion { get; init; }
 
+    /// <summary>Optional Smart App Control policy probe used to classify blocked launches and exits.</summary>
+    public ISmartAppControlProbe? SmartAppControl { get; init; }
+
     public TimeSpan HealthPollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
 
     /// <summary>Load timeout; null means 60 s plus 10 s per GB of model files.</summary>
@@ -283,10 +286,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             {
                 run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
             }
-            catch (EngineException) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
+            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
             {
-                // The Vulkan build died while loading: mark it bad and retry once on the CPU build.
-                MarkVulkanBad("Vulkan engine failed to load; using the CPU engine.");
+                // The Vulkan build died while loading (or was blocked by Windows): mark it bad and retry once on the CPU build.
+                var reason = ex.ErrorCode == ErrorCodes.EngineBlockedByWindows
+                    ? ex.Message
+                    : "Vulkan engine failed to load; using the CPU engine.";
+                MarkVulkanBad(reason);
                 run = await LaunchCoreAsync(spec, true, ct).ConfigureAwait(false);
             }
 
@@ -371,6 +377,15 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
             proc.Dispose();
+            var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
+            if (SmartAppControlPolicy.IsBlockedByWindows(e, null, sacState))
+            {
+                var hasFallback = binary.Flavour != RuntimeProbe.Cpu;
+                _o.Marks?.Mark(binary.Flavour, _o.EngineTag, _o.DriverVersion?.Invoke(), SmartAppControlPolicy.ShortBlockedReason);
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance($"The {binary.Flavour} engine", hasFallback), e);
+            }
+
             throw new EngineException(ErrorCodes.EngineError, "Engine did not start: " + e.Message, e);
         }
 
@@ -473,7 +488,17 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             ct.ThrowIfCancellationRequested();
             if (run.Proc.HasExited)
             {
-                throw new EngineException(ClassifyExit(run), $"Engine exited during load (code {run.Proc.ExitCode}).");
+                var exitCode = run.Proc.ExitCode;
+                var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
+                if (SmartAppControlPolicy.IsBlockedByWindows(null, exitCode, sacState))
+                {
+                    var hasFallback = run.Binary.Flavour != RuntimeProbe.Cpu;
+                    _o.Marks?.Mark(run.Binary.Flavour, _o.EngineTag, _o.DriverVersion?.Invoke(), SmartAppControlPolicy.ShortBlockedReason);
+                    throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                        SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback));
+                }
+
+                throw new EngineException(ClassifyExit(run), $"Engine exited during load (code {exitCode}).");
             }
 
             if (sw.Elapsed > timeout)

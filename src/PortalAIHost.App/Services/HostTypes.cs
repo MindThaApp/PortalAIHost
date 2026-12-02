@@ -134,6 +134,18 @@ public interface IHostControl
     /// <summary>The health checks: whether the host works, and a fix for what does not. Read-only.</summary>
     Task<HealthReport> GetHealthAsync(CancellationToken ct = default);
 
+    /// <summary>Detected graphics cards, downloadable engine flavours, Smart App Control state, and probed media encoders.</summary>
+    Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default);
+
+    /// <summary>Starts downloading an optional engine flavour (for example NVIDIA CUDA).</summary>
+    Task StartFlavourDownloadAsync(string flavourId, CancellationToken ct = default);
+
+    /// <summary>Cancels an in-progress engine flavour download.</summary>
+    Task CancelFlavourDownloadAsync(string flavourId, CancellationToken ct = default);
+
+    /// <summary>Removes an installed optional engine flavour.</summary>
+    Task RemoveFlavourAsync(string flavourId, CancellationToken ct = default);
+
     /// <summary>
     /// Streams the reply to the conversation so far (oldest turn first, last turn from the user) in pieces. Thinking text and
     /// answer text come as separate pieces; the last piece has no text and carries the timing.

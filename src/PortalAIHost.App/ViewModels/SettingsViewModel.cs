@@ -48,6 +48,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         MotionChoices = Names("Vm_Motion_", "Follow", "Reduced", "Off");
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
+        InitHardwareAndMedia();
         InitHomePc();
     }
 
@@ -278,6 +279,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             try { shownFolder = (await _shell.Host.ListModelsAsync().ConfigureAwait(false)).StorageFolder; }
             catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
             await LoadPerformanceAsync().ConfigureAwait(false);
+            await LoadHardwareAsync(s).ConfigureAwait(false);
             _ui.Post(() =>
             {
                 _loading = true;
@@ -402,6 +404,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             Kinds = kinds,
         };
         WritePerformance(next);
+        WriteHardwareAndMedia(next);
         return next;
     }
 

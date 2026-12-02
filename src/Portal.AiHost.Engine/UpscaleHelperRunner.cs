@@ -15,14 +15,17 @@ public sealed class UpscaleHelperRunner : IUpscaleHelper
     private readonly int _overlap;
     private readonly int _threads;
     private readonly TimeSpan? _killWait;
+    private readonly ISmartAppControlProbe? _smartAppControl;
 
-    public UpscaleHelperRunner(string exePath, int tile = 256, int overlap = 16, int threads = 0, TimeSpan? killWait = null)
+    public UpscaleHelperRunner(string exePath, int tile = 256, int overlap = 16, int threads = 0, TimeSpan? killWait = null,
+        ISmartAppControlProbe? smartAppControl = null)
     {
         _exePath = exePath ?? string.Empty;
         _tile = tile > 0 ? tile : 256;
         _overlap = overlap >= 0 ? overlap : 16;
         _threads = threads >= 0 ? threads : 0;
         _killWait = killWait;
+        _smartAppControl = smartAppControl;
     }
 
     public bool EnginePresent => _exePath.Length > 0 && File.Exists(_exePath);
@@ -52,7 +55,7 @@ public sealed class UpscaleHelperRunner : IUpscaleHelper
             throw new ArgumentException("outputPath must include a folder and file name.", nameof(outputPath));
         }
 
-        await using var helper = new UpscaleHelper(_exePath, _killWait);
+        await using var helper = new UpscaleHelper(_exePath, _killWait, _smartAppControl);
         await helper.LoadAsync(modelPath, device, _tile, _overlap, _threads, ct).ConfigureAwait(false);
         await helper.UpscaleFileAsync(input, outputDir, stem, scale,
             (done, total) =>

@@ -26,6 +26,9 @@ public sealed class SdCppEngineOptions
 
     /// <summary>Generation runs for minutes; below normal keeps the PC responsive for the person using it.</summary>
     public ProcessPriorityClass Priority { get; init; } = ProcessPriorityClass.BelowNormal;
+
+    /// <summary>Optional Smart App Control policy probe used to classify blocked launches and exits.</summary>
+    public ISmartAppControlProbe? SmartAppControl { get; init; }
 }
 
 /// <summary>
@@ -163,6 +166,13 @@ public sealed class SdCppEngine : IGenerationEngine
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
+            var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
+            if (SmartAppControlPolicy.IsBlockedByWindows(e, null, sacState))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("The image and video engine", hasFallback: false), e);
+            }
+
             throw new EngineException(ErrorCodes.EngineError, "The image and video engine did not start: " + e.Message, e);
         }
 
@@ -228,6 +238,13 @@ public sealed class SdCppEngine : IGenerationEngine
         }
 
         _o.Log?.Invoke($"Generation engine ended with exit code {exit}.");
+        var sacExitState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
+        if (SmartAppControlPolicy.IsBlockedByWindows(null, exit, sacExitState))
+        {
+            throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                SmartAppControlPolicy.BlockedByWindowsGuidance("The image and video engine", hasFallback: false));
+        }
+
         if (lastError is not null && LooksLikeOutOfMemory(lastError))
         {
             throw new EngineException(ErrorCodes.InsufficientMemory, "The image and video engine ran out of memory.");

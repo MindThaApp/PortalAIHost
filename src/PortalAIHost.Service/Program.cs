@@ -12,6 +12,7 @@ using Portal.AiHost.Engine;
 using Portal.AiHost.Platform.Windows.Hardware;
 using Portal.AiHost.Platform.Windows.Identity;
 using Portal.AiHost.Platform.Windows.Pipes;
+using Portal.AiHost.Platform.Windows.Security;
 using Portal.AiHost.Platform.Windows.Tray;
 using Portal.AiHost.Platform.Windows.Usage;
 
@@ -83,9 +84,12 @@ internal static class Program
                 {
                     EngineRoot = Path.Combine(AppContext.BaseDirectory, "engine", "sdcpp"),
                     Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    SmartAppControl = SmartAppControl,
                 }),
                 // engine\upscale\portal-upscale.exe beside the host, present only when scripts\build-upscale.ps1 built it into the package.
-                Upscaler = new UpscaleHelperRunner(Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe")),
+                Upscaler = new UpscaleHelperRunner(
+                    Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
+                    smartAppControl: SmartAppControl),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -198,6 +202,7 @@ internal static class Program
     }
 
     private static readonly Lazy<HttpClient> Http = new(() => new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
+    private static readonly ISmartAppControlProbe SmartAppControl = new WindowsSmartAppControlProbe();
 
     /// <summary>The voice feature: library and speech jobs under the data root, a supervised voice helper, and ffmpeg for MP3 samples. The helper and models are fetched separately; without them the capability reports false.</summary>
     private static VoiceService CreateVoice(string dataRoot, HardwareProfile? hardware)
@@ -213,6 +218,7 @@ internal static class Program
             ResolveBinary = (_, _) => new EngineBinary(RuntimeProbe.Cpu, options.ExePath),
             LoadTimeout = TimeSpan.FromSeconds(120),
             IdleUnloadAfter = TimeSpan.FromMinutes(5),
+            SmartAppControl = SmartAppControl,
         });
         return new VoiceService(
             new VoiceServiceOptions
@@ -231,6 +237,7 @@ internal static class Program
         new EngineSupervisorOptions
         {
             IdleUnloadPolicy = idle,
+            SmartAppControl = SmartAppControl,
             ResolveBinary = (spec, cpu) =>
             {
                 var flavour = cpu || spec.Placement.Backend == RuntimeProbe.Cpu ? RuntimeProbe.Cpu : RuntimeProbe.Vulkan;

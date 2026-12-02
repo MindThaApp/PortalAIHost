@@ -53,6 +53,9 @@ public sealed record HealthInputs
     public bool MemoryCapActive { get; init; } = true;
     public string? MemoryCapReason { get; init; }
 
+    /// <summary>Set when Windows Smart App Control blocked a downloaded engine or helper.</summary>
+    public string? BlockedByWindowsReason { get; init; }
+
     public string SettingsLink { get; init; } = "portal-ai-host:settings/performance";
 }
 
@@ -96,6 +99,11 @@ public static class HealthChecker
     internal static HealthCheck Engine(HealthInputs i)
     {
         const string title = "AI engine";
+        if (!string.IsNullOrWhiteSpace(i.BlockedByWindowsReason))
+        {
+            return Make(HealthIds.Engine, HealthStatuses.Warn, title, i.BlockedByWindowsReason);
+        }
+
         if (i.EngineFiles is not { Count: > 0 } files)
         {
             return Make(HealthIds.Engine, HealthStatuses.Ok, title, "The AI engine is part of this host.");

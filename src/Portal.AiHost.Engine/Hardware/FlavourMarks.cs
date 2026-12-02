@@ -33,6 +33,15 @@ public sealed class FlavourMarks
         }
     }
 
+    /// <summary>Returns the mark for this flavour/tag/driver, or null when not marked bad.</summary>
+    public FlavourMark? Get(string flavour, string? engineTag, string? driver)
+    {
+        lock (_sync)
+        {
+            return _marks.TryGetValue(Key(flavour, engineTag, driver), out var mark) ? mark : null;
+        }
+    }
+
     public void Mark(string flavour, string? engineTag, string? driver, string? reason = null)
     {
         lock (_sync)

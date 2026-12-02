@@ -101,7 +101,7 @@ public sealed partial class GenerationService
     }
 
     /// <summary>GET /host/media/encoders.</summary>
-    private async Task<MediaEncoderList> ListEncodersAsync(CancellationToken ct)
+    public async Task<MediaEncoderList> ListEncodersAsync(CancellationToken ct)
     {
         if (_o.Media is not { Available: true } media)
         {

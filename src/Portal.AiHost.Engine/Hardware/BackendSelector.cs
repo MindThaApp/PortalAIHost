@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Portal.AiHost.Core.Abstractions;
 
 namespace Portal.AiHost.Engine.Hardware;
 
@@ -40,6 +41,9 @@ public sealed class BackendRequest
     public FlavourMarks? Marks { get; init; }
 
     public string? EngineTag { get; init; }
+
+    /// <summary>Windows Smart App Control policy state. When Enforced, downloaded unsigned CUDA flavours are skipped.</summary>
+    public SmartAppControlState SmartAppControl { get; init; } = SmartAppControlState.Unknown;
 }
 
 /// <summary>The ordered candidates (first one that loads wins) and why the others were skipped.</summary>
@@ -119,15 +123,21 @@ public static class BackendSelector
             return null;
         }
 
+        if (r.SmartAppControl == SmartAppControlState.Enforced)
+        {
+            why = SmartAppControlPolicy.ShortBlockedReason;
+            return null;
+        }
+
         if (!r.IsInstalled(RuntimeProbe.Cuda))
         {
             why = "The CUDA engine is not installed.";
             return null;
         }
 
-        if (r.Marks?.IsBad(RuntimeProbe.Cuda, r.EngineTag, nvml.DriverVersion) == true)
+        if (r.Marks?.Get(RuntimeProbe.Cuda, r.EngineTag, nvml.DriverVersion) is { } cudaMark)
         {
-            why = "The CUDA engine failed to load on this driver.";
+            why = string.IsNullOrWhiteSpace(cudaMark.Reason) ? "The CUDA engine failed to load on this driver." : cudaMark.Reason;
             return null;
         }
 

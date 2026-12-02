@@ -252,6 +252,38 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, await runtime.BuildHealthAsync(shell.Server is not null, ct).ConfigureAwait(false),
                     AiHostJsonContext.Default.HealthReport);
 
+            case ControlTypes.GetHardware or ControlTypes.ReprobeHardware:
+            {
+                var status = shell.BuildControlStatus().Status;
+                var hwCaps = runtime.HardwareInfo?.Invoke();
+                var sacState = new Portal.AiHost.Platform.Windows.Security.WindowsSmartAppControlProbe().GetState();
+                var encoders = shell.Generation is { } gen
+                    ? await gen.ListEncodersAsync(ct).ConfigureAwait(false)
+                    : new MediaEncoderList();
+                var gpus = hwCaps?.Gpus ?? status.Hardware.Gpus.Select(g => new HardwareGpu
+                {
+                    Name = g.Name,
+                    Vendor = g.Vendor,
+                    VramBytes = g.VramBytes,
+                }).ToList();
+                var hasNvidia = gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));
+                var hasCudaInstalled = hwCaps?.AvailableFlavours.Any(f => f.Contains("cuda", StringComparison.OrdinalIgnoreCase)) == true;
+                var sacEnforced = sacState == SmartAppControlState.Enforced;
+                var view = new HardwareView
+                {
+                    Gpus = gpus,
+                    Backends = hwCaps?.Backends ?? new Dictionary<string, string>(),
+                    NvidiaCudaOffer = hasNvidia && !hasCudaInstalled && !sacEnforced,
+                    SmartAppControlState = sacState.ToString().ToLowerInvariant(),
+                    BlockedByWindowsReason = sacEnforced ? SmartAppControlPolicy.ShortBlockedReason : null,
+                    Encoders = encoders,
+                };
+                return Ok(id, view, AiHostJsonContext.Default.HardwareView);
+            }
+
+            case ControlTypes.DownloadFlavour or ControlTypes.CancelFlavourDownload or ControlTypes.RemoveFlavour:
+                return ControlPipe.Error(id, ErrorCodes.FeatureDisabled, "Optional engine downloads are not yet available in this build.");
+
             case ControlTypes.TryItChat:
             {
                 var tryIt = Payload(r, AiHostJsonContext.Default.TryItRequest)!;

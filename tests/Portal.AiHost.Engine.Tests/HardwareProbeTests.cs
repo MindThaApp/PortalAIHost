@@ -171,4 +171,20 @@ public class HardwareProbeTests
         Assert.Empty(FlavourMarks.FromLegacyVulkanBad(false, "b1", "31.0").Snapshot());
         Assert.True(new FlavourMarks(m.Snapshot()).IsBad("vulkan", "b1", "31.0"));
     }
+
+    [Fact]
+    public void SmartAppControlEnforcedSkipsCudaAndKeepsVulkan()
+    {
+        var choice = BackendSelector.Choose(new BackendRequest
+        {
+            Architecture = Architecture.X64,
+            IsInstalled = _ => true,
+            Nvml = Rtx(),
+            VulkanProbe = GoodVulkan,
+            SmartAppControl = Portal.AiHost.Core.Abstractions.SmartAppControlState.Enforced,
+        });
+
+        Assert.Equal(RuntimeProbe.Vulkan, choice.First.Flavour);
+        Assert.Equal(Portal.AiHost.Core.Abstractions.SmartAppControlPolicy.ShortBlockedReason, choice.Skipped[RuntimeProbe.Cuda]);
+    }
 }

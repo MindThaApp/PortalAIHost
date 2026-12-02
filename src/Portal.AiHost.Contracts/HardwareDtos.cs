@@ -24,3 +24,51 @@ public sealed class HardwareGpu
     /// <summary>Driver version. Left out for paired devices.</summary>
     public string? Driver { get; set; }
 }
+
+/// <summary>Status of one downloadable engine flavour shown in Settings > Hardware.</summary>
+public sealed class EngineFlavourStatus
+{
+    public string Id { get; set; } = "";
+    public string DisplayName { get; set; } = "";
+    public string Engine { get; set; } = "";
+    public long SizeBytes { get; set; }
+    public long UnpackedBytes { get; set; }
+    public string? MinDriver { get; set; }
+    public string? Licence { get; set; }
+    public string? Notice { get; set; }
+    public bool Installed { get; set; }
+    public bool Downloading { get; set; }
+    public double Progress { get; set; }
+    public bool Available { get; set; }
+    public string? UnavailableReason { get; set; }
+    public bool BlockedByWindows { get; set; }
+}
+
+/// <summary>Hardware, downloadable engine flavours, Smart App Control state, and probed media encoders for Settings.</summary>
+public sealed class HardwareView
+{
+    public List<HardwareGpu> Gpus { get; set; } = new();
+    public Dictionary<string, string> Backends { get; set; } = new();
+    public List<EngineFlavourStatus> Flavours { get; set; } = new();
+    public bool NvidiaCudaOffer { get; set; }
+    public string? SmartAppControlState { get; set; }
+    public string? BlockedByWindowsReason { get; set; }
+    public MediaEncoderList Encoders { get; set; } = new();
+}
+
+/// <summary>Payload for flavour download, cancel, and remove actions.</summary>
+public sealed class FlavourCommand
+{
+    public string FlavourId { get; set; } = "";
+}
+
+/// <summary>Default MP4 / video encoding preferences stored in Settings.</summary>
+public sealed class MediaEncodePreferences
+{
+    public string Encoder { get; set; } = EncodeValues.Auto;
+    public string Codec { get; set; } = EncodeValues.H264;
+    public string Preset { get; set; } = EncodeValues.Balanced;
+    public string Mode { get; set; } = EncodeValues.Quality;
+    public int Quality { get; set; } = 75;
+    public int BitrateKbps { get; set; } = 12000;
+}
