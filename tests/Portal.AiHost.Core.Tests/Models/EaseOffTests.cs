@@ -140,4 +140,31 @@ public class EaseOffTests
         AiHostRuntime.ChooseReason(["battery"], false, () => { calls++; return true; }, () => { calls++; return true; }, () => false);
         Assert.Equal(0, calls);
     }
+
+    [Fact]
+    public void Reserved_bytes_are_capped_and_never_overflow_across_multiple_leases()
+    {
+        var cap = 8L * 1024 * 1024 * 1024;
+        var leases = new EaseOffLeases(new ManualTime(), () => cap);
+        Assert.True(leases.Set("app.a", "busy", 30_000, long.MaxValue));
+        Assert.Equal(cap, leases.ReservedBytes);
+
+        // Two callers asking for long.MaxValue must never throw OverflowException or exceed the cap.
+        Assert.True(leases.Set("app.b", "busy", 30_000, long.MaxValue));
+        Assert.Equal(cap, leases.ReservedBytes);
+
+        Assert.True(leases.Set("app.c", "busy", 30_000, -500));
+        leases.Clear("app.a");
+        leases.Clear("app.b");
+        Assert.Equal(0, leases.ReservedBytes);
+    }
+
+    [Fact]
+    public void Default_cap_prevents_long_max_overflow_without_custom_cap()
+    {
+        var leases = new EaseOffLeases(new ManualTime());
+        leases.Set("app.a", "busy", 30_000, long.MaxValue);
+        leases.Set("app.b", "busy", 30_000, long.MaxValue);
+        Assert.Equal(EaseOffLeases.DefaultMaxReservedBytes, leases.ReservedBytes);
+    }
 }

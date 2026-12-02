@@ -43,7 +43,19 @@ public class ArgsTests
         Assert.DoesNotContain("::", args);
         Assert.Equal(1, args.Count(a => a == "--host"));
         Assert.Contains("--no-webui", args);
-        Assert.Equal("key123", args[args.ToList().IndexOf("--api-key") + 1]);
+        Assert.DoesNotContain("--api-key", args);
+        Assert.DoesNotContain("key123", args);
+        var env = LlamaServerArgs.BuildEnvironment(Ep);
+        Assert.Equal("key123", env[LlamaServerArgs.ApiKeyEnvVar]);
+    }
+
+    [Theory]
+    [InlineData("--api-key", "secret")]
+    [InlineData("--api-key-file", "C:\\secret.txt")]
+    public void ApiKeyFlagIsForbiddenOnCommandLine(string flag, string value)
+    {
+        var opts = new LlamaServerArgsOptions { ExtraArgs = new[] { flag, value } };
+        Assert.Throws<InvalidOperationException>(() => LlamaServerArgs.Build(Spec(), Ep, opts));
     }
 
     [Theory]

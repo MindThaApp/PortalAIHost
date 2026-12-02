@@ -36,7 +36,9 @@ string Arg(string name, string def)
 }
 
 var port = int.Parse(Arg("--port", "0"));
-var key = Arg("--api-key", "");
+var key = Environment.GetEnvironmentVariable(LlamaServerArgs.ApiKeyEnvVar)
+    ?? Environment.GetEnvironmentVariable(VoiceServerArgs.ApiKeyEnvVar)
+    ?? Arg("--api-key", "");
 var loadMs = int.Parse(Arg("--load-ms", "0"));
 var crashMs = int.Parse(Arg("--crash-ms", "0"));
 var exitMs = int.Parse(Arg("--exit-ms", "0"));

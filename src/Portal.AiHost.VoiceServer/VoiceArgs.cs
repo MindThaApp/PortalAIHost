@@ -2,16 +2,17 @@ using System.Globalization;
 
 namespace Portal.AiHost.VoiceServer;
 
-/// <summary>The helper command line, as the Host builds it: --host --port --api-key --model-dir [--threads] [--provider].</summary>
+/// <summary>The helper command line, as the Host builds it: --host --port --model-dir [--threads] [--provider]. The bearer key arrives in <see cref="ApiKeyEnvVar"/>.</summary>
 public sealed record VoiceArgs(string Host, int Port, string ApiKey, string ModelDir, int Threads, string Provider)
 {
+    public const string ApiKeyEnvVar = "PORTAL_VOICE_API_KEY";
     public const int DefaultThreads = 4;
     public const int MaxThreads = 64;
 
-    private static readonly HashSet<string> Known = ["--host", "--port", "--api-key", "--model-dir", "--threads", "--provider"];
+    private static readonly HashSet<string> Known = ["--host", "--port", "--model-dir", "--threads", "--provider"];
 
-    /// <summary>Parses the arguments. Throws <see cref="ArgumentException"/> with a short message when one is wrong.</summary>
-    public static VoiceArgs Parse(IReadOnlyList<string> args)
+    /// <summary>Parses the arguments and reads the API key from <see cref="ApiKeyEnvVar"/>. Throws <see cref="ArgumentException"/> when invalid.</summary>
+    public static VoiceArgs Parse(IReadOnlyList<string> args, Func<string, string?>? getEnv = null)
     {
         var map = new Dictionary<string, string>(StringComparer.Ordinal);
         for (var i = 0; i < args.Count; i++)
@@ -40,6 +41,11 @@ public sealed record VoiceArgs(string Host, int Port, string ApiKey, string Mode
                 value = args[++i];
             }
 
+            if (key == "--api-key")
+            {
+                throw new ArgumentException($"--api-key is not accepted on the command line; set {ApiKeyEnvVar}.");
+            }
+
             if (!Known.Contains(key))
             {
                 throw new ArgumentException($"Unknown option {key}.");
@@ -64,9 +70,10 @@ public sealed record VoiceArgs(string Host, int Port, string ApiKey, string Mode
             throw new ArgumentException("--port must be 1-65535.");
         }
 
-        if (!map.TryGetValue("--api-key", out var apiKey) || string.IsNullOrEmpty(apiKey))
+        var apiKey = (getEnv ?? Environment.GetEnvironmentVariable)(ApiKeyEnvVar);
+        if (string.IsNullOrEmpty(apiKey))
         {
-            throw new ArgumentException("--api-key is required.");
+            throw new ArgumentException($"{ApiKeyEnvVar} is required.");
         }
 
         if (!map.TryGetValue("--model-dir", out var modelDir) || string.IsNullOrWhiteSpace(modelDir))

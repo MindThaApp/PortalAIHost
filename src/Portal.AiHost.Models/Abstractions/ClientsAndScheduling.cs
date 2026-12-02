@@ -15,6 +15,20 @@ public enum Transport
 public sealed record ClientPrincipal(string AppId, string DeviceId, Transport Transport, string TokenId)
 {
     public const string LocalDevice = "local";
+
+    /// <summary>True when the request arrived from a paired device rather than a local process on this PC.</summary>
+    public bool IsRemote => Transport != Transport.Loopback || !string.Equals(DeviceId, LocalDevice, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Composite ownership key scoping resources to both app and device: <c>AppId</c> on this PC,
+    /// <c>AppId@DeviceId</c> for paired devices (prevents cross-device access between clients sharing an app id).
+    /// </summary>
+    public string OwnerKey => FormatOwnerKey(AppId, DeviceId);
+
+    public static string FormatOwnerKey(string appId, string? deviceId) =>
+        string.IsNullOrEmpty(deviceId) || string.Equals(deviceId, LocalDevice, StringComparison.Ordinal)
+            ? appId
+            : $"{appId}@{deviceId}";
 }
 
 /// <summary>

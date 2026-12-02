@@ -5,12 +5,14 @@ namespace Portal.AiHost.VoiceServer.Tests;
 public sealed class VoiceArgsTests
 {
     private static string[] Good(params string[] extra) =>
-        ["--host", "127.0.0.1", "--port", "45123", "--api-key", "k", "--model-dir", @"C:\m", .. extra];
+        ["--host", "127.0.0.1", "--port", "45123", "--model-dir", @"C:\m", .. extra];
+
+    private static string? EnvWithKey(string name) => name == VoiceArgs.ApiKeyEnvVar ? "k" : null;
 
     [Fact]
     public void ParsesTheHostCommandLine()
     {
-        var a = VoiceArgs.Parse(Good("--threads", "6", "--provider", "cpu"));
+        var a = VoiceArgs.Parse(Good("--threads", "6", "--provider", "cpu"), EnvWithKey);
         Assert.Equal(45123, a.Port);
         Assert.Equal("k", a.ApiKey);
         Assert.Equal(@"C:\m", a.ModelDir);
@@ -20,8 +22,8 @@ public sealed class VoiceArgsTests
     [Fact]
     public void ThreadsDefaultAndAreCapped()
     {
-        Assert.Equal(VoiceArgs.DefaultThreads, VoiceArgs.Parse(Good()).Threads);
-        Assert.Equal(VoiceArgs.MaxThreads, VoiceArgs.Parse(Good("--threads", "9999")).Threads);
+        Assert.Equal(VoiceArgs.DefaultThreads, VoiceArgs.Parse(Good(), EnvWithKey).Threads);
+        Assert.Equal(VoiceArgs.MaxThreads, VoiceArgs.Parse(Good("--threads", "9999"), EnvWithKey).Threads);
     }
 
     [Theory]
@@ -30,6 +32,7 @@ public sealed class VoiceArgsTests
     [InlineData("--port", "70000")]
     [InlineData("--threads", "0")]
     [InlineData("--provider", "cuda")]
+    [InlineData("--api-key", "leaked")]
     [InlineData("--bogus", "1")]
     public void BadValuesAreRefused(string flag, string value)
     {
@@ -44,19 +47,19 @@ public sealed class VoiceArgsTests
             args.AddRange([flag, value]);
         }
 
-        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(args));
+        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(args, EnvWithKey));
     }
 
     [Fact]
     public void MissingKeyOrModelDirIsRefused()
     {
-        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(["--port", "1000", "--model-dir", "x"]));
-        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(["--port", "1000", "--api-key", "x"]));
+        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(["--port", "1000", "--model-dir", "x"], _ => null));
+        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(["--port", "1000"], EnvWithKey));
     }
 
     [Fact]
     public void RepeatedFlagIsRefused() =>
-        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(Good("--port", "46000")));
+        Assert.Throws<ArgumentException>(() => VoiceArgs.Parse(Good("--port", "46000"), EnvWithKey));
 }
 
 public sealed class TextChunkerTests

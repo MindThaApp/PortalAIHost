@@ -30,8 +30,8 @@ public sealed class ModelIntegrationTests
         using var synth = new SherpaSynthesizer(kokoro, pocket, 4);
         using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(5));
 
-        Run(synth, new SpeechRequest("The quick brown fox jumps over the lazy dog. Portal speaks.", 1f, VoiceKind.BuiltIn, "af_heart", null, null), "kokoro", outDir, report, cts.Token);
-        Run(synth, new SpeechRequest("This is a short test of a cloned voice.", 1f, VoiceKind.Clone, null, sample, null), "pocket", outDir, report, cts.Token);
+        Run(synth, new SpeechRequest("The quick brown fox jumps over the lazy dog. Portal speaks.", 1f, VoiceKind.BuiltIn, "af_heart", null), "kokoro", outDir, report, cts.Token);
+        Run(synth, new SpeechRequest("This is a short test of a cloned voice.", 1f, VoiceKind.Clone, null, sample), "pocket", outDir, report, cts.Token);
         File.WriteAllLines(Path.Combine(outDir, "rtf.txt"), report);
     }
 

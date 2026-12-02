@@ -327,10 +327,7 @@ public sealed class LanServer : IAsyncDisposable
         if (gate is not null)
         {
             gate.NoteArrival(device, viaBridge);
-            // A new image or video job is gated like a chat call (pause, quiet hours, gaming, daily limit); its model
-            // and the Model control grant are checked by the generation service.
-            var generation = request.Method == "POST" && path is Routes.ImageJobs or Routes.VideoJobs;
-            if (IsGated(path) || generation)
+            if (IsGated(request.Method, path))
             {
                 // Read again: the owner may have changed the device since it signed in.
                 var current = gate.Find(device.Id) ?? device;
@@ -341,17 +338,20 @@ public sealed class LanServer : IAsyncDisposable
                     return;
                 }
 
-                var kind = path == Routes.Embeddings ? ModelKinds.Embedding : ModelKinds.Chat;
-                var active = path == Routes.Warmup || generation ? null : _runtime.GetActive(_runtime.SlotFor(kind, ModelNamed(body)));
-                if (active is not null && current.AllowedModels.Count > 0 &&
-                    !current.AllowedModels.Contains(active.ModelId, StringComparer.Ordinal))
+                if (ChecksAllowedChatOrEmbedModel(path))
                 {
-                    await AiHostServer.WriteErrorAsync(http, ErrorCodes.ModelNotFound, "This device may not use that model.")
-                        .ConfigureAwait(false);
-                    return;
+                    var kind = path == Routes.Embeddings ? ModelKinds.Embedding : ModelKinds.Chat;
+                    var active = _runtime.GetActive(_runtime.SlotFor(kind, ModelNamed(body)));
+                    if (active is not null && current.AllowedModels.Count > 0 &&
+                        !current.AllowedModels.Contains(active.ModelId, StringComparer.Ordinal))
+                    {
+                        await AiHostServer.WriteErrorAsync(http, ErrorCodes.ModelNotFound, "This device may not use that model.")
+                            .ConfigureAwait(false);
+                        return;
+                    }
                 }
 
-                call = gate.Begin(current, app, viaBridge, counts: path is Routes.ChatCompletions or Routes.Embeddings || generation);
+                call = gate.Begin(current, app, viaBridge, counts: CountsAgainstDailyLimit(request.Method, path));
                 sink = counting = new UsageCountingSink(sink, _options.Time ?? TimeProvider.System);
                 if (!current.PriorityEqual)
                 {
@@ -400,7 +400,24 @@ public sealed class LanServer : IAsyncDisposable
         }
     }
 
-    private static bool IsGated(string path) => path is Routes.ChatCompletions or Routes.Embeddings or Routes.Warmup;
+    /// <summary>
+    /// Every heavy or stateful route that must pass <see cref="DeviceGate.Check"/> (pause, quiet hours, gaming mode,
+    /// daily limits) before reaching the pipeline.
+    /// </summary>
+    internal static bool IsGated(string method, string path) =>
+        path is Routes.ChatCompletions or Routes.Embeddings or Routes.Warmup or Routes.Tokenize
+            or Routes.DeviceModelLoad or Routes.DeviceModelUnload or Routes.DevicePlacement or Routes.EaseOff
+        || (string.Equals(method, "POST", StringComparison.Ordinal) && path is Routes.ImageJobs or Routes.VideoJobs
+            or Routes.ImageUpscales or Routes.VideoJoins or Routes.SpeechJobs or Routes.Voices or Routes.Uploads)
+        || (method is "PATCH" or "DELETE" && path.StartsWith(Routes.Voices + "/", StringComparison.Ordinal));
+
+    private static bool ChecksAllowedChatOrEmbedModel(string path) =>
+        path is Routes.ChatCompletions or Routes.Embeddings or Routes.Tokenize;
+
+    private static bool CountsAgainstDailyLimit(string method, string path) =>
+        path is Routes.ChatCompletions or Routes.Embeddings
+        || (string.Equals(method, "POST", StringComparison.Ordinal) && path is Routes.ImageJobs or Routes.VideoJobs
+            or Routes.ImageUpscales or Routes.VideoJoins or Routes.SpeechJobs);
 
     /// <summary>
     /// Priority "PC first" (the default): a device call never goes ahead of this PC's own interactive calls, so it

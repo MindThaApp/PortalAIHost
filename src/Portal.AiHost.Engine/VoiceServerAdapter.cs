@@ -36,22 +36,33 @@ public sealed class VoiceServerAdapter : IEngineAdapter
 
     public IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint endpoint) =>
         VoiceServerArgs.Build(spec, endpoint, _options);
+
+    public IReadOnlyDictionary<string, string>? BuildEnvironment(EngineLaunchSpec spec, EngineEndpoint endpoint) =>
+        VoiceServerArgs.BuildEnvironment(endpoint);
 }
 
 /// <summary>Builds and validates the voice helper command line.</summary>
 public static class VoiceServerArgs
 {
+    /// <summary>Environment variable carrying the per-launch bearer key (never passed on argv).</summary>
+    public const string ApiKeyEnvVar = "PORTAL_VOICE_API_KEY";
+
     /// <summary>One row per flag: its name and how to compute its value (null skips the flag).</summary>
     private static readonly (string Flag, Func<EngineLaunchSpec, EngineEndpoint, string?> Value)[] Table =
     [
         ("--host", (_, _) => EngineEndpoint.Host),
         ("--port", (_, e) => e.Port.ToString(CultureInfo.InvariantCulture)),
-        ("--api-key", (_, e) => e.ApiKey),
         // The folder that holds the "cloning" and "fixed" model folders.
         ("--model-dir", (s, _) => s.ModelFiles.Count > 0 ? s.ModelFiles[0] : null),
         ("--threads", (s, _) => s.Threads is > 0 ? s.Threads.Value.ToString(CultureInfo.InvariantCulture) : null),
         ("--provider", (_, _) => "cpu"),
     ];
+
+    public static IReadOnlyDictionary<string, string> BuildEnvironment(EngineEndpoint endpoint) =>
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [ApiKeyEnvVar] = endpoint.ApiKey,
+        };
 
     public static IReadOnlyList<string> Build(EngineLaunchSpec spec, EngineEndpoint endpoint, VoiceServerArgsOptions? options = null)
     {

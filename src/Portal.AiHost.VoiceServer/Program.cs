@@ -4,6 +4,8 @@ VoiceArgs options;
 try
 {
     options = VoiceArgs.Parse(args);
+    // Remove the secret from the process environment once captured in memory.
+    Environment.SetEnvironmentVariable(VoiceArgs.ApiKeyEnvVar, null);
 }
 catch (ArgumentException e)
 {

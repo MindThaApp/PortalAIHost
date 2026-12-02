@@ -23,7 +23,9 @@ public sealed class VoiceServerArgsTests
         var args = VoiceServerArgs.Build(Spec(6), Ep).ToList();
         Assert.Equal("127.0.0.1", args[args.IndexOf("--host") + 1]);
         Assert.Equal("45999", args[args.IndexOf("--port") + 1]);
-        Assert.Equal("key999", args[args.IndexOf("--api-key") + 1]);
+        Assert.DoesNotContain("--api-key", args);
+        Assert.DoesNotContain("key999", args);
+        Assert.Equal("key999", VoiceServerArgs.BuildEnvironment(Ep)[VoiceServerArgs.ApiKeyEnvVar]);
         Assert.Equal(@"C:\data\voice-models", args[args.IndexOf("--model-dir") + 1]);
         Assert.Equal("6", args[args.IndexOf("--threads") + 1]);
         Assert.Equal("cpu", args[args.IndexOf("--provider") + 1]);

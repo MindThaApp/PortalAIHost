@@ -352,7 +352,7 @@ public sealed partial class GenerationService
             byte[] bytes;
             if (a.SpeechJob is { } speech)
             {
-                bytes = _o.SpeechAudio?.Invoke(owner.AppId, speech)
+                bytes = _o.SpeechAudio?.Invoke(ClientPrincipal.FormatOwnerKey(owner.AppId, owner.DeviceId), speech)
                     ?? throw new ApiException(ErrorCodes.NotFound, "No finished speech job with that id.", param);
             }
             else

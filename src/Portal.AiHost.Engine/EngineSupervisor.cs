@@ -362,6 +362,14 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             psi.ArgumentList.Add(a);
         }
 
+        if (_adapter.BuildEnvironment(spec, endpoint) is { } env)
+        {
+            foreach (var (key, value) in env)
+            {
+                psi.Environment[key] = value;
+            }
+        }
+
         SetState(EngineState.Starting, 0, null, spec);
         var ring = new OutputRing();
         var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };

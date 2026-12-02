@@ -135,12 +135,6 @@ public sealed class VoiceHttpServer : IDisposable
             return;
         }
 
-        if (request.OutPath is { } early && LocalPath.CheckNewFile(early) is { } why)
-        {
-            await JsonAsync(ctx, 409, "out_path: " + why).ConfigureAwait(false);
-            return;
-        }
-
         try
         {
             if (!await _one.WaitAsync(QueueTimeout, _stop.Token).ConfigureAwait(false))
@@ -180,21 +174,6 @@ public sealed class VoiceHttpServer : IDisposable
 
         var wav = WavFileWriter.Encode(result.Samples, result.SampleRate);
         _log.WriteLine($"speech {result.Seconds:F1}s audio in {sw.Elapsed.TotalSeconds:F1}s");
-        if (request.OutPath is { } outPath)
-        {
-            try
-            {
-                WavFileWriter.WriteNew(outPath, wav);
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-            {
-                await JsonAsync(ctx, 409, "the output file could not be created").ConfigureAwait(false);
-                return;
-            }
-
-            await JsonAsync(ctx, 200, "written").ConfigureAwait(false);
-            return;
-        }
 
         ctx.Response.StatusCode = 200;
         ctx.Response.ContentType = "audio/wav";

@@ -47,8 +47,14 @@ public sealed class AdapterRoundTripTests
     public void HostArgumentsParseInTheHelper()
     {
         var spec = new EngineLaunchSpec { Engine = EngineKinds.VoiceServer, Kind = ModelKinds.Voice, ModelFiles = [@"C:\data\voice-models"], Threads = 5 };
-        var args = VoiceServerArgs.Build(spec, new EngineEndpoint(45999, "key999"));
-        var parsed = VoiceArgs.Parse(args);
+        var ep = new EngineEndpoint(45999, "key999");
+        var args = VoiceServerArgs.Build(spec, ep);
+        var env = VoiceServerArgs.BuildEnvironment(ep);
+        Assert.DoesNotContain("--api-key", args);
+        Assert.DoesNotContain("key999", args);
+        Assert.Equal("key999", env[VoiceServerArgs.ApiKeyEnvVar]);
+
+        var parsed = VoiceArgs.Parse(args, name => env.GetValueOrDefault(name));
         Assert.Equal(45999, parsed.Port);
         Assert.Equal("key999", parsed.ApiKey);
         Assert.Equal(5, parsed.Threads);
@@ -104,12 +110,13 @@ public sealed class AdapterRoundTripTests
     }
 
     [Fact]
-    public async Task OutPathWritesANewFileOnlyOnce()
+    public async Task OutPathIsRefusedAndNeverWritesToDisk()
     {
         var port = FreePort();
         var dir = Path.Combine(Path.GetTempPath(), "pvs-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
-        using var server = new VoiceHttpServer(port, "secret", new FakeSynth(), TextWriter.Null);
+        var fake = new FakeSynth();
+        using var server = new VoiceHttpServer(port, "secret", fake, TextWriter.Null);
         server.Start();
         try
         {
@@ -117,12 +124,10 @@ public sealed class AdapterRoundTripTests
             http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "secret");
             var outPath = Path.Combine(dir, "o.wav").Replace("\\", "\\\\");
             var json = "{\"text\":\"Hi.\",\"voice\":{\"kind\":\"builtin\",\"id\":\"af_heart\"},\"out_path\":\"" + outPath + "\"}";
-            using var first = await http.PostAsync("/v1/speech", new StringContent(json));
-            Assert.Equal(HttpStatusCode.OK, first.StatusCode);
-            var written = File.ReadAllBytes(Path.Combine(dir, "o.wav"));
-            using var second = await http.PostAsync("/v1/speech", new StringContent(json));
-            Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
-            Assert.Equal(written, File.ReadAllBytes(Path.Combine(dir, "o.wav")));
+            using var resp = await http.PostAsync("/v1/speech", new StringContent(json));
+            Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
+            Assert.Null(fake.Last);
+            Assert.False(File.Exists(Path.Combine(dir, "o.wav")));
         }
         finally
         {

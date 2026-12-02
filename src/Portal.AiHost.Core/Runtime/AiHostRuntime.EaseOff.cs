@@ -26,11 +26,19 @@ public sealed partial class AiHostRuntime
 
     private void StartEaseOffTimer()
     {
-        _leases = new EaseOffLeases(_o.Time);
+        _leases = new EaseOffLeases(_o.Time, MaxEaseOffReservedBytes);
         if (_o.Settings is not null)
         {
             _easeOffTimer = _o.Time.CreateTimer(_ => ReevaluateEaseOff(), null, EaseOffPollInterval, EaseOffPollInterval);
         }
+    }
+
+    private long MaxEaseOffReservedBytes()
+    {
+        var totalRam = _hardwareProfile?.RamBytes ?? 0;
+        return totalRam > 0
+            ? Math.Max(EaseOffLeases.MinRamCapBytes, totalRam / 2)
+            : EaseOffLeases.DefaultMaxReservedBytes;
     }
 
     /// <summary>First flag that is both on and currently true, in the order app_busy, fullscreen, gpu_busy, battery.</summary>
@@ -123,6 +131,11 @@ public sealed partial class AiHostRuntime
     private async Task EaseOffSetAsync(ApiContext ctx)
     {
         var principal = ctx.Principal ?? throw new InvalidOperationException("Authenticated route without a caller.");
+        if (principal.IsRemote)
+        {
+            throw new ApiException(ErrorCodes.AccessDenied, "Only apps on this PC may ask the host to ease off.");
+        }
+
         var body = ctx.ReadJson(AiHostJsonContext.Default.EaseOffRequest);
         if (body.TtlMs <= 0)
         {
@@ -141,6 +154,11 @@ public sealed partial class AiHostRuntime
     private async Task EaseOffClearAsync(ApiContext ctx)
     {
         var principal = ctx.Principal ?? throw new InvalidOperationException("Authenticated route without a caller.");
+        if (principal.IsRemote)
+        {
+            throw new ApiException(ErrorCodes.AccessDenied, "Only apps on this PC may clear an ease-off request.");
+        }
+
         _leases.Clear(principal.AppId); // only the caller's own request; ending none is not an error
         ReevaluateEaseOff();
         await ctx.WriteEmptyAsync(204).ConfigureAwait(false);

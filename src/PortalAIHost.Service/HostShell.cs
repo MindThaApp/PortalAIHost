@@ -273,7 +273,11 @@ public sealed class HostShell : IAsyncDisposable
         var handler = new ControlHandler(shell);
         // Hold the name now (single instance) but answer only once everything is up: a window that connects
         // during startup waits, and its show or quit is handled after startup instead of hitting a half-built host.
-        var pipe = ControlPipeServer.TryStart(options.Paths.PipeName, handler.HandleAsync, acceptNow: false);
+        // Production enforces strict MSIX package / sibling exe verification; isolated test-root hosts still verify SameUser.
+        Func<int, bool>? pipePolicy = options.Paths.TestMode
+            ? CreateTestModePipePolicy()
+            : null;
+        var pipe = ControlPipeServer.TryStart(options.Paths.PipeName, handler.HandleAsync, acceptNow: false, allowClientPid: pipePolicy);
         if (pipe is null)
         {
             return null;
@@ -292,6 +296,12 @@ public sealed class HostShell : IAsyncDisposable
 
         pipe.Begin();
         return shell;
+    }
+
+    private static Func<int, bool> CreateTestModePipePolicy()
+    {
+        var resolver = new Portal.AiHost.Platform.Windows.Identity.WindowsCallerIdentityResolver();
+        return pid => pid > 0 && resolver.Describe(pid).SameUser;
     }
 
     private async Task StartCoreAsync(CancellationToken ct)
