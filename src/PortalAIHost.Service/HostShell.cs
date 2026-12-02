@@ -13,6 +13,8 @@ using Portal.AiHost.Core.Planning;
 using Portal.AiHost.Core.Runtime;
 using Portal.AiHost.Core.Scheduling;
 using Portal.AiHost.Core.Settings;
+using Portal.AiHost.Engine.Flavours;
+using Portal.AiHost.Engine.Upscale;
 using Portal.AiHost.Platform.Windows.Pipes;
 using Portal.AiHost.Server;
 
@@ -92,6 +94,18 @@ public sealed class HostShellOptions
 
     /// <summary>ffmpeg tools (MP4 output, last picture, joins); null or not installed leaves those features off.</summary>
     public IMediaTools? MediaTools { get; init; }
+
+    /// <summary>The upscale helper client (portal-upscale.exe); null leaves upscales answering engine_missing.</summary>
+    public IUpscaleHelper? Upscaler { get; init; }
+
+    /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
+    public string? UpscaleModelFolder { get; init; }
+
+    /// <summary>Overrides whether the Best quality upscale add-on is installed; null checks engines\upscale-best.</summary>
+    public Func<bool>? UpscaleBestInstalled { get; init; }
+
+    /// <summary>Overrides the estimated output megapixels per second for (tier, gpu); null uses the default baseline.</summary>
+    public Func<string, bool, double>? UpscaleRate { get; init; }
 }
 
 /// <summary>Test hooks for the LAN listener.</summary>
@@ -1100,6 +1114,12 @@ public sealed class HostShell : IAsyncDisposable
             uploads = null; // No uploads folder: the routes stay unmapped and capabilities do not list them.
         }
 
+        var upscaleModelFolder = _o.UpscaleModelFolder
+            ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));
+        var bestInstall = new BestTierInstall(Path.Combine(FlavourStore.DefaultRoot(root), "upscale-best"));
+        Func<bool> upscaleBestInstalled = _o.UpscaleBestInstalled
+            ?? (() => bestInstall.Check(out _).Status == UpscaleEngineStatus.Ready);
+
         var service = new GenerationService(new GenerationServiceOptions
         {
             Uploads = uploads,
@@ -1109,12 +1129,26 @@ public sealed class HostShell : IAsyncDisposable
             Models = new ShellGenerationModels(this, id => _notes?.DamagedReason(id)),
             Output = output,
             Media = _o.MediaTools,
+            Upscaler = _o.Upscaler,
+            UpscaleModelFolder = upscaleModelFolder,
+            UpscaleBestInstalled = upscaleBestInstalled,
+            UpscaleRate = _o.UpscaleRate ?? DefaultUpscaleRate,
             SpeechAudio = (appId, jobId) => _voice?.Jobs.ReadResult(appId, jobId),
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         service.MapRoutes(Runtime.Pipeline);
         return service;
     }
+
+    internal static double DefaultUpscaleRate(string tier, bool gpu) => (tier, gpu) switch
+    {
+        ("fast", true) => 8,
+        ("balanced", true) => 2,
+        ("best", true) => 0.5,
+        ("fast", false) => 1,
+        ("balanced", false) => 0.25,
+        _ => 0.05,
+    };
 
     private sealed class MissingGenerationEngine : IGenerationEngine
     {

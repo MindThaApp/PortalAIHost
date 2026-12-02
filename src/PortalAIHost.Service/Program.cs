@@ -84,6 +84,8 @@ internal static class Program
                     EngineRoot = Path.Combine(AppContext.BaseDirectory, "engine", "sdcpp"),
                     Log = line => Trace.WriteLine("Portal AI Host: " + line),
                 }),
+                // engine\upscale\portal-upscale.exe beside the host, present only when scripts\build-upscale.ps1 built it into the package.
+                Upscaler = new UpscaleHelperRunner(Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe")),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
