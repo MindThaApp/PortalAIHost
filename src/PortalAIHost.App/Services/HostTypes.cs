@@ -323,4 +323,13 @@ public interface IAppState
     /// <summary>Send scrubbed crash reports. On unless the person turned it off.</summary>
     bool SendCrashReports { get; }
     void SaveSendCrashReports(bool on);
+
+    /// <summary>Saved Fast / Balanced / Best profile tier per capability (chat, coding, vision, search).</summary>
+    IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => new Dictionary<string, ModelProfileTier>(StringComparer.Ordinal);
+
+    /// <summary>Persists a task-aware model profile choice and raises <see cref="ModelProfilesChanged"/>.</summary>
+    void SaveModelProfile(string capability, ModelProfileTier tier) { }
+
+    /// <summary>Raised when a capability's task profile tier changes.</summary>
+    event Action? ModelProfilesChanged { add { } remove { } }
 }

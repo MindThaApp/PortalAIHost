@@ -18,8 +18,12 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private string? _updateVersion;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
 
+    public CommandPaletteViewModel Palette { get; }
+
     public MainWindow()
     {
+        Palette = new CommandPaletteViewModel(AppServices.Strings, BuildPaletteItems);
+        Palette.Closed += () => ContentFrame.Focus(FocusState.Programmatic);
         InitializeComponent();
         UiDirection.Apply(this);
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
@@ -32,6 +36,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); };
         Root.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
+        PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppServices.Appearance = this;
         VisibilityChanged += (_, e) =>
         {
@@ -152,6 +157,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             ? new Microsoft.UI.Xaml.Media.DesktopAcrylicBackdrop()
             : new Microsoft.UI.Xaml.Media.MicaBackdrop();
         Root.Background = plain ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
+        PaletteCard.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush"];
         AppearanceMetrics.Instance.Set(prefs);
         ContentFrame.FontSize = AppearanceMath.BodyFontSize(prefs.TextStep);
         ApplyTitleBarColours();
@@ -159,34 +165,117 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private bool ReducedMotion => AppearanceMath.ReducedMotion(_prefs.Motion, _uiSettings.AnimationsEnabled);
 
-    /// <summary>The app-menu button must stay clickable inside the draggable title strip.</summary>
+    /// <summary>The app-menu button and palette pill must stay clickable inside the draggable title strip.</summary>
     private void UpdateCaptionRegions()
     {
         if (!AppWindowTitleBar.IsCustomizationSupported() || AppMenuButton.XamlRoot is null) return;
         var scale = AppMenuButton.XamlRoot.RasterizationScale;
-        var p = AppMenuButton.TransformToVisual(null).TransformPoint(new Windows.Foundation.Point(0, 0));
-        var rect = new Windows.Graphics.RectInt32((int)(p.X * scale), (int)(p.Y * scale),
-            (int)(AppMenuButton.ActualWidth * scale), (int)(AppMenuButton.ActualHeight * scale));
-        Microsoft.UI.Input.InputNonClientPointerSource.GetForWindowId(AppWindow.Id)
-            .SetRegionRects(Microsoft.UI.Input.NonClientRegionKind.Passthrough, [rect]);
+        var rects = new List<Windows.Graphics.RectInt32>(2);
+        foreach (var btn in new FrameworkElement[] { AppMenuButton, PaletteButton })
+        {
+            if (btn.ActualWidth <= 0 || btn.ActualHeight <= 0) continue;
+            var p = btn.TransformToVisual(null).TransformPoint(new Windows.Foundation.Point(0, 0));
+            rects.Add(new Windows.Graphics.RectInt32((int)(p.X * scale), (int)(p.Y * scale),
+                (int)(btn.ActualWidth * scale), (int)(btn.ActualHeight * scale)));
+        }
+
+        if (rects.Count > 0)
+        {
+            Microsoft.UI.Input.InputNonClientPointerSource.GetForWindowId(AppWindow.Id)
+                .SetRegionRects(Microsoft.UI.Input.NonClientRegionKind.Passthrough, rects.ToArray());
+        }
     }
 
-    /// <summary>Ctrl+1 to Ctrl+4 pick a page, Ctrl+comma opens Settings, F1 opens About.</summary>
+    /// <summary>Ctrl+1 to Ctrl+5 pick a page (including Devices), Ctrl+K opens Command Palette, Ctrl+comma opens Settings, F1 opens About.</summary>
     private void AddShortcuts()
     {
         void Add(Windows.System.VirtualKey key, Windows.System.VirtualKeyModifiers mods, string page)
         {
             var a = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = key, Modifiers = mods };
-            a.Invoked += (_, e) => { e.Handled = true; if (!_shell.ShowFirstRun) SelectPage(page); };
+            a.Invoked += (_, e) => { e.Handled = true; if (!_shell.ShowFirstRun) { Palette.Close(); SelectPage(page); } };
             Root.KeyboardAccelerators.Add(a);
         }
+
         var ctrl = Windows.System.VirtualKeyModifiers.Control;
-        Add(Windows.System.VirtualKey.Number1, ctrl, "home");
-        Add(Windows.System.VirtualKey.Number2, ctrl, "models");
-        Add(Windows.System.VirtualKey.Number3, ctrl, "apps");
-        Add(Windows.System.VirtualKey.Number4, ctrl, "tryit");
-        Add((Windows.System.VirtualKey)188, ctrl, "settings"); // comma
-        Add(Windows.System.VirtualKey.F1, Windows.System.VirtualKeyModifiers.None, "about");
+        foreach (var binding in ShellShortcuts.NavigationPages)
+        {
+            var key = (Windows.System.VirtualKey)((int)Windows.System.VirtualKey.Number0 + binding.Number);
+            Add(key, ctrl, binding.PageTag);
+        }
+
+        Add((Windows.System.VirtualKey)188, ctrl, ShellShortcuts.SettingsPageTag); // comma
+        Add(Windows.System.VirtualKey.F1, Windows.System.VirtualKeyModifiers.None, ShellShortcuts.AboutPageTag);
+
+        void AddPalette(Windows.System.VirtualKey key, Windows.System.VirtualKeyModifiers mods)
+        {
+            var a = new Microsoft.UI.Xaml.Input.KeyboardAccelerator { Key = key, Modifiers = mods };
+            a.Invoked += (_, e) =>
+            {
+                e.Handled = true;
+                if (!_shell.ShowFirstRun) TogglePalette();
+            };
+            Root.KeyboardAccelerators.Add(a);
+        }
+
+        AddPalette(Windows.System.VirtualKey.K, ctrl);
+        AddPalette(Windows.System.VirtualKey.P, ctrl | Windows.System.VirtualKeyModifiers.Shift);
+    }
+
+    private IReadOnlyList<CommandPaletteItem> BuildPaletteItems() =>
+        CommandPaletteViewModel.BuildDefaultItems(
+            AppServices.Strings,
+            _shell.State,
+            _shell.Host,
+            tag => AppServices.Ui.Post(() => SelectPage(tag)),
+            ShowShortcutsDialogAsync);
+
+    private void TogglePalette()
+    {
+        Palette.Toggle();
+        if (Palette.IsOpen)
+        {
+            AppServices.Ui.Post(() => PaletteInput.Focus(FocusState.Programmatic));
+        }
+    }
+
+    private void OnMenuPalette(object sender, RoutedEventArgs e)
+    {
+        if (!_shell.ShowFirstRun) TogglePalette();
+    }
+
+    private void OnPaletteScrimPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e) => Palette.Close();
+
+    private void OnPaletteCardPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e) => e.Handled = true;
+
+    private async void OnPaletteKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case Windows.System.VirtualKey.Escape:
+                e.Handled = true;
+                Palette.Close();
+                break;
+            case Windows.System.VirtualKey.Down:
+                e.Handled = true;
+                Palette.MoveSelection(1);
+                break;
+            case Windows.System.VirtualKey.Up:
+                e.Handled = true;
+                Palette.MoveSelection(-1);
+                break;
+            case Windows.System.VirtualKey.Enter:
+                e.Handled = true;
+                await Palette.RunSelectedAsync();
+                break;
+        }
+    }
+
+    private async void OnPaletteItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is CommandPaletteItem item)
+        {
+            await Palette.RunItemAsync(item);
+        }
     }
 
     private void OnMenuPage(object sender, RoutedEventArgs e)
@@ -194,8 +283,10 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         if (!_shell.ShowFirstRun && sender is FrameworkElement { Tag: string tag }) SelectPage(tag);
     }
 
-    private async void OnMenuShortcuts(object sender, RoutedEventArgs e) =>
-        await AppServices.Dialogs.ShowInfoAsync(AppServices.Strings.Get("Vm_ShortcutsTitle"), AppServices.Strings.Get("Vm_ShortcutsBody"), AppServices.Strings.Get("Vm_Close"));
+    private async void OnMenuShortcuts(object sender, RoutedEventArgs e) => await ShowShortcutsDialogAsync();
+
+    private Task ShowShortcutsDialogAsync() =>
+        AppServices.Dialogs.ShowInfoAsync(AppServices.Strings.Get("Vm_ShortcutsTitle"), AppServices.Strings.Get("Vm_ShortcutsBody"), AppServices.Strings.Get("Vm_Close"));
 
     /// <summary>
     /// Check support: saves a picture of the window (or the open dialog) whenever a new take-NAME.txt appears in the folder.

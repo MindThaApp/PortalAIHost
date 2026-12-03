@@ -112,6 +112,7 @@ public static class AppServices
 
     private sealed class FixedAppState : IAppState
     {
+        private readonly Dictionary<string, ModelProfileTier> _profiles = new(StringComparer.Ordinal);
         public FixedAppState(bool done) => FirstRunDone = done;
         public bool FirstRunDone { get; private set; }
         public void MarkFirstRunDone() => FirstRunDone = true;
@@ -121,6 +122,13 @@ public static class AppServices
         public void SaveAppearance(AppearancePrefs prefs) => Appearance = prefs;
         public string? LastSeenVersion { get; private set; } = Links.AppVersion; // dev runs never open What's new by themselves
         public void MarkVersionSeen(string version) => LastSeenVersion = version;
+        public IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => _profiles;
+        public event Action? ModelProfilesChanged;
+        public void SaveModelProfile(string capability, ModelProfileTier tier)
+        {
+            _profiles[Services.ModelProfiles.NormalizeCapability(capability)] = tier;
+            ModelProfilesChanged?.Invoke();
+        }
     }
 }
 

@@ -331,6 +331,7 @@ public class RoundTripTests
         RoundTrip("""
             { "mode": "server", "fallback_prompt_shown": false, "relay_mode": "auto", "start_with_windows": true, "backend": "auto", "chat_backend": "auto", "generation_backend": "auto", "max_memory_percent": 80, "preset": "balanced", "compute": "auto", "priority": "low", "cpu_ceiling_percent": 100, "ease_off": ["fullscreen", "battery", "app_busy"], "prevent_sleep_while_downloading": true, "send_crash_reports": true,
               "remote": { "enabled": false, "port": 48123, "relay": true, "relay_admission": false, "allow_replace_models": false, "gaming_mode": false },
+              "media": { "encoder": "auto", "codec": "h264", "preset": "balanced", "mode": "quality", "quality": 75, "bitrate_kbps": 12000 },
               "kinds": { "chat": { "keep_loaded": false, "idle_unload_seconds": 600 } } }
             """, Ctx.HostSettings);
         RoundTrip("""{ "enabled": true, "listening": true, "port": 48123, "host_name": "Desk PC", "addresses": ["192.168.1.20"], "devices": [ { "device_id": "dev_a", "name": "Laptop", "created_at": "2026-11-24T10:00:00+00:00", "model_control": false, "paused": false, "paused_apps": [], "priority_equal": false, "allowed_models": [], "status": "offline", "apps": [] } ], "relay": "off", "allow_replace_models": false, "relay_admission": false, "gaming_busy": false, "loaded_models": [] }""", Ctx.RemoteStatus);
@@ -400,7 +401,7 @@ public class RoundTripTests
             "invalid_request", "unsupported_parameter", "context_length_exceeded", "auth_required", "token_invalid",
             "token_revoked", "access_denied", "app_paused", "forbidden_origin", "not_found", "feature_disabled", "request_too_large",
             "queue_full", "rate_limited", "no_model", "model_loading", "engine_restarting", "insufficient_memory",
-            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_error", "internal_error", "engine_missing", "model_not_installed",
+            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());
         Assert.Equal(400, ErrorCatalog.Get(ErrorCodes.InvalidRequest).HttpStatus);

@@ -31,6 +31,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         Link.PropertyChanged += OnLinkChanged;
         _shell.ClientsChanged += OnClientsChanged;
         _shell.Host.DownloadProgress += OnProgress;
+        _shell.State.ModelProfilesChanged += OnProfilesChanged;
         _shell.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(ShellViewModel.Starting) or nameof(ShellViewModel.StartMessage)) Update();
@@ -85,6 +86,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _idleLine = "";
     [ObservableProperty] private string _appsLine = "";
     [ObservableProperty] private string _queueLine = "";
+    [ObservableProperty] private string _profileRouteBadge = "";
+    [ObservableProperty] private string _profileRouteTip = "";
+    [ObservableProperty] private bool _hasProfileRouteBadge;
+
+    private IReadOnlyList<CatalogueModelSummary> _catalogModels = [];
 
     // First-run panel.
     [ObservableProperty] private bool _catalogueUnavailable;
@@ -146,6 +152,8 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Fill(ModelCatalogView view)
     {
+        _catalogModels = view.Models;
+        UpdateProfileRouteBadge();
         CatalogueUnavailable = !view.CatalogueAvailable;
         _rec = view.CatalogueAvailable
             ? view.Models.FirstOrDefault(m => m.Recommended && !m.Installed)
@@ -309,6 +317,33 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         QueueLine = st.Queue.Running + st.Queue.Waiting == 0
             ? _s.Get("Vm_QueueEmpty")
             : _s.Format("Vm_QueueSome", st.Queue.Running, st.Queue.Waiting);
+        UpdateProfileRouteBadge();
+    }
+
+    private void OnProfilesChanged() => _ui.Post(UpdateProfileRouteBadge);
+
+    private void UpdateProfileRouteBadge()
+    {
+        var chatTier = ModelProfiles.GetTier(_shell.State.ModelProfiles, ModelProfiles.Chat);
+        var tierText = _s.Get(ModelProfiles.TierLabelKey(chatTier));
+        var picked = ModelProfiles.PickModel(ModelProfiles.Chat, chatTier, _catalogModels);
+        var modelLabel = picked?.DisplayName ?? (ModelName.Length > 0 ? ModelName : null);
+        ProfileRouteBadge = modelLabel is not null
+            ? _s.Format("Vm_HomeProfileRouteBadge", tierText, modelLabel)
+            : _s.Format("Vm_HomeProfileRouteBadgeTierOnly", tierText);
+
+        var lines = new List<string>(ModelProfiles.Capabilities.Count);
+        foreach (var cap in ModelProfiles.Capabilities)
+        {
+            var t = ModelProfiles.GetTier(_shell.State.ModelProfiles, cap.Id);
+            var capLabel = _s.Get(cap.LabelKey);
+            var tLabel = _s.Get(ModelProfiles.TierLabelKey(t));
+            var capModel = ModelProfiles.PickModel(cap.Id, t, _catalogModels)?.DisplayName ?? _s.Get("Vm_ProfileNoInstalled");
+            lines.Add(_s.Format("Vm_HomeProfileRouteTipRow", capLabel, tLabel, capModel));
+        }
+
+        ProfileRouteTip = string.Join("\n", lines);
+        HasProfileRouteBadge = ShowInstalled;
     }
 
     public void Dispose()
@@ -317,6 +352,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         Link.PropertyChanged -= OnLinkChanged;
         _shell.ClientsChanged -= OnClientsChanged;
         _shell.Host.DownloadProgress -= OnProgress;
+        _shell.State.ModelProfilesChanged -= OnProfilesChanged;
         Live.Dispose();
     }
 }

@@ -43,6 +43,13 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _memoryLine = "";
     [ObservableProperty] private string _lastRequestLine = "";
     [ObservableProperty] private string _queueLine = "";
+    [ObservableProperty] private bool _hasActiveJob;
+    [ObservableProperty] private string _activeJobTitle = "";
+    [ObservableProperty] private string _activeJobDetail = "";
+    [ObservableProperty] private bool _canPauseActiveApp;
+    [ObservableProperty] private bool _canCancelActiveJob;
+    [ObservableProperty] private string _pauseActiveAppTip = "";
+    [ObservableProperty] private string _cancelActiveJobTip = "";
 
     /// <summary>Starts reading the host (every 1.5 s). Call when the pop-up is shown.</summary>
     public void Show() => Live.Start();
@@ -71,6 +78,15 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
     {
         var status = Live.Status;
         IsOff = status is null;
+        HasActiveJob = Live.HasActiveJob;
+        ActiveJobTitle = Live.ActiveJobTitle;
+        ActiveJobDetail = Live.ActiveJobDetail;
+        CanPauseActiveApp = Live.CanPauseActiveApp;
+        CanCancelActiveJob = Live.CanCancelActiveJob;
+        PauseActiveAppTip = !string.IsNullOrEmpty(Live.ActiveJobAppName)
+            ? _s.Format("Vm_TrayPauseAppTip", Live.ActiveJobAppName)
+            : _s.Get("Vm_TrayPauseGenericTip");
+        CancelActiveJobTip = _s.Get("Vm_TrayCancelJobTip");
         if (status is null)
         {
             Header = _s.Get("Vm_TrayOff");

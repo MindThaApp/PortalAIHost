@@ -32,6 +32,8 @@
     <Compile Include="../../src/PortalAIHost.App/Services/TrayPlacement.cs" Link="App/Services/TrayPlacement.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudge.cs" Link="App\Services\UpdateNudge.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudgeStore.cs" Link="App\Services\UpdateNudgeStore.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\ShellShortcuts.cs" Link="App\Services\ShellShortcuts.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
     <Compile Include="..\..\src\Portal.AiHost.Core\Settings\AtomicFile.cs" Link="App\Services\AtomicFile.cs" />
   </ItemGroup>
 </Project>

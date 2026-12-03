@@ -176,6 +176,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _damaged;
     [ObservableProperty] private bool _canCheck;
     [ObservableProperty] private bool _canRedownload;
+    [ObservableProperty] private bool _hasSecondaryActions;
 
     public bool HasCheckText => CheckText.Length > 0;
 
@@ -251,6 +252,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanShowInFolder = FilePath is { Length: > 0 } fp && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
+        HasSecondaryActions = CanCheck || HasLocation || CanStopUsing || CanRemove;
         if (InOldFolder)
         {
             CanPause = CanResume = CanCancel = ShowProgress = false;
@@ -327,6 +329,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
+        InitProfiles();
     }
 
     internal DateTimeOffset Now() => _clock();
@@ -398,6 +401,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         }
 
         HasDownloaded = Downloaded.Count > 0;
+        RefreshProfiles(view.Models);
         _ = RegroupAsync();
         CanOpenFolder = view.StorageFolder.Length > 0;
         Recommended = Models.FirstOrDefault(m => m.Recommended && !m.InOldFolder);
@@ -663,5 +667,6 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     {
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.Host.StoreProgress -= OnStoreProgress;
+        DisposeProfiles();
     }
 }
