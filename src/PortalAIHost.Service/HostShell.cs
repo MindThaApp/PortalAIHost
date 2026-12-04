@@ -153,6 +153,7 @@ public sealed class HostShell : IAsyncDisposable
     private readonly NotificationCenter _notifyCenter;
     private readonly NotificationEvents _notify;
     private readonly CancellationTokenSource _notifyStop = new();
+    private Portal.AiHost.Core.Remote.IBusyDetector? _gpuBusy;
 
     private HostShell(HostShellOptions options)
     {
@@ -353,7 +354,8 @@ public sealed class HostShell : IAsyncDisposable
             },
         };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
-        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry });
+        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry, BatchGate = EvaluateBatchSchedule });
+        _settings.Changed += OnSettingsChanged;
         Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
         if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
         {
@@ -434,7 +436,7 @@ public sealed class HostShell : IAsyncDisposable
             UseDefaultRelay = !_o.Paths.TestMode,
             RelayInitialDelay = _o.RemoteTest?.RelayInitialDelay,
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
-            BusyDetector = _o.Paths.TestMode ? null : new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line))),
+            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)))),
         });
         Remote.Changed += () => _ = PushRemoteChangedAsync();
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
@@ -1220,6 +1222,7 @@ public sealed class HostShell : IAsyncDisposable
             while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
             {
                 _notifyCenter.Pump();
+                _scheduler?.NotifyScheduleChanged();
                 tick++;
                 if (tick % 40 != 4 || !NotificationCenter.IsEnabled(_settings.Current, NotificationKinds.Problems))
                 {
@@ -1300,5 +1303,52 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    public async ValueTask DisposeAsync() => await QuitAsync().ConfigureAwait(false);
+    private void OnSettingsChanged(object? sender, HostSettings settings) =>
+        _scheduler?.NotifyScheduleChanged();
+
+    private BatchScheduleDecision EvaluateBatchSchedule()
+    {
+        var current = _settings.Current;
+        var startHour = Math.Clamp(current.BatchOvernightStartHour, 0, 23);
+        var endHour = Math.Clamp(current.BatchOvernightEndHour, 0, 23);
+        var policy = new BatchScheduleSettings(
+            PauseOnBattery: current.BatchPauseOnBattery,
+            PauseDuringHighGpuLoad: current.BatchPauseWhenGpuBusy,
+            OvernightOnly: current.BatchOvernightOnly,
+            OvernightStart: new TimeOnly(startHour, 0),
+            OvernightEnd: new TimeOnly(endHour, 0));
+
+        bool onBattery = false;
+        try
+        {
+            onBattery = _o.EaseOffSensors?.IsOnBattery() ?? (_o.Hardware?.IsOnBattery == true);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+
+        bool gpuBusy = false;
+        try
+        {
+            gpuBusy = _gpuBusy?.IsBusy() == true
+                || _o.EaseOffSensors?.IsGpuBusy() == true
+                || _o.EaseOffSensors?.IsFullscreen() == true;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+
+        var nowLocal = TimeOnly.FromDateTime(DateTime.Now);
+        return BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_settings is not null)
+        {
+            _settings.Changed -= OnSettingsChanged;
+        }
+
+        await QuitAsync().ConfigureAwait(false);
+    }
 }

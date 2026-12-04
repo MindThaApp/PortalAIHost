@@ -712,6 +712,21 @@ public sealed class HostSettings
     /// <summary>When the host eases off: any of fullscreen, gpu_busy, battery, app_busy.</summary>
     public List<string> EaseOff { get; set; } = [.. EaseOffReasons.Defaults];
 
+    /// <summary>Pause background batch jobs while the PC runs on battery power.</summary>
+    public bool BatchPauseOnBattery { get; set; } = true;
+
+    /// <summary>Pause background batch jobs while a game or heavy GPU workload is active.</summary>
+    public bool BatchPauseWhenGpuBusy { get; set; } = true;
+
+    /// <summary>Run background batch jobs only inside the overnight quiet window.</summary>
+    public bool BatchOvernightOnly { get; set; }
+
+    /// <summary>Local hour (0-23) when the overnight batch window starts.</summary>
+    public int BatchOvernightStartHour { get; set; } = 22;
+
+    /// <summary>Local hour (0-23) when the overnight batch window ends.</summary>
+    public int BatchOvernightEndHour { get; set; } = 7;
+
     public bool PreventSleepWhileDownloading { get; set; } = true;
 
     /// <summary>Send scrubbed crash reports. On unless the user turns it off; the host follows the window's choice.</summary>

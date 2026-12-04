@@ -300,6 +300,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 RemoteRelay = s.Remote.Relay;
                 AllowReplaceModels = s.Remote.AllowReplaceModels;
                 RelayAdmission = s.Remote.RelayAdmission;
+                BatchPauseOnBattery = s.BatchPauseOnBattery;
+                BatchPauseWhenGpuBusy = s.BatchPauseWhenGpuBusy;
+                BatchOvernightOnly = s.BatchOvernightOnly;
+                BatchOvernightStartHour = Math.Clamp(s.BatchOvernightStartHour, 0, 23);
+                BatchOvernightEndHour = Math.Clamp(s.BatchOvernightEndHour, 0, 23);
                 Available = true;
                 Message = "";
                 _loading = false;
@@ -395,6 +400,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             PreventSleepWhileDownloading = _current.PreventSleepWhileDownloading,
             SendCrashReports = _shell.State.SendCrashReports,
             BandwidthCapBytesPerSecond = _current.BandwidthCapBytesPerSecond,
+            BatchPauseOnBattery = BatchPauseOnBattery,
+            BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy,
+            BatchOvernightOnly = BatchOvernightOnly,
+            BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23),
+            BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23),
             MutedNotifications = MutedKinds(),
             Remote = new RemoteSettings
             {

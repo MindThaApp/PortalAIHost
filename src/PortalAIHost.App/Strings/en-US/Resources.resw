@@ -571,6 +571,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffBattery.Content" xml:space="preserve"><value>The PC is on battery</value></data>
   <data name="SettingsEaseOffAppBusy.Content" xml:space="preserve"><value>A Portal app is busy with live work, such as dictation</value></data>
   <data name="SettingsEaseOffHelp.Text" xml:space="preserve"><value>The AI then runs at the lowest priority and uses at most half of your processor, and goes back to normal when it ends.</value></data>
+  <data name="SettingsBatchHeader.Text" xml:space="preserve"><value>Background batch scheduling</value></data>
+  <data name="SettingsBatchPauseBattery.Content" xml:space="preserve"><value>Pause queued batch jobs while on battery</value></data>
+  <data name="SettingsBatchPauseGpu.Content" xml:space="preserve"><value>Pause queued batch jobs while a game or heavy GPU workload runs</value></data>
+  <data name="SettingsBatchOvernightOnly.Content" xml:space="preserve"><value>Run queued batch jobs overnight only</value></data>
+  <data name="SettingsBatchOvernightStart.Header" xml:space="preserve"><value>Overnight start</value></data>
+  <data name="SettingsBatchOvernightStart.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Overnight batch start hour</value></data>
+  <data name="SettingsBatchOvernightEnd.Header" xml:space="preserve"><value>Overnight end</value></data>
+  <data name="SettingsBatchOvernightEnd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Overnight batch end hour</value></data>
+  <data name="SettingsBatchHelp.Text" xml:space="preserve"><value>Applies to background queue items so interactive chat, dictation, and active apps never wait.</value></data>
   <data name="Vm_Perf_Prio_Low" xml:space="preserve"><value>Low</value></data>
   <data name="Vm_Perf_Prio_Normal" xml:space="preserve"><value>Normal</value></data>
   <data name="Vm_Perf_PrioHelp_Low" xml:space="preserve"><value>Your own work always comes first.</value></data>

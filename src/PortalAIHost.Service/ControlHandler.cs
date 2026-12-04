@@ -601,6 +601,8 @@ internal sealed class ControlHandler(HostShell shell)
         next.ClientFallback = old.ClientFallback; // Host-owned: client.setfallback.
         next.FallbackPromptShown = old.FallbackPromptShown;
         next.RelayMode = old.RelayMode; // Host-owned: client.setrelaymode.
+        next.BatchOvernightStartHour = Math.Clamp(next.BatchOvernightStartHour, 0, 23);
+        next.BatchOvernightEndHour = Math.Clamp(next.BatchOvernightEndHour, 0, 23);
         var folderChanged = !string.Equals(old.ModelsFolder ?? "", next.ModelsFolder ?? "", StringComparison.OrdinalIgnoreCase);
         var refused = folderChanged ? CheckModelsFolder(next.ModelsFolder, shell.Store?.Location.Path) : null;
         if (refused is not null)

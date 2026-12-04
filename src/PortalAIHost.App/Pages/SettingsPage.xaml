@@ -141,6 +141,26 @@
                         <TextBlock x:Uid="SettingsEaseOffHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
 
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Uid="SettingsBatchHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <CheckBox x:Uid="SettingsBatchPauseBattery" IsChecked="{x:Bind ViewModel.BatchPauseOnBattery, Mode=TwoWay}" />
+                        <CheckBox x:Uid="SettingsBatchPauseGpu" IsChecked="{x:Bind ViewModel.BatchPauseWhenGpuBusy, Mode=TwoWay}" />
+                        <CheckBox x:Uid="SettingsBatchOvernightOnly" IsChecked="{x:Bind ViewModel.BatchOvernightOnly, Mode=TwoWay}" />
+                        <StackPanel Orientation="Horizontal" Spacing="12" Visibility="{x:Bind ViewModel.BatchOvernightOnly, Mode=OneWay}">
+                            <ComboBox
+                                x:Uid="SettingsBatchOvernightStart"
+                                ItemsSource="{x:Bind ViewModel.BatchHourChoices}"
+                                SelectedIndex="{x:Bind ViewModel.BatchOvernightStartHour, Mode=TwoWay}"
+                                MinWidth="120" />
+                            <ComboBox
+                                x:Uid="SettingsBatchOvernightEnd"
+                                ItemsSource="{x:Bind ViewModel.BatchHourChoices}"
+                                SelectedIndex="{x:Bind ViewModel.BatchOvernightEndHour, Mode=TwoWay}"
+                                MinWidth="120" />
+                        </StackPanel>
+                        <TextBlock x:Uid="SettingsBatchHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+
                     <TextBlock
                         Text="{x:Bind ViewModel.FitText, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasFit, Mode=OneWay}"

@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Scheduling;
 using Portal.AiHost.Core.Tests.Support;
@@ -45,5 +47,32 @@ public sealed class FairSchedulerBatchGateTests
         scheduler.NotifyScheduleChanged();
         var batchLease = await batchTask.WaitAsync(TimeSpan.FromSeconds(2));
         await batchLease.DisposeAsync();
+    }
+
+    [Fact]
+    public void HostSettings_BatchScheduleProperties_RoundTripWithLegacyDefaults()
+    {
+        var legacy = JsonSerializer.Deserialize("{}", AiHostJsonContext.Default.HostSettings)!;
+        Assert.True(legacy.BatchPauseOnBattery);
+        Assert.True(legacy.BatchPauseWhenGpuBusy);
+        Assert.False(legacy.BatchOvernightOnly);
+        Assert.Equal(22, legacy.BatchOvernightStartHour);
+        Assert.Equal(7, legacy.BatchOvernightEndHour);
+
+        var custom = new HostSettings
+        {
+            BatchPauseOnBattery = false,
+            BatchPauseWhenGpuBusy = false,
+            BatchOvernightOnly = true,
+            BatchOvernightStartHour = 23,
+            BatchOvernightEndHour = 6,
+        };
+        var json = JsonSerializer.Serialize(custom, AiHostJsonContext.Default.HostSettings);
+        var roundTrip = JsonSerializer.Deserialize(json, AiHostJsonContext.Default.HostSettings)!;
+        Assert.False(roundTrip.BatchPauseOnBattery);
+        Assert.False(roundTrip.BatchPauseWhenGpuBusy);
+        Assert.True(roundTrip.BatchOvernightOnly);
+        Assert.Equal(23, roundTrip.BatchOvernightStartHour);
+        Assert.Equal(6, roundTrip.BatchOvernightEndHour);
     }
 }
