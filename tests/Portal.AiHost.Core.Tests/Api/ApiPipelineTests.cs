@@ -292,4 +292,33 @@ public sealed class ApiPipelineTests : IDisposable
             Assert.True(row.IsMatch(doc), $"api-v1.md has no row '| {info.HttpStatus} | `{code}` | `{info.Type}` |'");
         }
     }
+
+    [Fact]
+    public async Task DifferentUserLoopbackCallerIsRefusedOnPingAndAuthenticatedRoutes()
+    {
+        _pipeline.Map("GET", Routes.Ping, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String), requiresAuth: false);
+        var token = await GetTokenAsync();
+        var otherUser = new CallerIdentity(999, null, @"C:\other\app.exe", Verified: false, SameUser: false);
+
+        var pingSink = await Send(Req("GET", Routes.Ping, caller: otherUser));
+        Assert.Equal(ErrorCodes.AccessDenied, Error(pingSink).Code);
+
+        var echoSink = await Send(Req("GET", "/test/echo", token: token, caller: otherUser));
+        Assert.Equal(ErrorCodes.AccessDenied, Error(echoSink).Code);
+    }
+
+    [Fact]
+    public async Task RequireSameUserOnLoopbackRefusesNullCaller()
+    {
+        var strict = new ApiPipeline(_registry, new ApiPipelineOptions { RequireSameUserOnLoopback = true }, _time);
+        strict.Map("GET", Routes.Ping, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String), requiresAuth: false);
+
+        var sink = new RecordingSink();
+        await strict.HandleAsync(Req("GET", Routes.Ping, caller: null), sink);
+        Assert.Equal(ErrorCodes.AccessDenied, Error(sink).Code);
+
+        var okSink = new RecordingSink();
+        await strict.HandleAsync(Req("GET", Routes.Ping, caller: Callers.Packaged()), okSink);
+        Assert.Equal(200, okSink.Status);
+    }
 }

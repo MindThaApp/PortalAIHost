@@ -33,13 +33,26 @@ public sealed class LlamaServerAdapter : IEngineAdapter
 
     public IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint endpoint) =>
         LlamaServerArgs.Build(spec, endpoint, _options);
+
+    public IReadOnlyDictionary<string, string>? BuildEnvironment(EngineLaunchSpec spec, EngineEndpoint endpoint) =>
+        LlamaServerArgs.BuildEnvironment(endpoint);
 }
 
 /// <summary>Builds and validates the llama-server command line.</summary>
 public static class LlamaServerArgs
 {
+    /// <summary>Environment variable read by llama-server for its bearer key (keeps the secret off argv).</summary>
+    public const string ApiKeyEnvVar = "LLAMA_API_KEY";
+
     private static readonly string[] ForbiddenValues = { "0.0.0.0", "::", "[::]", "*" };
-    private static readonly string[] ProtectedFlags = { "--host", "--port", "--api-key", "--api-key-file", "-m", "--model", "--mmproj", "-mm" };
+    private static readonly string[] ProtectedFlags = { "--host", "--port", "-m", "--model", "--mmproj", "-mm" };
+    private static readonly string[] ForbiddenFlags = { "--api-key", "--api-key-file" };
+
+    public static IReadOnlyDictionary<string, string> BuildEnvironment(EngineEndpoint endpoint) =>
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [ApiKeyEnvVar] = endpoint.ApiKey,
+        };
 
     public static IReadOnlyList<string> Build(EngineLaunchSpec spec, EngineEndpoint endpoint, LlamaServerArgsOptions? options = null)
     {
@@ -56,7 +69,6 @@ public static class LlamaServerArgs
         {
             "--host", EngineEndpoint.Host,
             "--port", endpoint.Port.ToString(CultureInfo.InvariantCulture),
-            "--api-key", endpoint.ApiKey,
             "--no-webui",
             // Only the first part of a split GGUF is passed; llama.cpp finds the other parts itself.
             "-m", spec.ModelFiles[0],
@@ -159,6 +171,14 @@ public static class LlamaServerArgs
             if (n > 1)
             {
                 throw new InvalidOperationException($"Engine argument {flag} may appear only once.");
+            }
+        }
+
+        foreach (var flag in ForbiddenFlags)
+        {
+            if (args.Any(x => x == flag || x.StartsWith(flag + "=", StringComparison.Ordinal)))
+            {
+                throw new InvalidOperationException($"Engine argument {flag} must not be passed on the command line.");
             }
         }
     }

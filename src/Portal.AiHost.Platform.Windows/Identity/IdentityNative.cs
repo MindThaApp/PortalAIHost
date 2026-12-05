@@ -103,4 +103,8 @@ internal static unsafe partial class IdentityNative
 
     [LibraryImport("kernel32.dll")]
     public static partial nint LocalFree(nint mem);
+
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool GetNamedPipeClientProcessId(nint pipe, out uint clientProcessId);
 }

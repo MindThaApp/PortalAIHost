@@ -26,6 +26,7 @@ public sealed class UpscaleHelper : IAsyncDisposable
 {
     private readonly string _exe;
     private readonly TimeSpan _killWait;
+    private readonly ISmartAppControlProbe? _smartAppControl;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly object _sync = new();
     private JobObject? _job;
@@ -38,10 +39,11 @@ public sealed class UpscaleHelper : IAsyncDisposable
     private JsonObject? _loadRequest;
     private int _disposed;
 
-    public UpscaleHelper(string exePath, TimeSpan? killWait = null)
+    public UpscaleHelper(string exePath, TimeSpan? killWait = null, ISmartAppControlProbe? smartAppControl = null)
     {
         _exe = exePath;
         _killWait = killWait ?? TimeSpan.FromSeconds(5);
+        _smartAppControl = smartAppControl;
     }
 
     /// <summary>True while the helper process is alive.</summary>
@@ -286,6 +288,13 @@ public sealed class UpscaleHelper : IAsyncDisposable
             KillChild(proc);
             proc.Dispose();
             job.Dispose();
+            var sacState = _smartAppControl?.GetState() ?? SmartAppControlState.Unknown;
+            if (SmartAppControlPolicy.IsBlockedByWindows(e, null, sacState))
+            {
+                throw new EngineException(ErrorCodes.EngineBlockedByWindows,
+                    SmartAppControlPolicy.BlockedByWindowsGuidance("The upscale helper", hasFallback: false), e);
+            }
+
             throw new EngineException(ErrorCodes.EngineError, "The upscale helper did not start: " + e.Message, e);
         }
 

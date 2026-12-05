@@ -12,6 +12,7 @@ using Portal.AiHost.Engine;
 using Portal.AiHost.Platform.Windows.Hardware;
 using Portal.AiHost.Platform.Windows.Identity;
 using Portal.AiHost.Platform.Windows.Pipes;
+using Portal.AiHost.Platform.Windows.Security;
 using Portal.AiHost.Platform.Windows.Tray;
 using Portal.AiHost.Platform.Windows.Usage;
 
@@ -91,7 +92,12 @@ internal static class Program
                     EngineRoot = Path.Combine(AppContext.BaseDirectory, "engine", "sdcpp"),
                     Cuda = sdCuda,
                     Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    SmartAppControl = SmartAppControl,
                 }),
+                // engine\upscale\portal-upscale.exe beside the host, present only when scripts\build-upscale.ps1 built it into the package.
+                Upscaler = new UpscaleHelperRunner(
+                    Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
+                    smartAppControl: SmartAppControl),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -204,6 +210,7 @@ internal static class Program
     }
 
     private static readonly Lazy<HttpClient> Http = new(() => new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
+    private static readonly ISmartAppControlProbe SmartAppControl = new WindowsSmartAppControlProbe();
 
     /// <summary>The voice feature: library and speech jobs under the data root, a supervised voice helper, and ffmpeg for MP3 samples. The helper and models are fetched separately; without them the capability reports false.</summary>
     /// <summary>The pinned engine downloads that ship beside the host; an empty list when there is none or it is unreadable.</summary>
@@ -235,6 +242,7 @@ internal static class Program
             ResolveBinary = (_, _) => new EngineBinary(RuntimeProbe.Cpu, options.ExePath),
             LoadTimeout = TimeSpan.FromSeconds(120),
             IdleUnloadAfter = TimeSpan.FromMinutes(5),
+            SmartAppControl = SmartAppControl,
         });
         return new VoiceService(
             new VoiceServiceOptions
@@ -257,6 +265,7 @@ internal static class Program
             Marks = cuda.Marks,
             EngineTag = cuda.EngineTag,
             CudaDriverVersion = cuda.DriverVersion,
+            SmartAppControl = SmartAppControl,
             ResolveBinary = (spec, cpu) =>
             {
                 // CUDA first when it is downloaded, verified and the card and driver suit it; otherwise Vulkan, then the processor.

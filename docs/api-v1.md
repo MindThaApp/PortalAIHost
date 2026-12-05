@@ -209,6 +209,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 500 | `engine_error` | `server_error` | once | The engine failed unexpectedly. Retry at most once, then fall back. |
 | 500 | `internal_error` | `server_error` | once | Unexpected host error. Retry at most once, then fall back. |
 | 503 | `engine_missing` | `unavailable` | no | The engine the request needs is not part of this installation (today: the image and video engine). Tell the user; do not retry. `details.kind` is `image` or `video`. |
+| 503 | `engine_blocked_by_windows` | `unavailable` | no | Windows Smart App Control or Application Control policy blocked the engine or helper from starting. Tell the user how to recover; do not retry automatically. |
 | 404 | `model_not_installed` | `not_found_error` | no | Image and video jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image` or `video`. |
 | 409 | `tier_unavailable` | `conflict_error` | no | Video upscales: the tier needs hardware or an add-on this PC does not have. |
 | 409 | `not_paused` | `conflict_error` | no | Video upscales: `resume` was asked for a job that is not paused. |
@@ -569,7 +570,7 @@ must allow the model; the device's pause, quiet hours, gaming mode and daily req
 
 **What can run:** `/host/status` and `/host/capabilities` carry `"generation": { "image": true, "video": false, "queued": 0, "running": 0 }`.
 `image` and `video` are true only when the engine is installed and an available model of that kind is installed;
-the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed).
+the counts cover every app on this host. Capabilities then also list the endpoints `image.jobs` and `video.jobs` (and `video.joins` while ffmpeg is installed, and `image.upscales` while the upscale helper and an upscale model are installed).
 `generation.video_features` lists what the installed video models can do (see "Video director modes").
 Older hosts leave `generation` out.
 
@@ -864,8 +865,9 @@ relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the
 
 ### Image upscales
 
-`POST /host/image/upscales` upscales a picture of this app. Listed as `image.upscales` while an upscale model and the
-helper are installed. The new picture is published as a new file under a unique name; the input is never changed.
+`POST /host/image/upscales` upscales a picture of this app. Listed as `image.upscales` in `/host/capabilities` while an
+upscale model and the helper (`engine\upscale\portal-upscale.exe`) are installed. The new picture is published as a new
+file under a unique name; the input is never changed.
 
 | Route | What it does |
 |---|---|
@@ -873,20 +875,67 @@ helper are installed. The new picture is published as a new file under a unique 
 | `POST /host/image/upscales/estimate` | Same body; returns the estimate without queueing. |
 | `GET /host/image/upscales`, `GET /host/image/upscales/{id}` | This app's upscales, newest first; one upscale. |
 | `DELETE /host/image/upscales/{id}` | Cancels and removes the partial file; answers once ended. |
-| `GET /host/image/upscales/{id}/result` | The finished PNG. |
+| `GET /host/image/upscales/{id}/result` | The finished PNG (`404 not_found` until `succeeded`). |
 
-Request: `{ "source": { "job": "gen_..." } | { "upload": "upl_..." }, "tier": "balanced", "scale": 2, "device": "auto" }`.
-- `source` is exactly one id: this app's finished image job or this app's picture upload. A path, folder or URL is
-  `400 invalid_request`; another app's id is `404 not_found`.
-- `tier`: `fast`, `balanced` (default) or `best` (only while the Best add-on is installed). `scale`: 2 (default) or 4.
+**Capabilities:** `/host/status` and `/host/capabilities` include `generation.upscale`:
+
+```json
+{
+  "image": true,
+  "detail": "ready",
+  "tiers": { "fast": "ready", "balanced": "ready", "best": "needs_download" }
+}
+```
+
+- `detail` is `ready`, `no_model` (no `.onnx` file in the upscale models folder) or `no_engine` (`portal-upscale.exe`
+  not installed). Each tier carries the same values, with `best` showing `needs_download` until the Best add-on is
+  installed.
+- `endpoints` includes `image.upscales` only while `generation.upscale.image` is `true`.
+
+**Request:**
+
+```json
+{
+  "source": { "job": "gen_..." },
+  "tier": "balanced",
+  "scale": 2,
+  "device": "auto"
+}
+```
+
+- `source` is exactly one id: `{ "job": "gen_..." }` (this app's finished image job) or `{ "upload": "upl_..." }`
+  (this app's picture upload). A path, folder or URL is `400 invalid_request`; another app's id is `404 not_found`.
+- `tier`: `fast`, `balanced` (default) or `best` (only while the Best add-on is installed). `scale`: `2` (default) or `4`.
   `device`: `auto` (default), `gpu` or `cpu`. Anything else is `400 unsupported_parameter` with `param`.
 - A GPU upscale runs one at a time; a CPU upscale runs in its own lane and never blocks the GPU one.
-- No model or no helper: `503 engine_missing`. Capabilities then show `upscale.detail` `no_model` or `no_engine`
-  (per tier in `upscale.tiers`; `best` shows `needs_download` until the add-on is installed).
+- At most 8 open upscales per app (`429 queue_full` with `retry_after_ms`).
+- Paired devices need Model control (`403 model_control_required` without it).
+- No model or no helper: `503 engine_missing`. Host shutting down: `503 host_stopping`.
 
-Estimate: `{ "tier", "device", "available", "reason", "seconds_per_image", "warning" }`. `warning` is `none`, `slow`
-(above 10 seconds per image) or `very_slow` (above 100 seconds per image). A slow tier is never hidden; clients show
-the warning and let the person decide.
+**Estimate response** (`200`):
+
+```json
+{
+  "tier": "balanced",
+  "device": "gpu",
+  "available": true,
+  "seconds_per_image": 4.2,
+  "warning": "none"
+}
+```
+
+When `available` is `false`, `reason` is `"no_engine"` or `"no_model"`. `warning` is `none`, `slow` (above 10 seconds
+per image) or `very_slow` (above 100 seconds per image). A slow tier is never hidden; clients show the warning and let
+the person decide.
+
+**Job response** (`202` on create, `200` on get/cancel) uses the standard generation job shape with
+`"object": "generation.upscale"`, `"kind": "image"`, `"stage": "upscaling"` while running, and
+`"result": { "url": "/host/image/upscales/{id}/result", "content_type": "image/png", "file_name": "...", "bytes": ... }`
+once `succeeded`.
+
+Client library: `GetUpscaleAvailabilityAsync`, `HasImageUpscalesAsync`, `EstimateImageUpscaleAsync`,
+`CreateImageUpscaleAsync`, `GetImageUpscaleAsync`, `ListImageUpscalesAsync`, `CancelImageUpscaleAsync`,
+`DownloadImageUpscaleResultAsync`, `WaitForImageUpscaleAsync`.
 
 ### Video upscales
 

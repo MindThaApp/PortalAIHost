@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
+    <!-- Keep local build paths out of the shipped binaries (PDB paths, caller-file strings), whatever the casing of the checkout path. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\DEV\=/_d/,c:\Dev\=/_d/</PathMap>
     <InvariantGlobalization>true</InvariantGlobalization>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest</AnalysisLevel>

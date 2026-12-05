@@ -22,6 +22,7 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\ControlChannel.cs" Link="App\Services\ControlChannel.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\HostLaunchers.cs" Link="App\Services\HostLaunchers.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\AppStateStore.cs" Link="App\Services\AppStateStore.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\LanguageCatalog.cs" Link="App\Services\LanguageCatalog.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\AppearanceTypes.cs" Link="App\Services\AppearanceTypes.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\Links.cs" Link="App\Services\Links.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\PseudoLoc.cs" Link="App\Services\PseudoLoc.cs" />
@@ -32,6 +33,8 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudge.cs" Link="App\Services\UpdateNudge.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudgeStore.cs" Link="App\Services\UpdateNudgeStore.cs" />
     <Compile Include="../../src/PortalAIHost.App/Services/EngineTipStore.cs" Link="App/Services/EngineTipStore.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\ShellShortcuts.cs" Link="App\Services\ShellShortcuts.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
     <Compile Include="..\..\src\Portal.AiHost.Core\Settings\AtomicFile.cs" Link="App\Services\AtomicFile.cs" />
   </ItemGroup>
 </Project>

@@ -87,7 +87,7 @@ public sealed class PathRuleTests
     }
 
     [Fact]
-    public async Task BadOutPathIsRefusedBeforeAnySynthesis()
+    public async Task AnyOutPathIsRefusedBeforeAnySynthesis()
     {
         var l = new TcpListener(IPAddress.Loopback, 0);
         l.Start();
@@ -100,10 +100,10 @@ public sealed class PathRuleTests
         {
             using var http = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}/") };
             http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "k");
-            var missing = Path.Combine(Path.GetTempPath(), "pvs-none-" + Guid.NewGuid().ToString("N"), "a.wav").Replace("\\", "\\\\");
-            var json = "{\"text\":\"Hi.\",\"voice\":{\"kind\":\"builtin\",\"id\":\"af_heart\"},\"out_path\":\"" + missing + "\"}";
+            var target = Path.Combine(Path.GetTempPath(), "pvs-none-" + Guid.NewGuid().ToString("N"), "a.wav").Replace("\\", "\\\\");
+            var json = "{\"text\":\"Hi.\",\"voice\":{\"kind\":\"builtin\",\"id\":\"af_heart\"},\"out_path\":\"" + target + "\"}";
             using var r = await http.PostAsync("/v1/speech", new StringContent(json));
-            Assert.Equal(HttpStatusCode.Conflict, r.StatusCode);
+            Assert.Equal(HttpStatusCode.BadRequest, r.StatusCode);
             Assert.Equal(0, synth.Calls);
         }
         finally

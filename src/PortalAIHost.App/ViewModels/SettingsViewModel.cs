@@ -49,6 +49,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         MotionChoices = Names("Vm_Motion_", "Follow", "Reduced", "Off");
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
+        InitHardwareAndMedia();
         InitHomePc();
         InitEngines();
     }
@@ -281,6 +282,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             try { shownFolder = (await _shell.Host.ListModelsAsync().ConfigureAwait(false)).StorageFolder; }
             catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
             await LoadPerformanceAsync().ConfigureAwait(false);
+            await LoadHardwareAsync(s).ConfigureAwait(false);
             _ui.Post(() =>
             {
                 _loading = true;
@@ -301,6 +303,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 RemoteRelay = s.Remote.Relay;
                 AllowReplaceModels = s.Remote.AllowReplaceModels;
                 RelayAdmission = s.Remote.RelayAdmission;
+                BatchPauseOnBattery = s.BatchPauseOnBattery;
+                BatchPauseWhenGpuBusy = s.BatchPauseWhenGpuBusy;
+                BatchOvernightOnly = s.BatchOvernightOnly;
+                BatchOvernightStartHour = Math.Clamp(s.BatchOvernightStartHour, 0, 23);
+                BatchOvernightEndHour = Math.Clamp(s.BatchOvernightEndHour, 0, 23);
                 Available = true;
                 Message = "";
                 _loading = false;
@@ -397,6 +404,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             PreventSleepWhileDownloading = _current.PreventSleepWhileDownloading,
             SendCrashReports = _shell.State.SendCrashReports,
             BandwidthCapBytesPerSecond = _current.BandwidthCapBytesPerSecond,
+            BatchPauseOnBattery = BatchPauseOnBattery,
+            BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy,
+            BatchOvernightOnly = BatchOvernightOnly,
+            BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23),
+            BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23),
             MutedNotifications = MutedKinds(),
             Remote = new RemoteSettings
             {
@@ -406,6 +418,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             Kinds = kinds,
         };
         WritePerformance(next);
+        WriteHardwareAndMedia(next);
         return next;
     }
 

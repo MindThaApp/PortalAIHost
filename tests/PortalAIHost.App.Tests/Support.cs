@@ -35,6 +35,7 @@ internal sealed class ScriptedDialogs : IDialogService
 
 internal sealed class MemoryState : IAppState
 {
+    private readonly Dictionary<string, ModelProfileTier> _profiles = new(StringComparer.Ordinal);
     public bool FirstRunDone { get; private set; }
     public void MarkFirstRunDone() => FirstRunDone = true;
     public AppearancePrefs Appearance { get; private set; } = AppearancePrefs.Default;
@@ -43,6 +44,13 @@ internal sealed class MemoryState : IAppState
     public void MarkVersionSeen(string version) => LastSeenVersion = version;
     public bool SendCrashReports { get; private set; } = true;
     public void SaveSendCrashReports(bool on) => SendCrashReports = on;
+    public IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => _profiles;
+    public event Action? ModelProfilesChanged;
+    public void SaveModelProfile(string capability, ModelProfileTier tier)
+    {
+        _profiles[Services.ModelProfiles.NormalizeCapability(capability)] = tier;
+        ModelProfilesChanged?.Invoke();
+    }
 }
 
 internal sealed class RecordingAppearance : IAppearanceApplier

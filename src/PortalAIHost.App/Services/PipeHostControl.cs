@@ -160,6 +160,18 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public Task<HealthReport> GetHealthAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.GetHealth, AiHostJsonContext.Default.HealthReport, ct);
 
+    public Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default) =>
+        RequestAsync(reprobe ? ControlTypes.ReprobeHardware : ControlTypes.GetHardware, AiHostJsonContext.Default.HardwareView, ct);
+
+    public Task StartFlavourDownloadAsync(string flavourId, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.DownloadFlavour, new FlavourCommand { FlavourId = flavourId }, AiHostJsonContext.Default.FlavourCommand, ct);
+
+    public Task CancelFlavourDownloadAsync(string flavourId, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelFlavourDownload, new FlavourCommand { FlavourId = flavourId }, AiHostJsonContext.Default.FlavourCommand, ct);
+
+    public Task RemoveFlavourAsync(string flavourId, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.RemoveFlavour, new FlavourCommand { FlavourId = flavourId }, AiHostJsonContext.Default.FlavourCommand, ct);
+
     public async Task<SettingsSaved> SetSettingsAsync(HostSettings settings, CancellationToken ct = default)
     {
         var answer = await CallAsync(ControlTypes.SetSettings, JsonSerializer.SerializeToElement(settings, AiHostJsonContext.Default.HostSettings), ct)

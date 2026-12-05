@@ -301,7 +301,7 @@ public class ModelsTests
         var summary = new CatalogueModelSummary { Id = "mine", DisplayName = "Mine", SizeBytes = 4_000_000_000, Installed = true };
         var row = new ModelRowViewModel(vm, rig.Strings, summary, existingCopy: true);
         Assert.Equal("", row.FreesText);
-        Assert.Equal("Vm_RemoveBody:Mine", row.RemoveBody);
+        Assert.Equal("Vm_StopUsingBody:Mine|", row.RemoveBody);
         var downloaded = new ModelRowViewModel(vm, rig.Strings, summary, existingCopy: false);
         Assert.NotEqual("", downloaded.FreesText);
     }

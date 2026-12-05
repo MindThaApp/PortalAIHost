@@ -67,6 +67,11 @@ public sealed partial class SettingsPage : Page
         if (sender is FrameworkElement { Tag: string id }) ViewModel.RemoveDeviceCommand.Execute(id);
     }
 
+    private void OnFlavourAction(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string id }) ViewModel.ActOnFlavourCommand.Execute(id);
+    }
+
     /// <summary>Draws the pairing QR code: black modules on white with the 4-module quiet zone, 6 pixels per module.</summary>
     private void ShowQr()
     {

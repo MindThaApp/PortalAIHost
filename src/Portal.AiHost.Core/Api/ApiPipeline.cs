@@ -17,6 +17,9 @@ public sealed class ApiPipelineOptions
     public int MaxAuthWaitMs { get; init; } = 60_000;
 
     public int EngineRestartRetryAfterMs { get; init; } = 2000;
+
+    /// <summary>When true, loopback requests with null Caller are also refused (fail closed).</summary>
+    public bool RequireSameUserOnLoopback { get; init; }
 }
 
 /// <summary>
@@ -111,6 +114,15 @@ public sealed class ApiPipeline
         if (request.Headers.ContainsKey("Origin"))
         {
             throw new ApiException(ErrorCodes.ForbiddenOrigin, "Browser requests are not accepted.");
+        }
+
+        // Loopback callers must run as the same Windows user on every route (including /host/ping and authenticated
+        // routes). Remote paired devices carry Caller.Remote and authenticate with P-256 device signatures instead.
+        if (request.Caller is { Remote: null, SameUser: false }
+            || (_options.RequireSameUserOnLoopback && request.Caller is null))
+        {
+            throw new ApiException(ErrorCodes.AccessDenied,
+                "The calling process could not be identified as running for the current Windows user.");
         }
 
         var bodyLimit = ApiLimits.BodyLimitFor(request.Method, request.Path, _options.MaxRequestBytes, _options.MaxChatRequestBytes);

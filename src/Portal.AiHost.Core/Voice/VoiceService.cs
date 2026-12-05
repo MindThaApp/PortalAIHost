@@ -246,7 +246,7 @@ public sealed class VoiceService : IAsyncDisposable
             throw new ApiException(ErrorCodes.UnsupportedAudio, "The sample must be an MP3 or WAV file.", "sample_base64");
         }
 
-        var info = Library.Create(body.Name, body.Consent!, ctx.Principal!.AppId, wav);
+        var info = Library.Create(body.Name, body.Consent!, ctx.Principal!.OwnerKey, wav);
         await ctx.WriteJsonAsync(201, info, AiHostJsonContext.Default.VoiceInfo).ConfigureAwait(false);
     }
 
@@ -280,7 +280,7 @@ public sealed class VoiceService : IAsyncDisposable
     {
         var voice = Library.Get(id) ?? throw new ApiException(ErrorCodes.VoiceNotFound, "Unknown voice.");
         var p = ctx.Principal!;
-        if (p.Transport != Transport.Loopback && !string.Equals(voice.CreatedBy, p.AppId, StringComparison.Ordinal))
+        if (p.IsRemote && !string.Equals(voice.CreatedBy, p.OwnerKey, StringComparison.Ordinal))
         {
             throw new ApiException(ErrorCodes.AccessDenied, "Only the app that made this voice, or an app on this PC, can change it.");
         }
@@ -291,20 +291,20 @@ public sealed class VoiceService : IAsyncDisposable
     private async Task CreateJobAsync(ApiContext ctx)
     {
         var body = ctx.ReadJson(AiHostJsonContext.Default.SpeechJobRequest);
-        var info = Jobs.Create(ctx.Principal!.AppId, body);
+        var info = Jobs.Create(ctx.Principal!.OwnerKey, body);
         await ctx.WriteJsonAsync(202, ForCaller(ctx, info), AiHostJsonContext.Default.SpeechJobInfo).ConfigureAwait(false);
     }
 
     private async Task GetJobAsync(ApiContext ctx)
     {
-        var info = Jobs.Get(ctx.Principal!.AppId, ctx.RouteValues["id"], IsLocal(ctx))
+        var info = Jobs.Get(ctx.Principal!.OwnerKey, ctx.RouteValues["id"], IsLocal(ctx))
             ?? throw new ApiException(ErrorCodes.NotFound, "Unknown speech job.");
         await ctx.WriteJsonAsync(200, info, AiHostJsonContext.Default.SpeechJobInfo).ConfigureAwait(false);
     }
 
     private async Task CancelJobAsync(ApiContext ctx)
     {
-        var info = Jobs.Cancel(ctx.Principal!.AppId, ctx.RouteValues["id"], IsLocal(ctx))
+        var info = Jobs.Cancel(ctx.Principal!.OwnerKey, ctx.RouteValues["id"], IsLocal(ctx))
             ?? throw new ApiException(ErrorCodes.NotFound, "Unknown speech job.");
         await ctx.WriteJsonAsync(200, info, AiHostJsonContext.Default.SpeechJobInfo).ConfigureAwait(false);
     }
@@ -312,7 +312,7 @@ public sealed class VoiceService : IAsyncDisposable
     private async Task GetJobAudioAsync(ApiContext ctx)
     {
         var id = ctx.RouteValues["id"];
-        var bytes = Jobs.ReadResult(ctx.Principal!.AppId, id);
+        var bytes = Jobs.ReadResult(ctx.Principal!.OwnerKey, id);
         if (bytes is null)
         {
             throw new ApiException(ErrorCodes.NotFound, "No finished audio for this speech job.");
@@ -321,7 +321,7 @@ public sealed class VoiceService : IAsyncDisposable
         await ctx.WriteBytesAsync(200, "audio/wav", bytes).ConfigureAwait(false);
     }
 
-    private static bool IsLocal(ApiContext ctx) => ctx.Principal!.Transport == Transport.Loopback;
+    private static bool IsLocal(ApiContext ctx) => !ctx.Principal!.IsRemote;
 
     private static SpeechJobInfo ForCaller(ApiContext ctx, SpeechJobInfo info)
     {

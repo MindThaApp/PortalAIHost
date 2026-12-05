@@ -63,6 +63,15 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _hasSpeed;
     [ObservableProperty] private string _queueLine = "";
 
+    // Active job row (tray pop-up & quick controls).
+    [ObservableProperty] private bool _hasActiveJob;
+    [ObservableProperty] private string? _activeJobAppId;
+    [ObservableProperty] private string _activeJobAppName = "";
+    [ObservableProperty] private string _activeJobTitle = "";
+    [ObservableProperty] private string _activeJobDetail = "";
+    [ObservableProperty] private bool _canPauseActiveApp;
+    [ObservableProperty] private bool _canCancelActiveJob;
+
     // Meters: the engine's share of the PC's memory and graphics memory.
     [ObservableProperty] private bool _hasMemory;
     [ObservableProperty] private double _ramPercent;
@@ -167,6 +176,20 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
             ? _s.Get("Vm_QueueEmpty")
             : _s.Format("Vm_QueueSome", status.Queue.Running, status.Queue.Waiting);
 
+        var primaryActive = generating.FirstOrDefault();
+        var activeRunning = generating.Count > 0 || status is { Queue.Running: > 0 };
+        HasActiveJob = activeRunning;
+        ActiveJobAppId = primaryActive?.AppId;
+        ActiveJobAppName = primaryActive?.AppName ?? "";
+        ActiveJobTitle = primaryActive is not null
+            ? _s.Format("Vm_TrayActiveJob", primaryActive.AppName)
+            : activeRunning ? _s.Get("Vm_LiveBusy") : "";
+        ActiveJobDetail = HasSpeed
+            ? _s.Format("Vm_TrayActiveJobDetail", SpeedLine, QueueLine)
+            : QueueLine;
+        CanPauseActiveApp = !ActionPending && activeRunning && !string.IsNullOrEmpty(ActiveJobAppId);
+        CanCancelActiveJob = !ActionPending && activeRunning;
+
         var ramTotal = status?.Hardware.RamBytes ?? 0;
         var ramUsed = status?.Usage?.RamUsedBytes ?? 0;
         HasMemory = status?.Usage is not null && chat?.State is ModelStates.Loaded or ModelStates.Loading;
@@ -222,6 +245,90 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
 
     [RelayCommand]
     private Task LoadAsync() => EngineActionAsync(load: true);
+
+    [RelayCommand]
+    private async Task PauseActiveAppAsync()
+    {
+        var appId = ActiveJobAppId;
+        if (ActionPending || string.IsNullOrEmpty(appId)) return;
+        ActionPending = true;
+        CanPauseActiveApp = false;
+        CanCancelActiveJob = false;
+        PendingText = _s.Get("Vm_LivePendingPause");
+        HasActionError = false;
+        ActionError = "";
+        string? failure = null;
+        try
+        {
+            await Task.Yield();
+            await _host.SetAppControlAsync(appId, paused: true, priority: null).ConfigureAwait(false);
+        }
+        catch (HostUnavailableException)
+        {
+            failure = _s.Get("Vm_NoHostTitle");
+        }
+        catch (HostRequestException ex)
+        {
+            failure = ex.Message;
+        }
+
+        _ui.Post(() =>
+        {
+            ActionPending = false;
+            PendingText = "";
+            if (failure is not null)
+            {
+                ActionError = _s.Format("Vm_LivePauseFailed", failure);
+                HasActionError = true;
+            }
+        });
+        if (failure is null) await RefreshAsync().ConfigureAwait(false);
+    }
+
+    [RelayCommand]
+    private async Task CancelActiveJobAsync()
+    {
+        if (ActionPending || !HasActiveJob) return;
+        ActionPending = true;
+        CanPauseActiveApp = false;
+        CanCancelActiveJob = false;
+        PendingText = _s.Get("Vm_LivePendingCancel");
+        HasActionError = false;
+        ActionError = "";
+        string? failure = null;
+        try
+        {
+            await Task.Yield();
+            if (string.IsNullOrEmpty(ActiveJobAppId) || string.Equals(ActiveJobAppId, "tryit", StringComparison.OrdinalIgnoreCase))
+            {
+                await _host.CancelTryItAsync().ConfigureAwait(false);
+            }
+            else
+            {
+                await _host.UnloadEngineAsync().ConfigureAwait(false);
+            }
+        }
+        catch (HostUnavailableException)
+        {
+            failure = _s.Get("Vm_NoHostTitle");
+        }
+        catch (HostRequestException ex)
+        {
+            failure = ex.Message;
+        }
+
+        _ui.Post(() =>
+        {
+            ActionPending = false;
+            PendingText = "";
+            if (failure is not null)
+            {
+                ActionError = _s.Format("Vm_LiveCancelFailed", failure);
+                HasActionError = true;
+            }
+        });
+        if (failure is null) await RefreshAsync().ConfigureAwait(false);
+    }
 
     private async Task EngineActionAsync(bool load)
     {

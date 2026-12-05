@@ -8,8 +8,8 @@ public enum VoiceKind
     Clone,
 }
 
-/// <summary>One /v1/speech request: { text, speed, format, voice, out_path? }.</summary>
-public sealed record SpeechRequest(string Text, float Speed, VoiceKind Kind, string? VoiceId, string? SamplePath, string? OutPath)
+/// <summary>One /v1/speech request: { text, speed, format, voice }. Audio is always returned over HTTP (no caller-chosen file writes).</summary>
+public sealed record SpeechRequest(string Text, float Speed, VoiceKind Kind, string? VoiceId, string? SamplePath)
 {
     public const int MaxTextChars = 5000;
     public const int MaxBodyBytes = 256 * 1024;
@@ -67,15 +67,9 @@ public sealed record SpeechRequest(string Text, float Speed, VoiceKind Kind, str
             }
 
             var kind = v.TryGetProperty("kind", out var k) && k.ValueKind == JsonValueKind.String ? k.GetString() : null;
-            string? outPath = null;
-            if (root.TryGetProperty("out_path", out var o) && o.ValueKind == JsonValueKind.String)
+            if (root.TryGetProperty("out_path", out var o) && o.ValueKind != JsonValueKind.Null)
             {
-                outPath = o.GetString();
-            }
-
-            if (outPath is not null && LocalPath.Check(outPath) is { } outReason)
-            {
-                throw new FormatException("out_path: " + outReason);
+                throw new FormatException("out_path is not supported; audio is returned in the HTTP response.");
             }
 
             switch (kind)
@@ -87,7 +81,7 @@ public sealed record SpeechRequest(string Text, float Speed, VoiceKind Kind, str
                         throw new FormatException("voice.id is missing.");
                     }
 
-                    return new SpeechRequest(text, speed, VoiceKind.BuiltIn, id, null, outPath);
+                    return new SpeechRequest(text, speed, VoiceKind.BuiltIn, id, null);
                 case "clone":
                     var sample = v.TryGetProperty("sample_path", out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;
                     if (string.IsNullOrWhiteSpace(sample))
@@ -100,7 +94,7 @@ public sealed record SpeechRequest(string Text, float Speed, VoiceKind Kind, str
                         throw new FormatException("sample_path: " + sampleReason);
                     }
 
-                    return new SpeechRequest(text, speed, VoiceKind.Clone, null, sample, outPath);
+                    return new SpeechRequest(text, speed, VoiceKind.Clone, null, sample);
                 default:
                     throw new FormatException("voice.kind must be builtin or clone.");
             }

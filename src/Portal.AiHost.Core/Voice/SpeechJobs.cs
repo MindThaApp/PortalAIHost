@@ -195,6 +195,7 @@ public sealed class SpeechJobManager : IAsyncDisposable
     private readonly Channel<Job> _queue = Channel.CreateUnbounded<Job>();
     private readonly CancellationTokenSource _stop = new();
     private readonly Task _worker;
+    private int _disposed;
 
     public SpeechJobManager(VoiceLibrary library, ISpeechEngine engine, SpeechJobOptions options, TimeProvider? time = null)
     {
@@ -368,6 +369,11 @@ public sealed class SpeechJobManager : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+        {
+            return;
+        }
+
         _queue.Writer.TryComplete();
         await _stop.CancelAsync().ConfigureAwait(false);
         try

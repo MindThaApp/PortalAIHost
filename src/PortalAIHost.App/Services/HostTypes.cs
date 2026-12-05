@@ -143,6 +143,18 @@ public interface IHostControl
     /// <summary>The health checks: whether the host works, and a fix for what does not. Read-only.</summary>
     Task<HealthReport> GetHealthAsync(CancellationToken ct = default);
 
+    /// <summary>Detected graphics cards, downloadable engine flavours, Smart App Control state, and probed media encoders.</summary>
+    Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default);
+
+    /// <summary>Starts downloading an optional engine flavour (for example NVIDIA CUDA).</summary>
+    Task StartFlavourDownloadAsync(string flavourId, CancellationToken ct = default);
+
+    /// <summary>Cancels an in-progress engine flavour download.</summary>
+    Task CancelFlavourDownloadAsync(string flavourId, CancellationToken ct = default);
+
+    /// <summary>Removes an installed optional engine flavour.</summary>
+    Task RemoveFlavourAsync(string flavourId, CancellationToken ct = default);
+
     /// <summary>
     /// Streams the reply to the conversation so far (oldest turn first, last turn from the user) in pieces. Thinking text and
     /// answer text come as separate pieces; the last piece has no text and carries the timing.
@@ -241,6 +253,21 @@ public interface IModelFilePicker
 public interface IFolderOpener
 {
     void Open(string path);
+
+    /// <summary>Opens the folder that holds <paramref name="filePath"/> with that file selected.</summary>
+    void ShowFile(string filePath)
+    {
+        if (!Path.IsPathFullyQualified(filePath) || filePath.StartsWith(@"\\", StringComparison.Ordinal))
+        {
+            throw new IOException("Only a file on a local drive can be selected.");
+        }
+
+        var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+        // Explorer parses its own command line: /select,"path". ArgumentList would escape the inner quotes, so the
+        // line is written as is (a Windows path cannot contain a quote).
+        var start = new System.Diagnostics.ProcessStartInfo(explorer, $"/select,\"{filePath}\"") { UseShellExecute = false };
+        System.Diagnostics.Process.Start(start)?.Dispose();
+    }
 }
 
 /// <summary>Starts the host process when the control pipe is absent.</summary>
@@ -305,4 +332,13 @@ public interface IAppState
     /// <summary>Send scrubbed crash reports. On unless the person turned it off.</summary>
     bool SendCrashReports { get; }
     void SaveSendCrashReports(bool on);
+
+    /// <summary>Saved Fast / Balanced / Best profile tier per capability (chat, coding, vision, search).</summary>
+    IReadOnlyDictionary<string, ModelProfileTier> ModelProfiles => new Dictionary<string, ModelProfileTier>(StringComparer.Ordinal);
+
+    /// <summary>Persists a task-aware model profile choice and raises <see cref="ModelProfilesChanged"/>.</summary>
+    void SaveModelProfile(string capability, ModelProfileTier tier) { }
+
+    /// <summary>Raised when a capability's task profile tier changes.</summary>
+    event Action? ModelProfilesChanged { add { } remove { } }
 }

@@ -13,6 +13,8 @@ using Portal.AiHost.Core.Planning;
 using Portal.AiHost.Core.Runtime;
 using Portal.AiHost.Core.Scheduling;
 using Portal.AiHost.Core.Settings;
+using Portal.AiHost.Engine.Flavours;
+using Portal.AiHost.Engine.Upscale;
 using Portal.AiHost.Platform.Windows.Pipes;
 using Portal.AiHost.Server;
 
@@ -104,6 +106,18 @@ public sealed class HostShellOptions
 
     /// <summary>ffmpeg tools (MP4 output, last picture, joins); null or not installed leaves those features off.</summary>
     public IMediaTools? MediaTools { get; init; }
+
+    /// <summary>The upscale helper client (portal-upscale.exe); null leaves upscales answering engine_missing.</summary>
+    public IUpscaleHelper? Upscaler { get; init; }
+
+    /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
+    public string? UpscaleModelFolder { get; init; }
+
+    /// <summary>Overrides whether the Best quality upscale add-on is installed; null checks engines\upscale-best.</summary>
+    public Func<bool>? UpscaleBestInstalled { get; init; }
+
+    /// <summary>Overrides the estimated output megapixels per second for (tier, gpu); null uses the default baseline.</summary>
+    public Func<string, bool, double>? UpscaleRate { get; init; }
 }
 
 /// <summary>Test hooks for the LAN listener.</summary>
@@ -151,6 +165,7 @@ public sealed class HostShell : IAsyncDisposable
     private readonly NotificationCenter _notifyCenter;
     private readonly NotificationEvents _notify;
     private readonly CancellationTokenSource _notifyStop = new();
+    private Portal.AiHost.Core.Remote.IBusyDetector? _gpuBusy;
 
     private HostShell(HostShellOptions options)
     {
@@ -274,7 +289,11 @@ public sealed class HostShell : IAsyncDisposable
         var handler = new ControlHandler(shell);
         // Hold the name now (single instance) but answer only once everything is up: a window that connects
         // during startup waits, and its show or quit is handled after startup instead of hitting a half-built host.
-        var pipe = ControlPipeServer.TryStart(options.Paths.PipeName, handler.HandleAsync, acceptNow: false);
+        // Production enforces strict MSIX package / sibling exe verification; isolated test-root hosts still verify SameUser.
+        Func<int, bool>? pipePolicy = options.Paths.TestMode
+            ? CreateTestModePipePolicy()
+            : null;
+        var pipe = ControlPipeServer.TryStart(options.Paths.PipeName, handler.HandleAsync, acceptNow: false, allowClientPid: pipePolicy);
         if (pipe is null)
         {
             return null;
@@ -293,6 +312,12 @@ public sealed class HostShell : IAsyncDisposable
 
         pipe.Begin();
         return shell;
+    }
+
+    private static Func<int, bool> CreateTestModePipePolicy()
+    {
+        var resolver = new Portal.AiHost.Platform.Windows.Identity.WindowsCallerIdentityResolver();
+        return pid => pid > 0 && resolver.Describe(pid).SameUser;
     }
 
     private async Task StartCoreAsync(CancellationToken ct)
@@ -344,7 +369,8 @@ public sealed class HostShell : IAsyncDisposable
             },
         };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
-        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry });
+        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry, BatchGate = EvaluateBatchSchedule });
+        _settings.Changed += OnSettingsChanged;
         Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
         if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
         {
@@ -436,7 +462,7 @@ public sealed class HostShell : IAsyncDisposable
             UseDefaultRelay = !_o.Paths.TestMode,
             RelayInitialDelay = _o.RemoteTest?.RelayInitialDelay,
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
-            BusyDetector = _o.Paths.TestMode ? null : new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line))),
+            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)))),
         });
         Remote.Changed += () => _ = PushRemoteChangedAsync();
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
@@ -1126,6 +1152,12 @@ public sealed class HostShell : IAsyncDisposable
             uploads = null; // No uploads folder: the routes stay unmapped and capabilities do not list them.
         }
 
+        var upscaleModelFolder = _o.UpscaleModelFolder
+            ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));
+        var bestInstall = new BestTierInstall(Path.Combine(FlavourStore.DefaultRoot(root), "upscale-best"));
+        Func<bool> upscaleBestInstalled = _o.UpscaleBestInstalled
+            ?? (() => bestInstall.Check(out _).Status == UpscaleEngineStatus.Ready);
+
         var service = new GenerationService(new GenerationServiceOptions
         {
             Uploads = uploads,
@@ -1135,6 +1167,10 @@ public sealed class HostShell : IAsyncDisposable
             Models = new ShellGenerationModels(this, id => _notes?.DamagedReason(id)),
             Output = output,
             Media = _o.MediaTools,
+            Upscaler = _o.Upscaler,
+            UpscaleModelFolder = upscaleModelFolder,
+            UpscaleBestInstalled = upscaleBestInstalled,
+            UpscaleRate = _o.UpscaleRate ?? DefaultUpscaleRate,
             SpeechAudio = (appId, jobId) => _voice?.Jobs.ReadResult(appId, jobId),
             VideoUpscaler = _o.MediaTools is Portal.AiHost.Engine.FfmpegRunner ffmpeg
                 ? new VideoUpscaleRunner(ffmpeg, Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"), () => _store,
@@ -1146,6 +1182,16 @@ public sealed class HostShell : IAsyncDisposable
         service.MapRoutes(Runtime.Pipeline);
         return service;
     }
+
+    internal static double DefaultUpscaleRate(string tier, bool gpu) => (tier, gpu) switch
+    {
+        ("fast", true) => 8,
+        ("balanced", true) => 2,
+        ("best", true) => 0.5,
+        ("fast", false) => 1,
+        ("balanced", false) => 0.25,
+        _ => 0.05,
+    };
 
     private sealed class MissingGenerationEngine : IGenerationEngine
     {
@@ -1211,6 +1257,7 @@ public sealed class HostShell : IAsyncDisposable
             while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
             {
                 _notifyCenter.Pump();
+                _scheduler?.NotifyScheduleChanged();
                 tick++;
                 if (tick % 40 != 4 || !NotificationCenter.IsEnabled(_settings.Current, NotificationKinds.Problems))
                 {
@@ -1291,5 +1338,52 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    public async ValueTask DisposeAsync() => await QuitAsync().ConfigureAwait(false);
+    private void OnSettingsChanged(object? sender, HostSettings settings) =>
+        _scheduler?.NotifyScheduleChanged();
+
+    private BatchScheduleDecision EvaluateBatchSchedule()
+    {
+        var current = _settings.Current;
+        var startHour = Math.Clamp(current.BatchOvernightStartHour, 0, 23);
+        var endHour = Math.Clamp(current.BatchOvernightEndHour, 0, 23);
+        var policy = new BatchScheduleSettings(
+            PauseOnBattery: current.BatchPauseOnBattery,
+            PauseDuringHighGpuLoad: current.BatchPauseWhenGpuBusy,
+            OvernightOnly: current.BatchOvernightOnly,
+            OvernightStart: new TimeOnly(startHour, 0),
+            OvernightEnd: new TimeOnly(endHour, 0));
+
+        bool onBattery = false;
+        try
+        {
+            onBattery = _o.EaseOffSensors?.IsOnBattery() ?? (_o.Hardware?.IsOnBattery == true);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+
+        bool gpuBusy = false;
+        try
+        {
+            gpuBusy = _gpuBusy?.IsBusy() == true
+                || _o.EaseOffSensors?.IsGpuBusy() == true
+                || _o.EaseOffSensors?.IsFullscreen() == true;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+
+        var nowLocal = TimeOnly.FromDateTime(DateTime.Now);
+        return BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_settings is not null)
+        {
+            _settings.Changed -= OnSettingsChanged;
+        }
+
+        await QuitAsync().ConfigureAwait(false);
+    }
 }

@@ -21,10 +21,13 @@ internal sealed class StubAdapter : IEngineAdapter
     public IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint ep)
     {
         var n = Interlocked.Increment(ref _launches);
-        var args = new List<string> { "--host", "127.0.0.1", "--port", ep.Port.ToString(), "--api-key", ep.ApiKey };
+        var args = new List<string> { "--host", "127.0.0.1", "--port", ep.Port.ToString() };
         args.AddRange(Extra(n));
         return args;
     }
+
+    public IReadOnlyDictionary<string, string>? BuildEnvironment(EngineLaunchSpec spec, EngineEndpoint ep) =>
+        LlamaServerArgs.BuildEnvironment(ep);
 }
 
 internal static class Stub

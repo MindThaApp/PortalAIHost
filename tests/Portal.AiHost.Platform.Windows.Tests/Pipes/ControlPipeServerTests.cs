@@ -178,4 +178,78 @@ public sealed class ControlPipeServerTests
         Assert.Equal(PipeHolder.CurrentUser, await ControlPipeServer.ProbeHolderAsync(name, TimeSpan.FromSeconds(3)));
         Assert.Equal(PipeHolder.None, await ControlPipeServer.ProbeHolderAsync(NewName(), TimeSpan.FromMilliseconds(200)));
     }
+
+    [Fact]
+    public async Task Rejected_client_pid_is_disconnected_without_dispatching_commands()
+    {
+        var name = NewName();
+        var handlerCalls = 0;
+        var seenPid = 0;
+        await using var server = ControlPipeServer.TryStart(name, (r, _) =>
+        {
+            Interlocked.Increment(ref handlerCalls);
+            return Task.FromResult(ControlPipe.Ok(r.Id));
+        }, allowClientPid: pid =>
+        {
+            Volatile.Write(ref seenPid, pid);
+            return false;
+        })!;
+
+        await using var pipe = await ConnectAsync(name);
+        Assert.Null(await AskAsync(pipe, "blocked"));
+        Assert.Equal(0, Volatile.Read(ref handlerCalls));
+        Assert.Equal(Environment.ProcessId, Volatile.Read(ref seenPid));
+        Assert.Equal(1, server.RejectedConnectionCount);
+    }
+
+    [Fact]
+    public void Client_policy_enforces_package_family_for_packaged_host()
+    {
+        var server = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            100, "MindtheApp.PortalAIHost_24e29cj9741rt", @"C:\Program Files\WindowsApps\Host\PortalAIHost.Service.exe",
+            Verified: true, SameUser: true, PortalApp: true);
+
+        var samePackage = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            200, "MindtheApp.PortalAIHost_24e29cj9741rt", @"C:\Program Files\WindowsApps\Host\PortalAIHost.App.exe",
+            Verified: true, SameUser: true, PortalApp: true);
+        var otherPackage = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            201, "Other.App_1234567890abc", @"C:\Program Files\WindowsApps\Other\Other.exe",
+            Verified: true, SameUser: true);
+        var unpackagedSameUser = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            202, null, @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",
+            Verified: false, SameUser: true);
+        var otherUserSamePackage = samePackage with { ProcessId = 203, SameUser = false };
+
+        Assert.True(ControlPipeClientPolicy.IsAllowed(server, samePackage));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, otherPackage));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, unpackagedSameUser));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, otherUserSamePackage));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, null));
+    }
+
+    [Fact]
+    public void Client_policy_enforces_sibling_exe_paths_for_unpackaged_host()
+    {
+        var server = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            100, null, @"C:\App\Service\PortalAIHost.Service.exe", Verified: false, SameUser: true);
+
+        var siblingParentApp = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            200, null, @"C:\App\PortalAIHost.App.exe", Verified: false, SameUser: true);
+        var siblingSameDirApp = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            201, null, @"C:\App\Service\PortalAIHost.exe", Verified: false, SameUser: true);
+        var secondServiceInstance = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            202, null, @"C:\App\Service\PortalAIHost.Service.exe", Verified: false, SameUser: true);
+        var spoofedNameOutsideDir = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            203, null, @"C:\Temp\PortalAIHost.App.exe", Verified: false, SameUser: true);
+        var arbitrarySameUserExe = new Portal.AiHost.Core.Abstractions.CallerIdentity(
+            204, null, @"C:\Windows\System32\cmd.exe", Verified: false, SameUser: true);
+        var otherUser = siblingParentApp with { ProcessId = 205, SameUser = false };
+
+        Assert.True(ControlPipeClientPolicy.IsAllowed(server, siblingParentApp));
+        Assert.True(ControlPipeClientPolicy.IsAllowed(server, siblingSameDirApp));
+        Assert.True(ControlPipeClientPolicy.IsAllowed(server, secondServiceInstance));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, spoofedNameOutsideDir));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, arbitrarySameUserExe));
+        Assert.False(ControlPipeClientPolicy.IsAllowed(server, otherUser));
+    }
 }

@@ -2,11 +2,129 @@ using System.Collections.Concurrent;
 using System.IO.Pipes;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Platform.Windows.Identity;
 
 namespace Portal.AiHost.Platform.Windows.Pipes;
 
 /// <summary>Handles one control request and returns the answer envelope (same Id).</summary>
 public delegate Task<ControlEnvelope> ControlRequestHandler(ControlEnvelope request, CancellationToken ct);
+
+/// <summary>
+/// Decides whether a same-user process connecting to the admin control pipe is part of Portal AI Host.
+/// Packaged builds accept only processes in the same MSIX package family; unpackaged builds accept only the
+/// expected sibling PortalAIHost executables beside the host (or the host's own process id).
+/// </summary>
+public static class ControlPipeClientPolicy
+{
+    private static readonly string[] SiblingExeNames =
+    [
+        "PortalAIHost.exe",
+        "PortalAIHost.App.exe",
+        "PortalAIHost.Service.exe",
+    ];
+
+    /// <summary>
+    /// Returns true only when <paramref name="client"/> is allowed to speak admin IPC with <paramref name="server"/>.
+    /// Fails closed when identity or user verification is missing.
+    /// </summary>
+    public static bool IsAllowed(CallerIdentity server, CallerIdentity? client, IReadOnlyCollection<string>? allowedExePaths = null)
+    {
+        ArgumentNullException.ThrowIfNull(server);
+        if (client is null || !client.SameUser)
+        {
+            return false;
+        }
+
+        // Same process (e.g. in-process tests or self-probe): already inside the host boundary.
+        if (server.ProcessId > 0 && client.ProcessId == server.ProcessId)
+        {
+            return true;
+        }
+
+        // Packaged MSIX host: only processes inside the exact same signed package family may connect.
+        if (server.Verified && !string.IsNullOrEmpty(server.PackageFamilyName))
+        {
+            return client.Verified
+                && !string.IsNullOrEmpty(client.PackageFamilyName)
+                && string.Equals(client.PackageFamilyName, server.PackageFamilyName, StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Unpackaged host: require the client's full executable path to match an allowed sibling executable.
+        if (string.IsNullOrWhiteSpace(client.ExePath))
+        {
+            return false;
+        }
+
+        string clientFull;
+        try
+        {
+            clientFull = Path.GetFullPath(client.ExePath);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+
+        var allowed = allowedExePaths ?? DefaultAllowedExePaths(server.ExePath);
+        foreach (var candidate in allowed)
+        {
+            if (string.IsNullOrWhiteSpace(candidate))
+            {
+                continue;
+            }
+
+            try
+            {
+                if (string.Equals(Path.GetFullPath(candidate), clientFull, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Sibling PortalAIHost executable paths relative to the running host executable.</summary>
+    public static IReadOnlyList<string> DefaultAllowedExePaths(string? serverExePath)
+    {
+        var paths = new List<string>();
+        var baseDir = !string.IsNullOrWhiteSpace(serverExePath)
+            ? Path.GetDirectoryName(Path.GetFullPath(serverExePath))
+            : AppContext.BaseDirectory;
+        if (!string.IsNullOrWhiteSpace(serverExePath))
+        {
+            paths.Add(Path.GetFullPath(serverExePath));
+        }
+
+        if (string.IsNullOrWhiteSpace(baseDir))
+        {
+            return paths;
+        }
+
+        var dirs = new List<string> { baseDir };
+        var parent = Directory.GetParent(baseDir)?.FullName;
+        if (!string.IsNullOrWhiteSpace(parent))
+        {
+            dirs.Add(parent);
+        }
+
+        dirs.Add(Path.Combine(baseDir, "Service"));
+        foreach (var dir in dirs)
+        {
+            foreach (var name in SiblingExeNames)
+            {
+                paths.Add(Path.GetFullPath(Path.Combine(dir, name)));
+            }
+        }
+
+        return paths;
+    }
+}
 
 /// <summary>Who holds a pipe name that this host could not create.</summary>
 public enum PipeHolder
@@ -37,22 +155,28 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
     private readonly string _name;
     private readonly ControlRequestHandler _handler;
+    private readonly Func<int, bool> _allowClientPid;
     private readonly CancellationTokenSource _stop = new();
     private readonly ConcurrentDictionary<Connection, byte> _connections = new();
     private readonly NamedPipeServerStream _first;
     private Task _accept = Task.CompletedTask;
     private int _begun;
+    private long _rejectedConnections;
 
-    private ControlPipeServer(string name, ControlRequestHandler handler, NamedPipeServerStream first)
+    private ControlPipeServer(string name, ControlRequestHandler handler, NamedPipeServerStream first, Func<int, bool> allowClientPid)
     {
         _name = name;
         _handler = handler;
         _first = first;
+        _allowClientPid = allowClientPid;
     }
 
     public string PipeName => _name;
 
     public int ConnectionCount => _connections.Count;
+
+    /// <summary>Number of connections refused because the caller failed process identity verification.</summary>
+    public long RejectedConnectionCount => Volatile.Read(ref _rejectedConnections);
 
     /// <summary>A write (answer or push) that takes longer than this drops the connection.</summary>
     public TimeSpan WriteTimeout { get; set; } = TimeSpan.FromSeconds(5);
@@ -61,8 +185,11 @@ public sealed class ControlPipeServer : IAsyncDisposable
     /// Creates the first pipe instance, or returns null when another process already owns the name. With
     /// <paramref name="acceptNow"/> false the name is held but nothing is answered until <see cref="Begin"/>:
     /// clients that connect meanwhile wait, and their requests are read once the host is ready.
+    /// Every accepted connection is checked via <c>GetNamedPipeClientProcessId</c> against
+    /// <paramref name="allowClientPid"/> (default: same MSIX package family or sibling PortalAIHost executable).
     /// </summary>
-    public static ControlPipeServer? TryStart(string pipeName, ControlRequestHandler handler, bool acceptNow = true)
+    public static ControlPipeServer? TryStart(string pipeName, ControlRequestHandler handler, bool acceptNow = true,
+        Func<int, bool>? allowClientPid = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(pipeName);
         ArgumentNullException.ThrowIfNull(handler);
@@ -76,13 +203,72 @@ public sealed class ControlPipeServer : IAsyncDisposable
             return null;
         }
 
-        var server = new ControlPipeServer(pipeName, handler, first);
+        var policy = allowClientPid ?? CreateDefaultClientCheck();
+        var server = new ControlPipeServer(pipeName, handler, first, policy);
         if (acceptNow)
         {
             server.Begin();
         }
 
         return server;
+    }
+
+    private static Func<int, bool> CreateDefaultClientCheck()
+    {
+        var resolver = new WindowsCallerIdentityResolver();
+        var self = resolver.Describe(Environment.ProcessId);
+        var allowedExes = ControlPipeClientPolicy.DefaultAllowedExePaths(self.ExePath);
+        return pid =>
+        {
+            if (pid <= 0)
+            {
+                return false;
+            }
+
+            try
+            {
+                var caller = resolver.Describe(pid);
+                return ControlPipeClientPolicy.IsAllowed(self, caller, allowedExes);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                return false; // Fail closed on any lookup failure.
+            }
+        };
+    }
+
+    private static bool TryGetClientProcessId(NamedPipeServerStream pipe, out int pid)
+    {
+        pid = 0;
+        var handle = pipe.SafePipeHandle;
+        if (handle.IsInvalid || handle.IsClosed)
+        {
+            return false;
+        }
+
+        var added = false;
+        try
+        {
+            handle.DangerousAddRef(ref added);
+            if (!IdentityNative.GetNamedPipeClientProcessId(handle.DangerousGetHandle(), out var rawPid) || rawPid == 0)
+            {
+                return false;
+            }
+
+            pid = unchecked((int)rawPid);
+            return pid > 0;
+        }
+        catch (ObjectDisposedException)
+        {
+            return false;
+        }
+        finally
+        {
+            if (added)
+            {
+                handle.DangerousRelease();
+            }
+        }
     }
 
     /// <summary>Starts answering; safe to call more than once.</summary>
@@ -191,6 +377,13 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
                 var connected = listening;
                 listening = next;
+                if (!TryGetClientProcessId(connected, out var clientPid) || !_allowClientPid(clientPid))
+                {
+                    Interlocked.Increment(ref _rejectedConnections);
+                    await connected.DisposeAsync().ConfigureAwait(false);
+                    continue;
+                }
+
                 if (_connections.Count >= MaxConnections)
                 {
                     await connected.DisposeAsync().ConfigureAwait(false);

@@ -69,6 +69,14 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private bool _easeOffAppBusy = true;
     // gpu_busy has no reliable reading yet, so the page does not offer it; the saved flag is kept as it is.
     private bool _easeOffGpuBusy;
+    [ObservableProperty] private bool _batchPauseOnBattery = true;
+    [ObservableProperty] private bool _batchPauseWhenGpuBusy = true;
+    [ObservableProperty] private bool _batchOvernightOnly;
+    [ObservableProperty] private int _batchOvernightStartHour = 22;
+    [ObservableProperty] private int _batchOvernightEndHour = 7;
+
+    public IReadOnlyList<string> BatchHourChoices { get; } =
+        Enumerable.Range(0, 24).Select(h => $"{h:D2}:00").ToArray();
     [ObservableProperty] private string _fitText = "";
     [ObservableProperty] private bool _hasFit;
     [ObservableProperty] private string _performanceMessage = "";
@@ -216,6 +224,17 @@ public sealed partial class SettingsViewModel
     partial void OnEaseOffFullscreenChanged(bool value) => PerformanceEdited(toCustom: false);
     partial void OnEaseOffBatteryChanged(bool value) => PerformanceEdited(toCustom: false);
     partial void OnEaseOffAppBusyChanged(bool value) => PerformanceEdited(toCustom: false);
+    partial void OnBatchPauseOnBatteryChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
+    partial void OnBatchPauseWhenGpuBusyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
+    partial void OnBatchOvernightOnlyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
+    partial void OnBatchOvernightStartHourChanged(int value)
+    {
+        if (!_loading && value >= 0) PerformanceEdited(toCustom: false);
+    }
+    partial void OnBatchOvernightEndHourChanged(int value)
+    {
+        if (!_loading && value >= 0) PerformanceEdited(toCustom: false);
+    }
     partial void OnRunOnIndexChanged(int value) => PerformanceEdited();
 
     partial void OnKeepFreeGbChanged(double value)
@@ -264,6 +283,11 @@ public sealed partial class SettingsViewModel
         s.Priority = PriorityIndex == 1 ? PerformancePriorities.Normal : PerformancePriorities.Low;
         s.CpuCeilingPercent = (int)Math.Clamp(Math.Round(CeilingValue / 5) * 5, 20, 100);
         s.EaseOff = EaseOffFlagsOnScreen();
+        s.BatchPauseOnBattery = BatchPauseOnBattery;
+        s.BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy;
+        s.BatchOvernightOnly = BatchOvernightOnly;
+        s.BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23);
+        s.BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23);
     }
 
     private List<string> EaseOffFlagsOnScreen()
@@ -348,6 +372,11 @@ public sealed partial class SettingsViewModel
         defaults.MaxMemoryPercent = 80;
         defaults.CpuCeilingPercent = 100;
         defaults.EaseOff = [.. EaseOffReasons.Defaults];
+        defaults.BatchPauseOnBattery = true;
+        defaults.BatchPauseWhenGpuBusy = true;
+        defaults.BatchOvernightOnly = false;
+        defaults.BatchOvernightStartHour = 22;
+        defaults.BatchOvernightEndHour = 7;
         try
         {
             var saved = await _shell.Host.SetSettingsAsync(defaults).ConfigureAwait(false);
@@ -355,6 +384,13 @@ public sealed partial class SettingsViewModel
             _ui.Post(() =>
             {
                 _current = defaults;
+                _loading = true;
+                BatchPauseOnBattery = true;
+                BatchPauseWhenGpuBusy = true;
+                BatchOvernightOnly = false;
+                BatchOvernightStartHour = 22;
+                BatchOvernightEndHour = 7;
+                _loading = false;
                 ShowPerformance(view);
                 SayPerformance(ResultText(saved, view), MessageSuccess);
             });

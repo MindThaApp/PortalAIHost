@@ -73,6 +73,21 @@ public static class ControlTypes
 
     /// <summary>Answers <see cref="HealthReport"/>: the health checks. Read-only.</summary>
     public const string GetHealth = "health.get";
+
+    /// <summary>Answers <see cref="HardwareView"/>: detected GPUs, downloadable engine flavours, SAC state and probed encoders.</summary>
+    public const string GetHardware = "hardware.get";
+
+    /// <summary>Re-probes hardware and encoders, then answers <see cref="HardwareView"/>.</summary>
+    public const string ReprobeHardware = "hardware.reprobe";
+
+    /// <summary>Starts downloading an optional engine flavour. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string DownloadFlavour = "flavours.download";
+
+    /// <summary>Cancels an in-progress engine flavour download. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string CancelFlavourDownload = "flavours.cancel";
+
+    /// <summary>Removes an installed optional engine flavour. Payload <see cref="FlavourCommand"/>.</summary>
+    public const string RemoveFlavour = "flavours.remove";
     public const string SetSettings = "settings.set";
     public const string TryItChat = "tryit.chat";
     public const string TryItCancel = "tryit.cancel";
@@ -350,6 +365,10 @@ public sealed class CatalogueModelSummary
     /// it can only be removed (send this folder with models.remove), not used or downloaded.
     /// </summary>
     public string? StoreFolder { get; init; }
+
+    /// <summary>Full path of the model's main file on this PC, for "Show in folder"; null when nothing is on disk.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? FilePath { get; init; }
 
     /// <summary>When the model was last loaded by the host (UTC), or null when never or not tracked.</summary>
     public DateTimeOffset? LastUsedAt { get; init; }
@@ -702,6 +721,21 @@ public sealed class HostSettings
     /// <summary>When the host eases off: any of fullscreen, gpu_busy, battery, app_busy.</summary>
     public List<string> EaseOff { get; set; } = [.. EaseOffReasons.Defaults];
 
+    /// <summary>Pause background batch jobs while the PC runs on battery power.</summary>
+    public bool BatchPauseOnBattery { get; set; } = true;
+
+    /// <summary>Pause background batch jobs while a game or heavy GPU workload is active.</summary>
+    public bool BatchPauseWhenGpuBusy { get; set; } = true;
+
+    /// <summary>Run background batch jobs only inside the overnight quiet window.</summary>
+    public bool BatchOvernightOnly { get; set; }
+
+    /// <summary>Local hour (0-23) when the overnight batch window starts.</summary>
+    public int BatchOvernightStartHour { get; set; } = 22;
+
+    /// <summary>Local hour (0-23) when the overnight batch window ends.</summary>
+    public int BatchOvernightEndHour { get; set; } = 7;
+
     public bool PreventSleepWhileDownloading { get; set; } = true;
 
     /// <summary>Send scrubbed crash reports. On unless the user turns it off; the host follows the window's choice.</summary>
@@ -716,6 +750,9 @@ public sealed class HostSettings
 
     /// <summary>Other devices on the home network (remote.enabled, remote.port).</summary>
     public RemoteSettings Remote { get; set; } = new();
+
+    /// <summary>Default MP4 / video encoding settings (encoder, codec, preset, rate mode, quality/bitrate).</summary>
+    public MediaEncodePreferences Media { get; set; } = new();
 
     /// <summary>Per model kind: keep loaded and idle timeout.</summary>
     public Dictionary<string, KindSettings> Kinds { get; set; } = new();

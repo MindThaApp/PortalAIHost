@@ -1246,6 +1246,116 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     private void SetDownload(string id, string state, long done, long total) => _downloads[id] = Make(id, state, done, total);
 
+    /// <summary>Custom hardware view for Settings tests. Null returns a sample with an AMD RX 6600 and probed encoders.</summary>
+    public HardwareView? HardwareOverride { get; set; }
+
+    public int HardwareProbeCalls { get; private set; }
+    public List<string> FlavourDownloads { get; } = new();
+    public List<string> FlavourCancels { get; } = new();
+    public List<string> FlavourRemovals { get; } = new();
+
+    public Task<HardwareView> GetHardwareAsync(bool reprobe = false, CancellationToken ct = default)
+    {
+        Require();
+        HardwareProbeCalls++;
+        if (HardwareOverride is { } custom)
+        {
+            return Task.FromResult(custom);
+        }
+
+        return Task.FromResult(new HardwareView
+        {
+            Gpus = [new HardwareGpu { Name = "AMD Radeon RX 6600", Vendor = "amd", VramBytes = 8L << 30, Driver = "31.0.24002.92" }],
+            Backends = new Dictionary<string, string> { ["chat"] = "vulkan", ["generation"] = "vulkan", ["upscale"] = "directml" },
+            Flavours =
+            [
+                new EngineFlavourStatus
+                {
+                    Id = "llama-cuda12",
+                    DisplayName = "llama.cpp CUDA 12",
+                    Engine = "llama",
+                    SizeBytes = 210_000_000,
+                    UnpackedBytes = 480_000_000,
+                    MinDriver = "570",
+                    Licence = "MIT",
+                    Notice = "NVIDIA CUDA Runtime",
+                    Available = false,
+                    UnavailableReason = "No NVIDIA card found.",
+                },
+            ],
+            NvidiaCudaOffer = false,
+            SmartAppControlState = "off",
+            Encoders = new MediaEncoderList
+            {
+                Data =
+                [
+                    new MediaEncoder { Id = "h264_amf", Codec = EncodeValues.H264, Hardware = true, Vendor = "AMD", Modes = [EncodeValues.Quality, EncodeValues.Bitrate] },
+                    new MediaEncoder { Id = "hevc_amf", Codec = EncodeValues.Hevc, Hardware = true, Vendor = "AMD", Modes = [EncodeValues.Quality, EncodeValues.Bitrate] },
+                    new MediaEncoder { Id = "h264_mf", Codec = EncodeValues.H264, Hardware = false, Vendor = "Windows", Modes = [EncodeValues.Quality, EncodeValues.Bitrate] },
+                    new MediaEncoder { Id = "libsvtav1", Codec = EncodeValues.Av1, Hardware = false, Vendor = "software", Modes = [EncodeValues.Quality, EncodeValues.Bitrate] },
+                ],
+                Auto = new Dictionary<string, string>
+                {
+                    [EncodeValues.H264] = "h264_amf",
+                    [EncodeValues.Hevc] = "hevc_amf",
+                    [EncodeValues.Av1] = "libsvtav1",
+                },
+            },
+        });
+    }
+
+    public Task StartFlavourDownloadAsync(string flavourId, CancellationToken ct = default)
+    {
+        Require();
+        FlavourDownloads.Add(flavourId);
+        if (HardwareOverride is { } hw)
+        {
+            var f = hw.Flavours.FirstOrDefault(x => x.Id == flavourId);
+            if (f is not null)
+            {
+                f.Downloading = true;
+                f.Progress = 0.25;
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task CancelFlavourDownloadAsync(string flavourId, CancellationToken ct = default)
+    {
+        Require();
+        FlavourCancels.Add(flavourId);
+        if (HardwareOverride is { } hw)
+        {
+            var f = hw.Flavours.FirstOrDefault(x => x.Id == flavourId);
+            if (f is not null)
+            {
+                f.Downloading = false;
+                f.Progress = 0;
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveFlavourAsync(string flavourId, CancellationToken ct = default)
+    {
+        Require();
+        FlavourRemovals.Add(flavourId);
+        if (HardwareOverride is { } hw)
+        {
+            var f = hw.Flavours.FirstOrDefault(x => x.Id == flavourId);
+            if (f is not null)
+            {
+                f.Installed = false;
+                f.Downloading = false;
+                f.Progress = 0;
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
     private DownloadProgressEvent Done(string id, long total)
     {
         Install(id);

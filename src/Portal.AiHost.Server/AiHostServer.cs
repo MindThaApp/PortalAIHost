@@ -271,13 +271,19 @@ public sealed class AiHostServer : IAsyncDisposable
         string.Equals(request.Path.Value!.TrimEnd('/'), Routes.Uploads, StringComparison.Ordinal);
 
     private static readonly object CallerKey = new();
+    private static readonly CallerIdentity UnresolvedLoopbackCaller = new(0, null, null, Verified: false, SameUser: false);
 
     private CallerIdentity? ResolveCaller(HttpContext http)
     {
         var c = http.Connection;
-        if (_options.CallerResolver is null || c.RemoteIpAddress is null || c.LocalIpAddress is null)
+        if (_options.CallerResolver is null)
         {
             return null;
+        }
+
+        if (c.RemoteIpAddress is null || c.LocalIpAddress is null)
+        {
+            return UnresolvedLoopbackCaller;
         }
 
         // One lookup per TCP connection: the process at the other end cannot change while it stays open.
@@ -296,11 +302,12 @@ public sealed class AiHostServer : IAsyncDisposable
                 items[CallerKey] = caller;
             }
 
-            return caller;
+            // Fail closed on every loopback route when the resolver cannot identify a same-user process.
+            return caller ?? UnresolvedLoopbackCaller;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            return null; // Fail closed: no identity means no access request.
+            return UnresolvedLoopbackCaller;
         }
     }
 

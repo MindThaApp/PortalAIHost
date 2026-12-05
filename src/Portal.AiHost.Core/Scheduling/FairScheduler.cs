@@ -21,6 +21,9 @@ public sealed class FairSchedulerOptions
     /// <summary>The user's per-app pause and priority. Null: every app active, normal priority.</summary>
     public IAppControls? AppControls { get; init; }
 
+    /// <summary>Optional host policy gate pausing background batch jobs (e.g. battery, busy GPU, outside overnight window).</summary>
+    public Func<BatchScheduleDecision>? BatchGate { get; init; }
+
     /// <summary>A waiting request moves up one app-priority level for every period it has waited (no starvation).</summary>
     public TimeSpan AppPriorityPromotionAge { get; init; } = TimeSpan.FromSeconds(60);
 }
@@ -60,7 +63,10 @@ public sealed class FairScheduler : IScheduler, IDisposable
         }
     }
 
-    private void OnControlsChanged(object? sender, EventArgs e)
+    private void OnControlsChanged(object? sender, EventArgs e) => NotifyScheduleChanged();
+
+    /// <summary>Re-evaluates queued work after external control or batch-schedule changes.</summary>
+    public void NotifyScheduleChanged()
     {
         var notes = new Notes();
         lock (_gate)
@@ -252,14 +258,17 @@ public sealed class FairScheduler : IScheduler, IDisposable
         while (queue.Running < queue.Slots)
         {
             var free = queue.Slots - queue.Running;
+            var batchPaused = _options.BatchGate?.Invoke().ShouldPause == true;
 
-            // Interactive class: interactive entries plus batch entries old enough to be promoted.
+            // Interactive class: interactive entries plus batch entries old enough to be promoted (unless batch is paused).
             var next = queue.NextRoundRobin(
-                e => !ControlFor(e.Request.AppId).Paused && e.IsInteractiveClass(now, _options.BatchPromotionAge),
+                e => !ControlFor(e.Request.AppId).Paused &&
+                     e.IsInteractiveClass(now, _options.BatchPromotionAge) &&
+                     (!batchPaused || e.Request.Priority == RequestPriority.Interactive),
                 e => EffectiveRank(e, now));
 
             // Batch class: may not take the last free slot when there are 2 or more slots.
-            if (next is null && (queue.Slots < 2 || free >= 2))
+            if (next is null && !batchPaused && (queue.Slots < 2 || free >= 2))
             {
                 next = queue.NextRoundRobin(e => !ControlFor(e.Request.AppId).Paused, e => EffectiveRank(e, now));
             }

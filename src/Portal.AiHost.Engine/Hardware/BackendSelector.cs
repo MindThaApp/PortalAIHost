@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Portal.AiHost.Core.Abstractions;
 
 namespace Portal.AiHost.Engine.Hardware;
 
@@ -137,9 +138,9 @@ public static class BackendSelector
             return null;
         }
 
-        if (r.Marks?.IsBad(RuntimeProbe.Cuda, r.EngineTag, nvml.DriverVersion) == true)
+        if (r.Marks?.Get(RuntimeProbe.Cuda, r.EngineTag, nvml.DriverVersion) is { } cudaMark)
         {
-            why = "The CUDA engine failed to load on this driver.";
+            why = string.IsNullOrWhiteSpace(cudaMark.Reason) ? "The CUDA engine failed to load on this driver." : cudaMark.Reason;
             return null;
         }
 

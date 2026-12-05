@@ -19,9 +19,7 @@ namespace PortalAIHost.App;
 /// </summary>
 public sealed partial class TrayPopupWindow : Window
 {
-    private const int WidthDip = 400;
     private const int MarginDip = 8;
-    private const int MaxHeightDip = 560;
     private static readonly TimeSpan FocusGrace = TimeSpan.FromMilliseconds(100);
 
     private readonly Microsoft.UI.Dispatching.DispatcherQueueTimer _graceTimer;
@@ -29,18 +27,26 @@ public sealed partial class TrayPopupWindow : Window
     private readonly Windows.UI.ViewManagement.AccessibilitySettings _access = new();
     private readonly IntPtr _hwnd;
     private bool _shown;
+    private bool _closed;
 
     public TrayPopupWindow()
     {
         ViewModel = new TrayPopupViewModel(AppServices.Host, AppServices.Ui, AppServices.Strings, link: AppServices.Shell.ClientLink);
         ViewModel.OpenApp = () => { Hide(); OpenAppRequested?.Invoke(); };
         InitializeComponent();
+        AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
         Title = AppServices.Strings.Get("TrayWindowTitle");
         _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(Root);
         Root.KeyboardAccelerators.Add(Escape());
-        if (!_access.HighContrast) SystemBackdrop = new DesktopAcrylicBackdrop();
-        else Root.Background = (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"];
+        ApplyAppearance(AppOptions.WithOverrides(AppServices.Shell.State.Appearance));
+        try
+        {
+            _ui.ColorValuesChanged += OnColorValuesChanged;
+        }
+        catch (COMException)
+        {
+        }
 
         if (AppWindow.Presenter is OverlappedPresenter p)
         {
@@ -59,6 +65,46 @@ public sealed partial class TrayPopupWindow : Window
         _graceTimer.IsRepeating = false;
         _graceTimer.Tick += (_, _) => Hide();
         Activated += OnActivated;
+        Closed += OnClosed;
+    }
+
+    private void OnColorValuesChanged(Windows.UI.ViewManagement.UISettings sender, object args)
+    {
+        if (_closed) return;
+        AppServices.Ui.Post(() =>
+        {
+            if (!_closed) ApplyAppearance(AppOptions.WithOverrides(AppServices.Shell.State.Appearance));
+        });
+    }
+
+    private void OnClosed(object sender, WindowEventArgs args)
+    {
+        _closed = true;
+        _graceTimer.Stop();
+        try { _ui.ColorValuesChanged -= OnColorValuesChanged; }
+        catch (COMException) { }
+        ViewModel.Dispose();
+    }
+
+    /// <summary>Syncs requested theme, backdrop material, and High Contrast with the user's Appearance settings.</summary>
+    public void ApplyAppearance(AppearancePrefs prefs)
+    {
+        if (_closed) return;
+        Root.RequestedTheme = prefs.Theme switch
+        {
+            ThemeChoice.Light => ElementTheme.Light,
+            ThemeChoice.Dark => ElementTheme.Dark,
+            _ => ElementTheme.Default,
+        };
+        var plain = _access.HighContrast || prefs.Material == MaterialChoice.Solid;
+        SystemBackdrop = plain
+            ? null
+            : prefs.Material == MaterialChoice.Mica
+                ? new MicaBackdrop()
+                : new DesktopAcrylicBackdrop();
+        Root.Background = plain
+            ? (Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"]
+            : null;
     }
 
     public TrayPopupViewModel ViewModel { get; }
@@ -89,15 +135,18 @@ public sealed partial class TrayPopupWindow : Window
     /// <summary>Shows the pop-up next to the icon at (x, y) in screen pixels, on that monitor.</summary>
     public void ShowAt(int x, int y)
     {
+        if (_closed) return;
         _graceTimer.Stop();
+        ApplyAppearance(AppOptions.WithOverrides(AppServices.Shell.State.Appearance));
         DebugLog.Write("ShowAt begin");
         var display = DisplayArea.GetFromPoint(new PointInt32(x, y), DisplayAreaFallback.Nearest);
-        var scale = Math.Max(1.0, GetDpiForWindow(_hwnd) / 96.0);
-        var width = (int)Math.Round(WidthDip * scale);
-        Root.Measure(new Windows.Foundation.Size(WidthDip, double.PositiveInfinity));
-        var height = (int)Math.Round(Math.Min(MaxHeightDip, Math.Max(160, Root.DesiredSize.Height)) * scale);
-        var (px, py) = TrayPlacement.Place((x, y), ToBox(display.OuterBounds), ToBox(display.WorkArea), width, height,
-            (int)Math.Round(MarginDip * scale));
+        var scale = TargetDpiScale(x, y);
+        var work = ToBox(display.WorkArea);
+        Root.Measure(new Windows.Foundation.Size(TrayPlacement.DefaultWidthDip, double.PositiveInfinity));
+        var (width, height, margin) = TrayPlacement.ComputeSize(
+            Root.DesiredSize.Height, scale, work, TrayPlacement.DefaultWidthDip,
+            TrayPlacement.DefaultMinHeightDip, TrayPlacement.DefaultMaxHeightDip, MarginDip);
+        var (px, py) = TrayPlacement.Place((x, y), ToBox(display.OuterBounds), work, width, height, margin);
         DebugLog.Write("measured");
         AppWindow.MoveAndResize(new RectInt32(px, py, width, height));
         DebugLog.Write("moved");
@@ -113,6 +162,17 @@ public sealed partial class TrayPopupWindow : Window
         PlayOpen();
         DebugLog.Write("opened");
         PopupTiming.Shown();
+    }
+
+    private double TargetDpiScale(int x, int y)
+    {
+        var mon = MonitorFromPoint(new NativePoint { X = x, Y = y }, MonitorDefaultToNearest);
+        if (mon != IntPtr.Zero && GetDpiForMonitor(mon, MdtEffectiveDpi, out var dpiX, out _) == 0 && dpiX >= 96)
+        {
+            return dpiX / 96.0;
+        }
+
+        return Math.Max(1.0, GetDpiForWindow(_hwnd) / 96.0);
     }
 
     /// <summary>Hides the pop-up and stops reading the host.</summary>
@@ -167,11 +227,27 @@ public sealed partial class TrayPopupWindow : Window
 
     private static Box ToBox(RectInt32 r) => new(r.X, r.Y, r.Width, r.Height);
 
+    private const uint MonitorDefaultToNearest = 2;
+    private const int MdtEffectiveDpi = 0;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint
+    {
+        public int X;
+        public int Y;
+    }
+
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
     [DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hwnd);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromPoint(NativePoint pt, uint dwFlags);
+
+    [DllImport("shcore.dll")]
+    private static extern int GetDpiForMonitor(IntPtr hmonitor, int dpiType, out uint dpiX, out uint dpiY);
 }
 
 /// <summary>
