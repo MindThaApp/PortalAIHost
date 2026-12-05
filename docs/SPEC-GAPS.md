@@ -1,8 +1,24 @@
 # Spec gaps: specs against main
 
-Status as of main `b1a7ff9` (version 1.0.3). Open branch: `feat/localization` (French, Arabic, German strings).
-In flight elsewhere: upscale jobs (build plan step 13). Status words: built, partly, missing, held (waits on the
-owner or on hardware). Sizes: S (under an hour), M (a day or two), L (a week or more).
+Status as of main `2b4a7d6` (version 1.0.7.0). The tables below were written at 1.0.3; where the 1.0.7.0 column
+differs, the 1.0.7.0 column wins. Status words: built, partly, missing, held (waits on the owner or on hardware).
+
+## Re-checked at 1.0.7.0
+
+| Row | At 1.0.3 | At 1.0.7.0 (checked in the source) |
+|---|---|---|
+| 11a Upscaler wired into the app | partly | Host routes, image and video upscale jobs and the client methods exist (`AiHostClient.Upscale.cs`, `GenerationService.Upscale*.cs`); `docs/api-v1.md` documents both. Whether the window offers an upscale UI still needs an on-screen check |
+| 15 Scheduling | missing | `BatchSchedulePolicy` (battery, GPU load, overnight window) is wired into the scheduler and Settings; the GPU slot versus processor lane split is only partly there; the gaming pause for video upscale is not confirmed |
+| 16 Benchmark and learned rates | partly | still open; the script has not run against a real model |
+| 17 Client methods and docs | partly | built for image and video |
+| Video director API | built | start and end frames, extend, join and reference pictures are in main and in `api-v1.md` |
+| Release text | partly (overclaims) | the corrected What's new shipped in 1.0.7.0 |
+| UI strings | partly | 20 languages ship in 1.0.7.0; `lang-runtime` (language picker with flags) is not merged |
+| Window and accessibility | open in the design guide | high contrast, reduced motion and `UISettings` are handled; About, What's new and the tray pop-up exist |
+
+Still open and owner-gated: sd.cpp in the Store package (licence review), signing `catalogue-upscale.json`, deploying the
+relay and turning admission on, the Pocket TTS pin, the NVIDIA test pass. Still open and buildable: learned rates and
+the benchmark, Wan 2.2 offload and estimates, the engine presets UI, and merging `lang-runtime`.
 
 ## Hardware backends and upscaling (hardware-backends-and-upscaling.md, section 9)
 
