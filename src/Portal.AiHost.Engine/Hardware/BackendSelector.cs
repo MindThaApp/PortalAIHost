@@ -140,7 +140,9 @@ public static class BackendSelector
 
         if (r.Marks?.Get(RuntimeProbe.Cuda, r.EngineTag, nvml.DriverVersion) is { } cudaMark)
         {
-            why = string.IsNullOrWhiteSpace(cudaMark.Reason) ? "The CUDA engine failed to load on this driver." : cudaMark.Reason;
+            why = string.Equals(cudaMark.Reason, SmartAppControlPolicy.ShortBlockedReason, StringComparison.Ordinal)
+                ? cudaMark.Reason
+                : "The CUDA engine failed to load on this driver.";
             return null;
         }
 

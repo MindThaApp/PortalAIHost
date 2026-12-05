@@ -5,6 +5,7 @@ using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Engine.Flavours;
 using Portal.AiHost.Engine.Hardware;
 using Portal.AiHost.Platform.Windows.Pipes;
+using SmartAppControlState = Portal.AiHost.Engine.Hardware.SmartAppControlState;
 
 namespace PortalAIHost.Service;
 

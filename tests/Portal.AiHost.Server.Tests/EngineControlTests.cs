@@ -10,6 +10,7 @@ using Portal.AiHost.Engine.Hardware;
 using Portal.AiHost.FakeEngine;
 using Portal.AiHost.Platform.Windows.Pipes;
 using PortalAIHost.Service;
+using SmartAppControlState = Portal.AiHost.Engine.Hardware.SmartAppControlState;
 
 namespace Portal.AiHost.Server.Tests;
 
