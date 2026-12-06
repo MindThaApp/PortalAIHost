@@ -594,6 +594,21 @@ your app to use them (per app, off by default), `GET /v1/models` lists their mod
 - Requests that need `tools`, `json_schema` output, pictures or embeddings are refused with `feature_not_supported`
   (400) unless the app reports that feature for the model (see `chat.external_models[].features` in
   `GET /host/capabilities`).
+- Each external model in `GET /v1/models` and in `chat.external_models` has `serves_from`: `this_pc` (a local app runs
+  it) or `gateway` (a gateway app such as Open WebUI, which may pass the request on to an online service). A request
+  with `X-Portal-Local-Only: 1` for a gateway model is refused with `409 remote_route_refused`. The host's own models
+  have no per-model `serves_from`. This is not the `serves_from` field of `GET /host/status`, which says where chat
+  requests are answered (`this_pc`, `paired_pc`, `unknown`).
+
+### `GET /host/backends`
+Read-only list of the apps the user connected under "Works with":
+`{ "enabled": true, "backends": [ { "id", "name", "profile", "port", "enabled", "status", "model_count", "gateway" } ] }`.
+`port` is the loopback port; there is no other address and never a key. An app the user has not allowed to use other
+apps' models gets `enabled` as set and an empty list. Adding or removing an app is not possible over HTTP: the user does
+it in the Host.
+
+`GET /host/status` has a `works_with` block with counts only: `{ "enabled", "configured", "enabled_backends",
+"running", "gateway_present" }`.
 
 ### `POST /host/warmup`
 Body `{ "kind": "chat" }` (or `"embedding"`). It starts loading in the background and returns `202` with

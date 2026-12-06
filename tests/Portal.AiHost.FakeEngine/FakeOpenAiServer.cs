@@ -286,9 +286,11 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
                 await WriteAsync(stream, 200, "application/json", """{"version":"v5.2.0"}""");
                 return;
             case ("GET", "/v1/models"):
+            case ("GET", "/api/models"):
                 await WriteAsync(stream, 200, "application/json", ModelList());
                 return;
             case ("POST", "/v1/chat/completions"):
+            case ("POST", "/api/chat/completions"):
                 await ChatAsync(stream, request);
                 return;
             case ("POST", "/v1/embeddings"):

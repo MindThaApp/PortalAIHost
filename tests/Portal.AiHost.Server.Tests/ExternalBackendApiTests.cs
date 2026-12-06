@@ -599,4 +599,96 @@ public sealed class ExternalBackendApiTests
         r2.Dispose();
         Assert.Equal(HttpStatusCode.BadRequest, status2);
     }
+
+    // ---- gateway apps and the read-only views --------------------------------------------------------------------
+
+    private static async Task<(HttpStatusCode Status, string Body)> LocalOnlyChatAsync(Rig rig, string model)
+    {
+        using var request = rig.Host.Authed(HttpMethod.Post, Routes.ChatCompletions, rig.Token, $$"""{ "model": "{{model}}", "messages": {{Hi}} }""");
+        request.Headers.Add(HeaderNames.LocalOnly, "1");
+        using var response = await rig.Host.Http.SendAsync(request);
+        return (response.StatusCode, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task ExternalModelsSayWhereTheyRunAndGatewaysAreMarked()
+    {
+        await using var plain = await Rig.StartAsync();
+        var (_, models, r) = await plain.SendAsync(HttpMethod.Get, Routes.Models);
+        r.Dispose();
+        var local = Root(models).GetProperty("data").EnumerateArray().Single(e => e.GetProperty("id").GetString() == "srv/llama3.2:3b");
+        Assert.Equal("this_pc", local.GetProperty("serves_from").GetString());
+        var (_, caps, r1) = await plain.SendAsync(HttpMethod.Get, Routes.Capabilities);
+        r1.Dispose();
+        Assert.All(Root(caps).GetProperty("chat").GetProperty("external_models").EnumerateArray(),
+            m => Assert.Equal("this_pc", m.GetProperty("serves_from").GetString()));
+        // The host's own models carry no per-model serves_from.
+        Assert.DoesNotContain(Root(models).GetProperty("data").EnumerateArray().Where(e => !e.TryGetProperty("source", out _)),
+            e => e.TryGetProperty("serves_from", out _));
+
+        await using var gateway = await Rig.StartAsync(profile: "openwebui");
+        var (_, gModels, r2) = await gateway.SendAsync(HttpMethod.Get, Routes.Models);
+        r2.Dispose();
+        Assert.Contains(Root(gModels).GetProperty("data").EnumerateArray(),
+            e => e.TryGetProperty("source", out _) && e.GetProperty("serves_from").GetString() == "gateway");
+    }
+
+    [Fact]
+    public async Task AGatewayRefusesRequestsThatMustStayOnThisPc()
+    {
+        await using var rig = await Rig.StartAsync(profile: "openwebui");
+        var (status, body) = await LocalOnlyChatAsync(rig, rig.Model("llama3.2:3b"));
+        Assert.Equal(HttpStatusCode.Conflict, status);
+        Assert.Equal(ErrorCodes.RemoteRouteRefused, Code(body));
+        Assert.Empty(rig.Upstream.RequestsTo("/api/chat/completions"));
+
+        var (okStatus, _, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"));
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, okStatus);
+        Assert.Single(rig.Upstream.RequestsTo("/api/chat/completions"));
+
+        // A local app is not a gateway: the same header is fine.
+        await using var local = await Rig.StartAsync();
+        var (localStatus, _) = await LocalOnlyChatAsync(local, local.Model("llama3.2:3b"));
+        Assert.Equal(HttpStatusCode.OK, localStatus);
+    }
+
+    [Fact]
+    public async Task BackendsViewListsNamesStatusAndCountsWithoutAddressesOrKeys()
+    {
+        const string key = "sk-local-0123456789abcdef";
+        await using var rig = await Rig.StartAsync(s => s.RequiredKey = key, profile: "openwebui", key: key);
+        var (status, body, r) = await rig.SendAsync(HttpMethod.Get, Routes.Backends);
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, status);
+        var view = Root(body);
+        Assert.True(view.GetProperty("enabled").GetBoolean());
+        var one = view.GetProperty("backends").EnumerateArray().Single();
+        Assert.Equal("openwebui", one.GetProperty("profile").GetString());
+        Assert.Equal("running", one.GetProperty("status").GetString());
+        Assert.Equal(2, one.GetProperty("model_count").GetInt32());
+        Assert.True(one.GetProperty("gateway").GetBoolean());
+        Assert.Equal(rig.Upstream.Port, one.GetProperty("port").GetInt32());
+        Assert.DoesNotContain("127.0.0.1", body, StringComparison.Ordinal);
+        Assert.DoesNotContain(key, body, StringComparison.Ordinal);
+
+        var (_, statusBody, r2) = await rig.SendAsync(HttpMethod.Get, Routes.Status);
+        r2.Dispose();
+        var works = Root(statusBody).GetProperty("works_with");
+        Assert.Equal(1, works.GetProperty("configured").GetInt32());
+        Assert.Equal(1, works.GetProperty("enabled_backends").GetInt32());
+        Assert.Equal(1, works.GetProperty("running").GetInt32());
+        Assert.True(works.GetProperty("gateway_present").GetBoolean());
+        Assert.True(Root(statusBody).TryGetProperty("serves_from", out _));
+    }
+
+    [Fact]
+    public async Task BackendsViewIsEmptyForAnAppWithoutTheGrant()
+    {
+        await using var rig = await Rig.StartAsync(grant: false);
+        var (status, body, r) = await rig.SendAsync(HttpMethod.Get, Routes.Backends);
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(0, Root(body).GetProperty("backends").GetArrayLength());
+    }
 }

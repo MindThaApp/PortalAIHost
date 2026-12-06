@@ -48,6 +48,12 @@ public sealed record BackendProfile
     public string Auth { get; init; } = BackendAuthKinds.None;
     public bool EmbeddingSupport { get; init; }
     public string? Notes { get; init; }
+
+    /// <summary>
+    /// A gateway app (for example Open WebUI) may forward a request to an online service. Its models are marked
+    /// <c>serves_from: gateway</c>, and requests that must stay on this PC are refused.
+    /// </summary>
+    public bool Gateway { get; init; }
 }
 
 /// <summary>The profiles that ship with the host (docs/design/external-backends.md section 8).</summary>
@@ -170,6 +176,22 @@ public static class BuiltInProfiles
         Notes = "Runs in WSL or on Linux. Add its API key when it was started with --api-key.",
     };
 
+    /// <summary>
+    /// Open WebUI: a front end that can forward to online services. No offline-verifiable fingerprint (its port 8080 is
+    /// shared with LocalAI and llama.cpp), so it is added by hand with its address. Only the OpenAI layer is used.
+    /// </summary>
+    public static BackendProfile OpenWebUi { get; } = new()
+    {
+        Id = "openwebui",
+        Name = "Open WebUI",
+        ModelsPath = "/api/models",
+        ChatPath = "/api/chat/completions",
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = false,
+        Gateway = true,
+        Notes = "Add it by hand (usually port 8080 or 3000) with an API key from its settings. It can pass requests on to online services.",
+    };
+
     public static BackendProfile Generic { get; } = new()
     {
         Id = GenericId,
@@ -181,7 +203,7 @@ public static class BuiltInProfiles
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>
     public static IReadOnlyList<BackendProfile> All { get; } =
-        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
+        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, OpenWebUi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
 
     public static BackendProfile? Find(string? id) => All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.Ordinal));
 }

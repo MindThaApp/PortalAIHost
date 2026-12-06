@@ -494,6 +494,9 @@ public sealed class BackendSummary
 
     /// <summary>The app's version when it reports one (cleaned, at most 40 characters).</summary>
     public string? Version { get; init; }
+
+    /// <summary>True for a gateway app that may forward requests to online services.</summary>
+    public bool Gateway { get; init; }
     public List<BackendModelSummary> Models { get; set; } = new();
 }
 
@@ -548,6 +551,9 @@ public sealed class BackendProfileSummary
     public string Auth { get; set; } = BackendAuthKinds.None;
     public bool Embeddings { get; init; }
     public string? Notes { get; init; }
+
+    /// <summary>True for a gateway app (for example Open WebUI) that may forward requests to online services.</summary>
+    public bool Gateway { get; init; }
 }
 
 /// <summary>Answer of backends.probe.</summary>

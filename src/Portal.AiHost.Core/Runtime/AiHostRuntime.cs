@@ -436,6 +436,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             Memory = BuildMemoryBudget(hardware ?? _hardwareProfile),
             Generation = GenerationInfo?.Invoke(),
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
+            WorksWith = _o.ExternalBackends?.GetWorksWith(),
             Queue = new QueueStatus
             {
                 Running = snap.Running,
@@ -1066,6 +1067,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             HostVersion = _o.HostVersion, InstanceId = _o.InstanceId,
         }, AiHostJsonContext.Default.PingResponse), requiresAuth: false);
         p.Map("GET", Routes.Status, ctx => Tracked(ctx, StatusAsync));
+        p.Map("GET", Routes.Backends, ctx => Tracked(ctx, BackendsAsync));
         p.Map("GET", Routes.Capabilities, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Capabilities, c)));
         p.Map("GET", Routes.Models, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Models, c)));
         p.Map("GET", Routes.Performance, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Performance, c)));
@@ -1096,6 +1098,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
     /// <summary>Set while this host is in client mode: the paired PC's name, the route and the last round trip.</summary>
     public Func<StatusRemote?>? ClientStatus { get; set; }
+
+    private Task BackendsAsync(ApiContext ctx)
+    {
+        // Like /v1/models: an app the user has not allowed to use other apps' models sees none of them.
+        var view = _o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal) ? hub.GetPublicView() : new BackendsView();
+        return ctx.WriteJsonAsync(200, view, AiHostJsonContext.Default.BackendsView);
+    }
 
     private async Task StatusAsync(ApiContext ctx)
     {
@@ -1134,6 +1143,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         Client = client, Models = s.Models, Queue = s.Queue, Hardware = s.Hardware,
         UpgradeAvailable = s.UpgradeAvailable, Sharing = s.Sharing, Usage = s.Usage, Mode = s.Mode, Remote = s.Remote, Memory = s.Memory,
         Generation = s.Generation, ServesFrom = s.ServesFrom, Route = s.Route, PairedPcName = s.PairedPcName,
+        WorksWith = s.WorksWith,
     };
 
     private async Task ListModelsAsync(ApiContext ctx)

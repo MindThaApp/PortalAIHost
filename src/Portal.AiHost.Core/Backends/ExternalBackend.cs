@@ -84,6 +84,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         RequestValidator.ValidateChat(body);
         RequireAllowed(context);
         var model = await hub.ResolveAsync(body.Model ?? "", context.Aborted).ConfigureAwait(false);
+        RefuseLocalOnlyForGateway(context, model);
         CheckChatFeatures(body, model);
         var payload = JsonSerializer.SerializeToUtf8Bytes(Forwarded(body, model.Model.RawId, options.MaxOutputTokens),
             AiHostJsonContext.Default.ChatCompletionRequest);
@@ -141,6 +142,17 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         if (body.Messages.Any(m => m.Content?.ImageCount > 0) && model.Features.Vision != FeatureSupport.Yes)
         {
             throw NotSupported($"{model.BackendName} does not report that this model reads pictures.", "messages");
+        }
+    }
+
+    /// <summary>A gateway app may forward a request online, so a request that must stay on this PC is refused (409, like a paired-PC route).</summary>
+    private static void RefuseLocalOnlyForGateway(ApiContext context, ResolvedExternalModel model)
+    {
+        if (model.Profile.Gateway && context.Request.Headers.TryGetValue(HeaderNames.LocalOnly, out var value) &&
+            string.Equals(value.Trim(), "1", StringComparison.Ordinal))
+        {
+            throw new ApiException(ErrorCodes.RemoteRouteRefused,
+                $"This request may only run on this PC, and {model.BackendName} may pass requests on to online services.", "model");
         }
     }
 
@@ -448,6 +460,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         RequestValidator.ValidateEmbeddings(body, options.MaxBatchInputs);
         RequireAllowed(context);
         var model = await hub.ResolveAsync(body.Model ?? "", context.Aborted).ConfigureAwait(false);
+        RefuseLocalOnlyForGateway(context, model);
         if (model.Kind != ModelKinds.Embedding || model.Features.Embeddings != FeatureSupport.Yes)
         {
             throw NotSupported($"{model.BackendName} does not report this model as an embedding model.", "model");
