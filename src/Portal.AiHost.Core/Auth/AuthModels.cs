@@ -210,6 +210,12 @@ internal sealed class StoredAppControl
 
     /// <summary>0 low, 1 normal, 2 high.</summary>
     public int Priority { get; set; } = 1;
+
+    /// <summary>
+    /// The "use models from other apps" grant. A missing field (a file from an older host) reads as false, and an older
+    /// host ignores it, so a downgrade can only turn the grant off.
+    /// </summary>
+    public bool UseExternalModels { get; set; }
 }
 
 /// <summary>

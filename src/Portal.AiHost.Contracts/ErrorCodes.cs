@@ -78,6 +78,15 @@ public static class ErrorCodes
 
     /// <summary>The tool token's requests-per-minute or concurrency limit is used up; details.reason says which.</summary>
     public const string ToolLimitReached = "tool_limit_reached";
+
+    /// <summary>The local app that serves an external model (Ollama, LM Studio, Jan...) is not answering; details.reason says why.</summary>
+    public const string BackendUnavailable = "backend_unavailable";
+
+    /// <summary>The request uses tools, json_schema, pictures or embeddings on an external model that does not report that feature.</summary>
+    public const string FeatureNotSupported = "feature_not_supported";
+
+    /// <summary>The request names an external model, and the user has not allowed this app to use models from other apps.</summary>
+    public const string ExternalModelsNotAllowed = "external_models_not_allowed";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -152,6 +161,9 @@ public static class ErrorCatalog
         [ErrorCodes.ToolAccessOff] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.ToolScopeDenied] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.ToolLimitReached] = new(429, ErrorTypes.RateLimit, true),
+        [ErrorCodes.BackendUnavailable] = new(503, ErrorTypes.Unavailable, true),
+        [ErrorCodes.FeatureNotSupported] = new(400, ErrorTypes.InvalidRequest, false),
+        [ErrorCodes.ExternalModelsNotAllowed] = new(403, ErrorTypes.Permission, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;
