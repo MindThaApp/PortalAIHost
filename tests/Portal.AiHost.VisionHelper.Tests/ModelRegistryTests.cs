@@ -1,0 +1,231 @@
+using System.Diagnostics;
+using System.Text.Json;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Engine.Vision;
+
+namespace Portal.AiHost.VisionHelper.Tests;
+
+/// <summary>Custom-model validation, built-in model listing, the lock file and the Store licence gate.</summary>
+public sealed class ModelRegistryTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "portal-vision-tests-" + Guid.NewGuid().ToString("N"));
+
+    public ModelRegistryTests() => Directory.CreateDirectory(_root);
+
+    public void Dispose()
+    {
+        // Only this test's own temp folder.
+        if (_root.Contains("portal-vision-tests-", StringComparison.Ordinal) && Directory.Exists(_root))
+        {
+            Directory.Delete(_root, recursive: true);
+        }
+    }
+
+    internal static string RepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "engine", "vision.lock.json")))
+        {
+            dir = dir.Parent;
+        }
+
+        return dir?.FullName ?? throw new InvalidOperationException("engine/vision.lock.json not found above the test folder.");
+    }
+
+    private string Custom(string name, string? json, params string[] files)
+    {
+        var d = Path.Combine(_root, "custom", name);
+        Directory.CreateDirectory(d);
+        if (json is not null)
+        {
+            File.WriteAllText(Path.Combine(d, "model.json"), json);
+        }
+
+        foreach (var f in files)
+        {
+            File.WriteAllBytes(Path.Combine(d, f), [1, 2, 3]);
+        }
+
+        return d;
+    }
+
+    private const string Good = """{"id":"my-face","version":"1","task":"face","dim":512,"licence_class":"non_commercial"}""";
+
+    [Fact]
+    public void A_valid_custom_model_is_listed_with_source_custom()
+    {
+        Custom("a", Good, "net.onnx");
+        Custom("b", """{"id":"clip-x","version":"2.0","task":"embed","dim":768,"licence_class":"commercial_ok","file":"m.onnx","languages":["en","de-DE"]}""", "m.onnx", "other.onnx");
+        var reg = new VisionModelRegistry(null, Path.Combine(_root, "custom"));
+        var list = reg.List();
+        Assert.Equal(["my-face", "clip-x"], list.Select(m => m.Id).Order().Reverse());
+        var face = list.Single(m => m.Id == "my-face").ToInfo();
+        Assert.Equal(("face", 512, "non_commercial", "custom"), (face.Task, face.Dim, face.LicenceClass, face.Source));
+        Assert.Equal(["en", "de-DE"], list.Single(m => m.Id == "clip-x").ToInfo().Languages!);
+    }
+
+    [Theory]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","file":"../escape.onnx"}""", "file must be")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","file":"..\\escape.onnx"}""", "file must be")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","file":"C:\\Windows\\x.onnx"}""", "file must be")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","file":"missing.onnx"}""", "missing")]
+    [InlineData("{\"id\":\"x\",\"version\":\"1\"", "could not be read")]
+    [InlineData("""[1,2]""", "not an object")]
+    [InlineData("""{"id":"X Y","version":"1","task":"face","dim":128,"licence_class":"commercial_ok"}""", "id is")]
+    [InlineData("""{"id":"sface-2021dec","version":"1","task":"face","dim":128,"licence_class":"commercial_ok"}""", "id is")]
+    [InlineData("""{"id":"x","version":"1","task":"ocr","dim":128,"licence_class":"commercial_ok"}""", "task")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":0,"licence_class":"commercial_ok"}""", "dim")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"free"}""", "licence_class")]
+    [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","path":"C:\\x"}""", "unknown key")]
+    public void Bad_custom_models_are_refused(string json, string reason)
+    {
+        var d = Custom("bad", json, "net.onnx");
+        File.WriteAllBytes(Path.Combine(_root, "escape.onnx"), [1]);
+        var (model, why) = VisionModelRegistry.ValidateCustom(d);
+        Assert.Null(model);
+        Assert.Contains(reason, why, StringComparison.Ordinal);
+        Assert.DoesNotContain(_root, why, StringComparison.OrdinalIgnoreCase); // A reason never names a path.
+        Assert.Empty(new VisionModelRegistry(null, Path.Combine(_root, "custom")).List());
+    }
+
+    [Fact]
+    public void Missing_json_two_onnx_files_or_a_missing_folder_are_skipped()
+    {
+        Custom("nojson", null, "net.onnx");
+        Custom("two", Good, "a.onnx", "b.onnx");
+        Custom("none", Good);
+        Assert.Empty(new VisionModelRegistry(null, Path.Combine(_root, "custom")).List());
+        Assert.Empty(new VisionModelRegistry(null, Path.Combine(_root, "does-not-exist")).List());
+        Assert.Null(VisionModelRegistry.CustomFolderFromEnvironment(_ => null));
+        Assert.Null(VisionModelRegistry.CustomFolderFromEnvironment(_ => "relative\\path"));
+        Assert.Equal(_root, VisionModelRegistry.CustomFolderFromEnvironment(n => n == "PORTAL_CUSTOM_MODELS" ? _root : null));
+    }
+
+    [Fact]
+    public void A_built_in_model_counts_only_at_its_pinned_size_and_is_hash_checked()
+    {
+        var dir = Path.Combine(_root, "builtin");
+        Directory.CreateDirectory(dir);
+        var yunet = VisionModelRegistry.BuiltIn[0];
+        File.WriteAllBytes(Path.Combine(dir, yunet.File), new byte[yunet.Size]); // Right size, wrong content.
+        File.WriteAllBytes(Path.Combine(dir, VisionModelRegistry.BuiltIn[1].File), [1, 2]); // Wrong size.
+        var reg = new VisionModelRegistry(dir, null);
+        var m = Assert.Single(reg.List());
+        Assert.Equal((VisionModelRegistry.DetectorId, "catalogue", "commercial_ok"), (m.Id, m.Source, m.LicenceClass));
+        Assert.Throws<InvalidDataException>(() => reg.Verify(m));
+    }
+
+    [Fact]
+    public void The_lock_file_matches_the_built_in_list_and_keeps_sface_out_of_the_store()
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(RepoRoot(), "engine", "vision.lock.json")));
+        var models = doc.RootElement.GetProperty("models").EnumerateArray().ToList();
+        Assert.Equal(VisionModelRegistry.BuiltIn.Count, models.Count);
+        foreach (var b in VisionModelRegistry.BuiltIn)
+        {
+            var m = models.Single(x => x.GetProperty("id").GetString() == b.Id);
+            Assert.Equal(b.File, m.GetProperty("file").GetString());
+            Assert.Equal(b.Sha256, m.GetProperty("sha256").GetString());
+            Assert.Equal(b.Size, m.GetProperty("size").GetInt64());
+            Assert.Equal(b.LicenceClass, m.GetProperty("licence_class").GetString());
+            Assert.Equal(b.Task, m.GetProperty("task").GetString());
+        }
+
+        var sface = models.Single(x => x.GetProperty("id").GetString() == VisionModelRegistry.DefaultFaceId);
+        Assert.Equal(VisionLicenceClasses.NonCommercial, sface.GetProperty("licence_class").GetString());
+        Assert.Equal("pending", sface.GetProperty("licence_review").GetString());
+    }
+
+    private static string? Pwsh()
+    {
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+        {
+            foreach (var name in new[] { "pwsh.exe", "powershell.exe" })
+            {
+                var p = Path.Combine(dir.Trim(), name);
+                if (dir.Length > 0 && File.Exists(p))
+                {
+                    return p;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private (int Code, string Output) Gate(string layout, string lockFile)
+    {
+        var shell = Pwsh();
+        Assert.SkipWhen(shell is null, "PowerShell is not on PATH.");
+        var psi = new ProcessStartInfo(shell!) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        foreach (var a in new[] { "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
+            Path.Combine(RepoRoot(), "scripts", "check-vision-licences.ps1"), "-Layout", layout, "-LockFile", lockFile })
+        {
+            psi.ArgumentList.Add(a);
+        }
+
+        using var p = Process.Start(psi)!;
+        var err = p.StandardError.ReadToEndAsync();
+        var output = p.StandardOutput.ReadToEnd();
+        Assert.True(p.WaitForExit(60_000));
+        return (p.ExitCode, output + err.Result);
+    }
+
+    private string Layout(params (string Name, byte[] Bytes)[] files)
+    {
+        var layout = Path.Combine(_root, "layout-" + Guid.NewGuid().ToString("N"));
+        var dir = Path.Combine(layout, "engine", "vision-models");
+        Directory.CreateDirectory(dir);
+        foreach (var (name, bytes) in files)
+        {
+            File.WriteAllBytes(Path.Combine(dir, name), bytes);
+        }
+
+        return layout;
+    }
+
+    private string Lock(string extra)
+    {
+        var path = Path.Combine(_root, "lock-" + Guid.NewGuid().ToString("N") + ".json");
+        var sha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData([1, 2, 3]));
+        File.WriteAllText(path, "{\"models\":[{\"id\":\"m\",\"file\":\"m.onnx\",\"sha256\":\"" + sha + "\",\"size\":3" + extra + "}]}");
+        return path;
+    }
+
+    [Fact]
+    public void The_store_gate_fails_on_non_commercial_pending_or_unknown_models_and_passes_cleared_ones()
+    {
+        var model = ("m.onnx", new byte[] { 1, 2, 3 });
+        var (c1, o1) = Gate(Layout(model), Lock(",\"licence_class\":\"non_commercial\""));
+        Assert.NotEqual(0, c1);
+        Assert.Contains("non_commercial", o1, StringComparison.Ordinal);
+
+        var (c2, o2) = Gate(Layout(model), Lock(",\"licence_class\":\"commercial_ok\",\"licence_review\":\"pending\""));
+        Assert.NotEqual(0, c2);
+        Assert.Contains("pending", o2, StringComparison.Ordinal);
+
+        var (c3, _) = Gate(Layout(("other.onnx", [9])), Lock(",\"licence_class\":\"commercial_ok\""));
+        Assert.NotEqual(0, c3);
+
+        var (c4, _) = Gate(Layout(("m.onnx", [9, 9, 9])), Lock(",\"licence_class\":\"commercial_ok\""));
+        Assert.NotEqual(0, c4); // Same name, other content.
+
+        var (c5, o5) = Gate(Layout(model), Lock(",\"licence_class\":\"commercial_ok\",\"licence_review\":\"cleared\""));
+        Assert.True(c5 == 0, o5);
+        var (c6, _) = Gate(Layout(), Lock(",\"licence_class\":\"non_commercial\""));
+        Assert.Equal(0, c6); // Nothing staged: nothing to refuse.
+    }
+
+    [Fact]
+    public void The_real_lock_file_would_fail_the_store_gate_if_sface_were_staged()
+    {
+        var sface = VisionModelRegistry.BuiltIn.Single(b => b.Id == VisionModelRegistry.DefaultFaceId);
+        var vis = Path.Combine(Path.GetTempPath(), "vis", sface.File);
+        Assert.SkipUnless(File.Exists(vis), "The SFace model is not in %TEMP%\\vis.");
+        var layout = Layout();
+        File.Copy(vis, Path.Combine(layout, "engine", "vision-models", sface.File)); // A copy into this test's own folder.
+        var (code, output) = Gate(layout, Path.Combine(RepoRoot(), "engine", "vision.lock.json"));
+        Assert.NotEqual(0, code);
+        Assert.Contains(sface.File, output, StringComparison.Ordinal);
+    }
+}

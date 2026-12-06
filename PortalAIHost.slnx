@@ -24,6 +24,7 @@
     <Project Path="tests/Portal.AiHost.Engine.Tests/Portal.AiHost.Engine.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.VoiceServer.Tests/Portal.AiHost.VoiceServer.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.UpscaleHelper.Tests/Portal.AiHost.UpscaleHelper.Tests.csproj" />
+    <Project Path="tests/Portal.AiHost.VisionHelper.Tests/Portal.AiHost.VisionHelper.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.Server.Tests/Portal.AiHost.Server.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.Client.Tests/Portal.AiHost.Client.Tests.csproj" />
     <Project Path="tests/PortalAIHost.App.Tests/PortalAIHost.App.Tests.csproj" />
