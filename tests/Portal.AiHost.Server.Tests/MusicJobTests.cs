@@ -43,7 +43,8 @@ public sealed class MusicJobTests : IAsyncLifetime
     }
 
     private MusicService NewService(IMusicWorker? worker = null, bool packaged = false, Func<string, long?>? free = null,
-        Func<int, CancellationToken, Task>? afterSave = null) => new(new MusicServiceOptions
+        Func<int, CancellationToken, Task>? afterSave = null, Func<CancellationToken, Task>? afterSourceChunk = null,
+        Action? beforeJobStarts = null, Action<string>? log = null) => new(new MusicServiceOptions
         {
             Scheduler = _host.Scheduler,
             Output = _output,
@@ -52,6 +53,9 @@ public sealed class MusicJobTests : IAsyncLifetime
             Uploads = _uploads,
             FreeSpace = free ?? (_ => 1L << 40),
             AfterSaveStep = afterSave,
+            AfterSourceChunk = afterSourceChunk,
+            BeforeJobStarts = beforeJobStarts,
+            Log = log,
         });
 
     public async ValueTask DisposeAsync()
@@ -543,5 +547,221 @@ public sealed class MusicJobTests : IAsyncLifetime
         var stop = await Assert.ThrowsAsync<ApiException>(() => _music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
         Assert.Equal(ErrorCodes.HostStopping, stop.Code);
         Assert.Empty(ResultFiles());
+    }
+
+    // ---- review fixes ------------------------------------------------------------------------------
+
+    private static async Task<MusicJob> WaitStateAsync(MusicService music, bool stems, string id, string state)
+    {
+        var until = DateTime.UtcNow.AddSeconds(20);
+        while (true)
+        {
+            var job = music.Get(stems, Owner, id);
+            if (job.State == state)
+            {
+                return job;
+            }
+
+            Assert.True(DateTime.UtcNow < until, $"Timed out waiting for {state}: {job.State}");
+            await Task.Delay(20);
+        }
+    }
+
+    [Fact]
+    public async Task Open_jobs_claim_disk_space_together_and_release_it_when_cancelled_failed_or_done()
+    {
+        const long reserve = 1L << 30;
+        var one = MusicService.DiskNeedBytes(0, 5, 1);
+        Assert.True(one > (long)(5 * MusicService.OutputBytesPerSecond * (1 + MusicService.WorkingFloatFactor)));
+        var free = reserve + (2 * one) + (one / 2);
+        _worker.HoldAt = MusicStages.Loading;
+        await using var music = NewService(free: _ => free);
+
+        var a = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "a", DurationS = 5 }, default);
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var b = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "b", DurationS = 5 }, default);
+        Assert.Equal(2 * one, music.ClaimedBytes);
+
+        // A third job would overcommit the drive: the claims of the running and the queued job count.
+        var ex = await Assert.ThrowsAsync<ApiException>(() => music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "c", DurationS = 5 }, default));
+        Assert.Equal(ErrorCodes.InsufficientStorage, ex.Code);
+        Assert.Equal((3 * one) + reserve, ex.Details!["needed_bytes"].GetInt64());
+        var est = await Assert.ThrowsAsync<ApiException>(() => music.EstimateAsync(Owner, new MusicJobRequest { Prompt = "c", DurationS = 5 }, default));
+        Assert.Equal(ErrorCodes.InsufficientStorage, est.Code);
+        Assert.Equal(2 * one, music.ClaimedBytes);
+
+        // Cancelled while queued: released.
+        Assert.Equal("cancelled", (await music.CancelAsync(false, Owner, b.Id)).State);
+        Assert.Equal(one, music.ClaimedBytes);
+
+        // Failed while running: released.
+        _worker.FailWith = ErrorCodes.EngineError;
+        _worker.Release.TrySetResult();
+        await WaitStateAsync(music, false, a.Id, "failed");
+        Assert.Equal(0, music.ClaimedBytes);
+
+        // Done: released.
+        _worker.FailWith = null;
+        _worker.HoldAt = null;
+        var c = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "c", DurationS = 5 }, default);
+        await WaitStateAsync(music, false, c.Id, "succeeded");
+        Assert.Equal(0, music.ClaimedBytes);
+    }
+
+    [Fact]
+    public async Task A_stems_claim_counts_the_source_copy_and_the_drive_is_checked_again_when_the_job_starts()
+    {
+        var upload = await UploadAsync(FakeMusicWorker.Wav(2));
+        var uploadFile = Directory.EnumerateFiles(Path.Combine(_host.RootPath, "uploads"), "upl_*.wav").Single();
+        var need = MusicService.DiskNeedBytes(new FileInfo(uploadFile).Length, 2, 4);
+        Assert.True(need - MusicService.DiskNeedBytes(0, 2, 4) >= new FileInfo(uploadFile).Length);
+
+        // Enough at POST, then the drive fills before the job gets the lane: the job fails insufficient_storage, nothing left.
+        long free = 1L << 40;
+        _worker.HoldAt = MusicStages.Loading;
+        var blocker = await _music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "first", DurationS = 5 }, default);
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await using var music = NewService(free: _ => Interlocked.Read(ref free));
+        var job = await music.CreateStemsAsync(Owner, new StemsJobRequest { Source = new MusicSource { Upload = upload } }, default);
+        Assert.Equal(need, music.ClaimedBytes);
+        Interlocked.Exchange(ref free, 1000);
+        _worker.HoldAt = null;
+        _worker.Release.TrySetResult();
+        await WaitAsync(Routes.MusicJobs, blocker.Id, "succeeded");
+        var failed = await WaitStateAsync(music, true, job.Id, "failed");
+        Assert.Equal(ErrorCodes.InsufficientStorage, failed.Error!.Code);
+        Assert.Equal(0, music.ClaimedBytes);
+        Assert.Empty(WorkFolders());
+        Assert.Single(_worker.Requests);
+    }
+
+    [Fact]
+    public async Task The_source_copy_runs_in_the_job_and_a_cancel_mid_copy_removes_the_partial_file()
+    {
+        var wav = FakeMusicWorker.Wav(30); // About 480 KB: several copy blocks.
+        var upload = await UploadAsync(wav);
+        var uploadFile = Directory.EnumerateFiles(Path.Combine(_host.RootPath, "uploads"), "upl_*.wav").Single();
+        var before = SHA256.HashData(await File.ReadAllBytesAsync(uploadFile));
+        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        string? partial = null;
+        await using var music = NewService(afterSourceChunk: async ct =>
+        {
+            partial = Directory.EnumerateFiles(Assert.Single(WorkFolders())).Single();
+            reached.TrySetResult();
+            await gate.Task.WaitAsync(ct);
+        });
+
+        // The POST returns while the copy is still held (it never finishes in this test).
+        var job = await music.CreateStemsAsync(Owner, new StemsJobRequest { Source = new MusicSource { Upload = upload } }, default);
+        Assert.NotEqual("succeeded", job.State);
+        await reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal("source.wav", Path.GetFileName(partial));
+        Assert.True(File.Exists(partial));
+        Assert.True(music.ClaimedBytes > 0);
+
+        var cancelled = await music.CancelAsync(true, Owner, job.Id);
+        Assert.Equal("cancelled", cancelled.State);
+        Assert.False(File.Exists(partial));
+        Assert.Empty(WorkFolders());
+        Assert.Equal(0, music.ClaimedBytes);
+        Assert.Empty(_worker.Requests);
+        Assert.Equal(before, SHA256.HashData(await File.ReadAllBytesAsync(uploadFile)));
+        Assert.False(gate.Task.IsCompleted);
+    }
+
+    [Fact]
+    public async Task Capabilities_survive_a_throwing_worker_and_report_worker_error()
+    {
+        _worker.CheckThrows = new InvalidOperationException(@"C:\secret\addon failed");
+        foreach (var round in new[] { "check", "list" })
+        {
+            var (status, caps, _) = await SendAsync(HttpMethod.Get, Routes.Capabilities);
+            Assert.True(status == HttpStatusCode.OK, round + ": " + caps);
+            var gen = caps.GetProperty("generation");
+            foreach (var kind in new[] { "music", "stems" })
+            {
+                Assert.False(gen.GetProperty(kind).GetProperty("available").GetBoolean());
+                Assert.Equal(GenerationDetailStates.WorkerError, gen.GetProperty(kind).GetProperty("detail").GetString());
+            }
+
+            Assert.DoesNotContain(EndpointNames.MusicJobs, caps.GetProperty("endpoints").EnumerateArray().Select(e => e.GetString()));
+            var create = await SendAsync(HttpMethod.Post, Routes.MusicJobs, """{ "prompt": "x", "duration_s": 5 }""");
+            AssertError(create, HttpStatusCode.InternalServerError, ErrorCodes.EngineError);
+            Assert.DoesNotContain("secret", create.Body.ToString(), StringComparison.Ordinal);
+            var (modelsStatus, models, _) = await SendAsync(HttpMethod.Get, Routes.MusicModels);
+            Assert.Equal((HttpStatusCode.OK, 0), (modelsStatus, models.GetArrayLength()));
+            _worker.CheckThrows = null;
+            _worker.ListThrows = new IOException(@"D:\models unreadable");
+        }
+
+        // A healthy worker is asked once for its check and once for its models per capabilities request.
+        _worker.ListThrows = null;
+        var (checks, lists) = (_worker.CheckCalls, _worker.ListCalls);
+        await SendAsync(HttpMethod.Get, Routes.Capabilities);
+        Assert.Equal((checks + 1, lists + 1), (_worker.CheckCalls, _worker.ListCalls));
+    }
+
+    [Fact]
+    public async Task Worker_messages_never_reach_a_client_and_are_logged_without_paths()
+    {
+        var log = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        await using var music = NewService(log: log.Enqueue);
+        _worker.FailWith = "python_traceback";
+        _worker.FailMessage = @"Traceback: C:\Users\someone\addon\run.py line 3 failed";
+        var a = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x", DurationS = 5 }, default);
+        var failed = await WaitStateAsync(music, false, a.Id, "failed");
+        Assert.Equal((ErrorCodes.EngineError, MusicService.WorkerText(ErrorCodes.EngineError)), (failed.Error!.Code, failed.Error.Message));
+        Assert.Contains(log, l => l.Contains(a.Id, StringComparison.Ordinal) && l.Contains("<path>", StringComparison.Ordinal));
+
+        _worker.FailWith = ErrorCodes.EngineRestarting;
+        var b = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x", DurationS = 5 }, default);
+        var restarting = await WaitStateAsync(music, false, b.Id, "failed");
+        Assert.Equal((ErrorCodes.EngineRestarting, MusicService.WorkerText(ErrorCodes.EngineRestarting)), (restarting.Error!.Code, restarting.Error.Message));
+
+        _worker.FailWith = null;
+        _worker.Present = false;
+        _worker.CheckReason = @"Python was not found at D:\tools\py\python.exe";
+        var missing = await Assert.ThrowsAsync<ApiException>(() => music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+        Assert.Equal((ErrorCodes.EngineMissing, MusicService.WorkerText(ErrorCodes.EngineMissing)), (missing.Code, missing.Message));
+        Assert.Contains(log, l => l.StartsWith("Music worker unavailable", StringComparison.Ordinal));
+        Assert.DoesNotContain(log, l => l.Contains(@"C:\Users", StringComparison.Ordinal) || l.Contains(@"D:\tools", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Loop_and_extend_lengths_are_checked_against_the_model_limit()
+    {
+        _worker.Models.Clear();
+        _worker.Models.Add(FakeMusicWorker.AceStep with { MaxDurationS = 20 });
+        var audio = await UploadAsync(FakeMusicWorker.Wav(2));
+        AssertError(await SendAsync(HttpMethod.Post, Routes.MusicJobs, """{ "kind": "loop", "bars": 16, "bpm": 60 }"""),
+            HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "bars"); // 64 s
+        AssertError(await SendAsync(HttpMethod.Post, Routes.MusicEstimate, """{ "kind": "loop", "bars": 16, "bpm": 60 }"""),
+            HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "bars");
+        AssertError(await SendAsync(HttpMethod.Post, Routes.MusicJobs, $$"""{ "kind": "extend", "source": { "upload": "{{audio}}" }, "extend_s": 30 }"""),
+            HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "extend_s");
+        AssertError(await SendAsync(HttpMethod.Post, Routes.MusicJobs, $$"""{ "kind": "extend", "source": { "upload": "{{audio}}" } }"""),
+            HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest, "extend_s"); // The default 30 s is over the limit too.
+        Assert.Empty(_worker.Requests);
+
+        var loop = await CreateAsync(Routes.MusicJobs, """{ "kind": "loop", "bars": 4, "bpm": 120 }"""); // 8 s
+        await WaitAsync(Routes.MusicJobs, loop, "succeeded");
+        var ext = await CreateAsync(Routes.MusicJobs, $$"""{ "kind": "extend", "source": { "upload": "{{audio}}" }, "extend_s": 20 }""");
+        await WaitAsync(Routes.MusicJobs, ext, "succeeded");
+    }
+
+    [Fact]
+    public async Task A_job_whose_task_starts_after_dispose_ends_cancelled_instead_of_staying_queued()
+    {
+        MusicService? music = null;
+        music = NewService(beforeJobStarts: () => music!.DisposeAsync().AsTask().GetAwaiter().GetResult());
+        await using (music)
+        {
+            var job = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "late", DurationS = 5 }, default);
+            var end = await WaitStateAsync(music, false, job.Id, "cancelled");
+            Assert.Equal(ErrorCodes.HostStopping, end.Error!.Code);
+            Assert.Equal(0, music.ClaimedBytes);
+            Assert.Empty(_worker.Requests);
+        }
     }
 }

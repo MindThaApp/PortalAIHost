@@ -294,6 +294,9 @@ public static class GenerationDetailStates
 
     /// <summary>The image and video engine is not installed on this PC.</summary>
     public const string NoEngine = "no_engine";
+
+    /// <summary>Music and stems: the engine failed to answer when asked what it has (the Host log says why).</summary>
+    public const string WorkerError = "worker_error";
 }
 
 /// <summary><c>generation.detail</c>: one state per kind, see <see cref="GenerationDetailStates"/>.</summary>

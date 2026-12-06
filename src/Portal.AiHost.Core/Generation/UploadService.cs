@@ -138,7 +138,8 @@ public sealed partial class UploadService : IDisposable
         pipeline.Map("POST", Routes.Uploads, async c =>
         {
             var owner = Owner(c);
-            if (owner.DeviceId != ClientPrincipal.LocalDevice || c.Request.BodyStream is not { } stream)
+            if (owner.DeviceId != ClientPrincipal.LocalDevice || c.Principal!.IsRemote || c.Request.Caller?.Remote is not null ||
+                c.Request.BodyStream is not { } stream)
             {
                 throw new ApiException(ErrorCodes.FeatureDisabled, "Uploads work only for apps on this PC in this version.");
             }
@@ -175,6 +176,12 @@ public sealed partial class UploadService : IDisposable
                 "Content-Type must be image/png, image/jpeg, image/webp, video/mp4, video/quicktime, video/webm, video/x-matroska, " +
                 "audio/wav, audio/mpeg, audio/flac, audio/ogg, audio/mp4 or audio/aac.",
                 "Content-Type");
+        }
+
+        if (type.Audio && owner.DeviceId != ClientPrincipal.LocalDevice)
+        {
+            // Audio uploads only feed music and stems jobs, which are same-PC only.
+            throw new ApiException(ErrorCodes.FeatureDisabled, "Audio uploads work only for apps on this PC in this version.");
         }
 
         if (declaredBytes is { } d && d > _o.MaxUploadBytes)
@@ -283,16 +290,20 @@ public sealed partial class UploadService : IDisposable
             await file.FlushAsync(ct).ConfigureAwait(false);
             return total;
         }
-        catch (Exception e) when (e is IOException or InvalidOperationException)
+        catch (Exception e) when (e is IOException or InvalidOperationException or UnauthorizedAccessException)
         {
             if (ct.IsCancellationRequested)
             {
                 throw new OperationCanceledException(ct);
             }
 
-            throw e is IOException { HResult: unchecked((int)0x80070070) or unchecked((int)0x80070027) }
-                ? new ApiException(ErrorCodes.InternalError, "There is not enough free space for the upload.")
-                : new ApiException(ErrorCodes.InvalidRequest, "The upload body could not be read.");
+            throw e switch
+            {
+                IOException { HResult: unchecked((int)0x80070070) or unchecked((int)0x80070027) } =>
+                    new ApiException(ErrorCodes.InternalError, "There is not enough free space for the upload."),
+                UnauthorizedAccessException => new ApiException(ErrorCodes.InternalError, "The upload could not be saved on this PC."),
+                _ => new ApiException(ErrorCodes.InvalidRequest, "The upload body could not be read."),
+            };
         }
     }
 
@@ -317,7 +328,7 @@ public sealed partial class UploadService : IDisposable
             await using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             n = await f.ReadAsync(head, ct).ConfigureAwait(false);
         }
-        catch (IOException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return null;
         }
@@ -350,7 +361,7 @@ public sealed partial class UploadService : IDisposable
             using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             n = f.Read(head);
         }
-        catch (IOException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return false;
         }

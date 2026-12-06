@@ -124,18 +124,32 @@ public static class MusicAudio
         var info = ReadWavInfo(src) ?? throw new InvalidDataException("The worker's output is not a WAV file the Host can read.");
         var limit = Math.Pow(10, peakLimitDbfs / 20);
 
+        // NaN and infinite samples are skipped here and written as silence below: one +Inf must not turn the gain to zero.
         double peak = 0;
+        long samples = 0, finite = 0;
         ForEachBlock(src, info, ct, block =>
         {
+            samples += block.Length;
             foreach (var v in block)
             {
+                if (!float.IsFinite(v))
+                {
+                    continue;
+                }
+
+                finite++;
                 var a = Math.Abs(v);
-                if (a > peak && !float.IsNaN(v))
+                if (a > peak)
                 {
                     peak = a;
                 }
             }
         });
+        if (samples > 0 && finite == 0)
+        {
+            throw new InvalidDataException("The worker's output holds no finite samples.");
+        }
+
         var gain = peak > limit ? limit / peak : 1.0;
 
         using var dst = new FileStream(output, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920);
@@ -145,7 +159,7 @@ public static class MusicAudio
         {
             for (var i = 0; i < block.Length; i++)
             {
-                var v = float.IsNaN(block[i]) ? 0 : Math.Clamp(block[i] * gain, -1.0, 1.0);
+                var v = float.IsFinite(block[i]) ? Math.Clamp(block[i] * gain, -1.0, 1.0) : 0;
                 var s = (int)Math.Round(v * 8388607);
                 outBuffer[i * 3] = (byte)s;
                 outBuffer[(i * 3) + 1] = (byte)(s >> 8);

@@ -218,8 +218,12 @@ are not JSON are ignored and never logged in full. The worker reads sources only
   action in Settings > Models and storage. The proposed default is: delete results 7 days after the job finished,
   only files in those two folders that match the Host's own name pattern, never anything else. Apps on this PC copy
   the file into their own library before relying on it; `path` is for reading, not for keeping.
-- **Disk.** At `POST` the Host checks free space on the data drive for the expected output (`output_bytes` of the
-  estimate, times two for the work copy) plus 1 GB, and refuses with `507 insufficient_storage` (additive code).
+- **Disk.** Each job claims its peak use of the data drive: the source copy, the worker's 32-bit float WAV files (4/3 of
+  the 24-bit outputs) and the outputs, times a 1.25 safety factor. At `POST` free space must cover this job's claim, the
+  claims of every other open (queued or running) job and 1 GB, else `507 insufficient_storage` (additive code). The
+  claim is released when the job ends in any state; claims live in memory only, so a restarted Host starts with none
+  (and sweeps its work folders). When the job gets the lane the Host checks again, then copies the source into the
+  work folder as part of the job (async and cancellable, never during the `POST`).
 - **Work folders.** `work\<job id>\` under the Host's data folder, removed when the job ends in any state and swept at
   start for leftovers of the Host's own `mus_`/`stm_` names only.
 
@@ -326,6 +330,10 @@ Phases 1-2 do not need any model and can start at once after 1.0.9.
    Store phase.
 3. **Result retention:** proposed 7 days for Host-made music and stems results; until decided, nothing is deleted
    automatically.
+4. **Source length trust (phase 4):** the length of a non-WAV upload is the container duration ffprobe reports. A
+   crafted file can claim a short duration and decode to far more audio, so the length limits and the disk claim
+   could be passed. Phase 4, when ffmpeg decodes every source, must measure the decoded length (stop decoding at the
+   limit) and fail the job with `audio_too_long` when it runs over.
 
 ## 13. Questions for Music Portal
 

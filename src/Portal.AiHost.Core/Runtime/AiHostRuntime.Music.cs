@@ -14,7 +14,7 @@ public sealed partial class AiHostRuntime
     /// </summary>
     private GenerationAvailability? WithMusic(GenerationAvailability? generation, string? deviceId)
     {
-        if (deviceId is not null || MusicInfo?.Invoke() is not { } music)
+        if (deviceId is not null || MusicInfoSafe() is not { } music)
         {
             return generation;
         }
@@ -29,6 +29,19 @@ public sealed partial class AiHostRuntime
         }
 
         return generation;
+    }
+
+    /// <summary>The music section, or null when it is not wired or failed: capabilities never fail because of music.</summary>
+    private MusicAvailability? MusicInfoSafe()
+    {
+        try
+        {
+            return MusicInfo?.Invoke();
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            return null;
+        }
     }
 
     /// <summary>The endpoint names music adds to capabilities while each kind is available.</summary>

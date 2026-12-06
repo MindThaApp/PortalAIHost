@@ -74,13 +74,16 @@ public sealed partial class MusicService
 
     private async Task RunAsync(Job job)
     {
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(job.Cancel.Token, _lifetime.Token);
-        var ct = cts.Token;
+        CancellationTokenSource? cts = null;
+        var ct = CancellationToken.None;
         var moved = new List<string>();
         Action? publish = null;
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
         try
         {
+            // Inside the try: a job that starts after the service was disposed ends cancelled instead of staying queued.
+            cts = CancellationTokenSource.CreateLinkedTokenSource(job.Cancel.Token, _lifetime.Token);
+            ct = cts.Token;
             var queued = new Progress<QueueEvent>(e =>
             {
                 if (e.Kind == QueueEventKind.Queued)
@@ -97,12 +100,13 @@ public sealed partial class MusicService
             }, queued, ct).ConfigureAwait(false);
 
             var kind = job.Prepared.Stems ? MusicModelKinds.Stems : MusicModelKinds.Music;
-            var worker = RequireWorker(kind);
-            if (!ModelsOf(worker, kind).Any(m => m.Id == job.Prepared.Model.Id))
+            var state = RequireWorker(kind);
+            if (!state.Of(kind).Any(m => m.Id == job.Prepared.Model.Id))
             {
                 throw new ApiException(ErrorCodes.ModelNotInstalled, "That model is not installed on this PC any more.") { Details = MusicErrorDetails.Kind(kind) };
             }
 
+            var worker = state.Worker!;
             job.Update(j =>
             {
                 j.State = GenerationJobStates.Running;
@@ -110,6 +114,15 @@ public sealed partial class MusicService
                 j.StartedAt = _o.Time.GetUtcNow();
                 j.QueuePosition = null;
             });
+
+            // The drive may have filled while the job waited: check again (every open job's claim, this one's included).
+            EnsureFree(Interlocked.Read(ref _claimedBytes));
+            job.WorkDir = _o.Output.CreateWorkFolder(job.Id);
+            if (job.Prepared.Source is { } source)
+            {
+                // The worker only ever sees the Host's own copy in the job's work folder; the upload is only read.
+                job.SourceCopy = await CopySourceAsync(source.Path, job.WorkDir, ct).ConfigureAwait(false);
+            }
 
             var t = job.Prepared.Template;
             var request = new MusicWorkRequest
@@ -205,6 +218,17 @@ public sealed partial class MusicService
                 j.Error = byHost ? Error(ErrorCodes.HostStopping, "Portal AI Host is quitting.") : null;
             });
         }
+        catch (ObjectDisposedException) when (cts is null)
+        {
+            // The service was disposed before this job's task began: the Host is quitting.
+            publish = () => job.Update(j =>
+            {
+                j.State = GenerationJobStates.Cancelled;
+                j.Stage = null;
+                j.FinishedAt = _o.Time.GetUtcNow();
+                j.Error = Error(ErrorCodes.HostStopping, "Portal AI Host is quitting.");
+            });
+        }
         catch (ApiException e)
         {
             RemoveMoved(moved);
@@ -213,12 +237,14 @@ public sealed partial class MusicService
         catch (MusicWorkerException e)
         {
             RemoveMoved(moved);
-            publish = () => Fail(job, e.Code, e.Message);
+            var code = WorkerCode(e.Code);
+            _o.Log?.Invoke($"Music job {job.Id} failed: {code} ({Redact(e.Message)})");
+            publish = () => Fail(job, code, WorkerText(code));
         }
         catch (InvalidDataException)
         {
             RemoveMoved(moved);
-            publish = () => Fail(job, ErrorCodes.EngineError, "The engine's output could not be read.");
+            publish = () => Fail(job, ErrorCodes.EngineError, "The engine's output could not be read or held no usable audio.");
         }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
@@ -228,13 +254,69 @@ public sealed partial class MusicService
         }
         finally
         {
+            cts?.Dispose();
+
+            // Removes the whole work folder, a partial source copy included (only the job's own folder, by its strict name).
             if (job.WorkDir is { } work)
             {
                 Guard(() => _o.Output.CleanWorkFolder(work));
             }
 
+            // The claim goes before the state is published, so a client that sees the end can queue its next job at once.
+            ReleaseClaim(job);
             publish?.Invoke();
         }
+    }
+
+    /// <summary>
+    /// Copies the source upload into the job's work folder: a new file (FileMode.CreateNew, never an existing one opened
+    /// for writing), async and cancellable. A cancelled or failed copy leaves a partial file in the work folder, which the
+    /// job removes with the folder. The upload itself is only read.
+    /// </summary>
+    private async Task<string> CopySourceAsync(string from, string workDir, CancellationToken ct)
+    {
+        var to = Path.Combine(workDir, "source" + Path.GetExtension(from).ToLowerInvariant());
+        FileStream src;
+        try
+        {
+            src = new FileStream(from, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        }
+        catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
+        {
+            throw new ApiException(ErrorCodes.NotFound, "The source upload is no longer on this PC.", "source");
+        }
+
+        await using (src.ConfigureAwait(false))
+        {
+            var dst = new FileStream(to, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous);
+            await using (dst.ConfigureAwait(false))
+            {
+                var buffer = new byte[81920];
+                var hook = _o.AfterSourceChunk;
+                int read;
+                try
+                {
+                    while ((read = await src.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+                    {
+                        await dst.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
+                        if (hook is not null)
+                        {
+                            await dst.FlushAsync(ct).ConfigureAwait(false);
+                            await hook(ct).ConfigureAwait(false);
+                            hook = null;
+                        }
+                    }
+
+                    await dst.FlushAsync(ct).ConfigureAwait(false);
+                }
+                catch (IOException e) when (e.HResult is unchecked((int)0x80070070) or unchecked((int)0x80070027))
+                {
+                    throw InsufficientStorage(Interlocked.Read(ref _claimedBytes) + _o.DiskReserveBytes);
+                }
+            }
+        }
+
+        return to;
     }
 
     /// <summary>A cancelled or failed job removes the result files it already moved: only those, by exact name.</summary>
@@ -283,6 +365,9 @@ public sealed partial class MusicService
         public Task? Task { get; set; }
         public string? WorkDir { get; set; }
         public string? SourceCopy { get; set; }
+
+        /// <summary>The disk space this job has claimed; read and cleared with Interlocked (see ReleaseClaim).</summary>
+        public long ClaimBytes;
 
         // Guarded by _lock.
         public string State { get; set; } = GenerationJobStates.Queued;

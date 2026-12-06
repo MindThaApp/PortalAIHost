@@ -1154,7 +1154,8 @@ capabilities. All routes need a token; a job belongs to the app that made it (an
 ```
 
 - `detail`: `ready`, `busy` (a job runs; new ones still queue; `available` stays true), `no_model`, `no_engine` (no music
-  engine on this PC) and later `needs_download`. `detail`, `licence_class`, `kind`, `stage` and output `role` are open
+  engine on this PC), `worker_error` (the music engine failed to say what it has; the rest of capabilities is unaffected)
+  and later `needs_download`. `detail`, `licence_class`, `kind`, `stage` and output `role` are open
   sets: keep unknown values as strings and treat an unknown `detail` as "not available, show the Host's Models page"
   (`portal-ai-host:models?category=music` or `category=stems`).
 - `models` lists `{ id, name, kind, licence_class, max_duration_s, supports }` inside each object. `supports` is a
@@ -1202,7 +1203,9 @@ takes a path.
 - `404 model_not_installed` (`param: "model"`, `details.kind` `music` or `stems`); `400 unsupported_media` (a picture or
   video upload as `source`); `404 not_found` (an unknown or another app's upload); `400 audio_too_long` (`details.max_s`,
   `details.source_s`; 600 s for extend and loop sources, 1200 s for stems); `429 queue_full` (8 open music and stems jobs
-  per app, with `retry_after_ms`); `507 insufficient_storage` (free disk below twice the expected outputs plus 1 GB);
+  per app, with `retry_after_ms`); `507 insufficient_storage` (free disk below the space this job needs - source copy, work
+  files and outputs, with headroom - plus what the other open music and stems jobs on this PC need, plus 1 GB; checked
+  again when the job starts, which then fails with the same code);
   `503 engine_missing` (no music engine on this PC, `details.kind`); `503 host_stopping`.
 
 **Job:**

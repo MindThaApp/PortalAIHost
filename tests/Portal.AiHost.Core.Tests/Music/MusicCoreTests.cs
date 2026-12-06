@@ -125,5 +125,63 @@ public sealed class MusicCoreTests : IDisposable
         var mp3 = await Assert.ThrowsAsync<ApiException>(() => uploads.CreateAsync(owner, "audio/mpeg", null, new MemoryStream("ID3xxxx"u8.ToArray()), default));
         Assert.Equal(ErrorCodes.EngineMissing, mp3.Code);
         Assert.Single(Directory.EnumerateFiles(uploads.Folder, "upl_*"));
+
+        // A paired device may not upload audio (music and stems are same-PC only); nothing is written.
+        var remote = await Assert.ThrowsAsync<ApiException>(() =>
+            uploads.CreateAsync(("app", "dev_0123456789abcdef"), "audio/wav", null, new MemoryStream(FakeMusicWorker.Wav(1)), default));
+        Assert.Equal(ErrorCodes.FeatureDisabled, remote.Code);
+        Assert.Single(Directory.EnumerateFiles(uploads.Folder, "upl_*"));
+    }
+
+    [Fact]
+    public void An_infinite_sample_does_not_silence_the_output_and_all_non_finite_data_fails()
+    {
+        var input = Path.Combine(_root.Path, "inf.wav");
+        MusicAudio.WriteFloatWav(input, [0.5f, float.PositiveInfinity, -0.25f, float.NaN, float.NegativeInfinity, 0.5f], 8000, 2);
+        var output = Path.Combine(_root.Path, "inf-out.wav");
+        MusicAudio.EncodePcm24(input, output, -1.0, default);
+        var bytes = File.ReadAllBytes(output);
+        int Sample(int i) => (bytes[44 + (i * 3)] | (bytes[45 + (i * 3)] << 8) | (bytes[46 + (i * 3)] << 16)) << 8 >> 8;
+
+        // The peak is 0.5 (below -1 dBFS), so the gain stays 1; the non-finite samples are written as silence.
+        Assert.Equal((int)Math.Round(0.5 * 8388607), Sample(0));
+        Assert.Equal(0, Sample(1));
+        Assert.Equal((int)Math.Round(-0.25 * 8388607), Sample(2));
+        Assert.Equal((0, 0), (Sample(3), Sample(4)));
+
+        var junk = Path.Combine(_root.Path, "junk.wav");
+        MusicAudio.WriteFloatWav(junk, [float.NaN, float.PositiveInfinity, float.NegativeInfinity, float.NaN], 8000, 2);
+        var junkOut = Path.Combine(_root.Path, "junk-out.wav");
+        Assert.Throws<InvalidDataException>(() => MusicAudio.EncodePcm24(junk, junkOut, -1.0, default));
+    }
+
+    [Fact]
+    public void The_disk_need_counts_the_source_copy_the_float_work_files_and_the_outputs()
+    {
+        var outputs = 10 * MusicService.OutputBytesPerSecond * 2;
+        var expected = (long)Math.Ceiling((1_000_000 + outputs + (outputs * 4.0 / 3.0)) * MusicService.DiskSafetyFactor);
+        Assert.Equal(expected, MusicService.DiskNeedBytes(1_000_000, 10, 2));
+        Assert.True(MusicService.DiskNeedBytes(1_000_000, 10, 2) - MusicService.DiskNeedBytes(0, 10, 2) >= 1_000_000);
+        Assert.True(MusicService.DiskSafetyFactor > 1);
+        Assert.Equal(4.0 / 3.0, MusicService.WorkingFloatFactor, 9);
+    }
+
+    [Fact]
+    public void Worker_text_is_logged_without_paths_and_clients_get_fixed_texts()
+    {
+        var redacted = MusicService.Redact(@"failed at C:\Users\someone\addon\run.py and \\server\share\x and /home/u/y, and/or z");
+        Assert.DoesNotContain("someone", redacted, StringComparison.Ordinal);
+        Assert.DoesNotContain("server", redacted, StringComparison.Ordinal);
+        Assert.DoesNotContain("home", redacted, StringComparison.Ordinal);
+        Assert.Contains("and/or", redacted, StringComparison.Ordinal);
+        Assert.True(MusicService.Redact(new string('x', 1000)).Length <= 200);
+        Assert.Equal(ErrorCodes.EngineError, MusicService.WorkerCode("python_crashed"));
+        Assert.Equal(ErrorCodes.EngineError, MusicService.WorkerCode(null));
+        Assert.Equal(ErrorCodes.EngineRestarting, MusicService.WorkerCode(ErrorCodes.EngineRestarting));
+        foreach (var code in new[] { ErrorCodes.EngineError, ErrorCodes.EngineRestarting, ErrorCodes.EngineBlockedByWindows, ErrorCodes.InsufficientMemory, ErrorCodes.EngineMissing })
+        {
+            Assert.True(ErrorCatalog.TryGet(code, out _));
+            Assert.False(string.IsNullOrWhiteSpace(MusicService.WorkerText(code)));
+        }
     }
 }

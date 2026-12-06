@@ -37,7 +37,7 @@ public sealed class MusicServiceOptions
     /// <summary>Free bytes on the drive of a folder. Null: the drive's own answer.</summary>
     public Func<string, long?>? FreeSpace { get; init; }
 
-    /// <summary>Kept free on the data drive on top of the expected outputs (twice, for the work copy).</summary>
+    /// <summary>Kept free on the data drive on top of the space every open job has claimed (see MusicService.DiskNeedBytes).</summary>
     public long DiskReserveBytes { get; init; } = 1L << 30;
 
     public int MaxOpenJobsPerApp { get; init; } = MusicLimits.MaxOpenJobsPerApp;
@@ -53,6 +53,12 @@ public sealed class MusicServiceOptions
 
     /// <summary>Tests only: awaited after each result file is moved into place (index, job token).</summary>
     internal Func<int, CancellationToken, Task>? AfterSaveStep { get; init; }
+
+    /// <summary>Tests only: awaited once, after the first block of the source copy is written (job token).</summary>
+    internal Func<CancellationToken, Task>? AfterSourceChunk { get; init; }
+
+    /// <summary>Tests only: runs after a job is recorded and before its task starts.</summary>
+    internal Action? BeforeJobStarts { get; init; }
 }
 
 /// <summary>
@@ -70,10 +76,27 @@ public sealed partial class MusicService : IAsyncDisposable
     /// <summary>Bytes per second of the 24-bit stereo 44.1 kHz WAV outputs (for the disk check and the estimate).</summary>
     public const long OutputBytesPerSecond = 44100L * 2 * 3;
 
+    /// <summary>The worker writes 32-bit float WAV files: 4/3 of the size of the 24-bit outputs made from them.</summary>
+    public const double WorkingFloatFactor = 4.0 / 3.0;
+
+    /// <summary>
+    /// Headroom on a job's peak disk use (source copy + float work files + 24-bit outputs): the worker's own scratch
+    /// files, WAV headers and file-system rounding. 25 % keeps a job from filling the drive when the worker writes a little
+    /// more than the estimate.
+    /// </summary>
+    public const double DiskSafetyFactor = 1.25;
+
     private readonly MusicServiceOptions _o;
     private readonly ConcurrentDictionary<string, Job> _jobs = new(StringComparer.Ordinal);
     private readonly CancellationTokenSource _lifetime = new();
     private int _disposed;
+
+    /// <summary>
+    /// Disk space claimed by every open (queued or running) job: added under the <c>_jobs</c> lock when a job is recorded,
+    /// released once when it ends in any state. Kept in memory only, so a restarted Host starts at zero (its work folders
+    /// are swept at start).
+    /// </summary>
+    private long _claimedBytes;
 
     public MusicService(MusicServiceOptions options)
     {
@@ -83,48 +106,60 @@ public sealed partial class MusicService : IAsyncDisposable
 
     // ---- availability ------------------------------------------------------------------------------
 
-    /// <summary>The worker this Host may use now, or null. A packaged Host never uses an add-on.</summary>
-    private IMusicWorker? UsableWorker(out MusicWorkerCheck? check)
+    /// <summary>One read of the worker: its check and its models, each asked once. Failed: the worker threw.</summary>
+    private sealed record WorkerState(IMusicWorker? Worker, MusicWorkerCheck? Check, IReadOnlyList<MusicModel> Models, bool Failed)
     {
-        check = null;
-        if (_o.Worker is not { } w || (_o.IsPackaged && w.IsAddon))
-        {
-            return null;
-        }
-
-        check = w.Check();
-        return check.Present ? w : null;
+        public IReadOnlyList<MusicModel> Of(string kind) => [.. Models.Where(m => m.Kind == kind)];
     }
 
-    /// <summary>The models of a kind this Host may offer (packaged: cleared catalogue models only).</summary>
-    private IReadOnlyList<MusicModel> ModelsOf(IMusicWorker? worker, string kind)
+    /// <summary>
+    /// The worker this Host may use now and the models it may offer (packaged: no add-on, cleared catalogue models only).
+    /// Never throws: a worker that throws is reported as failed and logged without its message.
+    /// </summary>
+    private WorkerState ReadWorker()
     {
-        if (worker is null)
+        if (_o.Worker is not { } w || (_o.IsPackaged && w.IsAddon))
         {
-            return [];
+            return new(null, null, [], false);
         }
 
         try
         {
-            return [.. MusicAddon.Usable(worker.ListModels(), _o.IsPackaged).Where(m => m.Kind == kind)];
+            var check = w.Check();
+            return check.Present
+                ? new(w, check, MusicAddon.Usable(w.ListModels(), _o.IsPackaged), false)
+                : new(null, check, [], false);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
+        catch (Exception e) when (e is not OutOfMemoryException)
         {
-            _o.Log?.Invoke("Music model list failed: " + e.GetType().Name);
-            return [];
+            _o.Log?.Invoke("Music worker check failed: " + e.GetType().Name);
+            return new(null, null, [], true);
         }
     }
 
-    /// <summary>generation.music and generation.stems of capabilities.</summary>
+    /// <summary>generation.music and generation.stems of capabilities. The worker is asked once per call; never throws.</summary>
     public MusicAvailability Availability()
     {
-        var worker = UsableWorker(out _);
-        var running = _jobs.Values.Any(j => j.SnapshotState() == GenerationJobStates.Running);
+        WorkerState state;
+        bool running;
+        try
+        {
+            state = ReadWorker();
+            running = _jobs.Values.Any(j => j.SnapshotState() == GenerationJobStates.Running);
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            _o.Log?.Invoke("Music availability failed: " + e.GetType().Name);
+            state = new(null, null, [], true);
+            running = false;
+        }
+
         MusicCapability Cap(string kind, double max)
         {
-            var models = ModelsOf(worker, kind);
+            var models = state.Of(kind);
             var detail = models.Count > 0 ? (running ? GenerationDetailStates.Busy : GenerationDetailStates.Ready)
-                : worker is null && !_o.IsPackaged ? GenerationDetailStates.NoEngine
+                : state.Failed ? GenerationDetailStates.WorkerError
+                : state.Worker is null && !_o.IsPackaged ? GenerationDetailStates.NoEngine
                 : GenerationDetailStates.NoModel;
             var available = models.Count > 0;
             return new MusicCapability
@@ -159,11 +194,11 @@ public sealed partial class MusicService : IAsyncDisposable
     /// <summary>GET /host/music/models: the music and stems models this Host offers, the default of each kind first.</summary>
     public List<MusicModelInfo> ListModels()
     {
-        var worker = UsableWorker(out _);
+        var state = ReadWorker();
         var list = new List<MusicModelInfo>();
         foreach (var kind in new[] { MusicModelKinds.Music, MusicModelKinds.Stems })
         {
-            var models = ModelsOf(worker, kind);
+            var models = state.Of(kind);
             list.AddRange(models.Select((m, i) => Info(m, extras: true, isDefault: i == 0)));
         }
 
@@ -220,24 +255,68 @@ public sealed partial class MusicService : IAsyncDisposable
 
     private static string RootOf(bool stems) => stems ? Routes.StemsJobs : Routes.MusicJobs;
 
-    private static (string AppId, string DeviceId) LocalOnly(ApiContext c) =>
-        c.Principal is { } p ? (p.AppId, p.DeviceId) : throw new ApiException(ErrorCodes.AuthRequired, "Authorization: Bearer <token> is required.");
+    /// <summary>
+    /// The caller, refused with feature_disabled unless it is an app on this PC. Every route calls this first, before the
+    /// body is read, so a paired device (LAN or relay: a remote caller, a device id or a non-loopback transport) learns
+    /// nothing from body validation.
+    /// </summary>
+    private static (string AppId, string DeviceId) LocalOnly(ApiContext c)
+    {
+        var p = c.Principal ?? throw new ApiException(ErrorCodes.AuthRequired, "Authorization: Bearer <token> is required.");
+        if (p.IsRemote || c.Request.Caller?.Remote is not null)
+        {
+            throw NotLocal();
+        }
+
+        return (p.AppId, p.DeviceId);
+    }
+
+    private static ApiException NotLocal() =>
+        new(ErrorCodes.FeatureDisabled, "Music and stems work only for apps on this PC in this version.");
 
     /// <summary>Same-PC only in v1: a paired device (LAN or relay) gets feature_disabled on every music route.</summary>
     private static void CheckLocal((string AppId, string DeviceId) owner)
     {
         if (owner.DeviceId != ClientPrincipal.LocalDevice)
         {
-            throw new ApiException(ErrorCodes.FeatureDisabled, "Music and stems work only for apps on this PC in this version.");
+            throw NotLocal();
         }
     }
+
+    // ---- worker errors -----------------------------------------------------------------------------
+
+    [GeneratedRegex(@"(?<![\w])(?:[A-Za-z]:[\\/]|\\\\|/)[^\s""'<>|]*", RegexOptions.CultureInvariant)]
+    private static partial Regex PathLike();
+
+    /// <summary>A worker's own text for the Host log: anything that looks like a path is replaced, and it is cut short.</summary>
+    internal static string Redact(string? text)
+    {
+        var s = PathLike().Replace(text ?? "", "<path>").ReplaceLineEndings(" ");
+        return s.Length > 200 ? s[..200] : s;
+    }
+
+    /// <summary>The codes a worker failure may carry to a client; anything else becomes engine_error.</summary>
+    internal static string WorkerCode(string? code) => code is ErrorCodes.EngineRestarting or ErrorCodes.EngineBlockedByWindows
+        or ErrorCodes.InsufficientMemory or ErrorCodes.EngineMissing
+        ? code
+        : ErrorCodes.EngineError;
+
+    /// <summary>The fixed client text of a worker error code. A worker's own message never reaches a client.</summary>
+    internal static string WorkerText(string code) => code switch
+    {
+        ErrorCodes.EngineMissing => "Music creation and stems are not installed on this PC.",
+        ErrorCodes.EngineBlockedByWindows => "Windows blocked the music engine from starting on this PC.",
+        ErrorCodes.EngineRestarting => "The music engine is restarting. Try again shortly.",
+        ErrorCodes.InsufficientMemory => "This PC does not have enough free memory for the job now.",
+        _ => "The music engine failed on this PC.",
+    };
 
     // ---- create ------------------------------------------------------------------------------------
 
     /// <summary>Everything a checked request needs to run.</summary>
     private sealed record Prepared(
         bool Stems, string Op, MusicModel Model, IReadOnlyList<string> Roles, string Format, double OutputSeconds, double NewSeconds,
-        (string Path, double DurationS)? Source, MusicWorkRequest Template);
+        (string Path, double DurationS, long Bytes)? Source, MusicWorkRequest Template);
 
     [GeneratedRegex("^(C|C#|Db|D|D#|Eb|E|F|F#|Gb|G|G#|Ab|A|A#|Bb|B) (major|minor)$", RegexOptions.CultureInvariant)]
     private static partial Regex KeyPattern();
@@ -373,13 +452,18 @@ public sealed partial class MusicService : IAsyncDisposable
         }
     }
 
-    /// <summary>The usable worker, or the error a create gets without one.</summary>
-    private IMusicWorker RequireWorker(string kind)
+    /// <summary>The usable worker and its models, or the error a create gets without one (fixed texts only).</summary>
+    private WorkerState RequireWorker(string kind)
     {
-        var worker = UsableWorker(out var check);
-        if (worker is not null)
+        var state = ReadWorker();
+        if (state.Worker is not null)
         {
-            return worker;
+            return state;
+        }
+
+        if (state.Failed)
+        {
+            throw new ApiException(ErrorCodes.EngineError, WorkerText(ErrorCodes.EngineError)) { Details = MusicErrorDetails.Kind(kind) };
         }
 
         if (_o.IsPackaged)
@@ -387,21 +471,26 @@ public sealed partial class MusicService : IAsyncDisposable
             throw new ApiException(ErrorCodes.ModelNotInstalled, $"No {kind} model is installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
         }
 
-        var code = check?.Code is ErrorCodes.EngineBlockedByWindows ? ErrorCodes.EngineBlockedByWindows : ErrorCodes.EngineMissing;
-        throw new ApiException(code, check?.Reason ?? "Music creation and stems are not installed on this PC.") { Details = MusicErrorDetails.Kind(kind) };
+        if (state.Check?.Reason is { Length: > 0 } reason)
+        {
+            _o.Log?.Invoke("Music worker unavailable: " + Redact(reason));
+        }
+
+        var code = state.Check?.Code is ErrorCodes.EngineBlockedByWindows ? ErrorCodes.EngineBlockedByWindows : ErrorCodes.EngineMissing;
+        throw new ApiException(code, WorkerText(code)) { Details = MusicErrorDetails.Kind(kind) };
     }
 
     /// <summary>The model a job runs: the named one, or the first of the kind that can do the operation.</summary>
-    private MusicModel PickModel(IMusicWorker worker, string kind, string? wanted, Func<MusicModel, bool> can, string cannot, string cannotParam = "model")
+    private static MusicModel PickModel(WorkerState state, string kind, string? wanted, Func<MusicModel, bool> can, string cannot, string cannotParam = "model")
     {
-        var models = ModelsOf(worker, kind);
+        var models = state.Of(kind);
         if (wanted is { Length: > 0 })
         {
             var named = models.FirstOrDefault(m => m.Id == wanted);
             if (named is null)
             {
                 var other = kind == MusicModelKinds.Music ? MusicModelKinds.Stems : MusicModelKinds.Music;
-                if (ModelsOf(worker, other).Any(m => m.Id == wanted))
+                if (state.Of(other).Any(m => m.Id == wanted))
                 {
                     throw Unsupported("model", $"That model is a {other} model.");
                 }
@@ -427,8 +516,8 @@ public sealed partial class MusicService : IAsyncDisposable
         return FormatsOf(stems).Contains(f) ? f : throw Unsupported("format", $"This Host does not make {f} files now (capabilities: formats).");
     }
 
-    /// <summary>The caller's audio upload, checked against the length limit.</summary>
-    private (string Path, double DurationS) ResolveSource((string AppId, string DeviceId) owner, MusicSource source, double maxS)
+    /// <summary>The caller's audio upload, checked against the length limit, with its size (for the disk claim).</summary>
+    private (string Path, double DurationS, long Bytes) ResolveSource((string AppId, string DeviceId) owner, MusicSource source, double maxS)
     {
         var id = source.Upload!.Trim();
         var audio = _o.Uploads?.ResolveAudio(owner, id);
@@ -454,7 +543,17 @@ public sealed partial class MusicService : IAsyncDisposable
             };
         }
 
-        return audio.Value;
+        long bytes;
+        try
+        {
+            bytes = new FileInfo(audio.Value.Path).Length;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new ApiException(ErrorCodes.NotFound, "No audio upload with that id.", "source");
+        }
+
+        return (audio.Value.Path, audio.Value.DurationS, bytes);
     }
 
     private static IReadOnlyList<string> VariationRoles(int count) =>
@@ -472,9 +571,9 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         ValidateMusicShape(r, kind);
-        var worker = RequireWorker(MusicModelKinds.Music);
+        var state = RequireWorker(MusicModelKinds.Music);
         var lyrics = r.Lyrics is { Length: > 0 };
-        var model = PickModel(worker, MusicModelKinds.Music, r.Model, m => m.Can(kind),
+        var model = PickModel(state, MusicModelKinds.Music, r.Model, m => m.Can(kind),
             $"That model cannot do kind {kind}.");
         if (lyrics && !model.Can("lyrics"))
         {
@@ -486,14 +585,26 @@ public sealed partial class MusicService : IAsyncDisposable
             throw Bad("duration_s", $"This model makes at most {model.MaxDurationS:0} seconds.");
         }
 
-        var format = PickFormat(r.Format, stems: false);
-        (string Path, double DurationS)? source = r.Source is { } s ? ResolveSource(owner, s, MusicLimits.MaxExtendSourceS) : null;
-        var count = kind == MusicJobKinds.Extend ? 1 : r.Count ?? 1;
         var bars = kind == MusicJobKinds.Loop ? r.Bars ?? 4 : (int?)null;
+        var loopSeconds = bars is { } b ? b * 4 * 60 / (r.Bpm ?? 120) : 0;
+        if (loopSeconds > model.MaxDurationS)
+        {
+            throw Bad("bars", $"This loop would be {loopSeconds:0} seconds; this model makes at most {model.MaxDurationS:0}. Use fewer bars or a faster bpm.");
+        }
+
+        var extendSeconds = r.ExtendS ?? MusicLimits.DefaultExtendS;
+        if (kind == MusicJobKinds.Extend && extendSeconds > model.MaxDurationS)
+        {
+            throw Bad("extend_s", $"This model adds at most {model.MaxDurationS:0} seconds.");
+        }
+
+        var format = PickFormat(r.Format, stems: false);
+        (string Path, double DurationS, long Bytes)? source = r.Source is { } s ? ResolveSource(owner, s, MusicLimits.MaxExtendSourceS) : null;
+        var count = kind == MusicJobKinds.Extend ? 1 : r.Count ?? 1;
         (double newSeconds, double outputSeconds) = kind switch
         {
-            MusicJobKinds.Extend => (r.ExtendS ?? MusicLimits.DefaultExtendS, source!.Value.DurationS + (r.ExtendS ?? MusicLimits.DefaultExtendS)),
-            MusicJobKinds.Loop => (bars!.Value * 4 * 60 / (r.Bpm ?? 120), bars.Value * 4 * 60 / (r.Bpm ?? 120)),
+            MusicJobKinds.Extend => (extendSeconds, source!.Value.DurationS + extendSeconds),
+            MusicJobKinds.Loop => (loopSeconds, loopSeconds),
             _ => (r.DurationS ?? MusicLimits.DefaultDurationS, r.DurationS ?? MusicLimits.DefaultDurationS),
         };
         var roles = VariationRoles(count);
@@ -548,8 +659,8 @@ public sealed partial class MusicService : IAsyncDisposable
         }
 
         var stems = r.Stems ?? [.. StemNames.Four];
-        var worker = RequireWorker(MusicModelKinds.Stems);
-        var picked = PickModel(worker, MusicModelKinds.Stems, r.Model, m => stems.All(m.Can), "That model cannot make every stem asked for (piano and guitar need a 6-stem model).", "stems");
+        var state = RequireWorker(MusicModelKinds.Stems);
+        var picked = PickModel(state, MusicModelKinds.Stems, r.Model, m => stems.All(m.Can), "That model cannot make every stem asked for (piano and guitar need a 6-stem model).", "stems");
         var fmt = PickFormat(r.Format, stems: true);
         var src = ResolveSource(owner, source, MusicLimits.MaxStemsSourceS);
         var template = new MusicWorkRequest
@@ -566,8 +677,11 @@ public sealed partial class MusicService : IAsyncDisposable
         return new Prepared(true, MusicJobKinds.Separate, picked, stems, fmt, src.DurationS, src.DurationS, src, template);
     }
 
-    /// <summary>The checks that need the queue and the disk, shared by create and estimate.</summary>
-    private void CheckCapacity((string AppId, string DeviceId) owner, Prepared p)
+    /// <summary>
+    /// The checks that need the queue and the disk, shared by create and estimate. Returns the disk space the job claims.
+    /// The disk check counts the space every other open job has claimed, so jobs queued together cannot overcommit the drive.
+    /// </summary>
+    private long CheckCapacity((string AppId, string DeviceId) owner, Prepared p)
     {
         var open = _jobs.Values.Count(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId && !j.IsFinal);
         if (open >= _o.MaxOpenJobsPerApp)
@@ -576,14 +690,47 @@ public sealed partial class MusicService : IAsyncDisposable
                 retryAfterMs: 10_000);
         }
 
-        var needed = (OutputBytes(p) * 2) + _o.DiskReserveBytes;
-        var free = FreeBytes();
-        if (free is { } f && f < needed)
+        var need = DiskNeedBytes(p.Source?.Bytes ?? 0, p.OutputSeconds, p.Roles.Count);
+        EnsureFree(Interlocked.Read(ref _claimedBytes) + need);
+        return need;
+    }
+
+    /// <summary>Throws insufficient_storage unless the data drive has <paramref name="claimed"/> plus the reserve free.</summary>
+    private void EnsureFree(long claimed)
+    {
+        var needed = claimed + _o.DiskReserveBytes;
+        if (FreeBytes() is { } f && f < needed)
         {
-            throw new ApiException(ErrorCodes.InsufficientStorage, "There is not enough free disk space on this PC for the result.")
-            {
-                Details = new() { ["needed_bytes"] = JsonSerializer.SerializeToElement(needed, AiHostJsonContext.Default.Int64) },
-            };
+            throw InsufficientStorage(needed);
+        }
+    }
+
+    private static ApiException InsufficientStorage(long needed) =>
+        new(ErrorCodes.InsufficientStorage, "There is not enough free disk space on this PC for the result.")
+        {
+            Details = new() { ["needed_bytes"] = JsonSerializer.SerializeToElement(needed, AiHostJsonContext.Default.Int64) },
+        };
+
+    /// <summary>
+    /// A job's peak use of the data drive: the source copy, the worker's 32-bit float WAV files (4/3 of the outputs) and
+    /// the 24-bit outputs, times <see cref="DiskSafetyFactor"/>.
+    /// </summary>
+    public static long DiskNeedBytes(long sourceBytes, double outputSeconds, int outputs)
+    {
+        var output = (double)(long)Math.Ceiling(outputSeconds * OutputBytesPerSecond) * outputs;
+        return (long)Math.Ceiling((Math.Max(0, sourceBytes) + output + (output * WorkingFloatFactor)) * DiskSafetyFactor);
+    }
+
+    /// <summary>The disk space open jobs have claimed now (tests and diagnostics).</summary>
+    internal long ClaimedBytes => Interlocked.Read(ref _claimedBytes);
+
+    /// <summary>Releases a job's disk claim; safe to call more than once (only the first call releases).</summary>
+    private void ReleaseClaim(Job job)
+    {
+        var claim = Interlocked.Exchange(ref job.ClaimBytes, 0);
+        if (claim != 0)
+        {
+            Interlocked.Add(ref _claimedBytes, -claim);
         }
     }
 
@@ -609,7 +756,7 @@ public sealed partial class MusicService : IAsyncDisposable
     public Task<MusicEstimate> EstimateAsync((string AppId, string DeviceId) owner, MusicJobRequest request, CancellationToken ct)
     {
         var p = PrepareMusic(owner, request);
-        CheckCapacity(owner, p);
+        _ = CheckCapacity(owner, p);
         return Task.FromResult(new MusicEstimate
         {
             Model = p.Model.Id,
@@ -625,40 +772,24 @@ public sealed partial class MusicService : IAsyncDisposable
     public Task<MusicJob> CreateStemsAsync((string AppId, string DeviceId) owner, StemsJobRequest request, CancellationToken ct) =>
         Task.FromResult(Start(owner, PrepareStems(owner, request)));
 
+    /// <summary>
+    /// Records the job with its disk claim and starts its task. Nothing touches the disk here: the work folder and the
+    /// source copy are made by the job itself once it holds the lane, so the POST answers at once with the job queued.
+    /// </summary>
     private MusicJob Start((string AppId, string DeviceId) owner, Prepared p)
     {
         Job job;
         lock (_jobs)
         {
-            CheckCapacity(owner, p);
+            var claim = CheckCapacity(owner, p);
             var id = (p.Stems ? "stm_" : "mus_") + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
-            job = new Job(id, p, owner.AppId, owner.DeviceId, _o.Time.GetUtcNow(), EstimateSeconds(p));
+            job = new Job(id, p, owner.AppId, owner.DeviceId, _o.Time.GetUtcNow(), EstimateSeconds(p)) { ClaimBytes = claim };
+            Interlocked.Add(ref _claimedBytes, claim);
             _jobs[id] = job;
         }
 
-        try
-        {
-            job.WorkDir = _o.Output.CreateWorkFolder(job.Id);
-            if (p.Source is { } src)
-            {
-                // The worker only ever sees the Host's own copy in the job's work folder; the upload is only read.
-                var copy = Path.Combine(job.WorkDir, "source" + Path.GetExtension(src.Path).ToLowerInvariant());
-                File.Copy(src.Path, copy, overwrite: false);
-                job.SourceCopy = copy;
-            }
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            _jobs.TryRemove(job.Id, out _);
-            if (job.WorkDir is { } w)
-            {
-                Guard(() => _o.Output.CleanWorkFolder(w));
-            }
-
-            throw new ApiException(ErrorCodes.InternalError, "The job could not be prepared on this PC.");
-        }
-
         Prune();
+        _o.BeforeJobStarts?.Invoke();
         job.Task = Task.Run(() => RunAsync(job));
         return job.Snapshot();
     }

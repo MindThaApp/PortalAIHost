@@ -36,6 +36,24 @@ public sealed class FakeMusicWorker : IMusicWorker
     /// <summary>Fail after preparing with this error code.</summary>
     public string? FailWith { get; set; }
 
+    /// <summary>The message of the failure above (a worker's own text, which must never reach a client).</summary>
+    public string FailMessage { get; set; } = "The fake worker failed.";
+
+    /// <summary>The reason Check gives while the worker is not present.</summary>
+    public string CheckReason { get; set; } = "The fake worker is off.";
+
+    /// <summary>Check throws this.</summary>
+    public Exception? CheckThrows { get; set; }
+
+    /// <summary>ListModels throws this.</summary>
+    public Exception? ListThrows { get; set; }
+
+    private int _checkCalls;
+    private int _listCalls;
+
+    public int CheckCalls => Volatile.Read(ref _checkCalls);
+    public int ListCalls => Volatile.Read(ref _listCalls);
+
     /// <summary>Report each output's fractions from 1 down to 0.</summary>
     public bool BackwardFractions { get; set; }
 
@@ -53,9 +71,17 @@ public sealed class FakeMusicWorker : IMusicWorker
         Release = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
-    public MusicWorkerCheck Check() => Present ? new(true) : new(false, "The fake worker is off.");
+    public MusicWorkerCheck Check()
+    {
+        Interlocked.Increment(ref _checkCalls);
+        return CheckThrows is { } e ? throw e : Present ? new(true) : new(false, CheckReason);
+    }
 
-    public IReadOnlyList<MusicModel> ListModels() => [.. Models];
+    public IReadOnlyList<MusicModel> ListModels()
+    {
+        Interlocked.Increment(ref _listCalls);
+        return ListThrows is { } e ? throw e : [.. Models];
+    }
 
     public async Task<IReadOnlyList<MusicWorkerOutput>> RunAsync(MusicWorkRequest request, IProgress<MusicWorkerProgress> progress, CancellationToken ct)
     {
@@ -76,7 +102,7 @@ public sealed class FakeMusicWorker : IMusicWorker
         Say(MusicStages.Preparing, 1);
         if (FailWith is { } code)
         {
-            throw new MusicWorkerException(code, "The fake worker failed.");
+            throw new MusicWorkerException(code, FailMessage);
         }
 
         var main = request.Op == MusicJobKinds.Separate ? MusicStages.Separating : MusicStages.Generating;

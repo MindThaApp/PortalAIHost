@@ -144,6 +144,11 @@ public sealed class MusicDeviceTests : IAsyncLifetime
             (HttpMethod.Delete, $"{Routes.MusicJobs}/{job}", null),
             (HttpMethod.Get, $"{Routes.MusicJobs}/{job}/result", null),
             (HttpMethod.Get, $"{Routes.StemsJobs}/stm_00000000000000000000000000000000/result/out_1", null),
+
+            // The device check comes before the body is read: a malformed body still answers feature_disabled.
+            (HttpMethod.Post, Routes.MusicJobs, """{ "prompt": """),
+            (HttpMethod.Post, Routes.MusicEstimate, """[1, 2"""),
+            (HttpMethod.Post, Routes.StemsJobs, """{ "source": 7 }"""),
         })
         {
             var (s, body) = await CallAsync(client, method, path, json, token);
