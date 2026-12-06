@@ -29,6 +29,7 @@
     <Project Path="tests/Portal.AiHost.Client.Tests/Portal.AiHost.Client.Tests.csproj" />
     <Project Path="tests/PortalAIHost.App.Tests/PortalAIHost.App.Tests.csproj" />
     <Project Path="tests/PortalAIHost.Soak/PortalAIHost.Soak.csproj" />
+    <Project Path="tests/PortalAIHost.Smoke/PortalAIHost.Smoke.csproj" />
   </Folder>
 </Solution>
 
