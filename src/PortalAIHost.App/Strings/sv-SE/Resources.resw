@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Inställningar är nu en kort lista med ämnen i stället för en lång sida: AI på den här datorn, Hastighet och minne, Modeller och lagring, Andra enheter, Utseende och känsla, Integritet, Verktygsåtkomst. Skärmläsarbeskrivningarna för två reglage har också rättats.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Behåll en förfrågan på den här datorn</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Appar kan nu be om att en förfrågan aldrig skickas till din andra dator.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Fungerar med andra AI-appar</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Värden kan nu använda modeller från andra AI-appar som redan körs på den här datorn. Det är avstängt som standard, når bara appar på den här datorn och du tillåter det för varje app. Nycklar som de här apparna behöver förblir skyddade på den här datorn.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>En ny startsida för Inställningar</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Inställningar öppnas nu på en startsida med statuskort i realtid och en sökruta. Varje sida håller mindre vanliga alternativ under Finjustering och har en knapp Återställ standardvärden.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Visa mig</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Visa mig: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Jag förstår</value></data>

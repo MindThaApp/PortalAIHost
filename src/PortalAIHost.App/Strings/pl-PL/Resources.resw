@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Ustawienia to teraz krótka lista tematów zamiast jednej długiej strony: AI na tym komputerze, Szybkość i pamięć, Modele i miejsce, Inne urządzenia, Wygląd i działanie, Prywatność, Dostęp narzędzi. Poprawiono też opisy dla czytników ekranu dwóch przełączników.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Zostaw żądanie na tym komputerze</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikacje mogą teraz prosić, aby żądanie nigdy nie było wysyłane na drugi komputer.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Współpracuje z innymi aplikacjami AI</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Host może teraz używać modeli z innych aplikacji AI, które już działają na tym komputerze. Funkcja jest domyślnie wyłączona, dociera tylko do aplikacji na tym komputerze, a zgodę wyraża się osobno dla każdej aplikacji. Klucze potrzebne tym aplikacjom pozostają chronione na tym komputerze.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Nowa strona główna ustawień</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Ustawienia otwierają się teraz na stronie głównej z kartami stanu na żywo i polem wyszukiwania. Każda strona trzyma rzadziej używane opcje w sekcji Dostrajanie i ma przycisk Przywróć domyślne.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Pokaż mi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Pokaż: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Rozumiem</value></data>

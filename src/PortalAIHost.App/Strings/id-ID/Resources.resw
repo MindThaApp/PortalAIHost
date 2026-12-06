@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang: AI di PC ini, Kecepatan dan memori, Model dan penyimpanan, Perangkat lain, Tampilan dan nuansa, Privasi, Akses alat. Deskripsi pembaca layar untuk dua sakelar juga sudah diperbaiki.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Biarkan permintaan tetap di PC ini</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikasi kini dapat meminta agar suatu permintaan tidak pernah dikirim ke PC Anda yang lain.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Berfungsi dengan aplikasi AI lain</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Host kini dapat memakai model dari aplikasi AI lain yang sudah berjalan di PC ini. Fitur ini nonaktif secara default, hanya menjangkau aplikasi di PC ini, dan Anda mengizinkannya untuk setiap aplikasi. Kunci yang dibutuhkan aplikasi tersebut tetap terlindungi di PC ini.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Beranda Pengaturan yang baru</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Pengaturan kini terbuka di halaman beranda dengan kartu status langsung dan kotak pencarian. Setiap halaman menyimpan opsi yang jarang dipakai di Penyetelan lanjutan dan memiliki tombol Pulihkan default.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Tunjukkan: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Mengerti</value></data>

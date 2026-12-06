@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Cài đặt giờ là một danh sách ngắn các chủ đề thay vì một trang dài: AI trên PC này, Tốc độ và bộ nhớ, Mô hình và lưu trữ, Thiết bị khác, Giao diện và cảm giác, Quyền riêng tư, Truy cập công cụ. Mô tả cho trình đọc màn hình của hai công tắc cũng đã được sửa.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Giữ yêu cầu trên PC này</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Ứng dụng giờ có thể yêu cầu không bao giờ gửi một yêu cầu sang PC khác của bạn.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Hoạt động với các ứng dụng AI khác</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Máy chủ giờ có thể dùng mô hình của các ứng dụng AI khác đang chạy sẵn trên PC này. Tính năng này tắt theo mặc định, chỉ kết nối tới các ứng dụng trên PC này, và bạn cho phép theo từng ứng dụng. Các khóa mà những ứng dụng này cần vẫn được bảo vệ trên PC này.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Trang chủ mới cho Cài đặt</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Cài đặt giờ mở ra một trang chủ với các thẻ trạng thái trực tiếp và hộp tìm kiếm. Mỗi trang giữ các tùy chọn ít dùng trong Tinh chỉnh và có nút Khôi phục mặc định.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Hiển thị cho tôi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Hiển thị cho tôi: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Đã hiểu</value></data>

@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Die Einstellungen sind jetzt eine kurze Liste von Themen statt einer langen Seite: KI auf diesem PC, Tempo und Speicher, Modelle und Speicherplatz, Andere Geräte, Aussehen und Bedienung, Datenschutz, Tool-Zugriff. Die Beschreibungen zweier Schalter für Screenreader wurden außerdem korrigiert.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Eine Anfrage auf diesem PC behalten</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Apps können jetzt verlangen, dass eine Anfrage nie an Ihren anderen PC gesendet wird.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Funktioniert mit anderen KI-Apps</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Der Host kann jetzt Modelle anderer KI-Apps nutzen, die bereits auf diesem PC laufen. Die Funktion ist standardmäßig aus, erreicht nur Apps auf diesem PC, und Sie erlauben sie für jede App einzeln. Schlüssel, die diese Apps brauchen, bleiben auf diesem PC geschützt.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Eine neue Startseite für die Einstellungen</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Die Einstellungen öffnen sich jetzt mit einer Startseite mit Live-Statuskarten und einem Suchfeld. Jede Seite hält seltener gebrauchte Optionen unter Feinabstimmung bereit und hat eine Schaltfläche Standardwerte wiederherstellen.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Anzeigen</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Anzeigen: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Verstanden</value></data>

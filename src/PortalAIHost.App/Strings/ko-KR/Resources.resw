@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>설정이 긴 한 페이지 대신 짧은 항목 목록으로 바뀌었습니다: 이 PC의 AI, 속도 및 메모리, 모델 및 저장소, 다른 장치, 모양과 느낌, 개인 정보, 도구 액세스. 스위치 두 개의 화면 읽기 프로그램 설명도 바로잡았습니다.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>요청을 이 PC에 두기</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>앱이 요청을 다른 PC로 보내지 않도록 요구할 수 있습니다.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>다른 AI 앱과 함께 작동</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>호스트가 이제 이 PC에서 이미 실행 중인 다른 AI 앱의 모델을 사용할 수 있습니다. 기본값은 꺼짐이며, 이 PC의 앱에만 연결하고, 앱마다 따로 허용합니다. 이러한 앱에 필요한 키는 이 PC에서 보호된 상태로 유지됩니다.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>새로운 설정 홈</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>설정이 이제 실시간 상태 카드와 검색 상자가 있는 홈 페이지로 열립니다. 각 페이지는 자주 쓰지 않는 옵션을 세부 조정에 모아 두고 기본값 복원 버튼을 제공합니다.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>보여 주기</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>보여 주기: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>확인</value></data>

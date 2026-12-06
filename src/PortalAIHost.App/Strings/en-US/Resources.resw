@@ -406,6 +406,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Settings is now a short list of topics instead of one long page: This PC's AI, Speed and memory, Models and storage, Other devices, Look and feel, Privacy, Tool access. The screen reader descriptions of two switches are also corrected.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Keep a request on this PC</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Apps can now ask that a request is never sent to your other PC.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Works with other AI apps</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>The Host can now use models from other AI apps already running on this PC. It is off by default, only reaches apps on this PC, and you allow it for each app. Keys these apps need stay protected on this PC.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>A new Settings home</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Settings now opens on a home page with live status cards and a search box. Each page keeps less common options under Fine-tune and has a Restore defaults button.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Show me</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Show me: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Got it</value></data>

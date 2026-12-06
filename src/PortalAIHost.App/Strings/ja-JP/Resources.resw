@@ -390,6 +390,10 @@
   <data name="Vm_Wn20Body" xml:space="preserve"><value>設定は、長い 1 ページではなく短いトピックの一覧になりました: この PC の AI、速度とメモリ、モデルとストレージ、その他のデバイス、外観と操作感、プライバシー、ツールのアクセス。2 つのスイッチのスクリーン リーダー向け説明も修正しました。</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>リクエストをこの PC に留める</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>アプリは、リクエストを別の PC に送らないよう求められるようになりました。</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>ほかのAIアプリと連携</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>このPCですでに動いているほかのAIアプリのモデルを、ホストが使えるようになりました。初期設定ではオフで、このPC上のアプリにだけ接続し、アプリごとに許可します。これらのアプリに必要なキーは、このPC上で保護されたままです。</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>新しい設定ホーム</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>設定は、リアルタイムの状態カードと検索ボックスがあるホームページから開くようになりました。各ページでは、あまり使わないオプションを詳細調整にまとめ、既定値に戻すボタンも用意しています。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>

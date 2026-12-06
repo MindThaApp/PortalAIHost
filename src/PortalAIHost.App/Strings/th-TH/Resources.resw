@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>การตั้งค่าตอนนี้เป็นรายการหัวข้อสั้น ๆ แทนที่จะเป็นหน้ายาวหน้าเดียว: AI ของพีซีเครื่องนี้, ความเร็วและหน่วยความจำ, โมเดลและพื้นที่จัดเก็บ, อุปกรณ์อื่น, รูปลักษณ์และการใช้งาน, ความเป็นส่วนตัว, การเข้าถึงของเครื่องมือ คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของสวิตช์สองตัวได้รับการแก้ไขแล้วด้วย</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>เก็บคำขอไว้บนพีซีเครื่องนี้</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>แอปสามารถขอให้คำขอหนึ่งไม่ถูกส่งไปยังพีซีเครื่องอื่นของคุณได้แล้ว</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>ทำงานร่วมกับแอป AI อื่น</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>โฮสต์สามารถใช้โมเดลจากแอป AI อื่นที่ทำงานอยู่บนพีซีเครื่องนี้แล้ว ฟีเจอร์นี้ปิดอยู่ตามค่าเริ่มต้น เข้าถึงได้เฉพาะแอปบนพีซีเครื่องนี้ และคุณอนุญาตเป็นรายแอป คีย์ที่แอปเหล่านี้ต้องใช้จะได้รับการปกป้องไว้บนพีซีเครื่องนี้</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>หน้าแรกใหม่ของการตั้งค่า</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>การตั้งค่าจะเปิดที่หน้าแรกซึ่งมีการ์ดสถานะแบบสดและช่องค้นหา แต่ละหน้าเก็บตัวเลือกที่ใช้น้อยไว้ใต้ปรับแต่งละเอียด และมีปุ่มคืนค่าเริ่มต้น</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>แสดงให้ดู</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>แสดงให้ดู: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>เข้าใจแล้ว</value></data>

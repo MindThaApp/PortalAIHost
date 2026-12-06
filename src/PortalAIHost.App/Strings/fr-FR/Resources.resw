@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Les paramètres sont maintenant une courte liste de thèmes au lieu d'une longue page : IA de ce PC, Vitesse et mémoire, Modèles et stockage, Autres appareils, Apparence et confort, Confidentialité, Accès des outils. Les descriptions pour lecteur d'écran de deux commutateurs sont aussi corrigées.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Garder une requête sur ce PC</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Les applications peuvent maintenant demander qu'une requête ne soit jamais envoyée à votre autre PC.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Fonctionne avec d'autres applications d'IA</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>L'hôte peut désormais utiliser les modèles d'autres applications d'IA déjà en cours d'exécution sur ce PC. C'est désactivé par défaut, cela ne joint que des applications de ce PC, et vous l'autorisez application par application. Les clés dont ces applications ont besoin restent protégées sur ce PC.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Un nouvel accueil pour les paramètres</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Les paramètres s'ouvrent désormais sur une page d'accueil avec des cartes d'état en direct et une zone de recherche. Chaque page range les options moins courantes sous Réglages avancés et offre un bouton Rétablir les valeurs par défaut.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Me le montrer</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Me montrer : {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Compris</value></data>
