@@ -209,6 +209,10 @@ Für Entwickler: Der Host bietet eine OpenAI-kompatible lokale API unter `http:/
 
 Mit dem Tool-Zugriff kann ein Skript, ein Editor oder ein Befehlszeilenprogramm auf diesem PC die KI hier nutzen, ohne den Weg über eine App. Er ist standardmäßig aus. Öffnen Sie **Einstellungen > Tool-Zugriff**, schalten Sie ihn ein und wählen Sie **Token erstellen**. Prüfen Sie Namen und Grenzen (was das Token darf und, wenn Sie möchten, wann es nicht mehr funktioniert) und erstellen Sie es dann. Das Token wird nur einmal angezeigt, kopieren Sie es also in das Tool. Token funktionieren nur auf diesem PC, nie von anderen Geräten. Mit **Widerrufen** stoppen Sie das Tool sofort; das Token bleibt ausgegraut in der Liste.
 
+### Funktioniert mit
+
+„Funktioniert mit“ lässt diese App die Modelle anderer Apps nutzen, die schon auf diesem PC laufen, etwa Ollama, LM Studio oder Jan. Es ist standardmäßig aus. Öffne **Einstellungen > Funktioniert mit**, schalte **Apps nutzen, die ich schon habe** ein und wähle **Erneut suchen**, um zu sehen, welche dieser Apps laufen. Wähle **Hinzufügen** bei den gewünschten Apps oder **Manuell hinzufügen**, um eine Adresse wie 127.0.0.1:8080 einzugeben. Diese Apps arbeiten über die Adresse, die sie auf diesem PC bereitstellen, und nur Adressen auf diesem PC werden akzeptiert. Verlangt eine App einen API-Schlüssel, füge ihn einmal ein: Er bleibt auf diesem PC, ist für dein Windows-Konto geschützt und wird nie wieder angezeigt. Jede App zeigt, ob sie läuft und wie viele Modelle sie hat, und was jedes Modell kann, steht in Worten; sagt eine App nichts dazu, steht dort „Von dieser App nicht gemeldet“, und du kannst die Fähigkeit selbst ankreuzen, wenn du weißt, dass das Modell sie hat. Öffne dann **Geräte und Apps** und schalte für jede erlaubte App **Modelle von Apps nutzen, die Sie ausführen, etwa Ollama** ein; es ist standardmäßig aus. **Entfernen** entfernt nur die Verbindung, in der anderen App wird nichts gelöscht. Diese App steht in keiner Verbindung zu diesen Apps; ihre Namen werden nur genannt, um zu zeigen, welche Apps sie nutzen kann.
+
 ---
 
 ## 6. Ausprobieren

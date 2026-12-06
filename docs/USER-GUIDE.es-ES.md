@@ -209,6 +209,10 @@ Para desarrolladores: el host ofrece una API local compatible con OpenAI en `htt
 
 El acceso de herramientas permite que un script, un editor o un programa de línea de comandos de este PC use aquí la IA sin pasar por una aplicación. Está desactivado de forma predeterminada. Abra **Configuración > Acceso de herramientas**, actívelo y elija **Crear token**. Revise el nombre y los límites (qué puede hacer el token y, si lo desea, cuándo deja de funcionar) y créelo. El token se muestra una sola vez, así que cópielo en la herramienta. Los tokens solo funcionan en este PC, nunca desde otros dispositivos. Con **Revocar** la herramienta se detiene al instante; el token permanece en la lista, atenuado.
 
+### Funciona con
+
+«Funciona con» permite que esta aplicación use los modelos de otras aplicaciones que ya se ejecutan en este PC, como Ollama, LM Studio o Jan. Está desactivado de forma predeterminada. Abre **Configuración > Funciona con**, activa **Usar las aplicaciones que ya tengo** y elige **Buscar de nuevo** para ver cuáles se están ejecutando. Elige **Añadir** junto a las que quieras, o **Añadir manualmente** para escribir una dirección como 127.0.0.1:8080. Estas aplicaciones funcionan a través de la dirección que publican en este PC, y solo se aceptan direcciones de este PC. Si una aplicación pide una clave de API, pégala una vez: se queda en este PC, protegida para tu cuenta de Windows, y no se vuelve a mostrar. Cada aplicación indica si se está ejecutando y cuántos modelos tiene, y lo que puede hacer cada modelo se muestra con palabras; cuando la aplicación no lo indica, aparece «No indicado por esta aplicación», y puedes marcar la capacidad tú mismo si sabes que el modelo la tiene. Después abre **Dispositivos y aplicaciones** y activa **Usar modelos de aplicaciones que ejecutas, como Ollama** para cada aplicación que permitas; está desactivado de forma predeterminada. **Quitar** solo quita la conexión y no se elimina nada de la otra aplicación. Esta aplicación no tiene relación con esas aplicaciones; sus nombres solo se usan para indicar cuáles puede usar.
+
 ---
 
 ## 6. Pruébalo

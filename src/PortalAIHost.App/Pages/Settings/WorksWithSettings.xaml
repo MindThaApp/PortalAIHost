@@ -1,0 +1,298 @@
+<UserControl
+    x:Class="PortalAIHost.App.Pages.Settings.WorksWithSettings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:PortalAIHost.App.ViewModels">
+    <StackPanel Spacing="16">
+        <InfoBar x:Name="ResultBar" IsOpen="{x:Bind WorksWith.HasMessage, Mode=OneWay}" Message="{x:Bind WorksWith.Message, Mode=OneWay}" IsClosable="False" />
+
+        <!-- Header card: the title names the apps found or added, then the main switch. -->
+        <Border Style="{StaticResource CardBorder}">
+            <StackPanel Spacing="12">
+                <TextBlock Text="{x:Bind WorksWith.TitleText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
+                           AutomationProperties.HeadingLevel="Level2" />
+                <ToggleSwitch x:Name="AccessSwitch" x:Uid="SettingsWwEnable" IsOn="{x:Bind WorksWith.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}" />
+                <TextBlock x:Uid="SettingsWwEnableHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Uid="SettingsWwOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind WorksWith.IsOff, Mode=OneWay}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Placeholder while the first answer is on its way: same shapes as the cards, so nothing jumps. -->
+        <StackPanel Spacing="12" Visibility="{x:Bind WorksWith.IsLoading, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="10">
+                    <Border Height="16" Width="160" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="40" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="10">
+                    <Border Height="16" Width="220" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="14" Width="140" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                    <Border Height="32" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" Visibility="{x:Bind WorksWith.IsReady, Mode=OneWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}">
+        <StackPanel Spacing="16">
+            <!-- Found on this PC: chips for the apps that answered the probe. The probe runs only on the button. -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="SettingsWwDetectedHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                   AutomationProperties.HeadingLevel="Level2" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <ProgressRing Width="20" Height="20" IsActive="{x:Bind WorksWith.Probing, Mode=OneWay}" Visibility="{x:Bind WorksWith.Probing, Mode=OneWay}"
+                                          AutomationProperties.AccessibilityView="Raw" />
+                            <Button x:Name="LookButton" x:Uid="SettingsWwLook" Click="OnLook" IsEnabled="{x:Bind WorksWith.CanProbe, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                                    <TextBlock x:Uid="SettingsWwLookText" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{x:Bind WorksWith.DetectedNote, Mode=OneWay}" Visibility="{x:Bind WorksWith.ShowDetectedNote, Mode=OneWay}" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <ItemsRepeater ItemsSource="{x:Bind WorksWith.Detected}" Visibility="{x:Bind WorksWith.HasDetected, Mode=OneWay}">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout MinItemWidth="240" MinColumnSpacing="8" MinRowSpacing="8" ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DetectedAppRow">
+                                <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="12,10">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Uid="SettingsWwChipAdd" Tag="{x:Bind ProfileId}" Click="OnAddDetected" Visibility="{x:Bind CanAdd}"
+                                                AutomationProperties.Name="{x:Bind AddAutomation}" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                                <TextBlock x:Uid="SettingsWwChipAddText" />
+                                            </StackPanel>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Uid="SettingsWwListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" />
+
+            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind WorksWith.ShowEmpty, Mode=OneWay}">
+                <TextBlock x:Uid="SettingsWwEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Border>
+
+            <ItemsControl x:Name="BackendList" ItemsSource="{x:Bind WorksWith.Backends}" IsTabStop="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="12" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BackendRowViewModel">
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel Spacing="14">
+                                <!-- Name, address, status in words, and the per-app switch. -->
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
+                                        <TextBlock Text="{x:Bind Address, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
+                                        <Grid ColumnSpacing="10" RowSpacing="4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                            </Border>
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                            </Border>
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
+                                                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                            </Border>
+                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                                       Text="{x:Bind DetailText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </Grid>
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" x:Uid="SettingsWwBackendSwitch" IsOn="{x:Bind IsOn, Mode=TwoWay}" AutomationProperties.Name="{x:Bind AutoSwitch, Mode=OneWay}"
+                                                  VerticalAlignment="Top" MinWidth="0" />
+                                </Grid>
+
+                                <!-- Test, Refresh models, Remove: equal columns whose labels wrap, so a large text size never clips. -->
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Uid="SettingsWwTest" Command="{x:Bind TestCommand}" IsEnabled="{x:Bind NotBusy, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                            AutomationProperties.Name="{x:Bind AutoTest, Mode=OneWay}">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <FontIcon Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" />
+                                            <TextBlock x:Uid="SettingsWwTestText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Button>
+                                    <Button Grid.Column="1" x:Uid="SettingsWwRefresh" Command="{x:Bind RefreshCommand}" IsEnabled="{x:Bind NotBusy, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                            AutomationProperties.Name="{x:Bind AutoRefresh, Mode=OneWay}">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <FontIcon Glyph="&#xE72C;" FontSize="16" VerticalAlignment="Center" />
+                                            <TextBlock x:Uid="SettingsWwRefreshText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Button>
+                                    <Button Grid.Column="2" x:Uid="SettingsWwRemove" Tag="{x:Bind}" Click="OnRemove" HorizontalAlignment="Stretch"
+                                            AutomationProperties.Name="{x:Bind AutoRemove, Mode=OneWay}">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <FontIcon Glyph="&#xE74D;" FontSize="16" VerticalAlignment="Center" />
+                                            <TextBlock x:Uid="SettingsWwRemoveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Button>
+                                </Grid>
+                                <ProgressBar IsIndeterminate="True" Visibility="{x:Bind Busy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+
+                                <!-- Optional API key: write-only. Once saved it is never shown again, only "Key saved". -->
+                                <StackPanel Spacing="8">
+                                    <PasswordBox x:Uid="SettingsWwKey" KeyDown="OnKeyBoxKeyDown" Tag="{x:Bind}" AutomationProperties.Name="{x:Bind AutoKey, Mode=OneWay}" />
+                                    <TextBlock Text="{x:Bind KeyStateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Uid="SettingsWwKeySave" Tag="{x:Bind}" Click="OnSaveKey" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Bind AutoSaveKey, Mode=OneWay}">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <FontIcon Glyph="&#xE74E;" FontSize="16" VerticalAlignment="Center" />
+                                                <TextBlock x:Uid="SettingsWwKeySaveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <Button Grid.Column="1" x:Uid="SettingsWwKeyRemove" Command="{x:Bind RemoveKeyCommand}" IsEnabled="{x:Bind HasKey, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                                AutomationProperties.Name="{x:Bind AutoRemoveKey, Mode=OneWay}">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <FontIcon Glyph="&#xE894;" FontSize="16" VerticalAlignment="Center" />
+                                                <TextBlock x:Uid="SettingsWwKeyRemoveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Models: raw id, kind, what the app reports, and what the user ticked. Built only while open. -->
+                                <ToggleButton x:Uid="SettingsWwModelsToggle" IsChecked="{x:Bind ModelsExpanded, Mode=TwoWay}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                              AutomationProperties.Name="{x:Bind AutoModels, Mode=OneWay}">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{x:Bind ModelsToggleText, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <FontIcon Grid.Column="1" Glyph="&#xE70D;" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                    </Grid>
+                                </ToggleButton>
+                                <TextBlock Text="{x:Bind NoModelsText, Mode=OneWay}" Visibility="{x:Bind ShowNoModels, Mode=OneWay}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <ItemsControl x:Name="ModelList" ItemsSource="{x:Bind Models}" x:Load="{x:Bind ModelsExpanded, Mode=OneWay}" IsTabStop="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="8" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:BackendModelRowViewModel">
+                                            <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="8" Padding="12,10">
+                                                <StackPanel Spacing="8">
+                                                    <Grid ColumnSpacing="12">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Spacing="2">
+                                                            <TextBlock Text="{x:Bind DisplayId, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" FlowDirection="LeftToRight" />
+                                                            <TextBlock Text="{x:Bind KindText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        </StackPanel>
+                                                        <CheckBox Grid.Column="1" x:Uid="SettingsWwShow" IsChecked="{x:Bind ShowToApps, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Top"
+                                                                  AutomationProperties.Name="{x:Bind ShowAutomation, Mode=OneWay}">
+                                                            <TextBlock x:Uid="SettingsWwShowText" TextWrapping="Wrap" />
+                                                        </CheckBox>
+                                                    </Grid>
+                                                    <ItemsControl ItemsSource="{x:Bind Capabilities}" IsTabStop="False">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:CapabilityRowViewModel">
+                                                                <Grid ColumnSpacing="12" Padding="0,2">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="*" />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                        <Run Text="{x:Bind Label}" FontWeight="SemiBold" /><Run Text=": " /><Run Text="{x:Bind StateText, Mode=OneWay}" />
+                                                                    </TextBlock>
+                                                                    <CheckBox Grid.Column="1" x:Uid="SettingsWwTick" IsChecked="{x:Bind Ticked, Mode=TwoWay}" Visibility="{x:Bind CanTick, Mode=OneWay}" MinWidth="0"
+                                                                              AutomationProperties.Name="{x:Bind TickAutomation, Mode=OneWay}">
+                                                                        <TextBlock x:Uid="SettingsWwTickText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                                    </CheckBox>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button x:Name="AddManualButton" x:Uid="SettingsWwAddManual" Click="OnAddManual" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE710;" FontSize="16" />
+                    <TextBlock x:Uid="SettingsWwAddManualText" />
+                </StackPanel>
+            </Button>
+
+            <TextBlock x:Uid="SettingsWwFooter" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+        </ContentControl>
+    </StackPanel>
+</UserControl>

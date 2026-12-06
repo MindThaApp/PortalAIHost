@@ -1358,4 +1358,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Bitti</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Panoya kopyalandı.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopyalanamadı. Metni seçip kendiniz kopyalayın.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Şunlarla çalışır</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama gibi zaten sahip olduğunuz uygulamaların modellerini kullanın</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama gibi zaten sahip olduğunuz uygulamaların modellerini kullanın</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların bu bilgisayardaki diğer uygulamaların modellerini kullanmasına izin verir. Varsayılan olarak kapalıdır.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların bu bilgisayardaki diğer uygulamaların modellerini kullanmasına izin verir. Varsayılan olarak kapalıdır.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Açıkken, onayladığınız uygulamalar bu bilgisayarda çalışan Ollama, LM Studio veya Jan gibi uygulamaların modellerini kullanabilir. İstemler yalnızca bu uygulamalara, bu bilgisayarda gider. Hangi uygulamaların kullanabileceğini Cihazlar ve uygulamalar bölümünden seçersiniz.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Kapalı. Hiçbir uygulama diğer uygulamaların modellerini kullanamaz. Aşağıdaki bağlantılar saklanır.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Bu bilgisayarda bulundu</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bilinen uygulamaların bu bilgisayarda çalışıp çalışmadığını şimdi denetler. Arka planda hiçbir şey denetlenmez.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bilinen uygulamaların bu bilgisayarda çalışıp çalışmadığını şimdi denetler. Arka planda hiçbir şey denetlenmez.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların modellerini kullanabilmesi için bu uygulamayı ekler.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların modellerini kullanabilmesi için bu uygulamayı ekler.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Ekle</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Uygulamalarınız</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Henüz uygulama eklenmedi. Bu bilgisayardaki uygulamaları bulmak için Yeniden ara’yı seçin veya adresiyle bir uygulama ekleyin.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamaya şimdi sorar ve bulunanı gösterir.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamaya şimdi sorar ve bulunanı gösterir.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Test et</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamadan güncel model listesini ister.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamadan güncel model listesini ister.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Modelleri yenile</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bağlantıyı kaldırır. Uygulamanın kendisinden hiçbir şey silinmez.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bağlantıyı kaldırır. Uygulamanın kendisinden hiçbir şey silinmez.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API anahtarı (isteğe bağlı)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Bir anahtar yapıştırın</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Anahtarı kaydeder. Bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anahtarı kaydeder. Bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Anahtarı kaydet</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kayıtlı anahtarı kaldırır.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kayıtlı anahtarı kaldırır.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Anahtarı kaldır</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamanın modellerini gösterir veya gizler.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamanın modellerini gösterir veya gizler.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamayı buradan açar veya kapatır. Ayarları saklanır.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamayı buradan açar veya kapatır. Ayarları saklanır.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların bu modeli görmesine ve kullanmasına izin verir.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların bu modeli görmesine ve kullanmasına izin verir.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Uygulamalara göster</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu modelin bunu yapabildiğini biliyor ve uygulaması bunu bildirmiyorsa işaretleyin. İşaret yoksa bu özellik uygulamalara sunulmaz.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin bunu yapabildiğini biliyor ve uygulaması bunu bildirmiyorsa işaretleyin. İşaret yoksa bu özellik uygulamalara sunulmaz.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Yapabildiğini biliyorum</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>El ile ekle</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayardaki adresiyle bir uygulama ekler.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayardaki adresiyle bir uygulama ekler.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>El ile ekle</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Bu uygulamalarla bağlantılı değildir. Adları yalnızca bu uygulamanın hangi uygulamaları kullanabileceğini söylemek için kullanılır.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama gibi çalıştırdığınız uygulamaların modellerini kullanın</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamanın bu bilgisayardaki diğer uygulamaların modellerini, örneğin Ollama’yı, kullanmasına izin verir. Yalnızca Ayarlar &gt; Şunlarla çalışır içinde “Zaten sahip olduğum uygulamaları kullan” açıkken çalışır.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamanın bu bilgisayardaki diğer uygulamaların modellerini, örneğin Ollama’yı, kullanmasına izin verir. Yalnızca Ayarlar &gt; Şunlarla çalışır içinde “Zaten sahip olduğum uygulamaları kullan” açıkken çalışır.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Şunlarla çalışır</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Bu bilgisayarda çalışan uygulamaları denetlemek için Yeniden ara’yı seçin. Arka planda hiçbir şey taranmaz.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Bilinen hiçbir uygulama yanıt vermedi. Uygulamanın açık ve yerel sunucusunun başlatılmış olduğundan emin olun veya adresiyle ekleyin.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Bu bilgisayarda çalışıyor</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Bu bilgisayarda çalışıyor, API anahtarı gerekiyor</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Bu bilgisayarda yanıt veriyor</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Ekle</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Çalışmıyor</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API anahtarı gerekiyor</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Beklendiği gibi yanıt vermiyor</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Henüz denetlenmedi</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 model</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} model</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, sürüm {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API anahtarı (isteğe bağlı)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Anahtar kaydedildi</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Kayıtlı anahtar yok</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modeller ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Model bulunamadı. Uygulamanın çalıştığından ve bir modeli olduğundan emin olun.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Evet</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Hayır</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Bu uygulama bildirmiyor</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Evet, sizin ayarınız</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Yapılandırılmış yanıtlar (JSON şeması)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Görüntüler (görme)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Akıl yürütme</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Uygulama ekle</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Ad (isteğe bağlı)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Örneğin: Yerel sunucum</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>İstemler yalnızca bu uygulamaya, bu bilgisayarda gider. Yalnızca bu bilgisayardaki adresler (127.0.0.1 veya ::1) kabul edilir.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Adresi 127.0.0.1:bağlantınoktası biçiminde girin, örneğin http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Ad en fazla {0} karakter olabilir.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Sorun</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}” eklendi.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}” kaldırıldı. O uygulamadan hiçbir şey silinmedi.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>“{0}” kaldırılsın mı?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Bu yalnızca bağlantıyı Portal AI Host’tan kaldırır. {0} uygulamasından hiçbir şey silinmez ve istediğiniz zaman yeniden ekleyebilirsiniz.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” yanıt verdi: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” kullanılamıyor: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>“{0}” modelleri güncellendi: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>“{0}” için anahtar kaydedildi.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>“{0}” için anahtar kaldırıldı.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Şunlarla çalışır: {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} ve {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} ekle</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} test et</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0} modellerini yenile</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} kaldır</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} kullan</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} için API anahtarı</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0} için anahtarı kaydet</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0} için anahtarı kaldır</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} modelleri</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} uygulamalara göster</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} için {1}, sizin ayarınız</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Çalıştırdığınız uygulamaların modellerini kullanın, {0} için</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Kapalı</value></data>
 </root>

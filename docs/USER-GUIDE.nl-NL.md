@@ -209,6 +209,10 @@ Voor ontwikkelaars: de host biedt een OpenAI-compatibele lokale API op `http://1
 
 Met toegang voor tools kan een script, een editor of een opdrachtregelprogramma op deze pc de AI hier gebruiken zonder via een app te gaan. Het staat standaard uit. Open **Instellingen > Toegang voor tools**, zet het aan en kies **Token maken**. Controleer de naam en de limieten (wat het token mag doen en, als u wilt, wanneer het stopt met werken) en maak het aan. Het token wordt maar één keer getoond, dus kopieer het naar de tool. Tokens werken alleen op deze pc, nooit vanaf andere apparaten. Met **Intrekken** stopt de tool meteen; het token blijft grijs in de lijst staan.
 
+### Werkt met
+
+Met “Werkt met” kan deze app de modellen gebruiken van andere apps die al op deze pc draaien, zoals Ollama, LM Studio of Jan. Het staat standaard uit. Open **Instellingen > Werkt met**, zet **Apps gebruiken die ik al heb** aan en kies **Opnieuw zoeken** om te zien welke apps draaien. Kies **Toevoegen** bij de apps die u wilt, of **Handmatig toevoegen** om een adres zoals 127.0.0.1:8080 in te voeren. Deze apps werken via het adres dat ze op deze pc publiceren, en alleen adressen op deze pc worden geaccepteerd. Vraagt een app om een API-sleutel, plak die dan één keer: hij blijft op deze pc, beveiligd voor uw Windows-account, en wordt nooit meer getoond. Elke app toont of hij draait en hoeveel modellen hij heeft, en wat elk model kan staat in woorden; als een app het niet meldt, staat er “Niet gemeld door deze app”, en u kunt de mogelijkheid zelf aanvinken als u weet dat het model dit kan. Open daarna **Apparaten en apps** en zet **Modellen gebruiken van apps die u uitvoert, zoals Ollama** aan voor elke app die u toestaat; het staat standaard uit. **Verwijderen** verwijdert alleen de verbinding, er wordt niets verwijderd uit de andere app. Deze app is niet gelieerd aan deze apps; hun namen worden alleen gebruikt om te zeggen welke apps hij kan gebruiken.
+
 ---
 
 ## 6. Probeer het

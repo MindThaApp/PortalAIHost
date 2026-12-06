@@ -40,6 +40,12 @@ public sealed class HostShellOptions
     /// <summary>Protects the client-mode device key and token (docs/client-mode-v1.md section 3). Null: client mode is not available.</summary>
     public Portal.AiHost.Core.Remote.Client.ISecretProtector? SecretProtector { get; init; }
 
+    /// <summary>Protects the API keys of external backends ("Works with"). Null: backends work, but no key can be saved.</summary>
+    public Portal.AiHost.Core.Remote.Client.ISecretProtector? BackendKeyProtector { get; init; }
+
+    /// <summary>Settings of the external-backend hub (tests inject a resolver and short timeouts). Null: the defaults.</summary>
+    public Portal.AiHost.Core.Backends.ExternalBackendHubOptions? ExternalBackendOptions { get; init; }
+
     /// <summary>How the link to the paired PC connects. Null: the LAN connector (tests pass a scripted one).</summary>
     public Portal.AiHost.Core.Remote.Client.IRemoteConnector? ClientConnector { get; init; }
 
@@ -153,6 +159,7 @@ public sealed class HostShell : IAsyncDisposable
     private ClientRegistry? _registry;
     private FairScheduler? _scheduler;
     private Portal.AiHost.Core.Voice.VoiceService? _voice;
+    private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
     private readonly Lock _showGate = new();
@@ -392,6 +399,12 @@ public sealed class HostShell : IAsyncDisposable
         }
 
         _voice = _o.CreateVoice?.Invoke(root, voiceHardware);
+        _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
+            new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
+            _o.ExternalBackendOptions ?? new Portal.AiHost.Core.Backends.ExternalBackendHubOptions
+            {
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            });
         Runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
         {
             Registry = _registry,
@@ -409,6 +422,7 @@ public sealed class HostShell : IAsyncDisposable
             UsageProbe = _o.UsageProbe,
             EaseOffSensors = _o.EaseOffSensors,
             Voice = _voice,
+            ExternalBackends = _externalBackends,
             Health = new HealthSources
             {
                 EngineFiles = _o.EngineFiles,
@@ -713,6 +727,7 @@ public sealed class HostShell : IAsyncDisposable
         await GuardAsync(DrainInUseAsync).ConfigureAwait(false);
         Guard(() => _registry?.Dispose());
         Guard(() => _scheduler?.Dispose());
+        Guard(() => _externalBackends?.Dispose());
 
         // The store lock goes first and the control pipe last: a new host can only start once the pipe is free, so
         // it never meets a store that the old host still holds.

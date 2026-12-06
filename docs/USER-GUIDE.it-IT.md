@@ -209,6 +209,10 @@ Per gli sviluppatori: l'host offre un'API locale compatibile con OpenAI su `http
 
 L'accesso degli strumenti permette a uno script, a un editor o a un programma da riga di comando su questo PC di usare qui l'IA senza passare da un'app. È disattivato per impostazione predefinita. Apri **Impostazioni > Accesso degli strumenti**, attivalo e scegli **Crea token**. Controlla il nome e i limiti (cosa può fare il token e, se vuoi, quando smette di funzionare), poi crealo. Il token viene mostrato una sola volta: copialo nello strumento. I token funzionano solo su questo PC, mai da altri dispositivi. Con **Revoca** lo strumento si ferma subito; il token resta nell'elenco, in grigio.
 
+### Funziona con
+
+«Funziona con» permette a questa app di usare i modelli di altre app già in esecuzione su questo PC, come Ollama, LM Studio o Jan. È disattivato per impostazione predefinita. Apri **Impostazioni > Funziona con**, attiva **Usa le app che ho già** e scegli **Cerca di nuovo** per vedere quali sono in esecuzione. Scegli **Aggiungi** accanto a quelle che vuoi, oppure **Aggiungi manualmente** per digitare un indirizzo come 127.0.0.1:8080. Queste app funzionano tramite l'indirizzo che pubblicano su questo PC e sono accettati solo indirizzi di questo PC. Se un'app chiede una chiave API, incollala una volta: resta su questo PC, protetta per il tuo account Windows, e non viene più mostrata. Ogni app indica se è in esecuzione e quanti modelli ha, e ciò che ogni modello sa fare è scritto a parole; quando l'app non lo dice, si legge «Non segnalato da questa app», e puoi selezionare tu la capacità se sai che il modello ce l'ha. Poi apri **Dispositivi e app** e attiva **Usa i modelli delle app che esegui, come Ollama** per ogni app che consenti; è disattivato per impostazione predefinita. **Rimuovi** rimuove solo la connessione e nulla viene eliminato dall'altra app. Questa app non è affiliata a quelle app; i loro nomi servono solo a indicare quali può usare.
+
 ---
 
 ## 6. Provalo

@@ -246,7 +246,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 {
                     TokenId = c.TokenId, AppId = c.AppId, AppName = c.AppName, DeviceId = c.DeviceId,
                     CreatedAt = c.CreatedAt, LastUsedAt = c.LastUsedAt, Revoked = c.Revoked,
-                    Paused = paused ?? c.Paused, Priority = priority ?? c.Priority,
+                    Paused = paused ?? c.Paused, Priority = priority ?? c.Priority, UseExternalModels = c.UseExternalModels,
                 };
             }
         }
@@ -1287,6 +1287,174 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     }
 
     private ToolTokenListing ToolListing() => new() { Enabled = _toolAccess, Tokens = _toolTokens.ToList() };
+
+    // ---- Works with (in memory; keys are only remembered as "has a key", never their text) ----
+
+    private bool _backendsEnabled;
+    private readonly List<BackendSummary> _backends = new();
+
+    /// <summary>What a probe finds, for tests (empty by default: nothing is running).</summary>
+    public List<BackendProbeResult> ProbeResults { get; } = new();
+
+    /// <summary>Every grant change received, for tests.</summary>
+    public List<(string AppId, bool Allowed)> ExternalGrantCalls { get; } = new();
+
+    /// <summary>Adds a saved app with models without going through add (for tests and the design preview).</summary>
+    public void SeedBackend(BackendSummary backend)
+    {
+        lock (_gate) _backends.Add(backend);
+    }
+
+    public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(BackendList());
+    }
+
+    public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(new BackendProbeListing { Results = ProbeResults.ToList() });
+    }
+
+    public Task<BackendListing> AddBackendAsync(BackendAddCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var profile = BackendProfiles().FirstOrDefault(p => p.Id == command.ProfileId)
+                ?? throw new HostRequestException(ErrorCodes.InvalidRequest, "Unknown app type.");
+            var address = string.IsNullOrWhiteSpace(command.Address)
+                ? profile.Ports.Count > 0 ? "http://127.0.0.1:" + profile.Ports[0].ToString(System.Globalization.CultureInfo.InvariantCulture)
+                    : throw new HostRequestException(ErrorCodes.InvalidRequest, "Enter the app's address.")
+                : command.Address.Trim().TrimEnd('/');
+            if (!address.StartsWith("http://127.0.0.1:", StringComparison.Ordinal) && !address.StartsWith("http://[::1]:", StringComparison.Ordinal))
+                throw new HostRequestException(ErrorCodes.InvalidRequest, "Only apps on this PC (127.0.0.1 or ::1) can be added.");
+            if (_backends.Any(b => b.Address == address))
+                throw new HostRequestException(ErrorCodes.InvalidRequest, "An app with this address is already added.");
+            var stem = profile.Id;
+            var id = stem;
+            for (var n = 2; _backends.Any(b => b.Id == id); n++) id = stem + "-" + n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _backends.Add(new BackendSummary
+            {
+                Id = id, Name = string.IsNullOrWhiteSpace(command.Name) ? profile.Name : command.Name.Trim(), ProfileId = profile.Id,
+                Address = address, Enabled = true, HasKey = !string.IsNullOrEmpty(command.Key), Status = BackendStatuses.Running,
+                CheckedAt = DateTimeOffset.Now,
+            });
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task<BackendListing> RemoveBackendAsync(string id, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (_backends.RemoveAll(b => b.Id == id) == 0) throw new HostRequestException(ErrorCodes.NotFound, "Unknown app.");
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task<BackendListing> SetBackendEnabledAsync(string? id, bool enabled, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (string.IsNullOrEmpty(id)) _backendsEnabled = enabled;
+            else
+            {
+                var b = FindBackend(id);
+                b.Enabled = enabled;
+                b.Status = enabled ? BackendStatuses.Running : BackendStatuses.Disabled;
+            }
+
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            foreach (var b in _backends.Where(b => id is null ? b.Enabled : b.Id == id)) b.CheckedAt = DateTimeOffset.Now;
+            if (id is not null) FindBackend(id);
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task<BackendListing> SetBackendKeyAsync(string id, string? key, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            FindBackend(id).HasKey = !string.IsNullOrEmpty(key);
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task<BackendListing> SetBackendModelFlagsAsync(BackendModelFlagsCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var model = FindBackend(command.Id).Models.FirstOrDefault(m => m.RawId == command.Model)
+                ?? throw new HostRequestException(ErrorCodes.InvalidRequest, "Unknown model.");
+            if (command.Hidden is { } hidden) model.Hidden = hidden;
+            if (command.Tools is { } tools) model.Manual.Tools = tools;
+            if (command.JsonSchema is { } schema) model.Manual.JsonSchema = schema;
+            if (command.Vision is { } vision) model.Manual.Vision = vision;
+            if (command.Reasoning is { } reasoning) model.Manual.Reasoning = reasoning;
+            if (command.Embeddings is { } embeddings) model.Manual.Embeddings = embeddings;
+            static string Tick(bool on, string reported) => on ? FeatureSupport.Yes : reported;
+            model.Features = new ExternalModelFeatures
+            {
+                Tools = Tick(model.Manual.Tools, model.Reported.Tools), JsonSchema = Tick(model.Manual.JsonSchema, model.Reported.JsonSchema),
+                Vision = Tick(model.Manual.Vision, model.Reported.Vision), Reasoning = Tick(model.Manual.Reasoning, model.Reported.Reasoning),
+                Embeddings = Tick(model.Manual.Embeddings, model.Reported.Embeddings),
+            };
+            return Task.FromResult(BackendList());
+        }
+    }
+
+    public Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            ExternalGrantCalls.Add((appId, allowed));
+            var found = false;
+            for (var i = 0; i < _clients.Count; i++)
+            {
+                var c = _clients[i];
+                if (c.AppId != appId) continue;
+                found = true;
+                _clients[i] = new ClientSummary
+                {
+                    TokenId = c.TokenId, AppId = c.AppId, AppName = c.AppName, DeviceId = c.DeviceId,
+                    CreatedAt = c.CreatedAt, LastUsedAt = c.LastUsedAt, Revoked = c.Revoked,
+                    Paused = c.Paused, Priority = c.Priority, UseExternalModels = allowed,
+                };
+            }
+
+            if (!found) throw new HostRequestException(ErrorCodes.NotFound, "No approved app with that id.");
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private BackendSummary FindBackend(string? id) =>
+        _backends.FirstOrDefault(b => b.Id == id) ?? throw new HostRequestException(ErrorCodes.NotFound, "Unknown app.");
+
+    private BackendListing BackendList() => new() { Enabled = _backendsEnabled, Backends = _backends.ToList(), Profiles = BackendProfiles() };
+
+    private static List<BackendProfileSummary> BackendProfiles() =>
+    [
+        new() { Id = "ollama", Name = "Ollama", Ports = [11434], Auth = BackendAuthKinds.None, Embeddings = true },
+        new() { Id = "lmstudio", Name = "LM Studio", Ports = [1234], Auth = BackendAuthKinds.None, Embeddings = true },
+        new() { Id = "jan", Name = "Jan", Ports = [1337], Auth = BackendAuthKinds.Bearer, Embeddings = false },
+        new() { Id = "openai", Name = "OpenAI-compatible server", Ports = [], Auth = BackendAuthKinds.Bearer, Embeddings = true },
+    ];
 
     private void Require()
     {

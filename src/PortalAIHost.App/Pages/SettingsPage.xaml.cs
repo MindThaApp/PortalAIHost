@@ -12,7 +12,7 @@ using PortalAIHost.App.ViewModels;
 namespace PortalAIHost.App.Pages;
 
 /// <summary>
-/// Settings: a home with seven topics, and one topic page at a time (a content swap inside this page, so the main
+/// Settings: a home with eight topics, and one topic page at a time (a content swap inside this page, so the main
 /// navigation never changes). Every topic page is bound to the one <see cref="SettingsViewModel"/> this page owns.
 /// </summary>
 public sealed partial class SettingsPage : Page
@@ -25,6 +25,7 @@ public sealed partial class SettingsPage : Page
         ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
+        WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         InitializeComponent();
         ViewModel.PropertyChanged += (_, e) =>
         {
@@ -39,6 +40,8 @@ public sealed partial class SettingsPage : Page
     public AppModelsViewModel AppModels { get; }
 
     public ToolAccessViewModel Tools { get; }
+
+    public WorksWithViewModel WorksWith { get; }
 
     private void ShowSeverity() => ResultBar.Severity = ViewModel.MessageKind switch
     {
@@ -56,6 +59,7 @@ public sealed partial class SettingsPage : Page
         SettingsSections.Devices => new DevicesSettings(ViewModel),
         SettingsSections.Look => new LookSettings(ViewModel),
         SettingsSections.Tools => new ToolsSettings(Tools),
+        SettingsSections.WorksWith => new WorksWithSettings(WorksWith),
         _ => new PrivacySettings(ViewModel),
     };
 
@@ -67,6 +71,7 @@ public sealed partial class SettingsPage : Page
         SettingsSections.Devices => (DevicesButton, DevicesTitle),
         SettingsSections.Look => (LookButton, LookTitle),
         SettingsSections.Tools => (ToolsButton, ToolsTitle),
+        SettingsSections.WorksWith => (WorksWithButton, WorksWithTitle),
         _ => (PrivacyButton, PrivacyTitle),
     };
 
@@ -92,7 +97,7 @@ public sealed partial class SettingsPage : Page
         });
     }
 
-    /// <summary>Goes back to the seven topics and puts the focus on the topic just left.</summary>
+    /// <summary>Goes back to the topics and puts the focus on the topic just left.</summary>
     public void ShowHome()
     {
         var left = _currentPage;
@@ -191,6 +196,7 @@ public sealed partial class SettingsPage : Page
     {
         _ = AppModels.LoadAsync();
         _ = Tools.LoadAsync();
+        _ = WorksWith.LoadAsync();
         await ViewModel.LoadAsync();
         ShowPendingSection();
     }

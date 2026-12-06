@@ -1358,4 +1358,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>تم</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>تم النسخ إلى الحافظة.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>تعذّر النسخ. حدد النص وانسخه بنفسك.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>يعمل مع</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>استخدم نماذج من التطبيقات التي تملكها بالفعل، مثل Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>استخدم نماذج من التطبيقات التي تملكها بالفعل، مثل Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>استخدام التطبيقات التي أملكها بالفعل</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استخدام التطبيقات التي أملكها بالفعل</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر. متوقف افتراضيًا.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر. متوقف افتراضيًا.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. عند التشغيل، يمكن للتطبيقات التي توافق عليها استخدام نماذج تطبيقات مثل Ollama أو LM Studio أو Jan التي تعمل على هذا الكمبيوتر. تذهب الطلبات إلى هذه التطبيقات فقط، على هذا الكمبيوتر. تختار التطبيقات المسموح لها باستخدامها من الأجهزة والتطبيقات.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>متوقف. لا يستطيع أي تطبيق استخدام نماذج التطبيقات الأخرى. تبقى الاتصالات أدناه محفوظة.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>تم العثور عليها على هذا الكمبيوتر</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يتحقق الآن مما إذا كانت التطبيقات المعروفة تعمل على هذا الكمبيوتر. لا يتم التحقق من شيء في الخلفية.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يتحقق الآن مما إذا كانت التطبيقات المعروفة تعمل على هذا الكمبيوتر. لا يتم التحقق من شيء في الخلفية.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث مرة أخرى</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>البحث مرة أخرى</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يضيف هذا التطبيق ليتمكن التطبيقات التي توافق عليها من استخدام نماذجه.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يضيف هذا التطبيق ليتمكن التطبيقات التي توافق عليها من استخدام نماذجه.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>إضافة</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>تطبيقاتك</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>لم تتم إضافة أي تطبيق بعد. اختر البحث مرة أخرى للعثور على تطبيقات على هذا الكمبيوتر، أو أضِف تطبيقًا بعنوانه.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسأل هذا التطبيق الآن ويعرض ما تم العثور عليه.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسأل هذا التطبيق الآن ويعرض ما تم العثور عليه.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>اختبار</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يطلب من هذا التطبيق قائمة نماذجه الحالية.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يطلب من هذا التطبيق قائمة نماذجه الحالية.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>تحديث النماذج</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يزيل هذا الاتصال. لا يُحذف شيء من التطبيق نفسه.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يزيل هذا الاتصال. لا يُحذف شيء من التطبيق نفسه.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>مفتاح API (اختياري)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>الصق مفتاحًا</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يحفظ المفتاح. لن يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يحفظ المفتاح. لن يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يزيل المفتاح المحفوظ.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يزيل المفتاح المحفوظ.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>إزالة المفتاح</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يعرض نماذج هذا التطبيق أو يخفيها.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يعرض نماذج هذا التطبيق أو يخفيها.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يشغّل هذا التطبيق أو يوقفه هنا. تبقى إعداداته محفوظة.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يشغّل هذا التطبيق أو يوقفه هنا. تبقى إعداداته محفوظة.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها برؤية هذا النموذج واستخدامه.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها برؤية هذا النموذج واستخدامه.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>إظهار للتطبيقات</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>حدد هذا إذا كنت تعلم أن هذا النموذج قادر على ذلك وأن تطبيقه لا يبلغ عنه. بدون تحديد، لا تُعرض هذه الميزة على التطبيقات.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>حدد هذا إذا كنت تعلم أن هذا النموذج قادر على ذلك وأن تطبيقه لا يبلغ عنه. بدون تحديد، لا تُعرض هذه الميزة على التطبيقات.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>أعلم أنه قادر على ذلك</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إضافة يدوية</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يضيف تطبيقًا بعنوانه على هذا الكمبيوتر.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يضيف تطبيقًا بعنوانه على هذا الكمبيوتر.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>إضافة يدوية</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>لا ارتباط لنا بهذه التطبيقات. تُستخدم أسماؤها فقط لبيان التطبيقات التي يمكن لهذا التطبيق استخدامها.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>استخدام نماذج من التطبيقات التي تشغّلها، مثل Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح لهذا التطبيق باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر، مثل Ollama. يعمل فقط عندما يكون «استخدام التطبيقات التي أملكها بالفعل» قيد التشغيل في الإعدادات &gt; يعمل مع.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح لهذا التطبيق باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر، مثل Ollama. يعمل فقط عندما يكون «استخدام التطبيقات التي أملكها بالفعل» قيد التشغيل في الإعدادات &gt; يعمل مع.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>يعمل مع</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>اختر البحث مرة أخرى للتحقق من التطبيقات التي تعمل على هذا الكمبيوتر. لا يتم فحص شيء في الخلفية.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>لم يستجب أي تطبيق معروف. تأكد من أن التطبيق مفتوح وأن خادمه المحلي قد بدأ، أو أضِفه بعنوانه.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>يعمل على هذا الكمبيوتر</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>يعمل على هذا الكمبيوتر، ويحتاج إلى مفتاح API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>يستجيب على هذا الكمبيوتر</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>تمت الإضافة</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>لا يعمل</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>يحتاج إلى مفتاح API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>لا يستجيب كما هو متوقع</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>لم يُفحص بعد</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>نموذج واحد</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} نماذج</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}، الإصدار {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>مفتاح API (اختياري)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>تم حفظ المفتاح</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>لا يوجد مفتاح محفوظ</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>النماذج ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>لم يتم العثور على نماذج. تأكد من أن التطبيق يعمل وأن لديه نموذجًا.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>لا</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>لم يبلغ عنه هذا التطبيق</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>نعم، حددتَه أنت</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>الأدوات</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>إجابات منظمة (مخطط JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>الصور (الرؤية)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>الاستدلال</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>إضافة تطبيق</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>الاسم (اختياري)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>مثال: خادمي المحلي</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>تذهب الطلبات إلى هذا التطبيق فقط، على هذا الكمبيوتر. تُقبل فقط العناوين الموجودة على هذا الكمبيوتر (127.0.0.1 أو ::1).</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>أدخل العنوان بالشكل 127.0.0.1:المنفذ، مثل http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>يمكن أن يصل الاسم إلى {0} حرفًا.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>مشكلة</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>تمت إضافة «{0}».</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>تمت إزالة «{0}». لم يُحذف شيء من ذلك التطبيق.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>هل تريد إزالة «{0}»؟</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>هذا يزيل الاتصال من Portal AI Host فقط. لا يُحذف شيء من {0}، ويمكنك إضافته مرة أخرى في أي وقت.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>ردّ «{0}»: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>«{0}» غير متاح: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>تم تحديث نماذج «{0}»: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>تم حفظ المفتاح لـ «{0}».</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>تمت إزالة مفتاح «{0}».</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>يعمل مع {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} و{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>، </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>إضافة {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>اختبار {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>تحديث نماذج {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>إزالة {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>استخدام {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>مفتاح API لـ {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>حفظ مفتاح {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>إزالة مفتاح {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>نماذج {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>إظهار {0} للتطبيقات</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} لـ {1}، حددتَه أنت</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>استخدام نماذج من التطبيقات التي تشغّلها، لـ {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>إيقاف</value></data>
 </root>

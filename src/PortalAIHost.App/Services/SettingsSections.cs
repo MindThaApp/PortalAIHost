@@ -13,9 +13,10 @@ public static class SettingsSections
     public const string Look = "look";
     public const string Privacy = "privacy";
     public const string Tools = "tools";
+    public const string WorksWith = "works-with";
 
     /// <summary>Every topic page, in the order the Settings home lists them.</summary>
-    public static readonly string[] Pages = [Ai, Speed, Models, Devices, Look, Privacy, Tools];
+    public static readonly string[] Pages = [Ai, Speed, Models, WorksWith, Devices, Look, Privacy, Tools];
 
     private static readonly Dictionary<string, (string Page, string? Anchor)> Aliases = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -29,6 +30,7 @@ public static class SettingsSections
         ["remote"] = (Devices, null),
         ["appearance"] = (Look, null),
         ["crash"] = (Privacy, null),
+        ["backends"] = (WorksWith, null),
     };
 
     /// <summary>

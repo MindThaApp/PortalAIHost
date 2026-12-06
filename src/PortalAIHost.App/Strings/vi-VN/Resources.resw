@@ -1358,4 +1358,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Xong</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Đã sao chép vào bảng nhớ tạm.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Không sao chép được. Hãy chọn văn bản và tự sao chép.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Hoạt động với</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn đã có, như Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn đã có, như Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Dùng các ứng dụng tôi đã có</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dùng các ứng dụng tôi đã có</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt dùng mô hình của ứng dụng khác trên PC này. Mặc định tắt.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt dùng mô hình của ứng dụng khác trên PC này. Mặc định tắt.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Mặc định tắt. Khi bật, các ứng dụng bạn đã duyệt có thể dùng mô hình của các ứng dụng như Ollama, LM Studio hoặc Jan chạy trên PC này. Yêu cầu chỉ được gửi đến các ứng dụng đó, ngay trên PC này. Bạn chọn ứng dụng nào được dùng trong Thiết bị và ứng dụng.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Đã tắt. Không ứng dụng nào dùng được mô hình của ứng dụng khác. Các kết nối bên dưới vẫn được giữ.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Tìm thấy trên PC này</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kiểm tra ngay xem các ứng dụng đã biết có đang chạy trên PC này không. Không có gì được kiểm tra ở chế độ nền.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra ngay xem các ứng dụng đã biết có đang chạy trên PC này không. Không có gì được kiểm tra ở chế độ nền.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thêm ứng dụng này để các ứng dụng bạn đã duyệt dùng được mô hình của nó.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thêm ứng dụng này để các ứng dụng bạn đã duyệt dùng được mô hình của nó.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Ứng dụng của bạn</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Chưa thêm ứng dụng nào. Chọn Tìm lại để tìm ứng dụng trên PC này, hoặc thêm một ứng dụng bằng địa chỉ.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hỏi ứng dụng này ngay và hiển thị những gì tìm thấy.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hỏi ứng dụng này ngay và hiển thị những gì tìm thấy.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Kiểm tra</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yêu cầu ứng dụng này cung cấp danh sách mô hình hiện tại.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yêu cầu ứng dụng này cung cấp danh sách mô hình hiện tại.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Làm mới mô hình</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa kết nối này. Không có gì bị xóa khỏi chính ứng dụng đó.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa kết nối này. Không có gì bị xóa khỏi chính ứng dụng đó.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>Khóa API (tùy chọn)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Dán khóa</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lưu khóa. Khóa sẽ không hiển thị lại.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lưu khóa. Khóa sẽ không hiển thị lại.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Lưu khóa</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa khóa đã lưu.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa khóa đã lưu.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Xóa khóa</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện hoặc ẩn các mô hình của ứng dụng này.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hiện hoặc ẩn các mô hình của ứng dụng này.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật hoặc tắt ứng dụng này tại đây. Cài đặt của nó vẫn được giữ.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật hoặc tắt ứng dụng này tại đây. Cài đặt của nó vẫn được giữ.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt thấy và dùng mô hình này.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt thấy và dùng mô hình này.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Hiện cho ứng dụng</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn nếu bạn biết mô hình này làm được điều này mà ứng dụng của nó không báo cáo. Nếu không chọn, tính năng này sẽ không được cung cấp cho ứng dụng.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn nếu bạn biết mô hình này làm được điều này mà ứng dụng của nó không báo cáo. Nếu không chọn, tính năng này sẽ không được cung cấp cho ứng dụng.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Tôi biết nó làm được</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thêm thủ công</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thêm một ứng dụng bằng địa chỉ của nó trên PC này.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thêm một ứng dụng bằng địa chỉ của nó trên PC này.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Thêm thủ công</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Không liên kết với các ứng dụng này. Tên của chúng chỉ được dùng để nói ứng dụng này có thể dùng những ứng dụng nào.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn chạy, như Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép ứng dụng này dùng mô hình của các ứng dụng khác trên PC này, như Ollama. Chỉ hoạt động khi “Dùng các ứng dụng tôi đã có” được bật trong Cài đặt &gt; Hoạt động với.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép ứng dụng này dùng mô hình của các ứng dụng khác trên PC này, như Ollama. Chỉ hoạt động khi “Dùng các ứng dụng tôi đã có” được bật trong Cài đặt &gt; Hoạt động với.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Hoạt động với</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Chọn Tìm lại để kiểm tra các ứng dụng đang chạy trên PC này. Không có gì được quét ở chế độ nền.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Không có ứng dụng đã biết nào phản hồi. Hãy chắc chắn ứng dụng đang mở và máy chủ cục bộ của nó đã khởi động, hoặc thêm nó bằng địa chỉ.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Đang chạy trên PC này</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Đang chạy trên PC này, cần khóa API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Đang phản hồi trên PC này</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Đã thêm</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Không chạy</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Cần khóa API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Không phản hồi như mong đợi</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 mô hình</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} mô hình</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, phiên bản {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>Khóa API (tùy chọn)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Đã lưu khóa</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Chưa lưu khóa</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Mô hình ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Không tìm thấy mô hình. Hãy chắc chắn ứng dụng đang chạy và có một mô hình.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Có</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Không</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Ứng dụng này không báo cáo</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Có, do bạn đặt</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Công cụ</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Phản hồi có cấu trúc (lược đồ JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Hình ảnh (thị giác)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Suy luận</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Thêm một ứng dụng</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Tên (tùy chọn)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Ví dụ: Máy chủ cục bộ của tôi</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Yêu cầu chỉ được gửi đến ứng dụng này, ngay trên PC này. Chỉ chấp nhận địa chỉ trên PC này (127.0.0.1 hoặc ::1).</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Nhập địa chỉ dạng 127.0.0.1:cổng, ví dụ http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Tên có thể dài tối đa {0} ký tự.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Sự cố</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>Đã thêm “{0}”.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>Đã xóa “{0}”. Không có gì bị xóa khỏi ứng dụng đó.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Xóa “{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Thao tác này chỉ xóa kết nối khỏi Portal AI Host. Không có gì bị xóa khỏi {0}, và bạn có thể thêm lại bất cứ lúc nào.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” đã phản hồi: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” không khả dụng: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Đã cập nhật mô hình của “{0}”: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Đã lưu khóa cho “{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Đã xóa khóa của “{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Hoạt động với {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} và {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Thêm {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Kiểm tra {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Làm mới mô hình của {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Xóa {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Dùng {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>Khóa API cho {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Lưu khóa cho {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Xóa khóa của {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Mô hình của {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Hiện {0} cho ứng dụng</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} cho {1}, do bạn đặt</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn chạy, cho {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Tắt</value></data>
 </root>

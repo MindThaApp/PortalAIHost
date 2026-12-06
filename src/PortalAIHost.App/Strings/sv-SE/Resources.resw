@@ -1358,4 +1358,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Klart</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Kopierat till urklipp.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Det gick inte att kopiera. Markera texten och kopiera själv.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Fungerar med</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Använd modeller från appar du redan har, till exempel Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Använd modeller från appar du redan har, till exempel Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter appar du godkänner använda modellerna i andra appar på den här datorn. Av som standard.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter appar du godkänner använda modellerna i andra appar på den här datorn. Av som standard.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Av som standard. När det är på kan appar du godkänner använda modellerna i appar som Ollama, LM Studio eller Jan som körs på den här datorn. Förfrågningar går bara till de apparna, på den här datorn. Under Enheter och appar väljer du vilka appar som får använda dem.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Avstängt. Ingen app kan använda modeller från andra appar. Anslutningarna nedan sparas.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Hittade på den här datorn</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kontrollerar nu om kända appar körs på den här datorn. Inget kontrolleras i bakgrunden.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kontrollerar nu om kända appar körs på den här datorn. Inget kontrolleras i bakgrunden.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sök igen</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Sök igen</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lägger till den här appen så att appar du godkänner kan använda dess modeller.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lägger till den här appen så att appar du godkänner kan använda dess modeller.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Dina appar</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Inga appar tillagda ännu. Välj Sök igen för att hitta appar på den här datorn, eller lägg till en med adressen.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frågar den här appen nu och visar vad som hittades.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Frågar den här appen nu och visar vad som hittades.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Testa</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ber den här appen om sin aktuella modelllista.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ber den här appen om sin aktuella modelllista.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Uppdatera modeller</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tar bort den här anslutningen. Inget raderas i själva appen.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tar bort den här anslutningen. Inget raderas i själva appen.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API-nyckel (valfritt)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Klistra in en nyckel</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sparar nyckeln. Den visas inte igen.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sparar nyckeln. Den visas inte igen.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Spara nyckel</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tar bort den sparade nyckeln.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tar bort den sparade nyckeln.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Ta bort nyckel</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visar eller döljer den här appens modeller.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Visar eller döljer den här appens modeller.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slår på eller av den här appen. Dess inställningar sparas.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Slår på eller av den här appen. Dess inställningar sparas.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter appar du godkänner se och använda den här modellen.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter appar du godkänner se och använda den här modellen.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Visa för appar</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bocka i om du vet att modellen kan göra detta och appen inte rapporterar det. Utan bock erbjuds inte funktionen till appar.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bocka i om du vet att modellen kan göra detta och appen inte rapporterar det. Utan bock erbjuds inte funktionen till appar.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Jag vet att den kan</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lägg till manuellt</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lägger till en app med dess adress på den här datorn.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lägger till en app med dess adress på den här datorn.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Lägg till manuellt</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Inte knuten till de här apparna. Deras namn används bara för att säga vilka appar den här kan använda.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Använd modeller från appar du kör, till exempel Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter den här appen använda modeller från andra appar på den här datorn, till exempel Ollama. Fungerar bara när ”Använd appar jag redan har” är på i Inställningar &gt; Fungerar med.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter den här appen använda modeller från andra appar på den här datorn, till exempel Ollama. Fungerar bara när ”Använd appar jag redan har” är på i Inställningar &gt; Fungerar med.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Fungerar med</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Välj Sök igen för att se vilka appar som körs på den här datorn. Inget söks igenom i bakgrunden.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Ingen känd app svarade. Kontrollera att appen är öppen och att dess lokala server har startats, eller lägg till den med adressen.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Körs på den här datorn</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Körs på den här datorn, kräver en API-nyckel</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Svarar på den här datorn</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Tillagd</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Körs</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Körs inte</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Avstängd</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Kräver en API-nyckel</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Svarar inte som väntat</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Inte kontrollerad än</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 modell</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} modeller</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, version {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API-nyckel (valfritt)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Nyckel sparad</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Ingen nyckel sparad</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modeller ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Inga modeller hittades. Kontrollera att appen körs och har en modell.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Nej</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Rapporteras inte av den här appen</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Ja, angivet av dig</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Verktyg</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Strukturerade svar (JSON-schema)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Bilder (syn)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Resonemang</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Lägg till en app</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Namn (valfritt)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Till exempel: Min lokala server</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Förfrågningar går bara till den här appen på den här datorn. Bara adresser på den här datorn (127.0.0.1 eller ::1) godtas.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Ange adressen som 127.0.0.1:port, till exempel http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Namnet får vara högst {0} tecken.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Problem</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>”{0}” lades till.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>”{0}” togs bort. Inget raderades i den appen.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Ta bort ”{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Det här tar bara bort anslutningen från Portal AI Host. Inget raderas i {0}, och du kan lägga till den igen när som helst.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>”{0}” svarade: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>”{0}” är inte tillgänglig: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Modellerna i ”{0}” uppdaterades: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Nyckel sparad för ”{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Nyckel borttagen för ”{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Fungerar med {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} och {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Lägg till {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Testa {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Uppdatera modeller i {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Ta bort {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Använd {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>API-nyckel för {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Spara nyckel för {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Ta bort nyckel för {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Modeller i {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Visa {0} för appar</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} för {1}, angivet av dig</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Använd modeller från appar du kör, för {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Av</value></data>
 </root>

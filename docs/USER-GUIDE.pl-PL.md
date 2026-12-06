@@ -261,6 +261,10 @@ użytkownika Windows. Usunięcie dostępu aplikacji usuwa jej token.
 
 Dostęp narzędzi pozwala skryptowi, edytorowi lub programowi wiersza poleceń na tym komputerze korzystać tutaj z AI bez pośrednictwa aplikacji. Domyślnie jest wyłączony. Otwórz **Ustawienia > Dostęp narzędzi**, włącz go i wybierz **Utwórz token**. Sprawdź nazwę i limity (co token może robić i, jeśli chcesz, kiedy przestaje działać), a potem go utwórz. Token jest pokazywany tylko raz, więc skopiuj go do narzędzia. Tokeny działają tylko na tym komputerze, nigdy z innych urządzeń. **Unieważnij** zatrzymuje narzędzie od razu; token zostaje na liście, wyszarzony.
 
+### Współpracuje z
+
+„Współpracuje z” pozwala tej aplikacji używać modeli innych aplikacji, które już działają na tym komputerze, takich jak Ollama, LM Studio czy Jan. Domyślnie jest wyłączone. Otwórz **Ustawienia > Współpracuje z**, włącz **Używaj aplikacji, które już mam** i wybierz **Szukaj ponownie**, aby zobaczyć, które działają. Wybierz **Dodaj** przy tych, które chcesz, albo **Dodaj ręcznie**, aby wpisać adres, np. 127.0.0.1:8080. Te aplikacje działają przez adres, który publikują na tym komputerze, i akceptowane są tylko adresy na tym komputerze. Jeśli aplikacja prosi o klucz API, wklej go raz: zostaje na tym komputerze, chroniony dla Twojego konta Windows, i nigdy więcej nie jest pokazywany. Każda aplikacja pokazuje, czy działa i ile ma modeli, a to, co potrafi każdy model, jest podane słowami; gdy aplikacja tego nie podaje, widać „Nie zgłoszone przez tę aplikację”, a możliwość możesz zaznaczyć sam, jeśli wiesz, że model ją ma. Następnie otwórz **Urządzenia i aplikacje** i włącz **Używaj modeli z uruchomionych aplikacji, takich jak Ollama** dla każdej dozwolonej aplikacji; domyślnie jest wyłączone. **Usuń** usuwa tylko połączenie, z drugiej aplikacji nic nie jest usuwane. Ta aplikacja nie jest powiązana z tymi aplikacjami; ich nazwy służą tylko do wskazania, z jakich może korzystać.
+
 ---
 
 ## 6. Wypróbuj

@@ -349,7 +349,8 @@ internal sealed class ShellHarness : IAsyncDisposable
     public FakeEngineSupervisor Chat { get; }
 
     public static async Task<ShellHarness> StartAsync(TestRoot root, RemoteAccessTestOptions? remote = null,
-        Portal.AiHost.Core.Remote.Client.ISecretProtector? secret = null, Portal.AiHost.Core.Remote.Client.IRemoteConnector? connector = null)
+        Portal.AiHost.Core.Remote.Client.ISecretProtector? secret = null, Portal.AiHost.Core.Remote.Client.IRemoteConnector? connector = null,
+        Portal.AiHost.Core.Remote.Client.ISecretProtector? backendKeys = null, Portal.AiHost.Core.Backends.ExternalBackendHubOptions? external = null)
     {
         var chat = new FakeEngineSupervisor(ModelKinds.Chat);
         var options = new HostShellOptions
@@ -366,6 +367,8 @@ internal sealed class ShellHarness : IAsyncDisposable
             RemoteTest = remote,
             SecretProtector = secret,
             ClientConnector = connector,
+            BackendKeyProtector = backendKeys,
+            ExternalBackendOptions = external,
         };
         var shell = await HostShell.StartAsync(options) ?? throw new InvalidOperationException("pipe already owned");
         return new ShellHarness(shell, options, chat);

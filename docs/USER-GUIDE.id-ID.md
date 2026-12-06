@@ -259,6 +259,10 @@ Menghapus akses aplikasi juga menghapus tokennya.
 
 Akses alat memungkinkan skrip, editor, atau program baris perintah di PC ini memakai AI di sini tanpa lewat aplikasi. Fitur ini mati secara default. Buka **Pengaturan > Akses alat**, nyalakan, lalu pilih **Buat token**. Periksa nama dan batasnya (apa yang boleh dilakukan token dan, jika mau, kapan token berhenti berlaku), lalu buat. Token hanya ditampilkan sekali, jadi salin ke alat tersebut. Token hanya berfungsi di PC ini, tidak pernah dari perangkat lain. **Cabut** langsung menghentikan alat itu; token tetap ada di daftar dalam warna abu-abu.
 
+### Berfungsi dengan
+
+“Berfungsi dengan” memungkinkan aplikasi ini memakai model dari aplikasi lain yang sudah berjalan di PC ini, seperti Ollama, LM Studio, atau Jan. Fitur ini nonaktif secara default. Buka **Pengaturan > Berfungsi dengan**, aktifkan **Gunakan aplikasi yang sudah saya miliki**, lalu pilih **Cari lagi** untuk melihat mana yang sedang berjalan. Pilih **Tambah** di samping yang Anda inginkan, atau **Tambah secara manual** untuk mengetik alamat seperti 127.0.0.1:8080. Aplikasi-aplikasi ini bekerja lewat alamat yang mereka terbitkan di PC ini, dan hanya alamat di PC ini yang diterima. Jika aplikasi meminta kunci API, tempel sekali saja: kunci tetap di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi. Setiap aplikasi menunjukkan apakah sedang berjalan dan berapa model yang dimilikinya, dan kemampuan tiap model ditulis dengan kata-kata; jika aplikasi tidak menyebutkannya, tertulis “Tidak dilaporkan oleh aplikasi ini”, dan Anda dapat mencentang kemampuan itu sendiri jika tahu model tersebut memilikinya. Lalu buka **Perangkat dan aplikasi** dan aktifkan **Gunakan model dari aplikasi yang Anda jalankan, seperti Ollama** untuk setiap aplikasi yang Anda izinkan; nonaktif secara default. **Hapus** hanya menghapus koneksi, dan tidak ada yang dihapus dari aplikasi lain. Aplikasi ini tidak berafiliasi dengan aplikasi-aplikasi tersebut; namanya hanya digunakan untuk menyebut aplikasi mana yang dapat dipakai.
+
 ---
 
 ## 6. Coba
