@@ -11,7 +11,7 @@ public interface IPictureDecoder
 {
     bool Available { get; }
 
-    /// <summary>Opens the file read-only. Throws <see cref="ApiException"/>: request_too_large, decode_failed or engine_missing.</summary>
+    /// <summary>Opens the file read-only. Throws <see cref="ApiException"/>: not_found, request_too_large, unsupported_media, decode_failed or engine_missing.</summary>
     Task<DecodedPicture> DecodeAsync(string path, int maxEdge, CancellationToken ct);
 }
 
@@ -51,14 +51,24 @@ public sealed class FfmpegPictureDecoder : IPictureDecoder
         }
 
         ImageHeaderInfo header;
-        using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        try
         {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             if (fs.Length > MaxFileBytes)
             {
                 throw new ApiException(ErrorCodes.RequestTooLarge, "The picture file is larger than face analysis takes.");
             }
 
             header = ImageHeader.Read(fs) ?? throw new ApiException(ErrorCodes.DecodeFailed, "The picture could not be read.");
+        }
+        catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException)
+        {
+            // Deleted or expired between the lookup and now.
+            throw new ApiException(ErrorCodes.NotFound, "The picture is no longer there.");
+        }
+        catch (UnsupportedImageException)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedMedia, "That kind of picture file is not supported.");
         }
 
         if ((long)header.Width * header.Height > MaxPixels)
@@ -69,7 +79,7 @@ public sealed class FfmpegPictureDecoder : IPictureDecoder
         var (tw, th) = TargetSize(header.Width, header.Height, maxEdge);
         var need = tw * th * 3;
         // An ffmpeg that cannot start surfaces as engine_error (retryable), not as a bad picture.
-        var (code, rgb) = await _ffmpeg.RunCaptureAsync(FfmpegArgs.DecodeImageRgb(path, tw, th), need, TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
+        var (code, rgb) = await _ffmpeg.RunCaptureAsync(FfmpegArgs.DecodeImageRgb(path, tw, th, (int)Math.Min(MaxPixels, int.MaxValue)), need, TimeSpan.FromSeconds(60), ct).ConfigureAwait(false);
 
         if (code != 0 || rgb.Length != need)
         {
