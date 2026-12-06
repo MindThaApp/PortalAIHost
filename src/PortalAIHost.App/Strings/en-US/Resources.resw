@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1567,4 +1567,34 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
+  <data name="Settings_EnableOllamaIntegration_Description" xml:space="preserve">
+    <value>Automatically discover and proxy models from Ollama.</value>
+  </data>
+  <data name="Settings_EnableOllamaIntegration_DisplayName" xml:space="preserve">
+    <value>Enable Ollama integration</value>
+  </data>
+  <data name="Settings_ListenAddress_Description" xml:space="preserve">
+    <value>Network interface address for the local HTTP server.</value>
+  </data>
+  <data name="Settings_ListenAddress_DisplayName" xml:space="preserve">
+    <value>Listen address</value>
+  </data>
+  <data name="Settings_MaxVramGb_Description" xml:space="preserve">
+    <value>Limit GPU memory used by loaded models (0 for automatic).</value>
+  </data>
+  <data name="Settings_MaxVramGb_DisplayName" xml:space="preserve">
+    <value>Maximum VRAM usage (GB)</value>
+  </data>
+  <data name="Settings_Port_Description" xml:space="preserve">
+    <value>Port for the local AI API server.</value>
+  </data>
+  <data name="Settings_Port_DisplayName" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Settings_StartWithWindows_Description" xml:space="preserve">
+    <value>Launch Portal AI Host automatically at sign-in.</value>
+  </data>
+  <data name="Settings_StartWithWindows_DisplayName" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
 </root>
