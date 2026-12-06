@@ -114,10 +114,15 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
         try
         {
             await EnsureStartedAsync(ct).ConfigureAwait(false);
+            var conn = _conn;
             var io = await LoadCoreAsync(slot, modelPath, ct).ConfigureAwait(false);
+            // Remembered only if the helper that loaded it is still the current one (Stop or a restart may have run meanwhile).
             lock (_loaded)
             {
-                _loaded[slot] = modelPath;
+                if (conn is not null && ReferenceEquals(_conn, conn))
+                {
+                    _loaded[slot] = modelPath;
+                }
             }
 
             return io;
@@ -395,7 +400,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
     }
 
     /// <summary>A reply the helper itself called an error: the pipe is in step, so the helper stays up.</summary>
-    private sealed class HelperReportedException(string message) : Exception(message);
+    private sealed class HelperReportedException() : Exception("The vision helper reported an error.");
 
     /// <summary>
     /// Sends one request (and its payload), reads its reply and everything <paramref name="readReply"/> reads after it, all
@@ -434,15 +439,16 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
 
                 if ((string?)msg["event"] == "error")
                 {
-                    throw new HelperReportedException((string?)msg["message"] ?? "The vision helper reported an error.");
+                    // The helper's own text can hold model or program paths, so it is never passed on.
+                    throw new HelperReportedException();
                 }
 
                 return await readReply(msg, conn.Output, limit.Token).ConfigureAwait(false);
             }
         }
-        catch (HelperReportedException h)
+        catch (HelperReportedException)
         {
-            throw new EngineException(ErrorCodes.EngineError, h.Message);
+            throw new EngineException(ErrorCodes.EngineError, "The vision helper reported an error.");
         }
         catch (Exception e)
         {
@@ -552,7 +558,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
                     SmartAppControlPolicy.BlockedByWindowsGuidance("The vision helper", hasFallback: false), e);
             }
 
-            throw new EngineException(ErrorCodes.EngineError, "The vision helper did not start: " + e.Message, e);
+            throw new EngineException(ErrorCodes.EngineError, "The vision helper did not start.", e);
         }
 
         _ = proc.StandardError.ReadToEndAsync(); // Drained so the helper never blocks on a full pipe.

@@ -153,7 +153,7 @@ public sealed class ModelRegistryTests : IDisposable
         return null;
     }
 
-    private (int Code, string Output) Gate(string layout, string lockFile)
+    private (int Code, string Output) Gate(string layout, string lockFile, string? voiceLock = null)
     {
         var shell = Pwsh();
         Assert.SkipWhen(shell is null, "PowerShell is not on PATH.");
@@ -162,6 +162,12 @@ public sealed class ModelRegistryTests : IDisposable
             Path.Combine(RepoRoot(), "scripts", "check-vision-licences.ps1"), "-Layout", layout, "-LockFile", lockFile })
         {
             psi.ArgumentList.Add(a);
+        }
+
+        if (voiceLock is not null)
+        {
+            psi.ArgumentList.Add("-VoiceLockFile");
+            psi.ArgumentList.Add(voiceLock);
         }
 
         using var p = Process.Start(psi)!;
@@ -192,6 +198,60 @@ public sealed class ModelRegistryTests : IDisposable
         return path;
     }
 
+    private string VoiceLock()
+    {
+        var path = Path.Combine(_root, "voice-" + Guid.NewGuid().ToString("N") + ".json");
+        File.WriteAllText(path, "{\"models\":[{\"folder\":\"fixed\",\"license\":\"Apache-2.0\"},{\"folder\":\"stt\",\"license\":\"MIT\"},{\"folder\":\"odd\",\"license\":\"Proprietary\"}]}");
+        return path;
+    }
+
+    private static void Put(string layout, string relative, byte[] bytes)
+    {
+        var full = Path.Combine(layout, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(full)!);
+        File.WriteAllBytes(full, bytes);
+    }
+
+    [Fact]
+    public void The_store_gate_lets_licensed_speech_models_through_but_refuses_strays_elsewhere()
+    {
+        var vlock = VoiceLock();
+        var cleared = Lock(",\"licence_class\":\"commercial_ok\"");
+
+        // The real Store layout: vision model by lock, speech models under engine\voice\models\<licensed folder>.
+        var ok = Layout(("m.onnx", [1, 2, 3]));
+        Put(ok, Path.Combine("engine", "voice", "models", "fixed", "model.onnx"), [7]);
+        Put(ok, Path.Combine("engine", "voice", "models", "stt", "base.en-encoder.onnx"), [8]);
+        var (c1, o1) = Gate(ok, cleared, vlock);
+        Assert.True(c1 == 0, o1);
+
+        // A stray model beside the helper exe, in the app root, or in an unlisted voice folder still fails.
+        foreach (var rel in new[] { Path.Combine("engine", "voice", "model.onnx"), "stray.onnx", Path.Combine("engine", "voice", "models", "odd", "x.onnx"),
+            Path.Combine("engine", "voice", "models", "other", "x.onnx"), Path.Combine("engine", "vision", "x.onnx") })
+        {
+            var bad = Layout(("m.onnx", [1, 2, 3]));
+            Put(bad, rel, [7]);
+            var (c2, o2) = Gate(bad, cleared, vlock);
+            Assert.NotEqual(0, c2);
+            Assert.Contains(".onnx", o2, StringComparison.Ordinal);
+        }
+
+        // A speech model name given to the vision folder is not exempt there.
+        var inVision = Layout(("model.onnx", [7]));
+        Assert.NotEqual(0, Gate(inVision, cleared, vlock).Code);
+
+        // Non-commercial, pending and unknown-hash vision models fail even with a voice layout present.
+        foreach (var extra in new[] { ",\"licence_class\":\"non_commercial\"", ",\"licence_class\":\"commercial_ok\",\"licence_review\":\"pending\"" })
+        {
+            var l = Layout(("m.onnx", [1, 2, 3]));
+            Put(l, Path.Combine("engine", "voice", "models", "fixed", "model.onnx"), [7]);
+            Assert.NotEqual(0, Gate(l, Lock(extra), vlock).Code);
+        }
+
+        var wrongHash = Layout(("m.onnx", [4, 4, 4]));
+        Put(wrongHash, Path.Combine("engine", "voice", "models", "fixed", "model.onnx"), [7]);
+        Assert.NotEqual(0, Gate(wrongHash, cleared, vlock).Code);
+    }
     [Fact]
     public void The_store_gate_fails_on_non_commercial_pending_or_unknown_models_and_passes_cleared_ones()
     {

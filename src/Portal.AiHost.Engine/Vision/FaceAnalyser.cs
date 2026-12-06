@@ -98,9 +98,17 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
             throw Stopping();
         }
 
-        _idle.Change(Timeout.Infinite, Timeout.Infinite);
         try
         {
+            try
+            {
+                _idle.Change(Timeout.Infinite, Timeout.Infinite);
+            }
+            catch (ObjectDisposedException)
+            {
+                throw Stopping();
+            }
+
             try
             {
                 _o.Models.Verify(detector);
