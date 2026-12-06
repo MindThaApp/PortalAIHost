@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Planning;
 
@@ -27,6 +28,27 @@ public sealed partial class AiHostRuntime
 
     /// <summary>True while picture and text embedding can run (POST /host/vision/embed is then listed in capabilities). Null: not wired.</summary>
     public Func<bool>? EmbedAvailable { get; set; }
+
+    /// <summary>The caption and OCR section of capabilities (set by the vision service; null: not wired, the section is left out).</summary>
+    public Func<VisionCapabilities?>? VisionInfo { get; set; }
+
+    /// <summary>The vision section for apps on this PC (paired devices never see it: the routes are same-PC only). Never throws.</summary>
+    private VisionCapabilities? VisionInfoSafe(string? deviceId)
+    {
+        if (deviceId is not null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return VisionInfo?.Invoke();
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
 
     /// <summary>True once the host started quitting.</summary>
     public bool IsStopping => _stopping;

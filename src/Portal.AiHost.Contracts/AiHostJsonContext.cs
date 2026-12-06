@@ -152,6 +152,11 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(EmbedRequest))]
 [JsonSerializable(typeof(EmbedResponse))]
 [JsonSerializable(typeof(List<VisionModelInfo>))]
+[JsonSerializable(typeof(CaptionRequest))]
+[JsonSerializable(typeof(CaptionResponse))]
+[JsonSerializable(typeof(OcrRequest))]
+[JsonSerializable(typeof(OcrResponse))]
+[JsonSerializable(typeof(VisionCapabilities))]
 [JsonSerializable(typeof(TrayPopupEvent))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {

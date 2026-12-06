@@ -1203,6 +1203,7 @@ public sealed class HostShell : IAsyncDisposable
         vision.MapRoutes(Runtime.Pipeline);
         Runtime.FacesAvailable = () => vision.FacesAvailable;
         Runtime.EmbedAvailable = () => vision.EmbedAvailable;
+        Runtime.VisionInfo = vision.Capabilities;
         CreateMusic(root, uploads);
 
         var upscaleModelFolder = _o.UpscaleModelFolder

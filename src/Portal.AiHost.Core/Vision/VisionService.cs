@@ -14,6 +14,12 @@ public sealed class VisionServiceOptions
     /// <summary>Null: POST /host/vision/embed answers engine_missing.</summary>
     public IVisionEmbedder? Embedder { get; init; }
 
+    /// <summary>Null: no caption model (POST /host/vision/caption answers model_not_installed).</summary>
+    public ICaptionWorker? Captioner { get; init; }
+
+    /// <summary>Null: no OCR model (POST /host/vision/ocr answers model_not_installed).</summary>
+    public IOcrWorker? Ocr { get; init; }
+
     /// <summary>Where upload ids are resolved. Null: every upload id is not_found.</summary>
     public UploadService? Uploads { get; init; }
 
@@ -46,6 +52,35 @@ public sealed class VisionService
     /// <summary>True when picture and text embedding can run now (for the capabilities list).</summary>
     public bool EmbedAvailable => _o.Embedder is { Blocker: null } && _o.Uploads is not null;
 
+    private ICaptionWorker Captioner => _o.Captioner ?? UnavailableCaptionWorker.Instance;
+    private IOcrWorker Ocr => _o.Ocr ?? UnavailableOcrWorker.Instance;
+
+    /// <summary>True when captions can be made now (for the capabilities list).</summary>
+    public bool CaptionAvailable => Captioner.Detail == VisionDetailStates.Ready && _o.Uploads is not null;
+
+    /// <summary>True when text can be read from pictures now (for the capabilities list).</summary>
+    public bool OcrAvailable => Ocr.Detail == VisionDetailStates.Ready && _o.Uploads is not null;
+
+    /// <summary>The <c>vision</c> object of GET /host/capabilities.</summary>
+    public VisionCapabilities Capabilities() => new()
+    {
+        Caption = new VisionCapability
+        {
+            Available = CaptionAvailable,
+            Detail = CaptionAvailable ? VisionDetailStates.Ready : VisionDetailStates.NoModel,
+            Models = [.. Captioner.ListModels()],
+        },
+        Ocr = new VisionCapability
+        {
+            Available = OcrAvailable,
+            Detail = OcrAvailable ? VisionDetailStates.Ready : VisionDetailStates.NoModel,
+            Models = [.. Ocr.ListModels()],
+        },
+    };
+
+    /// <summary>Most languages in an OCR request.</summary>
+    public const int MaxOcrLanguages = 8;
+
     /// <summary>Most items in one embed request.</summary>
     public const int MaxEmbedItems = 32;
 
@@ -68,6 +103,14 @@ public sealed class VisionService
                 }
             }
 
+            foreach (var m in Captioner.ListModels().Concat(Ocr.ListModels()))
+            {
+                if (list.All(x => x.Id != m.Id))
+                {
+                    list.Add(m);
+                }
+            }
+
             return c.WriteJsonAsync(200, list, json.ListVisionModelInfo);
         });
         pipeline.Map("POST", Routes.VisionEmbed, async c =>
@@ -76,6 +119,20 @@ public sealed class VisionService
             var req = c.ReadJson(json.EmbedRequest);
             var result = await EmbedAsync(owner, req, c.Aborted).ConfigureAwait(false);
             await c.WriteJsonAsync(200, result, json.EmbedResponse).ConfigureAwait(false);
+        });
+        pipeline.Map("POST", Routes.VisionCaption, async c =>
+        {
+            var owner = LocalOnly(c);
+            var req = c.ReadJson(json.CaptionRequest);
+            var result = await CaptionAsync(owner, req, c.Aborted).ConfigureAwait(false);
+            await c.WriteJsonAsync(200, result, json.CaptionResponse).ConfigureAwait(false);
+        });
+        pipeline.Map("POST", Routes.VisionOcr, async c =>
+        {
+            var owner = LocalOnly(c);
+            var req = c.ReadJson(json.OcrRequest);
+            var result = await RecogniseAsync(owner, req, c.Aborted).ConfigureAwait(false);
+            await c.WriteJsonAsync(200, result, json.OcrResponse).ConfigureAwait(false);
         });
         pipeline.Map("POST", Routes.FacesAnalyse, async c =>
         {
@@ -190,6 +247,157 @@ public sealed class VisionService
         var embedder = _o.Embedder ?? throw new ApiException(ErrorCodes.EngineMissing, "Embedding is not installed on this PC.");
         return await RunQueuedAsync("Embedding", ct, () => embedder.EmbedAsync(inputs, request.Model, ct)).ConfigureAwait(false);
     }
+
+    /// <summary>Describes one picture upload in words. Checks first, then waits in the shared line.</summary>
+    public async Task<CaptionResponse> CaptionAsync((string AppId, string DeviceId) owner, CaptionRequest request, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var path = ResolvePicture(owner, request.UploadId, "Captioning");
+        var style = request.Style ?? CaptionStyles.Short;
+        if (style is not (CaptionStyles.Short or CaptionStyles.Detailed))
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "style is short or detailed.", "style");
+        }
+
+        if (request.Language is { } lang && !IsLanguageTag(lang))
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "language is a language tag such as en or de-DE.", "language");
+        }
+
+        CheckModelId(request.Model);
+        var worker = Captioner;
+        var work = new CaptionWork(path, style, request.Language, request.Model);
+        var answer = await RunQueuedAsync("Captioning", ct, () => worker.CaptionAsync(work, ct)).ConfigureAwait(false);
+        var text = VisionText.Clean(answer.Text, VisionText.MaxCaptionChars, keepLineFeeds: false);
+        if (text.Length == 0)
+        {
+            throw new ApiException(ErrorCodes.EngineError, "The caption model gave no text.");
+        }
+
+        return new CaptionResponse { Model = CleanModel(answer.Model), Text = text };
+    }
+
+    /// <summary>Reads the text of one picture upload. Checks first, then waits in the shared line.</summary>
+    public async Task<OcrResponse> RecogniseAsync((string AppId, string DeviceId) owner, OcrRequest request, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var path = ResolvePicture(owner, request.UploadId, "Reading text");
+        var languages = new List<string>();
+        if (request.Languages is { } given)
+        {
+            if (given.Count > MaxOcrLanguages)
+            {
+                throw new ApiException(ErrorCodes.InvalidRequest, "languages holds at most 8 language tags.", "languages");
+            }
+
+            for (var i = 0; i < given.Count; i++)
+            {
+                if (!IsLanguageTag(given[i]))
+                {
+                    throw new ApiException(ErrorCodes.InvalidRequest, "A language is a language tag such as en or de-DE.", FormattableString.Invariant($"languages[{i}]"));
+                }
+
+                languages.Add(given[i]);
+            }
+        }
+
+        CheckModelId(request.Model);
+        var worker = Ocr;
+        var work = new OcrWork(path, languages, request.Model);
+        var answer = await RunQueuedAsync("Reading text", ct, () => worker.RecogniseAsync(work, ct)).ConfigureAwait(false);
+
+        List<OcrLine>? lines = null;
+        if (answer.Lines is { } raw)
+        {
+            lines = [];
+            foreach (var l in raw.Take(VisionText.MaxLines))
+            {
+                var t = VisionText.Clean(l?.Text, VisionText.MaxLineChars, keepLineFeeds: false);
+                if (t.Length == 0 || l!.Box is not { Length: 4 } b || b.Any(v => !float.IsFinite(v)) || b[2] < 0 || b[3] < 0)
+                {
+                    continue;
+                }
+
+                lines.Add(new OcrLine { Text = t, Box = [b[0], b[1], b[2], b[3]] });
+            }
+        }
+
+        return new OcrResponse
+        {
+            Model = CleanModel(answer.Model),
+            Text = VisionText.Clean(answer.Text, VisionText.MaxOcrChars, keepLineFeeds: true),
+            Lines = lines,
+        };
+    }
+
+    /// <summary>Resolves a picture upload of this app to the host's own copy; anything else is a typed error.</summary>
+    private string ResolvePicture((string AppId, string DeviceId) owner, string? uploadId, string what)
+    {
+        var id = uploadId?.Trim();
+        if (string.IsNullOrEmpty(id) || !UploadService.IsUploadId(id))
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "upload_id is the id of one of this app's picture uploads.", "upload_id");
+        }
+
+        var path = _o.Uploads?.ResolveImage(owner, id);
+        if (path is not null)
+        {
+            return path;
+        }
+
+        if (_o.Uploads?.ResolveVideo(owner, id) is not null)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedMedia, what + " takes a picture upload (PNG, JPEG or WebP).", "upload_id");
+        }
+
+        throw new ApiException(ErrorCodes.NotFound, "No picture upload with that id.", "upload_id");
+    }
+
+    private static void CheckModelId(string? model)
+    {
+        if (model is { } m && (m.Length is 0 or > VisionText.MaxIdChars))
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "model is a model id from GET /host/vision/models.", "model");
+        }
+    }
+
+    /// <summary>A language tag: letters and digits in groups of 1 to 8 joined by dashes, at most 35 characters.</summary>
+    private static bool IsLanguageTag(string? tag)
+    {
+        if (string.IsNullOrEmpty(tag) || tag.Length > 35 || tag[0] == '-' || tag[^1] == '-')
+        {
+            return false;
+        }
+
+        var run = 0;
+        foreach (var ch in tag)
+        {
+            if (ch == '-')
+            {
+                if (run == 0)
+                {
+                    return false;
+                }
+
+                run = 0;
+            }
+            else if (char.IsAsciiLetterOrDigit(ch) && ++run <= 8)
+            {
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static VisionModelRef CleanModel(VisionModelRef? m) => new()
+    {
+        Id = VisionText.Clean(m?.Id, VisionText.MaxIdChars, false),
+        Version = VisionText.Clean(m?.Version, VisionText.MaxIdChars, false),
+    };
 
     private static string Item(int i) => FormattableString.Invariant($"items[{i}]");
 
