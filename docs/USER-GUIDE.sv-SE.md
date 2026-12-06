@@ -21,6 +21,8 @@ Platser där en bild ska stå är markerade med `[screenshot: ...]`.
 **Inte på Arm-datorer ännu:** bild- och videoskapande, videoverktyg och röster. Chatt och delning av modeller fungerar som på vilken dator som helst.
 Ljud i MP4-videor använder den ljudkodare som följer med Windows. Om din dator saknar den, lägg till Windows Media Feature Pack under Inställningar > System > Valfria funktioner.
 
+**Söka i fotobibliotek efter innebörd:** appar som använder Host kan be den beskriva bilder och ord i ett gemensamt utrymme, så att ett fotobibliotek kan sökas efter vad som finns på fotona, på många språk. Det sker bara på den här datorn och kräver en Intel- eller AMD-dator (x64).
+
 ## Innehåll
 
 1. Snabbstart

@@ -21,6 +21,8 @@ Los lugares donde debería ir una imagen están marcados como `[screenshot: ...]
 **Aún no en PC Arm:** creación de imagen y vídeo, herramientas de vídeo y voces. El chat y el uso compartido de modelos funcionan como en cualquier PC.
 El sonido de los vídeos MP4 usa el codificador de audio que incluye Windows; si tu PC no lo tiene, añade el Windows Media Feature Pack en Configuración > Sistema > Características opcionales.
 
+**Búsqueda de fotos por significado:** las aplicaciones que usan el Host pueden pedirle que describa imágenes y palabras en un mismo espacio compartido, de modo que una biblioteca de fotos se puede buscar por lo que contienen, en muchos idiomas. Esto ocurre solo en este PC y requiere un PC Intel o AMD (x64).
+
 ## Contenido
 
 1. Inicio rápido

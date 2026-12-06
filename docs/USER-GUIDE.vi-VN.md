@@ -22,6 +22,8 @@ Những chỗ cần có hình ảnh được đánh dấu `[screenshot: ...]` (�
 **Chưa có trên PC Arm:** tạo ảnh và video, công cụ video và giọng nói. Trò chuyện và chia sẻ mô hình hoạt động như trên mọi PC.
 Âm thanh trong video MP4 dùng bộ mã hóa âm thanh đi kèm Windows; nếu PC của bạn không có, hãy thêm Windows Media Feature Pack tại Cài đặt > Hệ thống > Tính năng tùy chọn.
 
+**Tìm trong thư viện ảnh theo ý nghĩa:** các ứng dụng dùng Host có thể nhờ nó mô tả hình ảnh và từ ngữ trong một không gian chung, nhờ đó có thể tìm trong thư viện ảnh theo nội dung của ảnh, bằng nhiều ngôn ngữ. Việc này chỉ diễn ra trên PC này và cần PC Intel hoặc AMD (x64).
+
 ## Mục lục
 
 1. Bắt đầu nhanh

@@ -87,9 +87,9 @@ offers models whose licences allow commercial use (Apache 2.0 or MIT).
 
 No other products' names in keywords (Store policy 10.1.3; "llama" and "OpenAI" were rejected in certification).
 
-## What's new in this version (1.0.8)
+## What's new in this version (1.0.9)
 
-Apps on this PC can now make a new voice from a short recording of someone speaking, including your own, but only when that person has agreed. Sound in MP4 videos is now made with the audio encoder that comes with Windows; if a PC does not have it, you are asked to add the Windows Media Feature Pack.
+Apps on this PC can now search a photo library by what the pictures show, using words in many languages, and it all stays on this PC. Apps can also tell whether this PC or a paired PC is answering their chats. Photo search needs an Intel or AMD PC; it is not available on Arm PCs yet.
 
 Voices, image creation and video tools need an Intel or AMD PC. They are not available on Arm PCs yet.
 

@@ -83,9 +83,9 @@ có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
 
 Không dùng tên sản phẩm của bên thứ ba trong từ khóa (chính sách Store 10.1.3).
 
-## Có gì mới trong phiên bản này (1.0.8)
+## Có gì mới trong phiên bản này (1.0.9)
 
-Các ứng dụng trên PC này giờ đây có thể tạo giọng nói mới từ bản ghi âm ngắn của ai đó, bao gồm cả giọng nói của chính bạn, nhưng chỉ khi người đó đã đồng ý. Âm thanh trong video MP4 hiện được tạo bằng bộ mã hóa âm thanh đi kèm với Windows; nếu PC không có, bạn sẽ được yêu cầu thêm Windows Media Feature Pack.
+Các ứng dụng trên PC này giờ có thể tìm trong thư viện ảnh theo những gì có trong hình, bằng từ ngữ ở nhiều ngôn ngữ, và mọi thứ vẫn ở trên PC này. Ứng dụng cũng có thể biết PC này hay một PC đã ghép nối đang trả lời cuộc trò chuyện của chúng. Tìm ảnh cần PC Intel hoặc AMD; chưa có trên PC Arm.
 
 Các công cụ giọng nói, tạo hình ảnh và video cần có PC dùng chip Intel hoặc AMD. Chúng chưa hỗ trợ trên PC dùng chip Arm.
 

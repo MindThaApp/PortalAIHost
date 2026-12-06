@@ -23,6 +23,8 @@ Places where a picture belongs are marked `[screenshot: ...]`.
 Sound in MP4 videos uses the audio encoder that comes with Windows; if your PC does not have it, add the Windows Media
 Feature Pack under Settings > System > Optional features.
 
+**Searching photo libraries by meaning:** apps that use the Host can ask it to describe pictures and words in one shared space, so a photo library can be searched by what is in the photos, in many languages. This happens on this PC only and needs an Intel or AMD (x64) PC.
+
 ## Contents
 
 1. [Quick start](#1-quick-start)

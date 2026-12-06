@@ -21,6 +21,8 @@ Stellen, an denen ein Bild hingehört, sind mit `[screenshot: ...]` markiert.
 **Auf Arm-PCs noch nicht:** Bild- und Videoerstellung, Videowerkzeuge und Stimmen. Chat und das Teilen von Modellen funktionieren wie auf jedem PC.
 Der Ton in MP4-Videos nutzt den Audio-Encoder, der zu Windows gehört; fehlt er auf deinem PC, füge das Windows Media Feature Pack unter Einstellungen > System > Optionale Features hinzu.
 
+**Fotosammlungen nach Bedeutung durchsuchen:** Apps, die den Host nutzen, können Bilder und Wörter in einem gemeinsamen Raum beschreiben lassen. So lässt sich eine Fotosammlung in vielen Sprachen danach durchsuchen, was auf den Fotos zu sehen ist. Das geschieht nur auf diesem PC und erfordert einen Intel- oder AMD-PC (x64).
+
 ## Inhalt
 
 1. Schnellstart

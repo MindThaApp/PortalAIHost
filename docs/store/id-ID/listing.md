@@ -84,9 +84,9 @@ yang lisensinya mengizinkan penggunaan komersial (Apache 2.0 atau MIT).
 
 Tidak ada nama produk pihak lain dalam kata kunci (kebijakan Store 10.1.3).
 
-## Yang baru di versi ini (1.0.8)
+## Yang baru di versi ini (1.0.9)
 
-Aplikasi di PC ini kini dapat membuat suara baru dari rekaman singkat seseorang yang berbicara, termasuk suara Anda sendiri, tetapi hanya jika orang tersebut telah menyetujuinya. Suara dalam video MP4 kini dibuat dengan pengode audio yang disertakan bersama Windows; jika PC tidak memilikinya, Anda akan diminta untuk menambahkan Windows Media Feature Pack.
+Aplikasi di PC ini kini dapat mencari di pustaka foto berdasarkan apa yang ditampilkan gambar, dengan kata dalam banyak bahasa, dan semuanya tetap di PC ini. Aplikasi juga dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan mereka. Pencarian foto memerlukan PC Intel atau AMD; belum tersedia di PC Arm.
 
 Alat suara, pembuatan gambar, dan video memerlukan PC Intel atau AMD. Alat tersebut belum tersedia di PC Arm.
 

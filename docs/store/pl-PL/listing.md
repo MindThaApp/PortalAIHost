@@ -85,9 +85,9 @@ których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
 
 Bez nazw produktów innych firm w słowach kluczowych (zasada Store 10.1.3).
 
-## Co nowego w tej wersji (1.0.8)
+## Co nowego w tej wersji (1.0.9)
 
-Aplikacje na tym komputerze mogą teraz tworzyć nowy głos na podstawie krótkiego nagrania wypowiedzi danej osoby (w tym Twojego), ale tylko wtedy, gdy ta osoba wyraziła na to zgodę. Dźwięk w filmach MP4 jest teraz tworzony przy użyciu kodera audio dołączonego do systemu Windows. Jeśli na komputerze go brakuje, pojawi się prośba o dodanie pakietu Windows Media Feature Pack.
+Aplikacje na tym komputerze mogą teraz przeszukiwać bibliotekę zdjęć według tego, co widać na obrazach, za pomocą słów w wielu językach, a wszystko zostaje na tym komputerze. Aplikacje mogą też sprawdzić, czy na ich czaty odpowiada ten komputer, czy sparowany. Wyszukiwanie zdjęć wymaga komputera z procesorem Intel lub AMD; nie jest jeszcze dostępne na komputerach Arm.
 
 Narzędzia do obsługi głosu, tworzenia obrazów i wideo wymagają komputera z procesorem Intel lub AMD. Nie są one jeszcze dostępne na komputerach z procesorami Arm.
 

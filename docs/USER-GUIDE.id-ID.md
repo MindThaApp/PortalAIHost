@@ -23,6 +23,8 @@ Tempat yang seharusnya berisi gambar ditandai dengan `[screenshot: ...]` (tangka
 **Belum tersedia di PC Arm:** pembuatan gambar dan video, alat video, dan suara. Obrolan dan berbagi model berfungsi seperti di PC mana pun.
 Suara di video MP4 memakai encoder audio bawaan Windows; jika PC Anda tidak memilikinya, tambahkan Windows Media Feature Pack di Pengaturan > Sistem > Fitur opsional.
 
+**Mencari pustaka foto berdasarkan makna:** aplikasi yang menggunakan Host dapat memintanya mendeskripsikan gambar dan kata dalam satu ruang bersama, sehingga pustaka foto dapat dicari berdasarkan isi foto dalam banyak bahasa. Ini hanya terjadi di PC ini dan memerlukan PC Intel atau AMD (x64).
+
 ## Daftar isi
 
 1. Mulai cepat

@@ -74,9 +74,9 @@ I modelli vengono scaricati dalle pagine dei loro editori su Hugging Face. Ogni 
 
 Nessun nome di prodotti di terzi nelle parole chiave (politica Store 10.1.3).
 
-## Novità di questa versione (1.0.8)
+## Novità di questa versione (1.0.9)
 
-Le app su questo PC possono ora creare una nuova voce da una breve registrazione di una persona che parla, compresa la tua, ma solo se tale persona ha acconsentito. L'audio nei video MP4 viene ora generato con il codificatore audio fornito con Windows; se un PC ne è privo, ti verrà chiesto di aggiungere il Windows Media Feature Pack.
+Le app su questo PC possono ora cercare in una libreria di foto in base a ciò che mostrano le immagini, usando parole in molte lingue, e tutto resta su questo PC. Le app possono anche sapere se a rispondere alle loro chat è questo PC o un PC associato. La ricerca di foto richiede un PC Intel o AMD; non è ancora disponibile sui PC Arm.
 
 Le funzionalità vocali, di creazione immagini e gli strumenti video richiedono un PC Intel o AMD. Non sono ancora disponibili sui PC Arm.
 

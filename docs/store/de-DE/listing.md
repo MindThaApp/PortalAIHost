@@ -74,9 +74,9 @@ Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen
 
 Keine Namen fremder Produkte als Schlüsselwörter (Store-Richtlinie 10.1.3).
 
-## Neu in dieser Version (1.0.8)
+## Neu in dieser Version (1.0.9)
 
-Apps auf diesem PC können jetzt aus einer kurzen Aufnahme einer sprechenden Person – einschließlich Ihrer eigenen Stimme – eine neue Stimme erstellen, jedoch nur, wenn diese Person zugestimmt hat. Der Ton in MP4-Videos wird jetzt mit dem Audio-Encoder erstellt, der mit Windows geliefert wird. Falls er auf einem PC fehlt, werden Sie aufgefordert, das Windows Media Feature Pack hinzuzufügen.
+Apps auf diesem PC können jetzt eine Fotosammlung danach durchsuchen, was die Bilder zeigen, und zwar mit Wörtern in vielen Sprachen. Alles bleibt auf diesem PC. Apps erkennen außerdem, ob dieser PC oder ein gekoppelter PC ihre Chats beantwortet. Die Fotosuche benötigt einen Intel- oder AMD-PC und ist auf Arm-PCs noch nicht verfügbar.
 
 Stimmen, Bilderstellung und Video-Tools erfordern einen Intel- oder AMD-PC. Sie sind auf Arm-PCs noch nicht verfügbar.
 

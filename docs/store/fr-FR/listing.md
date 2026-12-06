@@ -74,9 +74,9 @@ Les modèles sont téléchargés depuis les pages de leurs éditeurs sur Hugging
 
 Aucun nom de produit tiers dans les mots-clés (politique du Store 10.1.3).
 
-## Nouveautés de cette version (1.0.8)
+## Nouveautés de cette version (1.0.9)
 
-Les applications sur ce PC peuvent désormais créer une nouvelle voix à partir d'un court enregistrement vocal, y compris le vôtre, mais uniquement avec l'accord de la personne concernée. Le son des vidéos MP4 est désormais produit avec l'encodeur audio fourni avec Windows ; si un PC ne le possède pas, vous serez invité à ajouter le Windows Media Feature Pack.
+Les applications de ce PC peuvent désormais chercher dans une photothèque selon ce que montrent les images, avec des mots dans de nombreuses langues, et tout reste sur ce PC. Elles peuvent aussi savoir si c'est ce PC ou un PC associé qui répond à leurs chats. La recherche de photos nécessite un PC Intel ou AMD ; elle n'est pas encore disponible sur les PC Arm.
 
 Les outils vocaux, de création d'images et de vidéo nécessitent un PC Intel ou AMD. Ils ne sont pas encore disponibles sur les PC Arm.
 

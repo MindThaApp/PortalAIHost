@@ -21,6 +21,8 @@ I punti in cui andrebbe un'immagine sono indicati con `[screenshot: ...]`.
 **Non ancora sui PC Arm:** creazione di immagini e video, strumenti video e voci. La chat e la condivisione dei modelli funzionano come su qualsiasi PC.
 L’audio dei video MP4 usa il codificatore audio incluso in Windows; se il tuo PC non ce l’ha, aggiungi il Windows Media Feature Pack in Impostazioni > Sistema > Funzionalità facoltative.
 
+**Cercare nelle librerie di foto per significato:** le app che usano l'Host possono chiedergli di descrivere immagini e parole in uno spazio condiviso, così una libreria di foto si può cercare in base a ciò che contengono le foto, in molte lingue. Questo avviene solo su questo PC e richiede un PC Intel o AMD (x64).
+
 ## Indice
 
 1. Avvio rapido

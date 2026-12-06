@@ -21,6 +21,8 @@ Les emplacements où une image doit figurer sont marqués `[screenshot: ...]`.
 **Pas encore sur les PC Arm :** création d’images et de vidéos, outils vidéo et voix. La discussion et le partage de modèles fonctionnent comme sur n’importe quel PC.
 Le son des vidéos MP4 utilise l’encodeur audio fourni avec Windows ; si votre PC ne l’a pas, ajoutez le Windows Media Feature Pack dans Paramètres > Système > Fonctionnalités facultatives.
 
+**Rechercher une photothèque par le sens :** les applications qui utilisent l'Host peuvent lui demander de décrire des images et des mots dans un même espace partagé, afin de chercher dans une photothèque ce que contiennent les photos, dans de nombreuses langues. Cela se passe uniquement sur ce PC et nécessite un PC Intel ou AMD (x64).
+
 ## Sommaire
 
 1. Démarrage rapide

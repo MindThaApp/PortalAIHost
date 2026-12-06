@@ -23,6 +23,8 @@ Bir resmin yer alması gereken yerler `[screenshot: ...]` (ekran görüntüsü: 
 **Arm bilgisayarlarda henüz yok:** görüntü ve video oluşturma, video araçları ve sesler. Sohbet ve model paylaşımı her bilgisayardaki gibi çalışır.
 MP4 videolarındaki ses, Windows ile gelen ses kodlayıcıyı kullanır; bilgisayarınızda yoksa Ayarlar > Sistem > İsteğe bağlı özellikler altından Windows Media Feature Pack ekleyin.
 
+**Fotoğraf kitaplıklarında anlama göre arama:** Host'u kullanan uygulamalar, resimleri ve sözcükleri ortak bir alanda tanımlamasını isteyebilir; böylece bir fotoğraf kitaplığı, fotoğraflarda ne olduğuna göre birçok dilde aranabilir. Bu yalnızca bu bilgisayarda gerçekleşir ve Intel veya AMD (x64) bilgisayar gerektirir.
+
 ## İçindekiler
 
 1. Hızlı başlangıç

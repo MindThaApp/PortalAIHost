@@ -21,6 +21,8 @@ Plekken waar een afbeelding hoort, zijn gemarkeerd met `[screenshot: ...]`.
 **Nog niet op Arm-pc’s:** beeld- en videocreatie, videotools en stemmen. Chat en het delen van modellen werken zoals op elke pc.
 Geluid in MP4-video’s gebruikt de audio-encoder die bij Windows zit; heeft je pc die niet, voeg dan het Windows Media Feature Pack toe via Instellingen > Systeem > Optionele functies.
 
+**Fotobibliotheken doorzoeken op betekenis:** apps die de Host gebruiken, kunnen afbeeldingen en woorden in één gedeelde ruimte laten beschrijven, zodat een fotobibliotheek in veel talen kan worden doorzocht op wat er op de foto's staat. Dit gebeurt alleen op deze pc en vereist een Intel- of AMD-pc (x64).
+
 ## Inhoud
 
 1. Snelstart

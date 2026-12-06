@@ -23,6 +23,8 @@ Miejsca, w których powinien znaleźć się obraz, są oznaczone jako `[screensh
 **Jeszcze nie na komputerach z Arm:** tworzenie obrazów i wideo, narzędzia wideo i głosy. Czat i udostępnianie modeli działają tak jak na każdym komputerze.
 Dźwięk w filmach MP4 korzysta z kodera audio dołączonego do systemu Windows; jeśli Twój komputer go nie ma, dodaj Windows Media Feature Pack w Ustawienia > System > Funkcje opcjonalne.
 
+**Wyszukiwanie w bibliotekach zdjęć według znaczenia:** aplikacje korzystające z Hosta mogą poprosić go o opisanie obrazów i słów we wspólnej przestrzeni, dzięki czemu bibliotekę zdjęć można przeszukiwać według tego, co jest na zdjęciach, w wielu językach. Dzieje się to tylko na tym komputerze i wymaga komputera z procesorem Intel lub AMD (x64).
+
 ## Spis treści
 
 1. Szybki start
