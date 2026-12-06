@@ -252,6 +252,10 @@ Removing an app's access removes its token.
 
 Tool access lets a script, an editor or a command-line program on this PC use the AI here without going through an app. It is off by default. Open **Settings > Tool access**, turn it on and choose **Create token**. Check the name and limits (what the token may do and, if you want, when it stops working), then create it. The token is shown once, so copy it into the tool. Tokens work on this PC only, never from other devices. **Revoke** stops the tool at once; the token stays in the list, greyed out.
 
+### Works with
+
+Works with lets this app use the models of other apps that already run on this PC, such as Ollama, LM Studio or Jan. It is off by default. Open **Settings > Works with**, turn on **Use apps I already have** and choose **Look again** to see which of these apps are running. Choose **Add** next to the ones you want, or **Add manually** to type an address such as 127.0.0.1:8080. These apps work through the address they publish on this PC, and only addresses on this PC are accepted. If an app asks for an API key, paste it once: it stays on this PC, protected for your Windows account, and is never shown again. Each app shows whether it is running and how many models it has, and what each model can do is shown in words; when an app does not say, it reads “Not reported by this app”, and you can tick the ability yourself if you know the model has it. Then open **Devices and apps** and switch on **Use models from apps you run, such as Ollama** for each app you allow; it is off by default. **Remove** only removes the connection, and nothing is deleted from the other app. This app is not affiliated with these apps; their names are used only to say which apps it can use.
+
 ---
 
 ## 6. Try it
