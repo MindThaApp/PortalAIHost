@@ -290,6 +290,12 @@ public static class EndpointNames
 
     /// <summary>Listed while the vision helper, ffmpeg and the embedding model are installed (POST /host/vision/embed).</summary>
     public const string VisionEmbed = "vision.embed";
+
+    /// <summary>Listed while music creation is available (POST /host/music/jobs; apps on this PC only).</summary>
+    public const string MusicJobs = "music.jobs";
+
+    /// <summary>Listed while stem separation is available (POST /host/stems/jobs; apps on this PC only).</summary>
+    public const string StemsJobs = "stems.jobs";
 }
 
 /// <summary>Route paths.</summary>
@@ -348,6 +354,13 @@ public static class Routes
         ModelKinds.Video => VideoJobs,
         _ => null,
     };
+
+    // Music and stems (api-v1.md, "Music and stems"): POST creates, GET lists, GET /{id}, DELETE /{id} cancels,
+    // GET /{id}/result[/{output_id}] returns a file. Apps on this PC only.
+    public const string MusicJobs = "/host/music/jobs";
+    public const string MusicEstimate = "/host/music/jobs/estimate";
+    public const string MusicModels = "/host/music/models";
+    public const string StemsJobs = "/host/stems/jobs";
 
     // Voice library and speech jobs (api-v1 section 6, Voice).
     public const string Voices = "/host/voices";
