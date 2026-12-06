@@ -259,6 +259,10 @@ gömmeler, model listesi). Bkz. `api-v1.md`.
 **Nerede saklanır:** izin verilen uygulamalar ve belirteçleri hostun veri klasöründe tutulur ve Windows kullanıcınız için
 korunur. Bir uygulamanın erişimini kaldırmak, onun belirtecini de kaldırır.
 
+### Araç erişimi
+
+Araç erişimi, bu bilgisayardaki bir betiğin, düzenleyicinin veya komut satırı programının bir uygulama üzerinden geçmeden buradaki yapay zekayı kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Araç erişimi** bölümüne gidin, özelliği açın ve **Belirteç oluştur** seçeneğini seçin. Adı ve sınırları (belirtecin neler yapabileceği ve isterseniz ne zaman çalışmayı bırakacağı) kontrol edin, sonra oluşturun. Belirteç yalnızca bir kez gösterilir, bu yüzden aracın içine kopyalayın. Belirteçler yalnızca bu bilgisayarda çalışır, diğer cihazlardan asla. **İptal et** aracı hemen durdurur; belirteç listede soluk olarak kalır.
+
 ---
 
 ## 6. Dene

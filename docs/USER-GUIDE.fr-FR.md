@@ -205,6 +205,10 @@ Développeurs : l'hôte propose une API locale compatible OpenAI à l'adresse `h
 
 **Emplacement de stockage :** les applications autorisées et leurs jetons sont conservés dans le dossier de données de l'hôte, protégés pour votre utilisateur Windows. Retirer l'accès d'une application supprime son jeton.
 
+### Accès des outils
+
+L'accès des outils permet à un script, un éditeur ou un programme en ligne de commande de ce PC d'utiliser l'IA d'ici sans passer par une application. C'est désactivé par défaut. Ouvrez **Paramètres > Accès des outils**, activez-le puis choisissez **Créer un jeton**. Vérifiez le nom et les limites (ce que le jeton peut faire et, si vous le voulez, quand il cesse de fonctionner), puis créez-le. Le jeton n'est affiché qu'une fois : copiez-le dans l'outil. Les jetons ne fonctionnent que sur ce PC, jamais depuis d'autres appareils. **Révoquer** arrête l'outil aussitôt ; le jeton reste dans la liste, grisé.
+
 ---
 
 ## 6. Essayer

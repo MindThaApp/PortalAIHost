@@ -74,9 +74,9 @@ Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. El
 
 Geen namen van andere producten als trefwoord (Store-beleid 10.1.3).
 
-## Wat is nieuw in deze versie (1.0.9)
+## Wat is nieuw in deze versie (1.0.10)
 
-Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen, en alles blijft op deze pc. Apps kunnen ook zien of deze pc of een gekoppelde pc hun chats beantwoordt. Foto's zoeken vereist een Intel- of AMD-pc en is nog niet beschikbaar op Arm-pc's.
+Andere tools op deze pc kunnen toestemming krijgen om Portal AI Host te gebruiken via een token dat u maakt en goedkeurt in Instellingen > Toegang voor tools. Het staat standaard uit, elk token heeft limieten en u kunt het meteen intrekken. Instellingen is nu een korte lijst met onderwerpen in plaats van één lange pagina. Apps kunnen nu vragen dat een verzoek nooit naar uw andere pc wordt gestuurd.
 
 Stemmen, het maken van afbeeldingen en videotools vereisen een Intel- of AMD-pc. Ze zijn nog niet beschikbaar op Arm-pc's.
 

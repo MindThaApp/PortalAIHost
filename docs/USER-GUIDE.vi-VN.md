@@ -244,6 +244,10 @@ trực tiếp, embedding, danh sách mô hình). Xem `api-v1.md`.
 **Nơi lưu trữ:** các ứng dụng được cho phép và token của chúng được giữ trong thư mục dữ liệu của máy chủ, được bảo vệ cho tài khoản Windows
 của bạn. Xóa quyền truy cập của một ứng dụng sẽ xóa token của nó.
 
+### Truy cập công cụ
+
+Truy cập công cụ cho phép một tập lệnh, trình soạn thảo hoặc chương trình dòng lệnh trên PC này dùng AI ở đây mà không qua ứng dụng. Tính năng này tắt theo mặc định. Mở **Cài đặt > Truy cập công cụ**, bật lên rồi chọn **Tạo mã thông báo**. Kiểm tra tên và giới hạn (mã được làm gì và, nếu muốn, khi nào hết hiệu lực), sau đó tạo. Mã chỉ hiện một lần, nên hãy sao chép vào công cụ. Mã chỉ hoạt động trên PC này, không bao giờ từ thiết bị khác. **Thu hồi** dừng công cụ ngay; mã vẫn nằm trong danh sách, hiển thị màu xám.
+
 ---
 
 ## 6. Thử

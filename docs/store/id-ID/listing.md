@@ -84,9 +84,9 @@ yang lisensinya mengizinkan penggunaan komersial (Apache 2.0 atau MIT).
 
 Tidak ada nama produk pihak lain dalam kata kunci (kebijakan Store 10.1.3).
 
-## Yang baru di versi ini (1.0.9)
+## Yang baru di versi ini (1.0.10)
 
-Aplikasi di PC ini kini dapat mencari di pustaka foto berdasarkan apa yang ditampilkan gambar, dengan kata dalam banyak bahasa, dan semuanya tetap di PC ini. Aplikasi juga dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan mereka. Pencarian foto memerlukan PC Intel atau AMD; belum tersedia di PC Arm.
+Alat lain di PC ini dapat diizinkan memakai Portal AI Host lewat token yang Anda buat dan setujui di Pengaturan > Akses alat. Fitur ini mati secara default, setiap token punya batas, dan Anda bisa mencabutnya seketika. Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang. Aplikasi kini dapat meminta agar suatu permintaan tidak pernah dikirim ke PC Anda yang lain.
 
 Alat suara, pembuatan gambar, dan video memerlukan PC Intel atau AMD. Alat tersebut belum tersedia di PC Arm.
 

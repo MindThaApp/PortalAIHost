@@ -74,9 +74,9 @@ Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen
 
 Keine Namen fremder Produkte als Schlüsselwörter (Store-Richtlinie 10.1.3).
 
-## Neu in dieser Version (1.0.9)
+## Neu in dieser Version (1.0.10)
 
-Apps auf diesem PC können jetzt eine Fotosammlung danach durchsuchen, was die Bilder zeigen, und zwar mit Wörtern in vielen Sprachen. Alles bleibt auf diesem PC. Apps erkennen außerdem, ob dieser PC oder ein gekoppelter PC ihre Chats beantwortet. Die Fotosuche benötigt einen Intel- oder AMD-PC und ist auf Arm-PCs noch nicht verfügbar.
+Andere Tools auf diesem PC können die Erlaubnis erhalten, Portal AI Host über ein Token zu nutzen, das Sie unter Einstellungen > Tool-Zugriff erstellen und freigeben. Die Funktion ist standardmäßig aus, jedes Token hat Grenzen, und Sie können es sofort widerrufen. Die Einstellungen sind jetzt eine kurze Liste von Themen statt einer langen Seite. Apps können jetzt verlangen, dass eine Anfrage nie an Ihren anderen PC gesendet wird.
 
 Stimmen, Bilderstellung und Video-Tools erfordern einen Intel- oder AMD-PC. Sie sind auf Arm-PCs noch nicht verfügbar.
 

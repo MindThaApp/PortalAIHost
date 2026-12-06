@@ -85,9 +85,9 @@ których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
 
 Bez nazw produktów innych firm w słowach kluczowych (zasada Store 10.1.3).
 
-## Co nowego w tej wersji (1.0.9)
+## Co nowego w tej wersji (1.0.10)
 
-Aplikacje na tym komputerze mogą teraz przeszukiwać bibliotekę zdjęć według tego, co widać na obrazach, za pomocą słów w wielu językach, a wszystko zostaje na tym komputerze. Aplikacje mogą też sprawdzić, czy na ich czaty odpowiada ten komputer, czy sparowany. Wyszukiwanie zdjęć wymaga komputera z procesorem Intel lub AMD; nie jest jeszcze dostępne na komputerach Arm.
+Inne narzędzia na tym komputerze mogą dostać zgodę na korzystanie z Portal AI Host przez token, który tworzysz i zatwierdzasz w Ustawienia > Dostęp narzędzi. Domyślnie jest wyłączone, każdy token ma limity i możesz go od razu unieważnić. Ustawienia to teraz krótka lista tematów zamiast jednej długiej strony. Aplikacje mogą teraz prosić, aby żądanie nigdy nie było wysyłane na drugi komputer.
 
 Narzędzia do obsługi głosu, tworzenia obrazów i wideo wymagają komputera z procesorem Intel lub AMD. Nie są one jeszcze dostępne na komputerach z procesorami Arm.
 

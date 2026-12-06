@@ -6,7 +6,7 @@ deleting user data, creating repos or accounts, and brand or identity choices. E
 
 ## Open (waiting on the owner)
 
-1. **Native review of machine translations.** The 1.0.8 What's new, the 1.0.9 text and the 19 user guides were translated by machine. Options: ship as they are, or pay for a native check per language. Recommendation: ship now, check the top languages first. Blocks: nothing.
+1. **Native review of machine translations.** The 1.0.8 What's new, the 1.0.9 text, the 1.0.10 text (What's new cards, Store listing and the Tool access guide section in all 19 other languages) and the 19 user guides were translated by machine. Options: ship as they are, or pay for a native check per language. Recommendation: ship now, check the top languages first. Blocks: nothing.
 2. **Turn on "Relay access key" in Host Settings** (Other devices > Also reach this PC away from home). The relay is already updated. Owner action.
 3. **Hardware tests on the NVIDIA and Best-tier PCs.** Owner action; blocks the "tested on real hardware" claim for those tiers.
 

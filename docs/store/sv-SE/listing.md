@@ -74,9 +74,9 @@ Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har 
 
 Inga andra produkters namn som sökord (butikspolicy 10.1.3).
 
-## Nytt i den här versionen (1.0.9)
+## Nytt i den här versionen (1.0.10)
 
-Appar på den här datorn kan nu söka i ett fotobibliotek efter vad bilderna visar, med ord på många språk, och allt stannar på den här datorn. Appar kan också se om den här datorn eller en ihopparad dator svarar i deras chattar. Fotosökning kräver en Intel- eller AMD-dator och finns ännu inte på Arm-datorer.
+Andra verktyg på den här datorn kan få tillåtelse att använda Portal AI Host med en token som du skapar och godkänner i Inställningar > Verktygsåtkomst. Det är avstängt som standard, varje token har gränser och du kan återkalla den direkt. Inställningar är nu en kort lista med ämnen i stället för en lång sida. Appar kan nu be om att en förfrågan aldrig skickas till din andra dator.
 
 Röster, bildskapande och videoverktyg kräver en Intel- eller AMD-dator. De är ännu inte tillgängliga på Arm-datorer.
 

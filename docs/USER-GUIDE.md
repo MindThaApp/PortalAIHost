@@ -248,6 +248,10 @@ embeddings, model list). See `api-v1.md`.
 **Where it is stored:** allowed apps and their tokens are kept in the host's data folder, protected for your Windows user.
 Removing an app's access removes its token.
 
+### Tool access
+
+Tool access lets a script, an editor or a command-line program on this PC use the AI here without going through an app. It is off by default. Open **Settings > Tool access**, turn it on and choose **Create token**. Check the name and limits (what the token may do and, if you want, when it stops working), then create it. The token is shown once, so copy it into the tool. Tokens work on this PC only, never from other devices. **Revoke** stops the tool at once; the token stays in the list, greyed out.
+
 ---
 
 ## 6. Try it
