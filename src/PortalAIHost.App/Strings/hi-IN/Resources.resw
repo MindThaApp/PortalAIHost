@@ -950,7 +950,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>नया डिवाइस पेयर करने के लिए कोड बनाएँ</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>नया डिवाइस पेयर करने के लिए कोड बनाएँ</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>समस्याएँ ठीक करने में मदद के लिए क्रैश रिपोर्ट भेजें</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी डिवाइस को मौजूदा पेयरिंग बदलने दें</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी डिवाइस को वह मॉडल अनलोड करने दें जिसे आपके अपने ऐप इस्तेमाल कर रहे हैं</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>कितने एनिमेशन उपयोग हों</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिफ़ॉल्ट मॉडल फ़ोल्डर पर वापस जाएँ</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिफ़ॉल्ट मॉडल फ़ोल्डर पर वापस जाएँ</value></data>
@@ -967,7 +967,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>आइटम के बीच कितनी जगह हो</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>टेक्स्ट कितना बड़ा हो</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>अनुरोध न आने पर होस्ट मॉडल की मेमोरी खाली करने से पहले कितनी देर प्रतीक्षा करे</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जब कोई दूसरा ऐप भारी काम कर रहा हो तब मेमोरी खाली करें</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जब कोई Portal ऐप लाइव काम में व्यस्त हो तब AI की प्राथमिकता और प्रोसेसर उपयोग घटाएँ</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस डिवाइस को हटाएँ। जुड़ने के लिए इसे फिर से पेयर करना होगा।</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस डिवाइस को हटाएँ। जुड़ने के लिए इसे फिर से पेयर करना होगा।</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल ले जाना रोकें</value></data>
