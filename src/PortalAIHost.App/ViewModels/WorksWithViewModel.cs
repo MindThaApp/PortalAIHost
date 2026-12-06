@@ -155,11 +155,14 @@ public sealed partial class WorksWithViewModel : ObservableObject
         }
     }
 
-    /// <summary>Adds an app that answered the probe. An app that wants a key opens the add dialog filled in, so the key can be typed.</summary>
+    /// <summary>
+    /// Adds an app that answered the probe, by its address (one app per address; two profiles can share a port).
+    /// An app that wants a key opens the add dialog filled in, so the key can be typed.
+    /// </summary>
     [RelayCommand]
-    private async Task AddDetectedAsync(string? profileId)
+    private async Task AddDetectedAsync(string? address)
     {
-        var result = _probe.FirstOrDefault(r => r.ProfileId == profileId);
+        var result = _probe.FirstOrDefault(r => string.Equals(r.Address, address, StringComparison.OrdinalIgnoreCase));
         if (result is null) return;
         if (result.Status == BackendStatuses.NeedsKey)
         {
@@ -380,7 +383,9 @@ public sealed partial class WorksWithViewModel : ObservableObject
     private void RebuildTitle()
     {
         var names = new List<string>();
-        foreach (var n in Backends.Select(b => b.Name).Concat(_probe.Select(r => r.Name)))
+        // A server found without a fingerprint has no app name to show in the title.
+        var generic = _profiles.FirstOrDefault(p => p.Ports.Count == 0)?.Id;
+        foreach (var n in Backends.Select(b => b.Name).Concat(_probe.Where(r => r.ProfileId != generic).Select(r => r.Name)))
             if (n.Length > 0 && !names.Contains(n, StringComparer.OrdinalIgnoreCase)) names.Add(n);
         TitleText = names.Count == 0 ? _s.Get("Vm_WwTitlePlain") : _s.Format("Vm_WwTitle", JoinNames(names));
     }

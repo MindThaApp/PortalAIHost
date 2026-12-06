@@ -160,7 +160,7 @@ public class WorksWithViewModelTests
         }));
         using var _ = rig;
         await vm.ProbeCommand.ExecuteAsync(null);
-        await vm.AddDetectedCommand.ExecuteAsync("ollama");
+        await vm.AddDetectedCommand.ExecuteAsync("http://127.0.0.1:11434");
         var row = Assert.Single(vm.Backends);
         Assert.Equal("http://127.0.0.1:11434", row.Address);
         Assert.Equal("Vm_WwAdded:Ollama", vm.Message);
@@ -186,9 +186,30 @@ public class WorksWithViewModelTests
             return true;
         });
         await vm.ProbeCommand.ExecuteAsync(null);
-        await vm.AddDetectedCommand.ExecuteAsync("jan");
+        await vm.AddDetectedCommand.ExecuteAsync("http://127.0.0.1:1337");
         Assert.Equal(("jan", "Jan", "http://127.0.0.1:1337"), (seen!.ProfileId, seen.Name, seen.Address));
         Assert.True(Assert.Single(vm.Backends).HasKey);
+    }
+
+    [Fact]
+    public async Task Chips_are_told_apart_by_address_and_an_unnamed_server_stays_out_of_the_title()
+    {
+        var (rig, _, vm) = await StartAsync(h =>
+        {
+            h.ProbeResults.Add(new BackendProbeResult { ProfileId = "openai", Name = "OpenAI-compatible server", Address = "http://127.0.0.1:8080", Found = true, Status = BackendStatuses.Running });
+            h.ProbeResults.Add(new BackendProbeResult { ProfileId = "openai", Name = "OpenAI-compatible server", Address = "http://127.0.0.1:5000", Found = true, Status = BackendStatuses.Running });
+            h.ProbeResults.Add(new BackendProbeResult { ProfileId = "ollama", Name = "Ollama", Address = "http://127.0.0.1:11434", Found = true, Status = BackendStatuses.Running });
+        });
+        using var _ = rig;
+        await vm.ProbeCommand.ExecuteAsync(null);
+        Assert.Equal(3, vm.Detected.Count);
+        Assert.Equal("Vm_WwTitle:Ollama", vm.TitleText);
+
+        await vm.AddDetectedCommand.ExecuteAsync("http://127.0.0.1:5000");
+        var row = Assert.Single(vm.Backends);
+        Assert.Equal("http://127.0.0.1:5000", row.Address);
+        Assert.False(vm.Detected.Single(c => c.Address == "http://127.0.0.1:5000").CanAdd);
+        Assert.True(vm.Detected.Single(c => c.Address == "http://127.0.0.1:8080").CanAdd);
     }
 
     [Fact]
