@@ -22,6 +22,7 @@ deleting user data, creating repos or accounts, and brand or identity choices. E
 - **Photo OCR is not on the Host yet.** AI Portal was told to plan for it later; PDF OCR stays separate.
 - **Machine-translated guides ship without native review** (see Open 1).
 - **Embedding model for photo search** is chosen for a commercial licence (Apache-2.0 or MIT) and checked on both code and weights.
+- **Music and stems routes, phases 1-2 (defaults picked by the Host):** a generate job without `duration_s` makes 30 s, an extend without `extend_s` adds 30 s, a loop without `bars` has 4 bars (4/4 time); `duration_s` on extend or loop and `count` over 1 on extend are `unsupported_parameter`; `lyrics` with `instrumental` left out (default true) is refused, as the contract says. Until the ffmpeg audio pipeline lands (phase 4) the Host offers `wav` only (24-bit, sample peak held at -1 dBFS); `flac` and `mp3` answer `unsupported_parameter`. WAV uploads are checked by the Host itself, other audio types need ffmpeg. `fits_this_pc` is true and `plan` is left out until the real worker reports its memory (phase 3). The Store gate's checks for music are C# tests that run the PowerShell gate, like the existing vision gate tests (not Pester). The gate now also runs on every Store layout, not only when the vision helper is staged.
 
 ## Decided
 
