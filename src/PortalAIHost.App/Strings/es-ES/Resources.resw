@@ -1358,4 +1358,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Listo</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Copiado en el portapapeles.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>No se pudo copiar. Selecciona el texto y cópialo tú mismo.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Funciona con</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Usar modelos de aplicaciones que ya tienes, como Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usar modelos de aplicaciones que ya tienes, como Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Usar las aplicaciones que ya tengo</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usar las aplicaciones que ya tengo</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Permite que las aplicaciones que apruebes usen los modelos de otras aplicaciones de este PC. Desactivado de forma predeterminada.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Permite que las aplicaciones que apruebes usen los modelos de otras aplicaciones de este PC. Desactivado de forma predeterminada.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Desactivado de forma predeterminada. Al activarlo, las aplicaciones que apruebes pueden usar los modelos de aplicaciones como Ollama, LM Studio o Jan que se ejecutan en este PC. Las solicitudes solo van a esas aplicaciones, en este PC. En Dispositivos y aplicaciones eliges cuáles pueden usarlos.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Desactivado. Ninguna aplicación puede usar modelos de otras aplicaciones. Las conexiones de abajo se conservan.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Encontradas en este PC</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Comprueba ahora si hay aplicaciones conocidas en ejecución en este PC. No se comprueba nada en segundo plano.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Comprueba ahora si hay aplicaciones conocidas en ejecución en este PC. No se comprueba nada en segundo plano.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar de nuevo</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Buscar de nuevo</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Añade esta aplicación para que las aplicaciones que apruebes puedan usar sus modelos.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Añade esta aplicación para que las aplicaciones que apruebes puedan usar sus modelos.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Añadir</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Tus aplicaciones</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Aún no has añadido aplicaciones. Elige Buscar de nuevo para encontrar aplicaciones en este PC, o añade una por su dirección.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Consulta ahora a esta aplicación y muestra lo que encontró.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Consulta ahora a esta aplicación y muestra lo que encontró.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Probar</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pide a esta aplicación su lista actual de modelos.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pide a esta aplicación su lista actual de modelos.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Actualizar modelos</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quita esta conexión. No se elimina nada de la propia aplicación.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quita esta conexión. No se elimina nada de la propia aplicación.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Quitar</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>Clave de API (opcional)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Pega una clave</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Solo hace falta si la aplicación la pide. Se guarda en este PC, protegida para tu cuenta de Windows, y no se vuelve a mostrar.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Solo hace falta si la aplicación la pide. Se guarda en este PC, protegida para tu cuenta de Windows, y no se vuelve a mostrar.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Guarda la clave. No se vuelve a mostrar.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Guarda la clave. No se vuelve a mostrar.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Guardar clave</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quita la clave guardada.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quita la clave guardada.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Quitar clave</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Muestra u oculta los modelos de esta aplicación.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Muestra u oculta los modelos de esta aplicación.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Activa o desactiva esta aplicación aquí. Su configuración se conserva.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Activa o desactiva esta aplicación aquí. Su configuración se conserva.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Deja que las aplicaciones que apruebes vean y usen este modelo.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deja que las aplicaciones que apruebes vean y usen este modelo.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Mostrar a las aplicaciones</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Marca si sabes que este modelo puede hacerlo y su aplicación no lo indica. Sin marca, no se ofrece esta función a las aplicaciones.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Marca si sabes que este modelo puede hacerlo y su aplicación no lo indica. Sin marca, no se ofrece esta función a las aplicaciones.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Sé que puede</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Añadir manualmente</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Añade una aplicación por su dirección en este PC.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Añade una aplicación por su dirección en este PC.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Añadir manualmente</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Sin relación con estas aplicaciones. Sus nombres solo se usan para indicar qué aplicaciones puede usar esta.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Usar modelos de aplicaciones que ejecutas, como Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Permite que esta aplicación use modelos de otras aplicaciones de este PC, como Ollama. Solo funciona mientras «Usar las aplicaciones que ya tengo» esté activado en Configuración &gt; Funciona con.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Permite que esta aplicación use modelos de otras aplicaciones de este PC, como Ollama. Solo funciona mientras «Usar las aplicaciones que ya tengo» esté activado en Configuración &gt; Funciona con.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Funciona con</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Elige Buscar de nuevo para comprobar qué aplicaciones se ejecutan en este PC. No se analiza nada en segundo plano.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Ninguna aplicación conocida ha respondido. Comprueba que la aplicación esté abierta y su servidor local iniciado, o añádela por su dirección.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>En ejecución en este PC</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>En ejecución en este PC, necesita una clave de API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Responde en este PC</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Añadida</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Añadir</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>En ejecución</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>No se está ejecutando</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Desactivada</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Necesita una clave de API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>No responde como se esperaba</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Aún sin comprobar</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 modelo</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} modelos</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, versión {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>Clave de API (opcional)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Solo hace falta si la aplicación la pide. Se guarda en este PC, protegida para tu cuenta de Windows, y no se vuelve a mostrar.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Clave guardada</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Sin clave guardada</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modelos ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>No se encontraron modelos. Comprueba que la aplicación esté en ejecución y tenga un modelo.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Sí</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>No</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>No indicado por esta aplicación</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Sí, indicado por ti</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Herramientas</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Respuestas estructuradas (esquema JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Imágenes (visión)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Razonamiento</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Añadir una aplicación</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Nombre (opcional)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Por ejemplo: Mi servidor local</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Dirección</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Las solicitudes solo van a esta aplicación, en este PC. Solo se aceptan direcciones de este PC (127.0.0.1 o ::1).</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Escribe la dirección como 127.0.0.1:puerto, por ejemplo http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>El nombre puede tener hasta {0} caracteres.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Problema</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>Se añadió «{0}».</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>Se quitó «{0}». No se eliminó nada de esa aplicación.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>¿Quitar «{0}»?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Esto solo quita la conexión de Portal AI Host. No se elimina nada de {0}, y puedes volver a añadirla cuando quieras.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>«{0}» respondió: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>«{0}» no está disponible: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Modelos de «{0}» actualizados: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Clave guardada para «{0}».</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Clave quitada para «{0}».</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Funciona con {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} y {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Añadir {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Probar {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Actualizar modelos de {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Quitar {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Usar {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>Clave de API de {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Guardar clave de {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Quitar clave de {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Modelos de {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Mostrar {0} a las aplicaciones</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} para {1}, indicado por ti</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Usar modelos de aplicaciones que ejecutas, para {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Desactivado</value></data>
 </root>

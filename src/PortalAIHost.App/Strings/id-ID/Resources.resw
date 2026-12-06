@@ -1361,4 +1361,134 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Selesai</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Disalin ke papan klip.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Tidak dapat menyalin. Pilih teksnya dan salin sendiri.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Berfungsi dengan</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gunakan model dari aplikasi yang sudah Anda miliki, seperti Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gunakan model dari aplikasi yang sudah Anda miliki, seperti Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Gunakan aplikasi yang sudah saya miliki</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gunakan aplikasi yang sudah saya miliki</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mengizinkan aplikasi yang Anda setujui memakai model dari aplikasi lain di PC ini. Nonaktif secara default.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mengizinkan aplikasi yang Anda setujui memakai model dari aplikasi lain di PC ini. Nonaktif secara default.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Saat aktif, aplikasi yang Anda setujui dapat memakai model dari aplikasi seperti Ollama, LM Studio, atau Jan yang berjalan di PC ini. Permintaan hanya dikirim ke aplikasi tersebut, di PC ini. Anda memilih aplikasi mana yang boleh memakainya di Perangkat dan aplikasi.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Dimatikan. Tidak ada aplikasi yang dapat memakai model dari aplikasi lain. Koneksi di bawah tetap disimpan.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Ditemukan di PC ini</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Memeriksa sekarang apakah aplikasi yang dikenal berjalan di PC ini. Tidak ada yang diperiksa di latar belakang.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Memeriksa sekarang apakah aplikasi yang dikenal berjalan di PC ini. Tidak ada yang diperiksa di latar belakang.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menambahkan aplikasi ini agar aplikasi yang Anda setujui dapat memakai modelnya.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menambahkan aplikasi ini agar aplikasi yang Anda setujui dapat memakai modelnya.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Tambah</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Aplikasi Anda</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Belum ada aplikasi yang ditambahkan. Pilih Cari lagi untuk menemukan aplikasi di PC ini, atau tambahkan satu lewat alamatnya.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menanyai aplikasi ini sekarang dan menampilkan hasilnya.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menanyai aplikasi ini sekarang dan menampilkan hasilnya.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Uji</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Meminta daftar model terbaru dari aplikasi ini.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Meminta daftar model terbaru dari aplikasi ini.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Segarkan model</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menghapus koneksi ini. Tidak ada yang dihapus dari aplikasinya sendiri.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menghapus koneksi ini. Tidak ada yang dihapus dari aplikasinya sendiri.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>Kunci API (opsional)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Tempel kunci</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menyimpan kunci. Kunci tidak ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menyimpan kunci. Kunci tidak ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menghapus kunci yang tersimpan.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menghapus kunci yang tersimpan.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Hapus kunci</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menampilkan atau menyembunyikan model aplikasi ini.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menampilkan atau menyembunyikan model aplikasi ini.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menyalakan atau mematikan aplikasi ini di sini. Pengaturannya tetap disimpan.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menyalakan atau mematikan aplikasi ini di sini. Pengaturannya tetap disimpan.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Membiarkan aplikasi yang Anda setujui melihat dan memakai model ini.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Membiarkan aplikasi yang Anda setujui melihat dan memakai model ini.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Tampilkan ke aplikasi</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Centang jika Anda tahu model ini bisa melakukannya dan aplikasinya tidak melaporkannya. Tanpa centang, fitur ini tidak ditawarkan ke aplikasi.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Centang jika Anda tahu model ini bisa melakukannya dan aplikasinya tidak melaporkannya. Tanpa centang, fitur ini tidak ditawarkan ke aplikasi.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Saya tahu model ini bisa</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tambah secara manual</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menambahkan aplikasi lewat alamatnya di PC ini.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menambahkan aplikasi lewat alamatnya di PC ini.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Tambah secara manual</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Tidak berafiliasi dengan aplikasi ini. Namanya hanya digunakan untuk menyebut aplikasi mana yang dapat dipakai aplikasi ini.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Gunakan model dari aplikasi yang Anda jalankan, seperti Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mengizinkan aplikasi ini memakai model dari aplikasi lain di PC ini, seperti Ollama. Hanya berfungsi selama “Gunakan aplikasi yang sudah saya miliki” aktif di Pengaturan &gt; Berfungsi dengan.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mengizinkan aplikasi ini memakai model dari aplikasi lain di PC ini, seperti Ollama. Hanya berfungsi selama “Gunakan aplikasi yang sudah saya miliki” aktif di Pengaturan &gt; Berfungsi dengan.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Berfungsi dengan</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Pilih Cari lagi untuk memeriksa aplikasi yang berjalan di PC ini. Tidak ada yang dipindai di latar belakang.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Tidak ada aplikasi yang dikenal menjawab. Pastikan aplikasi terbuka dan server lokalnya dimulai, atau tambahkan lewat alamatnya.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Berjalan di PC ini</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Berjalan di PC ini, memerlukan kunci API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Menjawab di PC ini</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Berjalan</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Tidak berjalan</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Dimatikan</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Memerlukan kunci API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Tidak menjawab seperti yang diharapkan</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Belum diperiksa</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 model</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} model</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, versi {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>Kunci API (opsional)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Kunci disimpan</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Tidak ada kunci tersimpan</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Model ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Model tidak ditemukan. Pastikan aplikasi berjalan dan memiliki model.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Ya</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Tidak</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Tidak dilaporkan oleh aplikasi ini</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Ya, ditetapkan oleh Anda</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Alat</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Jawaban terstruktur (skema JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Gambar (visi)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Penalaran</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Obrolan</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Tambah aplikasi</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Nama (opsional)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Contoh: Server lokal saya</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Alamat</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Permintaan hanya dikirim ke aplikasi ini, di PC ini. Hanya alamat di PC ini (127.0.0.1 atau ::1) yang diterima.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Masukkan alamat sebagai 127.0.0.1:port, misalnya http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Nama maksimal {0} karakter.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Masalah</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}” ditambahkan.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}” dihapus. Tidak ada yang dihapus dari aplikasi itu.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Hapus “{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Ini hanya menghapus koneksi dari Portal AI Host. Tidak ada yang dihapus dari {0}, dan Anda dapat menambahkannya lagi kapan saja.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” menjawab: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” tidak tersedia: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Model “{0}” diperbarui: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Kunci disimpan untuk “{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Kunci dihapus untuk “{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Berfungsi dengan {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} dan {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Tambah {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Uji {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Segarkan model {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Hapus {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Gunakan {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>Kunci API untuk {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Simpan kunci untuk {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Hapus kunci untuk {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Model {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Tampilkan {0} ke aplikasi</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} untuk {1}, ditetapkan oleh Anda</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Gunakan model dari aplikasi yang Anda jalankan, untuk {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
 </root>

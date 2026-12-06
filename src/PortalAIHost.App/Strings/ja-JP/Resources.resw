@@ -1344,4 +1344,134 @@
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完了</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>クリップボードにコピーしました。</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>コピーできませんでした。テキストを選択して自分でコピーしてください。</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>連携できるアプリ</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama など、すでにお持ちのアプリのモデルを使います</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama など、すでにお持ちのアプリのモデルを使います</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>すでにあるアプリを使う</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すでにあるアプリを使う</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>承認したアプリが、この PC 上の他のアプリのモデルを使えるようにします。既定ではオフです。</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>承認したアプリが、この PC 上の他のアプリのモデルを使えるようにします。既定ではオフです。</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>既定ではオフです。オンにすると、承認したアプリは、この PC で動作している Ollama、LM Studio、Jan などのアプリのモデルを使えます。リクエストはこの PC 上のそれらのアプリにのみ送られます。使えるアプリは「デバイスとアプリ」で選べます。</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>オフです。どのアプリも他のアプリのモデルを使えません。下の接続は保存されたままです。</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>この PC で見つかったアプリ</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>既知のアプリがこの PC で動作しているかを今すぐ確認します。バックグラウンドでは何も確認しません。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既知のアプリがこの PC で動作しているかを今すぐ確認します。バックグラウンドでは何も確認しません。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>もう一度探す</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>もう一度探す</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリを追加して、承認したアプリがそのモデルを使えるようにします。</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリを追加して、承認したアプリがそのモデルを使えるようにします。</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>追加</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>あなたのアプリ</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>まだアプリが追加されていません。「もう一度探す」でこの PC のアプリを探すか、アドレスで追加してください。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリに今すぐ問い合わせ、見つかった内容を表示します。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリに今すぐ問い合わせ、見つかった内容を表示します。</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>テスト</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリに現在のモデル一覧を問い合わせます。</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリに現在のモデル一覧を問い合わせます。</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>モデルを更新</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この接続を削除します。アプリ本体からは何も削除されません。</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この接続を削除します。アプリ本体からは何も削除されません。</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API キー (省略可)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>キーを貼り付け</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>キーを保存します。再表示はされません。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>キーを保存します。再表示はされません。</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>キーを保存</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>保存したキーを削除します。</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存したキーを削除します。</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>キーを削除</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリのモデルを表示または非表示にします。</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリのモデルを表示または非表示にします。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリをここでオンまたはオフにします。設定は保持されます。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリをここでオンまたはオフにします。設定は保持されます。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>承認したアプリがこのモデルを見て使えるようにします。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>承認したアプリがこのモデルを見て使えるようにします。</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>アプリに表示</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このモデルが対応していて、アプリ側が報告しない場合にチェックします。チェックがないと、アプリにこの機能は提供されません。</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このモデルが対応していて、アプリ側が報告しない場合にチェックします。チェックがないと、アプリにこの機能は提供されません。</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>対応していることを知っている</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>手動で追加</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC 上のアプリをアドレスで追加します。</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この PC 上のアプリをアドレスで追加します。</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>手動で追加</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>これらのアプリとは提携していません。名前は、このアプリが使えるアプリを示すためだけに使っています。</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama など、実行中のアプリのモデルを使う</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリが、この PC 上の Ollama などの他のアプリのモデルを使えるようにします。設定 &gt; 連携できるアプリで「すでにあるアプリを使う」がオンのときだけ動作します。</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリが、この PC 上の Ollama などの他のアプリのモデルを使えるようにします。設定 &gt; 連携できるアプリで「すでにあるアプリを使う」がオンのときだけ動作します。</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>連携できるアプリ</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>「もう一度探す」を選ぶと、この PC で動作しているアプリを確認します。バックグラウンドでは何もスキャンしません。</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>既知のアプリから応答がありませんでした。アプリが開いていてローカルサーバーが起動しているか確認するか、アドレスで追加してください。</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>この PC で動作中</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>この PC で動作中、API キーが必要</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>この PC で応答中</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>追加済み</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>追加</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>動作中</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>動作していません</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API キーが必要</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>想定どおりに応答しません</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>まだ確認していません</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 個のモデル</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} 個のモデル</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}、バージョン {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API キー (省略可)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>キーを保存しました</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>保存されたキーはありません</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>モデル ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>モデルが見つかりません。アプリが動作していて、モデルがあることを確認してください。</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>はい</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>このアプリは報告していません</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>はい (あなたが設定)</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>ツール</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>構造化された回答 (JSON スキーマ)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>画像 (ビジョン)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>推論</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>アプリを追加</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>名前 (省略可)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>例: 自分のローカルサーバー</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>アドレス</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>リクエストはこの PC 上のこのアプリにのみ送られます。この PC のアドレス (127.0.0.1 または ::1) のみ使えます。</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>アドレスは 127.0.0.1:ポート の形式で入力してください (例: http://127.0.0.1:8080)。</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>名前は {0} 文字までです。</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>問題</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>「{0}」を追加しました。</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>「{0}」を削除しました。そのアプリからは何も削除されていません。</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>「{0}」を削除しますか?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Portal AI Host からこの接続を削除するだけです。{0} からは何も削除されず、いつでも追加し直せます。</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>「{0}」が応答しました: {1}。</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>「{0}」は利用できません: {1}。</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>「{0}」のモデルを更新しました: {1}。</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>「{0}」のキーを保存しました。</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>「{0}」のキーを削除しました。</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>連携: {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} を追加</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} をテスト</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0} のモデルを更新</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} を削除</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} を使う</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} の API キー</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0} のキーを保存</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0} のキーを削除</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} のモデル</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} をアプリに表示</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} の {0} (あなたが設定)</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>実行中のアプリのモデルを使う ({0} 用)</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>オフ</value></data>
 </root>

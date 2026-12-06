@@ -1361,4 +1361,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完成</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>已复制到剪贴板。</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>无法复制。请选中文本后自行复制。</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>可搭配使用的应用</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用你已有的应用中的模型，例如 Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使用你已有的应用中的模型，例如 Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>使用我已有的应用</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用我已有的应用</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许你批准的应用使用此电脑上其他应用的模型。默认关闭。</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许你批准的应用使用此电脑上其他应用的模型。默认关闭。</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>默认关闭。开启后，你批准的应用可以使用此电脑上运行的 Ollama、LM Studio 或 Jan 等应用的模型。请求只会发送到此电脑上的这些应用。你可以在“设备和应用”中选择哪些应用可以使用。</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>已关闭。没有应用可以使用其他应用的模型。下面的连接会保留。</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>在此电脑上找到</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>立即检查已知应用是否正在此电脑上运行。不会在后台检查任何内容。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即检查已知应用是否正在此电脑上运行。不会在后台检查任何内容。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新查找</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>重新查找</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>添加此应用，以便你批准的应用可以使用它的模型。</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>添加此应用，以便你批准的应用可以使用它的模型。</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>添加</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>你的应用</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>尚未添加应用。选择“重新查找”以查找此电脑上的应用，或通过地址添加。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>立即询问此应用并显示找到的内容。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即询问此应用并显示找到的内容。</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>测试</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>向此应用请求当前的模型列表。</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>向此应用请求当前的模型列表。</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>刷新模型</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>移除此连接。不会删除应用本身的任何内容。</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除此连接。不会删除应用本身的任何内容。</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API 密钥（可选）</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>粘贴密钥</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>保存密钥。不会再次显示。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存密钥。不会再次显示。</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>保存密钥</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>移除已保存的密钥。</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除已保存的密钥。</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>移除密钥</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>显示或隐藏此应用的模型。</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>显示或隐藏此应用的模型。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在此开启或关闭此应用。它的设置会保留。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在此开启或关闭此应用。它的设置会保留。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>让你批准的应用可以看到并使用此模型。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>让你批准的应用可以看到并使用此模型。</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>对应用显示</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>如果你知道此模型支持该功能而其应用没有报告，请勾选。未勾选时，不会向应用提供此功能。</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>如果你知道此模型支持该功能而其应用没有报告，请勾选。未勾选时，不会向应用提供此功能。</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>我知道它支持</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>手动添加</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>通过地址添加此电脑上的应用。</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>通过地址添加此电脑上的应用。</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>手动添加</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>与这些应用没有关联。提到它们的名称只是为了说明本应用可以使用哪些应用。</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>使用你运行的应用中的模型，例如 Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许此应用使用此电脑上其他应用的模型，例如 Ollama。仅当“设置 &gt; 可搭配使用的应用”中的“使用我已有的应用”开启时才有效。</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许此应用使用此电脑上其他应用的模型，例如 Ollama。仅当“设置 &gt; 可搭配使用的应用”中的“使用我已有的应用”开启时才有效。</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>可搭配使用的应用</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>选择“重新查找”以检查此电脑上正在运行的应用。不会在后台扫描任何内容。</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>没有已知应用响应。请确认应用已打开且其本地服务器已启动，或通过地址添加。</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>正在此电脑上运行</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>正在此电脑上运行，需要 API 密钥</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>正在此电脑上响应</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>已添加</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>添加</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>正在运行</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>未运行</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>需要 API 密钥</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>未按预期响应</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 个模型</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} 个模型</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}，版本 {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API 密钥（可选）</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>密钥已保存</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>没有已保存的密钥</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>模型（{0}）</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>未找到模型。请确认应用正在运行并且有模型。</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>是</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>否</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>此应用未报告</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>是，由你设置</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>工具</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>结构化回答（JSON 架构）</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>图像（视觉）</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>推理</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>添加应用</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>名称（可选）</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>例如：我的本地服务器</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>地址</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>请求只会发送到此电脑上的此应用。仅接受此电脑上的地址（127.0.0.1 或 ::1）。</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>请按 127.0.0.1:端口 的格式输入地址，例如 http://127.0.0.1:8080。</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>名称最多 {0} 个字符。</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>问题</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>已添加“{0}”。</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>已移除“{0}”。未从该应用中删除任何内容。</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>要移除“{0}”吗？</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>这只会从 Portal AI Host 中移除连接。不会从 {0} 中删除任何内容，你可以随时重新添加。</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>移除</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}”已响应：{1}。</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}”不可用：{1}。</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>已更新“{0}”的模型：{1}。</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>已保存“{0}”的密钥。</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>已移除“{0}”的密钥。</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>可搭配 {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0}和{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>添加 {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>测试 {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>刷新 {0} 的模型</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>使用 {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} 的 API 密钥</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>保存 {0} 的密钥</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>移除 {0} 的密钥</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} 的模型</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>对应用显示 {0}</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} 的{0}，由你设置</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>使用你运行的应用中的模型，适用于 {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>关</value></data>
 </root>

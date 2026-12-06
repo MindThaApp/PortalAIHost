@@ -1361,4 +1361,134 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ToolTokenDone" xml:space="preserve"><value>완료</value></data>
   <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>클립보드에 복사했습니다.</value></data>
   <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>함께 작동하는 앱</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama 등 이미 가지고 있는 앱의 모델을 사용합니다</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama 등 이미 가지고 있는 앱의 모델을 사용합니다</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>이미 있는 앱 사용</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>이미 있는 앱 사용</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 PC에서 실행 중인 다른 앱의 모델을 사용할 수 있게 합니다. 기본적으로 꺼져 있습니다.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 PC에서 실행 중인 다른 앱의 모델을 사용할 수 있게 합니다. 기본적으로 꺼져 있습니다.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>기본적으로 꺼져 있습니다. 켜면 승인한 앱이 이 PC에서 실행 중인 Ollama, LM Studio, Jan 같은 앱의 모델을 사용할 수 있습니다. 요청은 이 PC의 해당 앱으로만 전달됩니다. 어떤 앱이 사용할 수 있는지는 장치 및 앱에서 선택합니다.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>꺼져 있습니다. 어떤 앱도 다른 앱의 모델을 사용할 수 없습니다. 아래 연결은 그대로 보관됩니다.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>이 PC에서 찾은 앱</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>알려진 앱이 이 PC에서 실행 중인지 지금 확인합니다. 백그라운드에서는 아무것도 확인하지 않습니다.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>알려진 앱이 이 PC에서 실행 중인지 지금 확인합니다. 백그라운드에서는 아무것도 확인하지 않습니다.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다시 찾기</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>다시 찾기</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 앱의 모델을 사용할 수 있도록 추가합니다.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 앱의 모델을 사용할 수 있도록 추가합니다.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>추가</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>내 앱</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>추가된 앱이 없습니다. 다시 찾기를 선택해 이 PC의 앱을 찾거나, 주소로 앱을 추가하세요.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>지금 이 앱에 물어보고 찾은 내용을 표시합니다.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>지금 이 앱에 물어보고 찾은 내용을 표시합니다.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>테스트</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱에 현재 모델 목록을 요청합니다.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱에 현재 모델 목록을 요청합니다.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>모델 새로 고침</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 연결을 제거합니다. 앱 자체에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 연결을 제거합니다. 앱 자체에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>제거</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API 키(선택 사항)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>키 붙여넣기</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>키를 저장합니다. 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>키를 저장합니다. 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>키 저장</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>저장된 키를 제거합니다.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>저장된 키를 제거합니다.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>키 제거</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱의 모델을 표시하거나 숨깁니다.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱의 모델을 표시하거나 숨깁니다.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>여기서 이 앱을 켜거나 끕니다. 설정은 유지됩니다.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>여기서 이 앱을 켜거나 끕니다. 설정은 유지됩니다.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 모델을 보고 사용할 수 있게 합니다.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 모델을 보고 사용할 수 있게 합니다.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>앱에 표시</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 모델이 가능하다는 것을 알지만 해당 앱이 보고하지 않을 때 선택하세요. 선택하지 않으면 이 기능은 앱에 제공되지 않습니다.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 모델이 가능하다는 것을 알지만 해당 앱이 보고하지 않을 때 선택하세요. 선택하지 않으면 이 기능은 앱에 제공되지 않습니다.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>할 수 있는 것을 알고 있음</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>직접 추가</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC의 앱을 주소로 추가합니다.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 PC의 앱을 주소로 추가합니다.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>직접 추가</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>이 앱들과 제휴 관계가 없습니다. 이름은 이 앱이 사용할 수 있는 앱을 알리기 위해서만 사용됩니다.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama 등 실행 중인 앱의 모델 사용</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱이 이 PC의 Ollama 같은 다른 앱의 모델을 사용할 수 있게 합니다. 설정 &gt; 함께 작동하는 앱에서 “이미 있는 앱 사용”이 켜져 있을 때만 작동합니다.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱이 이 PC의 Ollama 같은 다른 앱의 모델을 사용할 수 있게 합니다. 설정 &gt; 함께 작동하는 앱에서 “이미 있는 앱 사용”이 켜져 있을 때만 작동합니다.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>함께 작동하는 앱</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>다시 찾기를 선택하면 이 PC에서 실행 중인 앱을 확인합니다. 백그라운드에서는 아무것도 검색하지 않습니다.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>응답한 알려진 앱이 없습니다. 앱이 열려 있고 로컬 서버가 시작되었는지 확인하거나, 주소로 추가하세요.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>이 PC에서 실행 중</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>이 PC에서 실행 중, API 키 필요</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>이 PC에서 응답 중</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>추가됨</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>추가</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>실행 중</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>실행 중 아님</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API 키 필요</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>예상대로 응답하지 않음</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>아직 확인하지 않음</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>모델 1개</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>모델 {0}개</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, 버전 {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API 키(선택 사항)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>키 저장됨</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>저장된 키 없음</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>모델({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>모델을 찾지 못했습니다. 앱이 실행 중이고 모델이 있는지 확인하세요.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>예</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>아니요</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>이 앱에서 보고하지 않음</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>예, 직접 설정함</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>도구</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>구조화된 답변(JSON 스키마)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>이미지(비전)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>추론</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>임베딩</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>채팅</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>임베딩</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>앱 추가</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>이름(선택 사항)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>예: 내 로컬 서버</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>주소</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>요청은 이 PC의 이 앱으로만 전달됩니다. 이 PC의 주소(127.0.0.1 또는 ::1)만 허용됩니다.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>주소를 127.0.0.1:포트 형식으로 입력하세요. 예: http://127.0.0.1:8080</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>이름은 최대 {0}자까지 입력할 수 있습니다.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>문제</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}”을(를) 추가했습니다.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}”을(를) 제거했습니다. 해당 앱에서는 아무것도 삭제되지 않았습니다.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>“{0}”을(를) 제거할까요?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Portal AI Host에서 연결만 제거합니다. {0}에서는 아무것도 삭제되지 않으며 언제든 다시 추가할 수 있습니다.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>제거</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” 응답: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}”을(를) 사용할 수 없음: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>“{0}”의 모델을 업데이트했습니다: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>“{0}”의 키를 저장했습니다.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>“{0}”의 키를 제거했습니다.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>{0}와(과) 함께 작동</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} 및 {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} 추가</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} 테스트</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0}의 모델 새로 고침</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} 제거</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} 사용</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0}의 API 키</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0}의 키 저장</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0}의 키 제거</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0}의 모델</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0}을(를) 앱에 표시</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1}의 {0}, 직접 설정함</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>실행 중인 앱의 모델 사용, {0}용</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>끔</value></data>
 </root>
