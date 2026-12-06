@@ -334,7 +334,7 @@ public sealed class ExternalBackendHubTests
         using var fx = new HubFixture(refuseConnects: true, defaultProbePorts: true);
         var probe = await fx.Hub.ProbeAsync(CancellationToken.None);
         Assert.All(probe.Results, r => Assert.False(r.Found));
-        Assert.Equal(new[] { 1234, 1337, 4891, 5000, 5001, 8080, 9931, 11434 },fx.Connects.Attempts.Select(a => a.Port).Distinct().Order());
+        Assert.Equal(new[] { 1234, 1337, 4891, 5000, 5001, 8000, 8080, 9931, 11434 },fx.Connects.Attempts.Select(a => a.Port).Distinct().Order());
         Assert.All(fx.Connects.Attempts, a => Assert.Equal(IPAddress.Loopback, a.Address));
     }
 

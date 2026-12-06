@@ -157,6 +157,19 @@ public static class BuiltInProfiles
         Notes = "Uses the models set up in LocalAI. Add its API key when one is set.",
     };
 
+    /// <summary>vLLM's OpenAI server (WSL or Linux; it does not run natively on Windows). Port 8000 is its documented default.</summary>
+    public static BackendProfile Vllm { get; } = new()
+    {
+        Id = "vllm",
+        Name = "vLLM",
+        ProbePorts = [8000],
+        // vLLM's model cards carry "owned_by": "vllm" (compact JSON from its web framework).
+        Fingerprint = new BackendFingerprint("/v1/models", MatchText: "\"owned_by\":\"vllm\""),
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "Runs in WSL or on Linux. Add its API key when it was started with --api-key.",
+    };
+
     public static BackendProfile Generic { get; } = new()
     {
         Id = GenericId,
@@ -168,7 +181,7 @@ public static class BuiltInProfiles
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>
     public static IReadOnlyList<BackendProfile> All { get; } =
-        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
+        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
 
     public static BackendProfile? Find(string? id) => All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.Ordinal));
 }

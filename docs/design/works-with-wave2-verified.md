@@ -17,7 +17,7 @@ generic "OpenAI-compatible server" result when neither matches.
 | GPT4All | 4891 (server is opt-in in settings) | `GET /v1/models` items carry `owned_by: "humanity"` | `/v1/models` | N (not in the server's endpoint list) | none | profile, port 4891 |
 | text-generation-webui | 5000 (needs `--api`) | `GET /v1/internal/model/info` has JSON key `lora_names` | `/v1/models` | Y (`/v1/embeddings`) | none, or bearer with `--api-key` | profile, port 5000 |
 | LocalAI | 8080 | `GET /.well-known/localai.json` has JSON key `endpoints` | `/v1/models` | Y | none, or bearer with API keys | profile, port 8080 |
-| vLLM | 8000 (only shown in the docs' client example) | none reliable (`/version` is a bare `{"version"}`) | `/v1/models` | Y (embedding models) | none, or bearer with `--api-key` | manual add only |
+| vLLM | 8000 (see Wave 3) | `"owned_by":"vllm"` in `/v1/models` | `/v1/models` | Y | none, or bearer with `--api-key` | profile, port 8000 (Wave 3) |
 | Msty | no stable documented default | none | not documented | not documented | not documented | manual add only |
 | AnythingLLM | 3001 | not used | `/api/v1/openai/models` lists **workspaces** | n/a | bearer (required) | manual add only, with care |
 | Open WebUI | n/a | n/a | n/a | n/a | n/a | skip (a front end, not a model server) |
@@ -93,7 +93,7 @@ generic "OpenAI-compatible server" result when neither matches.
   few other prefixes only.
 - Default port 8000 appears only in a client example: **UNVERIFIED** as a documented default.
 - `/version` returns a plain `version` key, which other servers can answer too: not a reliable fingerprint.
-- Verdict: manual add through the generic profile.
+- Verdict: superseded by Wave 3 below (profile added).
 - Sources: https://docs.vllm.ai/en/latest/getting_started/installation/gpu/ and
   https://docs.vllm.ai/en/latest/serving/online_serving/
 
@@ -127,3 +127,47 @@ generic "OpenAI-compatible server" result when neither matches.
   "OpenAI-compatible server" (the generic profile), never as a named app.
 - If the shared port asks for a key and nothing matched, one generic "needs a key" result is shown, since the app
   cannot be named without the key.
+
+## Wave 3 (vLLM, Tabby)
+
+Checked on 2026-12-06 against the projects' own documentation and source (default branch). Text fetched from the web
+was treated as data. Several source files were moved or renamed on the default branch; items read only through a search
+excerpt of the source are marked **UNVERIFIED** below.
+
+| App | Default port | Fingerprint | Models path | Embeddings | Auth | Native Windows | Verdict |
+|---|---|---|---|---|---|---|---|
+| vLLM | 8000 (`vllm serve --port`, "Default: 8000") | `GET /v1/models` text `"owned_by":"vllm"` | `/v1/models` | Y (`/v1/embeddings`, embedding models only) | none, or bearer with `--api-key` | No (WSL or Linux; a published port answers on 127.0.0.1) | profile, port 8000 |
+| Tabby | 8080 (`serve.rs`: `default_value_t = 8080`) | `GET /v1/health` JSON (`model`, `device`, `version`...) would be unique | none: only `/v1beta/models` | none public | not shown in the routes file | Not checked | no profile; skip |
+
+### vLLM
+
+- Port: the `vllm serve` reference lists `--port` "Port number." with default 8000. It does not list a host default.
+- API: `/v1/models`, `/v1/chat/completions`, `/v1/embeddings` (embedding models only), `/health`, `/version`.
+- Fingerprint: the `ModelCard` class in the OpenAI protocol module defaults `owned_by` to `"vllm"`; the API reference for
+  v0.15.0 lists it. The match text is the compact JSON pair `"owned_by":"vllm"`. Its web framework writes compact JSON;
+  a proxy that re-formats the answer would show as the generic result (safe side). The class moved between modules on
+  the default branch, and the value was read through the API reference and a search excerpt of the source, not
+  the current file: **UNVERIFIED** against the latest file, kept because the API reference documents it.
+- `/version` answers a bare `{"version": ...}`, so it is not used as a fingerprint and no version is shown.
+- Auth: the `--api-key` help says it "only authenticates endpoints under the /v1, /v2, /inference, and /cohere path
+  prefixes", so `/v1/models` asks for the key when one is set. The profile then shows "needs a key" under vLLM's name
+  (port 8000 is not shared with another profile). `/health` is documented as public but is not used.
+- Windows: the GPU install page says vLLM "does not support Windows natively" (see wave 2 notes above). The profile is
+  data only; it matches when vLLM runs in WSL or Docker with a port published to 127.0.0.1.
+- Sources: https://docs.vllm.ai/en/latest/cli/serve/ , https://docs.vllm.ai/en/latest/serving/online_serving/ ,
+  https://docs.vllm.ai/en/v0.15.0/api/vllm/entrypoints/openai/engine/protocol/ , https://github.com/vllm-project/vllm
+
+### Tabby
+
+- Tabby is a self-hosted code-completion server (editor extensions). `crates/tabby/src/serve.rs` routes: `/v1/health`
+  (GET and POST), `/v1/completions`, `/v1/chat/completions` (and `/v1beta/...` copies), `/v1beta/models`,
+  `/v1/events`, a swagger page. There is **no** `/v1/models` and no public embeddings route (embeddings are internal,
+  for code search). Default port 8080, shared with llama.cpp and LocalAI.
+- `/v1/health` returns Tabby's own state struct (`model`, `chat_model`, `device`, `arch`, `cpu_info`, `cpu_count`,
+  `cuda_devices`, `version`, ...), which would be a unique fingerprint. Which keys exist today and whether health stays
+  public with an auth token set are **UNVERIFIED** (the auth layer is in the account server, not in the routes file).
+- Verdict: **skip, no profile.** The Host's model contract needs `/v1/models`; Tabby cannot list models there, and its chat
+  endpoint serves one configured chat model for editor use. A manual add through the generic profile would find no
+  models. Adding it would need its own decision.
+- Sources: https://github.com/TabbyML/tabby (`crates/tabby/src/serve.rs`, `crates/tabby/src/services/health.rs`),
+  https://tabby.tabbyml.com/docs/administration/usage-collection/

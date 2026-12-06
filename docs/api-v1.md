@@ -1293,11 +1293,11 @@ for the current user and never appear in an answer, a push, a log line or an err
     see), `reported` (what the app itself said) and `manual` (the user's ticks: `tools, json_schema, vision, reasoning,
     embeddings`, each true or false). Feature values are `yes`, `no` or `unknown`.
   - Each profile: `id, name, ports, auth, embeddings, notes`. The profiles are built into the host (`ollama`,
-    `lmstudio`, `jan`, `llamacpp`, `koboldcpp`, `gpt4all`, `textgen`, `localai`, and `openai` for any
+    `lmstudio`, `jan`, `llamacpp`, `koboldcpp`, `gpt4all`, `textgen`, `localai`, `vllm`, and `openai` for any
     OpenAI-compatible server); they are never read from a file.
 - `backends.probe` answers `BackendProbeListing` `{ results: [ { profile_id, name, address, found, status, version?,
   model_count?, already_added } ] }`. It asks each built-in profile's own ports on 127.0.0.1 once (11434, 1234, 1337,
-  9931, 8080, 5001, 4891, 5000; 1 second each) and nothing else: no scan, no other address, no background timer.
+  9931, 8080, 5001, 4891, 5000, 8000; 1 second each) and nothing else: no scan, no other address, no background timer.
   Nothing is saved. An app is named only when its fingerprint matches. When something answers on a profile port
   without matching (or a port shared by two profiles asks for a key), one result with `profile_id` `openai` stands
   for that address instead. At most one found result is returned per address.
