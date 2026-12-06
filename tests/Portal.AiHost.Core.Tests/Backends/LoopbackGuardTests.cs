@@ -118,7 +118,7 @@ public sealed class LoopbackGuardTests
     [Fact]
     public void ProfilesAreValidAndStatic()
     {
-        Assert.Equal(["ollama", "lmstudio", "jan", BuiltInProfiles.GenericId], BuiltInProfiles.All.Select(p => p.Id));
+        Assert.Equal(["ollama", "lmstudio", "jan", "llamacpp", "koboldcpp", "gpt4all", "textgen", "localai", BuiltInProfiles.GenericId],BuiltInProfiles.All.Select(p => p.Id));
         Assert.Equal([11434], BuiltInProfiles.Ollama.ProbePorts);
         Assert.Equal([1234], BuiltInProfiles.LmStudio.ProbePorts);
         Assert.Equal([1337], BuiltInProfiles.Jan.ProbePorts);

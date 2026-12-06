@@ -211,7 +211,9 @@ The apps are significant contributors, so the UI credits each by its own name in
 ## 8. The wider field and an extensible "Works with" page
 
 Ports and details below are from memory of each project's documentation and must be checked against a real install
-before the first-wave apps are named anywhere (see section 7). "OpenAI API" means chat completions and `/v1/models`;
+before the first-wave apps are named anywhere (see section 7). The wave 2 and 3 rows were checked against each
+project's own documentation and source in works-with-wave2-verified.md, which supersedes this table where they differ
+(for example, llama.cpp's current default port is 9931). "OpenAI API" means chat completions and `/v1/models`;
 embeddings are noted where known.
 
 | App | OpenAI-compatible API | Default address (verify) | Detection fingerprint | Wave |

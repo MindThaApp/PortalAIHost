@@ -50,7 +50,7 @@ public sealed record BackendProfile
     public string? Notes { get; init; }
 }
 
-/// <summary>The profiles that ship with the host (wave 1, docs/design/external-backends.md section 8).</summary>
+/// <summary>The profiles that ship with the host (docs/design/external-backends.md section 8).</summary>
 public static class BuiltInProfiles
 {
     /// <summary>The "OpenAI-compatible server" profile: no fingerprint, no ports, the user types the address.</summary>
@@ -94,6 +94,69 @@ public static class BuiltInProfiles
         Notes = "Start the local API server in Jan. Add its API key when one is set there.",
     };
 
+    // Waves 2 and 3: facts and sources in docs/design/works-with-wave2-verified.md. Only the OpenAI layer is used.
+
+    /// <summary>llama.cpp's own server. 9931 is the current default, 8080 the older one (shared with LocalAI).</summary>
+    public static BackendProfile LlamaCpp { get; } = new()
+    {
+        Id = "llamacpp",
+        Name = "llama.cpp",
+        ProbePorts = [9931, 8080],
+        // KoboldCpp serves a look-alike /props without build_info, so the key tells them apart.
+        Fingerprint = new BackendFingerprint("/props", JsonKey: "build_info"),
+        Version = new BackendVersionProbe("/props", "build_info"),
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "Start llama-server with a model. Add its API key when it was started with one.",
+    };
+
+    public static BackendProfile KoboldCpp { get; } = new()
+    {
+        Id = "koboldcpp",
+        Name = "KoboldCpp",
+        ProbePorts = [5001],
+        Fingerprint = new BackendFingerprint("/api/extra/version", MatchText: "KoboldCpp"),
+        Version = new BackendVersionProbe("/api/extra/version", "version"),
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "Uses KoboldCpp's OpenAI-compatible API. Add its password as the key when one is set.",
+    };
+
+    public static BackendProfile Gpt4All { get; } = new()
+    {
+        Id = "gpt4all",
+        Name = "GPT4All",
+        ProbePorts = [4891],
+        // Every model item GPT4All lists is "owned_by": "humanity".
+        Fingerprint = new BackendFingerprint("/v1/models", MatchText: "humanity"),
+        Auth = BackendAuthKinds.None,
+        EmbeddingSupport = false,
+        Notes = "Turn on the local API server in GPT4All's settings. At least one model must be installed.",
+    };
+
+    public static BackendProfile TextGenWebUi { get; } = new()
+    {
+        Id = "textgen",
+        Name = "text-generation-webui",
+        ProbePorts = [5000],
+        Fingerprint = new BackendFingerprint("/v1/internal/model/info", JsonKey: "lora_names"),
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "Start it with --api. Add its API key when it was started with one.",
+    };
+
+    public static BackendProfile LocalAi { get; } = new()
+    {
+        Id = "localai",
+        Name = "LocalAI",
+        ProbePorts = [8080],
+        Fingerprint = new BackendFingerprint("/.well-known/localai.json", JsonKey: "endpoints"),
+        Version = new BackendVersionProbe("/version", "version"),
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "Uses the models set up in LocalAI. Add its API key when one is set.",
+    };
+
     public static BackendProfile Generic { get; } = new()
     {
         Id = GenericId,
@@ -105,7 +168,7 @@ public static class BuiltInProfiles
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>
     public static IReadOnlyList<BackendProfile> All { get; } =
-        new[] { Ollama, LmStudio, Jan, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
+        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
 
     public static BackendProfile? Find(string? id) => All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.Ordinal));
 }

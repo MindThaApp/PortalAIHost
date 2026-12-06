@@ -45,8 +45,8 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
 
     private async void OnAddDetected(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { Tag: string profileId }) return;
-        await WorksWith.AddDetectedCommand.ExecuteAsync(profileId);
+        if (sender is not FrameworkElement { Tag: string address }) return;
+        await WorksWith.AddDetectedCommand.ExecuteAsync(address);
         // The chip changes to "Added" and its button goes away, so the focus moves to Look again.
         DispatcherQueue.TryEnqueue(() => LookButton.Focus(FocusState.Programmatic));
     }

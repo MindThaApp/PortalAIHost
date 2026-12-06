@@ -300,8 +300,76 @@ public sealed class ExternalBackendHub : IDisposable
         var targets = BuiltInProfiles.All.SelectMany(p => (_o.ProbePortsFor?.Invoke(p) ?? p.ProbePorts).Select(port => (Profile: p, Address: new BackendAddress(p.ProbeHost, port))))
             .ToList();
         var results = await Task.WhenAll(targets.Select(t => ProbeOneAsync(t.Profile, t.Address, saved, ct))).ConfigureAwait(false);
-        return new BackendProbeListing { Results = [.. results] };
+        var listing = new List<BackendProbeResult>(results);
+
+        // Several profiles can share a port (llama.cpp and LocalAI on 8080), and any port can hold some other server.
+        // Only a matched fingerprint names an app; otherwise one generic result says what answers there.
+        foreach (var group in results.GroupBy(r => r.Address, StringComparer.OrdinalIgnoreCase).ToList())
+        {
+            var shared = group.Count() > 1;
+            if (group.FirstOrDefault(r => r.Found && r.Status == BackendStatuses.Running) is { } named)
+            {
+                // The fingerprint named the app; another profile's answer on the same port is not a second app.
+                foreach (var other in group.Where(r => r.Found && !ReferenceEquals(r, named)))
+                {
+                    listing[listing.IndexOf(other)] = Copy(other, found: false, BackendStatuses.Error);
+                }
+
+                continue;
+            }
+
+            if (shared && group.Any(r => r.Found && r.Status == BackendStatuses.NeedsKey))
+            {
+                // Which app wants the key cannot be told without the key: name none of them.
+                foreach (var other in group.Where(r => r.Found))
+                {
+                    listing[listing.IndexOf(other)] = Copy(other, found: false, BackendStatuses.Error);
+                }
+
+                listing.Add(GenericResult(group.First(), BackendStatuses.NeedsKey, null));
+                continue;
+            }
+
+            if (group.Any(r => r.Found) || group.All(r => r.Status == BackendStatuses.NotRunning))
+            {
+                continue;
+            }
+
+            var at = targets.First(t => string.Equals(t.Address.Origin, group.Key, StringComparison.OrdinalIgnoreCase)).Address;
+            if (await ProbeGenericAsync(group.First(), at, ct).ConfigureAwait(false) is { } generic)
+            {
+                listing.Add(generic);
+            }
+        }
+
+        return new BackendProbeListing { Results = listing };
     }
+
+    /// <summary>Something answered on a profile port without matching any fingerprint: is it an OpenAI-style server?</summary>
+    private async Task<BackendProbeResult?> ProbeGenericAsync(BackendProbeResult at, BackendAddress address, CancellationToken ct)
+    {
+        try
+        {
+            using var request = BackendHttp.Request(HttpMethod.Get, address.Resolve(BuiltInProfiles.Generic.ModelsPath), key: null);
+            var reply = await BackendHttp.SendAsync(Http, request, _o.MaxListBytes, _o.ProbeTimeout, ct).ConfigureAwait(false);
+            if (reply.Status is 401 or 403)
+            {
+                return GenericResult(at, BackendStatuses.NeedsKey, null);
+            }
+
+            return reply.Status == 200 ? GenericResult(at, BackendStatuses.Running, ParseModelIds(reply.Body).Count) : null;
+        }
+        catch (Exception ex) when (ex is BackendCallException or JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static BackendProbeResult GenericResult(BackendProbeResult at, string status, int? count) => new()
+    {
+        ProfileId = BuiltInProfiles.Generic.Id, Name = BuiltInProfiles.Generic.Name, Address = at.Address,
+        AlreadyAdded = at.AlreadyAdded, Found = true, Status = status, ModelCount = count,
+    };
 
     private async Task<BackendProbeResult> ProbeOneAsync(BackendProfile profile, BackendAddress address, HashSet<string> saved,
         CancellationToken ct)
@@ -345,7 +413,7 @@ public sealed class ExternalBackendHub : IDisposable
                 count = ParseModelIds(models.Body).Count;
             }
         }
-        catch (BackendCallException)
+        catch (Exception ex) when (ex is BackendCallException or JsonException)
         {
             // The fingerprint matched; the count is only a hint.
         }
