@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1567,4 +1567,22 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
+  <data name="DownloadModel_AutomationName" xml:space="preserve">
+    <value>download model</value>
+  </data>
+  <data name="OpenDashboard_AutomationName" xml:space="preserve">
+    <value>open dashboard</value>
+  </data>
+  <data name="PauseAll_AutomationName" xml:space="preserve">
+    <value>pause all</value>
+  </data>
+  <data name="QuitHost_AutomationName" xml:space="preserve">
+    <value>quit host</value>
+  </data>
+  <data name="RequestMonitor_AutomationName" xml:space="preserve">
+    <value>request monitor</value>
+  </data>
+  <data name="StartStopModel_AutomationName" xml:space="preserve">
+    <value>start stop model</value>
+  </data>
 </root>
