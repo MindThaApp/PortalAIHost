@@ -307,10 +307,10 @@ public sealed class ExternalBackendHub : IDisposable
         foreach (var group in results.GroupBy(r => r.Address, StringComparer.OrdinalIgnoreCase).ToList())
         {
             var shared = group.Count() > 1;
-            if (group.Any(r => r.Found && r.Status == BackendStatuses.Running))
+            if (group.FirstOrDefault(r => r.Found && r.Status == BackendStatuses.Running) is { } named)
             {
-                // The fingerprint named the app; a "needs a key" from another profile on the same port is not a second app.
-                foreach (var other in group.Where(r => r.Found && r.Status != BackendStatuses.Running))
+                // The fingerprint named the app; another profile's answer on the same port is not a second app.
+                foreach (var other in group.Where(r => r.Found && !ReferenceEquals(r, named)))
                 {
                     listing[listing.IndexOf(other)] = Copy(other, found: false, BackendStatuses.Error);
                 }
