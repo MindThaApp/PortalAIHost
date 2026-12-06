@@ -947,7 +947,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cria um código para parear um novo dispositivo</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cria um código para parear um novo dispositivo</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Envia relatórios de falha para ajudar a corrigir problemas</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Permite que um dispositivo substitua um pareamento existente</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Permite que um dispositivo descarregue um modelo usado pelos seus próprios aplicativos</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanta animação é usada</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Volta para a pasta de modelos padrão</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volta para a pasta de modelos padrão</value></data>
@@ -964,7 +964,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanto espaço há entre os itens</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quão grande é o texto</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanto tempo o host espera sem solicitações antes de liberar a memória do modelo</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Libera memória enquanto outro aplicativo trabalha intensamente</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Reduz a prioridade e o uso do processador da IA enquanto um aplicativo Portal está ocupado com trabalho ao vivo</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove este dispositivo. Ele precisa parear novamente para se conectar.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove este dispositivo. Ele precisa parear novamente para se conectar.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Para de mover os modelos</value></data>
@@ -1257,4 +1257,25 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Pausar tarefas em lote na fila durante jogos ou carga intensa de GPU</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>IA deste PC</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Iniciar com o Windows, liberar memória quando ocioso, notificações e uso de um PC doméstico</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Iniciar com o Windows, liberar memória quando ocioso, notificações e uso de um PC doméstico</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Velocidade e memória</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Predefinição de desempenho, limites de memória e processador, quando reduzir a carga, placas de vídeo e mecanismos</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Predefinição de desempenho, limites de memória e processador, quando reduzir a carga, placas de vídeo e mecanismos</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modelos e armazenamento</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pasta de modelos, o modelo de cada aplicativo e a saída de vídeo</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pasta de modelos, o modelo de cada aplicativo e a saída de vídeo</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Outros dispositivos</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Permitir que outros dispositivos usem este PC, parear um dispositivo e acesso fora de casa</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Permitir que outros dispositivos usem este PC, parear um dispositivo e acesso fora de casa</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Aparência e estilo</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Idioma, tema, material, cantos, densidade, tamanho do texto e movimento</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Idioma, tema, material, cantos, densidade, tamanho do texto e movimento</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privacidade</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Relatórios de falha e o que é enviado</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Relatórios de falha e o que é enviado</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Voltar para Configurações</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voltar para Configurações</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Configurações</value></data>
 </root>

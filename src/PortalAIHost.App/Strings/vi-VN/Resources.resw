@@ -947,7 +947,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gửi báo cáo lỗi để giúp sửa sự cố</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị thay thế việc ghép nối hiện có</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị gỡ mô hình mà các ứng dụng của bạn đang dùng</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mức độ sử dụng hoạt ảnh</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quay về thư mục mô hình mặc định</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quay về thư mục mô hình mặc định</value></data>
@@ -964,7 +964,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khoảng cách giữa các mục</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kích thước chữ</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Máy chủ chờ bao lâu khi không có yêu cầu trước khi giải phóng bộ nhớ mô hình</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giải phóng bộ nhớ khi ứng dụng khác đang làm việc nặng</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giảm mức ưu tiên và mức dùng bộ xử lý của AI khi một ứng dụng Portal đang làm việc trực tiếp</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa thiết bị này. Thiết bị phải ghép lại để kết nối.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa thiết bị này. Thiết bị phải ghép lại để kết nối.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dừng việc chuyển mô hình</value></data>
@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Tạm dừng tác vụ hàng loạt trong hàng đợi khi đang chơi game hoặc tải GPU nặng</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI trên PC này</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khởi động cùng Windows, giải phóng bộ nhớ khi rảnh, thông báo và dùng PC ở nhà</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khởi động cùng Windows, giải phóng bộ nhớ khi rảnh, thông báo và dùng PC ở nhà</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Tốc độ và bộ nhớ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cấu hình hiệu năng có sẵn, giới hạn bộ nhớ và bộ xử lý, khi nào giảm tải, card đồ họa và công cụ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cấu hình hiệu năng có sẵn, giới hạn bộ nhớ và bộ xử lý, khi nào giảm tải, card đồ họa và công cụ</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Mô hình và lưu trữ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thư mục mô hình, mô hình mỗi ứng dụng dùng và đầu ra video</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thư mục mô hình, mô hình mỗi ứng dụng dùng và đầu ra video</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Thiết bị khác</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép thiết bị khác dùng PC này, ghép nối thiết bị và truy cập khi ở xa nhà</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép thiết bị khác dùng PC này, ghép nối thiết bị và truy cập khi ở xa nhà</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Giao diện và cảm giác</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ngôn ngữ, giao diện, chất liệu, góc bo, mật độ, cỡ chữ và chuyển động</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ngôn ngữ, giao diện, chất liệu, góc bo, mật độ, cỡ chữ và chuyển động</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Quyền riêng tư</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Báo cáo sự cố và những gì được gửi</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Báo cáo sự cố và những gì được gửi</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Cài đặt</value></data>
 </root>

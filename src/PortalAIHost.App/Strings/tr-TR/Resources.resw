@@ -947,7 +947,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sorunları düzeltmeye yardımcı olmak için çökme raporları gönderin</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın mevcut bir eşleştirmenin yerine geçmesine izin verin</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın kendi uygulamalarınızın kullandığı modeli boşaltmasına izin verin</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ne kadar animasyon kullanılacağı</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
@@ -964,7 +964,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öğeler arasında ne kadar boşluk olduğu</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Metnin ne kadar büyük olduğu</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ana bilgisayar, model belleğini boşaltmadan önce istek gelmeden ne kadar bekler</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Başka bir uygulama yoğun çalışırken bellek boşaltın</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir Portal uygulaması canlı bir işle meşgulken yapay zekanın önceliğini ve işlemci kullanımını düşürün</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelleri taşımayı durdur</value></data>
@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Oyun veya yoğun GPU iş yükü çalışırken kuyruktaki toplu işleri duraklat</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>Bu bilgisayarın yapay zekası</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Hız ve bellek</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modeller ve depolama</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Diğer cihazlar</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Görünüm ve his</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Ayarlar</value></data>
 </root>

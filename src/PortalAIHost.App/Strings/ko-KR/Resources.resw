@@ -950,7 +950,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>새 장치를 페어링할 코드 만들기</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>새 장치를 페어링할 코드 만들기</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>문제 해결에 도움이 되도록 충돌 보고서 보내기</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>장치가 기존 페어링을 대체하도록 허용</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>장치가 내 앱에서 사용 중인 모델을 언로드하도록 허용</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>애니메이션 사용 정도</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>기본 모델 폴더로 되돌리기</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>기본 모델 폴더로 되돌리기</value></data>
@@ -967,7 +967,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>항목 사이의 간격 크기</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>텍스트 크기</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>요청이 없을 때 호스트가 모델 메모리를 해제하기까지 대기하는 시간</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다른 앱이 많은 자원을 사용하는 동안 메모리 확보</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal 앱이 실시간 작업으로 바쁜 동안 AI의 우선순위와 프로세서 사용량을 낮춤</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 장치를 제거해요. 연결하려면 다시 페어링해야 해요.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 장치를 제거해요. 연결하려면 다시 페어링해야 해요.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 이동 중지</value></data>
@@ -1260,4 +1260,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>게임 또는 과부하 GPU 작업 실행 중 대기 중인 배치 작업 일시 중지</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>이 PC의 AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>속도 및 메모리</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>모델 및 저장소</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>다른 장치</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>모양과 느낌</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>설정</value></data>
 </root>

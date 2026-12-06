@@ -933,7 +933,7 @@
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>問題の修正に役立てるため、クラッシュ レポートを送信します</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが既存のペアリングを置き換えることを許可します</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが、自分のアプリで使用中のモデルをアンロードすることを許可します</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アニメーションの使用量です</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
@@ -950,7 +950,7 @@
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>項目間の余白の大きさです</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>文字の大きさです</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>リクエストがない状態が続いたあと、ホストがモデルのメモリを解放するまでの時間です</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のアプリが高負荷で動作している間、メモリを解放します</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal アプリがリアルタイム処理で忙しい間、AI の優先度とプロセッサ使用量を下げます</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルの移動を停止</value></data>
@@ -1243,4 +1243,25 @@
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>ゲームまたは高負荷の GPU 処理の実行中はキュー内のバッチ ジョブを一時停止する</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>この PC の AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度とメモリ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>モデルとストレージ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>その他のデバイス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外観と操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
 </root>
