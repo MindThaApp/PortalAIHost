@@ -177,8 +177,7 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
 
     private static Verdict Classify(string code) => code switch
     {
-        ErrorCodes.DecodeFailed or ErrorCodes.UnsupportedMedia or ErrorCodes.RequestTooLarge or ErrorCodes.InvalidRequest
-            or ErrorCodes.UnsupportedParameter => Verdict.Permanent,
+        ErrorCodes.DecodeFailed or ErrorCodes.UnsupportedMedia or ErrorCodes.RequestTooLarge => Verdict.Permanent,
         ErrorCodes.TokenInvalid or ErrorCodes.TokenRevoked or ErrorCodes.AuthRequired or ErrorCodes.AccessDenied
             or ErrorCodes.AppPaused or ErrorCodes.ModelNotInstalled or ErrorCodes.EngineMissing or ErrorCodes.FeatureDisabled
             or ErrorCodes.HostStopping or ErrorCodes.InsufficientMemory or ErrorCodes.EngineBlockedByWindows

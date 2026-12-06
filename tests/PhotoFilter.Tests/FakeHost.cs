@@ -54,6 +54,9 @@ internal sealed class FakeHost : IDisposable
     /// <summary>Called with the running number of each analyse call, before it is answered.</summary>
     public Action<int>? OnAnalyse { get; set; }
 
+    /// <summary>Answer every analyse call with this error code.</summary>
+    public string? AlwaysError { get; set; }
+
     public int AnalyseCalls => Volatile.Read(ref _analyseCalls);
 
     public int UploadCalls { get; private set; }
@@ -255,6 +258,12 @@ internal sealed class FakeHost : IDisposable
         if (RevokeAfterAnalyses > 0 && n > RevokeAfterAnalyses)
         {
             await Error(ctx, ErrorCodes.TokenRevoked);
+            return;
+        }
+
+        if (AlwaysError is not null)
+        {
+            await Error(ctx, AlwaysError);
             return;
         }
 

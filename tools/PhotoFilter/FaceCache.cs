@@ -398,9 +398,18 @@ internal static class Failures
         "unsupported_media",
         "request_too_large",
         "not_an_image",
-        "unsupported_parameter",
-        "invalid_request",
+    };
+
+    /// <summary>What a damaged or odd file explains, so a long streak of them is no reason to worry.</summary>
+    private static readonly HashSet<string> ExpectedOnDamagedFiles = new(StringComparer.Ordinal)
+    {
+        "decode_failed",
+        "not_an_image",
+        "read_failed",
+        "request_too_large",
     };
 
     public static bool IsPermanent(string code) => Permanent.Contains(code);
+
+    public static bool IsExpectedOnDamagedFiles(string code) => ExpectedOnDamagedFiles.Contains(code);
 }

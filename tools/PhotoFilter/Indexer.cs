@@ -21,6 +21,9 @@ internal sealed record IndexSummary(
 /// <summary>Sends the pictures that are not in the cache yet to the analyser and stores the results.</summary>
 internal static class Indexer
 {
+    /// <summary>Failures of this kind in a row (not decode errors) stop the run: something is wrong, not the pictures.</summary>
+    private const int MaxOddFailuresInARow = 25;
+
     public static async Task<IndexSummary> RunAsync(
         IReadOnlyList<ScanItem> items,
         FaceCache cache,
@@ -35,7 +38,7 @@ internal static class Indexer
         if (todo.Count == 0)
         {
             await log.WriteLineAsync($"Nothing new to analyse ({unchanged:N0} pictures are already in the cache).").ConfigureAwait(false);
-            return new IndexSummary(items.Count, unchanged, 0, 0, 0, 0, false, FailuresFileFor(items, cache, log));
+            return new IndexSummary(items.Count, unchanged, 0, 0, 0, 0, false, null);
         }
 
         await log.WriteLineAsync(
@@ -49,6 +52,7 @@ internal static class Indexer
         var noFaces = 0;
         var failed = 0;
         RunAbortedException? fatal = null;
+        var oddFailuresInARow = 0;
         var printLock = new object();
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct);
 
@@ -111,14 +115,24 @@ internal static class Indexer
                     if (!outcome.Ok)
                     {
                         Interlocked.Increment(ref failed);
-                    }
-                    else if (outcome.Faces.Count > 0)
-                    {
-                        Interlocked.Increment(ref withFaces);
+                        if (Failures.IsExpectedOnDamagedFiles(outcome.Error!))
+                        {
+                            Volatile.Write(ref oddFailuresInARow, 0);
+                        }
+                        else if (Interlocked.Increment(ref oddFailuresInARow) >= MaxOddFailuresInARow)
+                        {
+                            Interlocked.CompareExchange(ref fatal, new RunAbortedException(
+                                $"{MaxOddFailuresInARow} pictures in a row failed with \"{outcome.Error}\", which a damaged file does not explain. "
+                                + "The Host or this tool is probably not working as expected, so the run was stopped. Everything done so far is saved; "
+                                + "those pictures will be tried again next time. Check the Host window, then run the same command again.",
+                                ExitCodes.RunFailed), null);
+                            await linked.CancelAsync().ConfigureAwait(false);
+                        }
                     }
                     else
                     {
-                        Interlocked.Increment(ref noFaces);
+                        Volatile.Write(ref oddFailuresInARow, 0);
+                        Interlocked.Increment(ref outcome.Faces.Count > 0 ? ref withFaces : ref noFaces);
                     }
 
                     var n = Interlocked.Increment(ref done);

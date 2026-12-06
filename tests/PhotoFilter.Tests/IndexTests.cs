@@ -146,6 +146,44 @@ public class IndexTests
     }
 
     [Fact]
+    public async Task A_long_streak_of_odd_failures_stops_the_run_and_is_not_stored_as_final()
+    {
+        using var fx = new Fixture();
+        for (var i = 0; i < 60; i++)
+        {
+            fx.AddPhoto($"photos/p{i:D2}.jpg", "PF:Mum;");
+        }
+
+        using var host = new FakeHost { AlwaysError = "invalid_request" };
+        var (code, text) = await Harness.RunHostAsync(host, "index", "--photos", fx.Photos, "--cache", fx.Cache);
+
+        Assert.Equal(ExitCodes.RunFailed, code);
+        Assert.Contains("in a row failed", text);
+        using var cache = FaceCache.Open(fx.Cache, forWrite: false);
+        Assert.InRange(cache.Files.Count, 25, 40);
+        Assert.All(cache.Files, f => Assert.False(cache.IsCurrent(new ScanItem(f.Path, f.Size, f.MtimeTicks)))); // retried next time
+        Assert.Equal(0, host.OpenUploads);
+    }
+
+    [Fact]
+    public async Task Damaged_pictures_in_a_long_row_do_not_stop_the_run()
+    {
+        using var fx = new Fixture();
+        for (var i = 0; i < 60; i++)
+        {
+            fx.AddPhoto($"photos/p{i:D2}.jpg", "BAD");
+        }
+
+        using var host = new FakeHost();
+        var (code, _) = await Harness.RunHostAsync(host, "index", "--photos", fx.Photos, "--cache", fx.Cache);
+
+        Assert.Equal(0, code);
+        using var cache = FaceCache.Open(fx.Cache, forWrite: false);
+        Assert.Equal(60, cache.Files.Count);
+        Assert.All(cache.Files, f => Assert.Equal("decode_failed", f.Error));
+    }
+
+    [Fact]
     public async Task Missing_face_analysis_is_a_clear_message()
     {
         using var fx = Fixture.Family();
