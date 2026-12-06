@@ -1,6 +1,6 @@
 # Music creation and stems on the Host (design)
 
-Status: design, 2026-12-06. Scheduled after 1.0.9 (OWNER-DECISIONS, "Music creation" and "Stems").
+Status: design, 2026-12-06. Routes and a stand-in worker are on main; the real engine is still to do (OWNER-DECISIONS, "Music creation" and "Stems").
 Client: Music Portal, whose frozen v1 contract is `MusicPortal/docs/HOST-MUSIC-CONTRACT.md` with the wire DTOs in
 `MusicPortal.Core/Host/HostContract.cs`. The Host matches that contract exactly; every place where the Host adds
 something is marked **additive** below, and nothing in this document changes a field the client already reads.
