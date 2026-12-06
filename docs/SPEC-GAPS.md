@@ -71,7 +71,7 @@ apps' models" switch on the Apps page. Not built: the music Settings action (see
 | Row | Status | Evidence / next |
 |---|---|---|
 | Benchmark and learned rates | TODO | `measure-upscale.ps1` never run against a real model; only `DefaultUpscaleRate` exists (`HostShell.cs` 1274) |
-| Gaming pause for video upscale | TODO | No gaming or game-mode code in the upscale path |
+| Gaming pause for video upscale and video jobs | DONE (opt-in, off by default) | `GamingPause` (5 s in, 10 s out) drives `GenerationService`; setting `pause_media_jobs_while_gaming`, Speed page switch; job reason `paused_for_game`. Before this the full-screen detector only gated remote devices (gaming mode) and the batch gate. UNVERIFIED with a real game |
 | Scheduling: GPU slot versus processor lane | TODO | `BatchSchedulePolicy` covers battery, GPU load, overnight window; no slot/lane split found |
 | `lang-runtime` merge | DONE (branch obsolete) | The picker is in main (`9d90b0a`, `Controls/LanguagePicker`, Look page); the branch tip only carries older version bumps. Delete the branch when convenient |
 | Music extras: "Clear music results" Settings action, `CapabilitiesRevision` bump for music, separate `app_paused` reporting, real `insufficient_memory` / `fits_this_pc` | TODO | None found in source (`fits_this_pc` is a constant) |

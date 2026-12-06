@@ -1050,6 +1050,12 @@ public sealed class HostSettings
     /// <summary>Local hour (0-23) when the overnight batch window ends.</summary>
     public int BatchOvernightEndHour { get; set; } = 7;
 
+    /// <summary>
+    /// While a game or another full-screen program runs (seen for 5 seconds, gone for 10), hold queued video jobs and pause
+    /// running video upscales at their next segment. Chat and embeddings are never affected. Off by default.
+    /// </summary>
+    public bool PauseMediaJobsWhileGaming { get; set; }
+
     public bool PreventSleepWhileDownloading { get; set; } = true;
 
     /// <summary>Send scrubbed crash reports. On unless the user turns it off; the host follows the window's choice.</summary>

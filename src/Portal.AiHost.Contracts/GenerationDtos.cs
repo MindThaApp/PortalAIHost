@@ -30,6 +30,13 @@ public static class GenerationStages
     public const string Converting = "converting";
 }
 
+/// <summary>Values of the job <c>paused_reason</c> field (open set: clients show unknown values as a plain pause).</summary>
+public static class GenerationPausedReasons
+{
+    /// <summary>A video job is held while a game or another full-screen program runs (the setting <c>pause_media_jobs_while_gaming</c>).</summary>
+    public const string PausedForGame = "paused_for_game";
+}
+
 /// <summary>Limits of the job routes (api-v1.md).</summary>
 public static class GenerationLimits
 {
@@ -214,7 +221,10 @@ public sealed class GenerationJob
     /// <summary>While queued: 1 is next.</summary>
     public int? QueuePosition { get; init; }
 
-    /// <summary>Video upscale, state <c>paused</c>: why it stopped (a short stable word such as engine_error).</summary>
+    /// <summary>
+    /// Why a job is held or stopped (a short stable word such as engine_error, see <see cref="GenerationPausedReasons"/>): a video
+    /// upscale in state <c>paused</c>, or a video job still <c>queued</c> while a game runs.
+    /// </summary>
     public string? PausedReason { get; init; }
 
     /// <summary>Video upscale: frames and segments finished and in all (zero until the clip has been probed).</summary>

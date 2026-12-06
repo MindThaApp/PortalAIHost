@@ -31,6 +31,12 @@ public sealed partial class AiHostRuntime
         return generation;
     }
 
+    /// <summary>
+    /// The generation section with the music and stems objects, for the window of this PC (the control pipe). Apps and
+    /// devices keep the section they get from /host/status.
+    /// </summary>
+    public GenerationAvailability? WithMusicForWindow(GenerationAvailability? generation) => WithMusic(generation, null);
+
     /// <summary>The music section, or null when it is not wired or failed: capabilities never fail because of music.</summary>
     private MusicAvailability? MusicInfoSafe()
     {

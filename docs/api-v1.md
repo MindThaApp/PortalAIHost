@@ -799,6 +799,10 @@ the engine's defaults for the model family.
 - `plan`: where the work runs, decided when the job starts. `on_cpu` lists what was moved off the graphics card to
   fit: `text_encoder`, `vae`, `weights` (weights kept in RAM and streamed to the card). Video never falls back to the
   processor unless the PC owner chose processor-only in Settings.
+- While a game runs and the PC owner turned on "Pause video jobs while I play" (`pause_media_jobs_while_gaming`, off by
+  default), a queued **video** job stays `queued` and carries `paused_reason: "paused_for_game"` until the game has been
+  gone for 10 seconds; it then starts by itself. A running video job is never stopped (the engine has no safe point inside
+  one clip); it finishes. Image jobs, chat and embeddings are never held. The set of `paused_reason` words is open.
 - A failed job has `error`, with the same body as an API error (for example `insufficient_memory`, `engine_error`,
   or `model_not_installed` when the model was removed while the job waited). A job the host ended because it is
   quitting is `cancelled` with `error.code` `host_stopping`.
@@ -1226,7 +1230,15 @@ range, rate or encode settings starts the job over.
 
 A failure the person cannot fix by retrying (`invalid_request`, `unsupported_parameter`, `tier_unavailable`,
 `model_not_installed`, `not_found`) ends the job as `failed`; any other engine stop pauses it with the work kept
-(`paused_reason` is the code, for example `engine_error`). Pausing for gaming mode is not built yet.
+(`paused_reason` is the code, for example `engine_error`).
+
+Gaming pause (opt-in). The PC owner can turn on Settings > Speed > "Pause video jobs while I play" (the Host setting
+`pause_media_jobs_while_gaming`, off by default). While it is on and a full-screen program (a game) has been seen for
+5 seconds, an upscale that has not started waits, and a running upscale stops when its current segment is finished;
+once the program has been gone for 10 seconds the same job continues from its last finished segment. Such a job is
+`paused` with `paused_reason` `paused_for_game`; it needs no `resume` call (a `resume` still works and just queues it
+again). Nothing is deleted or restarted from the beginning. A Host restart while a job is paused for a game continues it
+at the next start like a running one. The set of `paused_reason` words is open: show an unknown one as a plain pause.
 
 Estimate: the answer has `frames`, `seconds_total` and `seconds_per_image` (seconds per frame) beside `warning`.
 

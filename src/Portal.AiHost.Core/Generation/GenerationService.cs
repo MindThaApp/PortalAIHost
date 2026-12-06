@@ -77,6 +77,12 @@ public sealed class GenerationServiceOptions
     /// <summary>Paired device: its allowed-models list lets it use the model. Null: every model.</summary>
     public Func<string, string, bool>? DeviceMayUse { get; set; }
 
+    /// <summary>
+    /// Holds video jobs while a game runs (the setting pause_media_jobs_while_gaming). Null: never. Image jobs, chat and
+    /// embeddings never ask it.
+    /// </summary>
+    public IMediaPause? MediaPause { get; init; }
+
     /// <summary>Longest a job may wait in the queue.</summary>
     public TimeSpan QueueDeadline { get; init; } = TimeSpan.FromHours(12);
 
@@ -117,8 +123,11 @@ public sealed partial class GenerationService : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(options);
         _o = options;
         _o.Runtime.GenerationInfo = Availability;
+        Pause.Changed += OnMediaPauseChanged;
         _ = RefreshAvailabilityAsync();
     }
+
+    private IMediaPause Pause => _o.MediaPause ?? NoMediaPause.Instance;
 
     /// <summary>
     /// The generation section of status and capabilities. Engine and model presence is cached (it needs a store
@@ -685,13 +694,33 @@ public sealed partial class GenerationService : IAsyncDisposable
                     job.Update(j => j.QueuePosition = e.Position);
                 }
             });
-            await using var lease = await _o.Scheduler.AcquireAsync(new SchedulingRequest
+            // A video job does not start while a game runs. A running job is never stopped (the engine has no safe
+            // point inside one clip); only queued jobs wait, and the slot is given back if a game began during the wait.
+            var holdsForGame = job.Kind == ModelKinds.Video;
+            ISchedulerLease lease;
+            while (true)
             {
-                AppId = job.AppId,
-                Kind = SchedulerKind,
-                Priority = RequestPriority.Batch,
-                Deadline = job.CreatedAt + _o.QueueDeadline,
-            }, queued, ct).ConfigureAwait(false);
+                if (holdsForGame)
+                {
+                    await HoldForGameAsync(job, ct).ConfigureAwait(false);
+                }
+
+                lease = await _o.Scheduler.AcquireAsync(new SchedulingRequest
+                {
+                    AppId = job.AppId,
+                    Kind = SchedulerKind,
+                    Priority = RequestPriority.Batch,
+                    Deadline = job.CreatedAt + _o.QueueDeadline,
+                }, queued, ct).ConfigureAwait(false);
+                if (!holdsForGame || !Pause.IsPaused)
+                {
+                    break;
+                }
+
+                await lease.DisposeAsync().ConfigureAwait(false);
+            }
+
+            await using var held = lease;
 
             var check = _o.Engine.Check();
             if (!check.Present)
@@ -846,6 +875,24 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
 
             Raise(job);
+        }
+    }
+
+    /// <summary>Waits while a game runs; the job stays queued and says why in <c>paused_reason</c>.</summary>
+    private async Task HoldForGameAsync(Job job, CancellationToken ct)
+    {
+        while (Pause.IsPaused)
+        {
+            job.Update(j => j.WaitReason = GenerationPausedReasons.PausedForGame);
+            Raise(job);
+            try
+            {
+                await Pause.WaitUntilClearAsync(ct).ConfigureAwait(false);
+            }
+            finally
+            {
+                job.Update(j => j.WaitReason = null);
+            }
         }
     }
 
@@ -1021,6 +1068,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             return;
         }
 
+        Pause.Changed -= OnMediaPauseChanged;
         await _lifetime.CancelAsync().ConfigureAwait(false);
         var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).Concat(RunningVideoUpscaleTasks()).ToArray();
         await Task.WhenAny(Task.WhenAll(running), Task.Delay(_o.CancelWait)).ConfigureAwait(false);
@@ -1070,6 +1118,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         public int? Step { get; set; }
         public int? Steps { get; set; }
         public int? QueuePosition { get; set; }
+
+        /// <summary>While queued: why the job is held (a <see cref="GenerationPausedReasons"/> word), else null.</summary>
+        public string? WaitReason { get; set; }
         public DateTimeOffset? StartedAt { get; set; }
         public DateTimeOffset? FinishedAt { get; set; }
         public GenerationPlan? Plan { get; set; }
@@ -1126,6 +1177,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                     Step = State == GenerationJobStates.Running ? Step : null,
                     Steps = State == GenerationJobStates.Running ? Steps : null,
                     QueuePosition = State == GenerationJobStates.Queued ? QueuePosition ?? 1 : null,
+                    PausedReason = State == GenerationJobStates.Queued ? WaitReason : null,
                     CreatedAt = CreatedAt,
                     StartedAt = StartedAt,
                     FinishedAt = FinishedAt,

@@ -192,6 +192,9 @@ public sealed class HostShell : IAsyncDisposable
     /// <summary>"Another program uses the graphics card" (information for GET /host/performance); null under a test data root.</summary>
     private Portal.AiHost.Core.Runtime.GpuPressureTracker? _gpuPressure;
 
+    /// <summary>The "pause video jobs while gaming" decision (null under a test data root: nothing is ever held).</summary>
+    private Portal.AiHost.Core.Generation.GamingPause? _mediaPause;
+
     private long? _gpuTotalVram;
     private bool _gpuTotalRead;
 
@@ -557,6 +560,10 @@ public sealed class HostShell : IAsyncDisposable
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
         _ = Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None);
         _ = Task.Run(() => NotificationLoopAsync(_notifyStop.Token));
+        if (_mediaPause is { } mediaPause)
+        {
+            _ = Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token));
+        }
     }
 
     /// <summary>
@@ -593,7 +600,7 @@ public sealed class HostShell : IAsyncDisposable
 
     public ControlStatus BuildControlStatus() => new()
     {
-        Status = Runtime.BuildStatus(null, Models?.ProfileIfReady()),
+        Status = WithMusic(Runtime.BuildStatus(null, Models?.ProfileIfReady())),
         SafeMode = Runtime.SafeMode,
         UncleanExits = _marker?.UncleanExits ?? 0,
         BaseUrl = Server?.BaseUrl,
@@ -601,6 +608,13 @@ public sealed class HostShell : IAsyncDisposable
         OnBattery = SafeBattery(),
         StoreProblem = StoreProblem,
     };
+
+    // The window (not apps) also learns whether music and stems can run, for the Music card.
+    private HostStatus WithMusic(HostStatus status)
+    {
+        status.Generation = Runtime.WithMusicForWindow(status.Generation);
+        return status;
+    }
 
     /// <summary>Why the models folder could not be opened, or null.</summary>
     public string? StoreProblem { get; private set; }
@@ -1239,8 +1253,16 @@ public sealed class HostShell : IAsyncDisposable
         Func<bool> upscaleBestInstalled = _o.UpscaleBestInstalled
             ?? (() => bestInstall.Check(out _).Status == UpscaleEngineStatus.Ready);
 
+        if (!_o.Paths.TestMode)
+        {
+            var game = new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector();
+            _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
+                () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
+        }
+
         var service = new GenerationService(new GenerationServiceOptions
         {
+            MediaPause = _mediaPause,
             Uploads = uploads,
             Runtime = Runtime,
             Scheduler = _scheduler!,
@@ -1453,8 +1475,27 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    private void OnSettingsChanged(object? sender, HostSettings settings) =>
+    private void OnSettingsChanged(object? sender, HostSettings settings)
+    {
         _scheduler?.NotifyScheduleChanged();
+        _mediaPause?.Poll(); // Turning the setting off lets held video jobs go at once.
+    }
+
+    /// <summary>Once a second: asks the full-screen detector (only while the setting is on) and moves the video pause on.</summary>
+    private static async Task MediaPauseLoopAsync(Portal.AiHost.Core.Generation.GamingPause pause, CancellationToken ct)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
+            {
+                pause.Poll();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
 
     private BatchScheduleDecision EvaluateBatchSchedule()
     {
