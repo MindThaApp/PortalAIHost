@@ -1134,8 +1134,10 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         {
             if (GetActive(kind) is { } m)
             {
+                var fit = FitOf(new FitModel(ModelSlots.KindOf(kind), m.Entry?.TotalBytes ?? 0, m.Entry));
                 list.Data.Add(new ModelEntry
                 {
+                    FitsThisPc = fit.Level, FitsThisPcReason = fit.Reason,
                     Id = m.ModelId,
                     Kind = ModelSlots.KindOf(kind),
                     Active = true,
@@ -1150,7 +1152,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal))
         {
             await hub.EnsureFreshAsync(ctx.Aborted).ConfigureAwait(false);
-            list.Data.AddRange(hub.ModelEntries());
+            foreach (var e in hub.ModelEntries())
+            {
+                // Another app serves it; this PC's memory plan does not apply.
+                e.FitsThisPc = FitLevels.Unknown;
+                e.FitsThisPcReason = FitReasons.ExternalApp;
+                list.Data.Add(e);
+            }
         }
 
         await ctx.WriteJsonAsync(200, list, AiHostJsonContext.Default.ModelList).ConfigureAwait(false);

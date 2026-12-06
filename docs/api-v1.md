@@ -530,6 +530,24 @@ OpenAI shape, with extra fields.
     "active": true, "loaded": false }
 ] }
 ```
+**Does it fit this PC? (`fits_this_pc`, additive).** Each entry the host lists carries `fits_this_pc` (a string) and,
+unless it is `yes`, `fits_this_pc_reason`. Older hosts leave both out; ignore values you do not know (open sets).
+
+| `fits_this_pc` | Meaning |
+|---|---|
+| `yes` | Comfortably within this PC's memory, with headroom. |
+| `tight` | Fits only with part of the model on the processor, with a smaller context, or with little headroom. |
+| `no` | The host would refuse to load it (`insufficient_memory`). |
+| `unknown` | The hardware or the model's size is not known. Never a guess. |
+
+`fits_this_pc_reason` is a fixed code, never free text: `vram_short`, `ram_short`, `needs_gpu`, `no_hardware_info`,
+`size_unknown`, `not_runnable`, `external_app` (open set). The answer uses the same planner that decides loads and typical
+free memory (not what happens to be open now), under the memory limits the user set, so it does not flip while the user
+works. Models served by another local app (`source: "external"`) are `unknown` with `external_app`.
+
+Rows that already had a boolean `fits_this_pc` (`GET /host/image/models`, `GET /host/video/models`, `GET /host/models`)
+keep it unchanged and carry the same information as `fits_this_pc_level` (the values above) and `fits_this_pc_reason`.
+
 **`model` field in requests:**
 - Send `"default"` (chat) or `"default-embedding"`.
 - An active model's id is also accepted.
@@ -694,7 +712,8 @@ routes) list the installed models of that kind, the default first. Read-only:
 `id` is what a job's `model` takes. `size_bytes` is the total size of the model's files. `fits_this_pc` is true when a
 job with the model's default settings fits this PC's memory budget now (the plan a job uses, not counting other image
 or video jobs). `runnable` is false when the engine cannot run the model's family (jobs with it are refused).
-`default` marks the model a job uses when it names none. An empty `data` means no model of that kind is installed.
+`default` marks the model a job uses when it names none. `fits_this_pc_level` and `fits_this_pc_reason` add the
+four-level answer described under `GET /v1/models`. An empty `data` means no model of that kind is installed.
 
 `{kind}` is `image` or `video`. A job belongs to the app and device that created it: any other caller gets
 `404 not_found`. The host remembers the last 200 finished jobs until it quits; their files stay on disk.

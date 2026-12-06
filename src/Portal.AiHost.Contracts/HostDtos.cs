@@ -363,6 +363,43 @@ public sealed class ModelEntry
 
     /// <summary>For an external model: the id of the backend that serves it (the part before the first <c>/</c> of <see cref="Id"/>).</summary>
     public string? Backend { get; init; }
+
+    /// <summary>
+    /// Whether the model fits this PC (<see cref="FitLevels"/>: yes, tight, no or unknown; an open set). Additive;
+    /// an older host leaves it out.
+    /// </summary>
+    public string? FitsThisPc { get; set; }
+
+    /// <summary>Fixed code for <see cref="FitsThisPc"/> (<see cref="FitReasons"/>); omitted when the model fits (<c>yes</c>).</summary>
+    public string? FitsThisPcReason { get; set; }
+}
+
+/// <summary>Values of <c>fits_this_pc</c> (and <c>fits_this_pc_level</c> where a boolean <c>fits_this_pc</c> already exists). Open set: ignore unknown values.</summary>
+public static class FitLevels
+{
+    /// <summary>Comfortably within this PC's memory budget, with headroom.</summary>
+    public const string Yes = "yes";
+
+    /// <summary>Fits only with part of the model on the processor, or with a reduced context.</summary>
+    public const string Tight = "tight";
+
+    /// <summary>The host would refuse to load it.</summary>
+    public const string No = "no";
+
+    /// <summary>The hardware or the model's size is not known.</summary>
+    public const string Unknown = "unknown";
+}
+
+/// <summary>Fixed codes for <c>fits_this_pc_reason</c>. Open set: ignore unknown values.</summary>
+public static class FitReasons
+{
+    public const string VramShort = "vram_short";
+    public const string RamShort = "ram_short";
+    public const string NeedsGpu = "needs_gpu";
+    public const string NoHardwareInfo = "no_hardware_info";
+    public const string SizeUnknown = "size_unknown";
+    public const string NotRunnable = "not_runnable";
+    public const string ExternalApp = "external_app";
 }
 
 /// <summary>Values of <see cref="ModelEntry.Source"/>.</summary>

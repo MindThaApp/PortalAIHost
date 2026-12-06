@@ -339,6 +339,12 @@ public sealed class GenerationModelInfo
     /// <summary>True when a job with this model's default settings fits this PC's memory budget now (ignoring other jobs).</summary>
     public bool FitsThisPc { get; set; }
 
+    /// <summary><see cref="FitLevels"/> value (yes, tight, no, unknown). Additive; the boolean above keeps its meaning.</summary>
+    public string? FitsThisPcLevel { get; set; }
+
+    /// <summary><see cref="FitReasons"/> code for the level; omitted when it fits.</summary>
+    public string? FitsThisPcReason { get; set; }
+
     /// <summary>True when the engine can run this model. A model that is not runnable is listed but jobs with it are refused.</summary>
     public bool Runnable { get; set; }
 

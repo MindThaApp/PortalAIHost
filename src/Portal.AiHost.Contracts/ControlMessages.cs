@@ -639,6 +639,12 @@ public sealed class CatalogueModelSummary
     public bool Active { get; init; }
     public bool FitsThisPc { get; init; }
 
+    /// <summary><see cref="FitLevels"/> value for this model on this PC; null from an older host.</summary>
+    public string? FitsThisPcLevel { get; init; }
+
+    /// <summary><see cref="FitReasons"/> code for <see cref="FitsThisPcLevel"/>; null when it fits.</summary>
+    public string? FitsThisPcReason { get; init; }
+
     /// <summary>Use-case category id (see ModelCategories). Null from an older host: the window derives it from the kind.</summary>
     public string? Category { get; init; }
 

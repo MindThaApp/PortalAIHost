@@ -14,7 +14,7 @@ internal sealed class ShellModelHost(HostShell shell) : IModelControlHost
     {
         var listing = await shell.Models.ListAsync(ct).ConfigureAwait(false);
         return [.. listing.Models.Where(m => m.Installed && m.StoreFolder is null && !m.Damaged)
-            .Select(m => new InstalledModel(m.Id, m.DisplayName, m.Kind, m.SizeBytes, m.FitsThisPc))];
+            .Select(m => new InstalledModel(m.Id, m.DisplayName, m.Kind, m.SizeBytes, m.FitsThisPc, m.FitsThisPcLevel, m.FitsThisPcReason))];
     }
 
     public async Task<ActiveModel?> ResolveAsync(string modelId, CancellationToken ct)

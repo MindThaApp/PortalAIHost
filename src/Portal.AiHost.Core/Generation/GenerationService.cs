@@ -452,6 +452,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             var family = GenerationFamilies.Normalize(m.Entry?.Family ?? m.Family, m.Id + " " + m.DisplayName);
             var runnable = family is not null && _o.Engine.SupportsFamily(family, kind);
             var fits = false;
+            var fit = FitResult.Unknown(FitReasons.NotRunnable);
             if (runnable && present.Present)
             {
                 try
@@ -462,10 +463,12 @@ public sealed partial class GenerationService : IAsyncDisposable
                         ignoreGenerationJobs: true, minVramBytes: MinVram(m),
                         ignoreSlot: video && _o.Runtime.DirectorCanYield ? ModelSlots.Second(ModelKinds.Chat) : null).ConfigureAwait(false);
                     fits = plan.Fits;
+                    fit = GenerationFit(plan.Fits, m, kind);
                 }
                 catch (ApiException)
                 {
                     fits = false;
+                    fit = new FitResult(FitLevels.No, FitReasons.RamShort);
                 }
             }
 
@@ -478,6 +481,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                 Family = family ?? m.Family,
                 SizeBytes = m.Components.Sum(c => c.Bytes),
                 FitsThisPc = fits,
+                FitsThisPcLevel = fit.Level,
+                FitsThisPcReason = fit.Reason,
                 Runnable = runnable,
                 Default = list.Data.Count == 0,
                 Features = video && runnable ? FeaturesOf(VideoCapsOf(m), MediaAvailable) : video ? [] : null,
@@ -486,6 +491,21 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         return list;
+    }
+
+    /// <summary>
+    /// The level for an image or video model. The job planner's refusal decides <c>no</c>; when it accepts, the size
+    /// check only separates <c>yes</c> from <c>tight</c> (it never overrules the planner with a <c>no</c>).
+    /// </summary>
+    private FitResult GenerationFit(bool plannerFits, GenerationModel m, string kind)
+    {
+        var bySize = _o.Runtime.FitOf(new FitModel(kind, m.Components.Sum(c => c.Bytes), null, m.Entry?.MinVramGb));
+        if (!plannerFits)
+        {
+            return new FitResult(FitLevels.No, bySize.Level == FitLevels.Unknown ? FitReasons.NoHardwareInfo : bySize.Reason ?? FitReasons.RamShort);
+        }
+
+        return bySize.Level == FitLevels.No ? new FitResult(FitLevels.Tight, bySize.Reason) : bySize;
     }
 
     /// <summary>The catalogue's min_vram_gb in bytes, or 0 when the entry gives none.</summary>

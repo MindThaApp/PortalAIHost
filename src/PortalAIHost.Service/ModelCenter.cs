@@ -177,8 +177,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             byId.TryGetValue(e.Id, out var s);
             plans.TryGetValue(e.Id, out var c);
             var installed = s is { IsComplete: true };
+            var fit = FitOf(e.Kind, e.TotalBytes, e, e.MinVramGb);
             models.Add(new CatalogueModelSummary
             {
+                FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
                 Id = e.Id, DisplayName = e.DisplayName, Kind = e.Kind, Engine = e.Engine, SizeBytes = e.TotalBytes,
                 Quality = e.Quality, Installed = installed, Active = _activeId(e.Kind) == e.Id,
                 Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e))
@@ -203,8 +205,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         // Installed models that are not (or no longer) in the catalogue, for example files the user added in place.
         foreach (var s in stored.Where(s => _catalogue?.Any(e => e.Id == s.Id) != true))
         {
+            var fit = FitOf(s.Kind, s.TotalBytes);
             models.Add(new CatalogueModelSummary
             {
+                FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
                 Id = s.Id, DisplayName = s.DisplayName, Kind = s.Kind, Engine = s.Engine, SizeBytes = s.TotalBytes, Category = ModelCategories.FromKind(s.Kind),
                 Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = true,
                 ExistingCopy = s.Origin == ModelOrigin.External, UserAdded = s.UserAdded,
@@ -235,8 +239,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
 
             foreach (var s in oldModels)
             {
+                var fit = FitOf(s.Kind, s.TotalBytes);
                 models.Add(new CatalogueModelSummary
                 {
+                    FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
                     Id = s.Id, DisplayName = s.DisplayName, Kind = s.Kind, Engine = s.Engine, SizeBytes = s.TotalBytes, Category = ModelCategories.FromKind(s.Kind),
                     Installed = s.IsComplete, FitsThisPc = true, ExistingCopy = s.Origin == ModelOrigin.External,
                     StoreFolder = old.Location.Path, FilePath = s.IsComplete ? MainFile(s) : null,
@@ -294,6 +300,12 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
     }
 
+    /// <summary>Hardware, memory and planner limits of the last listing; null while the hardware is not known.</summary>
+    private (HardwareProfile Hw, MemorySnapshot Mem, PlannerSettings Settings)? _fit;
+
+    private FitResult FitOf(string kind, long sizeBytes, CatalogueEntry? entry = null, double? minVramGb = null) =>
+        ModelFitCheck.Evaluate(new FitModel(kind, sizeBytes, entry, minVramGb), _fit?.Hw, _fit?.Mem, _fit?.Settings);
+
     private async Task<Dictionary<string, (bool Best, Candidate? Candidate)>> RecommendAsync(IReadOnlyList<StoredModel> stored, CancellationToken ct)
     {
         var result = new Dictionary<string, (bool, Candidate?)>(StringComparer.Ordinal);
@@ -328,6 +340,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
 
         var s = _settings();
+        _fit = (hw, _hardware.GetMemory(), PerformanceModel.PlannerFor(s, hw));
         var ctx = new RecommendContext(
             stored.Where(m => m.IsComplete).Select(m => m.Id).ToHashSet(StringComparer.Ordinal),
             FreeBytes(),
