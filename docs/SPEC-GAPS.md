@@ -1,6 +1,6 @@
 # Spec gaps: what is left, ranked
 
-Date 2026-12-06. Against main `3be595f` (manifest version 1.0.11.0; 1.0.10 is the last submitted Store build).
+Date 2026-12-06. Against main `3be595f`, updated on branch `host/smaller-gaps-wave2` (from `f4a81d1`) (manifest version 1.0.11.0; 1.0.10 is the last submitted Store build).
 Checked in the source: routes, services, tests, lock files, catalogues and build scripts were read; nothing was built or
 run on a real PC. Anything that needs a real PC or a package build is marked UNVERIFIED with the check to do.
 
@@ -27,7 +27,7 @@ Demucs from an owner-only folder. Store phase waits on the owner.
 | Row | Status | Evidence | Next / who decides |
 |---|---|---|---|
 | 2a Helper, image and video upscale routes, jobs, client methods | DONE | Image route is wired to the helper (`Program.cs` 101, `UpscaleHelperRunner`); video via `VideoUpscaleRunner`; `UpscaleJobTests`, `VideoUpscaleJobTests`; `AiHostClient.Upscale.cs` has image and video methods | The Host window has no upscale screen; the UI is AI Portal's |
-| 2b `portal-upscale.exe` inside the Store package | DONE for the fail-on-missing check (`-Store` now throws, listing every missing x64 helper; `scripts\lib\Test-StoreHelpers.ps1`, tests `StoreHelperCheckTests`); auto-calling `build-upscale.ps1` not done. Evidence: `3e49558`. Original gap: | `build-msix.ps1` 242-250 copies `engine\upscale` only if it is already built; it never calls `build-upscale.ps1` (it does call `prepare-voice.ps1`), and `-Store` only warns. That is the "missing portal-upscale.exe" warning seen in 1.0.8-1.0.10. `engine/upscale` is not in git | Make the script call `build-upscale.ps1` for x64 and fail `-Store` when the helper is missing. Same pattern for `portal-vision.exe` (`build-vision.ps1`, line 273) and ffmpeg. UNVERIFIED: open the submitted 1.0.10 package and look for `engine\upscale\portal-upscale.exe` |
+| 2b Auto-call `build-upscale.ps1` from `build-msix.ps1` | TODO | The `-Store` build now fails when an x64 helper or model is missing (`3e49558`, merge `c05bd28`; see the shipped list), but the script still copies `engine\upscale` only if it is already built and never calls `build-upscale.ps1` (or `build-vision.ps1`). `engine/upscale` is not in git | Make the script build the helpers for x64. UNVERIFIED: open the submitted 1.0.10 package and look for `engine\upscale\portal-upscale.exe` |
 | 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 212 | - |
 | 2d Real model run through helper and signed list | UNVERIFIED | Tests use fakes | On a PC: download an upscale model, run an image and a video job from the built package |
 | 2e Best tier add-on (Python, `addons/best-upscale`) | UNVERIFIED | `BestTierHardware.cs`, `abff6b4`; personal only | Owner: 12 GB+ NVIDIA test (section 7) |
@@ -71,18 +71,15 @@ apps' models" switch on the Apps page. Not built: the music Settings action (see
 | Row | Status | Evidence / next |
 |---|---|---|
 | Benchmark and learned rates | TODO | `measure-upscale.ps1` never run against a real model; only `DefaultUpscaleRate` exists (`HostShell.cs` 1274) |
-| Gaming pause for video upscale and video jobs | DONE (opt-in, off by default) | `GamingPause` (5 s in, 10 s out) drives `GenerationService`; setting `pause_media_jobs_while_gaming`, Speed page switch; job reason `paused_for_game`. Before this the full-screen detector only gated remote devices (gaming mode) and the batch gate. UNVERIFIED with a real game |
-| Scheduling: GPU slot versus processor lane | TODO | `BatchSchedulePolicy` covers battery, GPU load, overnight window; no slot/lane split found |
 | `lang-runtime` merge | DONE (branch obsolete) | The picker is in main (`9d90b0a`, `Controls/LanguagePicker`, Look page); the branch tip only carries older version bumps. Delete the branch when convenient |
-| Music extras: "Clear music results" Settings action, `CapabilitiesRevision` bump for music, separate `app_paused` reporting, real `insufficient_memory` / `fits_this_pc` | TODO | None found in source (`fits_this_pc` is a constant) |
-| Embed one chosen face: `POST /host/faces/embed` with `{upload_id, box}` | TODO | Proposed, no route or code |
+| Music extras: "Clear music results" Settings action, `CapabilitiesRevision` bump for music, separate `app_paused` reporting, real music `insufficient_memory` and a real music `FitsThisPc` | TODO | `fits_this_pc` is DONE for model lists (`2e27399`) and the Music Settings card shows status (`e05857e`), but the music estimate still sets `FitsThisPc` to a constant `true` (`MusicService.cs` 190, 764); the clear action, revision bump and `app_paused` reporting are not in source |
 | Detect-only face route | TODO | Only if a measurement shows analyse is too slow |
 | Personal-build ArcFace / InsightFace loaders from `PORTAL_CUSTOM_MODELS` | PARTLY | Generic custom `face` and `embed` ONNX slot exists with tests (`ModelRegistryTests`); no ArcFace or InsightFace specific loader. UNVERIFIED with a real model |
 | Photo OCR on the Host | TODO | Same as 3; AI Portal was told to plan for it later |
 | Media-library endpoints caption, OCR, tag | STUB / TODO | Caption and OCR are stubs (3a); tag does not exist |
 | AI Portal told the embed endpoint exists | UNVERIFIED | Ask the AI Portal session |
 | Trim DirectML debug files in `engine\vision` | UNVERIFIED | `build-vision.ps1` publishes with `DebugType=none`; check the built `engineision` folder for leftover debug files |
-| "Another app is using the GPU" note on the Performance page | TODO | No such string in `Resources.resw` |
+| "Another app is using the GPU" note on the Performance page | PARTLY | The host now reports GPU pressure through the performance status (`1933542`, `GpuPressure.cs`, `GpuPressureTests`); the window still has no note for it (no such string in `Resources.resw`) |
 | Works with: custom profiles | TODO | Built-in profiles only (Ollama, LM Studio, Jan, llama.cpp, KoboldCpp, GPT4All, text-generation-webui, LocalAI, vLLM, generic) |
 | Works with: client mode does not route to external models | TODO | Design gap; local only |
 | Works with: demo profile list in `FakeHostControl` shows wave 1 only | TODO | `FakeHostControl.cs` 1453 onward; UI demo only |
@@ -117,4 +114,4 @@ Models page by category; video engine kind, MP4 and joins; voice helper, voice l
 Kokoro and Whisper pinned); LAN pairing, TLS pinning and relay host side; tool tokens and Tool access page;
 `serves_from`; `/host/vision/models`, `/host/faces/analyse`, `/host/vision/embed` (SigLIP 2); Works with backends and
 per-app grant; Settings home and card pages; language picker and 20 languages; api-v1 sections for uploads,
-encoders and upscale; the corrected What's new text.
+encoders and upscale; the corrected What's new text; Store build fails when x64 helpers or models are missing (`3e49558`, merge `c05bd28`); `fits_this_pc` on model lists (`2e27399`); GPU pressure reported by the host (`1933542`); opt-in gaming pause for video jobs (`a3ab99c`, `b8e6725`; UNVERIFIED with a real game); Settings Music card (`e05857e`); GPU and processor scheduling (already separate per work kind, documented in `docs/design/scheduling.md`, `e9a3ba8`; open point there: GPU upscale is not in the `generation` slot); `POST /host/faces/embed` (`2b835d1`, `face_not_found`).

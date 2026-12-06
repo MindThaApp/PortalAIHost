@@ -55,6 +55,9 @@ public static class ErrorCodes
     /// <summary>No installed model of the needed kind, or the named model is not installed.</summary>
     public const string ModelNotInstalled = "model_not_installed";
 
+    /// <summary>No detected face of the picture overlaps the box the caller chose (POST /host/faces/embed).</summary>
+    public const string FaceNotFound = "face_not_found";
+
     /// <summary>The tier needs hardware or an add-on this PC does not have.</summary>
     public const string TierUnavailable = "tier_unavailable";
 
@@ -159,6 +162,7 @@ public static class ErrorCatalog
         [ErrorCodes.EngineBlockedByWindows] = new(503, ErrorTypes.Unavailable, false),
         [ErrorCodes.AudioEncoderMissing] = new(503, ErrorTypes.Unavailable, false),
         [ErrorCodes.ModelNotInstalled] = new(404, ErrorTypes.NotFound, false),
+        [ErrorCodes.FaceNotFound] = new(404, ErrorTypes.NotFound, false),
         [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.DecodeFailed] = new(400, ErrorTypes.InvalidRequest, false),

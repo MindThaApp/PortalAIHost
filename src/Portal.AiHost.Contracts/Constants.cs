@@ -377,6 +377,9 @@ public static class Routes
     public const string VisionModels = "/host/vision/models";
     public const string FacesAnalyse = "/host/faces/analyse";
 
+    /// <summary>POST: embeds the one face of a picture upload that the caller chose by its box (local apps only).</summary>
+    public const string FacesEmbed = "/host/faces/embed";
+
     /// <summary>POST: embeds up to 32 picture uploads and texts into one shared vector space (local apps only).</summary>
     public const string VisionEmbed = "/host/vision/embed";
 

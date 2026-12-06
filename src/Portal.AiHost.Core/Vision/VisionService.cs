@@ -141,6 +141,13 @@ public sealed class VisionService
             var result = await AnalyseAsync(owner, req, c.Aborted).ConfigureAwait(false);
             await c.WriteJsonAsync(200, result, json.FaceAnalyseResponse).ConfigureAwait(false);
         });
+        pipeline.Map("POST", Routes.FacesEmbed, async c =>
+        {
+            var owner = LocalOnly(c);
+            var req = c.ReadJson(json.FaceEmbedRequest);
+            var result = await EmbedFaceAsync(owner, req, c.Aborted).ConfigureAwait(false);
+            await c.WriteJsonAsync(200, result, json.FaceEmbedResponse).ConfigureAwait(false);
+        });
     }
 
     private static (string AppId, string DeviceId) LocalOnly(ApiContext c)
@@ -149,6 +156,83 @@ public sealed class VisionService
         return p.DeviceId == ClientPrincipal.LocalDevice
             ? (p.AppId, p.DeviceId)
             : throw new ApiException(ErrorCodes.FeatureDisabled, "Face analysis and embedding work only for apps on this PC.");
+    }
+
+    /// <summary>Smallest overlap (intersection over union) of a detected face with the chosen box.</summary>
+    internal const double FaceBoxMinIou = 0.5;
+
+    /// <summary>Largest side of a chosen box, in pixels (the picture limit is 150 megapixels).</summary>
+    private const double MaxBoxSide = 100_000;
+
+    /// <summary>
+    /// Embeds the one face the caller chose: validates the box, runs the same detect-and-embed pass as analysis in the same
+    /// queue, then keeps the detected face with the best overlap (IoU 0.5 or more). No overlap is face_not_found, never
+    /// another face.
+    /// </summary>
+    public async Task<FaceEmbedResponse> EmbedFaceAsync((string AppId, string DeviceId) owner, FaceEmbedRequest request, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var box = ValidateBox(request.Box);
+        var analysed = await AnalyseAsync(owner, new FaceAnalyseRequest { UploadId = request.UploadId, Model = request.Model }, ct)
+            .ConfigureAwait(false);
+
+        // The box must lie in the picture, with a small tolerance for boxes drawn slightly over the edge.
+        var tolerance = Math.Max(2.0, 0.01 * Math.Max(analysed.Width, analysed.Height));
+        if (box[0] < -tolerance || box[1] < -tolerance || box[0] + box[2] > analysed.Width + tolerance || box[1] + box[3] > analysed.Height + tolerance)
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "box must lie inside the picture (pixels of the upright picture).", "box");
+        }
+
+        FaceInfo? best = null;
+        var bestIou = 0.0;
+        foreach (var face in analysed.Faces)
+        {
+            if (face.Box is not { Length: 4 })
+            {
+                continue;
+            }
+
+            var iou = Iou(box, face.Box);
+            if (iou >= FaceBoxMinIou && iou > bestIou)
+            {
+                best = face;
+                bestIou = iou;
+            }
+        }
+
+        return best is null
+            ? throw new ApiException(ErrorCodes.FaceNotFound, "No face of the picture lies at that box.", "box")
+            : new FaceEmbedResponse { Model = analysed.Model, Face = best, Width = analysed.Width, Height = analysed.Height };
+    }
+
+    private static double[] ValidateBox(double[]? box)
+    {
+        if (box is not { Length: 4 } || box.Any(v => !double.IsFinite(v)))
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "box is four numbers: x, y, width, height.", "box");
+        }
+
+        if (box[2] <= 0 || box[3] <= 0 || box[2] > MaxBoxSide || box[3] > MaxBoxSide || Math.Abs(box[0]) > MaxBoxSide || Math.Abs(box[1]) > MaxBoxSide)
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "box needs a width and height above 0 and inside the picture.", "box");
+        }
+
+        return box;
+    }
+
+    private static double Iou(double[] a, float[] b)
+    {
+        double ax2 = a[0] + a[2], ay2 = a[1] + a[3], bx2 = (double)b[0] + b[2], by2 = (double)b[1] + b[3];
+        var w = Math.Min(ax2, bx2) - Math.Max(a[0], b[0]);
+        var h = Math.Min(ay2, by2) - Math.Max(a[1], b[1]);
+        if (w <= 0 || h <= 0)
+        {
+            return 0;
+        }
+
+        var inter = w * h;
+        var union = a[2] * a[3] + (double)b[2] * b[3] - inter;
+        return union > 0 ? inter / union : 0;
     }
 
     public async Task<FaceAnalyseResponse> AnalyseAsync((string AppId, string DeviceId) owner, FaceAnalyseRequest request, CancellationToken ct)

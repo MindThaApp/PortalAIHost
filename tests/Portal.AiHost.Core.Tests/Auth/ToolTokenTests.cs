@@ -219,6 +219,7 @@ public sealed class ToolTokenTests : IDisposable
         pipeline.Map("GET", Routes.Status, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
         pipeline.Map("POST", Routes.EaseOff, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
         pipeline.Map("POST", Routes.FacesAnalyse, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
+        pipeline.Map("POST", Routes.FacesEmbed, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
         pipeline.Map("POST", Routes.VisionCaption, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
         pipeline.Map("POST", Routes.VisionOcr, ctx => ctx.WriteJsonAsync(200, "ok", AiHostJsonContext.Default.String));
         return pipeline;
@@ -260,7 +261,7 @@ public sealed class ToolTokenTests : IDisposable
         Assert.Equal(200, (await SendAsync(pipeline, Req("GET", Routes.Status, created.Token))).Status);
         foreach (var (method, path) in new[]
                  {
-                     ("POST", Routes.Embeddings), ("POST", Routes.EaseOff), ("POST", Routes.FacesAnalyse),
+                     ("POST", Routes.Embeddings), ("POST", Routes.EaseOff), ("POST", Routes.FacesAnalyse), ("POST", Routes.FacesEmbed),
                      ("POST", Routes.VisionCaption), ("POST", Routes.VisionOcr),
                      ("DELETE", Routes.AuthToken),
                  })
