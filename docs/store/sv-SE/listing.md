@@ -74,9 +74,11 @@ Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har 
 
 Inga andra produkters namn som sökord (butikspolicy 10.1.3).
 
-## Nytt i den här versionen (1.0)
+## Nytt i den här versionen (1.0.8)
 
-Första versionen. Ladda ner en lokal AI-modell med ett klick och dela den privat med dina Portal-appar, på din egen dator.
+Appar på den här datorn kan nu skapa en ny röst från en kort inspelning av någon som talar, inklusive din egen, men bara om personen har godkänt det. Ljud i MP4-videor skapas nu med ljudkodaren som följer med Windows. Om en dator saknar den ombeds du att lägga till Windows Media Feature Pack.
+
+Röster, bildskapande och videoverktyg kräver en Intel- eller AMD-dator. De är ännu inte tillgängliga på Arm-datorer.
 
 ## Systemkrav (text i butiksbeskrivningen)
 

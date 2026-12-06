@@ -83,9 +83,11 @@ có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
 
 Không dùng tên sản phẩm của bên thứ ba trong từ khóa (chính sách Store 10.1.3).
 
-## Có gì mới trong phiên bản này (1.0)
+## Có gì mới trong phiên bản này (1.0.8)
 
-Bản phát hành đầu tiên. Tải một mô hình AI cục bộ chỉ với một cú nhấp và chia sẻ nó với các ứng dụng Portal của bạn, riêng tư, ngay trên máy tính của bạn.
+Các ứng dụng trên PC này giờ đây có thể tạo giọng nói mới từ bản ghi âm ngắn của ai đó, bao gồm cả giọng nói của chính bạn, nhưng chỉ khi người đó đã đồng ý. Âm thanh trong video MP4 hiện được tạo bằng bộ mã hóa âm thanh đi kèm với Windows; nếu PC không có, bạn sẽ được yêu cầu thêm Windows Media Feature Pack.
+
+Các công cụ giọng nói, tạo hình ảnh và video cần có PC dùng chip Intel hoặc AMD. Chúng chưa hỗ trợ trên PC dùng chip Arm.
 
 ## Yêu cầu hệ thống (văn bản trên trang)
 

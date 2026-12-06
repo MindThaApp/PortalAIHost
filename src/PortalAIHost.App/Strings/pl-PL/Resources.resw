@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Tylko urządzenia sparowane z Twoim kluczem mogą połączyć się z tym komputerem poza domem. Nowy klucz możesz utworzyć w każdej chwili.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Pamięć na pierwszy rzut oka</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Paski na stronie Modele pokazują, ile pamięci i pamięci karty graficznej zużywają załadowane modele, w porównaniu z Twoimi limitami.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Głos z nagrania</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Aplikacje na tym komputerze mogą teraz tworzyć nowy głos z krótkiego nagrania czyjejś mowy, w tym Twojej, ale tylko za zgodą tej osoby. Dostępne na komputerach z procesorami Intel i AMD, jeszcze niedostępne na komputerach z procesorami Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Dźwięk w wideo MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Dźwięk w plikach wideo MP4 jest teraz tworzony przy użyciu koderów dźwięku dołączonych do systemu Windows. Jeśli komputer go nie posiada, pojawi się prośba o dodanie pakietu Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Pokaż mi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Pokaż: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Rozumiem</value></data>
@@ -1028,6 +1032,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Narzędzia wideo nie są dostępne na tym urządzeniu.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

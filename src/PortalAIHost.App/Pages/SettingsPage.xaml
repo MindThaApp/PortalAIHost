@@ -290,6 +290,7 @@
             <Border Style="{StaticResource CardBorder}">
                 <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                     <StackPanel Spacing="16">
+                        <TextBlock x:Uid="SettingsMediaUnavailable" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.MediaMissing, Mode=OneWay}" />
                         <TextBlock x:Uid="SettingsMediaHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <ComboBox
                             x:Uid="SettingsMediaEncoder"

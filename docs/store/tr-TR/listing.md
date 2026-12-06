@@ -85,9 +85,11 @@ kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
 
 Anahtar kelimelerde başka ürünlerin adları kullanılmaz (Store ilkesi 10.1.3).
 
-## Bu sürümdeki yenilikler (1.0)
+## Bu sürümdeki yenilikler (1.0.8)
 
-İlk sürüm. Yerel bir yapay zeka modelini tek tıkla indirin ve Portal uygulamalarınızla, bilgisayarınızda özel olarak paylaşın.
+Bu bilgisayardaki uygulamalar artık, yalnızca o kişinin onayı olması şartıyla, kendi sesiniz de dahil olmak üzere bir konuşma kaydından yeni bir ses oluşturabilir. MP4 videolarındaki sesler artık Windows ile birlikte gelen ses kodlayıcısı ile oluşturulmaktadır; bilgisayarda bu kodlayıcı yoksa Windows Media Feature Pack eklemeniz istenir.
+
+Sesler, görsel oluşturma ve video araçları Intel veya AMD bir bilgisayar gerektirir. Bu araçlar henüz Arm bilgisayarlarda kullanılamamaktadır.
 
 ## Sistem gereksinimleri (liste metni)
 

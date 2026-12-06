@@ -52,6 +52,18 @@ public class HardwareAndMediaSettingsTests
     }
 
     [Fact]
+    public async Task A_PC_without_video_tools_says_so_and_disables_the_media_card()
+    {
+        // An Arm PC: the host found no ffmpeg, so the encoder list is empty.
+        var hw = new HardwareView { Encoders = new MediaEncoderList { Data = [] } };
+        var (rig, vm) = await StartAsync(hw);
+        using var _ = rig;
+
+        Assert.True(vm.MediaMissing);
+        Assert.False(vm.MediaAvailable);
+    }
+
+    [Fact]
     public async Task Nvidia_card_without_cuda_shows_offer_infobar_and_downloads_after_notice()
     {
         var hw = new HardwareView

@@ -74,9 +74,11 @@ Los modelos se descargan desde las páginas de sus editores en Hugging Face. Cad
 
 Sin nombres de productos de terceros en las palabras clave (política de la tienda 10.1.3).
 
-## Novedades de esta versión (1.0)
+## Novedades de esta versión (1.0.8)
 
-Primera versión. Descarga un modelo de IA local con un clic y compártelo de forma privada con tus aplicaciones Portal, en tu propio PC.
+Las aplicaciones de este PC ahora pueden crear una voz nueva a partir de una breve grabación de alguien hablando, incluida la tuya, pero solo si esa persona ha dado su consentimiento. El sonido de los vídeos MP4 ahora se genera con el codificador de audio incluido en Windows; si un PC no lo tiene, se te pedirá que añadas el Windows Media Feature Pack.
+
+Las herramientas de voz, creación de imágenes y vídeo requieren un PC con Intel o AMD. Aún no están disponibles en PC con Arm.
 
 ## Requisitos del sistema (texto de la ficha)
 

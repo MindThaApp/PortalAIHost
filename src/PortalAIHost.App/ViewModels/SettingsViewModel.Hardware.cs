@@ -70,6 +70,9 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private bool _hasHardwareMessage;
 
     [ObservableProperty] private bool _mediaAvailable;
+
+    /// <summary>True when the host found no video tools on this PC (for example on an Arm PC): the card says so instead of showing dead controls.</summary>
+    [ObservableProperty] private bool _mediaMissing;
     [ObservableProperty] private int _mediaEncoderIndex;
     [ObservableProperty] private int _mediaCodecIndex;
     [ObservableProperty] private int _mediaPresetIndex = 1;
@@ -181,7 +184,8 @@ public sealed partial class SettingsViewModel
         MediaBitrateKbps = Math.Clamp(media.BitrateKbps, 500, EncodeValues.MaxKbps);
 
         HardwareAvailable = true;
-        MediaAvailable = true;
+        MediaMissing = view.Encoders.Data.Count == 0;
+        MediaAvailable = !MediaMissing;
         CheckingHardware = false;
         _hwTouched = false;
         _mediaTouched = false;

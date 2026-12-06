@@ -386,6 +386,10 @@
   <data name="Vm_Wn13Body" xml:space="preserve"><value>このキーでペアリングされたデバイスのみが、外出先からこの PC に接続できます。新しいキーはいつでも作成できます。</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>メモリの状況を一目で確認</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>[モデル] ページのバーに、読み込まれたモデルが使用しているメモリとグラフィックス メモリの量が、上限と比較して表示されます。</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>録音からの音声</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>このPC上のアプリで、短い会話の録音（あなたの声を含む）から新しい音声を作成できるようになりました。ただし、本人の同意がある場合に限られます。IntelおよびAMD搭載PCで利用可能で、Arm搭載PCではまだ利用できません。</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4動画の音声</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4動画の音声は、Windowsに付属するオーディオエンコーダーで作成されるようになりました。PCに含まれていない場合は、Windows Media Feature Packの追加が求められます。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>
@@ -1014,6 +1018,7 @@
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>このデバイスではビデオツールを利用できません。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

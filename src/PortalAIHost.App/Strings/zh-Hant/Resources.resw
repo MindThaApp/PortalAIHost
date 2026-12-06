@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>只有與您的金鑰配對的裝置，才能在外出時連到此電腦。您隨時可以建立新金鑰。</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>一眼看到您的記憶體</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>「模型」頁面上的長條會顯示已載入的模型使用多少記憶體和圖形記憶體，並與您的限制比較。</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>來自錄音的聲音</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>此電腦上的應用程式現在可以透過某人說話的短錄音 (包括您自己的聲音) 建立新聲音，但僅在獲得該人同意的情況下才能進行。適用於 Intel 與 AMD 電腦，尚不適用於 Arm 電腦。</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 影片中的聲音</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 影片中的聲音現在使用 Windows 隨附的音訊編碼器製作。如果電腦沒有該編碼器，系統會提示您新增 Windows Media Feature Pack。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>帶我看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>帶我看:{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>
@@ -1028,6 +1032,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>此裝置無法使用影片工具。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

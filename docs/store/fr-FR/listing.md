@@ -74,9 +74,11 @@ Les modèles sont téléchargés depuis les pages de leurs éditeurs sur Hugging
 
 Aucun nom de produit tiers dans les mots-clés (politique du Store 10.1.3).
 
-## Nouveautés de cette version (1.0)
+## Nouveautés de cette version (1.0.8)
 
-Première version. Téléchargez un modèle d'IA local en un clic et partagez-le en privé avec vos applications Portal, sur votre propre PC.
+Les applications sur ce PC peuvent désormais créer une nouvelle voix à partir d'un court enregistrement vocal, y compris le vôtre, mais uniquement avec l'accord de la personne concernée. Le son des vidéos MP4 est désormais produit avec l'encodeur audio fourni avec Windows ; si un PC ne le possède pas, vous serez invité à ajouter le Windows Media Feature Pack.
+
+Les outils vocaux, de création d'images et de vidéo nécessitent un PC Intel ou AMD. Ils ne sont pas encore disponibles sur les PC Arm.
 
 ## Configuration requise (texte de la fiche)
 

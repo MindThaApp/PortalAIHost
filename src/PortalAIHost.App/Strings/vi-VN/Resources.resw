@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Chỉ các thiết bị đã ghép với khóa của bạn mới truy cập được PC này khi ở ngoài nhà. Bạn có thể tạo khóa mới bất cứ lúc nào.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Xem bộ nhớ đang dùng trong nháy mắt</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Các thanh trên trang Mô hình cho thấy mô hình đã tải đang dùng bao nhiêu bộ nhớ và bộ nhớ đồ họa, so với giới hạn của bạn.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Giọng nói từ bản ghi</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Các ứng dụng trên PC này giờ đây có thể tạo giọng nói mới từ bản ghi âm ngắn của ai đó, bao gồm cả giọng của bạn, nhưng chỉ khi người đó đã đồng ý. Khả dụng trên PC dùng chip Intel và AMD, chưa hỗ trợ trên PC Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Âm thanh trong video MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Âm thanh trong video MP4 giờ đây được tạo bằng bộ mã hóa âm thanh đi kèm với Windows. Nếu PC chưa có, bạn sẽ được yêu cầu thêm Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Hiển thị cho tôi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Hiển thị cho tôi: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Đã hiểu</value></data>
@@ -1028,6 +1032,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Các công cụ video không khả dụng trên thiết bị này.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

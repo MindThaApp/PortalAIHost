@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>내 키로 페어링된 장치만 집 밖에서 이 PC에 연결할 수 있어요. 새 키는 언제든지 만들 수 있어요.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>메모리를 한눈에 확인</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>모델 페이지의 막대에서 로드된 모델이 사용하는 메모리와 그래픽 메모리를 설정한 한도와 비교해 볼 수 있어요.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>녹음으로 만든 음성</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>이제 이 PC의 앱이 음성 녹음(본인 포함)을 기반으로 새 음성을 생성할 수 있습니다. 단, 해당 사용자의 동의가 있는 경우에만 가능합니다. Intel 및 AMD PC에서 사용할 수 있으며, Arm PC에서는 아직 지원되지 않습니다.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 비디오의 오디오</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 비디오의 오디오는 이제 Windows에 기본 포함된 오디오 인코더로 생성됩니다. PC에 해당 인코더가 없는 경우 Windows Media Feature Pack을 추가하라는 메시지가 표시됩니다.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>보여 주기</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>보여 주기: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>확인</value></data>
@@ -1031,6 +1035,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>이 장치에서는 비디오 도구를 사용할 수 없습니다.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

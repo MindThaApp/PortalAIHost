@@ -74,9 +74,11 @@ Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. El
 
 Geen namen van andere producten als trefwoord (Store-beleid 10.1.3).
 
-## Wat is nieuw in deze versie (1.0)
+## Wat is nieuw in deze versie (1.0.8)
 
-Eerste versie. Download met één klik een lokaal AI-model en deel het privé met je Portal-apps, op je eigen pc.
+Apps op deze pc kunnen nu een nieuwe stem maken van een korte opname van iemand die spreekt, inclusief die van jezelf, maar alleen als die persoon daar toestemming voor heeft gegeven. Geluid in MP4-video's wordt nu gemaakt met de audio-encoder die bij Windows wordt geleverd; als een pc deze niet heeft, wordt u gevraagd het Windows Media Feature Pack toe te voegen.
+
+Stemmen, het maken van afbeeldingen en videotools vereisen een Intel- of AMD-pc. Ze zijn nog niet beschikbaar op Arm-pc's.
 
 ## Systeemvereisten (tekst van de vermelding)
 

@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Solo i dispositivi associati alla tua chiave possono raggiungere questo PC fuori casa. Puoi creare una nuova chiave in qualsiasi momento.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Controlla la memoria a colpo d'occhio</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Le barre nella pagina Modelli mostrano quanta memoria e memoria grafica usano i modelli caricati, rispetto ai tuoi limiti.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Una voce da una registrazione</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Le app su questo PC possono ora creare una nuova voce da una breve registrazione vocale, compresa la tua, ma solo con il consenso della persona interessata. Disponibile su PC Intel e AMD, non ancora su PC Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Audio nei video MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>L'audio nei video MP4 viene ora creato con il codificatore audio fornito con Windows. Se un PC ne è privo, ti verrà chiesto di aggiungere il Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrami</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrami: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Ho capito</value></data>
@@ -1028,6 +1032,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Gli strumenti video non sono disponibili su questo dispositivo.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

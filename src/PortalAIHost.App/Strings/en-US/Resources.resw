@@ -401,6 +401,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Only devices paired with your key can reach this PC away from home. Make a new key at any time.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>See your memory at a glance</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Bars on the Models page show how much memory and graphics memory the loaded models use, against your limits.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>A voice from a recording</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Apps on this PC can now make a new voice from a short recording of someone speaking, including your own, but only when that person has agreed. Available on Intel and AMD PCs, not yet on Arm PCs.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Sound in MP4 videos</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Sound in MP4 videos is now made with the audio encoder that comes with Windows. If a PC does not have it, you are asked to add the Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Show me</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Show me: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Got it</value></data>
@@ -1054,6 +1058,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Video tools are not available on this device.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

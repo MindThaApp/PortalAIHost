@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Seuls les appareils associés à votre clé peuvent joindre ce PC hors de chez vous. Créez une nouvelle clé à tout moment.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Votre mémoire en un coup d’œil</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Des barres dans la page Modèles montrent la mémoire et la mémoire graphique utilisées par les modèles chargés, par rapport à vos limites.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Une voix à partir d'un enregistrement</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Les applications sur ce PC peuvent désormais créer une nouvelle voix à partir d'un court enregistrement vocal, y compris le vôtre, mais uniquement si la personne a donné son accord. Disponible sur les PC Intel et AMD, pas encore sur les PC Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Son dans les vidéos MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Le son des vidéos MP4 est désormais produit avec l'encodeur audio inclus dans Windows. Si un PC n'en dispose pas, vous serez invité à ajouter le Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Me le montrer</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Me montrer : {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Compris</value></data>
@@ -1031,6 +1035,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Les outils vidéo ne sont pas disponibles sur cet appareil.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

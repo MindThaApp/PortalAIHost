@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Hanya perangkat yang dipasangkan dengan kunci Anda yang dapat mengakses PC ini dari luar rumah. Buat kunci baru kapan saja.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Lihat memori Anda sekilas</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Bilah di halaman Model menampilkan berapa banyak memori dan memori grafis yang dipakai model yang dimuat, dibandingkan batas Anda.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Suara dari rekaman</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Aplikasi di PC ini kini dapat membuat suara baru dari rekaman pendek seseorang yang berbicara, termasuk suara Anda sendiri, tetapi hanya jika orang tersebut telah menyetujuinya. Tersedia di PC Intel dan AMD, belum tersedia di PC Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Suara dalam video MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Suara dalam video MP4 kini dibuat dengan enkoder audio bawaan Windows. Jika PC tidak memilikinya, Anda akan diminta untuk menambahkan Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Tunjukkan: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Mengerti</value></data>
@@ -1031,6 +1035,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Alat video tidak tersedia di perangkat ini.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

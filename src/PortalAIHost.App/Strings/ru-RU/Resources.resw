@@ -400,6 +400,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Только устройства, связанные с вашим ключом, могут обращаться к этому ПК вне дома. Новый ключ можно создать в любое время.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Память видна с первого взгляда</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Полосы на странице «Модели» показывают, сколько памяти и памяти видеокарты используют загруженные модели относительно ваших лимитов.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Голос из записи</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Приложения на этом ПК теперь могут создавать новый голос на основе короткой аудиозаписи речи (включая ваш собственный), но только с согласия этого человека. Доступно на ПК с процессорами Intel и AMD, пока недоступно на ПК с Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Звук в видео MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Звук в видео MP4 теперь создается с помощью аудиокодировщика, входящего в состав Windows. Если на ПК он отсутствует, вам будет предложено установить Windows Media Feature Pack.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Показать: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Понятно</value></data>
@@ -1028,6 +1032,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Видеоинструменты недоступны на этом устройстве.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>
