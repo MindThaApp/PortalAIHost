@@ -1,6 +1,6 @@
 # MCP server for Portal AI Host
 
-`portal-ai-host-mcp` lets MCP clients (Claude Desktop, Cursor and others) use the models on this PC through Portal AI
+`portal-ai-host-mcp` lets MCP clients (desktop chat apps, Cursor and others) use the models on this PC through Portal AI
 Host. It speaks MCP over stdio (JSON-RPC 2.0, one message per line, protocol version `2025-06-18`, tools capability only)
 and is a client of the Host's local API on `127.0.0.1`.
 
@@ -12,7 +12,7 @@ and is a client of the Host's local API on `127.0.0.1`.
    uses the Host's control pipe.
 3. Add the server to the client's configuration.
 
-Claude Desktop (`claude_desktop_config.json`) and Cursor (`mcp.json`) use the same shape:
+Desktop chat apps (their MCP config file) and Cursor (`mcp.json`) use the same shape:
 
 ```json
 {
