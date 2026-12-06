@@ -249,6 +249,29 @@ try {
         }
         elseif ($a -eq 'x64') { Write-Warning 'engine\upscale\portal-upscale.exe is missing: this package has no upscaling (run scripts\build-upscale.ps1).' }
 
+        # The vision helper (built by scripts\build-vision.ps1) and its models (scripts\fetch-vision.ps1) are x64 only;
+        # without them face analysis reports itself off. A Store package takes only the models whose licence is cleared
+        # in engine\vision.lock.json, and check-vision-licences.ps1 fails the build if any other model is staged.
+        $visionSrc = Join-Path $repo 'engine\vision'
+        if ($a -eq 'x64' -and (Test-Path (Join-Path $visionSrc 'portal-vision.exe'))) {
+            $visionDest = Join-Path $layout 'engine\vision'
+            New-Item -ItemType Directory -Force $visionDest | Out-Null
+            Copy-Item (Join-Path $visionSrc '*') $visionDest -Recurse -Force
+            Remove-Item (Join-Path $visionDest '.engine-fetch') -Force -ErrorAction SilentlyContinue
+            $vmSrc = Join-Path $repo 'engine\vision-models'
+            if (Test-Path $vmSrc) {
+                $vmDest = Join-Path $layout 'engine\vision-models'
+                New-Item -ItemType Directory -Force $vmDest | Out-Null
+                $allowed = if ($Store) { @(& (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -ListAllowed) } else { $null }
+                foreach ($f in Get-ChildItem -LiteralPath $vmSrc -File | Where-Object { $_.Extension -in '.onnx', '.json' }) {
+                    if ($null -ne $allowed -and $allowed -notcontains $f.Name) { Write-Host "Vision model left out of the Store package (licence not cleared): $($f.Name)"; continue }
+                    Copy-Item -LiteralPath $f.FullName $vmDest
+                }
+            }
+            if ($Store) { & (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -Layout $layout }
+        }
+        elseif ($a -eq 'x64') { Write-Warning 'engine\vision\portal-vision.exe is missing: this package has no face analysis (run scripts\build-vision.ps1).' }
+
         # engine\ffmpeg\ (fetched by scripts\fetch-ffmpeg.ps1; x64 only): MP4 conversion, last-frame pictures, joins, MP3 samples.
         # Without it those features report themselves off.
         $ffDir = Join-Path $repo 'engine\ffmpeg'

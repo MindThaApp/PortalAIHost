@@ -9,6 +9,7 @@ using Portal.AiHost.Core.Store;
 using Portal.AiHost.Core.Voice;
 using Portal.AiHost.Platform.Windows.Power;
 using Portal.AiHost.Engine;
+using Portal.AiHost.Engine.Vision;
 using Portal.AiHost.Platform.Windows.Hardware;
 using Portal.AiHost.Platform.Windows.Identity;
 using Portal.AiHost.Platform.Windows.Pipes;
@@ -58,6 +59,12 @@ internal static class Program
                 () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
         };
         var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
+        var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
+        {
+            ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
+        });
+        var vision = CreateVision(ffmpeg);
         try
         {
             shell = await HostShell.StartAsync(new HostShellOptions
@@ -80,12 +87,7 @@ internal static class Program
                 EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),
                 HostVersion = typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
-                // engine\ffmpeg\ffmpeg.exe beside the host, present only when scripts\fetch-ffmpeg.ps1 put it in the package.
-                MediaTools = new FfmpegRunner(new FfmpegRunnerOptions
-                {
-                    ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
-                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
-                }),
+                MediaTools = ffmpeg,
                 // engine\sdcpp\<flavour>\sd-cli.exe beside the host, present only when scripts\fetch-sdcpp.ps1 put it in the package.
                 GenerationEngine = new SdCppEngine(new SdCppEngineOptions
                 {
@@ -98,10 +100,14 @@ internal static class Program
                 Upscaler = new UpscaleHelperRunner(
                     Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
                     smartAppControl: SmartAppControl),
+                FaceAnalyser = vision.Faces,
+                VisionEmbedder = vision.Embedder,
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
+            vision.Faces.Dispose();
+            vision.Embedder.Dispose();
             await DisposeAllAsync(supervisors.Values).ConfigureAwait(false);
             await Console.Error.WriteLineAsync("Portal AI Host could not start: " + ex.GetType().Name).ConfigureAwait(false);
             return StartFailedExitCode;
@@ -212,6 +218,40 @@ internal static class Program
     private static readonly Lazy<HttpClient> Http = new(() => new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
     private static readonly ISmartAppControlProbe SmartAppControl = new WindowsSmartAppControlProbe();
 
+    /// <summary>
+    /// Face analysis and picture-and-text embedding share one helper: engine\vision\portal-vision.exe (built by
+    /// scripts\build-vision.ps1, x64 only) runs the models in engine\vision-models (fetched by scripts\fetch-vision.ps1); the
+    /// owner's own models may sit in PORTAL_CUSTOM_MODELS. Without the helper, ffmpeg or the models the routes answer
+    /// engine_missing or model_not_installed.
+    /// </summary>
+    private static (FaceAnalyser Faces, VisionEmbedder Embedder) CreateVision(FfmpegRunner ffmpeg)
+    {
+        var exe = Path.Combine(AppContext.BaseDirectory, "engine", "vision", "portal-vision.exe");
+        var helper = new VisionHelper(exe, device: "dml", smartAppControl: SmartAppControl);
+        var models = new VisionModelRegistry(Path.Combine(AppContext.BaseDirectory, "engine", "vision-models"),
+            VisionModelRegistry.CustomFolderFromEnvironment(Environment.GetEnvironmentVariable),
+            line => Trace.WriteLine("Portal AI Host: " + line));
+        var decoder = new FfmpegPictureDecoder(ffmpeg);
+        var faces = new FaceAnalyser(new FaceAnalyserOptions
+        {
+            Models = models,
+            Decoder = decoder,
+            Runner = helper,
+            RunnerPresent = () => File.Exists(exe),
+            StopRunner = helper.Stop,
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
+        });
+        var embedder = new VisionEmbedder(new VisionEmbedderOptions
+        {
+            Models = models,
+            Decoder = decoder,
+            Runner = helper,
+            RunnerPresent = () => File.Exists(exe),
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
+        });
+        return (faces, embedder);
+    }
+
     /// <summary>The voice feature: library and speech jobs under the data root, a supervised voice helper, and ffmpeg for MP3 samples. The helper and models are fetched separately; without them the capability reports false.</summary>
     /// <summary>The pinned engine downloads that ship beside the host; an empty list when there is none or it is unreadable.</summary>
     private static IReadOnlyList<Portal.AiHost.Engine.Flavours.FlavourEntry> LoadEngineManifest()
@@ -230,7 +270,7 @@ internal static class Program
     private static VoiceService CreateVoice(string dataRoot, HardwareProfile? hardware)
     {
         var engineDir = Path.Combine(AppContext.BaseDirectory, "engine");
-        // Models shipped in the package (engineoice\models) win; otherwise the host's own voice-models folder.
+        // Models shipped in the package (engine\voice\models) win; otherwise the host's own voice-models folder.
         var packagedModels = Path.Combine(engineDir, "voice", "models");
         var options = new VoiceEngineOptions
         {

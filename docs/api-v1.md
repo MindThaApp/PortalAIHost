@@ -214,6 +214,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 404 | `model_not_installed` | `not_found_error` | no | Image and video jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image` or `video`. |
 | 409 | `tier_unavailable` | `conflict_error` | no | Video upscales: the tier needs hardware or an add-on this PC does not have. |
 | 409 | `not_paused` | `conflict_error` | no | Video upscales: `resume` was asked for a job that is not paused. |
+| 400 | `decode_failed` | `invalid_request_error` | no | Faces and embeddings: the upload has a supported type but its picture cannot be decoded (damaged or cut off). Skip the file. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -863,6 +864,54 @@ relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the
 - Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A refused or cancelled upload leaves no file.
 - An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (a join that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
 - A join takes an upload id in `clips` like a job id: `{ "clips": ["upl_...", "gen_..."] }`. Only video uploads are clips; a picture is `404 not_found` there.
+
+### Faces (apps on this PC only)
+
+Finds the faces of a picture upload and describes each with an embedding for matching. Everything runs on this PC
+(the vision helper `portal-vision.exe` with ONNX Runtime, DirectML or CPU; ffmpeg decodes the picture). Faces are
+biometric data: the host never logs boxes, embeddings or paths, never stores them and never sends them anywhere. Over
+the LAN or the relay both routes answer `404 feature_disabled`. Capabilities list `faces.analyse` while the helper,
+ffmpeg (x64 only) and both face models are installed.
+
+| Route | What it does |
+|---|---|
+| `GET /host/vision/models` | The vision models on this PC, as a JSON array: `[{ "id", "version", "task", "dim"?, "licence_class", "source", "languages"? }]`. `task` is `face_detect` (finds faces), `face` (embeds an aligned face), `embed` (embeds pictures and texts into one space, below) or, later, `caption`, `ocr`. `licence_class` is `commercial_ok` or `non_commercial`. `source` is `catalogue` (pinned by the host) or `custom` (the owner's own folder, below). |
+| `POST /host/faces/analyse` | `{ "upload_id": "upl_...", "model"?: "<face model id>" }`. `200` with `{ "model": { "id", "version", "dim" }, "faces": [ { "box": [x, y, w, h], "score", "landmarks": [[x, y] x 5], "quality", "embedding" } ], "width", "height" }`. |
+
+- The upload must be one of this app's picture uploads (PNG, JPEG or WebP). Another app's id, an unknown or expired id is `404 not_found`; a video upload is `400 unsupported_media`; a malformed id is `400 invalid_request`.
+- `width` and `height` are the picture's size with its EXIF orientation applied; `box` and `landmarks` are pixels of that upright picture. Landmarks are right eye, left eye, nose tip, right and left mouth corner (the subject's right is on the picture's left). `score` is the detector's (faces under 0.7 are left out; at most 64 faces, best first).
+- `embedding` is base64 of `dim` little-endian float32 values, L2-normalised: the cosine similarity of two faces is their dot product. For SFace (`sface-2021dec`, `dim` 128) OpenCV suggests 0.363 as the same-person threshold.
+- `quality` (0-1) is a weighted geometric mean: detector score `((score - 0.6) / 0.4)^0.2` x face size `((shorter side in pixels - 24) / 72)^0.3` x sharpness `(v / (v + 100))^0.25` (v: variance of the Laplacian of the aligned 112 x 112 grey face) x frontal `(1 - max(yaw, pitch))^0.25` (yaw: nose offset from the eye midpoint over half the eye distance; pitch: how far the nose depth below the eye line, over the mouth depth, is from 0.49, over 0.35), each part clamped to 0-1. Below about 0.3 a face is usually too small, blurred or turned to match reliably.
+- The picture is decoded at most 1280 pixels on its longer side for alignment and fitted into the detector's 640 x 640 input, so a face smaller than about 2% of the picture's longer side may be missed.
+- One analysis runs at a time and two more may wait; the next is `429 queue_full` with `retry_after_ms` (and `Retry-After`). Send one request at a time per app and retry after the given time.
+- Errors: `400 decode_failed` (damaged picture: skip it), `413 request_too_large` (a file over 256 MiB or a picture over 150 megapixels), `404 model_not_installed` (no face model, or the named `model` is not installed; `param` is `model`), `400 unsupported_parameter` (a custom model that does not take a 112 x 112 face), `503 engine_missing` (no helper or no ffmpeg on this PC, for example on Arm64), `500 engine_error` (retry once).
+- Custom models: the PC's owner may set the environment variable `PORTAL_CUSTOM_MODELS` to a folder. Each subfolder holds a `model.json` (`{ "id", "version", "task": "face" | "embed", "dim", "licence_class", "file"?, "languages"? }`, no other keys) and one `.onnx` file inside that subfolder. Entries that do not pass the checks are skipped. A custom `face` model takes the same aligned 112 x 112 RGB face (NCHW float 0-255) as SFace and is used with `"model": "<its id>"`. Custom models are never copied, shipped or listed in the catalogue.
+
+### Embeddings of pictures and texts (apps on this PC only)
+
+`POST /host/vision/embed` turns pictures and texts into vectors of one shared space, for search by meaning ("dog on a
+beach" finds the pictures) and for finding similar pictures. Everything runs on this PC (the vision helper with ONNX
+Runtime, DirectML or CPU; ffmpeg decodes the pictures); texts and pictures are never logged, stored or sent anywhere.
+The input is only the caller's own picture uploads (`upl_...`), never a path. Over the LAN or the relay the route answers
+`404 feature_disabled`. Capabilities list `vision.embed` while the helper, ffmpeg (x64 only) and the embedding model are
+installed.
+
+```
+POST /host/vision/embed
+{ "model"?: "<embedding model id>", "items": [ { "upload_id": "upl_..." } | { "text": "a dog on a beach" }, ... ] }
+
+200 { "model": { "id": "siglip2-base-p16-224", "version": "1", "dim": 768 },
+      "vectors": [ { "index": 0, "embedding": "<base64>" }, ... ] }
+```
+
+- `items` holds 1 to 32 entries, each with exactly one of `upload_id` and `text` (a text is 1 to 2000 characters; the model reads its first 63 tokens). More than 32 items, an item with both or neither, or an empty or malformed one is `400 invalid_request` (`param` names the item, for example `items[3]`). `vectors` has one entry per item, in order; `index` is the item's position.
+- `embedding` is base64 of `dim` little-endian float32 values, L2-normalised, as for faces: the cosine similarity of two vectors is their dot product. A picture vector and a text vector of one model share one space: rank pictures by the dot product with the vector of the search text. Never compare vectors of different `model` ids or `version`s: store the model id and version beside each vector and embed again when they change. Raw similarities are small (about 0.05 to 0.15 for a picture and a matching text, higher between texts): rank by them, do not apply a fixed threshold.
+- The built-in model is SigLIP 2 base (patch 16, 224 px; `siglip2-base-p16-224`, version `1`, `dim` 768, Apache-2.0, `licence_class` `commercial_ok`; about 690 MB on disk). It was trained on multilingual data, with the most on English: texts in other languages work, with less accuracy. Texts are lower-cased and trimmed by the host before they are read, as the model was trained.
+- A picture is squashed whole (no crop) to 224 x 224. It is decoded at most 1024 pixels on its longer side (the EXIF orientation is applied), then resized with the bilinear filter of the Pillow library and normalised as the model's reference code does. A stored picture of any shape works; a very thin one loses detail.
+- The upload must be one of this app's picture uploads (PNG, JPEG or WebP). Another app's id, an unknown or expired id is `404 not_found`; a video upload is `400 unsupported_media`; a malformed id is `400 invalid_request` (these are checked for every item before any work starts, and `param` is `items[i].upload_id`).
+- A damaged picture fails the whole request with `400 decode_failed` and `param` `items[i].upload_id` (a file over 256 MiB or a picture over 150 megapixels: `413 request_too_large`, same `param`): drop that item and send the rest again. Other errors: `404 model_not_installed` (no embedding model, or the named `model` is not installed; `param` is `model`), `400 unsupported_parameter` (a custom `embed` model, which this host cannot run), `503 engine_missing` (no helper, or pictures without ffmpeg; for example on Arm64), `500 engine_error` (retry once).
+- One request runs at a time (faces and embeddings share the line) and two more may wait; the next is `429 queue_full` with `retry_after_ms` (and `Retry-After`). Send one request at a time per app. Speed (measured on a 12-core PC with a mid-range graphics card): the picture tower alone takes about 25 ms per picture on DirectML and about 220 ms on the CPU; with decoding (ffmpeg, three pictures at a time, below-normal priority) a batch of 32 pictures of 2 megapixels takes about 3 to 7 seconds on the CPU and 2 to 7 seconds on DirectML, depending on how busy the PC is. A text takes about 15 ms. The first call after a few idle minutes also loads the models (2 to 5 seconds). The models are freed after 3 idle minutes.
+- The picture tower runs in float32. The text tower is the 8-bit export (a third of the disk space, used only for short queries): a text vector differs from the full-precision one by a cosine similarity of 0.95 to 0.99, which changes the order of search results very little (rank correlation 0.97 against the full-precision pair on test pictures). Vectors can differ in the last digits between a batch of one and a batch of eight, and between DirectML and the CPU (cosine above 0.999): compare by similarity, never by equality.
 
 ### Image upscales
 

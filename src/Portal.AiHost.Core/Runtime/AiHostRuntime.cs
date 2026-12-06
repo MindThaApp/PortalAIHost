@@ -524,6 +524,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. generation is { Upscale.Image: true } ? [EndpointNames.ImageUpscales] : Array.Empty<string>(),
                 .. generation is { Upscale.Video: true } ? [EndpointNames.VideoUpscales] : Array.Empty<string>(),
                 .. UploadMaxBytes > 0 ? [EndpointNames.Uploads] : Array.Empty<string>(),
+                .. FacesAvailable?.Invoke() == true ? [EndpointNames.FacesAnalyse] : Array.Empty<string>(),
+                .. EmbedAvailable?.Invoke() == true ? [EndpointNames.VisionEmbed] : Array.Empty<string>(),
                 .. _o.Voice is null ? Array.Empty<string>() : new[] { EndpointNames.Voices, EndpointNames.Speech },
             ],
             Voice = _o.Voice?.Capabilities(),
