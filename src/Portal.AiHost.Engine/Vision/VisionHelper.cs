@@ -8,9 +8,18 @@ using Portal.AiHost.Core.Abstractions;
 
 namespace Portal.AiHost.Engine.Vision;
 
-/// <summary>One named float32 tensor in row-major order.</summary>
-public sealed record VisionTensor(string Name, int[] Shape, float[] Data)
+/// <summary>
+/// One named tensor in row-major order. A float32 tensor holds its values in <see cref="Data"/>; an int64 tensor (token
+/// ids) holds them in <see cref="Int64"/> and leaves <see cref="Data"/> empty.
+/// </summary>
+public sealed record VisionTensor(string Name, int[] Shape, float[] Data, long[]? Int64 = null)
 {
+    /// <summary>Number of values the tensor holds.</summary>
+    public int Length => Int64?.Length ?? Data.Length;
+
+    /// <summary>An int64 tensor of token ids.</summary>
+    public static VisionTensor OfInt64(string name, int[] shape, long[] ids) => new(name, shape, [], ids);
+
     public static int Count(IReadOnlyList<int> shape)
     {
         var n = 1;
@@ -23,8 +32,8 @@ public sealed record VisionTensor(string Name, int[] Shape, float[] Data)
     }
 }
 
-/// <summary>Name and shape of a model input or output; -1 marks an open dimension.</summary>
-public sealed record VisionTensorMeta(string Name, int[] Shape);
+/// <summary>Name, shape and element type ("float32" or "int64") of a model input or output; -1 marks an open dimension.</summary>
+public sealed record VisionTensorMeta(string Name, int[] Shape, string Dtype = "float32");
 
 /// <summary>What a model slot holds after a load.</summary>
 public sealed record VisionModelIo(string Device, string? Fallback, IReadOnlyList<VisionTensorMeta> Inputs, IReadOnlyList<VisionTensorMeta> Outputs);
@@ -35,6 +44,9 @@ public interface ITensorRunner
     Task<VisionModelIo> LoadAsync(string slot, string modelPath, CancellationToken ct);
 
     Task<IReadOnlyList<VisionTensor>> RunAsync(string slot, IReadOnlyList<VisionTensor> inputs, CancellationToken ct);
+
+    /// <summary>Frees the model of a slot (it is not loaded again after a helper restart). The default does nothing.</summary>
+    Task UnloadAsync(string slot, CancellationToken ct) => Task.CompletedTask;
 }
 
 /// <summary>A started helper: its pipes and what ends it.</summary>
@@ -53,6 +65,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
     private readonly int _threads;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly Dictionary<string, string> _loaded = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _live = new(StringComparer.Ordinal); // Slots the running process holds now.
     private VisionHelperConnection? _conn;
     private int _nextId;
     private int _disposed;
@@ -82,6 +95,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             await EnsureStartedAsync(ct).ConfigureAwait(false);
             var io = await LoadCoreAsync(slot, modelPath, ct).ConfigureAwait(false);
             _loaded[slot] = modelPath;
+            _live.Add(slot);
             return io;
         }
         finally
@@ -97,15 +111,28 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
         try
         {
             await EnsureStartedAsync(ct).ConfigureAwait(false);
+            if (!_live.Contains(slot) && _loaded.TryGetValue(slot, out var path))
+            {
+                // The helper restarted since this slot was loaded: load just this one again (the others when they are used).
+                await LoadCoreAsync(slot, path, ct).ConfigureAwait(false);
+                _live.Add(slot);
+            }
+
             var list = new JsonArray();
             foreach (var t in inputs)
             {
-                if (t.Data.Length != VisionTensor.Count(t.Shape))
+                if (t.Length != VisionTensor.Count(t.Shape))
                 {
                     throw new ArgumentException("A tensor's data does not match its shape.", nameof(inputs));
                 }
 
-                list.Add((JsonNode)new JsonObject { ["name"] = t.Name, ["shape"] = ShapeArray(t.Shape), ["bytes"] = (long)t.Data.Length * 4 });
+                var spec = new JsonObject { ["name"] = t.Name, ["shape"] = ShapeArray(t.Shape), ["bytes"] = (long)t.Length * (t.Int64 is null ? 4 : 8) };
+                if (t.Int64 is not null)
+                {
+                    spec["dtype"] = "int64";
+                }
+
+                list.Add((JsonNode)spec);
             }
 
             var req = new JsonObject { ["op"] = "run", ["slot"] = slot, ["inputs"] = list };
@@ -129,6 +156,38 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             }
 
             return outputs;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    /// <summary>
+    /// Frees one slot. The slot is forgotten, so a restart of the helper does not load it again. When no slot is left the
+    /// helper process ends too, so an idle host holds no memory for it.
+    /// </summary>
+    public async Task UnloadAsync(string slot, CancellationToken ct)
+    {
+        await _gate.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            if (!_loaded.Remove(slot))
+            {
+                return;
+            }
+
+            var wasLive = _live.Remove(slot);
+            if (_loaded.Count == 0)
+            {
+                Kill();
+                return;
+            }
+
+            if (wasLive && _conn is { } c && c.Alive())
+            {
+                await RequestAsync(new JsonObject { ["op"] = "unload", ["slot"] = slot }, null, ct).ConfigureAwait(false);
+            }
         }
         finally
         {
@@ -186,6 +245,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
         }
 
         Kill();
+        _live.Clear();
         _conn = await _connect(ct).ConfigureAwait(false);
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
         limit.CancelAfter(TimeSpan.FromSeconds(30));
@@ -204,11 +264,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             throw e as EngineException ?? new EngineException(ErrorCodes.EngineError, "The vision helper did not say it was ready.");
         }
 
-        // Models loaded before a restart are loaded again, so a crash is invisible to the caller.
-        foreach (var (slot, path) in _loaded.ToList())
-        {
-            await LoadCoreAsync(slot, path, ct).ConfigureAwait(false);
-        }
+        // Models loaded before a restart are loaded again when their slot is next used (RunAsync), so a crash is invisible to the caller.
     }
 
     private async Task<VisionModelIo> LoadCoreAsync(string slot, string modelPath, CancellationToken ct)
@@ -224,7 +280,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
     }
 
     private static List<VisionTensorMeta> Metas(JsonNode? node) =>
-        [.. (node?.AsArray() ?? []).Select(n => new VisionTensorMeta((string)n!["name"]!, n["shape"]!.AsArray().Select(d => (int)d!).ToArray()))];
+        [.. (node?.AsArray() ?? []).Select(n => new VisionTensorMeta((string)n!["name"]!, n["shape"]!.AsArray().Select(d => (int)d!).ToArray(), (string?)n["dtype"] ?? "float32"))];
 
     private static JsonArray ShapeArray(int[] shape)
     {
@@ -250,7 +306,8 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             {
                 foreach (var t in payload)
                 {
-                    await conn.Input.WriteAsync(MemoryMarshal.AsBytes(t.Data.AsSpan()).ToArray(), ct).ConfigureAwait(false);
+                    var bytes = t.Int64 is { } ids ? MemoryMarshal.AsBytes(ids.AsSpan()).ToArray() : MemoryMarshal.AsBytes(t.Data.AsSpan()).ToArray();
+                    await conn.Input.WriteAsync(bytes, ct).ConfigureAwait(false);
                 }
             }
 

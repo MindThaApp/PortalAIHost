@@ -113,6 +113,9 @@ public sealed class HostShellOptions
     /// <summary>Local face analysis (portal-vision.exe with the face models); null leaves the face route answering engine_missing.</summary>
     public IFaceAnalyser? FaceAnalyser { get; init; }
 
+    /// <summary>Picture and text embedding (POST /host/vision/embed). Null: the route answers engine_missing.</summary>
+    public IVisionEmbedder? VisionEmbedder { get; init; }
+
     /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
     public string? UpscaleModelFolder { get; init; }
 
@@ -673,6 +676,7 @@ public sealed class HostShell : IAsyncDisposable
         {
             _uploads?.Dispose();
             (_o.FaceAnalyser as IDisposable)?.Dispose();
+            (_o.VisionEmbedder as IDisposable)?.Dispose();
             return Task.CompletedTask;
         }).ConfigureAwait(false);
         await GuardAsync(() => Runtime?.StopAsync(grace) ?? Task.CompletedTask).ConfigureAwait(false);
@@ -1160,10 +1164,12 @@ public sealed class HostShell : IAsyncDisposable
         var vision = new Portal.AiHost.Core.Vision.VisionService(new Portal.AiHost.Core.Vision.VisionServiceOptions
         {
             Faces = _o.FaceAnalyser,
+            Embedder = _o.VisionEmbedder,
             Uploads = uploads,
         });
         vision.MapRoutes(Runtime.Pipeline);
         Runtime.FacesAvailable = () => vision.FacesAvailable;
+        Runtime.EmbedAvailable = () => vision.EmbedAvailable;
 
         var upscaleModelFolder = _o.UpscaleModelFolder
             ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));

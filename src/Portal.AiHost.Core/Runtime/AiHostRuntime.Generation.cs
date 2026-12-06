@@ -25,6 +25,9 @@ public sealed partial class AiHostRuntime
     /// <summary>True while face analysis can run (POST /host/faces/analyse is then listed in capabilities). Null: not wired.</summary>
     public Func<bool>? FacesAvailable { get; set; }
 
+    /// <summary>True while picture and text embedding can run (POST /host/vision/embed is then listed in capabilities). Null: not wired.</summary>
+    public Func<bool>? EmbedAvailable { get; set; }
+
     /// <summary>True once the host started quitting.</summary>
     public bool IsStopping => _stopping;
 

@@ -263,7 +263,7 @@ try {
                 $vmDest = Join-Path $layout 'engine\vision-models'
                 New-Item -ItemType Directory -Force $vmDest | Out-Null
                 $allowed = if ($Store) { @(& (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -ListAllowed) } else { $null }
-                foreach ($f in Get-ChildItem -LiteralPath $vmSrc -File -Filter '*.onnx') {
+                foreach ($f in Get-ChildItem -LiteralPath $vmSrc -File | Where-Object { $_.Extension -in '.onnx', '.json' }) {
                     if ($null -ne $allowed -and $allowed -notcontains $f.Name) { Write-Host "Vision model left out of the Store package (licence not cleared): $($f.Name)"; continue }
                     Copy-Item -LiteralPath $f.FullName $vmDest
                 }

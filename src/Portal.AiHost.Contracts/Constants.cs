@@ -287,6 +287,9 @@ public static class EndpointNames
 
     /// <summary>Listed while the vision helper, ffmpeg and both face models are installed (POST /host/faces/analyse, GET /host/vision/models).</summary>
     public const string FacesAnalyse = "faces.analyse";
+
+    /// <summary>Listed while the vision helper, ffmpeg and the embedding model are installed (POST /host/vision/embed).</summary>
+    public const string VisionEmbed = "vision.embed";
 }
 
 /// <summary>Route paths.</summary>
@@ -334,6 +337,9 @@ public static class Routes
     // Vision (api-v1.md, "Faces"): GET the installed vision models; POST an upload id to find and describe its faces. Local apps only.
     public const string VisionModels = "/host/vision/models";
     public const string FacesAnalyse = "/host/faces/analyse";
+
+    /// <summary>POST: embeds up to 32 picture uploads and texts into one shared vector space (local apps only).</summary>
+    public const string VisionEmbed = "/host/vision/embed";
 
     /// <summary>The job collection route of a generation kind (image or video), or null for any other kind.</summary>
     public static string? JobsFor(string kind) => kind switch

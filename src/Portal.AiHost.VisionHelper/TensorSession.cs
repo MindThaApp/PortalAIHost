@@ -3,8 +3,11 @@ using Microsoft.ML.OnnxRuntime.Tensors;
 
 namespace Portal.AiHost.VisionHelper;
 
-/// <summary>One named float32 tensor: its shape and its values in row-major order.</summary>
-internal sealed record TensorData(string Name, long[] Shape, float[] Data)
+/// <summary>
+/// One named tensor: its shape and its values in row-major order. Float32 tensors use <see cref="Data"/>; an int64 tensor
+/// (token ids) uses <see cref="Int64"/> and leaves <see cref="Data"/> empty.
+/// </summary>
+internal sealed record TensorData(string Name, long[] Shape, float[] Data, long[]? Int64 = null)
 {
     public static long Count(long[] shape)
     {
@@ -23,8 +26,8 @@ internal sealed record TensorData(string Name, long[] Shape, float[] Data)
     }
 }
 
-/// <summary>Name and shape of a model input or output; -1 marks a dimension the model leaves open.</summary>
-internal sealed record TensorMeta(string Name, long[] Shape);
+/// <summary>Name, shape and element type ("float32" or "int64") of a model input or output; -1 marks a dimension the model leaves open.</summary>
+internal sealed record TensorMeta(string Name, long[] Shape, string Dtype = "float32");
 
 /// <summary>A loaded model that maps named float32 inputs to its float32 outputs.</summary>
 internal interface ITensorSession : IDisposable
@@ -83,6 +86,10 @@ internal sealed class OnnxTensorSession : ITensorSession
         Fallback = fallback;
         Inputs = [.. session.InputMetadata.Select(m => Meta(m.Key, m.Value))];
         Outputs = [.. session.OutputMetadata.Select(m => Meta(m.Key, m.Value))];
+        if (Outputs.Any(o => o.Dtype != "float32"))
+        {
+            throw new InvalidDataException("Only models with float32 outputs are supported.");
+        }
     }
 
     public string Device { get; }
@@ -92,12 +99,13 @@ internal sealed class OnnxTensorSession : ITensorSession
 
     private static TensorMeta Meta(string name, NodeMetadata m)
     {
-        if (m.ElementDataType != TensorElementType.Float)
+        var dtype = m.ElementDataType switch
         {
-            throw new InvalidDataException("Only models with float32 inputs and outputs are supported.");
-        }
-
-        return new TensorMeta(name, [.. m.Dimensions.Select(d => (long)d)]);
+            TensorElementType.Float => "float32",
+            TensorElementType.Int64 => "int64",
+            _ => throw new InvalidDataException("Only models with float32 or int64 inputs and float32 outputs are supported."),
+        };
+        return new TensorMeta(name, [.. m.Dimensions.Select(d => (long)d)], dtype);
     }
 
     public static OnnxTensorSession Open(string modelPath, DeviceChoice device, int threads)
@@ -151,7 +159,9 @@ internal sealed class OnnxTensorSession : ITensorSession
         {
             foreach (var t in inputs)
             {
-                values.Add(OrtValue.CreateTensorValueFromMemory(t.Data, t.Shape));
+                values.Add(t.Int64 is { } ids
+                    ? OrtValue.CreateTensorValueFromMemory(ids, t.Shape)
+                    : OrtValue.CreateTensorValueFromMemory(t.Data, t.Shape));
             }
 
             var outNames = Outputs.Select(o => o.Name).ToArray();
@@ -161,6 +171,11 @@ internal sealed class OnnxTensorSession : ITensorSession
             var i = 0;
             foreach (var r in results)
             {
+                if (r.GetTensorTypeAndShape().ElementDataType != TensorElementType.Float)
+                {
+                    throw new InvalidDataException("The model gave an output that is not float32.");
+                }
+
                 var shape = r.GetTensorTypeAndShape().Shape;
                 list.Add(new TensorData(outNames[i++], shape, r.GetTensorDataAsSpan<float>().ToArray()));
             }

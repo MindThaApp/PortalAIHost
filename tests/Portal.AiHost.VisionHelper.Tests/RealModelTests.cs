@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Portal.AiHost.Contracts;
 using Portal.AiHost.Engine;
 using Portal.AiHost.Engine.Vision;
 using HelperClient = Portal.AiHost.Engine.Vision.VisionHelper;
@@ -16,7 +17,7 @@ public sealed class RealModelTests : IAsyncLifetime
     private readonly string _work = Path.Combine(Path.GetTempPath(), "portal-vision-real-" + Guid.NewGuid().ToString("N"));
     private HelperClient? _helper;
 
-    private static bool ModelsPresent => VisionModelRegistry.BuiltIn.All(b => File.Exists(Path.Combine(Vis, b.File)));
+    private static bool ModelsPresent => VisionModelRegistry.BuiltIn.Where(b => b.Task != VisionTasks.Embed).All(b => File.Exists(Path.Combine(Vis, b.File)));
 
     public ValueTask InitializeAsync()
     {

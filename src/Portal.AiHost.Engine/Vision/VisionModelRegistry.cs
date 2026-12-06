@@ -19,6 +19,12 @@ public sealed record VisionModel(
 {
     public IReadOnlyList<string>? Languages { get; init; }
 
+    /// <summary>The other files of a model that is more than one file (the text tower and the tokenizer of an embedding model), each pinned.</summary>
+    public IReadOnlyList<VisionModelPart> Parts { get; init; } = [];
+
+    /// <summary>The path of the part with this role, or null.</summary>
+    public string? PartPath(string role) => Parts.FirstOrDefault(p => p.Role == role)?.Path;
+
     public VisionModelInfo ToInfo() => new()
     {
         Languages = Languages is null ? null : [.. Languages],
@@ -31,8 +37,20 @@ public sealed record VisionModel(
     };
 }
 
-/// <summary>A built-in model file as pinned in engine/vision.lock.json (the lock file and this list are checked against each other by a test).</summary>
-public sealed record BuiltInVisionModel(string Id, string Version, string Task, int? Dim, string File, string Sha256, long Size, string LicenceClass);
+/// <summary>One more file of a model: its role, where it is now, and its pin.</summary>
+public sealed record VisionModelPart(string Role, string Path, string Sha256, long Size);
+
+/// <summary>One more file of a built-in model, as pinned in the lock file.</summary>
+public sealed record BuiltInVisionPart(string Role, string File, string Sha256, long Size);
+
+/// <summary>
+/// A built-in model as pinned in engine/vision.lock.json (the lock file and this list are checked against each other by a
+/// test). <see cref="File"/> is its main file; <see cref="Parts"/> are the other files it needs, all of which must be there.
+/// </summary>
+public sealed record BuiltInVisionModel(string Id, string Version, string Task, int? Dim, string File, string Sha256, long Size, string LicenceClass)
+{
+    public IReadOnlyList<BuiltInVisionPart> Parts { get; init; } = [];
+}
 
 /// <summary>
 /// The vision models of this PC. Built-in models are files in the host's own vision-models folder (fetched by
@@ -49,6 +67,12 @@ public sealed partial class VisionModelRegistry
     public const string DetectorId = "yunet-2023mar";
     public const string DefaultFaceId = "sface-2021dec";
 
+    /// <summary>The built-in picture-and-text embedding model (SigLIP 2 base, patch 16, 224 px): main file is the picture tower.</summary>
+    public const string DefaultEmbedId = "siglip2-base-p16-224";
+
+    public const string TextTowerRole = "text";
+    public const string TokenizerRole = "tokenizer";
+
     /// <summary>
     /// SFace is listed as non_commercial until the owner clears its training-data chain (MS-Celeb-1M); see
     /// engine/vision.lock.json (licence_review) and scripts\check-vision-licences.ps1.
@@ -59,6 +83,17 @@ public sealed partial class VisionModelRegistry
             "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4", 232589, VisionLicenceClasses.CommercialOk),
         new(DefaultFaceId, "2021dec", VisionTasks.Face, 128, "face_recognition_sface_2021dec.onnx",
             "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79", 38696353, VisionLicenceClasses.NonCommercial),
+        new(DefaultEmbedId, "1", VisionTasks.Embed, 768, "siglip2-base-p16-224.vision.onnx",
+            "c0573e3f4140c3a7c4e9cc5912bd6b26a033b46a6a8e8af26cbea262b163bcad", 371807752, VisionLicenceClasses.CommercialOk)
+        {
+            Parts =
+            [
+                new(TextTowerRole, "siglip2-base-p16-224.text.int8.onnx",
+                    "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400", 283438275),
+                new(TokenizerRole, "siglip2-base-p16-224.tokenizer.json",
+                    "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322", 34363039),
+            ],
+        },
     ];
 
     private static readonly HashSet<string> CustomKeys = new(StringComparer.Ordinal)
@@ -81,11 +116,14 @@ public sealed partial class VisionModelRegistry
     private readonly string? _builtInFolder;
     private readonly string? _customFolder;
     private readonly Action<string>? _log;
+    private readonly IReadOnlyList<BuiltInVisionModel> _builtIn;
     private readonly Dictionary<string, (long Size, DateTime Write)> _verified = new(StringComparer.OrdinalIgnoreCase);
     private readonly object _sync = new();
 
-    public VisionModelRegistry(string? builtInFolder, string? customFolder, Action<string>? log = null)
+    /// <param name="builtIn">The built-in models to look for (default: <see cref="BuiltIn"/>); tests give other file names.</param>
+    public VisionModelRegistry(string? builtInFolder, string? customFolder, Action<string>? log = null, IReadOnlyList<BuiltInVisionModel>? builtIn = null)
     {
+        _builtIn = builtIn ?? BuiltIn;
         _builtInFolder = string.IsNullOrWhiteSpace(builtInFolder) ? null : builtInFolder;
         _customFolder = string.IsNullOrWhiteSpace(customFolder) ? null : customFolder;
         _log = log;
@@ -105,15 +143,20 @@ public sealed partial class VisionModelRegistry
         var list = new List<VisionModel>();
         if (_builtInFolder is { } dir)
         {
-            foreach (var b in BuiltIn)
+            foreach (var b in _builtIn)
             {
                 var path = System.IO.Path.Combine(dir, b.File);
                 try
                 {
-                    var fi = new FileInfo(path);
-                    if (fi.Exists && fi.Length == b.Size && !fi.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    if (!IsPinnedFile(path, b.Size))
                     {
-                        list.Add(new VisionModel(b.Id, b.Version, b.Task, b.Dim, b.LicenceClass, SourceCatalogue, path, b.Sha256, b.Size));
+                        continue;
+                    }
+
+                    var parts = b.Parts.Select(p => new VisionModelPart(p.Role, System.IO.Path.Combine(dir, p.File), p.Sha256, p.Size)).ToList();
+                    if (parts.All(p => IsPinnedFile(p.Path, p.Size)))
+                    {
+                        list.Add(new VisionModel(b.Id, b.Version, b.Task, b.Dim, b.LicenceClass, SourceCatalogue, path, b.Sha256, b.Size) { Parts = parts });
                     }
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -135,29 +178,44 @@ public sealed partial class VisionModelRegistry
 
     public VisionModel? Find(string id) => List().FirstOrDefault(m => m.Id == id);
 
+    private static bool IsPinnedFile(string path, long size)
+    {
+        var fi = new FileInfo(path);
+        return fi.Exists && fi.Length == size && !fi.Attributes.HasFlag(FileAttributes.ReparsePoint);
+    }
+
     /// <summary>
-    /// Throws when a built-in model file does not have its pinned SHA-256. A file that passed is not hashed again until
-    /// its size or write time changes.
+    /// Throws when a built-in model file (or one of its parts) does not have its pinned SHA-256. A file that passed is not
+    /// hashed again until its size or write time changes.
     /// </summary>
     public void Verify(VisionModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
-        if (model.Sha256 is not { } want)
+        if (model.Sha256 is { } want)
         {
-            return;
+            VerifyFile(model.Path, want);
         }
 
-        var fi = new FileInfo(model.Path);
+        foreach (var p in model.Parts)
+        {
+            VerifyFile(p.Path, p.Sha256);
+        }
+    }
+
+    private void VerifyFile(string path, string want)
+    {
+        var fi = new FileInfo(path);
+        var key = path;
         lock (_sync)
         {
-            if (_verified.TryGetValue(model.Path, out var seen) && seen == (fi.Length, fi.LastWriteTimeUtc))
+            if (_verified.TryGetValue(key, out var seen) && seen == (fi.Length, fi.LastWriteTimeUtc))
             {
                 return;
             }
         }
 
         string got;
-        using (var fs = new FileStream(model.Path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
             got = Convert.ToHexStringLower(SHA256.HashData(fs));
         }
@@ -169,7 +227,7 @@ public sealed partial class VisionModelRegistry
 
         lock (_sync)
         {
-            _verified[model.Path] = (fi.Length, fi.LastWriteTimeUtc);
+            _verified[key] = (fi.Length, fi.LastWriteTimeUtc);
         }
     }
 

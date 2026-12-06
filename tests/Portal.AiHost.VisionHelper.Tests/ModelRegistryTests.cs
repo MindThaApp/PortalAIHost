@@ -129,11 +129,77 @@ public sealed class ModelRegistryTests : IDisposable
             Assert.Equal(b.Size, m.GetProperty("size").GetInt64());
             Assert.Equal(b.LicenceClass, m.GetProperty("licence_class").GetString());
             Assert.Equal(b.Task, m.GetProperty("task").GetString());
+            var parts = m.TryGetProperty("parts", out var p) ? p.EnumerateArray().ToList() : [];
+            Assert.Equal(b.Parts.Count, parts.Count);
+            foreach (var bp in b.Parts)
+            {
+                var lp = parts.Single(x => x.GetProperty("role").GetString() == bp.Role);
+                Assert.Equal((bp.File, bp.Sha256, bp.Size), (lp.GetProperty("file").GetString(), lp.GetProperty("sha256").GetString(), lp.GetProperty("size").GetInt64()));
+                Assert.StartsWith("https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/", lp.GetProperty("url").GetString(), StringComparison.Ordinal);
+            }
         }
+
+        // The embedding model is cleared for the Store: Apache-2.0, commercial_ok, no pending review, three files.
+        var embed = models.Single(x => x.GetProperty("id").GetString() == VisionModelRegistry.DefaultEmbedId);
+        Assert.Equal(("commercial_ok", "Apache-2.0", 768), (embed.GetProperty("licence_class").GetString(), embed.GetProperty("license").GetString(), embed.GetProperty("dim").GetInt32()));
+        Assert.False(embed.TryGetProperty("licence_review", out _));
+        Assert.Equal(2, embed.GetProperty("parts").GetArrayLength());
 
         var sface = models.Single(x => x.GetProperty("id").GetString() == VisionModelRegistry.DefaultFaceId);
         Assert.Equal(VisionLicenceClasses.NonCommercial, sface.GetProperty("licence_class").GetString());
         Assert.Equal("pending", sface.GetProperty("licence_review").GetString());
+    }
+
+    private static (BuiltInVisionModel Pin, byte[] Main, byte[] Text) TinyEmbedModel()
+    {
+        byte[] main = [1, 2, 3], text = [4, 5, 6, 7], tok = [8, 9];
+        string Hash(byte[] b) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(b));
+        var pin = new BuiltInVisionModel("tiny-embed", "1", VisionTasks.Embed, 8, "tiny.vision.onnx", Hash(main), main.Length, VisionLicenceClasses.CommercialOk)
+        {
+            Parts = [new("text", "tiny.text.onnx", Hash(text), text.Length), new("tokenizer", "tiny.tokenizer.json", Hash(tok), tok.Length)],
+        };
+        return (pin, main, text);
+    }
+
+    [Fact]
+    public void A_model_of_several_files_is_listed_only_when_every_file_has_its_pinned_size_and_each_is_hash_checked()
+    {
+        var (pin, main, text) = TinyEmbedModel();
+        var dir = Path.Combine(_root, "multi");
+        Directory.CreateDirectory(dir);
+        var reg = new VisionModelRegistry(dir, null, null, [pin]);
+        File.WriteAllBytes(Path.Combine(dir, pin.File), main);
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[0].File), text);
+        Assert.Empty(reg.List()); // The tokenizer is missing.
+
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[1].File), [8, 9]);
+        var m = Assert.Single(reg.List());
+        Assert.Equal(("tiny-embed", "embed", 8), (m.Id, m.Task, m.Dim));
+        Assert.Equal(Path.Combine(dir, pin.Parts[0].File), m.PartPath("text"));
+        Assert.Equal(Path.Combine(dir, pin.Parts[1].File), m.PartPath("tokenizer"));
+        Assert.Null(m.PartPath("other"));
+        reg.Verify(m);
+
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[0].File), [4, 5, 6, 9]); // Same size, other content.
+        Assert.Throws<InvalidDataException>(() => new VisionModelRegistry(dir, null, null, [pin]).Verify(m));
+
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[1].File), [8]); // Wrong size: the model is no longer listed.
+        Assert.Empty(reg.List());
+    }
+
+    [Fact]
+    public void The_embedding_model_uses_the_default_id_and_is_listed_as_a_catalogue_model()
+    {
+        var (pin, main, text) = TinyEmbedModel();
+        var dir = Path.Combine(_root, "multi2");
+        Directory.CreateDirectory(dir);
+        File.WriteAllBytes(Path.Combine(dir, pin.File), main);
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[0].File), text);
+        File.WriteAllBytes(Path.Combine(dir, pin.Parts[1].File), [8, 9]);
+        var info = new VisionModelRegistry(dir, null, null, [pin]).List().Single().ToInfo();
+        Assert.Equal(("catalogue", "commercial_ok"), (info.Source, info.LicenceClass));
+        Assert.Equal("siglip2-base-p16-224", VisionModelRegistry.DefaultEmbedId);
+        Assert.Contains(VisionModelRegistry.BuiltIn, b => b.Id == VisionModelRegistry.DefaultEmbedId && b.Task == VisionTasks.Embed && b.Dim == 768);
     }
 
     private static string? Pwsh()
@@ -214,6 +280,34 @@ public sealed class ModelRegistryTests : IDisposable
         Assert.True(c5 == 0, o5);
         var (c6, _) = Gate(Layout(), Lock(",\"licence_class\":\"non_commercial\""));
         Assert.Equal(0, c6); // Nothing staged: nothing to refuse.
+    }
+
+    private string LockWithParts(string licence)
+    {
+        var path = Path.Combine(_root, "lock-" + Guid.NewGuid().ToString("N") + ".json");
+        static string Sha(byte[] b) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(b));
+        File.WriteAllText(path, "{\"models\":[{\"id\":\"m\",\"file\":\"m.onnx\",\"sha256\":\"" + Sha([1, 2, 3]) + "\",\"size\":3,\"licence_class\":\"" + licence
+            + "\",\"parts\":[{\"role\":\"tokenizer\",\"file\":\"m.tokenizer.json\",\"sha256\":\"" + Sha([7]) + "\",\"size\":1}]}]}");
+        return path;
+    }
+
+    [Fact]
+    public void The_store_gate_checks_the_parts_of_a_model_and_the_json_files_too()
+    {
+        var model = ("m.onnx", new byte[] { 1, 2, 3 });
+        var (ok, o1) = Gate(Layout(model, ("m.tokenizer.json", [7])), LockWithParts("commercial_ok"));
+        Assert.True(ok == 0, o1);
+
+        var (c2, _) = Gate(Layout(model, ("m.tokenizer.json", [8])), LockWithParts("commercial_ok"));
+        Assert.NotEqual(0, c2); // A part with other content.
+
+        var (c3, o3) = Gate(Layout(model, ("stray.json", [7])), LockWithParts("commercial_ok"));
+        Assert.NotEqual(0, c3);
+        Assert.Contains("stray.json", o3, StringComparison.Ordinal);
+
+        var (c4, o4) = Gate(Layout(model, ("m.tokenizer.json", [7])), LockWithParts("non_commercial"));
+        Assert.NotEqual(0, c4); // The licence of the model covers its parts.
+        Assert.Contains("m.tokenizer.json", o4, StringComparison.Ordinal);
     }
 
     [Fact]

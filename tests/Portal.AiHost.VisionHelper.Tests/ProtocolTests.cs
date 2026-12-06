@@ -24,6 +24,32 @@ internal sealed class TimesSession(float factor) : ITensorSession
     public void Dispose() => Disposed = true;
 }
 
+/// <summary>Stub model with an int64 input (token ids): the output is the sum of the ids, and of the float input if there is one.</summary>
+internal sealed class IdsSession : ITensorSession
+{
+    public string Device => "cpu";
+    public string? Fallback => null;
+    public IReadOnlyList<TensorMeta> Inputs { get; } = [new("ids", [-1, 4], "int64")];
+    public IReadOnlyList<TensorMeta> Outputs { get; } = [new("sum", [-1, 1])];
+
+    public IReadOnlyList<TensorData> Run(IReadOnlyList<TensorData> inputs)
+    {
+        var ids = inputs[0].Int64 ?? throw new InvalidDataException("not int64");
+        var rows = (int)inputs[0].Shape[0];
+        var o = new float[rows];
+        for (var r = 0; r < rows; r++)
+        {
+            o[r] = ids.Skip(r * 4).Take(4).Sum();
+        }
+
+        return [new TensorData("sum", [rows, 1], o)];
+    }
+
+    public void Dispose()
+    {
+    }
+}
+
 /// <summary>A helper session in this process, joined to the host client by anonymous pipes.</summary>
 internal sealed class InProcessHelper : IDisposable
 {
@@ -84,6 +110,64 @@ public sealed class ProtocolTests
         Assert.True(sessions[0].Disposed);
         var again = await client.RunAsync("a", [new VisionTensor("x", [1, 1], [3f])], CancellationToken.None);
         Assert.Equal([30f], again[0].Data);
+    }
+
+    [Fact]
+    public async Task Int64_inputs_travel_with_their_type_and_load_reports_the_element_types()
+    {
+        using var helper = new InProcessHelper(_ => new IdsSession());
+        await using var client = new HelperClient(_ => Task.FromResult(helper.Connection));
+        var io = await client.LoadAsync("t", "m", CancellationToken.None);
+        Assert.Equal("int64", Assert.Single(io.Inputs).Dtype);
+        Assert.Equal("float32", io.Outputs[0].Dtype);
+
+        var outs = await client.RunAsync("t", [VisionTensor.OfInt64("ids", [2, 4], [1, 2, 3, 4, 10, 20, 30, 1L << 40])], CancellationToken.None);
+        Assert.Equal([2, 1], outs[0].Shape);
+        Assert.Equal([10f, (float)(60 + (1L << 40))], outs[0].Data);
+
+        // The shape must match the number of ids, as for floats.
+        await Assert.ThrowsAsync<ArgumentException>(() => client.RunAsync("t", [VisionTensor.OfInt64("ids", [2, 4], [1, 2, 3])], CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Unloading_the_last_slot_ends_the_helper_and_a_restart_loads_only_the_slot_in_use()
+    {
+        var helpers = new List<InProcessHelper>();
+        var opened = new List<string>();
+        await using var client = new HelperClient(_ =>
+        {
+            var h = new InProcessHelper(req =>
+            {
+                opened.Add((string)req["model"]!);
+                return new TimesSession(2);
+            });
+            helpers.Add(h);
+            return Task.FromResult(h.Connection);
+        });
+        try
+        {
+            await client.LoadAsync("a", "ma", CancellationToken.None);
+            await client.LoadAsync("b", "mb", CancellationToken.None);
+            await client.UnloadAsync("a", CancellationToken.None);
+            Assert.True(client.IsRunning); // "b" is still loaded.
+            Assert.Equal(new[] { 4f }, (await client.RunAsync("b", [new VisionTensor("x", [1], [2f])], CancellationToken.None))[0].Data);
+            await Assert.ThrowsAsync<EngineException>(() => client.RunAsync("a", [new VisionTensor("x", [1], [2f])], CancellationToken.None));
+
+            client.Stop(); // Idle stop: both would have been loaded again by an eager restart; only "b" is, and only when it is used.
+            opened.Clear();
+            Assert.Equal(new[] { 4f }, (await client.RunAsync("b", [new VisionTensor("x", [1], [2f])], CancellationToken.None))[0].Data);
+            Assert.Equal(["mb"], opened);
+
+            await client.UnloadAsync("b", CancellationToken.None);
+            Assert.False(client.IsRunning); // Nothing left to hold: the process ended.
+        }
+        finally
+        {
+            foreach (var h in helpers)
+            {
+                h.Dispose();
+            }
+        }
     }
 
     [Fact]

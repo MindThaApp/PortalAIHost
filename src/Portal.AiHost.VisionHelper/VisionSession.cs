@@ -164,7 +164,7 @@ internal sealed class VisionSession
         var a = new JsonArray();
         foreach (var m in list)
         {
-            a.Add(new JsonObject { ["name"] = m.Name, ["shape"] = Shape(m.Shape) });
+            a.Add(new JsonObject { ["name"] = m.Name, ["shape"] = Shape(m.Shape), ["dtype"] = m.Dtype });
         }
 
         return a;
@@ -185,7 +185,7 @@ internal sealed class VisionSession
     private bool TryReadInputs(JsonObject req, string? id, out List<TensorData> inputs)
     {
         inputs = [];
-        var specs = new List<(string Name, long[] Shape, long Bytes)>();
+        var specs = new List<(string Name, long[] Shape, long Bytes, bool Int64)>();
         long total = 0;
         try
         {
@@ -195,7 +195,14 @@ internal sealed class VisionSession
                 var name = (string?)o["name"] ?? throw new ArgumentException("An input has no name.");
                 var shape = (o["shape"]?.AsArray() ?? throw new ArgumentException("An input has no shape.")).Select(d => (long)d!).ToArray();
                 var bytes = (long?)o["bytes"] ?? -1;
-                if (bytes != TensorData.Count(shape) * 4)
+                var dtype = (string?)o["dtype"] ?? "float32";
+                var wide = dtype switch
+                {
+                    "float32" => false,
+                    "int64" => true,
+                    _ => throw new ArgumentException("An input's dtype must be float32 or int64."),
+                };
+                if (bytes != TensorData.Count(shape) * (wide ? 8 : 4))
                 {
                     throw new ArgumentException("An input's byte count does not match its shape.");
                 }
@@ -206,7 +213,7 @@ internal sealed class VisionSession
                     throw new ArgumentException("The inputs are too large.");
                 }
 
-                specs.Add((name, shape, bytes));
+                specs.Add((name, shape, bytes, wide));
             }
         }
         catch (Exception e) when (e is ArgumentException or InvalidOperationException or FormatException or OverflowException)
@@ -215,11 +222,20 @@ internal sealed class VisionSession
             return false;
         }
 
-        foreach (var (name, shape, bytes) in specs)
+        foreach (var (name, shape, bytes, wide) in specs)
         {
-            var data = new float[bytes / 4];
-            _in.ReadExactly(MemoryMarshal.AsBytes(data.AsSpan()));
-            inputs.Add(new TensorData(name, shape, data));
+            if (wide)
+            {
+                var ids = new long[bytes / 8];
+                _in.ReadExactly(MemoryMarshal.AsBytes(ids.AsSpan()));
+                inputs.Add(new TensorData(name, shape, [], ids));
+            }
+            else
+            {
+                var data = new float[bytes / 4];
+                _in.ReadExactly(MemoryMarshal.AsBytes(data.AsSpan()));
+                inputs.Add(new TensorData(name, shape, data));
+            }
         }
 
         return true;
