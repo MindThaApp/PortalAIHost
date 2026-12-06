@@ -1,0 +1,12 @@
+<UserControl
+    x:Class="PortalAIHost.App.Controls.InfoTip"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+    <Grid>
+        <Button x:Name="TipButton" Style="{StaticResource InfoTipButtonStyle}" Click="OnClick" VerticalAlignment="Top">
+            <FontIcon Glyph="&#xE946;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+        </Button>
+        <TeachingTip x:Name="Tip" IsLightDismissEnabled="True" PreferredPlacement="Auto" Closed="OnClosed" />
+    </Grid>
+</UserControl>
