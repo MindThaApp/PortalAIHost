@@ -72,6 +72,8 @@ try {
 
     $have = @()
     foreach ($e in @(@('vulkan', 'vulkan'), @('cpu', 'cpu'), @('ffmpeg', 'ffmpeg'), @('voice', 'voice'), @('upscale', 'upscale'),
+                     # Face analysis: the helper and all pinned models (personal builds carry SFace; the Store gate does not apply here).
+                     @('vision', 'vision'), @('vision-models', 'vision-models'),
                      @('sdcpp\vulkan', 'sdcpp\vulkan'), @('sdcpp\cpu', 'sdcpp\cpu'))) {
         if (Copy-Engine $e[0] $e[1]) { $have += $e[0] }
     }
