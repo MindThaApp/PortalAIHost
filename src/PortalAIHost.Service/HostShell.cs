@@ -189,6 +189,31 @@ public sealed class HostShell : IAsyncDisposable
     private readonly CancellationTokenSource _notifyStop = new();
     private Portal.AiHost.Core.Remote.IBusyDetector? _gpuBusy;
 
+    /// <summary>"Another program uses the graphics card" (information for GET /host/performance); null under a test data root.</summary>
+    private Portal.AiHost.Core.Runtime.GpuPressureTracker? _gpuPressure;
+
+    private long? _gpuTotalVram;
+    private bool _gpuTotalRead;
+
+    /// <summary>Dedicated memory of the one graphics card, read once (on the sampler's thread); null with none or several.</summary>
+    private long? GpuTotalVram()
+    {
+        if (!_gpuTotalRead && _o.Hardware is { } probe)
+        {
+            _gpuTotalRead = true;
+            try
+            {
+                _gpuTotalVram = Portal.AiHost.Core.Runtime.GpuPressureTracker.SingleGpuTotal(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult());
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+            {
+                _gpuTotalVram = null;
+            }
+        }
+
+        return _gpuTotalVram;
+    }
+
     private HostShell(HostShellOptions options)
     {
         _o = options;
@@ -430,6 +455,7 @@ public sealed class HostShell : IAsyncDisposable
             SafeMode = _marker.SafeMode,
             IdlePolicy = IdlePolicyFor,
             UsageProbe = _o.UsageProbe,
+            GpuPressure = _gpuPressure = _o.Paths.TestMode ? null : new Portal.AiHost.Core.Runtime.GpuPressureTracker(),
             EaseOffSensors = _o.EaseOffSensors,
             Voice = _voice,
             ExternalBackends = _externalBackends,
@@ -493,7 +519,8 @@ public sealed class HostShell : IAsyncDisposable
             UseDefaultRelay = !_o.Paths.TestMode,
             RelayInitialDelay = _o.RemoteTest?.RelayInitialDelay,
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
-            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)))),
+            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+                pressure: _gpuPressure, totalVram: GpuTotalVram))),
         });
         Remote.Changed += () => _ = PushRemoteChangedAsync();
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||

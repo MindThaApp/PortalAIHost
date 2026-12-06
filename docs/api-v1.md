@@ -442,6 +442,7 @@ The limits the host runs under. Read-only: apps show these and link to the host'
   "ease_off": ["fullscreen", "battery", "app_busy"],
   "eased_off_now": null,
   "fit": "fits_partial",
+  "gpu_pressure": { "state": "busy", "other_processes_vram_bytes": 2147483648, "gpu_utilisation_percent": 85, "reason": "other_app_load" },
   "ranges": {
     "memory_limit_bytes": { "min": 2147483648, "max": 60129542144, "step": 1073741824 },
     "keep_free_bytes": { "min": 2147483648, "max": 34359738368, "step": 1073741824 },
@@ -460,6 +461,20 @@ The limits the host runs under. Read-only: apps show these and link to the host'
   card (4 GB of graphics memory or more); `ranges.gpu_available` says whether `gpu` can be chosen.
 - `fit` is for the active chat model under these limits: `fits_fully`, `fits_partial`, `cpu_only`,
   `needs_smaller_model` or `too_big`. It is left out when no chat model is active.
+- `gpu_pressure` (additive; an older host leaves it out) says whether another program is using the graphics card, so an
+  app can explain a slow answer. Information only: the host never unloads a model or changes anything because of it.
+  - `state`: `none`, `busy` or `unknown` (open set; treat an unknown value as `unknown`). `busy` means programs other than
+    the host and its engines use the card's engines heavily (about 50 % or more together) or hold a large part of its
+    memory (20 % or more of the card while less than 15 % of it is free). The host's own use is subtracted first.
+  - `other_processes_vram_bytes`: graphics memory held by other programs. `gpu_utilisation_percent`: use of the card's
+    engines, 0 to 100, all programs together. Both are left out when they cannot be read.
+  - `reason`: a fixed code, never text: `other_app_load`, `other_app_memory` (with `busy`); `no_counters`,
+    `no_per_process_memory`, `no_sample`, `not_monitored` (with `unknown`). Left out for `none`.
+  - `unknown` is used when per-program figures are not available (no Windows graphics counters, several graphics
+    cards, or no sample yet); the host never says `busy` or `none` without them. The state changes only after the
+    same reading holds for 3 samples in a row (5 to clear `busy`), at the host's existing 2-second graphics sampling.
+  - Privacy: only byte counts, a percentage and fixed codes. Names, paths and process ids of other programs are never
+    reported.
 - `memory_cap_active` is `false`, with a `memory_cap_reason`, when an engine could not start under the memory cap and
   was started once without it (the cap is `memory_limit_bytes` plus 1 GB or 10 %, whichever is larger).
 - `cpu_ceiling_percent` (20 to 100, host 1.0.3; always `100` before) is the most of the PC's processor the engine may

@@ -29,6 +29,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(FlavourCommand))]
 [JsonSerializable(typeof(MediaEncodePreferences))]
 [JsonSerializable(typeof(PerformanceInfo))]
+[JsonSerializable(typeof(GpuPressureInfo))]
 [JsonSerializable(typeof(HealthReport))]
 [JsonSerializable(typeof(EaseOffRequest))]
 [JsonSerializable(typeof(PerformanceView))]

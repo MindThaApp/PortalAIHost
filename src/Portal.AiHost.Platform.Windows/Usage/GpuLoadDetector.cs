@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Portal.AiHost.Core.Remote;
+using Portal.AiHost.Core.Runtime;
 
 namespace Portal.AiHost.Platform.Windows.Usage;
 
@@ -10,7 +11,7 @@ namespace Portal.AiHost.Platform.Windows.Usage;
 public sealed class GpuLoadDetector : IBusyDetector, IDisposable
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(2);
-    private static readonly string[] OwnNames = ["llama-server", "PortalAIHost", "PortalAIHost.Service"];
+    private static readonly string[] OwnNames = ["llama-server", "sd-cli", "portal-upscale", "PortalAIHost", "PortalAIHost.Service"];
 
     private readonly IGpuSampleSource _source;
     private readonly GpuBusyDecider _decider;
@@ -22,9 +23,28 @@ public sealed class GpuLoadDetector : IBusyDetector, IDisposable
     private volatile bool _busy;
     private int _running;
     private bool _warned;
+    private readonly GpuPressureTracker? _pressure;
+    private readonly IGpuSampleSource? _pressureLoads;
+    private readonly IGpuMemorySource? _pressureMemory;
+    private readonly Func<long?>? _totalVram;
 
-    public GpuLoadDetector(IGpuSampleSource? source = null, GpuBusyOptions? options = null, Action<string>? log = null)
+    /// <summary>
+    /// With <paramref name="pressure"/> the same 2 s tick also feeds the "another program uses the card" tracker
+    /// (all engines, graphics memory per process, <paramref name="totalVram"/> of the one card). No timer of its own.
+    /// </summary>
+    public GpuLoadDetector(IGpuSampleSource? source = null, GpuBusyOptions? options = null, Action<string>? log = null,
+        GpuPressureTracker? pressure = null, IGpuSampleSource? pressureLoads = null, IGpuMemorySource? pressureMemory = null,
+        Func<long?>? totalVram = null)
     {
+        _pressure = pressure;
+        if (pressure is not null)
+        {
+            _pressureLoads = pressureLoads ?? new PdhGpuSampleSource(includeCompute: true);
+            _pressureMemory = pressureMemory ?? new PdhGpuMemorySource();
+            _totalVram = totalVram;
+            pressure.HelperOwn = IsOwn;
+        }
+
         _source = source ?? new PdhGpuSampleSource();
         _log = log;
         _decider = new GpuBusyDecider(options ?? new GpuBusyOptions(), IsOwn, () => DateTimeOffset.UtcNow);
@@ -45,6 +65,7 @@ public sealed class GpuLoadDetector : IBusyDetector, IDisposable
         try
         {
             var samples = _source.Sample();
+            FeedPressure();
             if (samples is null)
             {
                 if (!_warned)
@@ -75,6 +96,26 @@ public sealed class GpuLoadDetector : IBusyDetector, IDisposable
         }
     }
 
+    private void FeedPressure()
+    {
+        if (_pressure is null)
+        {
+            return;
+        }
+
+        var loads = _pressureLoads!.Sample();
+        if (ReferenceEquals(loads, GpuSamples.NoData))
+        {
+            return; // just reopened: nothing to report yet, history is left alone
+        }
+
+        RefreshOwnPids(); // the own-process test above needs a fresh list even when gaming mode has stopped sampling
+        var byPid = _pressureMemory!.Sample();
+        long? total = _totalVram?.Invoke();
+        long? free = byPid is not null && total is { } t ? Math.Max(0, t - byPid.Values.Sum()) : null;
+        _pressure.Update(new GpuPressureReading(loads, byPid, free, total));
+    }
+
     private void RefreshOwnPids()
     {
         if (DateTime.UtcNow - _ownRefreshed < TimeSpan.FromSeconds(10))
@@ -100,5 +141,7 @@ public sealed class GpuLoadDetector : IBusyDetector, IDisposable
     {
         _timer.Dispose();
         (_source as IDisposable)?.Dispose();
+        (_pressureLoads as IDisposable)?.Dispose();
+        (_pressureMemory as IDisposable)?.Dispose();
     }
 }

@@ -620,8 +620,48 @@ public sealed class PerformanceInfo
     /// <summary>Why the cap is not active, or omitted.</summary>
     public string? MemoryCapReason { get; set; }
 
+    /// <summary>
+    /// Whether another program is using the graphics card. Information only: the host changes nothing because of it.
+    /// Additive; an older host leaves it out.
+    /// </summary>
+    public GpuPressureInfo? GpuPressure { get; set; }
+
     public PerformanceRanges Ranges { get; set; } = new();
     public string SettingsLink { get; set; } = "portal-ai-host:settings/performance";
+}
+
+/// <summary>The <c>gpu_pressure</c> object of GET /host/performance. Counts and fixed codes only: never a program name or path.</summary>
+public sealed class GpuPressureInfo
+{
+    /// <summary><see cref="GpuPressureStates"/>: none, busy or unknown (an open set).</summary>
+    public string State { get; set; } = GpuPressureStates.Unknown;
+
+    /// <summary>Graphics memory held by programs other than the host's own; omitted when it cannot be read per program.</summary>
+    public long? OtherProcessesVramBytes { get; set; }
+
+    /// <summary>Use of the card's engines in percent (0 to 100, all programs together); omitted when not known.</summary>
+    public int? GpuUtilisationPercent { get; set; }
+
+    /// <summary><see cref="GpuPressureReasons"/> code; omitted for <c>none</c>.</summary>
+    public string? Reason { get; set; }
+}
+
+public static class GpuPressureStates
+{
+    public const string None = "none";
+    public const string Busy = "busy";
+    public const string Unknown = "unknown";
+}
+
+/// <summary>Fixed codes for <c>gpu_pressure.reason</c>. Open set.</summary>
+public static class GpuPressureReasons
+{
+    public const string OtherAppLoad = "other_app_load";
+    public const string OtherAppMemory = "other_app_memory";
+    public const string NoCounters = "no_counters";
+    public const string NoPerProcessMemory = "no_per_process_memory";
+    public const string NoSample = "no_sample";
+    public const string NotMonitored = "not_monitored";
 }
 
 public sealed class PerformanceRanges
