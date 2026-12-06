@@ -20,6 +20,8 @@ Thay vì mỗi ứng dụng tự tải mô hình hoặc gửi văn bản của b
 của bạn và chia sẻ nó cho các ứng dụng bạn cho phép. Voice Portal và các ứng dụng Portal khác khi đó có thể viết bản tóm tắt, biên bản
 và câu trả lời bằng một mô hình lớn và tốt hơn nhiều so với khả năng riêng của chúng.
 
+Máy chủ cũng có thể hoạt động với các ứng dụng AI khác đã có sẵn trên PC này.
+
 Thiết lập đơn giản
 - Lần chạy đầu tiên, ứng dụng kiểm tra máy tính của bạn (bộ nhớ, card đồ họa, dung lượng đĩa trống) và đề xuất mô hình tốt nhất chạy tốt
   trên máy, kèm giải thích rõ ràng.
@@ -83,9 +85,9 @@ có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
 
 Không dùng tên sản phẩm của bên thứ ba trong từ khóa (chính sách Store 10.1.3).
 
-## Có gì mới trong phiên bản này (1.0.10)
+## Có gì mới trong phiên bản này (1.0.11)
 
-Các công cụ khác trên PC này có thể được cho phép dùng Portal AI Host qua một mã thông báo do bạn tạo và phê duyệt trong Cài đặt > Truy cập công cụ. Tính năng này tắt theo mặc định, mỗi mã có giới hạn riêng và bạn có thể thu hồi ngay. Cài đặt giờ là một danh sách ngắn các chủ đề thay vì một trang dài. Ứng dụng giờ có thể yêu cầu không bao giờ gửi một yêu cầu sang PC khác của bạn.
+Máy chủ giờ cũng có thể dùng mô hình của các ứng dụng AI khác đang chạy sẵn trên PC này. Tính năng này tắt theo mặc định, chỉ kết nối tới các ứng dụng trên PC này, và bạn cho phép theo từng ứng dụng. Cài đặt giờ mở ra một trang chủ với các thẻ trạng thái trực tiếp và hộp tìm kiếm, và mỗi trang có thể được đặt lại bằng Khôi phục mặc định.
 
 Các công cụ giọng nói, tạo hình ảnh và video cần có PC dùng chip Intel hoặc AMD. Chúng chưa hỗ trợ trên PC dùng chip Arm.
 

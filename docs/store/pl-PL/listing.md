@@ -22,6 +22,8 @@ Zamiast tego, by każda aplikacja pobierała własny model albo wysyłała Twój
 jeden model na Twoim komputerze i udostępnia go aplikacjom, na które pozwolisz. Voice Portal i inne aplikacje Portal mogą
 dzięki temu pisać streszczenia, protokoły i odpowiedzi, używając większego, lepszego modelu, niż mogłyby udźwignąć same.
 
+Host może też współpracować z innymi aplikacjami AI, które są już na tym komputerze.
+
 Prosta konfiguracja
 - Przy pierwszym uruchomieniu aplikacja sprawdza Twój komputer (pamięć, kartę graficzną, wolne miejsce na dysku) i poleca
   najlepszy model, który dobrze na nim działa, z jasnym wyjaśnieniem.
@@ -85,9 +87,9 @@ których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
 
 Bez nazw produktów innych firm w słowach kluczowych (zasada Store 10.1.3).
 
-## Co nowego w tej wersji (1.0.10)
+## Co nowego w tej wersji (1.0.11)
 
-Inne narzędzia na tym komputerze mogą dostać zgodę na korzystanie z Portal AI Host przez token, który tworzysz i zatwierdzasz w Ustawienia > Dostęp narzędzi. Domyślnie jest wyłączone, każdy token ma limity i możesz go od razu unieważnić. Ustawienia to teraz krótka lista tematów zamiast jednej długiej strony. Aplikacje mogą teraz prosić, aby żądanie nigdy nie było wysyłane na drugi komputer.
+Host może teraz także używać modeli z innych aplikacji AI, które już działają na tym komputerze. Funkcja jest domyślnie wyłączona, dociera tylko do aplikacji na tym komputerze, a zgodę wyraża się osobno dla każdej aplikacji. Ustawienia otwierają się teraz na stronie głównej z kartami stanu na żywo i polem wyszukiwania, a każdą stronę można zresetować przyciskiem Przywróć domyślne.
 
 Narzędzia do obsługi głosu, tworzenia obrazów i wideo wymagają komputera z procesorem Intel lub AMD. Nie są one jeszcze dostępne na komputerach z procesorami Arm.
 

@@ -16,6 +16,8 @@ Portal AI Host geeft je pc een eigen AI-model, en laat je andere apps dat gebrui
 
 In plaats van dat elke app een eigen model downloadt, of je tekst naar een clouddienst stuurt, houdt Portal AI Host één model op je pc en deelt het met de apps die je toestaat. Voice Portal en de andere Portal-apps kunnen zo samenvattingen, notulen en antwoorden schrijven met een groter, beter model dan ze zelf zouden kunnen meenemen.
 
+De host kan ook werken met andere AI-apps die al op deze pc staan.
+
 Eenvoudig in te stellen
 - Bij de eerste start controleert de app je pc (geheugen, videokaart, vrije schijfruimte) en raadt het beste model aan dat er goed op draait, met een duidelijke uitleg.
 - Eén klik downloadt het. Downloads kunnen worden gepauzeerd en hervat, en elk bestand wordt gecontroleerd voordat het wordt gebruikt.
@@ -74,9 +76,9 @@ Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. El
 
 Geen namen van andere producten als trefwoord (Store-beleid 10.1.3).
 
-## Wat is nieuw in deze versie (1.0.10)
+## Wat is nieuw in deze versie (1.0.11)
 
-Andere tools op deze pc kunnen toestemming krijgen om Portal AI Host te gebruiken via een token dat u maakt en goedkeurt in Instellingen > Toegang voor tools. Het staat standaard uit, elk token heeft limieten en u kunt het meteen intrekken. Instellingen is nu een korte lijst met onderwerpen in plaats van één lange pagina. Apps kunnen nu vragen dat een verzoek nooit naar uw andere pc wordt gestuurd.
+De host kan nu ook modellen gebruiken van andere AI-apps die al op deze pc draaien. Het staat standaard uit, bereikt alleen apps op deze pc en u staat het per app toe. Instellingen opent nu op een startpagina met live statuskaarten en een zoekvak, en elke pagina kan worden teruggezet met Standaardwaarden herstellen.
 
 Stemmen, het maken van afbeeldingen en videotools vereisen een Intel- of AMD-pc. Ze zijn nog niet beschikbaar op Arm-pc's.
 

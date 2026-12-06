@@ -23,6 +23,8 @@ Instead of every app downloading its own model, or sending your text to a cloud 
 model on your PC and shares it with the apps you allow. Voice Portal and the other Portal apps can then write
 summaries, minutes and answers with a bigger, better model than they could carry on their own.
 
+The Host can also work with other AI apps already on this PC.
+
 Simple to set up
 - The first run checks your PC (memory, graphics card, free disk space) and recommends the best model that runs well
   on it, with a plain explanation.
@@ -87,9 +89,9 @@ offers models whose licences allow commercial use (Apache 2.0 or MIT).
 
 No other products' names in keywords (Store policy 10.1.3; "llama" and "OpenAI" were rejected in certification).
 
-## What's new in this version (1.0.10)
+## What's new in this version (1.0.11)
 
-Other tools on this PC can be allowed to use the Host through a token you create and approve in Settings > Tool access. It is off by default, each token has limits, and you can revoke it at once. Settings is now a short list of topics instead of one long page. Apps can now ask that a request is never sent to your other PC.
+The Host can now also use models from other AI apps already running on this PC. It is off by default, only reaches apps on this PC, and you allow it for each app. Settings now opens on a home page with live status cards and a search box, and each page can be reset with Restore defaults.
 
 Voices, image creation and video tools need an Intel or AMD PC. They are not available on Arm PCs yet.
 

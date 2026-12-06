@@ -16,6 +16,8 @@ Portal AI Host da a tu PC su propio modelo de IA y permite que tus otras aplicac
 
 En lugar de que cada aplicación descargue su propio modelo o envíe tu texto a un servicio en la nube, Portal AI Host mantiene un único modelo en tu PC y lo comparte con las aplicaciones que permites. Así, Voice Portal y las demás aplicaciones Portal pueden escribir resúmenes, actas y respuestas con un modelo más grande y mejor del que podrían incluir por sí solas.
 
+El Host también puede funcionar con otras aplicaciones de IA que ya están en este PC.
+
 Fácil de configurar
 - En el primer inicio, la aplicación revisa tu PC (memoria, tarjeta gráfica, espacio libre en disco) y recomienda el mejor modelo que funcione bien en él, con una explicación clara.
 - Un clic lo descarga. Las descargas se pueden pausar y reanudar, y cada archivo se comprueba antes de usarse.
@@ -74,9 +76,9 @@ Los modelos se descargan desde las páginas de sus editores en Hugging Face. Cad
 
 Sin nombres de productos de terceros en las palabras clave (política de la tienda 10.1.3).
 
-## Novedades de esta versión (1.0.10)
+## Novedades de esta versión (1.0.11)
 
-Se puede permitir que otras herramientas de este PC usen Portal AI Host mediante un token que usted crea y aprueba en Configuración > Acceso de herramientas. Está desactivado de forma predeterminada, cada token tiene límites y puede revocarlo al instante. La configuración es ahora una lista corta de temas en lugar de una página larga. Las aplicaciones ahora pueden pedir que una solicitud no se envíe nunca a su otro PC.
+El Host ahora también puede usar modelos de otras aplicaciones de IA que ya se ejecutan en este PC. Está desactivado de forma predeterminada, solo llega a aplicaciones de este PC y usted lo permite para cada aplicación. Configuración ahora se abre en una página de inicio con tarjetas de estado en vivo y un cuadro de búsqueda, y cada página se puede restablecer con Restaurar valores predeterminados.
 
 Las herramientas de voz, creación de imágenes y vídeo requieren un PC con Intel o AMD. Aún no están disponibles en PC con Arm.
 

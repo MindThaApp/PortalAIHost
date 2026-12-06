@@ -16,6 +16,8 @@ O Portal AI Host dá ao seu PC um modelo de IA próprio e permite que seus outro
 
 Em vez de cada aplicativo baixar o próprio modelo ou enviar seu texto a um serviço na nuvem, o Portal AI Host mantém um único modelo no seu PC e o compartilha com os aplicativos que você autorizar. Assim, o Voice Portal e os demais aplicativos Portal podem escrever resumos, atas e respostas com um modelo maior e melhor do que conseguiriam carregar sozinhos.
 
+O Host também pode funcionar com outros aplicativos de IA que já estão neste PC.
+
 Fácil de configurar
 - Na primeira execução, o aplicativo verifica seu PC (memória, placa de vídeo, espaço livre em disco) e recomenda o melhor modelo que roda bem nele, com uma explicação clara.
 - Um clique o baixa. Os downloads podem ser pausados e retomados, e cada arquivo é verificado antes de ser usado.
@@ -74,9 +76,9 @@ Os modelos são baixados das páginas dos seus editores no Hugging Face. Cada mo
 
 Nenhum nome de produto de terceiros nas palavras-chave (política da Store 10.1.3).
 
-## Novidades desta versão (1.0.10)
+## Novidades desta versão (1.0.11)
 
-Outras ferramentas deste PC podem receber permissão para usar o Portal AI Host por meio de um token que você cria e aprova em Configurações > Acesso de ferramentas. Fica desativado por padrão, cada token tem limites e você pode revogá-lo na hora. As configurações agora são uma lista curta de tópicos em vez de uma página longa. Os aplicativos agora podem pedir que uma solicitação nunca seja enviada ao seu outro PC.
+O Host agora também pode usar modelos de outros aplicativos de IA que já estão em execução neste PC. Vem desativado por padrão, só alcança aplicativos deste PC e você o permite para cada aplicativo. As Configurações agora abrem em uma página inicial com cartões de status em tempo real e uma caixa de pesquisa, e cada página pode ser redefinida com Restaurar padrões.
 
 As ferramentas de voz, criação de imagem e vídeo exigem um PC Intel ou AMD. Elas ainda não estão disponíveis em PCs Arm.
 

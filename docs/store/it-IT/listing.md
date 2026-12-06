@@ -16,6 +16,8 @@ Portal AI Host dà al tuo PC un proprio modello di IA e permette alle altre app 
 
 Invece di far scaricare a ogni app il proprio modello o di inviare il tuo testo a un servizio cloud, Portal AI Host conserva un unico modello sul tuo PC e lo condivide con le app che autorizzi. Voice Portal e le altre app Portal possono così creare riassunti, verbali e risposte con un modello più grande e più potente di quello che potrebbero includere da sole.
 
+L'host può funzionare anche con altre app di IA già presenti su questo PC.
+
 Semplice da configurare
 - Al primo avvio l'app controlla il tuo PC (memoria, scheda grafica, spazio libero su disco) e consiglia il modello migliore che vi funzioni bene, con una spiegazione chiara.
 - Un clic lo scarica. I download si possono mettere in pausa e riprendere, e ogni file viene verificato prima di essere usato.
@@ -74,9 +76,9 @@ I modelli vengono scaricati dalle pagine dei loro editori su Hugging Face. Ogni 
 
 Nessun nome di prodotti di terzi nelle parole chiave (politica Store 10.1.3).
 
-## Novità di questa versione (1.0.10)
+## Novità di questa versione (1.0.11)
 
-Altri strumenti su questo PC possono essere autorizzati a usare Portal AI Host tramite un token che si crea e si approva in Impostazioni > Accesso degli strumenti. È disattivato per impostazione predefinita, ogni token ha dei limiti e si può revocare subito. Le impostazioni sono ora un breve elenco di argomenti invece di un'unica pagina lunga. Le app ora possono chiedere che una richiesta non venga mai inviata all'altro PC.
+L'host ora può usare anche i modelli di altre app di IA già in esecuzione su questo PC. È disattivato per impostazione predefinita, raggiunge solo app di questo PC e lo si consente app per app. Le impostazioni si aprono ora su una pagina iniziale con schede di stato in tempo reale e una casella di ricerca, e ogni pagina si può reimpostare con Ripristina predefiniti.
 
 Le funzionalità vocali, di creazione immagini e gli strumenti video richiedono un PC Intel o AMD. Non sono ancora disponibili sui PC Arm.
 
