@@ -9,6 +9,9 @@ deleting user data, creating repos or accounts, and brand or identity choices. E
 1. **Native review of machine translations.** The 1.0.8 What's new, the 1.0.9 text and the 19 user guides were translated by machine. Options: ship as they are, or pay for a native check per language. Recommendation: ship now, check the top languages first. Blocks: nothing.
 2. **Turn on "Relay access key" in Host Settings** (Other devices > Also reach this PC away from home). The relay is already updated. Owner action.
 3. **Hardware tests on the NVIDIA and Best-tier PCs.** Owner action; blocks the "tested on real hardware" claim for those tiers.
+4. **ACE-Step licence clearance (music creation and stems).** Check the weight licence and the training-data terms. Until cleared, ACE-Step stays `non_commercial` with `licence_review: pending` in `engine/music.lock.json`, the Store gate refuses it, and the Store build reports music and stems as `no_model`. Recommendation: clear both before any Store music work. Blocks: the Store phase only; the personal build proceeds (docs/design/music-stems.md).
+5. **"Made with Portal" tag on music files.** Options: no tag; an optional short metadata comment (`Made with Portal`, no PC, user or path info); an audible watermark. Recommendation and default in use: no audible watermark, no required tag, metadata comment off. Also to check before the Store phase: whether the EU AI Act's machine-readable marking of generated audio applies to a local Store app; if so, a metadata marker (never audible) meets it. Blocks: nothing now.
+6. **Retention of Host-made music and stems results.** Stems of a long song are about 1 GB. Options: keep everything (manual "Clear music results" in Settings), or delete results 7 days after the job finished (only the Host's own files by name pattern). Recommendation: 7 days. Default until decided: nothing is deleted automatically. Blocks: nothing.
 
 ## Proceeding on default (the owner may override)
 
