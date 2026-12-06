@@ -46,7 +46,7 @@ this PC.
 | Ollama | `http://127.0.0.1:11434/v1` | `/v1/models` (also `/api/tags`) | OpenAI layer is partial but covers chat and embeddings. |
 | LM Studio | `http://127.0.0.1:1234/v1` | `/v1/models` | Model must be loaded or "JIT" loading enabled. |
 | Jan | `http://127.0.0.1:1337/v1` | `/v1/models` | Server must be started in Jan; may need an API key. |
-| Other (llama.cpp server, vLLM, KoboldCpp) | user-entered | `/v1/models` | Same shape. |
+| Others | see section 8 | `/v1/models` | Same shape; the full list, ports and first-wave choice are in section 8. |
 
 - **Discovery is a probe, not a scan.** "Detect" tries only the three known ports on `127.0.0.1`, with a 1 second
   timeout, and lists what answers. No network scan, no other hosts. The user confirms before anything is saved.
@@ -207,3 +207,67 @@ The apps are significant contributors, so the UI credits each by its own name in
 - Guide, What's new and the Store listing carry one line: the Host works with Ollama, LM Studio and Jan, so people can use the models they already have.
 - Names only, in text. No logos or brand colours until each app's brand rules are checked. The About page says the Host is not affiliated with them.
 - An app is named in the Store text only after it has been tested against a real install ("Works with" is a compatibility claim).
+
+## 8. The wider field and an extensible "Works with" page
+
+Ports and details below are from memory of each project's documentation and must be checked against a real install
+before the first-wave apps are named anywhere (see section 7). "OpenAI API" means chat completions and `/v1/models`;
+embeddings are noted where known.
+
+| App | OpenAI-compatible API | Default address (verify) | Detection fingerprint | Wave |
+|---|---|---|---|---|
+| Ollama | Yes (chat, embeddings, models) | `127.0.0.1:11434` | `GET /` answers "Ollama is running"; `/api/version` | 1 |
+| LM Studio | Yes (chat, embeddings, models) | `127.0.0.1:1234` | `/v1/models` plus `/api/v0/models` (LM Studio only) | 1 |
+| Jan | Yes | `127.0.0.1:1337` | `/v1/models`; needs the API server started and may need a key | 1 |
+| llama.cpp server | Yes (chat, embeddings with `--embeddings`, models) | `127.0.0.1:8080` | `GET /props` or `/health` (llama.cpp only) | 1 (it is the Host's own engine family; cheap) |
+| KoboldCpp | Yes under `/v1` (plus its own API) | `127.0.0.1:5001` | `GET /api/extra/version` | 2 |
+| GPT4All | Yes, opt-in "local API server" setting; chat and models, embeddings limited | `127.0.0.1:4891` | `/v1/models` with GPT4All-style ids; port | 2 |
+| text-generation-webui (oobabooga) | Yes when started with `--api` | `127.0.0.1:5000` | `/v1/internal/model/info` (webui only) | 2 |
+| LocalAI | Yes, the most complete (chat, embeddings, images, audio) | `127.0.0.1:8080` (clashes with llama.cpp) | `/version`, `/system`, readiness `/readyz` | 2 |
+| Msty | Local AI service is Ollama-compatible and OpenAI-style; the port is not a stable default | user-entered (verify) | none reliable; treated as a manual add until verified | 2, manual add |
+| vLLM | Yes (chat, embeddings, models) | `127.0.0.1:8000` | `/version`, `/v1/models` | 3: mostly Linux, so on Windows it runs in WSL or Docker, which is not a typical local-app setup; works through manual add |
+| AnythingLLM | Developer API under `/api/v1` with an API key; its "OpenAI-compatible" endpoint talks to **workspaces** (documents plus a model), not raw models | `127.0.0.1:3001` | `/api/ping` | Not a model backend. Later and separate: it answers with the user's documents and its own model choice, so it cannot honour the Host's model contract. Offer it only as a manual add with a clear label. |
+
+**Why this wave order.** Wave 1 is the apps with the largest user base and a stable, well-documented OpenAI layer, plus
+llama.cpp, which costs almost nothing extra. Wave 2 are real backends but smaller audiences or opt-in setups that need
+a real-install check first. Wave 3 and AnythingLLM do not fit a "Windows user already runs this" story or the model
+contract.
+
+### 8.1 Extensible by data, not code
+
+A new app that speaks the OpenAI API should need a data entry, not a release.
+
+- **Backend profiles.** Each app is a small JSON profile: `id`, `name`, `probe_ports[]`, `fingerprint` (a path and a
+  string or JSON key to match), `models_path`, optional `capabilities_path` and how to read it, `auth` (`none`,
+  `bearer`), `embedding_support`, `notes`. Profiles ship in the package, and a newer signed list can add profiles
+  between releases, the same way the signed upscale and vision model lists work.
+- **Generic profile.** "OpenAI-compatible server" has no fingerprint: the user enters a name, address and optional key,
+  and the Host checks `/v1/models`. Any app not in the list works this way today, so Msty, AnythingLLM and future apps
+  are never blocked on a release.
+- **What a profile cannot do.** It cannot change the loopback-only rule, the dropped-unknown-fields rule or the
+  per-app grant, and it cannot execute anything. It only describes how to recognise and read an app. A profile with a
+  non-loopback probe address is rejected at load.
+- **Port clashes.** llama.cpp and LocalAI both default to 8080, and others change ports freely. Detection therefore
+  fingerprints the answer, not just "the port is open", and shows "something is answering on 8080 that looks like an
+  OpenAI server" with the generic profile when no fingerprint matches.
+- **Custom profiles.** An advanced user can add their own profile file in the Host's data folder; it goes through the
+  same validation. Nothing in a profile is trusted for display without escaping.
+
+### 8.2 Settings page changes
+
+The "Works with" detected strip is built from the profiles (one chip per profile whose fingerprint matched), so a new
+profile adds a chip with no UI change. The credit rules in section 7 apply to every profile: the app's own name, text
+only, named in Store text only after it was tested.
+
+### 8.3 Effort impact
+
+Profiles instead of per-app code add about half a day to direction A, and then saves effort for every later app.
+Wave 1 test work is a fake server per fingerprint (four) plus the generic one; wave 2 apps are added as profiles after
+a check on a real install.
+
+### 8.4 Open questions
+
+1. Wave 1 as above (Ollama, LM Studio, Jan, llama.cpp), the rest as profiles after real-install checks? (Recommended.)
+2. A signed profile list delivered between releases, or profiles only inside the package at first? (Recommend
+   package-only in the first release; add the signed list once the format has settled.)
+3. AnythingLLM: manual add only, with a label that it answers from its workspaces? (Recommended.)
