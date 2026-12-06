@@ -19,6 +19,26 @@ using Portal.AiHost.Core.Runtime;
 
 namespace Portal.AiHost.Server;
 
+/// <summary>
+/// Set <c>PORTALAIHOST_LOOPBACK_ONLY=1</c> (the test projects do) and the LAN listener refuses any address that is
+/// not loopback, including "every interface". No test can then open a port on the real network, which would raise a
+/// Windows Firewall prompt. Unset in the real host, so production binding is unchanged.
+/// </summary>
+public static class LoopbackOnlyGuard
+{
+    public const string Variable = "PORTALAIHOST_LOOPBACK_ONLY";
+
+    public static bool Enabled => Environment.GetEnvironmentVariable(Variable) == "1";
+
+    public static void Check(IPAddress? bind)
+    {
+        if (Enabled && (bind is null || !IPAddress.IsLoopback(bind)))
+        {
+            throw new InvalidOperationException("Loopback-only mode: a listener must bind a loopback address.");
+        }
+    }
+}
+
 public sealed class LanServerOptions
 {
     public required X509Certificate2 Certificate { get; init; }
@@ -100,6 +120,7 @@ public sealed class LanServer : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(pairing);
         ArgumentNullException.ThrowIfNull(verifier);
         ArgumentNullException.ThrowIfNull(options);
+        LoopbackOnlyGuard.Check(options.BindAddress);
         var server = new LanServer(runtime, pairing, verifier, sessions, options);
         var app = server.Build();
         try
