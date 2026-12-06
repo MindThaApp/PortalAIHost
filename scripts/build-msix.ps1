@@ -334,6 +334,10 @@ try {
         if ($PublisherDisplayName) { $lm.SelectSingleNode('/f:Package/f:Properties/f:PublisherDisplayName', $ns).InnerText = $PublisherDisplayName }
         $lm.Save((Join-Path $layout 'AppxManifest.xml'))
 
+        # Store gate on the finished layout of every architecture: no model weight outside a cleared lock entry, no Python
+        # runtime or music add-on, nothing named like Demucs or MUSDB (docs/design/music-stems.md section 4).
+        if ($Store) { & (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -Layout $layout }
+
         $msix = Join-Path $out "PortalAIHost_${Version}_$a.msix"
         & $makeappx pack /d $layout /p $msix /o 2>&1 | Select-String 'error|fail' | ForEach-Object { Write-Host $_.Line }
         if (-not (Test-Path $msix)) { throw "makeappx pack failed for $a." }
