@@ -156,6 +156,24 @@ internal sealed class ControlHandler(HostShell shell)
                     .ConfigureAwait(false);
                 return ControlPipe.Ok(id);
 
+            // Tool tokens: minted and revoked only here (the host window), never over HTTP.
+            case ControlTypes.ToolsGet:
+                return Ok(id, Tools(runtime).ListToolTokens(), AiHostJsonContext.Default.ToolTokenListing);
+
+            case ControlTypes.ToolsSetEnabled:
+                await Tools(runtime).SetToolAccessAsync(Payload(r, AiHostJsonContext.Default.ToolAccessCommand)!.Enabled, ct)
+                    .ConfigureAwait(false);
+                return Ok(id, Tools(runtime).ListToolTokens(), AiHostJsonContext.Default.ToolTokenListing);
+
+            case ControlTypes.ToolsCreate:
+                return Ok(id, await Tools(runtime).CreateToolTokenAsync(Payload(r, AiHostJsonContext.Default.ToolTokenCreate)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.ToolTokenCreated);
+
+            case ControlTypes.ToolsRevoke:
+                await Tools(runtime).RevokeToolTokenAsync(Payload(r, AiHostJsonContext.Default.ClientRevoke)!.TokenId, ct)
+                    .ConfigureAwait(false);
+                return Ok(id, Tools(runtime).ListToolTokens(), AiHostJsonContext.Default.ToolTokenListing);
+
             case ControlTypes.ListModels:
                 return Ok(id, await shell.Models.ListAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.ModelListing);
 
@@ -714,6 +732,10 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static ControlEnvelope Ok<T>(string? id, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info) =>
         ControlPipe.Ok(id, JsonSerializer.SerializeToElement(value, info));
+
+    private static Portal.AiHost.Core.Auth.IToolTokens Tools(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
+        runtime.Registry as Portal.AiHost.Core.Auth.IToolTokens ??
+        throw new ApiException(ErrorCodes.FeatureDisabled, "Tool tokens are not available.");
 
     private static T? Payload<T>(ControlEnvelope r, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info, bool optional = false)
         where T : class

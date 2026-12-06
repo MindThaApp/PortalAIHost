@@ -71,8 +71,28 @@ public sealed class FallbackRouter : IInferenceBackend
     private bool LinkDown() =>
         _link.Status.State is RemoteLinkState.Unreachable or RemoteLinkState.Revoked or RemoteLinkState.FingerprintChanged;
 
+    /// <summary>True when the request carries <c>X-Portal-Local-Only: 1</c>: it must never be sent to the paired PC.</summary>
+    public static bool IsLocalOnly(ApiContext context) =>
+        context.Request.Headers.TryGetValue(HeaderNames.LocalOnly, out var value) &&
+        string.Equals(value.Trim(), "1", StringComparison.Ordinal);
+
     public async Task HandleAsync(InferenceRoute route, ApiContext context)
     {
+        if (IsLocalOnly(context))
+        {
+            // Local only: this laptop answers when the user allows its model (client_fallback local); otherwise refuse
+            // rather than send the request away. The refusal names no PC, address or route.
+            if (!LocalWanted(route))
+            {
+                throw new ApiException(ErrorCodes.RemoteRouteRefused,
+                    "This request may only run on this PC, and this host sends requests to another PC.");
+            }
+
+            // A per-request exception: where other apps' chats go (serves_from, the Home chip) does not change.
+            await _local.HandleAsync(route, context).ConfigureAwait(false);
+            return;
+        }
+
         if (LocalWanted(route) && LinkDown())
         {
             // The PC is known to be away: do not make the app wait for another connect attempt.
