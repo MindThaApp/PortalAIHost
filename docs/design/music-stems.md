@@ -147,12 +147,17 @@ weights by accident.
 - New parameter `-MusicLockFile` (default `engine/music.lock.json`); its models join the allowed list under the same
   `Test-Cleared` rule.
 - Scan the whole layout for weight files by extension: `.onnx`, `.safetensors`, `.ckpt`, `.pt`, `.pth`, `.th`, `.bin`,
-  `.gguf`, `.npz`. Each must match a lock entry by name and SHA-256 and be cleared. The existing voice exemption stays,
-  and files that other lock files already license (voice, upscale) are matched against those. Before the change lands,
-  one run against the current 1.0.9 Store layout lists every weight-like file it holds, so no shipped file is refused
-  by surprise.
-- Fail when the layout holds a Python runtime or packages: `python*.exe`, `pythonw.exe`, `python3*.dll`,
-  `site-packages`, `*.pyd`, or an `install.json` add-on marker.
+  `.gguf`, `.npz`, `.pkl`, `.h5`, `.pb`, `.ort`, `.tflite`, `.msgpack`. Each must match a lock entry by name and SHA-256
+  and be cleared. The voice exemption stays for the speech model folders of `voice.lock.json` (licensed by their
+  archive's SHA-256), but only for `.onnx` and `.bin` (or the entry's own `weight_extensions`); any other weight type
+  there needs its own lock entry. Before each rule change, `-ListWeights` runs against the current Store layouts
+  (1.0.9 and 1.0.10: 14 weight files each, all passing), so no shipped file is refused by surprise.
+- Fail when the layout holds Python runtime, code or packages: `python*.exe`, `pythonw.exe`, `python3*.dll`,
+  `pythonXY.dll`, `python3*.zip`, `*._pth`, `libpython*`, `*.py`, `*.pyc`, `*.pyd`, a `site-packages` or `__pycache__`
+  folder, or an `install.json` add-on marker. A speech model's own `.py` file passes only when its voice lock entry
+  lists it in `allowed_scripts` (Kokoro's `dict/generate_user_dict.py`).
+- Fail on any archive (`.zip`, `.7z`, `.rar`, `.tar`, `.tgz` and the other `.tar.*` compressions) that is not on the
+  `allowed_archives` list (path and SHA-256) of the vision or music lock file. The list is empty today.
 - Fail when the layout holds any file whose name contains `demucs`, `htdemucs` or `musdb`.
 
 ## 5. The Python add-on (personal build)

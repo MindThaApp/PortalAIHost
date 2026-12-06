@@ -44,7 +44,7 @@ public sealed class MusicLicenceGateTests : IDisposable
         return null;
     }
 
-    private (int Code, string Output) Gate(string layout, string musicLock)
+    private (int Code, string Output) Gate(string layout, string musicLock, string? voiceLock = null)
     {
         var shell = Pwsh();
         Assert.SkipWhen(shell is null, "PowerShell is not on PATH.");
@@ -60,6 +60,12 @@ public sealed class MusicLicenceGateTests : IDisposable
             "-MusicLockFile", musicLock })
         {
             psi.ArgumentList.Add(a);
+        }
+
+        if (voiceLock is not null)
+        {
+            psi.ArgumentList.Add("-VoiceLockFile");
+            psi.ArgumentList.Add(voiceLock);
         }
 
         using var p = Process.Start(psi)!;
@@ -155,6 +161,99 @@ public sealed class MusicLicenceGateTests : IDisposable
         // An ordinary layout without any of these still passes.
         var (ok, okOutput) = Gate(Layout((Path.Combine("engine", "ffmpeg", "ffmpeg.exe"), [1]), ("PortalAIHost.exe", [2])), cleared);
         Assert.True(ok == 0, okOutput);
+    }
+
+    [Fact]
+    public void Gate6_the_wider_weight_types_fail_wherever_they_sit()
+    {
+        var cleared = MusicLock("commercial_ok", "cleared", Sha(Weights));
+        foreach (var rel in new[] { Path.Combine("engine", "m.pkl"), "k.h5", Path.Combine("engine", "music", "g.pb"), Path.Combine("x", "o.ort"),
+            Path.Combine("engine", "t.tflite"), Path.Combine("engine", "f.msgpack") })
+        {
+            var (code, output) = Gate(Layout((AceFile, Weights), (rel, [1])), cleared);
+            Assert.True(code != 0, rel);
+            Assert.Contains(Path.GetFileName(rel), output, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void Gate7_embedded_python_code_and_caches_fail()
+    {
+        var cleared = MusicLock("commercial_ok", "cleared", Sha(Weights));
+        foreach (var rel in new[] { Path.Combine("engine", "music", "python311.zip"), Path.Combine("engine", "python311._pth"), Path.Combine("lib", "run.py"),
+            Path.Combine("lib", "run.cpython-311.pyc"), Path.Combine("lib", "libpython3.11.so"), "python27.dll", Path.Combine("lib", "__pycache__", "x.txt") })
+        {
+            var (code, output) = Gate(Layout((rel, [1])), cleared);
+            Assert.True(code != 0, rel);
+            Assert.Contains("Python", output, StringComparison.Ordinal);
+        }
+    }
+
+    private string MusicLockWithArchive(string path, string sha)
+    {
+        var file = Path.Combine(_root, "music-archives-" + Guid.NewGuid().ToString("N") + ".json");
+        File.WriteAllText(file, $$"""
+            { "allowed_archives": [ { "path": "{{path}}", "sha256": "{{sha}}" } ], "models": [] }
+            """);
+        return file;
+    }
+
+    [Fact]
+    public void Gate8_archives_fail_unless_the_lock_file_allows_that_path_and_hash()
+    {
+        var empty = MusicLockWithArchive("none.zip", Sha([0]));
+        foreach (var rel in new[] { "a.zip", Path.Combine("engine", "b.7z"), Path.Combine("engine", "c.tar.gz"), Path.Combine("x", "d.tgz"),
+            Path.Combine("x", "e.tar"), Path.Combine("x", "f.tar.bz2"), Path.Combine("x", "g.rar") })
+        {
+            var (code, output) = Gate(Layout((rel, [1, 2])), empty);
+            Assert.True(code != 0, rel);
+            Assert.Contains("archive", output, StringComparison.Ordinal);
+        }
+
+        byte[] zip = [3, 4, 5];
+        var allowed = MusicLockWithArchive("engine/tools/pack.zip", Sha(zip));
+        var (ok, okOutput) = Gate(Layout((Path.Combine("engine", "tools", "pack.zip"), zip)), allowed);
+        Assert.True(ok == 0, okOutput);
+        var (wrongHash, wrongOutput) = Gate(Layout((Path.Combine("engine", "tools", "pack.zip"), [9])), allowed);
+        Assert.NotEqual(0, wrongHash);
+        Assert.Contains("SHA-256", wrongOutput, StringComparison.Ordinal);
+        var (elsewhere, _) = Gate(Layout((Path.Combine("engine", "pack.zip"), zip)), allowed);
+        Assert.NotEqual(0, elsewhere);
+
+        // .NET's own System.Formats.Tar.dll (in every Store layout) is not an archive.
+        var (dll, dllOutput) = Gate(Layout(("System.Formats.Tar.dll", [1]), (Path.Combine("engine", "voice", "System.Formats.Tar.dll"), [1])), empty);
+        Assert.True(dll == 0, dllOutput);
+    }
+
+    [Fact]
+    public void Gate9_the_voice_folder_exemption_covers_only_speech_model_types_and_listed_scripts()
+    {
+        var cleared = MusicLock("commercial_ok", "cleared", Sha(Weights));
+        var voiceLock = Path.Combine(_root, "voice-" + Guid.NewGuid().ToString("N") + ".json");
+        File.WriteAllText(voiceLock, """
+            { "models": [ { "folder": "fixed", "license": "Apache-2.0", "allowed_scripts": [ "dict/generate_user_dict.py" ] },
+                          { "folder": "stt", "license": "MIT" } ] }
+            """);
+        var fixedDir = Path.Combine("engine", "voice", "models", "fixed");
+        var (ok, okOutput) = Gate(Layout((Path.Combine(fixedDir, "model.onnx"), [1]), (Path.Combine(fixedDir, "voices.bin"), [2]),
+            (Path.Combine(fixedDir, "dict", "generate_user_dict.py"), [3]), (Path.Combine("engine", "voice", "models", "stt", "enc.onnx"), [4])), cleared, voiceLock);
+        Assert.True(ok == 0, okOutput);
+
+        foreach (var rel in new[] { Path.Combine(fixedDir, "extra.pt"), Path.Combine(fixedDir, "w.pkl"), Path.Combine(fixedDir, "w.safetensors"),
+            Path.Combine("engine", "voice", "models", "stt", "x.msgpack") })
+        {
+            var (code, output) = Gate(Layout((Path.Combine(fixedDir, "model.onnx"), [1]), (rel, [5])), cleared, voiceLock);
+            Assert.True(code != 0, rel);
+            Assert.Contains(Path.GetFileName(rel), output, StringComparison.Ordinal);
+        }
+
+        // A script the entry does not list, or a listed one in another folder, still fails.
+        foreach (var rel in new[] { Path.Combine(fixedDir, "dict", "other.py"), Path.Combine("engine", "voice", "models", "stt", "dict", "generate_user_dict.py") })
+        {
+            var (code, output) = Gate(Layout((rel, [6])), cleared, voiceLock);
+            Assert.True(code != 0, rel);
+            Assert.Contains("Python", output, StringComparison.Ordinal);
+        }
     }
 
     [Fact]
