@@ -1,0 +1,139 @@
+# Photo Filter (`photofilter`)
+
+A command-line tool that finds your family's photos among tens of thousands of recovered pictures. It uses the face
+analysis of Portal AI Host on this PC. Nothing leaves the PC: the tool only talks to the Host on `127.0.0.1`, has no
+telemetry, and writes only to the folders you name.
+
+**Your photos are never changed.** The tool only reads them. It never moves, renames or deletes anything in the photos
+folders. In `copy` mode it makes new copies in a separate output folder, under a name that is free (`IMG_1.jpg`, then
+`IMG_1 (2).jpg`), and checks each copy by size. It refuses an output folder inside a photos folder.
+
+## What you need
+
+- Portal AI Host installed, with its face models ready. The Host window shows when face analysis is available. If it is
+  not, the tool says so (`faces.analyse` is not listed) and stops without doing anything.
+- A folder for the cache, for example `D:\PhotoFilter\cache`, and one for the results, for example
+  `D:\PhotoFilter\out`. Neither may be inside your photos folder, and neither may be `C:\Dev` or directly inside it.
+
+Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` (see "Building it" at the end).
+
+## Steps
+
+1. **Start Portal AI Host and approve the tool.** The first time, the tool asks the Host for access and the Host window
+   asks "Photo Filter wants to use Portal AI Host. Allow?". Choose Allow. The tool waits up to 10 minutes. The access
+   token is stored encrypted for your Windows user in `%LOCALAPPDATA%\PortalPhotoFilter`. Add `--no-token-file` to keep
+   it in memory only (then you approve each run).
+
+2. **Index the photos** (the long step):
+
+   ```
+   photofilter index --photos D:\Recovered --cache D:\PhotoFilter\cache
+   ```
+
+   Add `--photos` more than once for more folders. It looks at `.jpg .jpeg .png .webp` (any letter case), skips files
+   under 20 KB or over 64 MB, and tells you how many files of other types it ignored. Every 200 pictures it prints the
+   speed and the time left. Press **Ctrl+C** to stop. Everything done so far is saved, and running the same command again
+   carries on where it stopped. Pictures that have not changed (same path, size and time) are never analysed twice.
+   Damaged pictures are normal on a recovered disk; they are listed in `failures.csv` in the cache folder and the run
+   goes on.
+
+3. **Look at who is in the photos.**
+
+   ```
+   photofilter cluster --cache D:\PhotoFilter\cache --out D:\PhotoFilter\clusters --mode copy
+   ```
+
+   This groups all faces into people-like groups. `clusters.csv` lists each group (size, and its five best photos with
+   the face's position as `x y width height`). With `--mode copy` the best photos of the largest groups are copied into
+   `cluster-0001`, `cluster-0002`, ... (largest first). Open those folders to see who is who. Groups with fewer than
+   `--min-faces` (default 5) faces are listed as `rare` and not copied.
+
+4. **Make the people folders.** Create one folder per person, with 3 to 5 clear photos of that person each: front-facing,
+   sharp, good light, ideally from different years. Copy a few from the cluster folders:
+
+   ```
+   D:\PhotoFilter\people\Mum\1.jpg  2.jpg  3.jpg
+   D:\PhotoFilter\people\Dad\...
+   D:\PhotoFilter\people\Sara\...
+   ```
+
+   If a reference photo shows several faces, the tool uses the largest one and says so. Prefer photos with only that
+   person. It warns about a reference with no face.
+
+5. **Match, first as a list, then copy.**
+
+   ```
+   photofilter match --cache D:\PhotoFilter\cache --people D:\PhotoFilter\people --out D:\PhotoFilter\out
+   photofilter match --cache D:\PhotoFilter\cache --people D:\PhotoFilter\people --out D:\PhotoFilter\out --mode copy
+   ```
+
+   The default `--mode list` writes only files: `matches.csv` (path, person, best score, face count, size, date),
+   `unknown-faces.csv` (photos with a match that also show faces nobody named) and `summary.txt`. Check the numbers, then
+   run again with `--mode copy`. A photo with several family members is copied into each person's folder under
+   `<out>\<Person>\`, and keeps its original last-write time. Running `copy` again does not duplicate photos that are
+   already there. Result files that already exist are never replaced; new ones get `(2)`, `(3)`, ... in the name.
+
+`photofilter status --cache D:\PhotoFilter\cache` shows how many pictures are indexed, how many have faces, the failures
+and a time estimate for the rest.
+
+## How long it takes
+
+About 5 to 10 pictures per second from start to finish, so 100,000 pictures take roughly 3 to 6 hours. The Host analyses
+one picture at a time, so extra speed has to come from the Host's hardware (a GPU helps). It is safe to stop and run again
+at any time, and the later steps (cluster, match) take seconds to a few minutes, so you can try thresholds freely.
+
+Keep the PC awake while it runs. If the Host closes, the tool stops with a message; start the Host and run the same
+command again.
+
+## Choosing the thresholds
+
+Scores are the cosine similarity of two faces (1.0 = identical).
+
+- `--threshold` (match, default **0.363**): the value recommended for the SFace model. The same person usually scores
+  0.363 or more, different people usually score below 0.2. A face counts as a person if it reaches the threshold against
+  any one reference photo **or** against the average of all references.
+  - Too many wrong photos: raise it to 0.40 or 0.45.
+  - Missing photos: lower it to 0.30 (expect some wrong ones, check `matches.csv` scores).
+- `--min-quality` (default **0.3**): faces below this (small, blurred, turned away) are ignored. Lower it to 0.15 to look
+  for faces in poorer photos; more misses are recovered, and more wrong matches appear.
+- `--tie-margin` (match, default 0.05): a face that fits two people (for example siblings) goes to the best one, and to
+  the other as well if it is within this many points.
+- `--threshold` (cluster, default **0.45**): stricter than matching on purpose, so that different people are not merged.
+  The same person may appear in two or three groups (for example child and adult photos); just use photos from each.
+
+## What a miss looks like
+
+- **Faces under about 2% of the picture's long side** are not found by the Host at all (tiny faces in wide shots).
+- **Children and babies change a lot**: use a reference photo from each period, or several per person.
+- **Profiles, sunglasses, masks, heavy blur, very dark photos** give low quality or no match.
+- **A reference that is not the person's best face** (turned head, another person in the frame) lowers the scores of
+  every photo. If a person gets few matches, replace weak references with 3 to 5 sharp, front-facing ones.
+- A photo with the right person who does not show up in `matches.csv`: look at its score with a lower
+  `--min-quality`/`--threshold`, or find it through `clusters.csv`.
+- Pictures with no detectable face (landscapes, documents, faces too small) are never matched.
+
+## Files and where they go
+
+| Where | What |
+|---|---|
+| cache folder | `segment-000001.jsonl` ... (results, append-only, never edited), `failures.csv`. Contains face data and photo paths: keep it private. |
+| output folder | `matches.csv`, `unknown-faces.csv`, `summary.txt`, `copy-log.csv` (copy mode), `<Person>\` copies, `clusters.csv`, `cluster-0001\...` |
+| `%LOCALAPPDATA%\PortalPhotoFilter` | The access token, encrypted for your Windows user. Delete it to sign out. |
+
+Exit codes: 0 done, 2 wrong command line or unsafe folder, 3 Host not running / not allowed, 4 Host has no face analysis,
+5 stopped with Ctrl+C, 6 some copies failed (see `copy-log.csv`).
+
+## Building it
+
+```
+dotnet publish tools/PhotoFilter -c Release -r win-x64 --self-contained false -o <dir>
+```
+
+Use a folder outside the repository for `<dir>` (for example under `%TEMP%` or a `builds` folder that is not committed).
+It needs the .NET 10 runtime on the PC. Then run `<dir>\photofilter.exe`.
+
+Tests (no Host or models needed; they use a fake Host on a loopback port and generated pictures in `%TEMP%`):
+
+```
+dotnet test --project tests/PhotoFilter.Tests
+```
