@@ -972,7 +972,7 @@ ffmpeg (x64 only) and both face models are installed.
 
 | Route | What it does |
 |---|---|
-| `GET /host/vision/models` | The vision models on this PC, as a JSON array: `[{ "id", "version", "task", "dim"?, "licence_class", "source", "languages"? }]`. `task` is `face_detect` (finds faces), `face` (embeds an aligned face), `embed` (embeds pictures and texts into one space, below) or, later, `caption`, `ocr`. `licence_class` is `commercial_ok` or `non_commercial`. `source` is `catalogue` (pinned by the host) or `custom` (the owner's own folder, below). |
+| `GET /host/vision/models` | The vision models on this PC, as a JSON array: `[{ "id", "version", "task", "dim"?, "licence_class", "source", "languages"? }]`. `task` is `face_detect` (finds faces), `face` (embeds an aligned face), `embed` (embeds pictures and texts into one space, below), `caption` or `ocr` (picture captions and text recognition, below; listed only while a model is installed). `licence_class` is `commercial_ok` or `non_commercial`. `source` is `catalogue` (pinned by the host) or `custom` (the owner's own folder, below). |
 | `POST /host/faces/analyse` | `{ "upload_id": "upl_...", "model"?: "<face model id>" }`. `200` with `{ "model": { "id", "version", "dim" }, "faces": [ { "box": [x, y, w, h], "score", "landmarks": [[x, y] x 5], "quality", "embedding" } ], "width", "height" }`. |
 
 - The upload must be one of this app's picture uploads (PNG, JPEG or WebP). Another app's id, an unknown or expired id is `404 not_found`; a video upload is `400 unsupported_media`; a malformed id is `400 invalid_request`.
@@ -1009,6 +1009,71 @@ POST /host/vision/embed
 - A damaged picture fails the whole request with `400 decode_failed` and `param` `items[i].upload_id` (a file over 256 MiB or a picture over 150 megapixels: `413 request_too_large`, same `param`): drop that item and send the rest again. Other errors: `404 model_not_installed` (no embedding model, or the named `model` is not installed; `param` is `model`), `400 unsupported_parameter` (a custom `embed` model, which this host cannot run), `503 engine_missing` (no helper, or pictures without ffmpeg; for example on Arm64), `500 engine_error` (retry once).
 - One request runs at a time (faces and embeddings share the line) and two more may wait; the next is `429 queue_full` with `retry_after_ms` (and `Retry-After`). Send one request at a time per app. Speed (measured on a 12-core PC with a mid-range graphics card): the picture tower alone takes about 25 ms per picture on DirectML and about 220 ms on the CPU; with decoding (ffmpeg, three pictures at a time, below-normal priority) a batch of 32 pictures of 2 megapixels takes about 3 to 7 seconds on the CPU and 2 to 7 seconds on DirectML, depending on how busy the PC is. A text takes about 15 ms. The first call after a few idle minutes also loads the models (2 to 5 seconds). The models are freed after 3 idle minutes.
 - The picture tower runs in float32. The text tower is the 8-bit export (a third of the disk space, used only for short queries): a text vector differs from the full-precision one by a cosine similarity of 0.95 to 0.99, which changes the order of search results very little (rank correlation 0.97 against the full-precision pair on test pictures). Vectors can differ in the last digits between a batch of one and a batch of eight, and between DirectML and the CPU (cosine above 0.999): compare by similarity, never by equality.
+
+### Picture captions and text recognition (apps on this PC only)
+
+`POST /host/vision/caption` describes a picture in words and `POST /host/vision/ocr` reads the text in a picture, for a
+media library (search by what is in a picture, search inside scans). Everything runs on this PC; pictures and the
+texts that come out are never logged, stored or sent anywhere. The input is only the caller's own picture uploads
+(`upl_...`), never a path. Over the LAN or the relay both routes answer `404 feature_disabled`, before the body is read;
+a tool token is refused with `403 tool_scope_denied`. **This Host version ships the contract with no model**: until a
+model is installed both routes answer `404 model_not_installed` (message "No caption model is installed on this PC." or
+"No OCR model is installed on this PC.") after the upload checks, and capabilities report `available: false`.
+
+```
+POST /host/vision/caption
+{ "upload_id": "upl_...", "style"?: "short" | "detailed", "language"?: "en", "model"?: "<caption model id>" }
+200 { "model": { "id": "...", "version": "..." }, "text": "A dog on a beach." }
+
+POST /host/vision/ocr
+{ "upload_id": "upl_...", "languages"?: ["en", "de"], "model"?: "<ocr model id>" }
+200 { "model": { "id": "...", "version": "..." }, "text": "Invoice 42
+Total 9.99",
+      "lines"?: [ { "text": "Invoice 42", "box": [x, y, w, h] }, ... ] }
+```
+
+- `style` is `short` (one sentence; the default) or `detailed` (a few sentences); anything else is `400 invalid_request`
+  (`param` `style`). `language` is a language tag (`en`, `de-DE`; letters and digits in groups of up to 8 joined by
+  dashes, at most 35 characters; `param` `language`): a model that cannot write that language answers in its own, so show
+  the caption as given. `languages` of an OCR request is a hint of up to 8 such tags (`400 invalid_request`, `param`
+  `languages` or `languages[i]`). `model` is an id from `GET /host/vision/models` (1 to 64 characters).
+- `text` of a caption is plain text of at most 4000 characters. `text` of an OCR answer is all text in reading order, lines
+  joined by a line feed, at most 100000 characters. `lines` (at most 2000, each text at most 2000 characters) is present
+  only when the model gives line boxes; `box` is x, y, width, height in pixels of the upright picture (EXIF orientation
+  applied), as for faces. The host removes control characters, invisible direction marks and zero-width characters from
+  every text and replaces broken characters with U+FFFD, so a text is safe to show and to store. A line whose cleaned text
+  is empty or whose box is not four finite numbers is left out.
+- The upload must be one of this app's picture uploads (PNG, JPEG or WebP). Another app's id, an unknown or expired id is
+  `404 not_found`; a video upload is `400 unsupported_media`; a malformed id is `400 invalid_request` (`param` `upload_id`).
+- One request of any vision route (faces, embeddings, captions, text) runs at a time and two more may wait; the next is
+  `429 queue_full` with `retry_after_ms` (and `Retry-After`). Pause, ease-off and the app grant apply as to every route.
+- Error codes, in the names of this API (the media-library request calls the same conditions `model_missing`,
+  `unsupported_format`, `too_large`, `decode_failed`, `busy` and `unavailable`):
+
+  | Condition | Status and code |
+  |---|---|
+  | No model installed, or the named `model` is not (`param` `model`) | `404 model_not_installed` |
+  | A video upload, or a file that is not a picture | `400 unsupported_media` |
+  | A file over 256 MiB or a picture over 150 megapixels | `413 request_too_large` |
+  | A damaged picture | `400 decode_failed` (skip the file) |
+  | The line is full | `429 queue_full` with `retry_after_ms` |
+  | No helper on this PC (for example Arm64), or the helper did not start | `503 engine_missing` |
+  | The model failed or gave no text | `500 engine_error` (retry once) |
+
+- Capabilities: `GET /host/capabilities` has a `vision` object (additive; an older Host leaves it out, and so does
+  every answer to a paired device):
+
+  ```json
+  { "vision": { "caption": { "available": false, "detail": "no_model", "models": [] },
+                "ocr":     { "available": true,  "detail": "ready",
+                             "models": [ { "id": "...", "version": "...", "task": "ocr", "licence_class": "commercial_ok",
+                                           "source": "catalogue", "languages": ["en", "de"] } ] } } }
+  ```
+
+  `detail` is `ready` or `no_model` (an open set: any other value means not available). `endpoints` lists `vision.caption`
+  and `vision.ocr` only while the part is available. `GET /host/vision/models` lists the models with `task` `caption` or
+  `ocr` and a `licence_class`; with no model it lists none of them. The Store package lists only `commercial_ok`
+  caption and OCR models (docs/design/vision-endpoints.md).
 
 ### Image upscales
 
