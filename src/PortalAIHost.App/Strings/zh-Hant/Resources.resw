@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>只有與您的金鑰配對的裝置，才能在外出時連到此電腦。您隨時可以建立新金鑰。</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>一眼看到您的記憶體</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>「模型」頁面上的長條會顯示已載入的模型使用多少記憶體和圖形記憶體，並與您的限制比較。</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>來自錄音的聲音</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>此電腦上的應用程式現在可以透過某人說話的短錄音 (包括您自己的聲音) 建立新聲音，但僅在獲得該人同意的情況下才能進行。適用於 Intel 與 AMD 電腦，尚不適用於 Arm 電腦。</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 影片中的聲音</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 影片中的聲音現在使用 Windows 隨附的音訊編碼器製作。如果電腦沒有該編碼器，系統會提示您新增 Windows Media Feature Pack。</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>依內容尋找相片</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>此電腦上的應用程式現在可以依相片中的內容搜尋相片庫，並支援多種語言的文字。一切都只在此電腦上進行。適用於 Intel 和 AMD 電腦，不適用於 Arm 電腦。</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>更清楚聊天在哪裡執行</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>應用程式現在可以得知是此電腦還是已配對的電腦在回答聊天。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>帶我看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>帶我看:{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>
@@ -659,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>要建立新的轉送存取金鑰嗎?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>每部已配對的裝置都必須重新配對，才能透過轉送使用此電腦。在家中則不受影響。</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>建立新金鑰</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>已產生新的轉送金鑰。請重新配對你的裝置，以便在外出時使用此電腦。金鑰包含在配對代碼中，因此不會顯示。</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>此電腦會對外連線到小型轉送服務，讓已配對的裝置可從任何地方連到它。轉送只會傳遞它無法讀取的加密位元組，且每部裝置仍須配對並簽署每個要求。</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>可在外出時連線</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>僅限家用網路</value></data>
@@ -1028,6 +1037,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>此裝置無法使用影片工具。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

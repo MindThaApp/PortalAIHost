@@ -15,6 +15,30 @@ ONNX Runtime: MIT licence, Copyright Microsoft Corporation.
 Model runtime used by the upscale helper `portal-upscale.exe`, which ships in `engine\upscale\` (Microsoft.ML.OnnxRuntime.DirectML 1.23.0, with DirectML).
 Licence: MIT, Copyright Microsoft Corporation. https://github.com/microsoft/onnxruntime
 The upscale models are downloaded by the user to the host's model folders; none is bundled.
+The same runtime runs the face models in the vision helper `portal-vision.exe` (`engine\vision\`).
+
+## YuNet face detector (face_detection_yunet_2023mar)
+
+Face detection model from the OpenCV model zoo (https://github.com/opencv/opencv_zoo, models/face_detection_yunet),
+by Shiqi Yu and contributors. Licence: MIT. Used unchanged (`engine\vision-models\face_detection_yunet_2023mar.onnx`).
+
+## SFace face recognition (face_recognition_sface_2021dec)
+
+Face recognition model from the OpenCV model zoo (https://github.com/opencv/opencv_zoo, models/face_recognition_sface),
+by Yaoyao Zhong and Weihong Deng (paper: "SFace: Sigmoid-Constrained Hypersphere Loss for Robust Face Recognition").
+Licence of the weights: Apache License 2.0. Used unchanged (`engine\vision-models\face_recognition_sface_2021dec.onnx`).
+The model was trained on MS-Celeb-1M; until the terms of that data set are reviewed it is listed as `non_commercial`
+and is left out of Store packages (portable and personal builds only).
+
+## SigLIP 2 base patch16-224 (picture and text embeddings)
+
+Picture and text embedding model by Google (paper: "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic
+Understanding, Localization, and Dense Features"), model repository https://huggingface.co/google/siglip2-base-patch16-224.
+Licence of the weights and code: Apache License 2.0. The ONNX files are exports of the repository
+https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX (commit ba1f3b0, picture tower `vision_model.onnx`,
+text tower `text_model_int8.onnx`, and its `tokenizer.json`), used unchanged as `engine\vision-models\siglip2-base-p16-224.vision.onnx`,
+`siglip2-base-p16-224.text.int8.onnx` and `siglip2-base-p16-224.tokenizer.json`. The tokenizer is the Gemma SentencePiece
+vocabulary that the SigLIP 2 repository ships under the same licence. The host tokenises with its own code.
 
 ## Kokoro-82M (built-in voices)
 
@@ -86,7 +110,7 @@ https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-11-27-12-42 .
 Source code of this exact build: FFmpeg release n8.1.3, https://github.com/FFmpeg/FFmpeg/tree/n8.1.3 (the build adds
 the commits up to a8029b6528, listed in the FFmpeg repository history), with the build recipe and patches in
 https://github.com/BtbN/FFmpeg-Builds . H.264 video is encoded with the Windows Media Foundation encoder that Windows
-provides (h264_mf), not with a bundled encoder; AAC audio uses FFmpeg's own encoder.
+provides (h264_mf), not with a bundled encoder; AAC audio is encoded with the Windows Media Foundation AAC encoder (aac_mf), also supplied by Windows. The host never calls FFmpeg's own AAC encoder.
 
 ## NVIDIA CUDA runtime
 

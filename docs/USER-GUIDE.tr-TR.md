@@ -6,6 +6,25 @@ dosyalarınız kendi cihazlarınızda kalır. Bu kılavuz uygulamanın her böl�
 
 Bir resmin yer alması gereken yerler `[screenshot: ...]` (ekran görüntüsü: ...) olarak işaretlenmiştir.
 
+## Store sürümünün içerdikleri
+
+- Sohbet ve metin modellerini bilgisayarınıza indirip çalıştırın; bellek bütçesi ve yerleşim (ekran kartı, bellek veya işlemci) ayarlanabilir.
+- Bunları bu bilgisayardaki Portal uygulamalarıyla paylaşın; her uygulama için bir izin sorusu çıkar.
+- Ev ağınızdaki diğer cihazları eşleştirin ve bu bilgisayarın modellerini bir dizüstü bilgisayardan kullanın.
+- Cihazlar sayfası: bir cihazı duraklatma, günlük sınırlar, sessiz saatler, her cihazın hangi modelleri kullanabileceği, oyun modu.
+- Güvenilen bir cihaz için aynı anda iki model.
+- Bildirimler, çökme raporları (varsayılan olarak açık, kapatılabilir) ve verileriniz kendi cihazlarınızda kalır.
+
+- Intel ve AMD (x64) bilgisayarlarda görüntü ve video oluşturma, MP4 çıktısı, klip birleştirme ve video yükseltme.
+- Sesler: konuşmadan metne, sesli yanıtlar ve kısa bir kayıttan oluşturulan yeni bir ses; yalnızca konuşan kişi onay verdiğinde.
+  Sesler için Intel veya AMD (x64) bilgisayar gerekir.
+- Röle erişim anahtarı (bölüm 13); röle hizmeti artık güncellendi.
+
+**Arm bilgisayarlarda henüz yok:** görüntü ve video oluşturma, video araçları ve sesler. Sohbet ve model paylaşımı her bilgisayardaki gibi çalışır.
+MP4 videolarındaki ses, Windows ile gelen ses kodlayıcıyı kullanır; bilgisayarınızda yoksa Ayarlar > Sistem > İsteğe bağlı özellikler altından Windows Media Feature Pack ekleyin.
+
+**Fotoğraf kitaplıklarında anlama göre arama:** Host'u kullanan uygulamalar, resimleri ve sözcükleri ortak bir alanda tanımlamasını isteyebilir; böylece bir fotoğraf kitaplığı, fotoğraflarda ne olduğuna göre birçok dilde aranabilir. Bu yalnızca bu bilgisayarda gerçekleşir ve Intel veya AMD (x64) bilgisayar gerektirir.
+
 ## İçindekiler
 
 1. Hızlı başlangıç
@@ -649,7 +668,6 @@ Bunlar planlanmıştır ve bugün uygulamada yoktur.
 
 - **Modeller sayfasında model kategorileri:** görevlere göre gruplanmış (sohbet ve yazı, kodlama, akıl yürütme, görme, gömmeler,
   konuşma) filtreler ve aramayla birlikte.
-- **Bu bilgisayarda görüntü ve video üretimi**; sahneleri bir videoda birleştiren bir "yönetmen" dahil. Video modelleri, motor var
   olana kadar "Yakında" olarak görünecek.
 - **AI Portal'da hangi modelin yanıt vereceğini seçme** ve birbirlerinden yardım isteyen modeller.
 - **macOS sürümü.**

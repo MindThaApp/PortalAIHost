@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Bu PC'ye evin dışından yalnızca anahtarınızla eşleştirilmiş cihazlar ulaşabilir. İstediğiniz zaman yeni bir anahtar oluşturabilirsiniz.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Belleğinizi bir bakışta görün</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Modeller sayfasındaki çubuklar, yüklü modellerin ne kadar bellek ve grafik belleği kullandığını sınırlarınıza göre gösterir.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Kayıttan ses</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir kişinin (kendi sesiniz dâhil) kısa bir konuşma kaydından yeni bir ses oluşturabilir; ancak yalnızca o kişinin onayı olduğunda. Intel ve AMD bilgisayarlarda kullanılabilir, henüz Arm bilgisayarlarda desteklenmiyor.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 videolarındaki ses</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 videolarındaki ses artık Windows ile gelen ses kodlayıcısı kullanılarak oluşturulur. Bilgisayarda bu özellik yoksa Windows Media Feature Pack eklemeniz istenir.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Fotoğrafları içeriğine göre bulun</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir. Her şey bu bilgisayarda kalır. Intel ve AMD bilgisayarlarda kullanılabilir, Arm bilgisayarlarda kullanılamaz.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Sohbetlerinizin nerede çalıştığı daha net</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Uygulamalar artık bir sohbeti bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>
@@ -659,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Yeni bir röle erişim anahtarı oluşturulsun mu?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Bu PC'ye röle üzerinden ulaşmak için eşleştirilmiş her cihazın yeniden eşleşmesi gerekir. Evde hiçbir şey değişmez.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Yeni anahtar oluştur</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Yeni röle anahtarı oluşturuldu. Bu PC&apos;yi evden uzakta kullanmak için cihazlarınızı yeniden eşleştirin. Anahtar eşleştirme kodunun içinde olduğu için gösterilmez.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Bu PC küçük bir röleye dışarı bağlanır, böylece eşleştirilmiş bir cihaz her yerden ulaşabilir. Röle yalnızca okuyamadığı şifrelenmiş baytları iletir ve her cihazın yine eşleştirilmiş olması ve her isteği imzalaması gerekir.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Evin dışından ulaşılabilir</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Yalnızca ev ağı</value></data>
@@ -1028,6 +1037,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Video araçları bu cihazda kullanılamıyor.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

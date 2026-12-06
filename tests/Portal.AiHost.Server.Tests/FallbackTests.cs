@@ -415,6 +415,144 @@ public sealed class FallbackTests : IAsyncLifetime
         Assert.False(_mode!.FallbackPromptPending);
     }
 
+    // ---- Where chats are served from (serves_from) ------------------------------------------------------------
+
+    private async Task<(JsonElement Status, JsonElement Caps)> ServesFromAsync()
+    {
+        using var statusReq = _laptop.Authed(HttpMethod.Get, Routes.Status, _token);
+        using var statusResp = await _laptop.Http.SendAsync(statusReq);
+        using var capsReq = _laptop.Authed(HttpMethod.Get, Routes.Capabilities, _token);
+        using var capsResp = await _laptop.Http.SendAsync(capsReq);
+        var status = JsonDocument.Parse(await statusResp.Content.ReadAsStringAsync()).RootElement.Clone();
+        var caps = JsonDocument.Parse(await capsResp.Content.ReadAsStringAsync()).RootElement.Clone();
+        return (status, caps);
+    }
+
+    private static void AssertServes(JsonElement body, string servesFrom, string? route, string? name)
+    {
+        Assert.Equal(servesFrom, body.GetProperty("serves_from").GetString());
+        Assert.Equal(route, body.TryGetProperty("route", out var r) ? r.GetString() : null);
+        Assert.Equal(name, body.TryGetProperty("paired_pc_name", out var n) ? n.GetString() : null);
+    }
+
+    [Fact]
+    public async Task Serves_from_is_this_pc_in_host_mode_with_no_route_or_name()
+    {
+        await StartAsync();
+
+        var (status, caps) = await ServesFromAsync();
+
+        AssertServes(status, "this_pc", null, null);
+        AssertServes(caps, "this_pc", null, null);
+    }
+
+    [Fact]
+    public async Task Serves_from_is_paired_pc_over_the_home_network_with_the_label_only()
+    {
+        await StartAsync();
+        await GoClientAsync();
+        Assert.True(await Link.ReconnectAsync());
+
+        var (status, caps) = await ServesFromAsync();
+
+        AssertServes(status, "paired_pc", "lan", "Desk PC");
+        AssertServes(caps, "paired_pc", "lan", "Desk PC");
+        foreach (var body in new[] { status.GetRawText(), caps.GetRawText() })
+        {
+            Assert.DoesNotContain("192.168.1.20", body);
+            Assert.DoesNotContain("dev_1", body);
+            Assert.DoesNotContain("host-token", body);
+        }
+    }
+
+    [Fact]
+    public async Task Serves_from_names_the_relay_route_while_the_relay_serves()
+    {
+        await StartAsync(withRelayAddress: true);
+        await GoClientAsync();
+        _pc.Up = false;
+        Assert.Contains("via-relay", (await AppAsync()).Body);
+
+        var (status, caps) = await ServesFromAsync();
+
+        AssertServes(status, "paired_pc", "relay", "Desk PC");
+        AssertServes(caps, "paired_pc", "relay", "Desk PC");
+    }
+
+    [Fact]
+    public async Task Serves_from_is_this_pc_once_the_laptop_model_took_over_and_paired_pc_again_when_the_pc_returns()
+    {
+        await StartAsync(fallback: ClientFallbackModes.Local);
+        await GoClientAsync();
+        _pc.Up = false;
+        await AppAsync();
+        Assert.True(_mode!.Snapshot().UsingLaptopModel);
+
+        var (status, caps) = await ServesFromAsync();
+        AssertServes(status, "this_pc", null, null);
+        AssertServes(caps, "this_pc", null, null);
+
+        _pc.Up = true;
+        Assert.True(await Link.ReconnectAsync());
+        (status, caps) = await ServesFromAsync();
+        AssertServes(status, "paired_pc", "lan", "Desk PC");
+        AssertServes(caps, "paired_pc", "lan", "Desk PC");
+    }
+
+    [Fact]
+    public async Task Serves_from_is_this_pc_as_soon_as_the_pc_is_known_to_be_away_and_the_laptop_model_will_answer()
+    {
+        await StartAsync(fallback: ClientFallbackModes.Local);
+        await GoClientAsync();
+        _pc.Up = false;
+        Assert.False(await Link.ReconnectAsync());
+
+        var (status, _) = await ServesFromAsync();
+
+        AssertServes(status, "this_pc", null, null);
+    }
+
+    [Fact]
+    public async Task Serves_from_stays_paired_pc_without_a_route_while_the_pc_is_away_and_there_is_no_fallback()
+    {
+        await StartAsync();
+        await GoClientAsync();
+        _pc.Up = false;
+        Assert.False(await Link.ReconnectAsync());
+
+        var (status, _) = await ServesFromAsync();
+
+        AssertServes(status, "paired_pc", null, "Desk PC");
+    }
+
+    [Fact]
+    public async Task Serves_from_is_this_pc_again_after_leaving_client_mode()
+    {
+        await StartAsync();
+        await GoClientAsync();
+        await _mode!.SetModeAsync(HostModes.Server);
+
+        var (status, caps) = await ServesFromAsync();
+
+        AssertServes(status, "this_pc", null, null);
+        AssertServes(caps, "this_pc", null, null);
+    }
+
+    [Fact]
+    public async Task Serves_from_is_unknown_when_there_is_no_link_or_it_has_not_reported_yet()
+    {
+        await StartAsync();
+        Assert.Equal("unknown", ServesFromInfo.FromLink(null).Value);
+
+        using var link = new RemoteHostLink(new ClientStateStore(_stateRoot, new XorSecretProtector()), _pc, _time,
+            new RemoteHostLinkOptions { WatchNetwork = false, Jitter = () => 1.0 });
+        var info = ServesFromInfo.FromLink(link); // created, not started
+
+        Assert.Equal("unknown", info.Value);
+        Assert.Null(info.Route);
+        Assert.Null(info.PairedPcName);
+    }
+
     // ---- Relay mode ----------------------------------------------------------------------------------------------
 
     [Fact]

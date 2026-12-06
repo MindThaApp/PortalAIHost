@@ -696,9 +696,17 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.CompletedTask;
     }
 
+    /// <summary>How many times the relay key was replaced.</summary>
+    public int RelayKeyRotations { get; private set; }
+
+    /// <summary>When set, replacing the relay key is refused with this text.</summary>
+    public string? RefuseRotate { get; set; }
+
     public Task RotateRelayKeyAsync(CancellationToken ct = default)
     {
         Require();
+        if (RefuseRotate is { } why) throw new HostRequestException(ErrorCodes.InvalidRequest, why);
+        RelayKeyRotations++;
         RemoteChanged?.Invoke();
         return Task.CompletedTask;
     }

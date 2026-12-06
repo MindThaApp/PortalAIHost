@@ -73,14 +73,15 @@ public sealed partial class SettingsViewModel
         {
             await _shell.Host.RotateRelayKeyAsync().ConfigureAwait(false);
             await RefreshRemoteAsync().ConfigureAwait(false);
+            _ui.Post(() => SayRemote(_s.Get("Vm_RotateKeyDone"), MessageSuccess));
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            _ui.Post(() => SayRemote(_s.Get("Vm_NoHostTitle"), MessageError));
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => Say(ex.Message, MessageError));
+            _ui.Post(() => SayRemote(ex.Message, MessageError));
         }
     }
 

@@ -4,6 +4,25 @@ Portal AI Host fait tourner un modèle d'IA sur votre PC et le partage avec vos 
 
 Les emplacements où une image doit figurer sont marqués `[screenshot: ...]`.
 
+## Ce que contient la version du Store
+
+- Téléchargez et exécutez des modèles de discussion et de texte sur votre PC, avec un budget mémoire et un emplacement (carte graphique, mémoire ou processeur).
+- Partagez-les avec les applications Portal de ce PC, avec une demande d’autorisation pour chaque application.
+- Associez d’autres appareils de votre réseau domestique et utilisez les modèles de ce PC depuis un portable.
+- Page Appareils : mettre un appareil en pause, limites quotidiennes, heures de silence, modèles autorisés pour chacun, mode jeu.
+- Deux modèles à la fois pour un appareil de confiance.
+- Notifications, rapports de plantage (activés par défaut, désactivables) et vos données restent sur vos propres machines.
+
+- Création d’images et de vidéos, sortie MP4, assemblage de clips et amélioration de la résolution vidéo, sur les PC Intel et AMD (x64).
+- Voix : voix vers texte, réponses parlées et nouvelle voix créée à partir d’un court enregistrement, uniquement avec l’accord de la personne.
+  Les voix nécessitent un PC Intel ou AMD (x64).
+- La clé d’accès du relais (section 13), maintenant que le service de relais est mis à jour.
+
+**Pas encore sur les PC Arm :** création d’images et de vidéos, outils vidéo et voix. La discussion et le partage de modèles fonctionnent comme sur n’importe quel PC.
+Le son des vidéos MP4 utilise l’encodeur audio fourni avec Windows ; si votre PC ne l’a pas, ajoutez le Windows Media Feature Pack dans Paramètres > Système > Fonctionnalités facultatives.
+
+**Rechercher une photothèque par le sens :** les applications qui utilisent l'Host peuvent lui demander de décrire des images et des mots dans un même espace partagé, afin de chercher dans une photothèque ce que contiennent les photos, dans de nombreuses langues. Cela se passe uniquement sur ce PC et nécessite un PC Intel ou AMD (x64).
+
 ## Sommaire
 
 1. Démarrage rapide
@@ -508,7 +527,6 @@ Si vous êtes toujours bloqué, utilisez **À propos > Copier la version**, puis
 Ces éléments sont prévus et ne sont pas encore dans l'application.
 
 - **Catégories de modèles sur la page Modèles :** regroupés par tâche (chat et rédaction, programmation, raisonnement, vision, embeddings, parole), avec filtres et recherche.
-- **Génération d'images et de vidéos** sur ce PC, avec un « réalisateur » qui enchaîne des plans en une vidéo. Les modèles vidéo apparaîtront comme « Bientôt disponible » tant que le moteur n'existe pas.
 - **Choix du modèle qui répond**, et modèles qui se demandent mutuellement de l'aide, dans AI Portal.
 - **Version macOS.**
 

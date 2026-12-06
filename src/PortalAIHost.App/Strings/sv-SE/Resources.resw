@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Endast enheter som kopplats med din nyckel kan nå den här datorn när du är borta. Skapa en ny nyckel när som helst.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Se minnet på en blick</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Staplar på sidan Modeller visar hur mycket minne och grafikminne de laddade modellerna använder, jämfört med dina gränser.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>En röst från en inspelning</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Appar på den här datorn kan nu skapa en ny röst från en kort inspelning av någon som talar, inklusive din egen, men endast om personen har godkänt det. Tillgängligt på Intel- och AMD-datorer, ännu inte på Arm-datorer.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Ljud i MP4-videor</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Ljud i MP4-videor skapas nu med den ljudkodare som följer med Windows. Om en dator saknar den ombeds du att lägga till Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Hitta foton efter vad de visar</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Appar på den här datorn kan nu söka i ett fotobibliotek efter vad bilderna visar, med ord på många språk. Allt stannar på den här datorn. Finns på Intel- och AMD-datorer, inte på Arm-datorer.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Tydligare var dina chattar körs</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Appar kan nu se om den här datorn eller en ihopparad dator svarar i en chatt.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Visa mig</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Visa mig: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Jag förstår</value></data>
@@ -659,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Skapa en ny åtkomstnyckel för reläet?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Alla kopplade enheter måste koppla om sig för att använda den här datorn via reläet. Hemma ändras ingenting.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Skapa ny nyckel</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Ny relänyckel skapad. Koppla om dina enheter för att använda den här datorn borta från hemmet. Nyckeln finns i kopplingskoden och visas därför inte.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Den här datorn ansluter ut till ett litet relä, så att en kopplad enhet kan nå den var som helst. Reläet skickar bara vidare krypterade bytes som det inte kan läsa, och varje enhet måste fortfarande vara kopplad och signera varje förfrågan.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Går att nå utanför hemmet</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Endast hemmanätverket</value></data>
@@ -1028,6 +1037,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Videoverktyg är inte tillgängliga på den här enheten.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

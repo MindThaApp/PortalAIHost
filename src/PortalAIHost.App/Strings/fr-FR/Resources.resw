@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Seuls les appareils associés à votre clé peuvent joindre ce PC hors de chez vous. Créez une nouvelle clé à tout moment.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>Votre mémoire en un coup d’œil</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Des barres dans la page Modèles montrent la mémoire et la mémoire graphique utilisées par les modèles chargés, par rapport à vos limites.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>Une voix à partir d'un enregistrement</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Les applications sur ce PC peuvent désormais créer une nouvelle voix à partir d'un court enregistrement vocal, y compris le vôtre, mais uniquement si la personne a donné son accord. Disponible sur les PC Intel et AMD, pas encore sur les PC Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Son dans les vidéos MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Le son des vidéos MP4 est désormais produit avec l'encodeur audio inclus dans Windows. Si un PC n'en dispose pas, vous serez invité à ajouter le Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Trouver des photos selon leur contenu</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Les applications de ce PC peuvent désormais chercher dans une photothèque selon ce que montrent les images, avec des mots dans de nombreuses langues. Tout reste sur ce PC. Disponible sur les PC Intel et AMD, pas sur les PC Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Plus de clarté sur l&apos;endroit où vos chats s&apos;exécutent</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Les applications peuvent désormais savoir si c&apos;est ce PC ou un PC associé qui répond à un chat.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Me le montrer</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Me montrer : {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Compris</value></data>
@@ -662,6 +670,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Créer une nouvelle clé d’accès au relais ?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Chaque appareil associé doit s’associer de nouveau pour utiliser ce PC via le relais. Chez vous, rien ne change.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Créer une nouvelle clé</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Nouvelle clé du relais créée. Associez de nouveau vos appareils pour utiliser ce PC hors de chez vous. La clé est dans le code d’association, elle n’est donc pas affichée.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Ce PC se connecte vers un petit relais, afin qu’un appareil associé puisse le joindre de n’importe où. Le relais ne transmet que des octets brouillés qu’il ne peut pas lire, et chaque appareil doit toujours être associé et signer chaque requête.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Joignable hors de chez vous</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Réseau domestique uniquement</value></data>
@@ -1031,6 +1040,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Les outils vidéo ne sont pas disponibles sur cet appareil.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

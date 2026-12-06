@@ -128,6 +128,11 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(UpscaleEstimate))]
 [JsonSerializable(typeof(MediaEncoderList))]
 [JsonSerializable(typeof(UploadInfo))]
+[JsonSerializable(typeof(FaceAnalyseRequest))]
+[JsonSerializable(typeof(FaceAnalyseResponse))]
+[JsonSerializable(typeof(EmbedRequest))]
+[JsonSerializable(typeof(EmbedResponse))]
+[JsonSerializable(typeof(List<VisionModelInfo>))]
 [JsonSerializable(typeof(TrayPopupEvent))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {

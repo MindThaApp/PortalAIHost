@@ -99,7 +99,7 @@ public sealed class FfmpegArgsTests
         Assert.Contains("amix=inputs=2:duration=longest:normalize=0[amix]", graph);
         Assert.DoesNotContain("sidechaincompress", graph);
         Assert.Contains("afade=t=out:st=3.5:d=0.5[aout]", graph);
-        Assert.Equal("aac", After(a, "-c:a"));
+        Assert.Equal("aac_mf", After(a, "-c:a"));
         Assert.Contains("[aout]", a);
     }
 

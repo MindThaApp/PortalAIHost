@@ -87,10 +87,11 @@ offers models whose licences allow commercial use (Apache 2.0 or MIT).
 
 No other products' names in keywords (Store policy 10.1.3; "llama" and "OpenAI" were rejected in certification).
 
-## What's new in this version (1.0)
+## What's new in this version (1.0.9)
 
-First release. Download a local AI model with one click and share it with your Portal apps, privately on your
-own PC.
+Apps on this PC can now search a photo library by what the pictures show, using words in many languages, and it all stays on this PC. Apps can also tell whether this PC or a paired PC is answering their chats. Photo search needs an Intel or AMD PC; it is not available on Arm PCs yet.
+
+Voices, image creation and video tools need an Intel or AMD PC. They are not available on Arm PCs yet.
 
 ## System requirements (Partner Center "System requirements" + listing text)
 

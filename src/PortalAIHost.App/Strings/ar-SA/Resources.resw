@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>يمكن فقط للأجهزة المقترنة بمفتاحك الوصول إلى هذا الكمبيوتر خارج المنزل. أنشئ مفتاحًا جديدًا في أي وقت.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>شاهد ذاكرتك في لمحة</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>تُظهر الأشرطة في صفحة النماذج مقدار الذاكرة وذاكرة الرسومات التي تستخدمها النماذج المحمّلة، مقابل حدودك.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>صوت من تسجيل</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>يمكن للتطبيقات على هذا الكمبيوتر الآن إنشاء صوت جديد من تسجيل قصير لشخص يتحدث، بما في ذلك صوتك، ولكن فقط بعد موافقة هذا الشخص. يتوفر على أجهزة الكمبيوتر المزودة بـ Intel وAMD، وليس بعد على أجهزة Arm.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>الصوت في فيديوهات MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>يتم الآن إنشاء الصوت في فيديوهات MP4 باستخدام ترميز الصوت المدمج في Windows. إذا لم يكن جهاز الكمبيوتر يملكه، فسيُطلب منك إضافة Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>اعثر على الصور بحسب ما فيها</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>يمكن للتطبيقات على هذا الحاسوب الآن البحث في مكتبة صور بحسب ما تُظهره الصور، بكلمات بلغات كثيرة. يبقى كل شيء على هذا الحاسوب. متاح على حواسيب Intel وAMD، وغير متاح على حواسيب Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>وضوح أكبر في مكان تشغيل محادثاتك</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>يمكن للتطبيقات الآن معرفة ما إذا كان هذا الحاسوب أو حاسوب مقترن هو الذي يجيب عن المحادثة.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>أرني</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>أرني: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>حسنًا</value></data>
@@ -659,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>هل تريد إنشاء مفتاح وصول جديد عبر الوسيط؟</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>يجب على كل جهاز مقترن الاقتران مجددًا لاستخدام هذا الكمبيوتر عبر الوسيط. في المنزل لا يتغير شيء.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>إنشاء مفتاح جديد</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>تم إنشاء مفتاح وسيط جديد. اقترن بأجهزتك مجددًا لاستخدام هذا الكمبيوتر خارج المنزل. المفتاح موجود داخل رمز الاقتران، لذلك لا يُعرض.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>يتصل هذا الكمبيوتر بوسيط صغير، ليتمكن جهاز مقترن من الوصول إليه من أي مكان. لا يمرّر الوسيط سوى بايتات مشفّرة لا يستطيع قراءتها، ولا يزال على كل جهاز أن يكون مقترنًا وأن يوقّع كل طلب.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>يمكن الوصول إليه خارج المنزل</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>شبكة المنزل فقط</value></data>
@@ -1028,6 +1037,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>أدوات الفيديو غير متوفرة على هذا الجهاز.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

@@ -74,9 +74,11 @@ Los modelos se descargan desde las páginas de sus editores en Hugging Face. Cad
 
 Sin nombres de productos de terceros en las palabras clave (política de la tienda 10.1.3).
 
-## Novedades de esta versión (1.0)
+## Novedades de esta versión (1.0.9)
 
-Primera versión. Descarga un modelo de IA local con un clic y compártelo de forma privada con tus aplicaciones Portal, en tu propio PC.
+Las aplicaciones de este PC ya pueden buscar en una biblioteca de fotos según lo que muestran las imágenes, usando palabras en muchos idiomas, y todo se queda en este PC. Además, las aplicaciones pueden saber si este PC o un PC vinculado responde a sus chats. La búsqueda de fotos necesita un PC Intel o AMD; aún no está disponible en PC Arm.
+
+Las herramientas de voz, creación de imágenes y vídeo requieren un PC con Intel o AMD. Aún no están disponibles en PC con Arm.
 
 ## Requisitos del sistema (texto de la ficha)
 

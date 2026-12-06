@@ -401,6 +401,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>Only devices paired with your key can reach this PC away from home. Make a new key at any time.</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>See your memory at a glance</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>Bars on the Models page show how much memory and graphics memory the loaded models use, against your limits.</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>A voice from a recording</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>Apps on this PC can now make a new voice from a short recording of someone speaking, including your own, but only when that person has agreed. Available on Intel and AMD PCs, not yet on Arm PCs.</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>Sound in MP4 videos</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>Sound in MP4 videos is now made with the audio encoder that comes with Windows. If a PC does not have it, you are asked to add the Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Find photos by what is in them</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Apps on this PC can now search a photo library by what the pictures show, and by words, in many languages. It all stays on this PC. Available on Intel and AMD PCs, not on Arm PCs.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Clearer about where your chats run</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Apps can now tell whether this PC or a paired PC is answering a chat.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Show me</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Show me: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Got it</value></data>
@@ -669,6 +677,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Make a new relay access key?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Every paired device must pair again to use this PC through the relay. At home nothing changes.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Make new key</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>New relay key made. Pair your devices again to use this PC away from home. The key is inside the pairing code, so it is not shown.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>This PC connects out to a small relay, so a paired device can reach it from anywhere. The relay only passes along scrambled bytes it cannot read, and each device still has to be paired and sign every request.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Reachable away from home</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Home network only</value></data>
@@ -1054,6 +1063,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Video tools are not available on this device.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

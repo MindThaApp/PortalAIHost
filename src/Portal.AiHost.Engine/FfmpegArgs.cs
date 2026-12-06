@@ -11,13 +11,13 @@ public sealed record FfmpegMediaInfo(int Width, int Height, string FrameRate, do
 /// <summary>
 /// Command lines of the host's ffmpeg jobs. Builders are pure: they take full paths and return the argument list
 /// (never a shell string). Video is always H.264 from the Windows Media Foundation encoder (<c>h264_mf</c>, supplied
-/// by the OS; the LGPL build has no libx264) and audio is AAC from ffmpeg's own encoder. Inputs are limited to the
+/// by the OS; the LGPL build has no libx264) and audio is AAC from the Windows Media Foundation encoder (<c>aac_mf</c>, also supplied by the OS). Inputs are limited to the
 /// file and pipe protocols, and <c>-n</c> makes ffmpeg refuse to overwrite an existing output.
 /// </summary>
 public static partial class FfmpegArgs
 {
     public const string VideoEncoder = "h264_mf";
-    public const string AudioEncoder = "aac";
+    public const string AudioEncoder = "aac_mf";
 
     /// <summary>Shortest crossfade the join keeps; anything shorter is a cut.</summary>
     public const double MinCrossfadeSeconds = 0.05;
@@ -66,6 +66,20 @@ public static partial class FfmpegArgs
         "-v", "error", "-protocol_whitelist", "file", "-select_streams", "v:0",
         "-show_entries", "stream=width,height,r_frame_rate", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1", Full(input),
+    ];
+
+    /// <summary>
+    /// Decodes the first picture of a still image to packed RGB on stdout, resized to <paramref name="width"/> x
+    /// <paramref name="height"/> (area filter). <c>-noautorotate</c>: the caller applies the EXIF orientation itself, so it
+    /// is never applied twice. Local files only.
+    /// </summary>
+    public static IReadOnlyList<string> DecodeImageRgb(string input, int width, int height, int maxPixels = 150_000_000) =>
+    [
+        "-hide_banner", "-nostdin", "-loglevel", "error", "-noautorotate", "-protocol_whitelist", "file",
+        // The decoder refuses a picture over this many pixels, whatever its header claimed.
+        "-max_pixels", maxPixels.ToString(System.Globalization.CultureInfo.InvariantCulture), "-i", Full(input),
+        "-frames:v", "1", "-an", "-vf", FormattableString.Invariant($"scale={width}:{height}:flags=area"),
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
     ];
 
     /// <summary>Reads the key=value lines of <see cref="Probe"/>. Null when width, height or duration are missing.</summary>

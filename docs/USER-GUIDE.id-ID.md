@@ -6,6 +6,25 @@ harus dilakukan jika terjadi masalah.
 
 Tempat yang seharusnya berisi gambar ditandai dengan `[screenshot: ...]` (tangkapan layar: ...).
 
+## Isi versi Store
+
+- Unduh dan jalankan model obrolan dan teks di PC Anda, dengan anggaran memori dan penempatan (kartu grafis, memori, atau prosesor).
+- Bagikan ke aplikasi Portal di PC ini, dengan permintaan izin untuk setiap aplikasi.
+- Pasangkan perangkat lain di jaringan rumah Anda dan gunakan model PC ini dari laptop.
+- Halaman Perangkat: jeda perangkat, batas harian, jam tenang, model mana yang boleh dipakai tiap perangkat, mode gaming.
+- Dua model sekaligus untuk perangkat tepercaya.
+- Notifikasi, laporan error (aktif secara bawaan, bisa dimatikan), dan data Anda tetap berada di perangkat Anda sendiri.
+
+- Pembuatan gambar dan video, keluaran MP4, penggabungan klip, dan peningkatan resolusi video, di PC Intel dan AMD (x64).
+- Suara: ucapan ke teks, jawaban lisan, dan suara baru yang dibuat dari rekaman singkat, hanya jika pembicara setuju.
+  Suara memerlukan PC Intel atau AMD (x64).
+- Kunci akses relay (bagian 13), sekarang setelah layanan relay diperbarui.
+
+**Belum tersedia di PC Arm:** pembuatan gambar dan video, alat video, dan suara. Obrolan dan berbagi model berfungsi seperti di PC mana pun.
+Suara di video MP4 memakai encoder audio bawaan Windows; jika PC Anda tidak memilikinya, tambahkan Windows Media Feature Pack di Pengaturan > Sistem > Fitur opsional.
+
+**Mencari pustaka foto berdasarkan makna:** aplikasi yang menggunakan Host dapat memintanya mendeskripsikan gambar dan kata dalam satu ruang bersama, sehingga pustaka foto dapat dicari berdasarkan isi foto dalam banyak bahasa. Ini hanya terjadi di PC ini dan memerlukan PC Intel atau AMD (x64).
+
 ## Daftar isi
 
 1. Mulai cepat
@@ -630,7 +649,6 @@ Ini sudah direncanakan dan belum ada di aplikasi saat ini.
 
 - **Kategori model di halaman Model:** dikelompokkan berdasarkan tugas (obrolan dan penulisan, pemrograman, penalaran, visi, embedding,
   ucapan) dengan filter dan pencarian.
-- **Pembuatan gambar dan video** di PC ini, termasuk "sutradara" yang merangkai bidikan menjadi video. Model video akan muncul sebagai
   "Segera hadir" sampai mesinnya tersedia.
 - **Memilih model yang menjawab**, dan model yang saling meminta bantuan, di AI Portal.
 - **Versi macOS.**

@@ -89,6 +89,27 @@ public class RoundTripTests
     }
 
     [Fact]
+    public void ServesFromIsSnakeCaseAndOmittedWhenNull()
+    {
+        var withFields = JsonSerializer.Serialize(
+            new HostStatus { ServesFrom = ServesFromValues.PairedPc, Route = "relay", PairedPcName = "Desk PC" }, Ctx.HostStatus);
+        Assert.Contains("\"serves_from\":\"paired_pc\"", withFields);
+        Assert.Contains("\"route\":\"relay\"", withFields);
+        Assert.Contains("\"paired_pc_name\":\"Desk PC\"", withFields);
+
+        var caps = JsonSerializer.Serialize(
+            new HostCapabilities { ServesFrom = ServesFromValues.ThisPc }, Ctx.HostCapabilities);
+        Assert.Contains("\"serves_from\":\"this_pc\"", caps);
+        Assert.DoesNotContain("route", caps);
+        Assert.DoesNotContain("paired_pc_name", caps);
+
+        // An older host sends nothing: the field stays null (clients read that as unknown, never this_pc).
+        var old = JsonSerializer.Deserialize("""{ "state": "idle" }""", Ctx.HostStatus);
+        Assert.Null(old!.ServesFrom);
+        Assert.DoesNotContain("serves_from", JsonSerializer.Serialize(old, Ctx.HostStatus));
+    }
+
+    [Fact]
     public void HostCapabilities() => RoundTrip("""
         {
           "api_version": "1", "capabilities_revision": 7,
@@ -401,7 +422,7 @@ public class RoundTripTests
             "invalid_request", "unsupported_parameter", "context_length_exceeded", "auth_required", "token_invalid",
             "token_revoked", "access_denied", "app_paused", "forbidden_origin", "not_found", "feature_disabled", "request_too_large",
             "queue_full", "rate_limited", "no_model", "model_loading", "engine_restarting", "insufficient_memory",
-            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "tier_unavailable", "not_paused",
+            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "tier_unavailable", "not_paused", "decode_failed", "audio_encoder_missing",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());
         Assert.Equal(400, ErrorCatalog.Get(ErrorCodes.InvalidRequest).HttpStatus);

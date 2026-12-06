@@ -188,12 +188,40 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private int _textIndex;
     [ObservableProperty] private int _motionIndex;
 
-    partial void OnMessageChanged(string value) => HasMessage = value.Length > 0;
+    partial void OnMessageChanged(string value)
+    {
+        HasMessage = value.Length > 0;
+        OnPropertyChanged(nameof(HasPageMessage));
+        OnPropertyChanged(nameof(HasRemoteMessage));
+    }
+
+    partial void OnMessageInRemoteChanged(bool value)
+    {
+        OnPropertyChanged(nameof(HasPageMessage));
+        OnPropertyChanged(nameof(HasRemoteMessage));
+    }
+
+    /// <summary>True when the current message belongs to the "other devices" card and is shown there, next to the control used.</summary>
+    [ObservableProperty] private bool _messageInRemote;
+
+    /// <summary>The message shows in the bar at the top of the page.</summary>
+    public bool HasPageMessage => HasMessage && !MessageInRemote;
+
+    /// <summary>The message shows in the "other devices" card.</summary>
+    public bool HasRemoteMessage => HasMessage && MessageInRemote;
 
     private void Say(string text, int kind)
     {
+        MessageInRemote = false;
         MessageKind = kind;
         Message = text;
+    }
+
+    /// <summary>Same as <see cref="Say"/>, but the bar sits in the "other devices" card, where the user just acted.</summary>
+    private void SayRemote(string text, int kind)
+    {
+        Say(text, kind);
+        MessageInRemote = true;
     }
 
     private void ShowAppearance(AppearancePrefs p)

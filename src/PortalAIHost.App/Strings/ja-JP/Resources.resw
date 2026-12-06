@@ -386,6 +386,14 @@
   <data name="Vm_Wn13Body" xml:space="preserve"><value>このキーでペアリングされたデバイスのみが、外出先からこの PC に接続できます。新しいキーはいつでも作成できます。</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>メモリの状況を一目で確認</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>[モデル] ページのバーに、読み込まれたモデルが使用しているメモリとグラフィックス メモリの量が、上限と比較して表示されます。</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>録音からの音声</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>このPC上のアプリで、短い会話の録音（あなたの声を含む）から新しい音声を作成できるようになりました。ただし、本人の同意がある場合に限られます。IntelおよびAMD搭載PCで利用可能で、Arm搭載PCではまだ利用できません。</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4動画の音声</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4動画の音声は、Windowsに付属するオーディオエンコーダーで作成されるようになりました。PCに含まれていない場合は、Windows Media Feature Packの追加が求められます。</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>写真の内容から探せます</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>この PC 上のアプリが、写真ライブラリを、写っているものから探せるようになりました。さまざまな言語の言葉で検索でき、すべてこの PC の中で行われます。Intel および AMD の PC で利用でき、Arm PC では利用できません。</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>チャットの実行場所がより分かりやすく</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>アプリが、チャットに答えているのがこの PC かペアリングした PC かを判別できるようになりました。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>
@@ -645,6 +653,7 @@
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>新しいリレー アクセス キーを作成しますか?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>ペアリング済みのすべてのデバイスは、リレー経由でこの PC を使用するには再ペアリングが必要です。自宅では何も変わりません。</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>新しいキーを作成</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>新しいリレー キーを作成しました。外出先でこの PC を使うには、デバイスを再ペアリングしてください。キーはペアリング コードに含まれているため、表示されません。</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>この PC は小さなリレーに外向きに接続するため、ペアリング済みのデバイスはどこからでも接続できます。リレーは読み取れない暗号化されたバイトを受け渡すだけで、各デバイスはペアリングされ、すべてのリクエストに署名する必要があります。</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>外出先から接続可能</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>ホーム ネットワークのみ</value></data>
@@ -1014,6 +1023,7 @@
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>このデバイスではビデオツールを利用できません。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

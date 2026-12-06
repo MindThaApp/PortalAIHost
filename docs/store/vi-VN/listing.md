@@ -83,9 +83,11 @@ có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
 
 Không dùng tên sản phẩm của bên thứ ba trong từ khóa (chính sách Store 10.1.3).
 
-## Có gì mới trong phiên bản này (1.0)
+## Có gì mới trong phiên bản này (1.0.9)
 
-Bản phát hành đầu tiên. Tải một mô hình AI cục bộ chỉ với một cú nhấp và chia sẻ nó với các ứng dụng Portal của bạn, riêng tư, ngay trên máy tính của bạn.
+Các ứng dụng trên PC này giờ có thể tìm trong thư viện ảnh theo những gì có trong hình, bằng từ ngữ ở nhiều ngôn ngữ, và mọi thứ vẫn ở trên PC này. Ứng dụng cũng có thể biết PC này hay một PC đã ghép nối đang trả lời cuộc trò chuyện của chúng. Tìm ảnh cần PC Intel hoặc AMD; chưa có trên PC Arm.
+
+Các công cụ giọng nói, tạo hình ảnh và video cần có PC dùng chip Intel hoặc AMD. Chúng chưa hỗ trợ trên PC dùng chip Arm.
 
 ## Yêu cầu hệ thống (văn bản trên trang)
 

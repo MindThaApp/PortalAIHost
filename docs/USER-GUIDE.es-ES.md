@@ -4,6 +4,25 @@ Portal AI Host ejecuta un modelo de IA en tu PC y lo comparte con tus aplicacion
 
 Los lugares donde debería ir una imagen están marcados como `[screenshot: ...]`.
 
+## Qué incluye la versión de la Store
+
+- Descarga y ejecuta modelos de chat y de texto en tu PC, con un presupuesto de memoria y colocación (tarjeta gráfica, memoria o procesador).
+- Compártelos con las apps de Portal de este PC, con una petición de permiso para cada app.
+- Empareja otros dispositivos de tu red doméstica y usa los modelos de este PC desde un portátil.
+- Página Dispositivos: pausar un dispositivo, límites diarios, horas de silencio, qué modelos puede usar cada uno, modo juego.
+- Dos modelos a la vez para un dispositivo de confianza.
+- Notificaciones, informes de fallos (activados por defecto, se pueden desactivar) y tus datos se quedan en tus propios equipos.
+
+- Creación de imagen y vídeo, salida MP4, unión de clips y mejora de resolución de vídeo, en PC Intel y AMD (x64).
+- Voces: voz a texto, respuestas habladas y una voz nueva creada a partir de una grabación corta, solo cuando la persona ha dado su consentimiento.
+  Las voces necesitan un PC Intel o AMD (x64).
+- La clave de acceso del relé (sección 13), ahora que el servicio de relé está actualizado.
+
+**Aún no en PC Arm:** creación de imagen y vídeo, herramientas de vídeo y voces. El chat y el uso compartido de modelos funcionan como en cualquier PC.
+El sonido de los vídeos MP4 usa el codificador de audio que incluye Windows; si tu PC no lo tiene, añade el Windows Media Feature Pack en Configuración > Sistema > Características opcionales.
+
+**Búsqueda de fotos por significado:** las aplicaciones que usan el Host pueden pedirle que describa imágenes y palabras en un mismo espacio compartido, de modo que una biblioteca de fotos se puede buscar por lo que contienen, en muchos idiomas. Esto ocurre solo en este PC y requiere un PC Intel o AMD (x64).
+
 ## Contenido
 
 1. Inicio rápido
@@ -508,7 +527,6 @@ Si aún no lo consigues, usa **Acerca de > Copiar versión**, escribe a mindthaa
 Esto está previsto y todavía no está en la aplicación.
 
 - **Categorías de modelos en la página Modelos:** agrupados por tarea (chat y redacción, programación, razonamiento, visión, embeddings, voz), con filtros y búsqueda.
-- **Generación de imágenes y vídeo** en este PC, incluido un «director» que encadena escenas para formar un vídeo. Los modelos de vídeo aparecerán como «Próximamente» hasta que exista el motor.
 - **Elegir qué modelo responde**, y modelos que se piden ayuda entre sí, en AI Portal.
 - **Versión para macOS.**
 

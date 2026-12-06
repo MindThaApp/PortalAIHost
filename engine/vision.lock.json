@@ -1,0 +1,65 @@
+{
+  "note": "Pinned vision models, downloaded by scripts/fetch-vision.ps1 into engine/vision-models (never committed). licence_class is what GET /host/vision/models reports and what the Store gate (scripts/check-vision-licences.ps1, called by build-msix.ps1 -Store) reads: a Store package may only hold models with licence_class commercial_ok and no pending licence_review. SFace's weights are Apache-2.0, but it was trained on MS-Celeb-1M, whose terms the owner must check before the Store build may include face recognition; until then it is non_commercial with licence_review pending, so the Store package leaves it out. Portable and personal builds include both models. The picture-and-text embedding model (SigLIP 2 base, Google, Apache-2.0 weights and code) is one model of three files: the picture tower, the text tower and the tokenizer; each has its own url (pinned to one Hugging Face commit of the ONNX export) and sha256 under parts, and the Store gate checks every file. The picture tower is the full-precision (float32) export: the 8-bit variant of it ranks search results clearly worse (measured against the float32 one), and the stored picture vectors must be good enough to keep for years. The text tower is the 8-bit (int8) export, which is only used for short queries and costs a third of the disk space. Both run on the CPU of every PC and on DirectML; the exports are mechanical conversions of the Apache-2.0 weights.",
+  "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models",
+  "models": [
+    {
+      "id": "yunet-2023mar",
+      "version": "2023mar",
+      "task": "face_detect",
+      "name": "YuNet face detector (opencv_zoo)",
+      "dir": "face_detection_yunet",
+      "file": "face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "size": 232589,
+      "license": "MIT",
+      "licence_class": "commercial_ok"
+    },
+    {
+      "id": "sface-2021dec",
+      "version": "2021dec",
+      "task": "face",
+      "dim": 128,
+      "name": "SFace face recognition (opencv_zoo)",
+      "dir": "face_recognition_sface",
+      "file": "face_recognition_sface_2021dec.onnx",
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "size": 38696353,
+      "license": "Apache-2.0",
+      "licence_class": "non_commercial",
+      "licence_review": "pending",
+      "licence_note": "Weights Apache-2.0; training data MS-Celeb-1M. Owner review of the data chain needed before any Store build includes this model."
+    },
+    {
+      "id": "siglip2-base-p16-224",
+      "version": "1",
+      "task": "embed",
+      "dim": 768,
+      "name": "SigLIP 2 base patch16-224, picture tower (Google; ONNX export by onnx-community)",
+      "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/onnx/vision_model.onnx",
+      "file": "siglip2-base-p16-224.vision.onnx",
+      "sha256": "c0573e3f4140c3a7c4e9cc5912bd6b26a033b46a6a8e8af26cbea262b163bcad",
+      "size": 371807752,
+      "license": "Apache-2.0",
+      "licence_class": "commercial_ok",
+      "licence_note": "Weights and code of google/siglip2-base-patch16-224 are Apache-2.0 (licence tag of the model repository, checked 2026-12-06). The ONNX repository onnx-community/siglip2-base-patch16-224-ONNX carries no licence tag of its own; it holds converted copies of those weights, so the Apache-2.0 terms of the source apply. The tokenizer (a Gemma SentencePiece vocabulary) is shipped inside the Apache-2.0 repository.",
+      "parts": [
+        {
+          "role": "text",
+          "name": "SigLIP 2 base patch16-224, text tower",
+          "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/onnx/text_model_int8.onnx",
+          "file": "siglip2-base-p16-224.text.int8.onnx",
+          "sha256": "3a0603d3a00c05a80a6ded4743c16aaac7b1e62cdcc7e362e7ce418659b96400",
+          "size": 283438275
+        },
+        {
+          "role": "tokenizer",
+          "name": "SigLIP 2 tokenizer (tokenizer.json)",
+          "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/tokenizer.json",
+          "file": "siglip2-base-p16-224.tokenizer.json",
+          "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+          "size": 34363039
+        }
+      ]
+    }
+  ]
+}

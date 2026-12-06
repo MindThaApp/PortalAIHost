@@ -6,3 +6,4 @@
 !voice.lock.json
 !ffmpeg.lock.json
 !cuda.lock.json
+!vision.lock.json

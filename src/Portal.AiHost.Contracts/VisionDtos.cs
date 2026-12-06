@@ -1,0 +1,132 @@
+namespace Portal.AiHost.Contracts;
+
+/// <summary>Values of <see cref="VisionModelInfo.Task"/>.</summary>
+public static class VisionTasks
+{
+    /// <summary>Finds faces (boxes and five landmarks).</summary>
+    public const string FaceDetect = "face_detect";
+
+    /// <summary>Turns an aligned 112 x 112 face into an embedding.</summary>
+    public const string Face = "face";
+
+    /// <summary>Turns a whole picture, or a text, into an embedding of one shared space (POST /host/vision/embed).</summary>
+    public const string Embed = "embed";
+}
+
+/// <summary>Values of <see cref="VisionModelInfo.LicenceClass"/>.</summary>
+public static class VisionLicenceClasses
+{
+    public const string CommercialOk = "commercial_ok";
+    public const string NonCommercial = "non_commercial";
+}
+
+/// <summary>One entry of GET /host/vision/models.</summary>
+public sealed class VisionModelInfo
+{
+    public required string Id { get; set; }
+    public required string Version { get; set; }
+
+    /// <summary>See <see cref="VisionTasks"/>.</summary>
+    public required string Task { get; set; }
+
+    /// <summary>Length of the embedding, for embedding models.</summary>
+    public int? Dim { get; set; }
+
+    /// <summary>See <see cref="VisionLicenceClasses"/>.</summary>
+    public required string LicenceClass { get; set; }
+
+    /// <summary><c>catalogue</c> (shipped or fetched by the host) or <c>custom</c> (the owner's own folder).</summary>
+    public required string Source { get; set; }
+
+    public List<string>? Languages { get; set; }
+}
+
+/// <summary>POST /host/faces/analyse.</summary>
+public sealed class FaceAnalyseRequest
+{
+    /// <summary>The id of one of this app's picture uploads.</summary>
+    public string? UploadId { get; set; }
+
+    /// <summary>The face embedding model (an id from GET /host/vision/models with task <c>face</c>). Default: the built-in one.</summary>
+    public string? Model { get; set; }
+}
+
+/// <summary>The embedding model that produced the faces' vectors.</summary>
+public sealed class FaceModelRef
+{
+    public required string Id { get; set; }
+    public required string Version { get; set; }
+    public int Dim { get; set; }
+}
+
+/// <summary>One face of a picture. Coordinates are pixels of the picture as it stands (EXIF orientation applied).</summary>
+public sealed class FaceInfo
+{
+    /// <summary>x, y, width, height.</summary>
+    public required float[] Box { get; set; }
+
+    public float Score { get; set; }
+
+    /// <summary>Five [x, y] points: right eye, left eye, nose tip, right and left mouth corners (the subject's right is on the picture's left).</summary>
+    public required float[][] Landmarks { get; set; }
+
+    /// <summary>0-1: how useful the face is for matching (docs/api-v1.md, "Faces").</summary>
+    public float Quality { get; set; }
+
+    /// <summary>Base64 of dim little-endian float32 values, L2-normalised (cosine similarity = dot product).</summary>
+    public required string Embedding { get; set; }
+}
+
+/// <summary>Answer of POST /host/faces/analyse.</summary>
+public sealed class FaceAnalyseResponse
+{
+    public required FaceModelRef Model { get; set; }
+    public required List<FaceInfo> Faces { get; set; }
+    public int Width { get; set; }
+    public int Height { get; set; }
+}
+
+/// <summary>One item of POST /host/vision/embed: exactly one of <see cref="UploadId"/> and <see cref="Text"/>.</summary>
+public sealed class EmbedItemRequest
+{
+    /// <summary>The id of one of this app's picture uploads.</summary>
+    public string? UploadId { get; set; }
+
+    /// <summary>A text to embed (a search phrase, a caption).</summary>
+    public string? Text { get; set; }
+}
+
+/// <summary>POST /host/vision/embed.</summary>
+public sealed class EmbedRequest
+{
+    /// <summary>The embedding model (an id from GET /host/vision/models with task <c>embed</c>). Default: the built-in one.</summary>
+    public string? Model { get; set; }
+
+    /// <summary>1 to 32 items; their vectors come back with the index of the item.</summary>
+    public List<EmbedItemRequest>? Items { get; set; }
+}
+
+/// <summary>The embedding model that produced the vectors.</summary>
+public sealed class EmbedModelRef
+{
+    public required string Id { get; set; }
+    public required string Version { get; set; }
+    public int Dim { get; set; }
+}
+
+/// <summary>The vector of one item.</summary>
+public sealed class EmbedVector
+{
+    /// <summary>Position of the item in the request.</summary>
+    public int Index { get; set; }
+
+    /// <summary>Base64 of dim little-endian float32 values, L2-normalised (cosine similarity = dot product).</summary>
+    public required string Embedding { get; set; }
+}
+
+/// <summary>Answer of POST /host/vision/embed.</summary>
+public sealed class EmbedResponse
+{
+    public required EmbedModelRef Model { get; set; }
+    public required List<EmbedVector> Vectors { get; set; }
+}

@@ -97,6 +97,11 @@ public sealed class RemoteAccess : IAsyncDisposable
             throw new ArgumentException("A test listener may only bind a loopback address.", nameof(options));
         }
 
+        if (LoopbackOnlyGuard.Enabled && options.BindAddress is null)
+        {
+            throw new ArgumentException("Loopback-only mode: set a loopback BindAddress.", nameof(options));
+        }
+
         ArgumentNullException.ThrowIfNull(runtime);
         _runtime = runtime;
         _o = options;

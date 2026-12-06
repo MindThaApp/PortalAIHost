@@ -4,6 +4,25 @@ Portal AI Host betreibt ein KI-Modell auf deinem PC und teilt es mit deinen Port
 
 Stellen, an denen ein Bild hingehört, sind mit `[screenshot: ...]` markiert.
 
+## Was die Store-Version enthält
+
+- Lade Chat- und Textmodelle auf deinen PC herunter und führe sie dort aus, mit Speicherbudget und Platzierung (Grafikkarte, Arbeitsspeicher oder Prozessor).
+- Teile sie mit Portal-Apps auf diesem PC, mit einer Berechtigungsabfrage für jede App.
+- Koppele andere Geräte in deinem Heimnetz und nutze die Modelle dieses PCs von einem Laptop aus.
+- Seite „Geräte“: ein Gerät pausieren, Tageslimits, Ruhezeiten, welche Modelle jedes Gerät nutzen darf, Spielemodus.
+- Zwei Modelle gleichzeitig für ein vertrautes Gerät.
+- Benachrichtigungen, Absturzberichte (standardmäßig an, abschaltbar) und deine Daten bleiben auf deinen eigenen Geräten.
+
+- Bild- und Videoerstellung, MP4-Ausgabe, Zusammenfügen von Clips und Video-Hochskalierung auf Intel- und AMD-PCs (x64).
+- Stimmen: Sprache zu Text, gesprochene Antworten und eine neue Stimme aus einer kurzen Aufnahme, nur wenn die sprechende Person zugestimmt hat.
+  Stimmen brauchen einen Intel- oder AMD-PC (x64).
+- Der Relais-Zugangsschlüssel (Abschnitt 13), jetzt, da der Relais-Dienst aktualisiert ist.
+
+**Auf Arm-PCs noch nicht:** Bild- und Videoerstellung, Videowerkzeuge und Stimmen. Chat und das Teilen von Modellen funktionieren wie auf jedem PC.
+Der Ton in MP4-Videos nutzt den Audio-Encoder, der zu Windows gehört; fehlt er auf deinem PC, füge das Windows Media Feature Pack unter Einstellungen > System > Optionale Features hinzu.
+
+**Fotosammlungen nach Bedeutung durchsuchen:** Apps, die den Host nutzen, können Bilder und Wörter in einem gemeinsamen Raum beschreiben lassen. So lässt sich eine Fotosammlung in vielen Sprachen danach durchsuchen, was auf den Fotos zu sehen ist. Das geschieht nur auf diesem PC und erfordert einen Intel- oder AMD-PC (x64).
+
 ## Inhalt
 
 1. Schnellstart
@@ -508,7 +527,6 @@ Wenn du immer noch nicht weiterkommst, nutze **Info > Version kopieren**, schrei
 Das ist geplant und noch nicht in der App.
 
 - **Modellkategorien auf der Seite Modelle:** gruppiert nach Aufgabe (Chat und Schreiben, Programmieren, logisches Denken, Bildverstehen, Embeddings, Sprache) mit Filtern und Suche.
-- **Bild- und Videoerzeugung** auf diesem PC, einschließlich eines „Regisseurs“, der Szenen zu einem Video verkettet. Videomodelle erscheinen als „Demnächst“, bis die Engine existiert.
 - **Wahl, welches Modell antwortet**, sowie Modelle, die einander um Hilfe bitten, in AI Portal.
 - **macOS-Version.**
 

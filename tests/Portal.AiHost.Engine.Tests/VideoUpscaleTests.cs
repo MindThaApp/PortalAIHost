@@ -128,7 +128,7 @@ public sealed class VideoUpscaleArgsTests
     public void ConcatReencodesToAacAndCanDropAudio()
     {
         var aac = VideoUpscaleArgs.ConcatWithAudio(@"C:\job\concat.txt", Src, 0, 4, "aac", @"C:\job\r.mp4").ToList();
-        Assert.Equal("aac", aac[aac.IndexOf("-c:a") + 1]);
+        Assert.Equal("aac_mf", aac[aac.IndexOf("-c:a") + 1]);
         Assert.Contains("-b:a", aac);
 
         var none = VideoUpscaleArgs.ConcatWithAudio(@"C:\job\concat.txt", null, 0, 4, "none", @"C:\job\r.mp4").ToList();

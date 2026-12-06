@@ -400,6 +400,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn13Body" xml:space="preserve"><value>เฉพาะอุปกรณ์ที่จับคู่กับคีย์ของคุณเท่านั้นที่เข้าถึง PC เครื่องนี้ได้เมื่ออยู่นอกบ้าน สร้างคีย์ใหม่ได้ทุกเมื่อ</value></data>
   <data name="Vm_Wn14Title" xml:space="preserve"><value>ดูหน่วยความจำได้ในพริบตา</value></data>
   <data name="Vm_Wn14Body" xml:space="preserve"><value>แถบในหน้าโมเดลแสดงว่าโมเดลที่โหลดอยู่ใช้หน่วยความจำและหน่วยความจำกราฟิกเท่าใด เทียบกับขีดจำกัดของคุณ</value></data>
+  <data name="Vm_Wn15Title" xml:space="preserve"><value>เสียงบันทึก</value></data>
+  <data name="Vm_Wn15Body" xml:space="preserve"><value>แอปบนพีซีนี้สามารถสร้างเสียงใหม่จากไฟล์บันทึกเสียงสั้นๆ ของผู้พูดได้แล้ว รวมถึงเสียงของคุณเอง แต่จะทำได้ต่อเมื่อบุคคลนั้นยินยอมเท่านั้น ใช้งานได้บนพีซี Intel และ AMD แต่ยังไม่รองรับบนพีซี Arm</value></data>
+  <data name="Vm_Wn16Title" xml:space="preserve"><value>เสียงในวิดีโอ MP4</value></data>
+  <data name="Vm_Wn16Body" xml:space="preserve"><value>เสียงในวิดีโอ MP4 จะถูกสร้างด้วยตัวถอดรหัสเสียงที่มาพร้อมกับ Windows หากพีซีไม่มี คุณจะได้รับการขอให้เพิ่ม Windows Media Feature Pack</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>ค้นหารูปภาพจากสิ่งที่อยู่ในรูป</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>แอปบนพีซีเครื่องนี้ค้นหาในคลังรูปภาพได้แล้ว โดยดูจากสิ่งที่ปรากฏในรูป และใช้คำหลายภาษา ทุกอย่างอยู่บนพีซีเครื่องนี้ ใช้ได้บนพีซี Intel และ AMD ไม่รองรับพีซี Arm</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>รู้ชัดขึ้นว่าแชตของคุณทำงานที่ไหน</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>แอปบอกได้แล้วว่าพีซีเครื่องนี้หรือพีซีที่จับคู่ไว้เป็นผู้ตอบแชต</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>แสดงให้ดู</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>แสดงให้ดู: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>เข้าใจแล้ว</value></data>
@@ -659,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>สร้างคีย์การเข้าถึงรีเลย์ใหม่หรือไม่</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>อุปกรณ์ที่จับคู่ทุกเครื่องต้องจับคู่ใหม่เพื่อใช้ PC เครื่องนี้ผ่านรีเลย์ ที่บ้านไม่มีอะไรเปลี่ยนแปลง</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>สร้างคีย์ใหม่</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>สร้างคีย์รีเลย์ใหม่แล้ว จับคู่อุปกรณ์ของคุณใหม่เพื่อใช้ PC เครื่องนี้นอกบ้าน คีย์อยู่ในรหัสจับคู่ จึงไม่แสดงให้เห็น</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>PC เครื่องนี้เชื่อมต่อออกไปยังรีเลย์ขนาดเล็ก เพื่อให้อุปกรณ์ที่จับคู่เข้าถึงได้จากทุกที่ รีเลย์ส่งต่อเฉพาะไบต์ที่ถูกเข้ารหัสซึ่งอ่านไม่ได้ และแต่ละอุปกรณ์ยังต้องจับคู่และลงนามทุกคำขอ</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>เข้าถึงได้เมื่ออยู่นอกบ้าน</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>เฉพาะเครือข่ายบ้าน</value></data>
@@ -1028,6 +1037,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>เครื่องมือวิดีโอไม่พร้อมใช้งานบนอุปกรณ์นี้</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>

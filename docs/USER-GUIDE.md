@@ -14,9 +14,16 @@ Places where a picture belongs are marked `[screenshot: ...]`.
 - Two models at once for a trusted device.
 - Notifications, crash reports (on by default, can be turned off) and your data kept on your own machines.
 
-**Not in this version:** image and video generation, a voice helper, and MP4 video or clip joining. Those need extra
-components that are not part of the Store package. The relay access key (section 13) stays off until the relay service is
-updated; the home network works without it.
+- Image and video creation, MP4 output and joining clips, and video upscaling, on Intel and AMD (x64) PCs.
+- Voices: speech to text, spoken answers, and a new voice made from a short recording, only when the speaker has agreed.
+  Voices need an Intel or AMD (x64) PC.
+- The relay access key (section 13), now that the relay service is updated.
+
+**Not on Arm PCs yet:** image and video creation, video tools and voices. Chat and sharing models work as on any PC.
+Sound in MP4 videos uses the audio encoder that comes with Windows; if your PC does not have it, add the Windows Media
+Feature Pack under Settings > System > Optional features.
+
+**Searching photo libraries by meaning:** apps that use the Host can ask it to describe pictures and words in one shared space, so a photo library can be searched by what is in the photos, in many languages. This happens on this PC only and needs an Intel or AMD (x64) PC.
 
 ## Contents
 
@@ -626,8 +633,6 @@ These are planned and not in the app today.
 
 - **Model categories on the Models page:** grouped by task (chat and writing, coding, reasoning, vision, embeddings, speech)
   with filters and search.
-- **Image and video generation** on this PC, including a "director" that chains shots into a video. Video models will appear
-  as "Coming soon" until the engine exists.
 - **Choosing which model answers**, and models that ask each other for help, in AI Portal.
 - **macOS version.**
 

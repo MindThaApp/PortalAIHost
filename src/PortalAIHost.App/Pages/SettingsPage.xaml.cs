@@ -139,7 +139,7 @@ public sealed partial class SettingsPage : Page
         }
     }
 
-    private void ShowSeverity() => ResultBar.Severity = ViewModel.MessageKind switch
+    private void ShowSeverity() => ResultBar.Severity = RemoteResultBar.Severity = ViewModel.MessageKind switch
     {
         SettingsViewModel.MessageSuccess => InfoBarSeverity.Success,
         SettingsViewModel.MessageWarning => InfoBarSeverity.Warning,

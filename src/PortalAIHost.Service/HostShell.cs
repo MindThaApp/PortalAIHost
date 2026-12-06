@@ -110,6 +110,12 @@ public sealed class HostShellOptions
     /// <summary>The upscale helper client (portal-upscale.exe); null leaves upscales answering engine_missing.</summary>
     public IUpscaleHelper? Upscaler { get; init; }
 
+    /// <summary>Local face analysis (portal-vision.exe with the face models); null leaves the face route answering engine_missing.</summary>
+    public IFaceAnalyser? FaceAnalyser { get; init; }
+
+    /// <summary>Picture and text embedding (POST /host/vision/embed). Null: the route answers engine_missing.</summary>
+    public IVisionEmbedder? VisionEmbedder { get; init; }
+
     /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
     public string? UpscaleModelFolder { get; init; }
 
@@ -354,6 +360,7 @@ public sealed class HostShell : IAsyncDisposable
             _o.Hardware, () => _settings.Current, kind => Runtime?.GetActive(kind)?.ModelId, PushDownloadAsync,
             isLoaded: IsLoaded, previousStores: previous)
         {
+            ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
             Hooks = new ModelCenterHooks
             {
                 Notes = _notes = new ModelNotes(Path.Combine(root, "model-notes.json")),
@@ -455,7 +462,7 @@ public sealed class HostShell : IAsyncDisposable
             RevokeDevice = id => _registry.RevokeDevice(id),
             ModelHost = new ShellModelHost(this),
             // Under a test data root the listener never leaves this PC (a listener on the network raises a firewall prompt).
-            BindAddress = _o.RemoteTest?.BindAddress ?? (_o.Paths.TestMode ? System.Net.IPAddress.Loopback : null),
+            BindAddress = _o.RemoteTest?.BindAddress ?? (_o.Paths.TestMode || _o.RemoteTest is not null ? System.Net.IPAddress.Loopback : null),
             AllowSource = _o.RemoteTest?.AllowSource,
             PortOverride = _o.RemoteTest?.Port ?? (_o.Paths.TestMode ? 0 : null),
             Addresses = _o.RemoteTest?.Addresses,
@@ -669,6 +676,8 @@ public sealed class HostShell : IAsyncDisposable
         await GuardAsync(() =>
         {
             _uploads?.Dispose();
+            (_o.FaceAnalyser as IDisposable)?.Dispose();
+            (_o.VisionEmbedder as IDisposable)?.Dispose();
             return Task.CompletedTask;
         }).ConfigureAwait(false);
         await GuardAsync(() => Runtime?.StopAsync(grace) ?? Task.CompletedTask).ConfigureAwait(false);
@@ -1151,6 +1160,17 @@ public sealed class HostShell : IAsyncDisposable
         {
             uploads = null; // No uploads folder: the routes stay unmapped and capabilities do not list them.
         }
+
+        // Face analysis takes picture uploads only; local apps only.
+        var vision = new Portal.AiHost.Core.Vision.VisionService(new Portal.AiHost.Core.Vision.VisionServiceOptions
+        {
+            Faces = _o.FaceAnalyser,
+            Embedder = _o.VisionEmbedder,
+            Uploads = uploads,
+        });
+        vision.MapRoutes(Runtime.Pipeline);
+        Runtime.FacesAvailable = () => vision.FacesAvailable;
+        Runtime.EmbedAvailable = () => vision.EmbedAvailable;
 
         var upscaleModelFolder = _o.UpscaleModelFolder
             ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));

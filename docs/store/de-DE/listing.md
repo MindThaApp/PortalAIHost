@@ -74,9 +74,11 @@ Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen
 
 Keine Namen fremder Produkte als Schlüsselwörter (Store-Richtlinie 10.1.3).
 
-## Neu in dieser Version (1.0)
+## Neu in dieser Version (1.0.9)
 
-Erste Version. Lade mit einem Klick ein lokales KI-Modell herunter und teile es privat auf deinem eigenen PC mit deinen Portal-Apps.
+Apps auf diesem PC können jetzt eine Fotosammlung danach durchsuchen, was die Bilder zeigen, und zwar mit Wörtern in vielen Sprachen. Alles bleibt auf diesem PC. Apps erkennen außerdem, ob dieser PC oder ein gekoppelter PC ihre Chats beantwortet. Die Fotosuche benötigt einen Intel- oder AMD-PC und ist auf Arm-PCs noch nicht verfügbar.
+
+Stimmen, Bilderstellung und Video-Tools erfordern einen Intel- oder AMD-PC. Sie sind auf Arm-PCs noch nicht verfügbar.
 
 ## Systemanforderungen (Listentext)
 

@@ -85,10 +85,11 @@ których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
 
 Bez nazw produktów innych firm w słowach kluczowych (zasada Store 10.1.3).
 
-## Co nowego w tej wersji (1.0)
+## Co nowego w tej wersji (1.0.9)
 
-Pierwsze wydanie. Pobierz lokalny model AI jednym kliknięciem i udostępnij go swoim aplikacjom Portal, prywatnie, na swoim
-komputerze.
+Aplikacje na tym komputerze mogą teraz przeszukiwać bibliotekę zdjęć według tego, co widać na obrazach, za pomocą słów w wielu językach, a wszystko zostaje na tym komputerze. Aplikacje mogą też sprawdzić, czy na ich czaty odpowiada ten komputer, czy sparowany. Wyszukiwanie zdjęć wymaga komputera z procesorem Intel lub AMD; nie jest jeszcze dostępne na komputerach Arm.
+
+Narzędzia do obsługi głosu, tworzenia obrazów i wideo wymagają komputera z procesorem Intel lub AMD. Nie są one jeszcze dostępne na komputerach z procesorami Arm.
 
 ## Wymagania systemowe (tekst na liście)
 

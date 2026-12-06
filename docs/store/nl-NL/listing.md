@@ -74,9 +74,11 @@ Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. El
 
 Geen namen van andere producten als trefwoord (Store-beleid 10.1.3).
 
-## Wat is nieuw in deze versie (1.0)
+## Wat is nieuw in deze versie (1.0.9)
 
-Eerste versie. Download met één klik een lokaal AI-model en deel het privé met je Portal-apps, op je eigen pc.
+Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen, en alles blijft op deze pc. Apps kunnen ook zien of deze pc of een gekoppelde pc hun chats beantwoordt. Foto's zoeken vereist een Intel- of AMD-pc en is nog niet beschikbaar op Arm-pc's.
+
+Stemmen, het maken van afbeeldingen en videotools vereisen een Intel- of AMD-pc. Ze zijn nog niet beschikbaar op Arm-pc's.
 
 ## Systeemvereisten (tekst van de vermelding)
 

@@ -212,23 +212,97 @@ public sealed class FfmpegRunner : IMediaTools
         return code == 0 ? Encoding.UTF8.GetString(sink.GetBuffer(), 0, (int)sink.Length) : null;
     }
 
+    /// <summary>
+    /// Runs ffmpeg with the arguments and returns its exit code and what it wrote to stdout (at most
+    /// <paramref name="maxBytes"/>; more ends the run). Writes no file.
+    /// </summary>
+    public async Task<(int ExitCode, byte[] Stdout)> RunCaptureAsync(IReadOnlyList<string> args, int maxBytes, TimeSpan timeout, CancellationToken ct)
+    {
+        RequireAvailable();
+        var sink = new CappedMemoryStream(maxBytes);
+        int code;
+        try
+        {
+            code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, sink, null, timeout, _o.Priority, _o.KillWait, ct).ConfigureAwait(false);
+        }
+        catch (InvalidDataException)
+        {
+            return (-1, []);
+        }
+
+        return (code, sink.ToArray());
+    }
+
+    /// <summary>A memory sink that refuses to grow past its cap (a crafted file cannot fill the host's memory).</summary>
+    private sealed class CappedMemoryStream(int cap) : MemoryStream
+    {
+        public override void Write(byte[] buffer, int offset, int count)
+        {
+            Check(count);
+            base.Write(buffer, offset, count);
+        }
+
+        public override void Write(ReadOnlySpan<byte> buffer)
+        {
+            Check(buffer.Length);
+            base.Write(buffer);
+        }
+
+        public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+        {
+            Check(count);
+            return base.WriteAsync(buffer, offset, count, cancellationToken);
+        }
+
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            Check(buffer.Length);
+            return base.WriteAsync(buffer, cancellationToken);
+        }
+
+        private void Check(int more)
+        {
+            if (Length + more > cap)
+            {
+                throw new InvalidDataException("ffmpeg wrote more than expected.");
+            }
+        }
+    }
+
     /// <summary>Runs ffmpeg with the arguments (built by the caller, with <c>-n</c> and new output paths). Throws <see cref="EngineException"/> on a failed exit.</summary>
     public async Task RunToolAsync(IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct)
     {
         RequireAvailable();
-        var code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, null, null, timeout, _o.Priority, _o.KillWait, ct).ConfigureAwait(false);
+        var tail = new Queue<string>();
+        var code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, null, line => KeepTail(tail, line), timeout, _o.Priority, _o.KillWait, ct)
+            .ConfigureAwait(false);
         if (code != 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
-            throw new EngineException(ErrorCodes.EngineError, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
+            throw FfmpegFailure.ToException(tail, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
+        }
+    }
+
+    /// <summary>Keeps the last stderr lines of a run (a few dozen are enough to name the cause of a failure).</summary>
+    private static void KeepTail(Queue<string> tail, string line)
+    {
+        lock (tail)
+        {
+            tail.Enqueue(line);
+            while (tail.Count > 40)
+            {
+                tail.Dequeue();
+            }
         }
     }
 
     private async Task RunToFileAsync(IReadOnlyList<string> args, string outputPath, double totalSeconds, IProgress<double>? progress,
         TimeSpan timeout, CancellationToken ct)
     {
+        var tail = new Queue<string>();
         void OnLine(string line)
         {
+            KeepTail(tail, line);
             if (progress is not null && totalSeconds > 0 && FfmpegProgress.TryParseSeconds(line, out var seconds))
             {
                 progress.Report(FfmpegProgress.Fraction(seconds, totalSeconds));
@@ -241,7 +315,7 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0 || !info.Exists || info.Length == 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
-            throw new EngineException(ErrorCodes.EngineError, code == 0
+            throw FfmpegFailure.ToException(tail, code == 0
                 ? "ffmpeg wrote no output."
                 : $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
         }

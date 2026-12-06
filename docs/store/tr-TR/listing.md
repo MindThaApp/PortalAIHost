@@ -85,9 +85,11 @@ kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
 
 Anahtar kelimelerde başka ürünlerin adları kullanılmaz (Store ilkesi 10.1.3).
 
-## Bu sürümdeki yenilikler (1.0)
+## Bu sürümdeki yenilikler (1.0.9)
 
-İlk sürüm. Yerel bir yapay zeka modelini tek tıkla indirin ve Portal uygulamalarınızla, bilgisayarınızda özel olarak paylaşın.
+Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir; her şey bu bilgisayarda kalır. Uygulamalar ayrıca sohbetlerini bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir. Fotoğraf araması Intel veya AMD bilgisayar gerektirir; Arm bilgisayarlarda henüz kullanılamaz.
+
+Sesler, görsel oluşturma ve video araçları Intel veya AMD bir bilgisayar gerektirir. Bu araçlar henüz Arm bilgisayarlarda kullanılamamaktadır.
 
 ## Sistem gereksinimleri (liste metni)
 

@@ -16,12 +16,14 @@
   "models": [
     {
       "folder": "cloning",
-      "name": "Pocket TTS (voice cloning)",
+      "name": "Pocket TTS (voice cloning, int8)",
       "license": "CC-BY-4.0",
-      "source": "https://huggingface.co/",
-      "asset": "PLACEHOLDER-pocket-tts-onnx.zip",
-      "sha256": "PLACEHOLDER-SHA256",
-      "size": 0
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models",
+      "asset": "sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
+      "sha256": "f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293",
+      "size": 98337865,
+      "archive": "tar.bz2",
+      "strip": 1
     },
     {
       "folder": "fixed",

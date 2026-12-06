@@ -80,6 +80,7 @@ public sealed class ClientModeController : IAsyncDisposable
         _relayMode = _o.InitialRelayMode == RelayModes.Manual ? RelayModes.Manual : RelayModes.Auto;
         _promptShown = _o.InitialPromptShown || _fallback is not null;
         _pairedName = SafePairedName();
+        _runtime.ServesFromProvider = ServesFrom;
     }
 
     /// <summary>The router answering the model routes in client mode (null in server mode).</summary>
@@ -189,6 +190,27 @@ public sealed class ClientModeController : IAsyncDisposable
         }
 
         return status;
+    }
+
+    /// <summary>
+    /// Where chats are served from right now (<c>serves_from</c>): this PC in server mode and while the laptop model has
+    /// taken over; the paired PC while its route serves; unknown while the link has not reported yet.
+    /// </summary>
+    public ServesFromInfo ServesFrom()
+    {
+        var link = _link;
+        var router = _router;
+        if (_mode != HostModes.Client)
+        {
+            return ServesFromInfo.ThisPc;
+        }
+
+        if (router?.ServingLocally == true)
+        {
+            return ServesFromInfo.ThisPc;
+        }
+
+        return ServesFromInfo.FromLink(link);
     }
 
     /// <summary>For <c>/host/status</c>: null in server mode; in client mode the PC's name, the route and the last round trip.</summary>
