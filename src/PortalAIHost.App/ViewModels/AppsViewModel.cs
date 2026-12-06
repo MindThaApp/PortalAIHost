@@ -29,6 +29,7 @@ public sealed partial class ClientRowViewModel : ObservableObject
         _applying = true;
         _isPaused = c.Paused;
         _priorityIndex = ConfirmedPriorityIndex = IndexOf(c.Priority);
+        _useExternalModels = c.UseExternalModels;
         _applying = false;
     }
 
@@ -62,9 +63,18 @@ public sealed partial class ClientRowViewModel : ObservableObject
     public string PausedHint => _s.Format("Vm_AppPausedHint", Name);
     public string PauseLabel => _s.Get(IsPaused ? "Vm_AppResume" : "Vm_AppPause");
     public string PauseAutomation => _s.Format(IsPaused ? "Vm_AutoResume" : "Vm_AutoPause", Name);
+    public string ExternalAutomation => _s.Format("Vm_AutoExternalModels", Name);
 
     [ObservableProperty] private bool _isPaused;
     [ObservableProperty] private int _priorityIndex = 1;
+
+    /// <summary>The grant "Use models from apps you run, such as Ollama". Off until the user allows it.</summary>
+    [ObservableProperty] private bool _useExternalModels;
+
+    partial void OnUseExternalModelsChanged(bool value)
+    {
+        if (!_applying) _ = _owner.SetUseExternalModelsAsync(this, value);
+    }
 
     partial void OnIsPausedChanged(bool value)
     {
@@ -83,6 +93,13 @@ public sealed partial class ClientRowViewModel : ObservableObject
         _applying = true;
         IsPaused = paused;
         PriorityIndex = priorityIndex;
+        _applying = false;
+    }
+
+    internal void RestoreExternal(bool value)
+    {
+        _applying = true;
+        UseExternalModels = value;
         _applying = false;
     }
 
@@ -331,6 +348,23 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
                 ErrorLine = ex is HostRequestException ? ex.Message : _s.Get("Vm_NoHostTitle");
                 row.Restore(paused is { } p ? !p : row.IsPaused,
                     priority is not null ? row.ConfirmedPriorityIndex : row.PriorityIndex);
+            });
+        }
+    }
+
+    /// <summary>Sends the grant for one app. The switch already shows it; a refusal puts the old value back.</summary>
+    public async Task SetUseExternalModelsAsync(ClientRowViewModel row, bool allowed)
+    {
+        try
+        {
+            await _shell.Host.SetUseExternalModelsAsync(row.AppId, allowed).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
+        {
+            _ui.Post(() =>
+            {
+                ErrorLine = ex is HostRequestException ? ex.Message : _s.Get("Vm_NoHostTitle");
+                row.RestoreExternal(!allowed);
             });
         }
     }

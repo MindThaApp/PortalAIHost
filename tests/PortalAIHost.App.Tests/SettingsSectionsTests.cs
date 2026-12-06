@@ -49,9 +49,32 @@ public class ToolsSectionLinkTests
     }
 
     [Fact]
-    public void Tools_is_the_seventh_topic()
+    public void Tools_is_the_last_of_eight_topics()
     {
-        Assert.Equal(7, SettingsSections.Pages.Length);
+        Assert.Equal(8, SettingsSections.Pages.Length);
         Assert.Equal(SettingsSections.Tools, SettingsSections.Pages[^1]);
+    }
+}
+
+public class WorksWithSectionLinkTests
+{
+    [Theory]
+    [InlineData("works-with")]
+    [InlineData("settings/works-with")]
+    [InlineData("backends")]
+    [InlineData("settings/backends")]
+    [InlineData("Works-With")]
+    public void The_works_with_links_open_the_works_with_topic(string link)
+    {
+        var (tag, section) = PageArgs.Split(link);
+        Assert.Equal("settings", tag);
+        Assert.Equal((SettingsSections.WorksWith, (string?)null), SettingsSections.Parse(section));
+    }
+
+    [Fact]
+    public void Works_with_sits_right_after_the_models_topic()
+    {
+        var pages = SettingsSections.Pages.ToList();
+        Assert.Equal(pages.IndexOf(SettingsSections.Models) + 1, pages.IndexOf(SettingsSections.WorksWith));
     }
 }

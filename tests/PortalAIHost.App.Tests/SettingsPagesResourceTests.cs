@@ -32,7 +32,7 @@ public class SettingsPagesResourceTests
     public void The_settings_pages_are_the_seven_topics()
     {
         var files = Directory.GetFiles(Path.Combine(AppDir, "Pages", "Settings"), "*Settings.xaml").Select(f => Path.GetFileNameWithoutExtension(f)!).OrderBy(n => n).ToArray();
-        Assert.Equal(["AiSettings", "DevicesSettings", "LookSettings", "ModelsSettings", "PrivacySettings", "SpeedSettings", "ToolsSettings"], files);
+        Assert.Equal(["AiSettings", "DevicesSettings", "LookSettings", "ModelsSettings", "PrivacySettings", "SpeedSettings", "ToolsSettings", "WorksWithSettings"], files);
     }
 
     [Fact]
@@ -59,6 +59,7 @@ public class SettingsPagesResourceTests
     [InlineData("Look")]
     [InlineData("Privacy")]
     [InlineData("Tools")]
+    [InlineData("WorksWith")]
     public void Each_topic_has_a_title_and_a_tip_in_every_language(string page)
     {
         foreach (var lang in Directory.GetDirectories(Path.Combine(AppDir, "Strings")).Select(Path.GetFileName))
