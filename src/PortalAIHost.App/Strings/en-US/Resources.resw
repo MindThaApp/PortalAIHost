@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1567,4 +1567,40 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
+  <data name="DownloadModel_HelpText" xml:space="preserve">
+    <value>Downloads model weights to your local model library.</value>
+  </data>
+  <data name="DownloadModel_Tooltip" xml:space="preserve">
+    <value>Download a new local model</value>
+  </data>
+  <data name="OpenDashboard_HelpText" xml:space="preserve">
+    <value>Displays the main model management and status window.</value>
+  </data>
+  <data name="OpenDashboard_Tooltip" xml:space="preserve">
+    <value>Open Portal AI Host dashboard</value>
+  </data>
+  <data name="PauseAll_HelpText" xml:space="preserve">
+    <value>Frees GPU and system memory by unloading active models.</value>
+  </data>
+  <data name="PauseAll_Tooltip" xml:space="preserve">
+    <value>Pause all running local models</value>
+  </data>
+  <data name="QuitHost_HelpText" xml:space="preserve">
+    <value>Stops the local AI server and closes the background service.</value>
+  </data>
+  <data name="QuitHost_Tooltip" xml:space="preserve">
+    <value>Exit Portal AI Host</value>
+  </data>
+  <data name="RequestMonitor_HelpText" xml:space="preserve">
+    <value>Shows incoming API requests from Portal apps with token counts and latency.</value>
+  </data>
+  <data name="RequestMonitor_Tooltip" xml:space="preserve">
+    <value>Toggle the live request monitor</value>
+  </data>
+  <data name="StartStopModel_HelpText" xml:space="preserve">
+    <value>Starts serving the selected model or unloads it to free VRAM.</value>
+  </data>
+  <data name="StartStopModel_Tooltip" xml:space="preserve">
+    <value>Load or unload the selected model</value>
+  </data>
 </root>
