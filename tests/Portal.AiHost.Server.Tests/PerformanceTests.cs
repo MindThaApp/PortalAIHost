@@ -230,6 +230,37 @@ public sealed class PerformanceTests
         Assert.True(root.GetProperty("ranges").GetProperty("memory_limit_bytes").GetProperty("max").GetInt64()
             > root.GetProperty("ranges").GetProperty("memory_limit_bytes").GetProperty("min").GetInt64());
         Assert.True(root.GetProperty("cpu_threads").GetInt32() >= 1);
+
+        // gpu_pressure is additive: every older key is still there, and without a sampler it says so with fixed codes only.
+        var pressure = root.GetProperty("gpu_pressure");
+        Assert.Equal("unknown", pressure.GetProperty("state").GetString());
+        Assert.Equal("not_monitored", pressure.GetProperty("reason").GetString());
+        Assert.Equal(["reason", "state"], pressure.EnumerateObject().Select(p => p.Name).Order().ToArray());
+        foreach (var key in new[] { "preset", "memory_limit_bytes", "keep_free_bytes", "compute", "compute_effective", "cpu_threads",
+                     "priority", "cpu_ceiling_percent", "ease_off", "eased_off_now", "memory_cap_active", "ranges", "settings_link" })
+        {
+            Assert.True(root.TryGetProperty(key, out _), key);
+        }
+    }
+
+    [Fact]
+    public async Task Gpu_pressure_is_information_only_and_shows_in_the_performance_info()
+    {
+        var tracker = new GpuPressureTracker();
+        await using var host = await TestHost.StartAsync(gpuPressure: tracker);
+        var token = await host.GetTokenAsync();
+        tracker.Update(new GpuPressureReading([new Core.Remote.GpuProcessLoad(424242, 90)], new Dictionary<int, long> { [424242] = 2 * GiB }, 6 * GiB, 8 * GiB));
+        tracker.Update(new GpuPressureReading([new Core.Remote.GpuProcessLoad(424242, 90)], new Dictionary<int, long> { [424242] = 2 * GiB }, 6 * GiB, 8 * GiB));
+        tracker.Update(new GpuPressureReading([new Core.Remote.GpuProcessLoad(424242, 90)], new Dictionary<int, long> { [424242] = 2 * GiB }, 6 * GiB, 8 * GiB));
+
+        using var perf = await host.Http.SendAsync(host.Authed(HttpMethod.Get, Routes.Performance, token));
+        var text = await perf.Content.ReadAsStringAsync();
+        var pressure = JsonDocument.Parse(text).RootElement.GetProperty("gpu_pressure");
+        Assert.Equal("busy", pressure.GetProperty("state").GetString());
+        Assert.Equal("other_app_load", pressure.GetProperty("reason").GetString());
+        Assert.Equal(2 * GiB, pressure.GetProperty("other_processes_vram_bytes").GetInt64());
+        Assert.Equal(90, pressure.GetProperty("gpu_utilisation_percent").GetInt32());
+        Assert.DoesNotContain("424242", text); // no process ids either
     }
 
     [Fact]

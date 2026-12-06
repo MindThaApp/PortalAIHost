@@ -28,6 +28,12 @@ public sealed partial class AiHostRuntime
     /// <summary>Default thread cap of the CPU-only preset: half the logical processors (the physical cores on a hyper-threaded PC).</summary>
     public static int CpuOnlyThreads(int logicalProcessors) => Math.Max(1, logicalProcessors / 2);
 
+    /// <summary>
+    /// Whether a model fits this PC under the limits in force (<c>fits_this_pc</c>). Same planner that refuses loads;
+    /// typical free memory, so it does not change with what is open. Unknown until the hardware has been read.
+    /// </summary>
+    public FitResult FitOf(FitModel model) => ModelFitCheck.Evaluate(model, _hardwareProfile, _o.Hardware?.GetMemory(), CurrentPlanner);
+
     /// <summary>The user's RAM limit for engines: the saved limit, or the share of RAM the planner may use.</summary>
     private long RamLimitBytes(long totalRam)
     {

@@ -639,6 +639,12 @@ public sealed class CatalogueModelSummary
     public bool Active { get; init; }
     public bool FitsThisPc { get; init; }
 
+    /// <summary><see cref="FitLevels"/> value for this model on this PC; null from an older host.</summary>
+    public string? FitsThisPcLevel { get; init; }
+
+    /// <summary><see cref="FitReasons"/> code for <see cref="FitsThisPcLevel"/>; null when it fits.</summary>
+    public string? FitsThisPcReason { get; init; }
+
     /// <summary>Use-case category id (see ModelCategories). Null from an older host: the window derives it from the kind.</summary>
     public string? Category { get; init; }
 
@@ -1043,6 +1049,12 @@ public sealed class HostSettings
 
     /// <summary>Local hour (0-23) when the overnight batch window ends.</summary>
     public int BatchOvernightEndHour { get; set; } = 7;
+
+    /// <summary>
+    /// While a game or another full-screen program runs (seen for 5 seconds, gone for 10), hold queued video jobs and pause
+    /// running video upscales at their next segment. Chat and embeddings are never affected. Off by default.
+    /// </summary>
+    public bool PauseMediaJobsWhileGaming { get; set; }
 
     public bool PreventSleepWhileDownloading { get; set; } = true;
 

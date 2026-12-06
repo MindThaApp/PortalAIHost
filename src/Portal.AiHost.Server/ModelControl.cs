@@ -9,7 +9,8 @@ using Portal.AiHost.Core.Runtime;
 namespace Portal.AiHost.Server;
 
 /// <summary>An installed, complete model as a device may see it.</summary>
-public sealed record InstalledModel(string Id, string DisplayName, string Kind, long SizeBytes, bool FitsThisPc);
+public sealed record InstalledModel(string Id, string DisplayName, string Kind, long SizeBytes, bool FitsThisPc,
+    string? FitLevel = null, string? FitReason = null);
 
 /// <summary>What Model control needs from the host's model store. Read-only: nothing here writes or deletes a file.</summary>
 public interface IModelControlHost
@@ -277,7 +278,7 @@ public sealed class ModelControl
         var byDevice = entry is not null && entry.ModelId == m.Id;
         return new DeviceModelState
         {
-            Id = m.Id, DisplayName = m.DisplayName, Kind = m.Kind, SizeBytes = m.SizeBytes, FitsThisPc = m.FitsThisPc,
+            Id = m.Id, DisplayName = m.DisplayName, Kind = m.Kind, SizeBytes = m.SizeBytes, FitsThisPc = m.FitsThisPc, FitsThisPcLevel = m.FitLevel, FitsThisPcReason = m.FitReason,
             State = state,
             Placement = state == "unloaded" ? null : byDevice ? entry!.Placement : DevicePlacements.Auto,
             LoadedBy = state == "unloaded" ? null : byDevice ? entry!.DeviceId : "pc",

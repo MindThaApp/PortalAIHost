@@ -1550,4 +1550,22 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Perguntar de novo ao Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Perguntar de novo ao Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Sobre o Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Pausar tarefas de vídeo enquanto eu jogo</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Ativado</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Desativado</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausar tarefas de vídeo enquanto eu jogo</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Enquanto um jogo ou programa em tela cheia estiver em execução, as tarefas de vídeo esperam para começar e as ampliações de vídeo fazem uma pausa entre os trechos. Elas continuam sozinhas quando você para.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enquanto um jogo ou programa em tela cheia estiver em execução, as tarefas de vídeo esperam para começar e as ampliações de vídeo fazem uma pausa entre os trechos. Elas continuam sozinhas quando você para.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Desativado por padrão. Quando um jogo ou outro programa em tela cheia está em execução há alguns segundos, as novas tarefas de vídeo esperam e uma ampliação de vídeo em andamento pausa assim que o trecho atual termina. Elas continuam sozinhas cerca de dez segundos depois que você para. O chat e as imagens não são afetados, e nada é excluído.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Música</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Mostra se este PC pode criar música e separar músicas em faixas. Ambos precisam de um modelo, que ainda não está disponível.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Criação de música</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Separação de faixas</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Nenhum modelo instalado</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Pronto</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Baixando</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Desativado</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Nenhum modelo instalado. A criação de música aparecerá aqui quando um modelo estiver disponível.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Código de status: {0}</value></data>
 </root>

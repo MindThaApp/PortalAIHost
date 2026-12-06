@@ -7,7 +7,7 @@ namespace Portal.AiHost.Platform.Windows.Usage;
 /// Reads the "GPU Engine" utilisation counters through PDH (P/Invoke, so it is trim and AOT safe). One query with a wildcard
 /// counter is kept open and reopened now and then so new processes appear. Returns null when the counters are missing.
 /// </summary>
-public sealed partial class PdhGpuSampleSource : IGpuSampleSource, IDisposable
+public sealed partial class PdhGpuSampleSource(bool includeCompute = false) : IGpuSampleSource, IDisposable
 {
     private const string CounterPath = @"\GPU Engine(*)\Utilization Percentage";
     private const uint PdhFmtDouble = 0x200;
@@ -108,7 +108,8 @@ public sealed partial class PdhGpuSampleSource : IGpuSampleSource, IDisposable
             for (var i = 0; i < count; i++)
             {
                 var name = Marshal.PtrToStringUni(items[i].Name);
-                if (name is null || items[i].Value.Status != 0 || !name.EndsWith("engtype_3D", StringComparison.OrdinalIgnoreCase)
+                if (name is null || items[i].Value.Status != 0 || !(name.EndsWith("engtype_3D", StringComparison.OrdinalIgnoreCase)
+                        || (includeCompute && name.Contains("engtype_Compute", StringComparison.OrdinalIgnoreCase)))
                     || !name.StartsWith("pid_", StringComparison.OrdinalIgnoreCase))
                 {
                     continue;

@@ -35,6 +35,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         Installed = m.Installed;
         Active = m.Active;
         FitsThisPc = m.FitsThisPc;
+        FitLevel = m.FitsThisPcLevel ?? FitLevels.Unknown;
+        FitReason = m.FitsThisPcReason;
         ExistingCopy = existingCopy;
         UserAdded = m.UserAdded;
         StoreFolder = m.StoreFolder;
@@ -124,6 +126,12 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string Reason { get; }
     public bool Recommended { get; }
     public bool FitsThisPc { get; }
+
+    /// <summary>yes, tight, no or unknown (<see cref="FitLevels"/>); unknown from a host that does not send it.</summary>
+    public string FitLevel { get; }
+
+    /// <summary>Fixed reason code (<see cref="FitReasons"/>), or null when the model fits.</summary>
+    public string? FitReason { get; }
     public bool ExistingCopy { get; }
 
     /// <summary>A model file the user added ("Add your own model"): the host holds its own copy; fit is not estimated.</summary>

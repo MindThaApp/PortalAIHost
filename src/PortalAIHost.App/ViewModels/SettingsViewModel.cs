@@ -335,6 +335,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 BatchPauseOnBattery = s.BatchPauseOnBattery;
                 BatchPauseWhenGpuBusy = s.BatchPauseWhenGpuBusy;
                 BatchOvernightOnly = s.BatchOvernightOnly;
+                PauseMediaWhileGaming = s.PauseMediaJobsWhileGaming;
                 BatchOvernightStartHour = Math.Clamp(s.BatchOvernightStartHour, 0, 23);
                 BatchOvernightEndHour = Math.Clamp(s.BatchOvernightEndHour, 0, 23);
                 Available = true;
@@ -344,6 +345,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             await RefreshRemoteAsync().ConfigureAwait(false);
             await LoadHomePcAsync().ConfigureAwait(false);
             await LoadEnginesAsync().ConfigureAwait(false);
+            await LoadMusicAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {
@@ -436,6 +438,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             BatchPauseOnBattery = BatchPauseOnBattery,
             BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy,
             BatchOvernightOnly = BatchOvernightOnly,
+            PauseMediaJobsWhileGaming = PauseMediaWhileGaming,
             BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23),
             BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23),
             MutedNotifications = MutedKinds(),

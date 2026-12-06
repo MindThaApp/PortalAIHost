@@ -1553,4 +1553,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次询问 Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次询问 Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>关于 Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>玩游戏时暂停视频任务</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>玩游戏时暂停视频任务</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>游戏或全屏程序运行期间，视频任务会等待开始，视频放大会在分段之间暂停。您结束后它们会自动继续。</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>游戏或全屏程序运行期间，视频任务会等待开始，视频放大会在分段之间暂停。您结束后它们会自动继续。</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>默认关闭。当游戏或其他全屏程序运行数秒后，新的视频任务会等待，正在进行的视频放大会在当前分段完成后暂停。结束约十秒后会自动继续。聊天和图片不受影响，也不会删除任何内容。</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>音乐</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>显示这台电脑能否创作音乐并把歌曲拆分为音轨。两者都需要模型，目前尚未提供。</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>音乐创作</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>音轨分离</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>未安装模型</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>就绪</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>正在下载</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>未安装模型。有可用模型后，音乐创作将显示在此处。</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>状态代码：{0}</value></data>
 </root>

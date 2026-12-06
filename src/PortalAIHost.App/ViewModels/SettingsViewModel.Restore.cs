@@ -63,6 +63,7 @@ public sealed partial class SettingsViewModel
                     new(nameof(BatchPauseOnBattery), "SettingsBatchHeader", s.BatchPauseOnBattery),
                     new(nameof(BatchPauseWhenGpuBusy), "SettingsBatchHeader", s.BatchPauseWhenGpuBusy),
                     new(nameof(BatchOvernightOnly), "SettingsBatchHeader", !s.BatchOvernightOnly),
+                    new(nameof(PauseMediaWhileGaming), "SettingsGamingPause", !s.PauseMediaJobsWhileGaming),
                     new(nameof(BatchOvernightStartHour), "SettingsBatchHeader", s.BatchOvernightStartHour == 22),
                     new(nameof(BatchOvernightEndHour), "SettingsBatchHeader", s.BatchOvernightEndHour == 7),
                     new(nameof(ChatBackendIndex), "SettingsChatBackend", ChatBackendIndex == 0),

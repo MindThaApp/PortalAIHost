@@ -1550,4 +1550,22 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Volver a consultar Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volver a consultar Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Acerca de Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Pausar los trabajos de vídeo mientras juego</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausar los trabajos de vídeo mientras juego</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mientras se ejecute un juego o un programa a pantalla completa, los trabajos de vídeo esperan para empezar y los reescalados de vídeo se detienen entre tramos. Continúan solos cuando terminas.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mientras se ejecute un juego o un programa a pantalla completa, los trabajos de vídeo esperan para empezar y los reescalados de vídeo se detienen entre tramos. Continúan solos cuando terminas.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Desactivado de forma predeterminada. Cuando un juego u otro programa a pantalla completa lleva unos segundos en marcha, los trabajos de vídeo nuevos esperan y un reescalado de vídeo en curso se detiene al terminar su tramo actual. Continúan solos unos diez segundos después de que termines. El chat y las imágenes no se ven afectados, y no se elimina nada.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Música</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Indica si este PC puede crear música y separar canciones en pistas. Ambas funciones necesitan un modelo, que todavía no está disponible.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Creación de música</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Separación de pistas</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Ningún modelo instalado</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Listo</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Descargando</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>No disponible</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Ningún modelo instalado. La creación de música aparecerá aquí cuando haya un modelo disponible.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Código de estado: {0}</value></data>
 </root>

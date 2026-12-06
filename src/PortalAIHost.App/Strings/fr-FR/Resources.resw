@@ -1553,4 +1553,22 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>À propos de Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Suspendre les tâches vidéo pendant que je joue</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Activé</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Suspendre les tâches vidéo pendant que je joue</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tant qu'un jeu ou un programme en plein écran est en cours, les tâches vidéo attendent pour démarrer et les agrandissements vidéo se mettent en pause entre deux segments. Ils reprennent seuls quand vous arrêtez.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tant qu'un jeu ou un programme en plein écran est en cours, les tâches vidéo attendent pour démarrer et les agrandissements vidéo se mettent en pause entre deux segments. Ils reprennent seuls quand vous arrêtez.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Désactivé par défaut. Lorsqu'un jeu ou un autre programme en plein écran tourne depuis quelques secondes, les nouvelles tâches vidéo attendent et un agrandissement vidéo en cours se met en pause dès que son segment actuel est terminé. Ils reprennent seuls environ dix secondes après votre arrêt. Le chat et les images ne sont pas touchés, et rien n'est supprimé.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Musique</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Indique si ce PC peut créer de la musique et séparer des morceaux en pistes. Les deux demandent un modèle, qui n'est pas encore disponible.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Création de musique</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Séparation des pistes</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Aucun modèle installé</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Prêt</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Téléchargement en cours</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Aucun modèle installé. La création de musique apparaîtra ici quand un modèle sera disponible.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Code d'état : {0}</value></data>
 </root>

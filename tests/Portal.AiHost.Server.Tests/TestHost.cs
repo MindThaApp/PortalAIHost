@@ -88,7 +88,7 @@ public sealed class TestHost : IAsyncDisposable
     public static async Task<TestHost> StartAsync(FakeEngineOptions? chat = null, int maxRequestBytes = ApiLimits.MaxRequestBytes,
         bool withModels = true, int parallelSlots = 1, HostSettings? settings = null, IEaseOffSensors? sensors = null,
         bool secondSlot = false, FakeEngineOptions? chat2 = null, IHardwareProbe? hardware = null,
-        Portal.AiHost.Core.Voice.VoiceService? voice = null, Portal.AiHost.Core.Backends.ExternalBackendHub? external = null)
+        Portal.AiHost.Core.Voice.VoiceService? voice = null, Portal.AiHost.Core.Backends.ExternalBackendHub? external = null, GpuPressureTracker? gpuPressure = null)
     {
         var host = new TestHost();
         host.Voice = voice;
@@ -120,6 +120,7 @@ public sealed class TestHost : IAsyncDisposable
             Hardware = hardware,
             Voice = voice,
             ExternalBackends = external,
+            GpuPressure = gpuPressure,
             AppControls = external is null ? null : host.Registry,
         });
         if (settings is not null)

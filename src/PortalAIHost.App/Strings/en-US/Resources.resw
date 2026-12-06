@@ -1549,4 +1549,22 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ask Portal AI Host again</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ask Portal AI Host again</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>About Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Pause video jobs while I play</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pause video jobs while I play</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>While a game or full-screen program is running, wait to start video jobs and pause video upscales between parts. They continue by themselves when you stop.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>While a game or full-screen program is running, wait to start video jobs and pause video upscales between parts. They continue by themselves when you stop.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Off by default. When a game or another full-screen program has been running for a few seconds, new video jobs wait and a running video upscale pauses once its current part is finished. They carry on by themselves about ten seconds after you stop. Chat and pictures are not affected, and nothing is deleted.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Music</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Shows whether this PC can create music and split songs into parts. Both need a model, which is not available yet.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Music creation</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Stem separation</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>No model installed</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Downloading</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Turned off</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
 </root>

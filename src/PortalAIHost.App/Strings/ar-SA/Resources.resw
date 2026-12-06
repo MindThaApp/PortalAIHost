@@ -1550,4 +1550,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>حول Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>إيقاف مهام الفيديو مؤقتًا أثناء اللعب</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إيقاف مهام الفيديو مؤقتًا أثناء اللعب</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>أثناء تشغيل لعبة أو برنامج بملء الشاشة، تنتظر مهام الفيديو قبل البدء ويتوقف تحسين الفيديو مؤقتًا بين الأجزاء. وتتابع من تلقاء نفسها عندما تنتهي.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>أثناء تشغيل لعبة أو برنامج بملء الشاشة، تنتظر مهام الفيديو قبل البدء ويتوقف تحسين الفيديو مؤقتًا بين الأجزاء. وتتابع من تلقاء نفسها عندما تنتهي.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>معطّل افتراضيًا. عندما تعمل لعبة أو برنامج آخر بملء الشاشة منذ بضع ثوانٍ، تنتظر مهام الفيديو الجديدة ويتوقف تحسين الفيديو الجاري مؤقتًا بمجرد انتهاء جزئه الحالي. وتتابع من تلقاء نفسها بعد نحو عشر ثوانٍ من انتهائك. لا تتأثر المحادثة والصور، ولا يُحذف أي شيء.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>الموسيقى</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>يوضح ما إذا كان هذا الكمبيوتر قادرًا على إنشاء الموسيقى وتقسيم الأغاني إلى مسارات. كلاهما يحتاج إلى نموذج غير متوفر بعد.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>إنشاء الموسيقى</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>فصل المسارات</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>لا يوجد نموذج مثبّت</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>جاهز</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>جارٍ التنزيل</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>لا يوجد نموذج مثبّت. سيظهر إنشاء الموسيقى هنا عند توفر نموذج.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>رمز الحالة: {0}</value></data>
 </root>

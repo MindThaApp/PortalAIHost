@@ -442,6 +442,7 @@ The limits the host runs under. Read-only: apps show these and link to the host'
   "ease_off": ["fullscreen", "battery", "app_busy"],
   "eased_off_now": null,
   "fit": "fits_partial",
+  "gpu_pressure": { "state": "busy", "other_processes_vram_bytes": 2147483648, "gpu_utilisation_percent": 85, "reason": "other_app_load" },
   "ranges": {
     "memory_limit_bytes": { "min": 2147483648, "max": 60129542144, "step": 1073741824 },
     "keep_free_bytes": { "min": 2147483648, "max": 34359738368, "step": 1073741824 },
@@ -460,6 +461,20 @@ The limits the host runs under. Read-only: apps show these and link to the host'
   card (4 GB of graphics memory or more); `ranges.gpu_available` says whether `gpu` can be chosen.
 - `fit` is for the active chat model under these limits: `fits_fully`, `fits_partial`, `cpu_only`,
   `needs_smaller_model` or `too_big`. It is left out when no chat model is active.
+- `gpu_pressure` (additive; an older host leaves it out) says whether another program is using the graphics card, so an
+  app can explain a slow answer. Information only: the host never unloads a model or changes anything because of it.
+  - `state`: `none`, `busy` or `unknown` (open set; treat an unknown value as `unknown`). `busy` means programs other than
+    the host and its engines use the card's engines heavily (about 50 % or more together) or hold a large part of its
+    memory (20 % or more of the card while less than 15 % of it is free). The host's own use is subtracted first.
+  - `other_processes_vram_bytes`: graphics memory held by other programs. `gpu_utilisation_percent`: use of the card's
+    engines, 0 to 100, all programs together. Both are left out when they cannot be read.
+  - `reason`: a fixed code, never text: `other_app_load`, `other_app_memory` (with `busy`); `no_counters`,
+    `no_per_process_memory`, `no_sample`, `not_monitored` (with `unknown`). Left out for `none`.
+  - `unknown` is used when per-program figures are not available (no Windows graphics counters, several graphics
+    cards, or no sample yet); the host never says `busy` or `none` without them. The state changes only after the
+    same reading holds for 3 samples in a row (5 to clear `busy`), at the host's existing 2-second graphics sampling.
+  - Privacy: only byte counts, a percentage and fixed codes. Names, paths and process ids of other programs are never
+    reported.
 - `memory_cap_active` is `false`, with a `memory_cap_reason`, when an engine could not start under the memory cap and
   was started once without it (the cap is `memory_limit_bytes` plus 1 GB or 10 %, whichever is larger).
 - `cpu_ceiling_percent` (20 to 100, host 1.0.3; always `100` before) is the most of the PC's processor the engine may
@@ -530,6 +545,24 @@ OpenAI shape, with extra fields.
     "active": true, "loaded": false }
 ] }
 ```
+**Does it fit this PC? (`fits_this_pc`, additive).** Each entry the host lists carries `fits_this_pc` (a string) and,
+unless it is `yes`, `fits_this_pc_reason`. Older hosts leave both out; ignore values you do not know (open sets).
+
+| `fits_this_pc` | Meaning |
+|---|---|
+| `yes` | Comfortably within this PC's memory, with headroom. |
+| `tight` | Fits only with part of the model on the processor, with a smaller context, or with little headroom. |
+| `no` | The host would refuse to load it (`insufficient_memory`). |
+| `unknown` | The hardware or the model's size is not known. Never a guess. |
+
+`fits_this_pc_reason` is a fixed code, never free text: `vram_short`, `ram_short`, `needs_gpu`, `no_hardware_info`,
+`size_unknown`, `not_runnable`, `external_app` (open set). The answer uses the same planner that decides loads and typical
+free memory (not what happens to be open now), under the memory limits the user set, so it does not flip while the user
+works. Models served by another local app (`source: "external"`) are `unknown` with `external_app`.
+
+Rows that already had a boolean `fits_this_pc` (`GET /host/image/models`, `GET /host/video/models`, `GET /host/models`)
+keep it unchanged and carry the same information as `fits_this_pc_level` (the values above) and `fits_this_pc_reason`.
+
 **`model` field in requests:**
 - Send `"default"` (chat) or `"default-embedding"`.
 - An active model's id is also accepted.
@@ -694,7 +727,8 @@ routes) list the installed models of that kind, the default first. Read-only:
 `id` is what a job's `model` takes. `size_bytes` is the total size of the model's files. `fits_this_pc` is true when a
 job with the model's default settings fits this PC's memory budget now (the plan a job uses, not counting other image
 or video jobs). `runnable` is false when the engine cannot run the model's family (jobs with it are refused).
-`default` marks the model a job uses when it names none. An empty `data` means no model of that kind is installed.
+`default` marks the model a job uses when it names none. `fits_this_pc_level` and `fits_this_pc_reason` add the
+four-level answer described under `GET /v1/models`. An empty `data` means no model of that kind is installed.
 
 `{kind}` is `image` or `video`. A job belongs to the app and device that created it: any other caller gets
 `404 not_found`. The host remembers the last 200 finished jobs until it quits; their files stay on disk.
@@ -765,6 +799,10 @@ the engine's defaults for the model family.
 - `plan`: where the work runs, decided when the job starts. `on_cpu` lists what was moved off the graphics card to
   fit: `text_encoder`, `vae`, `weights` (weights kept in RAM and streamed to the card). Video never falls back to the
   processor unless the PC owner chose processor-only in Settings.
+- While a game runs and the PC owner turned on "Pause video jobs while I play" (`pause_media_jobs_while_gaming`, off by
+  default), a queued **video** job stays `queued` and carries `paused_reason: "paused_for_game"` until the game has been
+  gone for 10 seconds; it then starts by itself. A running video job is never stopped (the engine has no safe point inside
+  one clip); it finishes. Image jobs, chat and embeddings are never held. The set of `paused_reason` words is open.
 - A failed job has `error`, with the same body as an API error (for example `insufficient_memory`, `engine_error`,
   or `model_not_installed` when the model was removed while the job waited). A job the host ended because it is
   quitting is `cancelled` with `error.code` `host_stopping`.
@@ -1192,7 +1230,15 @@ range, rate or encode settings starts the job over.
 
 A failure the person cannot fix by retrying (`invalid_request`, `unsupported_parameter`, `tier_unavailable`,
 `model_not_installed`, `not_found`) ends the job as `failed`; any other engine stop pauses it with the work kept
-(`paused_reason` is the code, for example `engine_error`). Pausing for gaming mode is not built yet.
+(`paused_reason` is the code, for example `engine_error`).
+
+Gaming pause (opt-in). The PC owner can turn on Settings > Speed > "Pause video jobs while I play" (the Host setting
+`pause_media_jobs_while_gaming`, off by default). While it is on and a full-screen program (a game) has been seen for
+5 seconds, an upscale that has not started waits, and a running upscale stops when its current segment is finished;
+once the program has been gone for 10 seconds the same job continues from its last finished segment. Such a job is
+`paused` with `paused_reason` `paused_for_game`; it needs no `resume` call (a `resume` still works and just queues it
+again). Nothing is deleted or restarted from the beginning. A Host restart while a job is paused for a game continues it
+at the next start like a running one. The set of `paused_reason` words is open: show an unknown one as a plain pause.
 
 Estimate: the answer has `frames`, `seconds_total` and `seconds_per_image` (seconds per frame) beside `warning`.
 

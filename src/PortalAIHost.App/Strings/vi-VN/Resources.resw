@@ -1550,4 +1550,22 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Giới thiệu về Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Tạm dừng tác vụ video khi tôi chơi game</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tạm dừng tác vụ video khi tôi chơi game</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khi có game hoặc chương trình toàn màn hình đang chạy, các tác vụ video chờ để bắt đầu và việc nâng cấp video tạm dừng giữa các đoạn. Chúng tự tiếp tục khi bạn dừng.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khi có game hoặc chương trình toàn màn hình đang chạy, các tác vụ video chờ để bắt đầu và việc nâng cấp video tạm dừng giữa các đoạn. Chúng tự tiếp tục khi bạn dừng.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Mặc định tắt. Khi game hoặc chương trình toàn màn hình khác đã chạy vài giây, các tác vụ video mới sẽ chờ và việc nâng cấp video đang chạy sẽ tạm dừng ngay khi đoạn hiện tại hoàn tất. Chúng tự tiếp tục khoảng mười giây sau khi bạn dừng. Trò chuyện và hình ảnh không bị ảnh hưởng, và không có gì bị xóa.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Âm nhạc</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Cho biết máy tính này có thể tạo nhạc và tách bài hát thành các rãnh hay không. Cả hai đều cần một mô hình, hiện chưa có.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Tạo nhạc</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Tách rãnh</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Chưa cài mô hình</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Đang tải xuống</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Chưa cài mô hình. Tính năng tạo nhạc sẽ xuất hiện ở đây khi có mô hình.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Mã trạng thái: {0}</value></data>
 </root>

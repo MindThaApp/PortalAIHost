@@ -1550,4 +1550,22 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host noch einmal fragen</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host noch einmal fragen</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Info zu Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Videoaufträge pausieren, während ich spiele</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Ein</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Aus</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Videoaufträge pausieren, während ich spiele</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Solange ein Spiel oder ein Vollbildprogramm läuft, werden Videoaufträge nicht gestartet und Video-Hochskalierungen zwischen den Abschnitten angehalten. Sie laufen von selbst weiter, wenn Sie aufhören.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Solange ein Spiel oder ein Vollbildprogramm läuft, werden Videoaufträge nicht gestartet und Video-Hochskalierungen zwischen den Abschnitten angehalten. Sie laufen von selbst weiter, wenn Sie aufhören.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Standardmäßig aus. Läuft ein Spiel oder ein anderes Vollbildprogramm seit einigen Sekunden, warten neue Videoaufträge, und eine laufende Video-Hochskalierung pausiert, sobald ihr aktueller Abschnitt fertig ist. Etwa zehn Sekunden nach dem Ende machen sie von selbst weiter. Chat und Bilder sind nicht betroffen, und es wird nichts gelöscht.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Musik</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Zeigt, ob dieser PC Musik erstellen und Lieder in Spuren zerlegen kann. Beides braucht ein Modell, das es noch nicht gibt.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Musikerstellung</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Spurentrennung</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Kein Modell installiert</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Bereit</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Wird heruntergeladen</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Ausgeschaltet</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Kein Modell installiert. Die Musikerstellung erscheint hier, sobald ein Modell verfügbar ist.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Statuscode: {0}</value></data>
 </root>

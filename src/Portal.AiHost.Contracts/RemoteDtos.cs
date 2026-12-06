@@ -126,6 +126,12 @@ public sealed class DeviceModelState
     public long SizeBytes { get; set; }
     public bool FitsThisPc { get; set; } = true;
 
+    /// <summary><see cref="FitLevels"/> value (additive; the boolean above keeps its meaning).</summary>
+    public string? FitsThisPcLevel { get; set; }
+
+    /// <summary><see cref="FitReasons"/> code for the level; omitted when it fits.</summary>
+    public string? FitsThisPcReason { get; set; }
+
     /// <summary><c>unloaded</c>, <c>loading</c> or <c>loaded</c>.</summary>
     public string State { get; set; } = "unloaded";
 

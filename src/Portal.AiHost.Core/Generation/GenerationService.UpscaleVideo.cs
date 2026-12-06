@@ -220,17 +220,67 @@ public sealed partial class GenerationService
         job.Task = Task.Run(() => RunVideoUpscaleAsync(job));
     }
 
+    // A game running (setting pause_media_jobs_while_gaming): a job that has not started waits, a running one stops at the
+    // end of its current segment. The finished segments stay on disk, so the run continues from where it paused.
     private async Task RunVideoUpscaleAsync(VideoUpscaleJob job)
     {
+        while (await RunVideoUpscaleOnceAsync(job).ConfigureAwait(false))
+        {
+            try
+            {
+                using var wake = CancellationTokenSource.CreateLinkedTokenSource(job.Cancel.Token, _lifetime.Token);
+                await Pause.WaitUntilClearAsync(wake.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                return; // Cancelled by the owner, or the Host is quitting: the record says paused_for_game, the next start continues it.
+            }
+
+            if (!job.TryLeaveGamePause())
+            {
+                return; // Resumed by hand, or ended, in the meantime.
+            }
+
+            PersistVideoUpscale(job);
+        }
+    }
+
+    private void OnMediaPauseChanged()
+    {
+        var paused = Pause.IsPaused;
+        foreach (var job in _videoUpscales.Values)
+        {
+            job.SetGamePauseRequested(paused);
+        }
+    }
+
+    private void PauseVideoUpscaleForGame(VideoUpscaleJob job) => PauseVideoUpscale(job, GenerationPausedReasons.PausedForGame);
+
+    /// <summary>One run of the pipeline. True when it stopped because of a game: the job is paused and waits for the game to end.</summary>
+    private async Task<bool> RunVideoUpscaleOnceAsync(VideoUpscaleJob job)
+    {
         var cancel = job.Cancel;
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, _lifetime.Token);
+        var gameStop = job.BeginRun();
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, _lifetime.Token, gameStop.Token);
         var ct = cts.Token;
         SemaphoreSlim? held = null;
         try
         {
+            if (Pause.IsPaused)
+            {
+                PauseVideoUpscaleForGame(job);
+                return true;
+            }
+
             var gate = job.Params.Gpu ? _upscaleGpuGate : _upscaleCpuGate;
             await gate.WaitAsync(ct).ConfigureAwait(false);
             held = gate;
+            if (Pause.IsPaused)
+            {
+                PauseVideoUpscaleForGame(job); // A game began while the job waited for its turn.
+                return true;
+            }
+
             var runner = _o.VideoUpscaler ?? throw new ApiException(ErrorCodes.EngineMissing, "The upscale helper is not installed on this PC.");
             if (!File.Exists(job.Input))
             {
@@ -248,14 +298,14 @@ public sealed partial class GenerationService
             var output = AtomicFile.UniquePath(_o.Output.FinishedFolder(ModelKinds.Video),
                 $"{job.CreatedAt.ToLocalTime():yyyyMMdd-HHmmss}-{job.Id}-upscaled.mp4");
             var p = job.Params;
-            var progress = new SyncProgress<VideoUpscaleProgressInfo>(i => job.Update(j =>
+            var progress = new SyncProgress<VideoUpscaleProgressInfo>(i => job.UpdateAtSegment(j =>
             {
                 j.Stage = i.Stage;
                 j.SegmentsDone = i.SegmentsDone;
                 j.SegmentsTotal = i.SegmentsTotal;
                 j.FramesDone = i.FramesDone;
                 j.FramesTotal = i.FramesTotal;
-            }));
+            }, i.SegmentsDone));
             await runner.RunAsync(new VideoUpscaleRun(job.Input, Path.Combine(job.Dir, UpscaleRunFolder), output, p.Tier, p.Scale,
                 p.TargetHeight, p.Steady, p.Start, p.End, p.Audio, p.Device), progress, ct).ConfigureAwait(false);
             if (!File.Exists(output))
@@ -284,8 +334,19 @@ public sealed partial class GenerationService
                 });
                 Guard(() => RemoveVideoUpscaleFolder(job)); // The job's own folder, with its segments.
             }
+            else if (gameStop.IsCancellationRequested && !_lifetime.IsCancellationRequested)
+            {
+                PauseVideoUpscaleForGame(job);
+                return true;
+            }
 
             // Stopped by the Host quitting: the record still says queued or running, so the next start resumes it.
+        }
+        catch (Exception) when (gameStop.IsCancellationRequested && !cancel.IsCancellationRequested && !_lifetime.IsCancellationRequested)
+        {
+            // The pipeline reported the stop for a game as a failure: the segments are kept, so this is a pause too.
+            PauseVideoUpscaleForGame(job);
+            return true;
         }
         catch (ApiException e)
         {
@@ -304,6 +365,8 @@ public sealed partial class GenerationService
         {
             held?.Release();
         }
+
+        return false;
     }
 
     private static readonly string[] HardUpscaleFailures =
@@ -430,7 +493,8 @@ public sealed partial class GenerationService
         foreach (var job in loaded.OrderBy(j => j.CreatedAt))
         {
             _videoUpscales[job.Id] = job;
-            if (job.IsFinal || job.SnapshotState() == GenerationJobStates.Paused)
+            // A job paused for a game is the Host's own pause, not the owner's: it is back in the queue like a running one.
+            if (job.IsFinal || (job.SnapshotState() == GenerationJobStates.Paused && job.SnapshotPausedReason() != GenerationPausedReasons.PausedForGame))
             {
                 continue;
             }
@@ -558,6 +622,75 @@ public sealed partial class GenerationService
         public VideoUpscaleParams Params { get; }
         public string Dir { get; }
         public CancellationTokenSource Cancel { get; private set; } = new();
+
+        // Guarded by _lock: the stop for a game of the current run, and the last segment count seen.
+        private CancellationTokenSource? _gameStop;
+        private bool _gamePauseRequested;
+        private int _lastSegments = -1;
+
+        /// <summary>Starts a run: a fresh stop-for-game source, with the request that is open now.</summary>
+        public CancellationTokenSource BeginRun()
+        {
+            lock (_lock)
+            {
+                _gameStop = new CancellationTokenSource();
+                _lastSegments = -1;
+                return _gameStop;
+            }
+        }
+
+        /// <summary>A game started (true) or ended (false). While true, the run stops when its next segment is done.</summary>
+        public void SetGamePauseRequested(bool requested)
+        {
+            lock (_lock)
+            {
+                _gamePauseRequested = requested;
+            }
+        }
+
+        /// <summary>Applies the change like <see cref="Update"/>; a finished segment ends the run when a game is running.</summary>
+        public void UpdateAtSegment(Action<VideoUpscaleJob> change, int segmentsDone)
+        {
+            lock (_lock)
+            {
+                if (!GenerationJobStates.IsFinal(State))
+                {
+                    change(this);
+                }
+
+                var advanced = segmentsDone > _lastSegments;
+                _lastSegments = Math.Max(_lastSegments, segmentsDone);
+                if (_gamePauseRequested && advanced && _gameStop is { IsCancellationRequested: false } stop)
+                {
+                    stop.Cancel();
+                }
+            }
+        }
+
+        /// <summary>Back to queued after a pause for a game. False when the job is not paused for a game any more.</summary>
+        public bool TryLeaveGamePause()
+        {
+            lock (_lock)
+            {
+                if (State != GenerationJobStates.Paused || PausedReason != GenerationPausedReasons.PausedForGame)
+                {
+                    return false;
+                }
+
+                State = GenerationJobStates.Queued;
+                PausedReason = null;
+                Error = null;
+                return true;
+            }
+        }
+
+        public string? SnapshotPausedReason()
+        {
+            lock (_lock)
+            {
+                return PausedReason;
+            }
+        }
         public Task? Task { get; set; }
         public string State { get; set; } = GenerationJobStates.Queued;
         public string? PausedReason { get; set; }

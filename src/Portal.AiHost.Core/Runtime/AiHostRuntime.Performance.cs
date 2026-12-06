@@ -254,6 +254,8 @@ public sealed partial class AiHostRuntime
                 Fit = fit,
                 MemoryCapActive = _capDropReason is null,
                 MemoryCapReason = _capDropReason,
+                GpuPressure = _o.GpuPressure?.Current
+                    ?? new GpuPressureInfo { State = GpuPressureStates.Unknown, Reason = GpuPressureReasons.NotMonitored },
                 Ranges = new PerformanceRanges
                 {
                     MemoryLimitBytes = PerformanceModel.MemoryRange(limits.RamBytes, limits.KeepFreeBytes),

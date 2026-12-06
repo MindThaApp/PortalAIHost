@@ -74,6 +74,51 @@
             </ContentControl>
         </Border>
 
+        <!-- Music: what this PC can do with music today. Read only. A "Get music model" button joins the actions row below
+             when a model can be downloaded; until then there is nothing to press. -->
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="12">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8D6;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Name="Anchor_music" x:Uid="SettingsMusicHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsMusicHelp" SubjectKey="SettingsMusicHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <StackPanel Spacing="8">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="SettingsMusicCreateLabel" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Border x:Name="MusicPillBorder" Grid.Column="1" Style="{StaticResource StatusPill}"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.MusicPillHelp, Mode=OneWay}"
+                                AutomationProperties.HelpText="{x:Bind ViewModel.MusicPillHelp, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="{x:Bind ViewModel.MusicPillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Text="{x:Bind ViewModel.MusicPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="SettingsMusicStemsLabel" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Border x:Name="StemsPillBorder" Grid.Column="1" Style="{StaticResource StatusPill}"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.StemsPillHelp, Mode=OneWay}"
+                                AutomationProperties.HelpText="{x:Bind ViewModel.StemsPillHelp, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="{x:Bind ViewModel.StemsPillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Text="{x:Bind ViewModel.StemsPill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+                <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <StackPanel x:Name="MusicActions" Orientation="Horizontal" Spacing="8" />
+            </StackPanel>
+        </Border>
+
         <Expander x:Name="FineTune" x:Uid="SettingsFineTune" Style="{StaticResource FineTuneExpander}">
             <Expander.Header>
                 <Grid ColumnSpacing="12" Padding="0,4">

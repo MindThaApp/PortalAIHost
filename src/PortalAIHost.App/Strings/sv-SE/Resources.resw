@@ -1550,4 +1550,22 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Om Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Pausa videojobb medan jag spelar</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausa videojobb medan jag spelar</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Medan ett spel eller ett helskärmsprogram körs väntar videojobb med att starta och videouppskalningar pausas mellan delarna. De fortsätter av sig själva när du slutar.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Medan ett spel eller ett helskärmsprogram körs väntar videojobb med att starta och videouppskalningar pausas mellan delarna. De fortsätter av sig själva när du slutar.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Av som standard. När ett spel eller ett annat helskärmsprogram har körts i några sekunder väntar nya videojobb, och en pågående videouppskalning pausas när den aktuella delen är klar. De fortsätter av sig själva ungefär tio sekunder efter att du slutat. Chatt och bilder påverkas inte, och inget raderas.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Musik</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Visar om den här datorn kan skapa musik och dela upp låtar i spår. Båda kräver en modell, som ännu inte finns.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Musikskapande</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Spårseparering</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Ingen modell installerad</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Redo</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Laddar ner</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Avstängd</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Inte tillgänglig</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Ingen modell installerad. Musikskapande visas här när en modell finns tillgänglig.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Statuskod: {0}</value></data>
 </root>

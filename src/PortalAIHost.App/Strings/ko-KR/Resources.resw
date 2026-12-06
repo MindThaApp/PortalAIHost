@@ -1553,4 +1553,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host 정보</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>게임 중에는 비디오 작업 일시 중지</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>게임 중에는 비디오 작업 일시 중지</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>게임이나 전체 화면 프로그램이 실행되는 동안 비디오 작업은 시작을 기다리고, 비디오 업스케일은 구간 사이에서 일시 중지됩니다. 끝나면 자동으로 이어집니다.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>게임이나 전체 화면 프로그램이 실행되는 동안 비디오 작업은 시작을 기다리고, 비디오 업스케일은 구간 사이에서 일시 중지됩니다. 끝나면 자동으로 이어집니다.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>기본적으로 꺼져 있습니다. 게임이나 다른 전체 화면 프로그램이 몇 초 동안 실행되면 새 비디오 작업은 대기하고, 진행 중인 비디오 업스케일은 현재 구간이 끝나는 대로 일시 중지됩니다. 끝난 지 약 10초 후에 자동으로 이어집니다. 채팅과 이미지는 영향을 받지 않으며 아무것도 삭제되지 않습니다.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>음악</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>이 PC에서 음악을 만들고 곡을 트랙으로 나눌 수 있는지 표시합니다. 둘 다 아직 제공되지 않는 모델이 필요합니다.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>음악 만들기</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>트랙 분리</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>설치된 모델 없음</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>준비됨</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>다운로드 중</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>사용할 수 없음</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>설치된 모델이 없습니다. 모델을 사용할 수 있게 되면 음악 만들기가 여기에 표시됩니다.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>상태 코드: {0}</value></data>
 </root>

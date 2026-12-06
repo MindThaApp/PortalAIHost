@@ -85,6 +85,9 @@ public sealed class AiHostRuntimeOptions
     /// <summary>Reads engine process memory and processor time for status usage. Null: no usage in status.</summary>
     public IProcessUsageProbe? UsageProbe { get; init; }
 
+    /// <summary>Whether another program uses the graphics card, for <c>gpu_pressure</c> of GET /host/performance. Null: reported as not monitored.</summary>
+    public GpuPressureTracker? GpuPressure { get; init; }
+
     /// <summary>Screen and power checks for the ease-off rules. Null: only the battery state of <see cref="Hardware"/> is used.</summary>
     public IEaseOffSensors? EaseOffSensors { get; init; }
 
@@ -130,6 +133,12 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             _sampler = new UsageSampler(() => options.Supervisors.Values.OfType<IEngineProcess>()
                 .Select(s => s.ProcessId).Where(p => p.HasValue).Select(p => p!.Value).ToList(), probe, options.Time);
         }
+        if (options.GpuPressure is { } pressure)
+        {
+            // The engines' own graphics use is subtracted before deciding whether another program is the cause.
+            pressure.EngineOwn = pid => options.Supervisors.Values.OfType<IEngineProcess>().Any(s => s.ProcessId == pid);
+        }
+
         foreach (var (kind, sup) in options.Supervisors)
         {
             _kinds[kind] = new KindState();
@@ -1134,8 +1143,10 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         {
             if (GetActive(kind) is { } m)
             {
+                var fit = FitOf(new FitModel(ModelSlots.KindOf(kind), m.Entry?.TotalBytes ?? 0, m.Entry));
                 list.Data.Add(new ModelEntry
                 {
+                    FitsThisPc = fit.Level, FitsThisPcReason = fit.Reason,
                     Id = m.ModelId,
                     Kind = ModelSlots.KindOf(kind),
                     Active = true,
@@ -1150,7 +1161,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal))
         {
             await hub.EnsureFreshAsync(ctx.Aborted).ConfigureAwait(false);
-            list.Data.AddRange(hub.ModelEntries());
+            foreach (var e in hub.ModelEntries())
+            {
+                // Another app serves it; this PC's memory plan does not apply.
+                e.FitsThisPc = FitLevels.Unknown;
+                e.FitsThisPcReason = FitReasons.ExternalApp;
+                list.Data.Add(e);
+            }
         }
 
         await ctx.WriteJsonAsync(200, list, AiHostJsonContext.Default.ModelList).ConfigureAwait(false);

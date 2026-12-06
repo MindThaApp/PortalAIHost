@@ -189,6 +189,34 @@ public sealed class HostShell : IAsyncDisposable
     private readonly CancellationTokenSource _notifyStop = new();
     private Portal.AiHost.Core.Remote.IBusyDetector? _gpuBusy;
 
+    /// <summary>"Another program uses the graphics card" (information for GET /host/performance); null under a test data root.</summary>
+    private Portal.AiHost.Core.Runtime.GpuPressureTracker? _gpuPressure;
+
+    /// <summary>The "pause video jobs while gaming" decision (null under a test data root: nothing is ever held).</summary>
+    private Portal.AiHost.Core.Generation.GamingPause? _mediaPause;
+
+    private long? _gpuTotalVram;
+    private bool _gpuTotalRead;
+
+    /// <summary>Dedicated memory of the one graphics card, read once (on the sampler's thread); null with none or several.</summary>
+    private long? GpuTotalVram()
+    {
+        if (!_gpuTotalRead && _o.Hardware is { } probe)
+        {
+            _gpuTotalRead = true;
+            try
+            {
+                _gpuTotalVram = Portal.AiHost.Core.Runtime.GpuPressureTracker.SingleGpuTotal(probe.ProbeAsync(CancellationToken.None).GetAwaiter().GetResult());
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+            {
+                _gpuTotalVram = null;
+            }
+        }
+
+        return _gpuTotalVram;
+    }
+
     private HostShell(HostShellOptions options)
     {
         _o = options;
@@ -430,6 +458,7 @@ public sealed class HostShell : IAsyncDisposable
             SafeMode = _marker.SafeMode,
             IdlePolicy = IdlePolicyFor,
             UsageProbe = _o.UsageProbe,
+            GpuPressure = _gpuPressure = _o.Paths.TestMode ? null : new Portal.AiHost.Core.Runtime.GpuPressureTracker(),
             EaseOffSensors = _o.EaseOffSensors,
             Voice = _voice,
             ExternalBackends = _externalBackends,
@@ -493,7 +522,8 @@ public sealed class HostShell : IAsyncDisposable
             UseDefaultRelay = !_o.Paths.TestMode,
             RelayInitialDelay = _o.RemoteTest?.RelayInitialDelay,
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
-            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)))),
+            BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+                pressure: _gpuPressure, totalVram: GpuTotalVram))),
         });
         Remote.Changed += () => _ = PushRemoteChangedAsync();
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
@@ -530,6 +560,10 @@ public sealed class HostShell : IAsyncDisposable
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
         _ = Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None);
         _ = Task.Run(() => NotificationLoopAsync(_notifyStop.Token));
+        if (_mediaPause is { } mediaPause)
+        {
+            _ = Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token));
+        }
     }
 
     /// <summary>
@@ -566,7 +600,7 @@ public sealed class HostShell : IAsyncDisposable
 
     public ControlStatus BuildControlStatus() => new()
     {
-        Status = Runtime.BuildStatus(null, Models?.ProfileIfReady()),
+        Status = WithMusic(Runtime.BuildStatus(null, Models?.ProfileIfReady())),
         SafeMode = Runtime.SafeMode,
         UncleanExits = _marker?.UncleanExits ?? 0,
         BaseUrl = Server?.BaseUrl,
@@ -574,6 +608,13 @@ public sealed class HostShell : IAsyncDisposable
         OnBattery = SafeBattery(),
         StoreProblem = StoreProblem,
     };
+
+    // The window (not apps) also learns whether music and stems can run, for the Music card.
+    private HostStatus WithMusic(HostStatus status)
+    {
+        status.Generation = Runtime.WithMusicForWindow(status.Generation);
+        return status;
+    }
 
     /// <summary>Why the models folder could not be opened, or null.</summary>
     public string? StoreProblem { get; private set; }
@@ -1212,8 +1253,16 @@ public sealed class HostShell : IAsyncDisposable
         Func<bool> upscaleBestInstalled = _o.UpscaleBestInstalled
             ?? (() => bestInstall.Check(out _).Status == UpscaleEngineStatus.Ready);
 
+        if (!_o.Paths.TestMode)
+        {
+            var game = new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector();
+            _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
+                () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
+        }
+
         var service = new GenerationService(new GenerationServiceOptions
         {
+            MediaPause = _mediaPause,
             Uploads = uploads,
             Runtime = Runtime,
             Scheduler = _scheduler!,
@@ -1426,8 +1475,27 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    private void OnSettingsChanged(object? sender, HostSettings settings) =>
+    private void OnSettingsChanged(object? sender, HostSettings settings)
+    {
         _scheduler?.NotifyScheduleChanged();
+        _mediaPause?.Poll(); // Turning the setting off lets held video jobs go at once.
+    }
+
+    /// <summary>Once a second: asks the full-screen detector (only while the setting is on) and moves the video pause on.</summary>
+    private static async Task MediaPauseLoopAsync(Portal.AiHost.Core.Generation.GamingPause pause, CancellationToken ct)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
+            {
+                pause.Poll();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
 
     private BatchScheduleDecision EvaluateBatchSchedule()
     {

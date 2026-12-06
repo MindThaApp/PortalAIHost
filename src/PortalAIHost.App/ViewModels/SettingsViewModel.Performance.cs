@@ -72,6 +72,7 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private bool _batchPauseOnBattery = true;
     [ObservableProperty] private bool _batchPauseWhenGpuBusy = true;
     [ObservableProperty] private bool _batchOvernightOnly;
+    [ObservableProperty] private bool _pauseMediaWhileGaming;
     [ObservableProperty] private int _batchOvernightStartHour = 22;
     [ObservableProperty] private int _batchOvernightEndHour = 7;
 
@@ -227,6 +228,7 @@ public sealed partial class SettingsViewModel
     partial void OnBatchPauseOnBatteryChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
     partial void OnBatchPauseWhenGpuBusyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
     partial void OnBatchOvernightOnlyChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
+    partial void OnPauseMediaWhileGamingChanged(bool value) { if (!_loading) PerformanceEdited(toCustom: false); }
     partial void OnBatchOvernightStartHourChanged(int value)
     {
         if (!_loading && value >= 0) PerformanceEdited(toCustom: false);
@@ -286,6 +288,7 @@ public sealed partial class SettingsViewModel
         s.BatchPauseOnBattery = BatchPauseOnBattery;
         s.BatchPauseWhenGpuBusy = BatchPauseWhenGpuBusy;
         s.BatchOvernightOnly = BatchOvernightOnly;
+        s.PauseMediaJobsWhileGaming = PauseMediaWhileGaming;
         s.BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23);
         s.BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23);
     }
@@ -375,6 +378,7 @@ public sealed partial class SettingsViewModel
         defaults.BatchPauseOnBattery = true;
         defaults.BatchPauseWhenGpuBusy = true;
         defaults.BatchOvernightOnly = false;
+        defaults.PauseMediaJobsWhileGaming = false;
         defaults.BatchOvernightStartHour = 22;
         defaults.BatchOvernightEndHour = 7;
         try
@@ -388,6 +392,7 @@ public sealed partial class SettingsViewModel
                 BatchPauseOnBattery = true;
                 BatchPauseWhenGpuBusy = true;
                 BatchOvernightOnly = false;
+                PauseMediaWhileGaming = false;
                 BatchOvernightStartHour = 22;
                 BatchOvernightEndHour = 7;
                 _loading = false;
