@@ -238,12 +238,17 @@ public class ClientModeUiTests
     {
         var (rig, vm) = await SettingsAsync(h => { h.ClientMode = true; h.SavedPairing = true; });
         using var _ = rig;
+        // The host's answer is applied to the card on the thread that finished the call (the test dispatcher runs
+        // inline), and the card ignores edits made while an answer is being applied. So each step waits until the
+        // previous answer has been applied (this handler is added after the card's own, so it runs after it).
+        var applied = 0;
+        rig.Shell.ClientLink.Applied += _ => Interlocked.Increment(ref applied);
         vm.FallbackIndex = 1;
-        await WaitAsync(() => rig.Host.ClientCalls.Contains("setfallback:local"));
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setfallback:local") && Volatile.Read(ref applied) >= 1);
         vm.RelayModeIndex = 1;
-        await WaitAsync(() => rig.Host.ClientCalls.Contains("setrelaymode:manual"));
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setrelaymode:manual") && Volatile.Read(ref applied) >= 2);
         vm.UseRelay = true;
-        await WaitAsync(() => rig.Host.ClientCalls.Contains("userelay:True"));
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("userelay:True") && Volatile.Read(ref applied) >= 3);
         await WaitAsync(() => vm.FallbackIndex == 1 && vm.RelayModeIndex == 1 && vm.UseRelay);
         Assert.Equal("local", rig.Host.ClientFallbackValue);
         Assert.Equal("manual", rig.Host.RelayModeValue);
