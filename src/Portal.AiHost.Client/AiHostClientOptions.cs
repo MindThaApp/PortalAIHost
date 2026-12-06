@@ -36,6 +36,12 @@ public sealed class AiHostClientOptions
     /// <summary>Host address to try first (development only). The <c>PORTAL_AI_HOST_URL</c> variable also works.</summary>
     public Uri? DiscoveryOverride { get; init; }
 
+    /// <summary>
+    /// When an override address is given (here or by <c>PORTAL_AI_HOST_URL</c>), try only that address: never fall back to
+    /// the discovery file or the default port. Use it when the caller must not talk to any other host.
+    /// </summary>
+    public bool OverrideOnly { get; init; }
+
     /// <summary>Discovery details. The defaults are right for production.</summary>
     public HostDiscoveryOptions Discovery { get; init; } = new();
 

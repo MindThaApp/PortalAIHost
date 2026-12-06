@@ -17,7 +17,8 @@ internal sealed class HostDiscovery(HttpClient http, AiHostClientOptions options
         }
 
         var env = Environment.GetEnvironmentVariable(ApiInfo.UrlOverrideEnvironmentVariable);
-        if (!string.IsNullOrWhiteSpace(env) && Uri.TryCreate(env, UriKind.Absolute, out var envUri))
+        if (!string.IsNullOrWhiteSpace(env) && Uri.TryCreate(env, UriKind.Absolute, out var envUri)
+            && !(options.OverrideOnly && overrides.Count > 0)) // an explicit address beats the variable when only one may be used
         {
             overrides.Add(envUri);
         }
@@ -28,6 +29,11 @@ internal sealed class HostDiscovery(HttpClient http, AiHostClientOptions options
             {
                 return new HostEndpoint(Normalize(uri), ping.InstanceId, "override");
             }
+        }
+
+        if (options.OverrideOnly && overrides.Count > 0)
+        {
+            return null; // the address that was asked for did not answer, and no other host may be tried
         }
 
         foreach (var file in CandidateFiles())

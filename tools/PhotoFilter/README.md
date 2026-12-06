@@ -22,15 +22,26 @@ folders. In `copy` mode it makes new copies in a separate output folder, under a
   paths of every photo. Do not put it in OneDrive or any other synced or shared folder; the tool warns if you do.
 - Only the Host on this PC is used. If `PORTAL_AI_HOST_URL` is set to anything that is not `127.0.0.1`, `localhost` or
   `[::1]`, the tool refuses to start, before it sends anything.
+- **Strict Host address.** When you give a Host address (`--host-url http://127.0.0.1:<port>` or the environment variable
+  `PORTAL_AI_HOST_URL`), ONLY that address is tried. The tool never falls back to the installed Host's discovery file or
+  the default port, and never opens the installed Host for you. If nothing answers there it stops at once with exit code
+  6: "The Host at <url> did not answer. Start the portable Host and try again." Before any access request it asks that
+  address for `/host/ping`, checks that the answer comes from a Portal AI Host, and prints the first line
+  `Using the Host at <url> (version X). Approve "Photo Filter" in THAT Host's window.` With the variable
+  `PORTALPHOTOFILTER_STRICT_URL=1` set (for tests and end-to-end runs) the tool refuses to start without an address, and
+  throws before any request if any other Host would be chosen.
 
 Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` (see "Building it" at the end).
 
 ## Steps
 
 1. **Start Portal AI Host and approve the tool.** The first time, the tool asks the Host for access and the Host window
-   asks "Photo Filter wants to use Portal AI Host. Allow?". Choose Allow. The tool waits up to 10 minutes. The access
+   asks "Photo Filter wants to use Portal AI Host. Allow?". Choose Allow. The access
    token is stored encrypted for your Windows user in `%LOCALAPPDATA%\PortalPhotoFilter`. Add `--no-token-file` to keep
-   it in memory only (then you approve each run).
+   it in memory only (then you approve each run). The tool waits 5 minutes for your answer (`--approval-wait <seconds>`
+   changes it, 1 to 3600) and then stops with a message. If the Host says a question from this tool is already waiting,
+   allow or deny it in the Host window first. Host-side errors end the run with a short message and exit code 3, never
+   with a stack trace.
 
 2. **Index the photos** (the long step):
 
@@ -58,7 +69,9 @@ Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` 
      with the model of the photos if they were made with another one.
    - If the Host answers with another face model than it listed, the run stops with an error (exit code 6) and stores
      nothing for that picture. If analysing a picture again with a new model fails, its earlier result is kept.
-   - `--no-token-file`, `--min-bytes`, `--max-bytes`, `--concurrency` (1 to 8, default 3).
+   - Host options (`index` and `match` only; `cluster` and `status` never contact the Host): `--host-url`, `--no-token-file`,
+     `--no-start`, `--approval-wait <seconds>`.
+   - `--min-bytes`, `--max-bytes`, `--concurrency` (1 to 8, default 3).
 
    Online-only cloud files (OneDrive and similar placeholders) are not read, so nothing is downloaded; they are counted
    in the summary line. File names that are not valid text (unpaired surrogates, found on damaged disks) are skipped and

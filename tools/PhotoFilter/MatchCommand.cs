@@ -42,6 +42,8 @@ internal static class MatchCommand
         // The cache and the output stay away from the people folder and the photos folders, checked before anything is opened.
         PathGuard.RequireSafeResultFolder("cache", cacheFolder, photoFilters.Append(peopleFolder), [outFolder]);
         var connect = Cli.ConnectSettingsFrom(args, analyserOptions);
+        HostConnector.RequireLoopbackOverride();
+        await HostConnector.AnnounceAsync(connect, log, ct).ConfigureAwait(false); // which Host is used; stops here if it is not there
         using var cache = FaceCache.Open(cacheFolder, forWrite: true);
         PathGuard.RequireSafeResultFolder("cache", cacheFolder, cache.ProtectedFolders);
         cache.AddProtected(peopleFolder);

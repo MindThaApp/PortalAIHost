@@ -1,4 +1,5 @@
 using System.Globalization;
+using Portal.AiHost.Client;
 
 namespace PhotoFilter;
 
@@ -111,19 +112,24 @@ internal static class Cli
         Your photos are only ever read. Results go to the cache folder and to the output folder you choose.
 
         photofilter index   --photos <folder> [--photos <folder2>] --cache <folder> [--retry-failed] [--face-model <id>]
+                            [--min-bytes n] [--max-bytes n] [--concurrency 1-8] [Host options]
             Analyses every .jpg .jpeg .png .webp picture once. Safe to stop (Ctrl+C) and run again.
         photofilter cluster --cache <folder> --out <folder> [--threshold 0.45] [--min-faces 5] [--min-quality 0.3]
                             [--mode list|copy] [--max-copy-clusters 300]
             Results go into a new run-YYYYMMDD-HHmmss folder inside --out.
             Groups all faces into people-like clusters so you can see who is in the photos.
         photofilter match   --cache <folder> --people <folder> --out <folder> [--threshold 0.363] [--min-quality 0.3]
-                            [--mode list|copy] [--tie-margin 0.05] [--photos <folder> ...] [--face-model <id>]
+                            [--mode list|copy] [--tie-margin 0.05] [--photos <folder> ...] [--face-model <id>] [Host options]
             --people has one folder per person (Mum, Dad, ...) with 3 to 5 clear photos of that person.
             list (default) writes matches.csv and a summary. copy also copies matching photos into <out>\<Person>\.
         photofilter status  --cache <folder>
             Shows what the cache holds and how long the rest should take.
 
-        Other options: --host-url <http://127.0.0.1:port>  --no-token-file  --no-start
+        Host options (index and match only; cluster and status never contact the Host):
+            --host-url <http://127.0.0.1:port>  Use only this Host. If it does not answer the run stops; no other Host is tried.
+            --no-token-file                     Keep the access token in memory only.
+            --no-start                          Do not open the installed Host if it is not running.
+            --approval-wait <seconds>           How long to wait for you to allow the tool in the Host window (default 300).
         """;
 
     public static async Task<int> RunAsync(string[] args, TextWriter output, CancellationToken ct, HostAnalyserOptions? analyserOptions = null)
@@ -140,10 +146,10 @@ internal static class Cli
             return args[0].ToLowerInvariant() switch
             {
                 "index" => await IndexCommand.RunAsync(
-                    ParsedArgs.Parse("index", rest, ["cache", "host-url", "min-bytes", "max-bytes", "concurrency", "face-model"], ["photos"], ["no-token-file", "no-start", "retry-failed"]),
+                    ParsedArgs.Parse("index", rest, ["cache", "host-url", "min-bytes", "max-bytes", "concurrency", "face-model", "approval-wait"], ["photos"], ["no-token-file", "no-start", "retry-failed"]),
                     output, ct, analyserOptions).ConfigureAwait(false),
                 "match" => await MatchCommand.RunAsync(
-                    ParsedArgs.Parse("match", rest, ["cache", "people", "out", "threshold", "min-quality", "mode", "tie-margin", "host-url", "face-model"], ["photos"], ["no-token-file", "no-start"]),
+                    ParsedArgs.Parse("match", rest, ["cache", "people", "out", "threshold", "min-quality", "mode", "tie-margin", "host-url", "face-model", "approval-wait"], ["photos"], ["no-token-file", "no-start"]),
                     output, ct, analyserOptions).ConfigureAwait(false),
                 "cluster" => await ClusterCommand.RunAsync(
                     ParsedArgs.Parse("cluster", rest, ["cache", "out", "threshold", "min-faces", "min-quality", "mode", "max-copy-clusters"], [], []),
@@ -162,6 +168,16 @@ internal static class Cli
         {
             await output.WriteLineAsync(ex.Message).ConfigureAwait(false);
             return ex.ExitCode;
+        }
+        catch (AiHostException ex)
+        {
+            await output.WriteLineAsync($"Portal AI Host reported a problem ({ex.Code}). Check the Host window, then run the command again. Everything done so far is saved.").ConfigureAwait(false);
+            return ExitCodes.HostUnavailable;
+        }
+        catch (HttpRequestException)
+        {
+            await output.WriteLineAsync("Portal AI Host stopped answering. Check that it is running, then run the command again. Everything done so far is saved.").ConfigureAwait(false);
+            return ExitCodes.HostUnavailable;
         }
         catch (OperationCanceledException)
         {
@@ -188,6 +204,7 @@ internal static class Cli
             StartHost = !args.Flag("no-start"),
             AnalyserOptions = analyserOptions,
             FaceModelId = args.One("face-model"),
+            ApprovalWait = TimeSpan.FromSeconds(args.Long("approval-wait", 300, 1, 3600)),
         };
     }
 

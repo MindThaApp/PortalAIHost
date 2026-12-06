@@ -49,6 +49,23 @@ internal sealed class FakeHost : IDisposable
 
     public bool Deny { get; set; }
 
+    /// <summary>Every request this fake received, of any kind (a Host that must never be contacted should stay at 0).</summary>
+    public int TotalRequests => Volatile.Read(ref _totalRequests);
+
+    private int _totalRequests;
+
+    /// <summary>Answer ping as this service instead of a Portal AI Host.</summary>
+    public string? PingService { get; set; }
+
+    /// <summary>The version the ping answer reports.</summary>
+    public string HostVersion { get; set; } = "9.9.9";
+
+    /// <summary>Answer an access request as the Host does when one from the same app is already waiting.</summary>
+    public bool AlreadyPending { get; set; }
+
+    /// <summary>Answer an access request with a server error.</summary>
+    public bool AuthFails { get; set; }
+
     /// <summary>After this many analyse calls every call is answered 401 token_revoked. Zero: never.</summary>
     public int RevokeAfterAnalyses { get; set; }
 
@@ -187,15 +204,28 @@ internal sealed class FakeHost : IDisposable
     {
         try
         {
+            Interlocked.Increment(ref _totalRequests);
             var path = ctx.Request.Url!.AbsolutePath;
             var method = ctx.Request.HttpMethod;
             if (method == "GET" && path == "/host/ping")
             {
-                await Json(ctx, 200, AiHostJson.Serialize(new PingResponse { InstanceId = "fake-1", HostVersion = "9.9.9" }, AiHostJsonContext.Default.PingResponse));
+                await Json(ctx, 200, AiHostJson.Serialize(new PingResponse { InstanceId = "fake-1", HostVersion = HostVersion, Service = PingService ?? ApiInfo.ServiceName }, AiHostJsonContext.Default.PingResponse));
             }
             else if (method == "POST" && path == "/host/auth/requests")
             {
                 AuthRequests++;
+                if (AlreadyPending)
+                {
+                    await Json(ctx, 429, AiHostJson.Serialize(ErrorCatalog.Create(ErrorCodes.RateLimited, "An access request for this app is already waiting for the user.", retryAfterMs: 1000), AiHostJsonContext.Default.ApiError));
+                    return;
+                }
+
+                if (AuthFails)
+                {
+                    await Error(ctx, ErrorCodes.InternalError);
+                    return;
+                }
+
                 if (Deny)
                 {
                     await Error(ctx, ErrorCodes.AccessDenied);

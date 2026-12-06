@@ -25,6 +25,7 @@ internal static class IndexCommand
         var concurrency = (int)args.Long("concurrency", 3, 1, 8);
         var settings = Cli.ConnectSettingsFrom(args, analyserOptions);
         HostConnector.RequireLoopbackOverride();
+        await HostConnector.AnnounceAsync(settings, log, ct).ConfigureAwait(false); // which Host is used; stops here if it is not there
 
         using var cache = FaceCache.Open(cacheFolder, forWrite: true);
         PathGuard.RequireSafeResultFolder("cache", cacheFolder, cache.ProtectedFolders.Concat(photoFolders));
