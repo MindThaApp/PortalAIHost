@@ -274,6 +274,7 @@ Ctrl+2: Modeller
 Ctrl+3: Enheter och appar
 Ctrl+4: Testa
 Ctrl+, : Inställningar
+Ctrl+F: Hitta en inställning
 F1: Om
 Esc: stäng Nyheter eller en dialogruta</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Stäng</value></data>
@@ -1477,4 +1478,72 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Återställ standardvärden</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Allt på den här sidan har redan standardvärdet.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Inställningarna har återställts till standardvärdena.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Det går inte att nå Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Den svarar inte. Kontrollera att den körs och försök igen.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Ändrad</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Vissa inställningar här skiljer sig från standardvärdena.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Körs</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Stoppad</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>På</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Av</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Körs. {0} är inläst.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Körs. Ingen modell är inläst.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Stoppad.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Använder din hem-dator, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Upp till {1} för AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Upp till {1} för AI. Backar under spel.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Minnet väljs automatiskt.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Minnet väljs automatiskt. Backar under spel.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 modell, {0} i {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modeller, {1} i {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Inga modeller än. De sparas i {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Av. Ingen annan enhet kan använda den här datorn.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>På. Ingen enhet är kopplad än.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>På. 1 enhet är kopplad.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>På. {0} enheter är kopplade.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Material: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Kraschrapporter är på.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Kraschrapporter är av.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Av. Inget verktyg kan använda den här datorns AI.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>På. Inga verktyg är tillåtna än.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 verktyg tillåtet.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} verktyg tillåtna.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Av. Bara den här datorns egna modeller används.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>På. Inga appar tillagda än.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Fungerar med {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Fungerar med {0} och {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Fungerar med {0}, {1} och {2} till.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Ingen inställning med namnet "{0}". Prova andra ord eller bläddra bland korten.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 resultat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} resultat</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, i {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>start windows vila minne aviseringar hem dator</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>snabbare långsammare hack prestanda spel batteri processor grafik gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>utrymme lagring disk enhet mapp nedladdningar video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefon surfplatta bärbar koppla borta relä fjärr</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>mörkt ljust tema färger text storlek rörelse</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>krasch rapporter data privat integritet</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>skript token utvecklare åtkomst</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio appar befintliga</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Hitta en inställning</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hitta en inställning</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skriv ett ord som snabbare, telefon eller relä. Tryck på Ctrl+F eller / för att komma hit.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Gör det snabbare</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Hastighet och minne med prestandavalet markerat</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Hastighet och minne med prestandavalet markerat</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Använd från min telefon</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Andra enheter vid knappen som kopplar en telefon eller dator</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Andra enheter vid knappen som kopplar en telefon eller dator</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Fungerar med vid reglaget som låter datorn använda modeller från appar som Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Fungerar med vid reglaget som låter datorn använda modeller från appar som Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Välj var modellerna sparas</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Modeller och lagring vid modellmappen</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Modeller och lagring vid modellmappen</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Om Portal AI Host</value></data>
 </root>

@@ -274,6 +274,7 @@ Ctrl+2: Модели
 Ctrl+3: Устройства и приложения
 Ctrl+4: Попробовать
 Ctrl+, : Параметры
+Ctrl+F: Найти настройку
 F1: О программе
 Esc: закрыть «Что нового» или диалог</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Закрыть</value></data>
@@ -1477,4 +1478,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Восстановить по умолчанию</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Все параметры на этой странице уже имеют значения по умолчанию.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Параметры восстановлены до значений по умолчанию.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Не удаётся связаться с Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Он не отвечает. Убедитесь, что он запущен, и повторите попытку.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Изменено</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Некоторые настройки здесь отличаются от значений по умолчанию.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Работает</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Остановлен</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Работает. Загружена модель {0}.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Работает. Модель не загружена.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Остановлен.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Используется ваш домашний ПК: {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. До {1} для ИИ.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. До {1} для ИИ. Снижает нагрузку во время игр.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Память выбирается автоматически.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Память выбирается автоматически. Снижает нагрузку во время игр.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 модель, {0} в {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>Моделей: {0}, {1} в {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Моделей пока нет. Они будут храниться в {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Выкл. Другие устройства не могут использовать этот ПК.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Вкл. Устройства ещё не связаны.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Вкл. Связано 1 устройство.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Вкл. Связано устройств: {0}.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Тема: {0}. Материал: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Системная</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Отчёты о сбоях включены.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Отчёты о сбоях выключены.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Выкл. Ни один инструмент не может использовать ИИ этого ПК.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Вкл. Инструменты ещё не разрешены.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>Разрешён 1 инструмент.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>Разрешено инструментов: {0}.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Выкл. Используются только собственные модели этого ПК.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Вкл. Приложения ещё не добавлены.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Работает с: {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Работает с: {0} и {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Работает с: {0}, {1} и ещё {2}.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Нет настройки «{0}». Попробуйте другие слова или просмотрите карточки.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 результат</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>Результатов: {0}</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, в разделе «{1}»</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>автозапуск запуск windows простой память уведомления дом пк</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>быстрее медленнее лаги производительность игры батарея процессор графика gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>место хранилище диск папка загрузки видео</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>телефон планшет ноутбук связать вне дома ретранслятор удалённый</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>тёмная светлая тема цвета текст размер анимация</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>сбой отчёты данные приватность конфиденциальность</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>скрипты токены разработчик доступ</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio приложения имеющиеся</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Найти настройку</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Найти настройку</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Введите слово, например быстрее, телефон или ретранслятор. Нажмите Ctrl+F или /, чтобы перейти сюда.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Ускорить</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть «Скорость и память» с выбором производительности</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть «Скорость и память» с выбором производительности</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Использовать с телефона</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть «Другие устройства» у кнопки связывания телефона или ноутбука</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть «Другие устройства» у кнопки связывания телефона или ноутбука</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Использовать имеющиеся приложения</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть «Работает с» у переключателя, который позволяет этому ПК использовать модели приложений, например Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть «Работает с» у переключателя, который позволяет этому ПК использовать модели приложений, например Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Выбрать, где хранятся модели</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть «Модели и хранилище» у папки моделей</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть «Модели и хранилище» у папки моделей</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Повторить</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Снова обратиться к Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Снова обратиться к Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>О Portal AI Host</value></data>
 </root>

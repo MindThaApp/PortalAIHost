@@ -276,6 +276,7 @@ Ctrl+4: Devices
 Ctrl+5: Try it
 Ctrl+K: Command palette
 Ctrl+,: Settings
+Ctrl+F: Find a setting
 F1: About</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Close</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>General</value></data>
@@ -1476,4 +1477,72 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Restore defaults</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Everything on this page already has its default value.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Settings restored to their defaults.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Can't reach Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>It is not answering. Check that it is running, then try again.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Some settings here are changed from their defaults.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>On</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Running. {0} is loaded.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Running. No model is loaded.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Stopped.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Using your home PC, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Up to {1} for AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Up to {1} for AI. Eases off for games.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Memory is chosen automatically.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Memory is chosen automatically. Eases off for games.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {0} in {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} models, {1} in {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>No models yet. They will be kept in {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Off. No other device can use this PC.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>On. No device is paired yet.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>On. 1 device is paired.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>On. {0} devices are paired.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Theme: {0}. Material: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Crash reports are on.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Crash reports are off.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Off. No tool can use this PC's AI.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>On. No tools are allowed yet.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 tool allowed.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} tools allowed.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Off. Only this PC's own models are used.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>On. No apps added yet.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Works with {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Works with {0} and {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Works with {0}, {1} and {2} more.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>No setting called "{0}". Try other words, or browse the cards.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 result</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} results</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, in {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>startup boot windows idle memory notifications home pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>faster quicker slower lag performance games battery processor graphics gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>space storage disk drive folder downloads video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>phone tablet laptop pair away relay remote</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>dark light theme colors text size motion</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>crash reports data private</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>scripts tokens developer access</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio apps existing</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Find a setting</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Find a setting</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Type a word such as faster, phone or relay. Press Ctrl+F or / to jump here.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Make it faster</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open Speed and memory with the performance choice selected</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Speed and memory with the performance choice selected</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Use it from my phone</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open Other devices at the button that pairs a phone or laptop</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Other devices at the button that pairs a phone or laptop</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Use apps I already have</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open Works with at the switch that lets this PC use models from apps such as Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Works with at the switch that lets this PC use models from apps such as Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Choose where models are kept</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open Models and storage at the models folder</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Models and storage at the models folder</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Try again</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ask Portal AI Host again</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ask Portal AI Host again</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>About Portal AI Host</value></data>
 </root>

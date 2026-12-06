@@ -274,6 +274,7 @@ Ctrl+2: मॉडल
 Ctrl+3: डिवाइस और ऐप्स
 Ctrl+4: आज़माएँ
 Ctrl+, : सेटिंग
+Ctrl+F: सेटिंग खोजें
 F1: परिचय
 Esc: नया क्या है या डायलॉग बंद करें</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>बंद करें</value></data>
@@ -1480,4 +1481,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>डिफ़ॉल्ट बहाल करें</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>इस पृष्ठ पर सब कुछ पहले से अपने डिफ़ॉल्ट मान पर है।</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>सेटिंग अपने डिफ़ॉल्ट मानों पर बहाल हो गईं।</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host तक पहुँच नहीं हो पा रही है।</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>वह जवाब नहीं दे रहा है। जाँचें कि वह चल रहा है, फिर दोबारा कोशिश करें।</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>बदला गया</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>यहाँ की कुछ सेटिंग डिफ़ॉल्ट से बदली हुई हैं।</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>चल रहा है</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>रुका हुआ</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>चालू</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>बंद</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>चल रहा है। {0} लोड है।</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>चल रहा है। कोई मॉडल लोड नहीं है।</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>रुका हुआ।</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>आपके घर के पीसी, {0}, का उपयोग हो रहा है।</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}। AI के लिए {1} तक।</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}। AI के लिए {1} तक। गेम के दौरान गति घटा देता है।</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}। मेमोरी अपने आप चुनी जाती है।</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}। मेमोरी अपने आप चुनी जाती है। गेम के दौरान गति घटा देता है।</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 मॉडल, {1} में {0}।</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} मॉडल, {2} में {1}।</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>अभी कोई मॉडल नहीं है। वे {0} में रखे जाएँगे।</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>बंद। कोई अन्य डिवाइस इस पीसी का उपयोग नहीं कर सकता।</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>चालू। अभी कोई डिवाइस पेयर नहीं है।</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>चालू। 1 डिवाइस पेयर है।</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>चालू। {0} डिवाइस पेयर हैं।</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>थीम: {0}। मटीरियल: {1}।</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>सिस्टम</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>क्रैश रिपोर्ट चालू हैं।</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>क्रैश रिपोर्ट बंद हैं।</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>बंद। कोई टूल इस पीसी के AI का उपयोग नहीं कर सकता।</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>चालू। अभी किसी टूल को अनुमति नहीं है।</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 टूल की अनुमति है।</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} टूल की अनुमति है।</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>बंद। केवल इस पीसी के अपने मॉडल उपयोग होते हैं।</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>चालू। अभी कोई ऐप नहीं जोड़ा गया।</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0} के साथ काम करता है।</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0} और {1} के साथ काम करता है।</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}, {1} और {2} अन्य के साथ काम करता है।</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>"{0}" नाम की कोई सेटिंग नहीं है। दूसरे शब्द आज़माएँ, या कार्ड देखें।</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 परिणाम</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} परिणाम</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, {1} में</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>स्टार्टअप शुरू विंडोज़ निष्क्रिय मेमोरी सूचनाएँ घर पीसी</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>तेज़ धीमा अटकना प्रदर्शन गेम बैटरी प्रोसेसर ग्राफ़िक्स gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>जगह स्टोरेज डिस्क ड्राइव फ़ोल्डर डाउनलोड वीडियो</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>फ़ोन मोबाइल टैबलेट लैपटॉप पेयर बाहर रिले रिमोट</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>गहरा हल्का थीम रंग टेक्स्ट आकार मोशन</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>क्रैश रिपोर्ट डेटा निजी गोपनीयता</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>स्क्रिप्ट टोकन डेवलपर एक्सेस</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio ऐप मौजूदा</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>सेटिंग खोजें</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सेटिंग खोजें</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>तेज़, फ़ोन या रिले जैसा कोई शब्द लिखें। यहाँ आने के लिए Ctrl+F या / दबाएँ।</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>इसे तेज़ बनाएँ</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>प्रदर्शन का विकल्प चुने हुए के साथ गति और मेमोरी खोलें</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>प्रदर्शन का विकल्प चुने हुए के साथ गति और मेमोरी खोलें</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>अपने फ़ोन से उपयोग करें</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>फ़ोन या लैपटॉप पेयर करने वाले बटन पर अन्य डिवाइस खोलें</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>फ़ोन या लैपटॉप पेयर करने वाले बटन पर अन्य डिवाइस खोलें</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>मेरे पास पहले से मौजूद ऐप उपयोग करें</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस पीसी को Ollama जैसे ऐप के मॉडल उपयोग करने देने वाले स्विच पर इनके साथ काम करता है खोलें</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस पीसी को Ollama जैसे ऐप के मॉडल उपयोग करने देने वाले स्विच पर इनके साथ काम करता है खोलें</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>चुनें कि मॉडल कहाँ रखे जाएँ</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ोल्डर पर मॉडल और स्टोरेज खोलें</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल फ़ोल्डर पर मॉडल और स्टोरेज खोलें</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>दोबारा कोशिश करें</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host से फिर पूछें</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host से फिर पूछें</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host के बारे में</value></data>
 </root>

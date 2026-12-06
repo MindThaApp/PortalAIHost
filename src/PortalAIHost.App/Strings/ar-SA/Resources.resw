@@ -274,6 +274,7 @@ Ctrl+2: النماذج
 Ctrl+3: الأجهزة والتطبيقات
 Ctrl+4: جرّبه
 Ctrl+, : الإعدادات
+Ctrl+F: البحث عن إعداد
 F1: حول
 Esc: إغلاق «الجديد» أو مربع حوار</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>إغلاق</value></data>
@@ -1477,4 +1478,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>استعادة الإعدادات الافتراضية</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>كل شيء في هذه الصفحة يحمل قيمته الافتراضية بالفعل.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>تمت استعادة الإعدادات إلى قيمها الافتراضية.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>تعذر الوصول إلى Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>لا يستجيب. تأكد من أنه يعمل ثم حاول مرة أخرى.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>تم التغيير</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>بعض الإعدادات هنا تختلف عن قيمها الافتراضية.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>يعمل. تم تحميل {0}.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>يعمل. لا يوجد نموذج محمّل.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>متوقف.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>يتم استخدام جهاز الكمبيوتر المنزلي، {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. حتى {1} للذكاء الاصطناعي.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. حتى {1} للذكاء الاصطناعي. يخفف الحمل أثناء الألعاب.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. تُختار الذاكرة تلقائيًا.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. تُختار الذاكرة تلقائيًا. يخفف الحمل أثناء الألعاب.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>نموذج واحد، {0} في {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} نماذج، {1} في {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>لا توجد نماذج بعد. ستُحفظ في {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>إيقاف. لا يمكن لأي جهاز آخر استخدام هذا الكمبيوتر.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>تشغيل. لم يتم اقتران أي جهاز بعد.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>تشغيل. تم اقتران جهاز واحد.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>تشغيل. تم اقتران {0} أجهزة.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>المظهر: {0}. المادة: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>النظام</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>تقارير الأعطال قيد التشغيل.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>تقارير الأعطال متوقفة.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>إيقاف. لا يمكن لأي أداة استخدام الذكاء الاصطناعي في هذا الكمبيوتر.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>تشغيل. لم يُسمح بأي أدوات بعد.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>مسموح بأداة واحدة.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>مسموح بـ {0} أدوات.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>إيقاف. يتم استخدام نماذج هذا الكمبيوتر وحدها.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>تشغيل. لم تتم إضافة أي تطبيقات بعد.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>يعمل مع {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>يعمل مع {0} و{1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>يعمل مع {0} و{1} و{2} آخرين.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>لا يوجد إعداد باسم "{0}". جرّب كلمات أخرى أو تصفح البطاقات.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>نتيجة واحدة</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} نتائج</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}، في {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>بدء التشغيل ويندوز خمول ذاكرة إشعارات منزل كمبيوتر</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>أسرع أبطأ تقطع أداء ألعاب بطارية معالج رسومات gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>مساحة تخزين قرص محرك مجلد تنزيلات فيديو</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>هاتف جوال لوحي حاسوب محمول اقتران خارج المنزل ترحيل عن بعد</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>داكن فاتح مظهر ألوان نص حجم حركة</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>عطل تقارير بيانات خصوصية</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>سكربت رمز مطور وصول</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio تطبيقات موجودة</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>البحث عن إعداد</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث عن إعداد</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اكتب كلمة مثل أسرع أو هاتف أو ترحيل. اضغط Ctrl+F أو / للانتقال إلى هنا.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>اجعله أسرع</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح السرعة والذاكرة مع تحديد خيار الأداء</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح السرعة والذاكرة مع تحديد خيار الأداء</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>استخدمه من هاتفي</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح أجهزة أخرى عند الزر الذي يقترن بهاتف أو كمبيوتر محمول</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح أجهزة أخرى عند الزر الذي يقترن بهاتف أو كمبيوتر محمول</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>استخدم التطبيقات التي لدي بالفعل</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح يعمل مع عند المفتاح الذي يتيح لهذا الكمبيوتر استخدام نماذج تطبيقات مثل Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح يعمل مع عند المفتاح الذي يتيح لهذا الكمبيوتر استخدام نماذج تطبيقات مثل Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>اختر مكان حفظ النماذج</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح النماذج والتخزين عند مجلد النماذج</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح النماذج والتخزين عند مجلد النماذج</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>حاول مرة أخرى</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>حول Portal AI Host</value></data>
 </root>

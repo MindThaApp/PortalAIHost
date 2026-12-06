@@ -274,6 +274,7 @@ Ctrl+2: 模型
 Ctrl+3: 裝置與應用程式
 Ctrl+4: 試用
 Ctrl+, : 設定
+Ctrl+F: 尋找設定
 F1: 關於
 Esc: 關閉新功能或對話方塊</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>關閉</value></data>
@@ -1477,4 +1478,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>還原預設值</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>此頁面上的所有設定都已是預設值。</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>設定已還原為預設值。</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>無法連線到 Portal AI Host。</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>它沒有回應。請確認它正在執行，然後再試一次。</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>已變更</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>這裡有些設定已從預設值變更。</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>執行中</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>開</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>關</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>執行中。已載入 {0}。</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>執行中。未載入任何模型。</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>已停止。</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>正在使用你的家用電腦 {0}。</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}。最多 {1} 供 AI 使用。</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}。最多 {1} 供 AI 使用。玩遊戲時會放慢。</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}。記憶體自動選擇。</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}。記憶體自動選擇。玩遊戲時會放慢。</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 個模型，{0}，位於 {1}。</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} 個模型，{1}，位於 {2}。</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>還沒有模型。它們會存放在 {0}。</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>關。其他裝置都無法使用這台電腦。</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>開。尚未配對任何裝置。</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>開。已配對 1 台裝置。</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>開。已配對 {0} 台裝置。</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>主題：{0}。材質：{1}。</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>系統</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>當機報告已開啟。</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>當機報告已關閉。</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>關。沒有任何工具能使用這台電腦的 AI。</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>開。尚未允許任何工具。</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>已允許 1 個工具。</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>已允許 {0} 個工具。</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>關。只使用這台電腦自己的模型。</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>開。尚未新增任何應用程式。</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>可與 {0} 搭配使用。</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>可與 {0} 和 {1} 搭配使用。</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>可與 {0}、{1} 等另外 {2} 個應用程式搭配使用。</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>沒有名為「{0}」的設定。請換個詞試試，或瀏覽卡片。</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 個結果</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} 個結果</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}，位於 {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>開機啟動 啟動 windows 閒置 記憶體 通知 家用 電腦</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>更快 更慢 卡頓 效能 遊戲 電池 處理器 顯示卡 gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>空間 儲存 磁碟 磁碟機 資料夾 下載 影片</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>手機 平板 筆電 配對 外出 中繼 遠端</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>深色 淺色 主題 顏色 文字 大小 動畫</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>當機 報告 資料 隱私</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>指令碼 權杖 開發人員 存取</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio 應用程式 現有</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>尋找設定</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>尋找設定</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>輸入一個詞，例如更快、手機或中繼。按 Ctrl+F 或 / 可跳到這裡。</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>讓它更快</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟「速度與記憶體」並選取效能選項</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟「速度與記憶體」並選取效能選項</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>在手機上使用</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在配對手機或筆電的按鈕處開啟「其他裝置」</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在配對手機或筆電的按鈕處開啟「其他裝置」</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>使用我已有的應用程式</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在讓這台電腦使用 Ollama 等應用程式的模型的開關處開啟「可搭配使用的應用程式」</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在讓這台電腦使用 Ollama 等應用程式的模型的開關處開啟「可搭配使用的應用程式」</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>選擇模型的存放位置</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在模型資料夾處開啟「模型與儲存」</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在模型資料夾處開啟「模型與儲存」</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>重試</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次詢問 Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次詢問 Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>關於 Portal AI Host</value></data>
 </root>

@@ -274,6 +274,7 @@ Ctrl+2 : Modèles
 Ctrl+3 : Appareils et applications
 Ctrl+4 : Essayer
 Ctrl+, : Paramètres
+Ctrl+F: Rechercher un réglage
 F1 : À propos
 Échap : fermer Nouveautés ou une boîte de dialogue</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Fermer</value></data>
@@ -1480,4 +1481,72 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Tout sur cette page a déjà sa valeur par défaut.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Réglages rétablis à leurs valeurs par défaut.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Impossible de joindre Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Il ne répond pas. Vérifiez qu’il est en cours d’exécution, puis réessayez.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Modifié</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Certains réglages ici diffèrent des valeurs par défaut.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>En cours</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Arrêté</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Activé</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>En cours. {0} est chargé.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>En cours. Aucun modèle n’est chargé.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Arrêté.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Utilisation de votre PC à la maison, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Jusqu’à {1} pour l’IA.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Jusqu’à {1} pour l’IA. Se met en retrait pendant les jeux.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. La mémoire est choisie automatiquement.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. La mémoire est choisie automatiquement. Se met en retrait pendant les jeux.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 modèle, {0} dans {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modèles, {1} dans {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Aucun modèle pour l’instant. Ils seront conservés dans {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Désactivé. Aucun autre appareil ne peut utiliser ce PC.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Activé. Aucun appareil n’est encore associé.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Activé. 1 appareil associé.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Activé. {0} appareils associés.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Thème : {0}. Matériau : {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Système</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Les rapports de plantage sont activés.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Les rapports de plantage sont désactivés.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Désactivé. Aucun outil ne peut utiliser l’IA de ce PC.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Activé. Aucun outil n’est encore autorisé.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 outil autorisé.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} outils autorisés.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Désactivé. Seuls les modèles propres à ce PC sont utilisés.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Activé. Aucune application ajoutée pour l’instant.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Fonctionne avec {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Fonctionne avec {0} et {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Fonctionne avec {0}, {1} et {2} de plus.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Aucun réglage nommé « {0} ». Essayez d’autres mots ou parcourez les cartes.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 résultat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} résultats</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, dans {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>démarrage windows inactif mémoire notifications maison pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>plus rapide lent saccades performance jeux batterie processeur graphique gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>espace stockage disque lecteur dossier téléchargements vidéo</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>téléphone mobile tablette portable associer extérieur relais distant</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>sombre clair thème couleurs texte taille animation</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>plantage rapports données privé confidentialité</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>scripts jetons développeur accès</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio applications existantes</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Rechercher un réglage</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rechercher un réglage</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tapez un mot comme rapide, téléphone ou relais. Appuyez sur Ctrl+F ou / pour venir ici.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Accélérer</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Vitesse et mémoire avec le choix de performance sélectionné</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Vitesse et mémoire avec le choix de performance sélectionné</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>L’utiliser depuis mon téléphone</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Autres appareils au bouton qui associe un téléphone ou un portable</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Autres appareils au bouton qui associe un téléphone ou un portable</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Utiliser mes applications existantes</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Fonctionne avec au commutateur qui laisse ce PC utiliser les modèles d’applications comme Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Fonctionne avec au commutateur qui laisse ce PC utiliser les modèles d’applications comme Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Choisir où sont rangés les modèles</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Modèles et stockage au dossier des modèles</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Modèles et stockage au dossier des modèles</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>À propos de Portal AI Host</value></data>
 </root>

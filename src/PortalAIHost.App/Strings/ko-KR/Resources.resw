@@ -274,6 +274,7 @@ Ctrl+2: 모델
 Ctrl+3: 장치 및 앱
 Ctrl+4: 사용해 보기
 Ctrl+, : 설정
+Ctrl+F: 설정 찾기
 F1: 정보
 Esc: 새로운 기능 또는 대화 상자 닫기</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>닫기</value></data>
@@ -1480,4 +1481,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>기본값 복원</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>이 페이지의 모든 항목이 이미 기본값입니다.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>설정을 기본값으로 복원했습니다.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host에 연결할 수 없어요.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>응답이 없어요. 실행 중인지 확인한 뒤 다시 시도하세요.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>변경됨</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>여기에는 기본값에서 바뀐 설정이 있어요.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>실행 중</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>중지됨</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>켬</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>끔</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>실행 중. {0} 모델이 로드되어 있어요.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>실행 중. 로드된 모델이 없어요.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>중지됨.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>집 PC인 {0}을(를) 사용하고 있어요.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. AI용으로 최대 {1}.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. AI용으로 최대 {1}. 게임 중에는 사용량을 줄여요.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. 메모리는 자동으로 정해져요.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. 메모리는 자동으로 정해져요. 게임 중에는 사용량을 줄여요.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>모델 1개, {1}에 {0}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>모델 {0}개, {2}에 {1}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>아직 모델이 없어요. {0}에 저장돼요.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>끔. 다른 장치는 이 PC를 사용할 수 없어요.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>켬. 아직 페어링된 장치가 없어요.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>켬. 장치 1대가 페어링되어 있어요.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>켬. 장치 {0}대가 페어링되어 있어요.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>테마: {0}. 재질: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>시스템</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>충돌 보고서를 보내고 있어요.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>충돌 보고서를 보내지 않아요.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>끔. 이 PC의 AI를 사용할 수 있는 도구가 없어요.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>켬. 아직 허용된 도구가 없어요.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>허용된 도구 1개.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>허용된 도구 {0}개.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>끔. 이 PC 자체의 모델만 사용해요.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>켬. 아직 추가된 앱이 없어요.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0}와(과) 함께 작동해요.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0}, {1}와(과) 함께 작동해요.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}, {1} 외 {2}개와 함께 작동해요.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>"{0}"라는 설정이 없어요. 다른 단어를 입력하거나 카드를 둘러보세요.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>결과 1개</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>결과 {0}개</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>시작 프로그램 부팅 windows 유휴 메모리 알림 집 pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>더 빠르게 느림 끊김 성능 게임 배터리 프로세서 그래픽 gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>공간 저장소 디스크 드라이브 폴더 다운로드 비디오</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>휴대폰 스마트폰 태블릿 노트북 페어링 외출 릴레이 원격</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>어둡게 밝게 테마 색 글자 크기 모션</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>충돌 보고서 데이터 개인 정보 보호</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>스크립트 토큰 개발자 액세스</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio 앱 기존</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>설정 찾기</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정 찾기</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>빠르게, 휴대폰, 릴레이 같은 단어를 입력하세요. Ctrl+F 또는 /를 누르면 여기로 와요.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>더 빠르게 만들기</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 선택이 표시된 상태로 속도 및 메모리 열기</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 선택이 표시된 상태로 속도 및 메모리 열기</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>휴대폰에서 사용하기</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>휴대폰이나 노트북을 페어링하는 단추에서 다른 장치 열기</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>휴대폰이나 노트북을 페어링하는 단추에서 다른 장치 열기</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>이미 있는 앱 사용하기</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC가 Ollama 같은 앱의 모델을 쓰게 하는 스위치에서 함께 작동하는 앱 열기</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 PC가 Ollama 같은 앱의 모델을 쓰게 하는 스위치에서 함께 작동하는 앱 열기</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>모델 저장 위치 고르기</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 폴더에서 모델 및 저장소 열기</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 폴더에서 모델 및 저장소 열기</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host 정보</value></data>
 </root>

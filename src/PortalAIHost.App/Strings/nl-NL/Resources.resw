@@ -274,6 +274,7 @@ Ctrl+2: Modellen
 Ctrl+3: Apparaten en apps
 Ctrl+4: Uitproberen
 Ctrl+, : Instellingen
+Ctrl+F: Een instelling zoeken
 F1: Over
 Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Sluiten</value></data>
@@ -1477,4 +1478,72 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Alles op deze pagina heeft al de standaardwaarde.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Instellingen hersteld naar de standaardwaarden.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host is niet bereikbaar.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Het antwoordt niet. Controleer of het draait en probeer het opnieuw.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Gewijzigd</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Sommige instellingen hier wijken af van de standaardwaarden.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Actief</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Gestopt</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Aan</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Uit</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Actief. {0} is geladen.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Actief. Er is geen model geladen.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Gestopt.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Je thuis-pc wordt gebruikt: {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Tot {1} voor de AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Tot {1} voor de AI. Gaat rustiger aan tijdens games.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Het geheugen wordt automatisch gekozen.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Het geheugen wordt automatisch gekozen. Gaat rustiger aan tijdens games.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {0} in {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modellen, {1} in {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Nog geen modellen. Ze worden bewaard in {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Uit. Geen ander apparaat kan deze pc gebruiken.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Aan. Nog geen apparaat gekoppeld.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Aan. 1 apparaat gekoppeld.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Aan. {0} apparaten gekoppeld.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Thema: {0}. Materiaal: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Crashrapporten staan aan.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Crashrapporten staan uit.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Uit. Geen enkele tool kan de AI van deze pc gebruiken.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Aan. Nog geen tools toegestaan.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 tool toegestaan.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} tools toegestaan.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Uit. Alleen de eigen modellen van deze pc worden gebruikt.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Aan. Nog geen apps toegevoegd.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Werkt met {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Werkt met {0} en {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Werkt met {0}, {1} en {2} meer.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Geen instelling met de naam "{0}". Probeer andere woorden of blader door de kaarten.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 resultaat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} resultaten</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, in {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>opstarten windows inactief geheugen meldingen thuis pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>sneller trager haperen prestaties games accu processor graphics gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>ruimte opslag schijf station map downloads video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefoon tablet laptop koppelen onderweg relay extern</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>donker licht thema kleuren tekst grootte beweging</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>crash rapporten gegevens privé privacy</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>scripts tokens ontwikkelaar toegang</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio apps bestaande</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Een instelling zoeken</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Een instelling zoeken</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Typ een woord zoals sneller, telefoon of relay. Druk op Ctrl+F of / om hier te komen.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Sneller maken</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Snelheid en geheugen openen met de prestatiekeuze geselecteerd</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Snelheid en geheugen openen met de prestatiekeuze geselecteerd</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Gebruiken vanaf mijn telefoon</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Andere apparaten openen bij de knop die een telefoon of laptop koppelt</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Andere apparaten openen bij de knop die een telefoon of laptop koppelt</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Apps gebruiken die ik al heb</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Werkt met openen bij de schakelaar waarmee deze pc modellen van apps zoals Ollama gebruikt</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Werkt met openen bij de schakelaar waarmee deze pc modellen van apps zoals Ollama gebruikt</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Kiezen waar modellen worden bewaard</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellen en opslag openen bij de modellenmap</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellen en opslag openen bij de modellenmap</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Over Portal AI Host</value></data>
 </root>

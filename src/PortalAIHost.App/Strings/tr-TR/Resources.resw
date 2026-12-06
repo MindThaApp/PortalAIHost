@@ -274,6 +274,7 @@ Ctrl+2: Modeller
 Ctrl+3: Cihazlar ve uygulamalar
 Ctrl+4: Deneyin
 Ctrl+, : Ayarlar
+Ctrl+F: Bir ayar bul
 F1: Hakkında
 Esc: Yenilikler'i veya bir iletişim kutusunu kapat</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Kapat</value></data>
@@ -1477,4 +1478,72 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Bu sayfadaki her şey zaten varsayılan değerde.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Ayarlar varsayılan değerlerine döndürüldü.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host'a ulaşılamıyor.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Yanıt vermiyor. Çalıştığından emin olun ve yeniden deneyin.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Değiştirildi</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Buradaki bazı ayarlar varsayılanlardan değiştirilmiş.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Durduruldu</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Çalışıyor. {0} yüklü.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Çalışıyor. Yüklü model yok.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Durduruldu.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Ev bilgisayarınız kullanılıyor: {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Yapay zekâ için en fazla {1}.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Yapay zekâ için en fazla {1}. Oyunlarda hızını düşürür.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Bellek otomatik seçilir.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Bellek otomatik seçilir. Oyunlarda hızını düşürür.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {1} içinde {0}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} model, {2} içinde {1}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Henüz model yok. {0} içinde saklanacak.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Kapalı. Başka hiçbir cihaz bu bilgisayarı kullanamaz.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Açık. Henüz eşleştirilmiş cihaz yok.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Açık. 1 cihaz eşleştirildi.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Açık. {0} cihaz eşleştirildi.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Malzeme: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Çökme raporları açık.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Çökme raporları kapalı.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Kapalı. Hiçbir araç bu bilgisayarın yapay zekâsını kullanamaz.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Açık. Henüz izin verilen araç yok.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 araca izin verildi.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} araca izin verildi.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Kapalı. Yalnızca bu bilgisayarın kendi modelleri kullanılır.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Açık. Henüz uygulama eklenmedi.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0} ile çalışır.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0} ve {1} ile çalışır.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}, {1} ve {2} tane daha ile çalışır.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>"{0}" adında bir ayar yok. Başka sözcükler deneyin ya da kartlara göz atın.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 sonuç</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} sonuç</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, {1} sayfasında</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>başlangıç windows boşta bellek bildirimler ev bilgisayar</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>daha hızlı yavaş takılma performans oyun pil işlemci grafik gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>alan depolama disk sürücü klasör indirmeler video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefon tablet dizüstü eşleştir dışarıda röle uzak</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>koyu açık tema renkler metin boyut hareket</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>çökme raporlar veri gizli gizlilik</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>betik jeton geliştirici erişim</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio uygulamalar mevcut</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Bir ayar bul</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bir ayar bul</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Daha hızlı, telefon ya da röle gibi bir sözcük yazın. Buraya gelmek için Ctrl+F veya / tuşuna basın.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Daha hızlı yap</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hız ve bellek sayfasını performans seçimiyle aç</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hız ve bellek sayfasını performans seçimiyle aç</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Telefonumdan kullan</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diğer cihazlar sayfasını telefon veya dizüstü eşleştiren düğmede aç</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diğer cihazlar sayfasını telefon veya dizüstü eşleştiren düğmede aç</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Şunlarla çalışır sayfasını bu bilgisayarın Ollama gibi uygulamaların modellerini kullanmasını sağlayan anahtarda aç</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Şunlarla çalışır sayfasını bu bilgisayarın Ollama gibi uygulamaların modellerini kullanmasını sağlayan anahtarda aç</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Modellerin saklanacağı yeri seç</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modeller ve depolama sayfasını modeller klasöründe aç</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modeller ve depolama sayfasını modeller klasöründe aç</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host hakkında</value></data>
 </root>

@@ -274,6 +274,7 @@ Ctrl+2: Mô hình
 Ctrl+3: Thiết bị và ứng dụng
 Ctrl+4: Dùng thử
 Ctrl+, : Cài đặt
+Ctrl+F: Tìm cài đặt
 F1: Giới thiệu
 Esc: đóng Có gì mới hoặc hộp thoại</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Đóng</value></data>
@@ -1477,4 +1478,72 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Khôi phục mặc định</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Mọi thứ trên trang này đã ở giá trị mặc định.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Đã khôi phục cài đặt về giá trị mặc định.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Không thể kết nối với Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Portal AI Host không phản hồi. Hãy kiểm tra xem nó có đang chạy không rồi thử lại.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Đã thay đổi</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Một số cài đặt ở đây đã được thay đổi so với mặc định.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Đã dừng</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Bật</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Đang chạy. {0} đã được tải.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Đang chạy. Chưa tải mô hình nào.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Đã dừng.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Đang dùng PC ở nhà của bạn, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Tối đa {1} cho AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Tối đa {1} cho AI. Giảm tải khi chơi game.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Bộ nhớ được chọn tự động.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Bộ nhớ được chọn tự động. Giảm tải khi chơi game.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 mô hình, {0} trong {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} mô hình, {1} trong {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Chưa có mô hình nào. Chúng sẽ được lưu trong {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Tắt. Không thiết bị nào khác có thể dùng PC này.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Bật. Chưa ghép thiết bị nào.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Bật. Đã ghép 1 thiết bị.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Bật. Đã ghép {0} thiết bị.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Giao diện: {0}. Chất liệu: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Báo cáo sự cố đang bật.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Báo cáo sự cố đang tắt.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Tắt. Không công cụ nào có thể dùng AI của PC này.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Bật. Chưa cho phép công cụ nào.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>Đã cho phép 1 công cụ.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>Đã cho phép {0} công cụ.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Tắt. Chỉ dùng các mô hình riêng của PC này.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Bật. Chưa thêm ứng dụng nào.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Hoạt động với {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Hoạt động với {0} và {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Hoạt động với {0}, {1} và {2} ứng dụng khác.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Không có cài đặt nào tên "{0}". Hãy thử từ khác hoặc duyệt các thẻ.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 kết quả</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} kết quả</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, trong {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>khởi động windows nhàn rỗi bộ nhớ thông báo nhà pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>nhanh hơn chậm giật hiệu năng game pin bộ xử lý đồ họa gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>dung lượng lưu trữ ổ đĩa thư mục tải xuống video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>điện thoại máy tính bảng laptop ghép xa nhà chuyển tiếp từ xa</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>tối sáng giao diện màu chữ cỡ chuyển động</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>sự cố báo cáo dữ liệu riêng tư quyền riêng tư</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>tập lệnh mã thông báo nhà phát triển truy cập</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio ứng dụng sẵn có</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Tìm cài đặt</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm cài đặt</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Nhập một từ như nhanh hơn, điện thoại hoặc relay. Nhấn Ctrl+F hoặc / để đến đây.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Làm cho nhanh hơn</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Tốc độ và bộ nhớ với lựa chọn hiệu năng được chọn</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Tốc độ và bộ nhớ với lựa chọn hiệu năng được chọn</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Dùng từ điện thoại của tôi</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Thiết bị khác tại nút ghép điện thoại hoặc laptop</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Thiết bị khác tại nút ghép điện thoại hoặc laptop</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Dùng ứng dụng tôi đã có</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Hoạt động với tại công tắc cho phép PC này dùng mô hình từ các ứng dụng như Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Hoạt động với tại công tắc cho phép PC này dùng mô hình từ các ứng dụng như Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Chọn nơi lưu các mô hình</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Mô hình và lưu trữ tại thư mục mô hình</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Mô hình và lưu trữ tại thư mục mô hình</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Giới thiệu về Portal AI Host</value></data>
 </root>

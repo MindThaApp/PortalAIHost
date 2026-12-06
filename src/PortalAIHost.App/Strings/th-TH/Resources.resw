@@ -274,6 +274,7 @@ Ctrl+2: โมเดล
 Ctrl+3: อุปกรณ์และแอป
 Ctrl+4: ลองใช้
 Ctrl+, : การตั้งค่า
+Ctrl+F: ค้นหาการตั้งค่า
 F1: เกี่ยวกับ
 Esc: ปิดหน้ามีอะไรใหม่หรือกล่องโต้ตอบ</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>ปิด</value></data>
@@ -1477,4 +1478,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>ทุกอย่างในหน้านี้เป็นค่าเริ่มต้นอยู่แล้ว</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>คืนการตั้งค่าเป็นค่าเริ่มต้นแล้ว</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>เข้าถึง Portal AI Host ไม่ได้</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>ไม่ตอบสนอง ตรวจสอบว่าทำงานอยู่ แล้วลองอีกครั้ง</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>มีการเปลี่ยนแปลง</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>การตั้งค่าบางอย่างที่นี่ถูกเปลี่ยนจากค่าเริ่มต้น</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>หยุดอยู่</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>เปิด</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>กำลังทำงาน โหลด {0} แล้ว</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>กำลังทำงาน ยังไม่ได้โหลดโมเดลใด</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>หยุดอยู่</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>กำลังใช้พีซีที่บ้านของคุณ {0}</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0} ใช้ได้สูงสุด {1} สำหรับ AI</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0} ใช้ได้สูงสุด {1} สำหรับ AI ลดการทำงานเมื่อเล่นเกม</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0} เลือกหน่วยความจำให้อัตโนมัติ</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0} เลือกหน่วยความจำให้อัตโนมัติ ลดการทำงานเมื่อเล่นเกม</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 โมเดล {0} ใน {1}</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} โมเดล {1} ใน {2}</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>ยังไม่มีโมเดล จะเก็บไว้ใน {0}</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>ปิด ไม่มีอุปกรณ์อื่นใช้พีซีเครื่องนี้ได้</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>เปิด ยังไม่มีอุปกรณ์ที่จับคู่</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>เปิด จับคู่อุปกรณ์แล้ว 1 เครื่อง</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>เปิด จับคู่อุปกรณ์แล้ว {0} เครื่อง</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>ธีม: {0} วัสดุ: {1}</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>ระบบ</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>เปิดรายงานข้อขัดข้องอยู่</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>ปิดรายงานข้อขัดข้องอยู่</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>ปิด ไม่มีเครื่องมือใดใช้ AI ของพีซีเครื่องนี้ได้</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>เปิด ยังไม่ได้อนุญาตเครื่องมือใด</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>อนุญาต 1 เครื่องมือ</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>อนุญาต {0} เครื่องมือ</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>ปิด ใช้เฉพาะโมเดลของพีซีเครื่องนี้เอง</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>เปิด ยังไม่ได้เพิ่มแอปใด</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>ทำงานร่วมกับ {0}</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>ทำงานร่วมกับ {0} และ {1}</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>ทำงานร่วมกับ {0}, {1} และอีก {2} แอป</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>ไม่มีการตั้งค่าชื่อ "{0}" ลองใช้คำอื่น หรือเลือกดูการ์ด</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 ผลลัพธ์</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} ผลลัพธ์</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0} ใน {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>เริ่มต้น เปิดเครื่อง windows ว่าง หน่วยความจำ การแจ้งเตือน บ้าน พีซี</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>เร็วขึ้น ช้า กระตุก ประสิทธิภาพ เกม แบตเตอรี่ โปรเซสเซอร์ กราฟิก gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>พื้นที่ ที่เก็บข้อมูล ดิสก์ ไดรฟ์ โฟลเดอร์ ดาวน์โหลด วิดีโอ</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>โทรศัพท์ มือถือ แท็บเล็ต แล็ปท็อป จับคู่ นอกบ้าน รีเลย์ ระยะไกล</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>มืด สว่าง ธีม สี ข้อความ ขนาด การเคลื่อนไหว</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>ขัดข้อง รายงาน ข้อมูล ส่วนตัว ความเป็นส่วนตัว</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>สคริปต์ โทเค็น นักพัฒนา การเข้าถึง</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio แอป ที่มีอยู่</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>พิมพ์คำ เช่น เร็วขึ้น โทรศัพท์ หรือรีเลย์ กด Ctrl+F หรือ / เพื่อมาที่นี่</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>ทำให้เร็วขึ้น</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดความเร็วและหน่วยความจำ โดยเลือกตัวเลือกประสิทธิภาพไว้</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดความเร็วและหน่วยความจำ โดยเลือกตัวเลือกประสิทธิภาพไว้</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>ใช้จากโทรศัพท์ของฉัน</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดอุปกรณ์อื่นที่ปุ่มซึ่งจับคู่โทรศัพท์หรือแล็ปท็อป</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดอุปกรณ์อื่นที่ปุ่มซึ่งจับคู่โทรศัพท์หรือแล็ปท็อป</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>ใช้แอปที่ฉันมีอยู่แล้ว</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดทำงานร่วมกับที่สวิตช์ซึ่งให้พีซีเครื่องนี้ใช้โมเดลจากแอปอย่าง Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดทำงานร่วมกับที่สวิตช์ซึ่งให้พีซีเครื่องนี้ใช้โมเดลจากแอปอย่าง Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>เลือกที่เก็บโมเดล</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดโมเดลและที่เก็บข้อมูลที่โฟลเดอร์โมเดล</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดโมเดลและที่เก็บข้อมูลที่โฟลเดอร์โมเดล</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>เกี่ยวกับ Portal AI Host</value></data>
 </root>

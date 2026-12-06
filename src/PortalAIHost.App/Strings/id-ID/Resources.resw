@@ -274,6 +274,7 @@ Ctrl+2: Model
 Ctrl+3: Perangkat dan aplikasi
 Ctrl+4: Coba
 Ctrl+, : Pengaturan
+Ctrl+F: Cari pengaturan
 F1: Tentang
 Esc: tutup Yang baru atau dialog</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Tutup</value></data>
@@ -1480,4 +1481,72 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Pulihkan default</value></data>
   <data name="Vm_RestoreNothing" xml:space="preserve"><value>Semua di halaman ini sudah memakai nilai default.</value></data>
   <data name="Vm_RestoreDone" xml:space="preserve"><value>Pengaturan dipulihkan ke nilai default.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Tidak dapat menjangkau Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Tidak merespons. Pastikan sedang berjalan, lalu coba lagi.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Diubah</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Beberapa pengaturan di sini diubah dari bawaannya.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Berjalan</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Berhenti</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Berjalan. {0} dimuat.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Berjalan. Tidak ada model yang dimuat.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Berhenti.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Menggunakan PC rumah Anda, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Hingga {1} untuk AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Hingga {1} untuk AI. Mengalah saat bermain game.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Memori dipilih otomatis.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Memori dipilih otomatis. Mengalah saat bermain game.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {0} di {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} model, {1} di {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Belum ada model. Model akan disimpan di {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Nonaktif. Tidak ada perangkat lain yang dapat memakai PC ini.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Aktif. Belum ada perangkat yang dipasangkan.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Aktif. 1 perangkat dipasangkan.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Aktif. {0} perangkat dipasangkan.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Material: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Laporan kerusakan aktif.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Laporan kerusakan nonaktif.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Nonaktif. Tidak ada alat yang dapat memakai AI PC ini.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Aktif. Belum ada alat yang diizinkan.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 alat diizinkan.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} alat diizinkan.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Nonaktif. Hanya model milik PC ini yang dipakai.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Aktif. Belum ada aplikasi ditambahkan.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Bekerja dengan {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Bekerja dengan {0} dan {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Bekerja dengan {0}, {1}, dan {2} lainnya.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Tidak ada pengaturan bernama "{0}". Coba kata lain, atau jelajahi kartu.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 hasil</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} hasil</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, di {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>mulai windows siaga memori notifikasi rumah pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>lebih cepat lambat lag kinerja game baterai prosesor grafis gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>ruang penyimpanan disk drive folder unduhan video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>ponsel telepon tablet laptop pasangkan luar relay jarak jauh</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>gelap terang tema warna teks ukuran gerakan</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>kerusakan laporan data pribadi privasi</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>skrip token pengembang akses</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio aplikasi yang ada</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ketik kata seperti lebih cepat, ponsel, atau relay. Tekan Ctrl+F atau / untuk ke sini.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Buat lebih cepat</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Kecepatan dan memori dengan pilihan kinerja terpilih</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Kecepatan dan memori dengan pilihan kinerja terpilih</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Pakai dari ponsel saya</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Perangkat lain di tombol yang memasangkan ponsel atau laptop</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Perangkat lain di tombol yang memasangkan ponsel atau laptop</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Pakai aplikasi yang sudah ada</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Berfungsi dengan di sakelar yang membuat PC ini memakai model dari aplikasi seperti Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Berfungsi dengan di sakelar yang membuat PC ini memakai model dari aplikasi seperti Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Pilih tempat penyimpanan model</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Model dan penyimpanan di folder model</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Model dan penyimpanan di folder model</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanya Portal AI Host lagi</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanya Portal AI Host lagi</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Tentang Portal AI Host</value></data>
 </root>
