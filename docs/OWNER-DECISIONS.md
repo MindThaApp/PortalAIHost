@@ -10,7 +10,7 @@ deleting user data, creating repos or accounts, and brand or identity choices. E
 2. **Turn on "Relay access key" in Host Settings** (Other devices > Also reach this PC away from home). The relay is already updated. Owner action.
 3. **Hardware tests on the NVIDIA and Best-tier PCs.** Owner action; blocks the "tested on real hardware" claim for those tiers.
 
-4. **Working with other local AI apps (Jan, Ollama, LM Studio).** Design in `docs/design/external-backends.md`. Options: (A) the Host forwards model requests to those apps on this PC; (B) those apps use the Host, first as an OpenAI-compatible provider (already works with a tool token, needs a docs panel), later as an MCP server. Recommendation: build A with the B docs panel first (about 3 days), loopback only, a separate per-app grant; MCP later, read-only, after a security review. Blocks: nothing until the owner picks the order.
+4. **Working with other local AI apps (Jan, Ollama, LM Studio).** Design in `docs/design/external-backends.md`. Options: (A) the Host forwards model requests to those apps on this PC; (B) those apps use the Host, first as an OpenAI-compatible provider (already works with a tool token, needs a docs panel), later as an MCP server. Recommendation: build A with the B docs panel first (about 3 days), loopback only, a separate per-app grant; MCP later, read-only, after a security review. UI name agreed: "Works with", crediting each app by name. Blocks: nothing until the owner picks the order.
 
 ## Proceeding on default (the owner may override)
 

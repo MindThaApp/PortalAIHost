@@ -100,10 +100,10 @@ and otherwise reports "unknown", never "yes":
 
 ### 2.5 Settings UI
 
-New page under Settings: **Other AI apps** (sits next to Models and storage; deep link `settings/backends`). Cards, no
+New page under Settings: **Works with** (sits next to Models and storage; deep link `settings/backends`). Cards, no
 long form:
 
-1. Header card: switch **Use other AI apps on this PC** (default off), one-line explanation in the tooltip.
+1. Header card: switch **Use apps I already have** (default off), one-line explanation in the tooltip.
 2. **Detected** strip: chips for Ollama, LM Studio, Jan when their port answers, each with an **Add** button.
 3. Backend cards (one per saved backend): name, address, status pill (Running / Not running, in words and colour),
    model count, **Test**, **Refresh models**, **Remove**, optional API key field, per-backend switch.
@@ -116,7 +116,7 @@ the 20 languages. Control pipe messages: `backends.get`, `backends.probe`, `back
 `backends.set_enabled`, `backends.refresh`. As with tool tokens, no HTTP route lets an app add a backend.
 
 Which apps may use external models is a separate, existing question: each approved app already has grants; external
-model use becomes one more grant ("Use models from other AI apps"), off by default for new apps so an app the user
+model use becomes one more grant ("Use models from apps you run, such as Ollama"), off by default for new apps so an app the user
 approved for the Host's own model does not silently reach a different model.
 
 ### 2.6 Effort and test plan
@@ -195,4 +195,15 @@ Giving other apps Portal's *tools* (not just models) means the Host exposes an M
 2. Loopback only for external backends in version 1, with no remote or cloud OpenAI-compatible servers? (Recommended.)
 3. Grant model: external models need a separate per-app grant, off by default? (Recommended.)
 4. MCP: build only after a security review and only read-only tools? (Recommended.)
-5. Name in the UI: "Other AI apps" (recommended) or "Connected AI apps".
+5. Name: agreed with the owner, "Works with" (see section 7). Superseded the earlier "Other AI apps" idea.
+
+## 7. Naming and credit (owner-agreed)
+
+The apps are significant contributors, so the UI credits each by its own name instead of a generic label.
+
+- Settings page: **Works with**. Its header names the apps actually detected or added, for example "Works with Ollama, LM Studio and Jan".
+- Detected chips use the real name: "Ollama is running on this PC".
+- Model rows and the model list show the source: "llama3.2 - from Ollama" (the id already carries `ollama/`).
+- Guide, What's new and the Store listing carry one line: the Host works with Ollama, LM Studio and Jan, so people can use the models they already have.
+- Names only, in text. No logos or brand colours until each app's brand rules are checked. The About page says the Host is not affiliated with them.
+- An app is named in the Store text only after it has been tested against a real install ("Works with" is a compatibility claim).
