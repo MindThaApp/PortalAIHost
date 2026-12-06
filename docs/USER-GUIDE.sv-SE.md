@@ -4,6 +4,23 @@ Portal AI Host kör en AI-modell på din dator och delar den med dina Portal-app
 
 Platser där en bild ska stå är markerade med `[screenshot: ...]`.
 
+## Vad Store-versionen innehåller
+
+- Ladda ner och kör chatt- och textmodeller på din dator, med minnesbudget och placering (grafikkort, minne eller processor).
+- Dela dem med Portal-appar på den här datorn, med en behörighetsfråga för varje app.
+- Para ihop andra enheter på ditt hemmanätverk och använd den här datorns modeller från en bärbar dator.
+- Sidan Enheter: pausa en enhet, dagliga gränser, tysta timmar, vilka modeller varje enhet får använda, spelläge.
+- Två modeller samtidigt för en betrodd enhet.
+- Aviseringar, kraschrapporter (på som standard, kan stängas av) och dina data stannar på dina egna enheter.
+
+- Bild- och videoskapande, MP4-utdata, sammanfogning av klipp och videouppskalning, på Intel- och AMD-datorer (x64).
+- Röster: tal till text, talade svar och en ny röst som skapas från en kort inspelning, bara när personen har gått med på det.
+  Röster kräver en Intel- eller AMD-dator (x64).
+- Reläets åtkomstnyckel (avsnitt 13), nu när relätjänsten är uppdaterad.
+
+**Inte på Arm-datorer ännu:** bild- och videoskapande, videoverktyg och röster. Chatt och delning av modeller fungerar som på vilken dator som helst.
+Ljud i MP4-videor använder den ljudkodare som följer med Windows. Om din dator saknar den, lägg till Windows Media Feature Pack under Inställningar > System > Valfria funktioner.
+
 ## Innehåll
 
 1. Snabbstart
@@ -508,7 +525,6 @@ Om du fortfarande kör fast, använd **Om > Kopiera version**, skriv till mindth
 Det här är planerat och finns inte i appen ännu.
 
 - **Modellkategorier på sidan Modeller:** grupperade efter uppgift (chatt och skrivande, kodning, resonemang, syn, inbäddningar, tal), med filter och sök.
-- **Bild- och videogenerering** på den här datorn, inklusive en "regissör" som kedjar scener till en video. Videomodeller visas som "Kommer snart" tills motorn finns.
 - **Att välja vilken modell som svarar**, och modeller som ber varandra om hjälp, i AI Portal.
 - **macOS-version.**
 

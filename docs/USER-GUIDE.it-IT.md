@@ -4,6 +4,23 @@ Portal AI Host esegue un modello di IA sul tuo PC e lo condivide con le tue app 
 
 I punti in cui andrebbe un'immagine sono indicati con `[screenshot: ...]`.
 
+## Cosa include la versione dello Store
+
+- Scarica ed esegui modelli di chat e di testo sul tuo PC, con un budget di memoria e una collocazione (scheda grafica, memoria o processore).
+- Condividili con le app Portal di questo PC, con una richiesta di autorizzazione per ogni app.
+- Associa altri dispositivi della tua rete domestica e usa i modelli di questo PC da un portatile.
+- Pagina Dispositivi: mettere in pausa un dispositivo, limiti giornalieri, ore di silenzio, quali modelli può usare ciascuno, modalità gioco.
+- Due modelli contemporaneamente per un dispositivo attendibile.
+- Notifiche, segnalazioni di arresti anomali (attive per impostazione predefinita, disattivabili) e i tuoi dati restano sui tuoi dispositivi.
+
+- Creazione di immagini e video, uscita MP4, unione di clip e potenziamento video, su PC Intel e AMD (x64).
+- Voci: da voce a testo, risposte parlate e una nuova voce creata da una breve registrazione, solo se la persona ha dato il consenso.
+  Le voci richiedono un PC Intel o AMD (x64).
+- La chiave di accesso del relay (sezione 13), ora che il servizio relay è aggiornato.
+
+**Non ancora sui PC Arm:** creazione di immagini e video, strumenti video e voci. La chat e la condivisione dei modelli funzionano come su qualsiasi PC.
+L’audio dei video MP4 usa il codificatore audio incluso in Windows; se il tuo PC non ce l’ha, aggiungi il Windows Media Feature Pack in Impostazioni > Sistema > Funzionalità facoltative.
+
 ## Indice
 
 1. Avvio rapido
@@ -508,7 +525,6 @@ Se continui ad avere problemi, usa **Informazioni > Copia versione**, scrivi a m
 Sono previsti e non ancora presenti nell'app.
 
 - **Categorie di modelli nella pagina Modelli:** raggruppati per attività (chat e scrittura, programmazione, ragionamento, visione, embeddings, voce), con filtri e ricerca.
-- **Generazione di immagini e video** su questo PC, incluso un «regista» che concatena le inquadrature in un video. I modelli video compariranno come «Prossimamente» finché il motore non esisterà.
 - **Scelta del modello che risponde**, e modelli che si chiedono aiuto a vicenda, in AI Portal.
 - **Versione per macOS.**
 

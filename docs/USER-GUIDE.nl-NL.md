@@ -4,6 +4,23 @@ Portal AI Host draait een AI-model op je pc en deelt het met je Portal-apps. Je 
 
 Plekken waar een afbeelding hoort, zijn gemarkeerd met `[screenshot: ...]`.
 
+## Wat de Store-versie bevat
+
+- Download chat- en tekstmodellen en voer ze uit op je pc, met een geheugenbudget en plaatsing (videokaart, geheugen of processor).
+- Deel ze met Portal-apps op deze pc, met een toestemmingsvraag voor elke app.
+- Koppel andere apparaten op je thuisnetwerk en gebruik de modellen van deze pc vanaf een laptop.
+- Pagina Apparaten: een apparaat pauzeren, daglimieten, stille uren, welke modellen elk apparaat mag gebruiken, gamemodus.
+- Twee modellen tegelijk voor een vertrouwd apparaat.
+- Meldingen, crashrapporten (standaard aan, uit te zetten) en je gegevens blijven op je eigen apparaten.
+
+- Beeld- en videocreatie, MP4-uitvoer, clips samenvoegen en video-opschaling, op Intel- en AMD-pc’s (x64).
+- Stemmen: spraak naar tekst, gesproken antwoorden en een nieuwe stem gemaakt van een korte opname, alleen als de spreker daarmee heeft ingestemd.
+  Stemmen hebben een Intel- of AMD-pc (x64) nodig.
+- De relaytoegangssleutel (sectie 13), nu de relayservice is bijgewerkt.
+
+**Nog niet op Arm-pc’s:** beeld- en videocreatie, videotools en stemmen. Chat en het delen van modellen werken zoals op elke pc.
+Geluid in MP4-video’s gebruikt de audio-encoder die bij Windows zit; heeft je pc die niet, voeg dan het Windows Media Feature Pack toe via Instellingen > Systeem > Optionele functies.
+
 ## Inhoud
 
 1. Snelstart
@@ -508,7 +525,6 @@ Als je nog steeds vastzit, gebruik dan **Info > Versie kopiëren**, schrijf naar
 Dit is gepland en nog niet in de app.
 
 - **Modelcategorieën op de pagina Modellen:** gegroepeerd op taak (chat en schrijven, programmeren, redeneren, beeld, embeddings, spraak), met filters en zoeken.
-- **Afbeeldings- en videogeneratie** op deze pc, inclusief een "regisseur" die shots aaneenrijgt tot een video. Videomodellen verschijnen als "Binnenkort" totdat de engine bestaat.
 - **Kiezen welk model antwoordt**, en modellen die elkaar om hulp vragen, in AI Portal.
 - **macOS-versie.**
 

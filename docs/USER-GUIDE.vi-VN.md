@@ -5,6 +5,23 @@ luôn ở trên chính các thiết bị của bạn. Hướng dẫn này giải
 
 Những chỗ cần có hình ảnh được đánh dấu `[screenshot: ...]` (ảnh chụp màn hình: ...).
 
+## Phiên bản Store có gì
+
+- Tải và chạy mô hình trò chuyện và văn bản trên PC của bạn, với ngân sách bộ nhớ và nơi chạy (card đồ họa, bộ nhớ hoặc bộ xử lý).
+- Chia sẻ chúng với các ứng dụng Portal trên PC này, có hỏi quyền cho từng ứng dụng.
+- Ghép nối thiết bị khác trong mạng gia đình và dùng mô hình của PC này từ laptop.
+- Trang Thiết bị: tạm dừng thiết bị, giới hạn hằng ngày, giờ yên tĩnh, mỗi thiết bị được dùng mô hình nào, chế độ chơi game.
+- Hai mô hình cùng lúc cho một thiết bị tin cậy.
+- Thông báo, báo cáo sự cố (bật theo mặc định, có thể tắt) và dữ liệu của bạn nằm trên chính thiết bị của bạn.
+
+- Tạo ảnh và video, xuất MP4, ghép clip và nâng cấp độ phân giải video, trên PC Intel và AMD (x64).
+- Giọng nói: chuyển giọng nói thành văn bản, câu trả lời bằng giọng nói và giọng mới tạo từ một đoạn ghi âm ngắn, chỉ khi người nói đã đồng ý.
+  Giọng nói cần PC Intel hoặc AMD (x64).
+- Khóa truy cập relay (mục 13), nay dịch vụ relay đã được cập nhật.
+
+**Chưa có trên PC Arm:** tạo ảnh và video, công cụ video và giọng nói. Trò chuyện và chia sẻ mô hình hoạt động như trên mọi PC.
+Âm thanh trong video MP4 dùng bộ mã hóa âm thanh đi kèm Windows; nếu PC của bạn không có, hãy thêm Windows Media Feature Pack tại Cài đặt > Hệ thống > Tính năng tùy chọn.
+
 ## Mục lục
 
 1. Bắt đầu nhanh
@@ -586,7 +603,6 @@ Nếu vẫn chưa giải quyết được, hãy dùng **Giới thiệu > Sao ch�
 Đây là các tính năng đã được lên kế hoạch và chưa có trong ứng dụng hiện tại.
 
 - **Danh mục mô hình trên trang Mô hình:** nhóm theo tác vụ (trò chuyện và viết, lập trình, suy luận, thị giác, embedding, giọng nói) với bộ lọc và tìm kiếm.
-- **Tạo hình ảnh và video** trên máy tính này, gồm một "đạo diễn" ghép các cảnh thành video. Các mô hình video sẽ hiển thị là "Sắp ra mắt" cho đến khi động cơ có sẵn.
 - **Chọn mô hình nào trả lời**, và các mô hình nhờ nhau giúp đỡ, trong AI Portal.
 - **Phiên bản macOS.**
 

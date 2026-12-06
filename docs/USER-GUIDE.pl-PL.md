@@ -6,6 +6,23 @@ i co zrobić, gdy coś pójdzie nie tak.
 
 Miejsca, w których powinien znaleźć się obraz, są oznaczone jako `[screenshot: ...]` (zrzut ekranu: ...).
 
+## Co zawiera wersja ze Sklepu
+
+- Pobieraj i uruchamiaj modele czatu i tekstu na swoim komputerze, z budżetem pamięci i miejscem działania (karta graficzna, pamięć lub procesor).
+- Udostępniaj je aplikacjom Portal na tym komputerze, z prośbą o zgodę dla każdej aplikacji.
+- Sparuj inne urządzenia w sieci domowej i korzystaj z modeli tego komputera z laptopa.
+- Strona Urządzenia: wstrzymanie urządzenia, limity dzienne, godziny ciszy, z jakich modeli może korzystać każde urządzenie, tryb gry.
+- Dwa modele naraz dla zaufanego urządzenia.
+- Powiadomienia, raporty o awariach (domyślnie włączone, można je wyłączyć), a Twoje dane pozostają na Twoich własnych urządzeniach.
+
+- Tworzenie obrazów i wideo, wyjście MP4, łączenie klipów i zwiększanie rozdzielczości wideo, na komputerach z procesorami Intel i AMD (x64).
+- Głosy: mowa na tekst, odpowiedzi mówione i nowy głos utworzony z krótkiego nagrania, tylko za zgodą osoby mówiącej.
+  Głosy wymagają komputera z procesorem Intel lub AMD (x64).
+- Klucz dostępu do przekaźnika (sekcja 13), teraz gdy usługa przekaźnika jest zaktualizowana.
+
+**Jeszcze nie na komputerach z Arm:** tworzenie obrazów i wideo, narzędzia wideo i głosy. Czat i udostępnianie modeli działają tak jak na każdym komputerze.
+Dźwięk w filmach MP4 korzysta z kodera audio dołączonego do systemu Windows; jeśli Twój komputer go nie ma, dodaj Windows Media Feature Pack w Ustawienia > System > Funkcje opcjonalne.
+
 ## Spis treści
 
 1. Szybki start
@@ -644,7 +661,6 @@ To są plany i nie ma ich jeszcze w aplikacji.
 
 - **Kategorie modeli na stronie Modele:** pogrupowane według zadań (czat i pisanie, kodowanie, rozumowanie, wizja, osadzenia,
   mowa) z filtrami i wyszukiwaniem.
-- **Generowanie obrazów i wideo** na tym komputerze, w tym „reżyser”, który łączy ujęcia w wideo. Modele wideo będą pojawiać się
   jako „Wkrótce”, dopóki silnik nie będzie gotowy.
 - **Wybór modelu, który odpowiada, i modele, które proszą się nawzajem o pomoc, w AI Portal.**
 - **Wersja na macOS.**
