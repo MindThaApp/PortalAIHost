@@ -1,6 +1,6 @@
 # Settings redesign
 
-Status: proposal, 2026-12-06. Step 1 (six topic pages, drill-in, links) is built. Scope: `src/PortalAIHost.App/Pages/SettingsPage.xaml` (597 lines), its code-behind
+Status: proposal, 2026-12-06. Steps 1 (topic pages, drill-in, links) and 2 (cards, Fine-tune, Restore defaults) are built. Scope: `src/PortalAIHost.App/Pages/SettingsPage.xaml` (597 lines), its code-behind
 (187 lines) and `ViewModels/SettingsViewModel*.cs` (6 partial files, 1,941 lines). It follows the Portal design guide
 (sections 2, 3, 4.2, 4.3, 5 and the section 8 checklist).
 

@@ -4,78 +4,100 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <StackPanel Spacing="16">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsGeneralHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetGeneral" Command="{x:Bind ViewModel.ResetGeneralCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="16">
-                    <ToggleSwitch
-                        x:Uid="SettingsStartWithWindows"
-                        IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}"
-                        IsEnabled="{x:Bind ViewModel.StartupChangeable, Mode=OneWay}" />
-                    <TextBlock Text="{x:Bind ViewModel.StartupNote, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+    <StackPanel Spacing="12">
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7E8;" />
+                        <TextBlock x:Uid="SettingsGeneralHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                    </Grid>
+                </ctl:SettingRow>
+                <ToggleSwitch
+                    x:Uid="SettingsStartWithWindows"
+                    IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}"
+                    IsEnabled="{x:Bind ViewModel.StartupChangeable, Mode=OneWay}" />
+                <TextBlock Text="{x:Bind ViewModel.StartupNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <Border Style="{StaticResource SettingsDivider}" />
+                <ctl:TipRow HelpKey="SettingsIdleHelp" SubjectKey="SettingsIdle">
                     <ComboBox
                         x:Uid="SettingsIdle"
                         ItemsSource="{x:Bind ViewModel.IdleChoices}"
                         SelectedIndex="{x:Bind ViewModel.IdleIndex, Mode=TwoWay}"
                         IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}"
-                        MinWidth="260" />
-                    <TextBlock x:Uid="SettingsIdleHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                </StackPanel>
-            </Border>
+                        MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                </ctl:TipRow>
+            </StackPanel>
+        </Border>
 
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsNotificationsHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetNotifications" Command="{x:Bind ViewModel.ResetNotificationsCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="16">
-                    <TextBlock x:Uid="SettingsNotificationsHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <ToggleSwitch x:Uid="SettingsNotifyDownloads" IsOn="{x:Bind ViewModel.NotifyDownloads, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
-                    <ToggleSwitch x:Uid="SettingsNotifyApprovals" IsOn="{x:Bind ViewModel.NotifyApprovals, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
-                    <ToggleSwitch x:Uid="SettingsNotifyProblems" IsOn="{x:Bind ViewModel.NotifyProblems, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
-                    <ToggleSwitch x:Uid="SettingsNotifyDevices" IsOn="{x:Bind ViewModel.NotifyDevices, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
-                </StackPanel>
-            </Border>
+        <Border x:Name="NotificationsCard" Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8BD;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Uid="SettingsNotificationsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsNotificationsHelp" SubjectKey="SettingsNotificationsHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <ToggleSwitch x:Uid="SettingsNotifyDownloads" IsOn="{x:Bind ViewModel.NotifyDownloads, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                <ToggleSwitch x:Uid="SettingsNotifyApprovals" IsOn="{x:Bind ViewModel.NotifyApprovals, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                <ToggleSwitch x:Uid="SettingsNotifyProblems" IsOn="{x:Bind ViewModel.NotifyProblems, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                <ToggleSwitch x:Uid="SettingsNotifyDevices" IsOn="{x:Bind ViewModel.NotifyDevices, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+            </StackPanel>
+        </Border>
 
-            <TextBlock x:Uid="SettingsHomePcHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="16">
-                    <TextBlock x:Uid="SettingsHomePcHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <ComboBox x:Uid="SettingsHomeMode" ItemsSource="{x:Bind ViewModel.ModeChoices}" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}"
-                              IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" MinWidth="240" />
-                    <StackPanel Spacing="2" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
-                        <TextBlock Text="{x:Bind ViewModel.HomePcName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.HomeRouteText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.HomeLastSeenText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                    </StackPanel>
-                    <ComboBox x:Uid="SettingsHomeFallback" ItemsSource="{x:Bind ViewModel.FallbackChoices}" SelectedIndex="{x:Bind ViewModel.FallbackIndex, Mode=TwoWay}"
-                              IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="240" />
-                    <ComboBox x:Uid="SettingsHomeRelayMode" ItemsSource="{x:Bind ViewModel.RelayModeChoices}" SelectedIndex="{x:Bind ViewModel.RelayModeIndex, Mode=TwoWay}"
-                              IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="240" />
-                    <ToggleSwitch x:Uid="SettingsHomeUseRelay" IsOn="{x:Bind ViewModel.UseRelay, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ShowUseRelay, Mode=OneWay}" />
-                    <InfoBar IsOpen="{x:Bind ViewModel.HasHomeMessage, Mode=OneWay}" Message="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" Severity="Warning" IsClosable="False" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Uid="SettingsHomePair" Command="{x:Bind ViewModel.PairHomePcCommand}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE71B;" FontSize="16" />
-                                <TextBlock x:Uid="SettingsHomePairText" />
-                            </StackPanel>
-                        </Button>
-                        <Button x:Uid="SettingsHomeUnpair" Command="{x:Bind ViewModel.UnpairCommand}" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE74D;" FontSize="16" />
-                                <TextBlock x:Uid="SettingsHomeUnpairText" />
-                            </StackPanel>
-                        </Button>
-                        <ProgressRing IsActive="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" Width="18" Height="18" Visibility="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" />
-                    </StackPanel>
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE80F;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Uid="SettingsHomePcHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsHomePcHelp" SubjectKey="SettingsHomePcHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <ComboBox x:Uid="SettingsHomeMode" ItemsSource="{x:Bind ViewModel.ModeChoices}" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}"
+                          IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <StackPanel Spacing="2" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.HomePcName, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.HomeRouteText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.HomeLastSeenText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                 </StackPanel>
-            </Border>
+                <ComboBox x:Uid="SettingsHomeFallback" ItemsSource="{x:Bind ViewModel.FallbackChoices}" SelectedIndex="{x:Bind ViewModel.FallbackIndex, Mode=TwoWay}"
+                          IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsHomeRelayMode" ItemsSource="{x:Bind ViewModel.RelayModeChoices}" SelectedIndex="{x:Bind ViewModel.RelayModeIndex, Mode=TwoWay}"
+                          IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ToggleSwitch x:Uid="SettingsHomeUseRelay" IsOn="{x:Bind ViewModel.UseRelay, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ShowUseRelay, Mode=OneWay}" />
+                <InfoBar IsOpen="{x:Bind ViewModel.HasHomeMessage, Mode=OneWay}" Message="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" Severity="Warning" IsClosable="False" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Uid="SettingsHomePair" Command="{x:Bind ViewModel.PairHomePcCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE71B;" FontSize="16" />
+                            <TextBlock x:Uid="SettingsHomePairText" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Uid="SettingsHomeUnpair" Command="{x:Bind ViewModel.UnpairCommand}" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                            <TextBlock x:Uid="SettingsHomeUnpairText" />
+                        </StackPanel>
+                    </Button>
+                    <ProgressRing IsActive="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" Width="18" Height="18" Visibility="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="ai" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <TextBlock x:Uid="SettingsRestoreDefaultsText" />
+            </StackPanel>
+        </Button>
     </StackPanel>
 </UserControl>

@@ -44,6 +44,11 @@ public sealed partial class SettingsViewModel
 
     partial void OnHasDevicesChanged(bool value) => OnPropertyChanged(nameof(NoDevices));
 
+    /// <summary>True while the relay status has words to show (the pill is hidden otherwise).</summary>
+    public bool HasRelayStatus => RelayStatusText.Length > 0;
+
+    partial void OnRelayStatusTextChanged(string value) => OnPropertyChanged(nameof(HasRelayStatus));
+
     partial void OnRemoteEnabledChanged(bool value)
     {
         if (_loading) return;

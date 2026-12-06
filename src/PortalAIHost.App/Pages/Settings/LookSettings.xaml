@@ -4,23 +4,35 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <StackPanel Spacing="16">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsAppearanceHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetAppearance" Command="{x:Bind ViewModel.ResetAppearanceCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="16">
-                    <ctl:LanguagePicker />
-                    <ComboBox x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" MinWidth="260" />
-                    <ComboBox x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" MinWidth="260" />
-                    <ComboBox x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" MinWidth="260" />
-                    <ComboBox x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" MinWidth="260" />
-                    <ComboBox x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" MinWidth="260" />
-                    <ComboBox x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" MinWidth="260" />
-                    <TextBlock x:Uid="SettingsAppearanceHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                </StackPanel>
-            </Border>
+    <StackPanel Spacing="12">
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE790;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Uid="SettingsAppearanceHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsAppearanceHelp" SubjectKey="SettingsAppearanceHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <ctl:LanguagePicker />
+                <Border Style="{StaticResource SettingsDivider}" />
+                <ComboBox x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+            </StackPanel>
+        </Border>
+
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="look" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <TextBlock x:Uid="SettingsRestoreDefaultsText" />
+            </StackPanel>
+        </Button>
     </StackPanel>
 </UserControl>

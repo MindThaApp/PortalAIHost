@@ -2,14 +2,19 @@
     x:Class="PortalAIHost.App.Pages.Settings.ToolsSettings"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:PortalAIHost.App.ViewModels">
+    xmlns:vm="using:PortalAIHost.App.ViewModels"
+    xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="16">
-        <TextBlock x:Uid="SettingsToolsHeader" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
         <InfoBar x:Name="ToolsResultBar" IsOpen="{x:Bind Tools.HasMessage, Mode=OneWay}" Message="{x:Bind Tools.Message, Mode=OneWay}" IsClosable="False" />
-        <Border Style="{StaticResource CardBorder}">
-            <StackPanel Spacing="8">
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="12">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE943;" />
+                    <TextBlock x:Uid="SettingsToolsHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                </Grid>
                 <ToggleSwitch x:Name="AccessSwitch" x:Uid="SettingsToolsEnable" IsOn="{x:Bind Tools.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind Tools.Available, Mode=OneWay}" />
-                <TextBlock x:Uid="SettingsToolsEnableHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Uid="SettingsToolsEnableHelp" Style="{StaticResource SettingsCardDescription}" />
                 <TextBlock x:Uid="SettingsToolsOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind Tools.IsOff, Mode=OneWay}" />
             </StackPanel>
         </Border>
@@ -28,7 +33,7 @@
             </Button>
         </Grid>
 
-        <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind Tools.ShowEmpty, Mode=OneWay}">
+        <Border Style="{StaticResource SettingsCard}" Visibility="{x:Bind Tools.ShowEmpty, Mode=OneWay}">
             <TextBlock x:Uid="SettingsToolsEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </Border>
 
@@ -40,7 +45,7 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ToolTokenRow">
-                    <Border Style="{StaticResource CardBorder}" Opacity="{x:Bind RowOpacity}">
+                    <Border Style="{StaticResource SettingsCard}" Opacity="{x:Bind RowOpacity}">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
