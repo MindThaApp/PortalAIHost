@@ -41,6 +41,15 @@ public sealed class ExternalBackendHubOptions
 
     public TimeProvider Time { get; init; } = TimeProvider.System;
 
+    /// <summary>
+    /// The ports a probe tries for a profile; null uses the profile's own ports. Tests point the probe at fake servers
+    /// so they never reach a real app on this PC.
+    /// </summary>
+    public Func<BackendProfile, IReadOnlyList<int>>? ProbePortsFor { get; init; }
+
+    /// <summary>Told the address and port of every connection the guard opens (after its checks). For tests and diagnostics.</summary>
+    public Action<System.Net.IPAddress, int>? OnConnect { get; init; }
+
     /// <summary>Log sink: fixed words and backend ids only, never an address, model text, prompt or key.</summary>
     public Action<string>? Log { get; init; }
 }
@@ -61,7 +70,7 @@ public sealed class ExternalBackendHub : IDisposable
     {
         _store = store ?? throw new ArgumentNullException(nameof(store));
         _o = options ?? new ExternalBackendHubOptions();
-        Http = new HttpClient(LoopbackGuard.CreateHandler(_o.Resolver, _o.ConnectTimeout), disposeHandler: true)
+        Http = new HttpClient(LoopbackGuard.CreateHandler(_o.Resolver, _o.ConnectTimeout, _o.OnConnect), disposeHandler: true)
         {
             Timeout = Timeout.InfiniteTimeSpan,
             MaxResponseContentBufferSize = 64 * 1024 * 1024,
@@ -288,7 +297,7 @@ public sealed class ExternalBackendHub : IDisposable
     public async Task<BackendProbeListing> ProbeAsync(CancellationToken ct)
     {
         var saved = _store.Snapshot().Backends.Select(b => b.Address).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var targets = BuiltInProfiles.All.SelectMany(p => p.ProbePorts.Select(port => (Profile: p, Address: new BackendAddress(p.ProbeHost, port))))
+        var targets = BuiltInProfiles.All.SelectMany(p => (_o.ProbePortsFor?.Invoke(p) ?? p.ProbePorts).Select(port => (Profile: p, Address: new BackendAddress(p.ProbeHost, port))))
             .ToList();
         var results = await Task.WhenAll(targets.Select(t => ProbeOneAsync(t.Profile, t.Address, saved, ct))).ConfigureAwait(false);
         return new BackendProbeListing { Results = [.. results] };

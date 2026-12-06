@@ -160,7 +160,8 @@ public static class LoopbackGuard
     /// The HTTP handler for backend calls. Each connection resolves the host itself, refuses it unless every address is
     /// loopback, and connects to that checked address with <paramref name="connectTimeout"/>.
     /// </summary>
-    public static SocketsHttpHandler CreateHandler(IHostResolver resolver, TimeSpan connectTimeout)
+    public static SocketsHttpHandler CreateHandler(IHostResolver resolver, TimeSpan connectTimeout,
+        Action<IPAddress, int>? onConnect = null)
     {
         ArgumentNullException.ThrowIfNull(resolver);
         return new SocketsHttpHandler
@@ -188,6 +189,7 @@ public static class LoopbackGuard
                     var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
                     try
                     {
+                        onConnect?.Invoke(address, context.DnsEndPoint.Port);
                         await socket.ConnectAsync(new IPEndPoint(address, context.DnsEndPoint.Port), timeout.Token).ConfigureAwait(false);
                         return new NetworkStream(socket, ownsSocket: true);
                     }
