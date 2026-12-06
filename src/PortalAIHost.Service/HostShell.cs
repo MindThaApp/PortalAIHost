@@ -455,7 +455,7 @@ public sealed class HostShell : IAsyncDisposable
             RevokeDevice = id => _registry.RevokeDevice(id),
             ModelHost = new ShellModelHost(this),
             // Under a test data root the listener never leaves this PC (a listener on the network raises a firewall prompt).
-            BindAddress = _o.RemoteTest?.BindAddress ?? (_o.Paths.TestMode ? System.Net.IPAddress.Loopback : null),
+            BindAddress = _o.RemoteTest?.BindAddress ?? (_o.Paths.TestMode || _o.RemoteTest is not null ? System.Net.IPAddress.Loopback : null),
             AllowSource = _o.RemoteTest?.AllowSource,
             PortOverride = _o.RemoteTest?.Port ?? (_o.Paths.TestMode ? 0 : null),
             Addresses = _o.RemoteTest?.Addresses,
