@@ -72,6 +72,19 @@
                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                     </Grid>
                 </Button>
+                <Button x:Name="WorksWithButton" x:Uid="SettingsPageWorksWith" Tag="works-with" Click="OnOpenTopic" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,12" MinHeight="56">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE71B;" FontSize="20" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                        <TextBlock x:Name="WorksWithTitle" x:Uid="SettingsPageWorksWithTitle" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                        <FontIcon Glyph="&#xE76C;" FontSize="12" Grid.Column="2" VerticalAlignment="Center" MirroredWhenRightToLeft="True"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+                    </Grid>
+                </Button>
                 <Button x:Name="DevicesButton" x:Uid="SettingsPageDevices" Tag="devices" Click="OnOpenTopic" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,12" MinHeight="56">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
