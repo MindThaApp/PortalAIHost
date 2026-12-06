@@ -12,16 +12,16 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE772;" />
-                        <TextBlock x:Uid="SettingsRemoteHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        <TextBlock x:Name="Anchor_remote" x:Uid="SettingsRemoteHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                     </Grid>
                 </ctl:SettingRow>
                 <ctl:TipRow HelpKey="SettingsRemoteHelp" SubjectKey="SettingsRemoteEnabled">
-                    <ToggleSwitch x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                    <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
                 </ctl:TipRow>
                 <InfoBar IsOpen="{x:Bind ViewModel.HasRemoteProblem, Mode=OneWay}" Message="{x:Bind ViewModel.RemoteProblem, Mode=OneWay}" Severity="Warning" IsClosable="False" />
                 <TextBlock Text="{x:Bind ViewModel.RemoteAddressText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                 <InfoBar x:Name="RemoteResultBar" IsOpen="{x:Bind ViewModel.HasRemoteMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
-                <Button x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
+                <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE710;" FontSize="16" />
@@ -62,7 +62,7 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7F8;" />
-                        <TextBlock x:Uid="SettingsDevicesHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        <TextBlock x:Name="Anchor_list" x:Uid="SettingsDevicesHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                     </Grid>
                 </ctl:SettingRow>
                 <StackPanel x:Name="NoDevicesState" Spacing="8" HorizontalAlignment="Center" Padding="0,12" Visibility="{x:Bind ViewModel.NoDevices, Mode=OneWay}">
@@ -121,10 +121,10 @@
             </Expander.Header>
             <StackPanel Spacing="16">
                 <ctl:TipRow HelpKey="SettingsRemoteRelayHelp" SubjectKey="SettingsRemoteRelay">
-                    <ToggleSwitch x:Uid="SettingsRemoteRelay" IsOn="{x:Bind ViewModel.RemoteRelay, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
+                    <ToggleSwitch x:Name="Anchor_relay" x:Uid="SettingsRemoteRelay" IsOn="{x:Bind ViewModel.RemoteRelay, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
                 </ctl:TipRow>
                 <ctl:TipRow HelpKey="SettingsRelayAdmissionHelp" SubjectKey="SettingsRelayAdmission">
-                    <ToggleSwitch x:Uid="SettingsRelayAdmission" IsOn="{x:Bind ViewModel.RelayAdmission, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteRelay, Mode=OneWay}" />
+                    <ToggleSwitch x:Name="Anchor_relaykey" x:Uid="SettingsRelayAdmission" IsOn="{x:Bind ViewModel.RelayAdmission, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteRelay, Mode=OneWay}" />
                 </ctl:TipRow>
                 <Button x:Uid="SettingsRotateRelayKey" Command="{x:Bind ViewModel.RotateRelayKeyCommand}" IsEnabled="{x:Bind ViewModel.RelayAdmission, Mode=OneWay}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -137,7 +137,7 @@
                 </Border>
                 <Border Style="{StaticResource SettingsDivider}" />
                 <ctl:TipRow HelpKey="SettingsAllowReplaceHelp" SubjectKey="SettingsAllowReplace">
-                    <ToggleSwitch x:Uid="SettingsAllowReplace" IsOn="{x:Bind ViewModel.AllowReplaceModels, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
+                    <ToggleSwitch x:Name="Anchor_allowreplace" x:Uid="SettingsAllowReplace" IsOn="{x:Bind ViewModel.AllowReplaceModels, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
                 </ctl:TipRow>
             </StackPanel>
         </Expander>

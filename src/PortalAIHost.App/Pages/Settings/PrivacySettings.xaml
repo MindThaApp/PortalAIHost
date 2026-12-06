@@ -11,11 +11,11 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE72E;" />
-                        <TextBlock x:Uid="SettingsPrivacyHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        <TextBlock x:Name="Anchor_privacy" x:Uid="SettingsPrivacyHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                     </Grid>
                 </ctl:SettingRow>
                 <ctl:TipRow HelpKey="SettingsCrashReportsHelp" SubjectKey="SettingsCrashReports">
-                    <ToggleSwitch x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
+                    <ToggleSwitch x:Name="Anchor_crash" x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
                 </ctl:TipRow>
                 <HyperlinkButton x:Name="CrashWhatsSent" x:Uid="CrashWhatsSent" Padding="0,4" />
             </StackPanel>

@@ -11,18 +11,18 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7E8;" />
-                        <TextBlock x:Uid="SettingsGeneralHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        <TextBlock x:Name="Anchor_general" x:Uid="SettingsGeneralHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                     </Grid>
                 </ctl:SettingRow>
                 <ToggleSwitch
-                    x:Uid="SettingsStartWithWindows"
+                    x:Name="Anchor_startup" x:Uid="SettingsStartWithWindows"
                     IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}"
                     IsEnabled="{x:Bind ViewModel.StartupChangeable, Mode=OneWay}" />
                 <TextBlock Text="{x:Bind ViewModel.StartupNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                 <Border Style="{StaticResource SettingsDivider}" />
                 <ctl:TipRow HelpKey="SettingsIdleHelp" SubjectKey="SettingsIdle">
                     <ComboBox
-                        x:Uid="SettingsIdle"
+                        x:Name="Anchor_idle" x:Uid="SettingsIdle"
                         ItemsSource="{x:Bind ViewModel.IdleChoices}"
                         SelectedIndex="{x:Bind ViewModel.IdleIndex, Mode=TwoWay}"
                         IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}"
@@ -38,7 +38,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8BD;" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                            <TextBlock x:Uid="SettingsNotificationsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_notifications" x:Uid="SettingsNotificationsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsNotificationsHelp" SubjectKey="SettingsNotificationsHeader" />
                         </StackPanel>
                     </Grid>
@@ -57,7 +57,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE80F;" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                            <TextBlock x:Uid="SettingsHomePcHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_homepc" x:Uid="SettingsHomePcHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsHomePcHelp" SubjectKey="SettingsHomePcHeader" />
                         </StackPanel>
                     </Grid>

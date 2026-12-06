@@ -19,9 +19,7 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
 
     public WorksWithViewModel WorksWith { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 
     private void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -59,7 +57,7 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() =>
         {
             if (sender is Control { IsLoaded: true, IsEnabled: true } c && c.Focus(FocusState.Programmatic)) return;
-            if (!AddManualButton.Focus(FocusState.Programmatic)) AccessSwitch.Focus(FocusState.Programmatic);
+            if (!AddManualButton.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
         });
     }
 

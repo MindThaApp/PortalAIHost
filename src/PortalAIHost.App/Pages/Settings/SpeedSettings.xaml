@@ -9,11 +9,11 @@
         <Border Style="{StaticResource SettingsCard}">
             <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
-                    <ctl:SettingRow x:Name="PerformanceHeader">
+                    <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE9D9;" />
-                            <TextBlock x:Uid="SettingsPerformanceHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                            <TextBlock x:Name="Anchor_performance" x:Uid="SettingsPerformanceHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                         </Grid>
                     </ctl:SettingRow>
                     <InfoBar
@@ -22,7 +22,7 @@
                         Message="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
                         IsClosable="False" />
                     <ComboBox
-                        x:Uid="SettingsPreset"
+                        x:Name="Anchor_preset" x:Uid="SettingsPreset"
                         ItemsSource="{x:Bind ViewModel.PresetChoices}"
                         SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
                         MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
@@ -44,7 +44,7 @@
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE708;" />
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                                <TextBlock x:Uid="SettingsEaseOffHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Anchor_easeoff" x:Uid="SettingsEaseOffHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                                 <ctl:InfoTip HelpKey="SettingsEaseOffHelp" SubjectKey="SettingsEaseOffHeader" />
                             </StackPanel>
                         </Grid>
@@ -60,12 +60,12 @@
         <Border Style="{StaticResource SettingsCard}">
             <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
-                    <ctl:SettingRow x:Name="HardwareHeader">
+                    <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7F4;" />
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                                <TextBlock x:Uid="SettingsHardwareHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Anchor_hardware" x:Uid="SettingsHardwareHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                                 <ctl:InfoTip HelpKey="SettingsHardwareHelp" SubjectKey="SettingsHardwareHeader" />
                             </StackPanel>
                         </Grid>
@@ -116,7 +116,7 @@
                         IsClosable="False" />
 
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="SettingsDetectedCardsHeader" Style="{StaticResource SettingsGroupLabel}" />
+                        <TextBlock x:Name="Anchor_cards" x:Uid="SettingsDetectedCardsHeader" Style="{StaticResource SettingsGroupLabel}" />
                         <TextBlock x:Uid="SettingsHardwareNoGpu" Style="{StaticResource SettingsCardDescription}" Visibility="{x:Bind ViewModel.NoDetectedGpus, Mode=OneWay}" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.DetectedGpus}" Visibility="{x:Bind ViewModel.HasDetectedGpus, Mode=OneWay}">
                             <ItemsControl.ItemTemplate>
@@ -132,7 +132,7 @@
 
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasEngineFlavours, Mode=OneWay}">
                         <Border Style="{StaticResource SettingsDivider}" />
-                        <TextBlock x:Uid="SettingsEngineDownloadsHeader" Style="{StaticResource SettingsGroupLabel}" />
+                        <TextBlock x:Name="Anchor_flavours" x:Uid="SettingsEngineDownloadsHeader" Style="{StaticResource SettingsGroupLabel}" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.EngineFlavours}">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate x:DataType="vm:EngineFlavourRow">
@@ -189,7 +189,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE896;" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                            <TextBlock x:Uid="SettingsEnginesHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_engines" x:Uid="SettingsEnginesHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsEnginesHelp" SubjectKey="SettingsEnginesHeader" />
                         </StackPanel>
                     </Grid>
@@ -245,7 +245,7 @@
                     <ctl:TipRow HelpKey="SettingsMemoryHelp" SubjectKey="SettingsMemory">
                         <StackPanel Spacing="4">
                             <Slider
-                                x:Uid="SettingsMemory"
+                                x:Name="Anchor_memory" x:Uid="SettingsMemory"
                                 Minimum="{x:Bind ViewModel.MemoryMinGb, Mode=OneWay}"
                                 Maximum="{x:Bind ViewModel.MemoryMaxGb, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.MemoryGb, Mode=TwoWay}"
@@ -258,7 +258,7 @@
                     <ctl:TipRow HelpKey="SettingsKeepFreeHelp" SubjectKey="SettingsKeepFree">
                         <StackPanel Spacing="4">
                             <Slider
-                                x:Uid="SettingsKeepFree"
+                                x:Name="Anchor_keepfree" x:Uid="SettingsKeepFree"
                                 Minimum="{x:Bind ViewModel.KeepFreeMinGb, Mode=OneWay}"
                                 Maximum="{x:Bind ViewModel.KeepFreeMaxGb, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.KeepFreeGb, Mode=TwoWay}"
@@ -271,7 +271,7 @@
 
                     <StackPanel Spacing="4">
                         <ComboBox
-                            x:Uid="SettingsRunOn"
+                            x:Name="Anchor_runon" x:Uid="SettingsRunOn"
                             ItemsSource="{x:Bind ViewModel.RunOnChoices}"
                             SelectedIndex="{x:Bind ViewModel.RunOnIndex, Mode=TwoWay}"
                             IsEnabled="{x:Bind ViewModel.RunOnEnabled, Mode=OneWay}"
@@ -282,7 +282,7 @@
 
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.GpuMemoryVisible, Mode=OneWay}">
                         <Slider
-                            x:Uid="SettingsGpuMemory"
+                            x:Name="Anchor_gpumemory" x:Uid="SettingsGpuMemory"
                             Minimum="{x:Bind ViewModel.GpuMemoryMinGb, Mode=OneWay}"
                             Maximum="{x:Bind ViewModel.GpuMemoryMaxGb, Mode=OneWay}"
                             Value="{x:Bind ViewModel.GpuMemoryGb, Mode=TwoWay}"
@@ -293,7 +293,7 @@
                     <ctl:TipRow HelpKey="SettingsCoresHelp" SubjectKey="SettingsCores">
                         <StackPanel Spacing="4">
                             <Slider
-                                x:Uid="SettingsCores"
+                                x:Name="Anchor_cores" x:Uid="SettingsCores"
                                 Minimum="{x:Bind ViewModel.CoresMin, Mode=OneWay}"
                                 Maximum="{x:Bind ViewModel.CoresMax, Mode=OneWay}"
                                 Value="{x:Bind ViewModel.CoresValue, Mode=TwoWay}"
@@ -304,7 +304,7 @@
 
                     <StackPanel Spacing="4">
                         <ComboBox
-                            x:Uid="SettingsPriority"
+                            x:Name="Anchor_priority" x:Uid="SettingsPriority"
                             ItemsSource="{x:Bind ViewModel.PriorityChoices}"
                             SelectedIndex="{x:Bind ViewModel.PriorityIndex, Mode=TwoWay}"
                             MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
@@ -314,7 +314,7 @@
                     <ctl:TipRow HelpKey="SettingsCeilingHelp" SubjectKey="SettingsCeiling">
                         <StackPanel Spacing="4">
                             <Slider
-                                x:Uid="SettingsCeiling"
+                                x:Name="Anchor_ceiling" x:Uid="SettingsCeiling"
                                 Minimum="20" Maximum="100"
                                 Value="{x:Bind ViewModel.CeilingValue, Mode=TwoWay}"
                                 StepFrequency="5" SmallChange="5" LargeChange="10" />
@@ -326,7 +326,7 @@
 
                     <StackPanel Spacing="6">
                         <ctl:TipRow HelpKey="SettingsBatchHelp" SubjectKey="SettingsBatchHeader">
-                            <TextBlock x:Uid="SettingsBatchHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_batch" x:Uid="SettingsBatchHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
                         </ctl:TipRow>
                         <CheckBox x:Uid="SettingsBatchPauseBattery" IsChecked="{x:Bind ViewModel.BatchPauseOnBattery, Mode=TwoWay}" />
                         <CheckBox x:Uid="SettingsBatchPauseGpu" IsChecked="{x:Bind ViewModel.BatchPauseWhenGpuBusy, Mode=TwoWay}" />
@@ -350,12 +350,12 @@
                     <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                         <StackPanel Spacing="16">
                             <ComboBox
-                                x:Uid="SettingsChatBackend"
+                                x:Name="Anchor_chatbackend" x:Uid="SettingsChatBackend"
                                 ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
                                 SelectedIndex="{x:Bind ViewModel.ChatBackendIndex, Mode=TwoWay}"
                                 MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                             <ComboBox
-                                x:Uid="SettingsGenerationBackend"
+                                x:Name="Anchor_generationbackend" x:Uid="SettingsGenerationBackend"
                                 ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
                                 SelectedIndex="{x:Bind ViewModel.GenerationBackendIndex, Mode=TwoWay}"
                                 MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />

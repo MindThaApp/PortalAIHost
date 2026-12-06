@@ -12,13 +12,13 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8B7;" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                            <TextBlock x:Uid="SettingsModelsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_storage" x:Uid="SettingsModelsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsFolderHelp" SubjectKey="SettingsFolder" />
                         </StackPanel>
                     </Grid>
                 </ctl:SettingRow>
                 <TextBox
-                    x:Name="FolderBox"
+                    x:Name="Anchor_folder"
                     x:Uid="SettingsFolder"
                     Text="{x:Bind ViewModel.ModelsFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     PlaceholderText="{x:Bind ViewModel.FolderPlaceholder, Mode=OneWay}"
@@ -49,12 +49,12 @@
         <Border Style="{StaticResource SettingsCard}">
             <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
-                    <ctl:SettingRow x:Name="MediaHeader">
+                    <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE714;" />
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                                <TextBlock x:Uid="SettingsMediaHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Anchor_media" x:Uid="SettingsMediaHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                                 <ctl:InfoTip HelpKey="SettingsMediaHelp" SubjectKey="SettingsMediaHeader" />
                             </StackPanel>
                         </Grid>
@@ -85,7 +85,7 @@
             <StackPanel Spacing="16">
                 <StackPanel Spacing="12" Visibility="{x:Bind AppModels.Available, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="4">
-                        <TextBlock x:Uid="SettingsAppModelsHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="Anchor_appmodels" x:Uid="SettingsAppModelsHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
                         <ctl:InfoTip HelpKey="SettingsAppModelsHelp" SubjectKey="SettingsAppModelsHeader" />
                     </StackPanel>
                     <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False" />

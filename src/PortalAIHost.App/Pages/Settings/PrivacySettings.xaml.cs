@@ -16,7 +16,5 @@ public sealed partial class PrivacySettings : UserControl, ISettingsTopic
 
     public SettingsViewModel ViewModel { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 }

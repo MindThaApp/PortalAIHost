@@ -12,19 +12,19 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE790;" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                            <TextBlock x:Uid="SettingsAppearanceHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="Anchor_appearance" x:Uid="SettingsAppearanceHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsAppearanceHelp" SubjectKey="SettingsAppearanceHeader" />
                         </StackPanel>
                     </Grid>
                 </ctl:SettingRow>
                 <ctl:LanguagePicker />
                 <Border Style="{StaticResource SettingsDivider}" />
-                <ComboBox x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_theme" x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_material" x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_corners" x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_density" x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_textsize" x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_motion" x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
             </StackPanel>
         </Border>
 
