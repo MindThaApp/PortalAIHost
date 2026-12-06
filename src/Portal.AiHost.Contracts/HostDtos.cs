@@ -92,6 +92,18 @@ public sealed class HostStatus
 
     /// <summary>Image and video jobs: what can run here and how many jobs are queued or running. Null on older hosts.</summary>
     public GenerationAvailability? Generation { get; set; }
+
+    /// <summary>
+    /// Where chat requests are served from right now: <see cref="ServesFromValues"/>. Additive. A host without this
+    /// field is an older host: read a missing value as <c>unknown</c>, never as <c>this_pc</c>.
+    /// </summary>
+    public string? ServesFrom { get; set; }
+
+    /// <summary><c>lan</c> or <c>relay</c>. Only while <c>serves_from</c> is <c>paired_pc</c> and the route is known; omitted otherwise.</summary>
+    public string? Route { get; set; }
+
+    /// <summary>The label the user gave the paired PC. Only while <c>serves_from</c> is <c>paired_pc</c>; never an address, id or token.</summary>
+    public string? PairedPcName { get; set; }
 }
 
 /// <summary>The paired PC as <c>/host/status</c> shows it in client mode.</summary>
@@ -186,6 +198,31 @@ public sealed class HostCapabilities
 
     /// <summary>GPUs, the flavour each engine runs on and which flavours are installed. Null on older hosts.</summary>
     public HardwareCapabilities? Hardware { get; set; }
+
+    /// <summary>
+    /// Where chat requests are served from right now: <see cref="ServesFromValues"/>. Additive. A host without this
+    /// field is an older host: read a missing value as <c>unknown</c>, never as <c>this_pc</c>.
+    /// </summary>
+    public string? ServesFrom { get; set; }
+
+    /// <summary><c>lan</c> or <c>relay</c>. Only while <c>serves_from</c> is <c>paired_pc</c> and the route is known; omitted otherwise.</summary>
+    public string? Route { get; set; }
+
+    /// <summary>The label the user gave the paired PC. Only while <c>serves_from</c> is <c>paired_pc</c>; never an address, id or token.</summary>
+    public string? PairedPcName { get; set; }
+}
+
+/// <summary>The values of <c>serves_from</c> in <c>/host/status</c> and <c>/host/capabilities</c>.</summary>
+public static class ServesFromValues
+{
+    /// <summary>This PC's own model answers (server mode, or client mode after falling back to the local model).</summary>
+    public const string ThisPc = "this_pc";
+
+    /// <summary>The paired PC answers (client mode while its route serves).</summary>
+    public const string PairedPc = "paired_pc";
+
+    /// <summary>The host cannot tell yet (client mode before the link state is known).</summary>
+    public const string Unknown = "unknown";
 }
 
 public sealed class ChatCapabilities

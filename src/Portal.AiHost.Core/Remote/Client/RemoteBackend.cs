@@ -562,6 +562,25 @@ public sealed class RemoteBackend(RemoteHostLink link, RemoteBackendOptions? opt
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes($"{remoteRevision}|client|{state}"));
         var revision = BitConverter.ToInt64(hash, 0) & long.MaxValue;
         node["capabilities_revision"] = revision;
+
+        // The answer is the PC's, but where chats are served from is this host's view: the PC (new or old) cannot say it.
+        var serves = ServesFromInfo.FromLink(link);
+        node["serves_from"] = serves.Value;
+        node.Remove("route");
+        node.Remove("paired_pc_name");
+        if (serves.Value == ServesFromValues.PairedPc)
+        {
+            if (serves.Route is not null)
+            {
+                node["route"] = serves.Route;
+            }
+
+            if (serves.PairedPcName is not null)
+            {
+                node["paired_pc_name"] = serves.PairedPcName;
+            }
+        }
+
         context.ResponseHeaders[HeaderNames.CapabilitiesRevision] = revision.ToString(CultureInfo.InvariantCulture);
         await context.StartRawAsync(200, "application/json; charset=utf-8", context.ResponseHeaders).ConfigureAwait(false);
         await context.WriteRawAsync(Encoding.UTF8.GetBytes(node.ToJsonString())).ConfigureAwait(false);

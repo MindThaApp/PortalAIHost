@@ -89,6 +89,27 @@ public class RoundTripTests
     }
 
     [Fact]
+    public void ServesFromIsSnakeCaseAndOmittedWhenNull()
+    {
+        var withFields = JsonSerializer.Serialize(
+            new HostStatus { ServesFrom = ServesFromValues.PairedPc, Route = "relay", PairedPcName = "Desk PC" }, Ctx.HostStatus);
+        Assert.Contains("\"serves_from\":\"paired_pc\"", withFields);
+        Assert.Contains("\"route\":\"relay\"", withFields);
+        Assert.Contains("\"paired_pc_name\":\"Desk PC\"", withFields);
+
+        var caps = JsonSerializer.Serialize(
+            new HostCapabilities { ServesFrom = ServesFromValues.ThisPc }, Ctx.HostCapabilities);
+        Assert.Contains("\"serves_from\":\"this_pc\"", caps);
+        Assert.DoesNotContain("route", caps);
+        Assert.DoesNotContain("paired_pc_name", caps);
+
+        // An older host sends nothing: the field stays null (clients read that as unknown, never this_pc).
+        var old = JsonSerializer.Deserialize("""{ "state": "idle" }""", Ctx.HostStatus);
+        Assert.Null(old!.ServesFrom);
+        Assert.DoesNotContain("serves_from", JsonSerializer.Serialize(old, Ctx.HostStatus));
+    }
+
+    [Fact]
     public void HostCapabilities() => RoundTrip("""
         {
           "api_version": "1", "capabilities_revision": 7,
