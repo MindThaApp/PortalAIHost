@@ -210,6 +210,12 @@ public sealed class HostCapabilities
 
     /// <summary>The label the user gave the paired PC. Only while <c>serves_from</c> is <c>paired_pc</c>; never an address, id or token.</summary>
     public string? PairedPcName { get; set; }
+
+    /// <summary>
+    /// Optional behaviours of this host (<see cref="HostFeatureNames"/>), always this host's own list (in client mode too).
+    /// Null on older hosts: read as an empty list.
+    /// </summary>
+    public List<string>? HostFeatures { get; set; }
 }
 
 /// <summary>The values of <c>serves_from</c> in <c>/host/status</c> and <c>/host/capabilities</c>.</summary>
