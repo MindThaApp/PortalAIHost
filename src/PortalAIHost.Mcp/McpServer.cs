@@ -117,9 +117,13 @@ internal sealed class McpServer(Tools tools, TextWriter? log = null)
                 return Error(null, InvalidRequest, "A request must be a JSON object.");
             }
 
-            JsonElement? id = root.TryGetProperty("id", out var idElement) && idElement.ValueKind is JsonValueKind.String or JsonValueKind.Number
-                ? idElement.Clone()
-                : null;
+            var hasId = root.TryGetProperty("id", out var idElement);
+            if (hasId && idElement.ValueKind is not (JsonValueKind.String or JsonValueKind.Number))
+            {
+                return Error(null, InvalidRequest, "id must be a string or a number.");
+            }
+
+            JsonElement? id = hasId ? idElement.Clone() : null;
             if (!root.TryGetProperty("method", out var methodElement) || methodElement.ValueKind != JsonValueKind.String)
             {
                 return id is null ? null : Error(id, InvalidRequest, "A request needs a method.");

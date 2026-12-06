@@ -257,4 +257,22 @@ public sealed class McpServerTests
             Directory.Delete(root, true);
         }
     }
+
+    [Fact]
+    public async Task AnIdThatIsNotAStringOrNumberIsAnInvalidRequestNotANotification()
+    {
+        await using var rig = Rig.Start();
+        var replies = await rig.RunAsync(
+            """{ "jsonrpc": "2.0", "id": {}, "method": "ping" }""",
+            """{ "jsonrpc": "2.0", "id": [1], "method": "ping" }""",
+            """{ "jsonrpc": "2.0", "id": true, "method": "ping" }""",
+            """{ "jsonrpc": "2.0", "id": null, "method": "ping" }""",
+            """{ "jsonrpc": "2.0", "method": "ping" }""");
+        Assert.Equal(4, replies.Count);
+        Assert.All(replies, r =>
+        {
+            Assert.Equal(-32600, r.GetProperty("error").GetProperty("code").GetInt32());
+            Assert.Equal(JsonValueKind.Null, r.GetProperty("id").ValueKind);
+        });
+    }
 }

@@ -201,9 +201,15 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
             throw AppFailed();
         }
 
+        var guard = new ToolGuard(options);
         foreach (var choice in answer.Choices)
         {
-            CheckToolCalls(choice.Message.ToolCalls);
+            if (choice?.Message is null)
+            {
+                throw AppFailed();
+            }
+
+            guard.Check(choice.Message.ToolCalls, positional: true);
         }
 
         answer.Id = responseId;
@@ -273,7 +279,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
                 await using var stream = await response.Content.ReadAsStreamAsync(deadline.Token).ConfigureAwait(false);
                 var reader = new SseEventReader(stream, options.MaxEventBytes, options.MaxStreamBytes);
                 long pieces = 0;
-                var toolGuard = new ToolStreamGuard(options);
+                var toolGuard = new ToolGuard(options);
                 while (await reader.ReadEventAsync(deadline.Token).ConfigureAwait(false) is { } data)
                 {
                     if (data.Trim() == "[DONE]")
@@ -288,7 +294,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
 
                     foreach (var choice in chunk.Choices)
                     {
-                        toolGuard.Check(choice.Delta.ToolCalls);
+                        toolGuard.Check(choice.Delta.ToolCalls, positional: false);
                     }
 
                     await context.WriteSseDataAsync(chunk, AiHostJsonContext.Default.ChatCompletionChunk).ConfigureAwait(false);
@@ -311,61 +317,62 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         }
     }
 
-    /// <summary>A reply may not carry more tool calls, or longer arguments, than the caps. Refused as a whole, never trimmed.</summary>
-    private void CheckToolCalls(List<ToolCall>? calls)
+    /// <summary>
+    /// Holds a reply's tool calls to the caps: call count, a call's index, and the UTF-8 size of its id, type, name and
+    /// arguments (summed over a streamed call's fragments). Over a cap the reply is refused whole, never trimmed.
+    /// </summary>
+    private sealed class ToolGuard(ExternalBackendOptions options)
     {
-        if (calls is null)
-        {
-            return;
-        }
+        private const int MaxTextBytes = 256;
+        private readonly Dictionary<int, int[]> _sizes = new();
 
-        if (calls.Count > options.MaxToolCalls)
+        public void Check(List<ToolCall>? calls, bool positional)
         {
-            throw AppFailed();
-        }
-
-        foreach (var call in calls)
-        {
-            if (call is null || (call.Function?.Arguments?.Length ?? 0) > options.MaxToolArgumentBytes)
-            {
-                throw AppFailed();
-            }
-        }
-    }
-
-    /// <summary>Counts the tool calls and argument text of a stream, per call index, against the same caps.</summary>
-    private sealed class ToolStreamGuard(ExternalBackendOptions options)
-    {
-        private readonly Dictionary<int, int> _argumentLength = new();
-
-        public void Check(List<ToolCall>? fragments)
-        {
-            if (fragments is null)
+            if (calls is null)
             {
                 return;
             }
 
-            foreach (var fragment in fragments)
+            if (calls.Count > options.MaxToolCalls)
             {
-                if (fragment is null)
-                {
-                    throw AppFailed();
-                }
-
-                var index = fragment.Index ?? 0;
-                _argumentLength.TryGetValue(index, out var length);
-                length += fragment.Function?.Arguments?.Length ?? 0;
-                if (length > options.MaxToolArgumentBytes)
-                {
-                    throw AppFailed();
-                }
-
-                _argumentLength[index] = length;
-                if (_argumentLength.Count > options.MaxToolCalls)
-                {
-                    throw AppFailed();
-                }
+                throw AppFailed();
             }
+
+            for (var i = 0; i < calls.Count; i++)
+            {
+                var call = calls[i] ?? throw AppFailed();
+                var index = call.Index ?? (positional ? i : 0);
+                if (index < 0 || index >= options.MaxToolCalls)
+                {
+                    throw AppFailed();
+                }
+
+                if (!_sizes.TryGetValue(index, out var sizes))
+                {
+                    _sizes[index] = sizes = new int[4];
+                }
+
+                Add(sizes, 0, call.Id, MaxTextBytes);
+                Add(sizes, 1, call.Type, MaxTextBytes);
+                Add(sizes, 2, call.Function?.Name, MaxTextBytes);
+                Add(sizes, 3, call.Function?.Arguments, options.MaxToolArgumentBytes);
+            }
+        }
+
+        private static void Add(int[] sizes, int slot, string? text, int max)
+        {
+            if (text is null)
+            {
+                return;
+            }
+
+            var total = (long)sizes[slot] + System.Text.Encoding.UTF8.GetByteCount(text);
+            if (total > max)
+            {
+                throw AppFailed();
+            }
+
+            sizes[slot] = (int)total;
         }
     }
 
@@ -403,6 +410,11 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         if (chunk is null || (chunk.Choices.Count == 0 && chunk.Usage is null))
         {
             return null;
+        }
+
+        if (chunk.Choices.Any(c => c?.Delta is null))
+        {
+            throw AppFailed();
         }
 
         chunk.Id = responseId;

@@ -489,4 +489,114 @@ public sealed class ExternalBackendApiTests
         Assert.Equal(HttpStatusCode.BadRequest, status);
         Assert.Equal(ErrorCodes.FeatureNotSupported, Code(body));
     }
+
+    private static string Frag(string toolCall) =>
+        $$"""{ "id": "x", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [ { "index": 0, "delta": { "tool_calls": [ {{toolCall}} ] }, "finish_reason": null } ] }""";
+
+    [Theory]
+    [InlineData(2147483647)]
+    [InlineData(-1)]
+    [InlineData(64)]
+    public async Task AStreamedToolCallIndexOutsideTheCapIsRefused(int index)
+    {
+        await using var rig = await ToolRigAsync(s => s.ChatEvents = [Frag($$"""{ "index": {{index}}, "function": { "arguments": "{}" } }""")]);
+        var (_, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool + """, "stream": true""");
+        r.Dispose();
+        Assert.Contains("\"error\"", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ToolCallIdTypeAndNameAreCappedInUtf8BytesInBothShapes()
+    {
+        var wide = new string('\u00e9', 200); // 200 characters, 400 bytes
+        foreach (var field in new[] { "id", "type", "name" })
+        {
+            var call = field switch
+            {
+                "id" => $$"""{ "id": "{{wide}}", "type": "function", "function": { "name": "f", "arguments": "{}" } }""",
+                "type" => $$"""{ "id": "a", "type": "{{wide}}", "function": { "name": "f", "arguments": "{}" } }""",
+                _ => $$"""{ "id": "a", "type": "function", "function": { "name": "{{wide}}", "arguments": "{}" } }""",
+            };
+            await using var rig = await ToolRigAsync(s => s.ChatJson = ToolReply("[" + call + "]"));
+            var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+            r.Dispose();
+            Assert.Equal(HttpStatusCode.InternalServerError, status);
+            Assert.Equal(ErrorCodes.EngineError, Code(body));
+        }
+
+        // Fragments of one call add up: two names of 150 bytes each pass one at a time but not together.
+        var half = new string('n', 150);
+        await using var streamRig = await ToolRigAsync(s => s.ChatEvents =
+            [Frag($$"""{ "index": 0, "function": { "name": "{{half}}" } }"""), Frag($$"""{ "index": 0, "function": { "name": "{{half}}" } }""")]);
+        var (_, streamBody, sr) = await streamRig.ChatAsync(streamRig.Model("llama3.2:3b"), OneTool + """, "stream": true""");
+        sr.Dispose();
+        Assert.Contains("\"error\"", streamBody, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ToolCallArgumentsAreMeasuredInUtf8Bytes()
+    {
+        var args = new string('\u00e9', 33000); // 33,000 characters, 66,000 bytes
+        await using var rig = await ToolRigAsync(s => s.ChatJson = ToolReply(ToolCallsJson(1, args)));
+        var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.InternalServerError, status);
+        Assert.Equal(ErrorCodes.EngineError, Code(body));
+    }
+
+    [Fact]
+    public async Task NullChoicesMessagesAndDeltasAreAnAppErrorNotACrash()
+    {
+        foreach (var reply in new[]
+        {
+            """{ "id": "x", "choices": [ null ] }""",
+            """{ "id": "x", "choices": [ { "index": 0, "message": null, "finish_reason": "stop" } ] }""",
+        })
+        {
+            await using var rig = await ToolRigAsync(s => s.ChatJson = reply);
+            var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+            r.Dispose();
+            Assert.Equal(HttpStatusCode.InternalServerError, status);
+            Assert.Equal(ErrorCodes.EngineError, Code(body));
+        }
+
+        foreach (var chunk in new[]
+        {
+            """{ "id": "x", "choices": [ null ] }""",
+            """{ "id": "x", "choices": [ { "index": 0, "delta": null } ] }""",
+        })
+        {
+            await using var rig = await ToolRigAsync(s => s.ChatEvents = [chunk]);
+            var (_, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool + """, "stream": true""");
+            r.Dispose();
+            Assert.Contains("\"error\"", body, StringComparison.Ordinal);
+            Assert.DoesNotContain("NullReference", body, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public async Task ToolDefinitionsNeedTheFunctionTypeAndAPlainName()
+    {
+        await using var rig = await ToolRigAsync();
+        foreach (var tool in new[]
+        {
+            """{ "type": "retrieval", "function": { "name": "f" } }""",
+            """{ "type": "function", "function": { "name": "" } }""",
+            """{ "type": "function", "function": { "name": "bad name!" } }""",
+            $$"""{ "type": "function", "function": { "name": "{{new string('a', 65)}}" } }""",
+        })
+        {
+            var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), $", \"tools\": [ {tool} ]");
+            r.Dispose();
+            Assert.Equal(HttpStatusCode.BadRequest, status);
+            Assert.Equal(ErrorCodes.InvalidRequest, Code(body));
+        }
+
+        // A definition of 20,000 characters that is 40,000 bytes is over the 32 KB cap.
+        var wide = new string('\u00e9', 20000);
+        var (status2, _, r2) = await rig.ChatAsync(rig.Model("llama3.2:3b"),
+            $$""", "tools": [ { "type": "function", "function": { "name": "f", "description": "{{wide}}" } } ]""");
+        r2.Dispose();
+        Assert.Equal(HttpStatusCode.BadRequest, status2);
+    }
 }

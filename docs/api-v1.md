@@ -1459,6 +1459,9 @@ Everything a chat screen needs is in v1:
     `role: "tool"` messages. A request may carry at most 64 tools of at most 32 KB each (`400 invalid_request`), and a
     reply from another app with more than 64 tool calls, or more than 64 KB of arguments in one call, is refused as an
     `engine_error`.
+  - Tool definitions need `type: "function"` and a function `name` of 1 to 64 characters (letters, digits, `_`, `-`, `.`).
+    Ids, types and names in a reply are capped at 256 bytes each, arguments at 64 KB, all counted in UTF-8 bytes.
+  - If a stream ends with an error, discard any partial tool calls received so far; they are incomplete.
 - **Structured output:** use `response_format` with `json_schema`.
 
 ## 8. Client checklist

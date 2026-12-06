@@ -73,8 +73,22 @@ internal sealed class HostLocator(HttpClient http, string? urlOverride, string? 
                 return false;
             }
 
-            var text = await response.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
-            return text.Length < 4096 && AiHostJson.Deserialize(text, AiHostJsonContext.Default.PingResponse) is { } ping &&
+            await using var body = await response.Content.ReadAsStreamAsync(cts.Token).ConfigureAwait(false);
+            var buffer = new byte[4097];
+            var length = 0;
+            int read;
+            while (length < buffer.Length && (read = await body.ReadAsync(buffer.AsMemory(length), cts.Token).ConfigureAwait(false)) > 0)
+            {
+                length += read;
+            }
+
+            if (length > 4096)
+            {
+                return false;
+            }
+
+            var text = System.Text.Encoding.UTF8.GetString(buffer, 0, length);
+            return AiHostJson.Deserialize(text, AiHostJsonContext.Default.PingResponse) is { } ping &&
                 ping.Service == ApiInfo.ServiceName;
         }
         catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException && !ct.IsCancellationRequested)
