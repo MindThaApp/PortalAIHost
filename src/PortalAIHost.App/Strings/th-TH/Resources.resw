@@ -1550,4 +1550,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>เกี่ยวกับ Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>หยุดงานวิดีโอชั่วคราวขณะที่ฉันเล่นเกม</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>หยุดงานวิดีโอชั่วคราวขณะที่ฉันเล่นเกม</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ขณะที่เกมหรือโปรแกรมแบบเต็มหน้าจอกำลังทำงาน งานวิดีโอจะรอก่อนเริ่ม และการขยายวิดีโอจะหยุดชั่วคราวระหว่างช่วง งานจะทำต่อเองเมื่อคุณเลิกเล่น</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ขณะที่เกมหรือโปรแกรมแบบเต็มหน้าจอกำลังทำงาน งานวิดีโอจะรอก่อนเริ่ม และการขยายวิดีโอจะหยุดชั่วคราวระหว่างช่วง งานจะทำต่อเองเมื่อคุณเลิกเล่น</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>ปิดไว้เป็นค่าเริ่มต้น เมื่อเกมหรือโปรแกรมเต็มหน้าจออื่นทำงานมาไม่กี่วินาที งานวิดีโอใหม่จะรอ และการขยายวิดีโอที่กำลังทำอยู่จะหยุดชั่วคราวเมื่อช่วงปัจจุบันเสร็จ งานจะทำต่อเองประมาณสิบวินาทีหลังจากคุณเลิกเล่น แชตและรูปภาพไม่ได้รับผลกระทบ และไม่มีอะไรถูกลบ</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>เพลง</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>แสดงว่าพีซีเครื่องนี้สร้างเพลงและแยกเพลงเป็นแทร็กได้หรือไม่ ทั้งสองอย่างต้องใช้โมเดล ซึ่งยังไม่พร้อมใช้งาน</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>การสร้างเพลง</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>การแยกแทร็ก</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>ยังไม่ได้ติดตั้งโมเดล</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>พร้อม</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลด</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>ปิดอยู่</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>ยังไม่ได้ติดตั้งโมเดล การสร้างเพลงจะปรากฏที่นี่เมื่อมีโมเดลพร้อมใช้งาน</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>รหัสสถานะ: {0}</value></data>
 </root>

@@ -1550,4 +1550,22 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host hakkında</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Oynarken video işlerini duraklat</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Oynarken video işlerini duraklat</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir oyun veya tam ekran program çalışırken video işleri başlamaz ve video büyütmeleri bölümler arasında duraklar. Siz bitirince kendiliğinden devam ederler.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir oyun veya tam ekran program çalışırken video işleri başlamaz ve video büyütmeleri bölümler arasında duraklar. Siz bitirince kendiliğinden devam ederler.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Bir oyun veya başka bir tam ekran program birkaç saniyedir çalışıyorsa yeni video işleri bekler, süren bir video büyütme ise mevcut bölümü bitince duraklar. Siz bitirdikten yaklaşık on saniye sonra kendiliğinden devam ederler. Sohbet ve resimler etkilenmez, hiçbir şey silinmez.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Müzik</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Bu bilgisayarın müzik oluşturup şarkıları kanallara ayırıp ayıramayacağını gösterir. İkisi de henüz mevcut olmayan bir model gerektirir.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Müzik oluşturma</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Kanal ayırma</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Model yüklü değil</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Hazır</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>İndiriliyor</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Model yüklü değil. Bir model kullanılabilir olduğunda müzik oluşturma burada görünecek.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Durum kodu: {0}</value></data>
 </root>

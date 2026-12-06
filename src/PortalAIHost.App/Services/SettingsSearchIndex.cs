@@ -50,6 +50,7 @@ public static class SettingsSearchIndex
         new("SettingsPerformanceHeader", SettingsSections.Speed, "performance"),
         new("SettingsPreset", SettingsSections.Speed, "preset"),
         new("SettingsEaseOffHeader", SettingsSections.Speed, "easeoff", "SettingsEaseOffHelp"),
+        new("SettingsGamingPause", SettingsSections.Speed, "gamingpause", "SettingsGamingPauseHelp"),
         new("SettingsHardwareHeader", SettingsSections.Speed, "hardware", "SettingsHardwareHelp"),
         new("SettingsDetectedCardsHeader", SettingsSections.Speed, "cards"),
         new("SettingsEngineDownloadsHeader", SettingsSections.Speed, "flavours"),

@@ -1550,4 +1550,22 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Over Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Videotaken pauzeren terwijl ik game</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Videotaken pauzeren terwijl ik game</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zolang een game of een programma op volledig scherm draait, wachten videotaken met starten en pauzeren video-opschalingen tussen de delen. Ze gaan vanzelf verder als u stopt.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zolang een game of een programma op volledig scherm draait, wachten videotaken met starten en pauzeren video-opschalingen tussen de delen. Ze gaan vanzelf verder als u stopt.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Standaard uit. Als een game of ander programma op volledig scherm al een paar seconden draait, wachten nieuwe videotaken en pauzeert een lopende video-opschaling zodra het huidige deel klaar is. Ze gaan ongeveer tien seconden nadat u stopt vanzelf verder. Chat en afbeeldingen worden niet beïnvloed en er wordt niets verwijderd.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Muziek</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Toont of deze pc muziek kan maken en nummers in sporen kan splitsen. Beide hebben een model nodig, dat nog niet beschikbaar is.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Muziek maken</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Sporen scheiden</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Geen model geïnstalleerd</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Gereed</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Downloaden</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Uitgeschakeld</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niet beschikbaar</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Geen model geïnstalleerd. Muziek maken verschijnt hier zodra er een model beschikbaar is.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Statuscode: {0}</value></data>
 </root>

@@ -1553,4 +1553,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host से फिर पूछें</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host से फिर पूछें</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host के बारे में</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>खेलते समय वीडियो कार्य रोकें</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>खेलते समय वीडियो कार्य रोकें</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जब तक कोई गेम या फ़ुल-स्क्रीन प्रोग्राम चल रहा है, वीडियो कार्य शुरू होने का इंतज़ार करते हैं और वीडियो अपस्केल हिस्सों के बीच रुक जाते हैं। आपके रुकने पर वे अपने आप आगे बढ़ते हैं।</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>जब तक कोई गेम या फ़ुल-स्क्रीन प्रोग्राम चल रहा है, वीडियो कार्य शुरू होने का इंतज़ार करते हैं और वीडियो अपस्केल हिस्सों के बीच रुक जाते हैं। आपके रुकने पर वे अपने आप आगे बढ़ते हैं।</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद है। जब कोई गेम या अन्य फ़ुल-स्क्रीन प्रोग्राम कुछ सेकंड से चल रहा हो, तो नए वीडियो कार्य इंतज़ार करते हैं और चल रहा वीडियो अपस्केल अपना मौजूदा हिस्सा पूरा होते ही रुक जाता है। आपके रुकने के लगभग दस सेकंड बाद वे अपने आप आगे बढ़ते हैं। चैट और चित्र प्रभावित नहीं होते, और कुछ भी हटाया नहीं जाता।</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>संगीत</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>दिखाता है कि यह पीसी संगीत बना सकता है और गानों को ट्रैक में बाँट सकता है या नहीं। दोनों के लिए एक मॉडल चाहिए, जो अभी उपलब्ध नहीं है।</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>संगीत निर्माण</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>ट्रैक अलग करना</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>कोई मॉडल इंस्टॉल नहीं है</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>तैयार</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>डाउनलोड हो रहा है</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>बंद</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>उपलब्ध नहीं</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>कोई मॉडल इंस्टॉल नहीं है। मॉडल उपलब्ध होने पर संगीत निर्माण यहाँ दिखाई देगा।</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>स्थिति कोड: {0}</value></data>
 </root>

@@ -1550,4 +1550,22 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chiedi di nuovo a Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chiedi di nuovo a Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Informazioni su Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Metti in pausa i lavori video mentre gioco</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Attivo</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Metti in pausa i lavori video mentre gioco</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Finché è in esecuzione un gioco o un programma a schermo intero, i lavori video non partono e gli ingrandimenti video si fermano tra un segmento e l'altro. Riprendono da soli quando smetti.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Finché è in esecuzione un gioco o un programma a schermo intero, i lavori video non partono e gli ingrandimenti video si fermano tra un segmento e l'altro. Riprendono da soli quando smetti.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Disattivato per impostazione predefinita. Quando un gioco o un altro programma a schermo intero è in esecuzione da qualche secondo, i nuovi lavori video attendono e un ingrandimento video in corso si ferma al termine del segmento attuale. Riprendono da soli circa dieci secondi dopo che hai smesso. Chat e immagini non sono interessate e non viene eliminato nulla.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Musica</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Mostra se questo PC può creare musica e separare i brani in tracce. Entrambe le funzioni richiedono un modello, non ancora disponibile.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Creazione di musica</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Separazione delle tracce</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Nessun modello installato</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Pronto</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Download in corso</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Non disponibile</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Nessun modello installato. La creazione di musica comparirà qui quando sarà disponibile un modello.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Codice di stato: {0}</value></data>
 </root>

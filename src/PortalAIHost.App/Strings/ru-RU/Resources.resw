@@ -1550,4 +1550,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Снова обратиться к Portal AI Host</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Снова обратиться к Portal AI Host</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>О Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Приостанавливать видеозадачи, пока я играю</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Приостанавливать видеозадачи, пока я играю</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Пока работает игра или полноэкранная программа, видеозадачи не запускаются, а увеличение видео приостанавливается между фрагментами. Они продолжаются сами, когда вы закончите.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Пока работает игра или полноэкранная программа, видеозадачи не запускаются, а увеличение видео приостанавливается между фрагментами. Они продолжаются сами, когда вы закончите.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>По умолчанию выключено. Если игра или другая полноэкранная программа работает уже несколько секунд, новые видеозадачи ждут, а идущее увеличение видео приостанавливается после завершения текущего фрагмента. Они продолжаются сами примерно через десять секунд после окончания игры. Чат и изображения это не затрагивает, и ничего не удаляется.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Музыка</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Показывает, может ли этот компьютер создавать музыку и разделять песни на дорожки. Для обоих нужна модель, которая пока недоступна.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Создание музыки</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Разделение дорожек</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Модель не установлена</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Готово</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Загрузка</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Выключено</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Модель не установлена. Создание музыки появится здесь, когда модель станет доступна.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Код состояния: {0}</value></data>
 </root>

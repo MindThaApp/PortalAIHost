@@ -52,6 +52,9 @@
                     <CheckBox x:Uid="SettingsEaseOffFullscreen" IsChecked="{x:Bind ViewModel.EaseOffFullscreen, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffBattery" IsChecked="{x:Bind ViewModel.EaseOffBattery, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffAppBusy" IsChecked="{x:Bind ViewModel.EaseOffAppBusy, Mode=TwoWay}" />
+                    <ctl:TipRow HelpKey="SettingsGamingPauseHelp" SubjectKey="SettingsGamingPause">
+                        <ToggleSwitch x:Name="Anchor_gamingpause" x:Uid="SettingsGamingPause" IsOn="{x:Bind ViewModel.PauseMediaWhileGaming, Mode=TwoWay}" />
+                    </ctl:TipRow>
                 </StackPanel>
             </ContentControl>
         </Border>

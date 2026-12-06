@@ -174,6 +174,27 @@ public class SettingsRestoreTests
     }
 
     [Fact]
+    public async Task The_gaming_pause_is_off_by_default_is_saved_when_turned_on_and_restored_to_off()
+    {
+        var (rig, vm) = await StartAsync();
+        using var _ = rig;
+        Assert.False(vm.PauseMediaWhileGaming);
+        Assert.Empty(vm.ChangedFromDefault(SettingsSections.Speed));
+
+        vm.PauseMediaWhileGaming = true;
+        for (var i = 0; i < 200 && rig.Host.SavedSettings.Count < 1; i++) await Task.Delay(10);
+        await Task.Delay(50);
+        Assert.True(rig.Host.SavedSettings[^1].PauseMediaJobsWhileGaming);
+        Assert.NotEmpty(vm.ChangedFromDefault(SettingsSections.Speed));
+        Assert.Contains(vm.InspectRestore(SettingsSections.Speed), i => i.Property == nameof(vm.PauseMediaWhileGaming) && !i.IsDefault);
+
+        await vm.RestorePageNowAsync(SettingsSections.Speed);
+        Assert.False(vm.PauseMediaWhileGaming);
+        Assert.Empty(vm.ChangedFromDefault(SettingsSections.Speed));
+        Assert.False(rig.Host.SavedSettings[^1].PauseMediaJobsWhileGaming);
+    }
+
+    [Fact]
     public async Task Models_page_restores_the_video_choices_and_never_moves_a_file()
     {
         var (rig, vm) = await StartAsync();

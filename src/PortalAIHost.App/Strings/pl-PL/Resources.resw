@@ -1550,4 +1550,22 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zapytaj Portal AI Host ponownie</value></data>
   <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zapytaj Portal AI Host ponownie</value></data>
   <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Informacje o Portal AI Host</value></data>
+  <data name="SettingsGamingPause.Header" xml:space="preserve"><value>Wstrzymuj zadania wideo, gdy gram</value></data>
+  <data name="SettingsGamingPause.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsGamingPause.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wstrzymuj zadania wideo, gdy gram</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gdy działa gra lub program pełnoekranowy, zadania wideo nie startują, a skalowanie wideo jest wstrzymywane między fragmentami. Wznawiają się same, gdy skończysz.</value></data>
+  <data name="SettingsGamingPause.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gdy działa gra lub program pełnoekranowy, zadania wideo nie startują, a skalowanie wideo jest wstrzymywane między fragmentami. Wznawiają się same, gdy skończysz.</value></data>
+  <data name="SettingsGamingPauseHelp.Text" xml:space="preserve"><value>Domyślnie wyłączone. Gdy gra lub inny program pełnoekranowy działa od kilku sekund, nowe zadania wideo czekają, a trwające skalowanie wideo wstrzymuje się po zakończeniu bieżącego fragmentu. Wznawiają się same około dziesięciu sekund po zakończeniu gry. Czat i obrazy nie są objęte, a nic nie jest usuwane.</value></data>
+  <data name="SettingsMusicHeader.Text" xml:space="preserve"><value>Muzyka</value></data>
+  <data name="SettingsMusicHelp.Text" xml:space="preserve"><value>Pokazuje, czy ten komputer może tworzyć muzykę i dzielić utwory na ścieżki. Obie funkcje wymagają modelu, który nie jest jeszcze dostępny.</value></data>
+  <data name="SettingsMusicCreateLabel.Text" xml:space="preserve"><value>Tworzenie muzyki</value></data>
+  <data name="SettingsMusicStemsLabel.Text" xml:space="preserve"><value>Rozdzielanie ścieżek</value></data>
+  <data name="Vm_Music_NoModel" xml:space="preserve"><value>Brak zainstalowanego modelu</value></data>
+  <data name="Vm_Music_Ready" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="Vm_Music_Downloading" xml:space="preserve"><value>Pobieranie</value></data>
+  <data name="Vm_Music_Off" xml:space="preserve"><value>Wyłączone</value></data>
+  <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niedostępne</value></data>
+  <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Brak zainstalowanego modelu. Tworzenie muzyki pojawi się tutaj, gdy model będzie dostępny.</value></data>
+  <data name="Vm_Music_Code" xml:space="preserve"><value>Kod stanu: {0}</value></data>
 </root>
