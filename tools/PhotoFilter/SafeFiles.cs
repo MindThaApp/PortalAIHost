@@ -17,6 +17,13 @@ internal static class SafeFiles
         new(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 81920,
             FileOptions.SequentialScan | FileOptions.Asynchronous);
 
+    /// <summary>SHA-256 of a file's content as hex. The file is opened for reading only.</summary>
+    public static string Sha256(string path)
+    {
+        using var stream = OpenRead(path);
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
+    }
+
     /// <summary>
     /// Writes <paramref name="bytes"/> as a new file in <paramref name="directory"/> using the name made by
     /// <paramref name="nameFor"/> (called with 1, 2, ... until a free name is found). The data goes to a new temporary
@@ -120,6 +127,158 @@ internal static class SafeFiles
         if (!Path.GetFileName(path).StartsWith(TempPrefix, StringComparison.Ordinal))
         {
             throw new InvalidOperationException("Not a temporary file of this tool.");
+        }
+    }
+
+    /// <summary>
+    /// Removes temporary files that an earlier run of this tool left behind in an output folder (it was killed or crashed).
+    /// Only files named in one of the run manifests (<c>.pf-tmp-manifest-*.txt</c> in the output folder itself) are considered,
+    /// only if they carry the temporary name, lie below the output folder behind no link, and were created more than
+    /// <paramref name="olderThan"/> ago. A manifest with nothing left in it is removed too. Returns the number of temporary files removed.
+    /// </summary>
+    public static int CleanStaleTemps(string outRoot, TimeSpan olderThan)
+    {
+        if (!Directory.Exists(outRoot))
+        {
+            return 0;
+        }
+
+        var removed = 0;
+        var now = DateTime.UtcNow;
+        string[] manifests;
+        try
+        {
+            manifests = Directory.GetFiles(outRoot, ManifestPrefix + "*.txt", SearchOption.TopDirectoryOnly);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return 0;
+        }
+
+        foreach (var manifest in manifests)
+        {
+            var remaining = 0;
+            try
+            {
+                using var stream = OpenRead(manifest);
+                using var reader = new StreamReader(stream);
+                string? line;
+                while ((line = reader.ReadLine()) is not null)
+                {
+                    var rel = line.Trim();
+                    if (rel.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    var full = ResolveTempEntry(outRoot, rel);
+                    if (full is null || !File.Exists(full))
+                    {
+                        continue;
+                    }
+
+                    if (now - File.GetCreationTimeUtc(full) >= olderThan)
+                    {
+                        DeleteOwnTemp(full);
+                        if (!File.Exists(full))
+                        {
+                            removed++;
+                            continue;
+                        }
+                    }
+
+                    remaining++;
+                }
+
+                if (remaining == 0 && now - File.GetLastWriteTimeUtc(manifest) >= olderThan)
+                {
+                    stream.Dispose();
+                    DeleteOwnTemp(manifest);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // an unreadable manifest is left alone
+            }
+        }
+
+        return removed;
+    }
+
+    /// <summary>The full path of a manifest entry if it is a temporary file name below the output folder with no link on the way; else null.</summary>
+    private static string? ResolveTempEntry(string outRoot, string relative)
+    {
+        if (Path.IsPathRooted(relative) || !Path.GetFileName(relative).StartsWith(TempPrefix, StringComparison.Ordinal)
+            || !relative.EndsWith(".tmp", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var root = Path.GetFullPath(outRoot);
+        var full = Path.GetFullPath(Path.Combine(root, relative));
+        if (!full.StartsWith(root.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        var current = root;
+        foreach (var part in Path.GetRelativePath(root, Path.GetDirectoryName(full)!).Split('\\', StringSplitOptions.RemoveEmptyEntries))
+        {
+            current = Path.Combine(current, part);
+            if (part == ".")
+            {
+                continue;
+            }
+
+            if (Directory.Exists(current) && (File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0 && new DirectoryInfo(current).LinkTarget is not null)
+            {
+                return null;
+            }
+        }
+
+        return full;
+    }
+
+    /// <summary>Prefix of the manifest file in which a run lists its temporary files, so a later run can remove the ones a crash left.</summary>
+    public const string ManifestPrefix = TempPrefix + "manifest-";
+}
+
+/// <summary>
+/// Lists the temporary files one copy run creates, in a manifest in the output folder (<c>.pf-tmp-manifest-*.txt</c>), before
+/// each is created. If the run ends normally with nothing outstanding the manifest is removed again.
+/// </summary>
+internal sealed class TempManifest(string outRoot) : IDisposable
+{
+    private readonly HashSet<string> _outstanding = new(StringComparer.OrdinalIgnoreCase);
+    private string? _path;
+    private FileStream? _stream;
+
+    public void Record(string tempPath)
+    {
+        if (_stream is null)
+        {
+            Directory.CreateDirectory(outRoot);
+            _path = Path.Combine(outRoot, SafeFiles.ManifestPrefix + Guid.NewGuid().ToString("N") + ".txt");
+            _stream = new FileStream(_path, FileMode.CreateNew, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+        }
+
+        var relative = Path.GetRelativePath(outRoot, tempPath);
+        var bytes = new UTF8Encoding(false).GetBytes(relative + "\n");
+        _stream.Write(bytes, 0, bytes.Length);
+        _stream.Flush();
+        _outstanding.Add(tempPath);
+    }
+
+    /// <summary>The temporary file was renamed to its final name or removed.</summary>
+    public void Resolved(string tempPath) => _outstanding.Remove(tempPath);
+
+    public void Dispose()
+    {
+        _stream?.Dispose();
+        _stream = null;
+        if (_path is not null && _outstanding.Count == 0)
+        {
+            SafeFiles.DeleteOwnTemp(_path);
         }
     }
 }

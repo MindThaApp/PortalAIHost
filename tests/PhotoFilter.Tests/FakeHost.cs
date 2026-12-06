@@ -62,6 +62,16 @@ internal sealed class FakeHost : IDisposable
 
     public string FaceModelVersion { get; set; } = "1";
 
+    /// <summary>More face models the Host has installed besides <see cref="FaceModelId"/> (listed after it).</summary>
+    public List<(string Id, string Version)> ExtraFaceModels { get; } = [];
+
+    /// <summary>Answer analyse calls with this model version instead of the listed one (a Host that disagrees with itself).</summary>
+    public string? AnswerWithVersion { get; set; }
+
+    public int DeleteCalls => Volatile.Read(ref _deleteCalls);
+
+    private int _deleteCalls;
+
     /// <summary>The Host lists no face model.</summary>
     public bool NoFaceModel { get; set; }
 
@@ -213,13 +223,14 @@ internal sealed class FakeHost : IDisposable
             }
             else if (method == "GET" && path == "/host/vision/models")
             {
-                var models = NoFaceModel
-                    ? []
-                    : new List<VisionModelInfo>
-                    {
-                        new() { Id = "yunet-detect", Version = "1", Task = VisionTasks.FaceDetect, LicenceClass = "commercial_ok", Source = "catalogue" },
-                        new() { Id = FaceModelId, Version = FaceModelVersion, Task = VisionTasks.Face, Dim = 128, LicenceClass = "commercial_ok", Source = "catalogue" },
-                    };
+                var models = new List<VisionModelInfo>();
+                if (!NoFaceModel)
+                {
+                    models.Add(new() { Id = "yunet-detect", Version = "1", Task = VisionTasks.FaceDetect, LicenceClass = "commercial_ok", Source = "catalogue" });
+                    models.Add(new() { Id = FaceModelId, Version = FaceModelVersion, Task = VisionTasks.Face, Dim = 128, LicenceClass = "commercial_ok", Source = "catalogue" });
+                    models.AddRange(ExtraFaceModels.Select(m => new VisionModelInfo { Id = m.Id, Version = m.Version, Task = VisionTasks.Face, Dim = 128, LicenceClass = "commercial_ok", Source = "catalogue" }));
+                }
+
                 await Json(ctx, 200, AiHostJson.Serialize(models, AiHostJsonContext.Default.ListVisionModelInfo));
             }
             else if (method == "GET" && path == "/host/capabilities")
@@ -233,6 +244,7 @@ internal sealed class FakeHost : IDisposable
             }
             else if (method == "DELETE" && path.StartsWith("/host/uploads/", StringComparison.Ordinal))
             {
+                Interlocked.Increment(ref _deleteCalls);
                 _uploads.TryRemove(path["/host/uploads/".Length..], out _);
                 ctx.Response.StatusCode = 204;
                 ctx.Response.Close();
@@ -305,7 +317,9 @@ internal sealed class FakeHost : IDisposable
             return;
         }
 
-        if (request.Model is not null && request.Model != FaceModelId)
+        var modelId = request.Model ?? FaceModelId;
+        var modelVersion = modelId == FaceModelId ? FaceModelVersion : ExtraFaceModels.FirstOrDefault(m => m.Id == modelId).Version;
+        if (modelVersion is null)
         {
             await Error(ctx, ErrorCodes.ModelNotInstalled);
             return;
@@ -371,7 +385,7 @@ internal sealed class FakeHost : IDisposable
 
             var response = new FaceAnalyseResponse
             {
-                Model = new FaceModelRef { Id = FaceModelId, Version = FaceModelVersion, Dim = 128 },
+                Model = new FaceModelRef { Id = modelId, Version = AnswerWithVersion ?? modelVersion, Dim = 128 },
                 Faces = faces,
                 Width = 800,
                 Height = 600,

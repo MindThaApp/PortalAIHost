@@ -132,8 +132,9 @@ internal sealed class FaceCache : IDisposable
         Semaphore? writerLock = null;
         if (forWrite && OperatingSystem.IsWindows())
         {
+            // Named after the real folder, so a junction, a subst drive or a share name for the same cache cannot get a second lock.
             var name = "Local\\PhotoFilterCache-" +
-                Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(full.ToUpperInvariant())));
+                Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(PathGuard.Real(full).ToUpperInvariant())));
             writerLock = new Semaphore(1, 1, name);
             if (!writerLock.WaitOne(0))
             {

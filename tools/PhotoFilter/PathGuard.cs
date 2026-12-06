@@ -10,6 +10,12 @@ internal static partial class PathGuard
     /// <summary>The developer root. Nothing may be created directly in it.</summary>
     public const string DevRoot = @"C:\Dev";
 
+    /// <summary>What this PC is called on the network and which shares it offers. Tests replace it.</summary>
+    public static LocalMachine Machine { get; set; } = LocalMachine.Detect();
+
+    /// <summary>Asks Windows for the final path of an existing folder (null if it cannot). Tests replace it.</summary>
+    public static Func<string, string?> FinalPathResolver { get; set; } = FinalPath;
+
     /// <summary>Full path with no trailing separator (a drive root keeps its backslash). Text only; links are not followed.</summary>
     public static string Normalise(string path)
     {
@@ -20,12 +26,15 @@ internal static partial class PathGuard
 
     /// <summary>
     /// The real location of a folder that may not exist yet: links (junctions, symbolic links), drives made with subst, 8.3
-    /// short names, the <c>\\?\</c> form and <c>\\localhost\C$</c> shares are resolved through the final path of the folder
-    /// or of its nearest existing parent.
+    /// short names, the <c>\\?\</c> form and shares of this PC (<c>\\localhost\C$</c>, <c>\\192.168.1.5\Photos</c>) are resolved
+    /// through the final path of the folder or of its nearest existing parent. If that is not possible for a folder that
+    /// exists, the folder is refused (it cannot be shown to be safe).
     /// </summary>
-    public static string Real(string path)
+    public static string Real(string path) => Real(path, 0);
+
+    private static string Real(string path, int depth)
     {
-        var full = Normalise(path);
+        var full = MapOwnShare(Normalise(path));
         if (!OperatingSystem.IsWindows())
         {
             return full;
@@ -38,20 +47,29 @@ internal static partial class PathGuard
             var parent = Path.GetDirectoryName(existing);
             if (parent is null)
             {
-                return MapLocalShare(full);
+                return full;
             }
 
             rest.Push(Path.GetFileName(existing));
             existing = parent;
         }
 
-        var resolved = FinalPath(existing) is { } final ? StripPrefix(final) : existing;
+        var final = FinalPathResolver(existing)
+            ?? throw new UsageException(
+                $"Photo Filter cannot work out where this folder really is, so it cannot show that it is a safe place: {existing}. Choose another folder.");
+        var resolved = Normalise(StripPrefix(final));
         foreach (var segment in rest)
         {
             resolved = Path.Combine(resolved, segment);
         }
 
-        return Normalise(MapLocalShare(resolved));
+        var mapped = MapOwnShare(resolved);
+        if (depth < 3 && !string.Equals(mapped, resolved, StringComparison.Ordinal))
+        {
+            return Real(mapped, depth + 1); // it was a share of this PC (for example a mapped drive): resolve the folder behind it too
+        }
+
+        return Normalise(mapped);
     }
 
     /// <summary>Removes <c>\\?\</c> and <c>\\.\</c> prefixes (<c>\\?\UNC\server\share</c> becomes <c>\\server\share</c>).</summary>
@@ -65,19 +83,40 @@ internal static partial class PathGuard
         return path.StartsWith(@"\\?\", StringComparison.Ordinal) || path.StartsWith(@"\\.\", StringComparison.Ordinal) ? path[4..] : path;
     }
 
-    /// <summary><c>\\localhost\C$\x</c>, <c>\\127.0.0.1\C$\x</c> and <c>\\THIS-PC\C$\x</c> are <c>C:\x</c>.</summary>
-    public static string MapLocalShare(string path)
+    /// <summary>
+    /// A network path to a share of THIS PC (<c>\\localhost\C$\x</c>, <c>\\127.0.0.1\D$</c>, <c>\\THIS-PC\Photos\x</c>, the PC's own IP address or
+    /// full name) becomes the local path behind the share. A path on another server is returned unchanged. A share of this PC
+    /// that cannot be traced back to a folder is refused, because the folder behind it could be anywhere.
+    /// </summary>
+    public static string MapLocalShare(string path) => MapOwnShare(path);
+
+    private static string MapOwnShare(string path)
     {
-        var m = LocalShare().Match(path);
-        if (!m.Success)
+        var m = Unc().Match(path);
+        if (!m.Success || !Machine.IsThisPc(m.Groups["host"].Value))
         {
             return path;
         }
 
-        var host = m.Groups["host"].Value;
-        var isLocal = host.Equals("localhost", StringComparison.OrdinalIgnoreCase) || host is "127.0.0.1" or "[::1]" or "::1"
-            || host.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase);
-        return isLocal ? m.Groups["drive"].Value.ToUpperInvariant() + @":\" + m.Groups["rest"].Value : path;
+        var share = m.Groups["share"].Value;
+        var rest = m.Groups["rest"].Value;
+        string? local;
+        if (share.Length == 2 && char.IsAsciiLetter(share[0]) && share[1] == '$')
+        {
+            local = char.ToUpperInvariant(share[0]) + @":\";
+        }
+        else
+        {
+            local = Machine.PathOfShare(share);
+        }
+
+        if (string.IsNullOrEmpty(local))
+        {
+            throw new UsageException(
+                $"{path} is a network share on this PC and Photo Filter cannot tell which folder it is. Use the normal path of the folder (for example D:\\Photos) instead of the share name.");
+        }
+
+        return rest.Length == 0 ? local : Path.Combine(local, rest);
     }
 
     /// <summary>True if <paramref name="child"/> is the same folder as <paramref name="parent"/> or below it (text comparison, fast).</summary>
@@ -142,8 +181,8 @@ internal static partial class PathGuard
         return c.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
     }
 
-    [GeneratedRegex(@"^\\\\(?<host>[^\\]+)\\(?<drive>[A-Za-z])\$(?:\\(?<rest>.*))?$")]
-    private static partial Regex LocalShare();
+    [GeneratedRegex(@"^\\\\(?<host>[^\\]+)\\(?<share>[^\\]+)(?:\\(?<rest>.*))?$")]
+    private static partial Regex Unc();
 
     private static string? FinalPath(string folder)
     {

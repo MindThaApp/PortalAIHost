@@ -101,6 +101,7 @@ internal static class ClusterCommand
         if (mode == "copy")
         {
             var log2 = new StringBuilder("cluster_id,source,destination,status,message\r\n");
+            using var copier = new Copier(outFolder);
             foreach (var cluster in big.Take(maxCopyClusters))
             {
                 if (ct.IsCancellationRequested)
@@ -112,7 +113,7 @@ internal static class ClusterCommand
                 var folder = Path.Combine(outFolder, $"cluster-{cluster.Id:D4}");
                 foreach (var rep in cluster.Representatives(RepresentativesPerCluster))
                 {
-                    var result = Copier.CopyUnique(rep.Photo.Path, folder, outFolder,
+                    var result = copier.Copy(rep.Photo.Path, folder,
                         new ScanItem(rep.Photo.Path, rep.Photo.Size, rep.Photo.MtimeTicks));
                     if (result.Status is CopyStatus.Failed or CopyStatus.Skipped)
                     {

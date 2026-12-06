@@ -61,7 +61,10 @@ internal interface IFaceAnalyser
     /// <summary>The face model this analyser uses, as <c>id|version</c>. Cached results of another model are stale.</summary>
     string ModelKey { get; }
 
-    Task<AnalyseOutcome> AnalyseAsync(ScanItem item, CancellationToken cancellationToken);
+    /// <param name="item">The picture.</param>
+    /// <param name="cancellationToken">Cancels what is running now (requests in flight).</param>
+    /// <param name="noNewWork">Once cancelled, no new upload or retry is started, but requests already running may finish.</param>
+    Task<AnalyseOutcome> AnalyseAsync(ScanItem item, CancellationToken cancellationToken, CancellationToken noNewWork = default);
 }
 
 /// <summary>Stops the whole run (token revoked, no face model, host gone). The cache is already consistent.</summary>

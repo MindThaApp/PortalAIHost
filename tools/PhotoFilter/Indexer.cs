@@ -86,6 +86,7 @@ internal static class Indexer
         RunAbortedException? fatal = null;
         var oddFailuresInARow = 0;
         var printLock = new object();
+        var keptOld = new System.Collections.Concurrent.ConcurrentBag<(string Path, string Error)>();
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct); // stops handing out new pictures
         using var hard = new CancellationTokenSource(); // cancels the requests that are running
         using var graceTimer = ct.Register(() => hard.CancelAfter(options.StopGrace));
@@ -117,7 +118,7 @@ internal static class Indexer
                     AnalyseOutcome outcome;
                     try
                     {
-                        outcome = await analyser.AnalyseAsync(item, hard.Token).ConfigureAwait(false);
+                        outcome = await analyser.AnalyseAsync(item, hard.Token, linked.Token).ConfigureAwait(false);
                     }
                     catch (RunAbortedException ex)
                     {
@@ -126,7 +127,7 @@ internal static class Indexer
                         await hard.CancelAsync().ConfigureAwait(false);
                         return;
                     }
-                    catch (OperationCanceledException) when (hard.IsCancellationRequested)
+                    catch (OperationCanceledException) when (hard.IsCancellationRequested || linked.IsCancellationRequested)
                     {
                         return;
                     }
@@ -136,17 +137,26 @@ internal static class Indexer
                         outcome = AnalyseOutcome.Fail("error_" + ex.GetType().Name);
                     }
 
-                    cache.Add(new FileRecord
+                    // A good result of another model stays in the cache when analysing again fails: an error record must not replace it.
+                    if (!outcome.Ok && cache.Get(item.Path) is { Error: null } old && old.Size == item.Size && old.MtimeTicks == item.MtimeTicks)
                     {
-                        Path = item.Path,
-                        Size = item.Size,
-                        MtimeTicks = item.MtimeTicks,
-                        Width = outcome.Width,
-                        Height = outcome.Height,
-                        Error = outcome.Error,
-                        Model = outcome.Model,
-                        Faces = outcome.Faces,
-                    });
+                        keptOld.Add((item.Path, outcome.Error!));
+                    }
+                    else
+                    {
+                        cache.Add(new FileRecord
+                        {
+                            Path = item.Path,
+                            Size = item.Size,
+                            MtimeTicks = item.MtimeTicks,
+                            Width = outcome.Width,
+                            Height = outcome.Height,
+                            Error = outcome.Error,
+                            Model = outcome.Model,
+                            Faces = outcome.Faces,
+                        });
+                    }
+
                     if (!outcome.Ok)
                     {
                         Interlocked.Increment(ref failed);
@@ -198,7 +208,7 @@ internal static class Indexer
             $"Analysed {processed:N0} pictures in {FormatSpan(clock.Elapsed)} ({processed / Math.Max(seconds2, 0.001):0.0}/s): faces in {withFaces:N0}, no face in {noFaces:N0}, failed {failed:N0}."))
             .ConfigureAwait(false);
 
-        var failuresFile = FailuresFileFor(items, cache, log, options.SkippedNames);
+        var failuresFile = FailuresFileFor(items, cache, log, options.SkippedNames, [.. keptOld]);
         await ReportSkippedNamesAsync(options.SkippedNames, log).ConfigureAwait(false);
         if (fatal is not null)
         {
@@ -224,7 +234,8 @@ internal static class Indexer
             : string.Create(CultureInfo.InvariantCulture, $"{span.Minutes}m {span.Seconds:D2}s");
 
     /// <summary>Writes <c>failures.csv</c> into the cache folder when any of these pictures failed. Returns its path.</summary>
-    private static string? FailuresFileFor(IReadOnlyList<ScanItem> items, FaceCache cache, TextWriter log, IReadOnlyList<string> skippedNames)
+    private static string? FailuresFileFor(IReadOnlyList<ScanItem> items, FaceCache cache, TextWriter log, IReadOnlyList<string> skippedNames,
+        IReadOnlyList<(string Path, string Error)> keptOld)
     {
         var rows = new StringBuilder("path,error,final\r\n");
         var count = 0;
@@ -235,6 +246,12 @@ internal static class Indexer
                 count++;
                 rows.Append(Csv.Row(item.Path, error, Failures.IsPermanent(error) ? "yes" : "retried next run")).Append("\r\n");
             }
+        }
+
+        foreach (var (keptPath, keptError) in keptOld)
+        {
+            count++;
+            rows.Append(Csv.Row(keptPath, keptError, "no: the earlier result of the other face model was kept; tried again next run")).Append("\r\n");
         }
 
         foreach (var name in skippedNames)

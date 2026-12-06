@@ -141,7 +141,7 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         return null;
     }
 
-    public async Task<AnalyseOutcome> AnalyseAsync(ScanItem item, CancellationToken ct)
+    public async Task<AnalyseOutcome> AnalyseAsync(ScanItem item, CancellationToken ct, CancellationToken noNewWork = default)
     {
         string? mime;
         try
@@ -162,10 +162,11 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         for (var attempt = 1; attempt <= _options.MaxAttempts; attempt++)
         {
             ct.ThrowIfCancellationRequested();
+            noNewWork.ThrowIfCancellationRequested(); // after Ctrl+C nothing new is uploaded, not even a retry
             string? uploadId = null;
             try
             {
-                uploadId = await UploadAsync(item.Path, mime, ct).ConfigureAwait(false);
+                uploadId = await UploadAsync(item.Path, mime, ct, noNewWork).ConfigureAwait(false);
                 var outcome = await AnalyseUploadAsync(uploadId, ct).ConfigureAwait(false);
                 _networkFailuresInARow = 0;
                 return outcome;
@@ -186,9 +187,12 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
 
                 if (verdict == Verdict.Fatal)
                 {
-                    throw new RunAbortedException(FatalMessage(ex), ex.Code is ErrorCodes.ModelNotInstalled or ErrorCodes.EngineMissing or ErrorCodes.FeatureDisabled
-                        ? ExitCodes.FacesUnavailable
-                        : ExitCodes.HostUnavailable);
+                    throw new RunAbortedException(FatalMessage(ex), ex.Code switch
+                    {
+                        ErrorCodes.ModelNotInstalled or ErrorCodes.EngineMissing or ErrorCodes.FeatureDisabled => ExitCodes.FacesUnavailable,
+                        ModelMismatch => ExitCodes.RunFailed,
+                        _ => ExitCodes.HostUnavailable,
+                    });
                 }
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or TimeoutException && !ct.IsCancellationRequested)
@@ -231,10 +235,12 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         Fatal,
     }
 
+    private const string ModelMismatch = "model_mismatch";
+
     private static Verdict Classify(string code) => code switch
     {
         ErrorCodes.DecodeFailed or ErrorCodes.UnsupportedMedia or ErrorCodes.RequestTooLarge => Verdict.Permanent,
-        ErrorCodes.TokenInvalid or ErrorCodes.TokenRevoked or ErrorCodes.AuthRequired or ErrorCodes.AccessDenied
+        ModelMismatch or ErrorCodes.TokenInvalid or ErrorCodes.TokenRevoked or ErrorCodes.AuthRequired or ErrorCodes.AccessDenied
             or ErrorCodes.AppPaused or ErrorCodes.ModelNotInstalled or ErrorCodes.EngineMissing or ErrorCodes.FeatureDisabled
             or ErrorCodes.HostStopping or ErrorCodes.InsufficientMemory or ErrorCodes.EngineBlockedByWindows
             or ErrorCodes.ForbiddenOrigin => Verdict.Fatal,
@@ -246,6 +252,9 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         ErrorCodes.TokenInvalid or ErrorCodes.TokenRevoked or ErrorCodes.AuthRequired =>
             "Portal AI Host no longer accepts this tool's access. Everything done so far is saved. Run the command again to ask for access.",
         ErrorCodes.AccessDenied => "Access was denied in Portal AI Host.",
+        ModelMismatch =>
+            "Portal AI Host answered with a different face model than the one it listed and this run asked for. Results of different models cannot be compared, so the run was stopped and nothing wrong was stored. "
+            + "Everything done so far is saved. Check in the Host window which face model is active (or choose one with --face-model), then run the same command again.",
         ErrorCodes.AppPaused =>
             "Photo Filter is paused in Portal AI Host (Apps page). Resume it there, then run the same command again; nothing is lost.",
         ErrorCodes.ModelNotInstalled =>
@@ -276,10 +285,11 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         return Sniff(head.AsSpan(0, read));
     }
 
-    private async Task<string> UploadAsync(string path, string mime, CancellationToken ct)
+    private async Task<string> UploadAsync(string path, string mime, CancellationToken ct, CancellationToken noNewWork)
     {
         return await WithQueueWaitAsync(async () =>
         {
+            noNewWork.ThrowIfCancellationRequested();
             await using var file = new TrackingStream(_options.OpenSource(path));
             using var request = NewRequest(HttpMethod.Post, Routes.Uploads);
             var content = new StreamContent(file);
@@ -289,7 +299,9 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
             HttpResponseMessage response;
             try
             {
-                response = await SendAsync(request, ct).ConfigureAwait(false);
+                // An upload that is already on its way may still arrive for a moment after a hard cancel, so that its id is
+                // known and the upload can be deleted again.
+                response = await SendAsync(request, ct, UploadFinishGrace).ConfigureAwait(false);
             }
             catch (Exception ex) when (file.ReadFailed && ex is not OperationCanceledException)
             {
@@ -324,7 +336,7 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
     {
         if (expectedModelKey.Length > 0 && !string.Equals(result.Model.Id + "|" + result.Model.Version, expectedModelKey, StringComparison.Ordinal))
         {
-            throw new HostApiException("model_mismatch", 200, null, "The Host answered with another face model than it listed.");
+            throw new HostApiException(ModelMismatch, 200, null, "The Host answered with another face model than it listed.");
         }
 
         var faces = new List<FaceRecord>();
@@ -385,9 +397,13 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         return request;
     }
 
-    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    /// <summary>How long after a hard cancel an upload request may still finish, so that the upload it made can be deleted.</summary>
+    private static readonly TimeSpan UploadFinishGrace = TimeSpan.FromSeconds(3);
+
+    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct, TimeSpan? cancelGrace = null)
     {
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        using var timeout = cancelGrace is null ? CancellationTokenSource.CreateLinkedTokenSource(ct) : new CancellationTokenSource();
+        using var graceRegistration = cancelGrace is { } grace ? ct.Register(() => timeout.CancelAfter(grace)) : default;
         timeout.CancelAfter(_options.RequestTimeout);
         HttpResponseMessage response;
         try
@@ -397,6 +413,11 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             throw new TimeoutException("The Host did not answer in time.");
+        }
+        catch (OperationCanceledException) when (cancelGrace is not null)
+        {
+            ct.ThrowIfCancellationRequested(); // the grace after a hard cancel ran out
+            throw;
         }
 
         if (response.IsSuccessStatusCode)

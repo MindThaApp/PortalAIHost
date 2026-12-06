@@ -47,7 +47,9 @@ internal static class MatchCommand
         cache.AddProtected(peopleFolder);
         var protectedFolders = cache.ProtectedFolders.Concat(photoFilters).Append(peopleFolder).ToList();
         PathGuard.RequireSafeResultFolder("output", outFolder, protectedFolders, [cacheFolder]);
-        connect.PreferredModelKey = ModelKeys.Primary(cache.Files);
+        // The photos decide which face model is used: the references must be made with the same one.
+        connect.PreferredModelKey = ModelKeys.Primary(cache.Files.Where(f => !PathGuard.IsInside(f.Path, peopleFolder)))
+            ?? ModelKeys.Primary(cache.Files);
         Cli.WarnIfSynced(cacheFolder, log);
 
         // 1. Make sure the reference photos are analysed (through the same cache as the photos).
@@ -61,7 +63,7 @@ internal static class MatchCommand
         using (var host = new LazyHost(connect, log))
         {
             var indexed = await Indexer.RunAsync(reference.Items, cache, host.GetAsync, log, ct,
-                new IndexOptions { Concurrency = 3, ProgressEvery = 50, RecordRun = false }).ConfigureAwait(false);
+                new IndexOptions { Concurrency = 3, ProgressEvery = 50, RecordRun = false, CheckModel = true }).ConfigureAwait(false);
             if (indexed.Cancelled)
             {
                 throw new OperationCanceledException(ct);
@@ -101,6 +103,12 @@ internal static class MatchCommand
         var cancelled = false;
         if (mode == "copy")
         {
+            using var copier = new Copier(outFolder);
+            if (copier.StaleTempsRemoved > 0)
+            {
+                await log.WriteLineAsync($"Removed {copier.StaleTempsRemoved:N0} unfinished temporary copies that an earlier run that was killed left in the output folder.").ConfigureAwait(false);
+            }
+
             foreach (var match in matches)
             {
                 if (ct.IsCancellationRequested)
@@ -112,7 +120,7 @@ internal static class MatchCommand
                 var expected = new ScanItem(match.Photo.Path, match.Photo.Size, match.Photo.MtimeTicks);
                 foreach (var hit in match.Hits)
                 {
-                    var result = Copier.CopyUnique(match.Photo.Path, Path.Combine(outFolder, SafeFolderName(hit.Person.Name)), outFolder, expected);
+                    var result = copier.Copy(match.Photo.Path, Path.Combine(outFolder, SafeFolderName(hit.Person.Name)), expected);
                     switch (result.Status)
                     {
                         case CopyStatus.Copied:
