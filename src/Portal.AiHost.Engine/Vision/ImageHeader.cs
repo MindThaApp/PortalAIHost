@@ -9,6 +9,9 @@ public readonly record struct ImageHeaderInfo(string Format, int Width, int Heig
     public (int Width, int Height) Oriented => Orientation >= 5 ? (Height, Width) : (Width, Height);
 }
 
+/// <summary>A picture file of a kind ffmpeg could decode but this host does not take (for example lossless or arithmetic JPEG).</summary>
+public sealed class UnsupportedImageException(string message) : Exception(message);
+
 /// <summary>
 /// Reads the size and the EXIF orientation of a JPEG, PNG or WebP file from its header, without decoding it. Reads at
 /// most a few hundred kilobytes (it seeks past large segments) and never writes.
@@ -17,7 +20,7 @@ public static class ImageHeader
 {
     private const int MaxSegments = 512;
 
-    /// <summary>Null when the file is not a JPEG, PNG or WebP picture this reader understands.</summary>
+    /// <summary>Null when the file is not a JPEG, PNG or WebP picture this reader understands; throws <see cref="UnsupportedImageException"/> for a JPEG that is not baseline or progressive.</summary>
     public static ImageHeaderInfo? Read(Stream s)
     {
         ArgumentNullException.ThrowIfNull(s);
@@ -88,8 +91,13 @@ public static class ImageHeader
                 return null;
             }
 
-            var isSof = marker is >= 0xC0 and <= 0xCF and not 0xC4 and not 0xC8 and not 0xCC;
-            if (isSof)
+            if (marker is 0xC3 or (>= 0xC5 and <= 0xC7) or (>= 0xC9 and <= 0xCB) or (>= 0xCD and <= 0xCF))
+            {
+                // Lossless, hierarchical or arithmetic frames: the size cannot be trusted to match what a decoder allocates.
+                throw new UnsupportedImageException("Only baseline and progressive JPEG pictures are supported.");
+            }
+
+            if (marker is 0xC0 or 0xC1 or 0xC2)
             {
                 var sof = new byte[5];
                 s.ReadExactly(sof);
@@ -165,7 +173,7 @@ public static class ImageHeader
     {
         s.Position = 12;
         var b = new byte[8];
-        int w = 0, h = 0, orientation = 1;
+        int cw = 0, ch = 0, bw = 0, bh = 0, orientation = 1;
         for (var i = 0; i < MaxSegments && s.Position + 8 <= s.Length; i++)
         {
             s.ReadExactly(b);
@@ -177,10 +185,10 @@ public static class ImageHeader
             {
                 var x = new byte[10];
                 s.ReadExactly(x);
-                w = 1 + (x[4] | (x[5] << 8) | (x[6] << 16));
-                h = 1 + (x[7] | (x[8] << 8) | (x[9] << 16));
+                cw = 1 + (x[4] | (x[5] << 8) | (x[6] << 16));
+                ch = 1 + (x[7] | (x[8] << 8) | (x[9] << 16));
             }
-            else if (type.SequenceEqual("VP8 "u8) && len >= 10 && w == 0)
+            else if (type.SequenceEqual("VP8 "u8) && len >= 10 && bw == 0)
             {
                 var x = new byte[10];
                 s.ReadExactly(x);
@@ -189,10 +197,10 @@ public static class ImageHeader
                     return null;
                 }
 
-                w = BinaryPrimitives.ReadUInt16LittleEndian(x.AsSpan(6)) & 0x3FFF;
-                h = BinaryPrimitives.ReadUInt16LittleEndian(x.AsSpan(8)) & 0x3FFF;
+                bw = BinaryPrimitives.ReadUInt16LittleEndian(x.AsSpan(6)) & 0x3FFF;
+                bh = BinaryPrimitives.ReadUInt16LittleEndian(x.AsSpan(8)) & 0x3FFF;
             }
-            else if (type.SequenceEqual("VP8L"u8) && len >= 5 && w == 0)
+            else if (type.SequenceEqual("VP8L"u8) && len >= 5 && bw == 0)
             {
                 var x = new byte[5];
                 s.ReadExactly(x);
@@ -202,8 +210,8 @@ public static class ImageHeader
                 }
 
                 var bits = BinaryPrimitives.ReadUInt32LittleEndian(x.AsSpan(1));
-                w = (int)(bits & 0x3FFF) + 1;
-                h = (int)((bits >> 14) & 0x3FFF) + 1;
+                bw = (int)(bits & 0x3FFF) + 1;
+                bh = (int)((bits >> 14) & 0x3FFF) + 1;
             }
             else if (type.SequenceEqual("EXIF"u8) && len <= 64 * 1024)
             {
@@ -216,6 +224,9 @@ public static class ImageHeader
             s.Position = start + padded;
         }
 
+        // The canvas (VP8X) and the bitstream may disagree; the larger of each side bounds what a decoder allocates.
+        var w = Math.Max(cw, bw);
+        var h = Math.Max(ch, bh);
         return w > 0 && h > 0 ? new ImageHeaderInfo("webp", w, h, orientation) : null;
     }
 

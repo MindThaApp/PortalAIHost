@@ -214,6 +214,17 @@ public sealed class ModelRegistryTests : IDisposable
         Assert.True(c5 == 0, o5);
         var (c6, _) = Gate(Layout(), Lock(",\"licence_class\":\"non_commercial\""));
         Assert.Equal(0, c6); // Nothing staged: nothing to refuse.
+
+        // A model anywhere else in the layout (not only engine\\vision-models) is checked too.
+        var elsewhere = Layout();
+        Directory.CreateDirectory(Path.Combine(elsewhere, "engine", "other"));
+        File.WriteAllBytes(Path.Combine(elsewhere, "engine", "other", "stray.onnx"), [9]);
+        var (c7, o7) = Gate(elsewhere, Lock(",\"licence_class\":\"commercial_ok\""));
+        Assert.NotEqual(0, c7);
+        Assert.Contains("stray.onnx", o7, StringComparison.Ordinal);
+        var (c8, o8) = Gate(elsewhere, Lock(",\"licence_class\":\"commercial_ok\",\"licence_review\":\"cleared\""));
+        Assert.NotEqual(0, c8); // Still not in the lock file, whatever the cleared ones are.
+        Assert.True(o8.Length > 0);
     }
 
     [Fact]

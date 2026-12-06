@@ -41,48 +41,101 @@ public interface ITensorRunner
 public sealed record VisionHelperConnection(Stream Input, Stream Output, Action Kill, Func<bool> Alive);
 
 /// <summary>
+/// How long each single helper call may take. A call that runs over ends the helper (it is started again by the next
+/// call) and fails with <c>engine_restarting</c>, which is retryable.
+/// </summary>
+public sealed record VisionHelperTimeouts
+{
+    public TimeSpan Ready { get; init; } = TimeSpan.FromSeconds(30);
+    public TimeSpan Load { get; init; } = TimeSpan.FromSeconds(120);
+    public TimeSpan Run { get; init; } = TimeSpan.FromSeconds(60);
+    public TimeSpan Ping { get; init; } = TimeSpan.FromSeconds(10);
+}
+
+/// <summary>
 /// Client and supervisor for the vision helper (<c>portal-vision.exe</c>, ONNX Runtime with DirectML or CPU). It starts
 /// the helper in its own Job Object (so it ends with the host), speaks the helper's line protocol, restarts it on the
 /// next call after it died (loading the same models again), and kills only the one child process it started. One request
 /// runs at a time. Neither this class nor the helper writes a file.
+/// <para>
+/// Every call has a time limit (<see cref="VisionHelperTimeouts"/>) and can be cancelled. On a timeout, a cancel or any
+/// failure while a request is in flight the helper is killed, because bytes may be left unread in its pipe; the next
+/// call starts a new one. A timeout is <c>engine_restarting</c> (503, retryable); a helper that cannot start is
+/// <c>engine_missing</c>. <see cref="Stop"/> and <see cref="DisposeAsync"/> never wait for a call: they kill the process
+/// at once, which ends the call in flight.
+/// </para>
 /// </summary>
 public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
 {
     private readonly Func<CancellationToken, Task<VisionHelperConnection>> _connect;
     private readonly string _device;
     private readonly int _threads;
+    private readonly VisionHelperTimeouts _timeouts;
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly CancellationTokenSource _lifetime = new();
     private readonly Dictionary<string, string> _loaded = new(StringComparer.Ordinal);
     private VisionHelperConnection? _conn;
     private int _nextId;
     private int _disposed;
 
     /// <summary>Starts <paramref name="exePath"/> on first use. <paramref name="device"/> is "cpu", "dml" or "dml:N".</summary>
-    public VisionHelper(string exePath, string device = "dml", int threads = 0, ISmartAppControlProbe? smartAppControl = null)
-        : this(ct => Task.FromResult(StartProcess(exePath, smartAppControl)), device, threads)
+    public VisionHelper(string exePath, string device = "dml", int threads = 0, ISmartAppControlProbe? smartAppControl = null, VisionHelperTimeouts? timeouts = null)
+        : this(ct => Task.FromResult(StartProcess(exePath, smartAppControl)), device, threads, timeouts)
     {
     }
 
     /// <summary>For tests: <paramref name="connect"/> hands over a helper's pipes.</summary>
-    public VisionHelper(Func<CancellationToken, Task<VisionHelperConnection>> connect, string device = "cpu", int threads = 0)
+    public VisionHelper(Func<CancellationToken, Task<VisionHelperConnection>> connect, string device = "cpu", int threads = 0, VisionHelperTimeouts? timeouts = null)
     {
         _connect = connect;
         _device = device;
         _threads = threads;
+        _timeouts = timeouts ?? new VisionHelperTimeouts();
     }
 
     /// <summary>True while a helper process is alive.</summary>
     public bool IsRunning => _conn is { } c && c.Alive();
 
+    /// <summary>The model slots that a restarted helper loads again.</summary>
+    public IReadOnlyCollection<string> LoadedSlots
+    {
+        get
+        {
+            lock (_loaded)
+            {
+                return [.. _loaded.Keys];
+            }
+        }
+    }
+
     public async Task<VisionModelIo> LoadAsync(string slot, string modelPath, CancellationToken ct)
     {
-        await _gate.WaitAsync(ct).ConfigureAwait(false);
+        await EnterAsync(ct).ConfigureAwait(false);
         try
         {
             await EnsureStartedAsync(ct).ConfigureAwait(false);
             var io = await LoadCoreAsync(slot, modelPath, ct).ConfigureAwait(false);
-            _loaded[slot] = modelPath;
+            lock (_loaded)
+            {
+                _loaded[slot] = modelPath;
+            }
+
             return io;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    /// <summary>Asks a running (or newly started) helper to answer; throws when it does not.</summary>
+    public async Task PingAsync(CancellationToken ct)
+    {
+        await EnterAsync(ct).ConfigureAwait(false);
+        try
+        {
+            await EnsureStartedAsync(ct).ConfigureAwait(false);
+            await RequestAsync(new JsonObject { ["op"] = "ping" }, null, _timeouts.Ping, (_, _, _) => Task.FromResult(true), ct).ConfigureAwait(false);
         }
         finally
         {
@@ -93,7 +146,7 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
     public async Task<IReadOnlyList<VisionTensor>> RunAsync(string slot, IReadOnlyList<VisionTensor> inputs, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(inputs);
-        await _gate.WaitAsync(ct).ConfigureAwait(false);
+        await EnterAsync(ct).ConfigureAwait(false);
         try
         {
             await EnsureStartedAsync(ct).ConfigureAwait(false);
@@ -109,26 +162,8 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             }
 
             var req = new JsonObject { ["op"] = "run", ["slot"] = slot, ["inputs"] = list };
-            var reply = await RequestAsync(req, inputs, ct).ConfigureAwait(false);
-            var outputs = new List<VisionTensor>();
-            var conn = _conn!;
-            foreach (var node in reply["outputs"]!.AsArray())
-            {
-                var o = node!.AsObject();
-                var shape = o["shape"]!.AsArray().Select(d => (int)d!).ToArray();
-                var bytes = (long)o["bytes"]!;
-                if (bytes != (long)VisionTensor.Count(shape) * 4 || bytes > 256L * 1024 * 1024)
-                {
-                    Kill();
-                    throw new EngineException(ErrorCodes.EngineError, "The vision helper sent a malformed result.");
-                }
-
-                var data = new float[bytes / 4];
-                await ReadFloatsAsync(conn.Output, data, ct).ConfigureAwait(false);
-                outputs.Add(new VisionTensor((string)o["name"]!, shape, data));
-            }
-
-            return outputs;
+            // The reply header and the float payloads are read inside the request, so any failure ends the helper.
+            return await RequestAsync(req, inputs, _timeouts.Run, ReadOutputsAsync, ct).ConfigureAwait(false);
         }
         finally
         {
@@ -136,34 +171,107 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
         }
     }
 
-    /// <summary>Ends the helper process (models are loaded again on the next call).</summary>
+    private static async Task<IReadOnlyList<VisionTensor>> ReadOutputsAsync(JsonObject reply, Stream output, CancellationToken ct)
+    {
+        var outputs = new List<VisionTensor>();
+        foreach (var node in reply["outputs"]!.AsArray())
+        {
+            var o = node!.AsObject();
+            var shape = o["shape"]!.AsArray().Select(d => (int)d!).ToArray();
+            var bytes = (long)o["bytes"]!;
+            if (bytes != (long)VisionTensor.Count(shape) * 4 || bytes > 256L * 1024 * 1024)
+            {
+                throw new IOException("The vision helper sent a malformed result.");
+            }
+
+            var data = new float[bytes / 4];
+            await ReadFloatsAsync(output, data, ct).ConfigureAwait(false);
+            outputs.Add(new VisionTensor((string)o["name"]!, shape, data));
+        }
+
+        return outputs;
+    }
+
+    /// <summary>
+    /// Ends the helper process now and forgets the loaded models (the next call loads only what it needs). Never waits
+    /// for a call in flight: killing the process ends that call.
+    /// </summary>
     public void Stop()
     {
-        _gate.Wait();
-        try
+        lock (_loaded)
         {
-            Kill();
+            _loaded.Clear();
         }
-        finally
-        {
-            _gate.Release();
-        }
+
+        Kill();
     }
 
     public ValueTask DisposeAsync()
     {
         if (Interlocked.Exchange(ref _disposed, 1) == 0)
         {
+            try
+            {
+                _lifetime.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // Already disposed.
+            }
+
             Kill();
         }
 
         return ValueTask.CompletedTask;
     }
 
-    private void Kill()
+    /// <summary>Waits for the one-at-a-time gate; fails at once when the helper is disposed.</summary>
+    private async Task EnterAsync(CancellationToken ct)
     {
-        var c = _conn;
-        _conn = null;
+        ThrowIfDisposed();
+        try
+        {
+            using var link = CancellationTokenSource.CreateLinkedTokenSource(ct, _lifetime.Token);
+            await _gate.WaitAsync(link.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            throw Stopping();
+        }
+
+        if (_disposed != 0)
+        {
+            _gate.Release();
+            throw Stopping();
+        }
+    }
+
+    private void ThrowIfDisposed()
+    {
+        if (_disposed != 0)
+        {
+            throw Stopping();
+        }
+    }
+
+    private static EngineException Stopping() => new(ErrorCodes.HostStopping, "The vision helper has been shut down.");
+
+    private void Kill() => Kill(null);
+
+    /// <summary>Ends <paramref name="only"/> (or whatever is current when null); another, newer helper is left alone.</summary>
+    private void Kill(VisionHelperConnection? only)
+    {
+        VisionHelperConnection? c;
+        if (only is null)
+        {
+            c = Interlocked.Exchange(ref _conn, null);
+        }
+        else
+        {
+            c = only;
+            Interlocked.CompareExchange(ref _conn, null, only);
+        }
+
         if (c is not null)
         {
             try
@@ -179,35 +287,84 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
 
     private async Task EnsureStartedAsync(CancellationToken ct)
     {
-        ObjectDisposedException.ThrowIf(_disposed != 0, this);
+        ThrowIfDisposed();
         if (_conn is { } c && c.Alive())
         {
             return;
         }
 
         Kill();
-        _conn = await _connect(ct).ConfigureAwait(false);
-        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        limit.CancelAfter(TimeSpan.FromSeconds(30));
-        try
+        using (var start = CancellationTokenSource.CreateLinkedTokenSource(ct, _lifetime.Token))
         {
-            var ready = await ReadLineAsync(_conn.Output, limit.Token).ConfigureAwait(false);
-            if ((string?)ready["event"] != "ready")
+            start.CancelAfter(_timeouts.Ready);
+            VisionHelperConnection conn;
+            try
             {
-                throw new EngineException(ErrorCodes.EngineError, "The vision helper did not say it was ready.");
+                conn = await _connect(start.Token).ConfigureAwait(false);
             }
-        }
-        catch (Exception e) when (e is OperationCanceledException or EngineException)
-        {
-            Kill();
-            ct.ThrowIfCancellationRequested();
-            throw e as EngineException ?? new EngineException(ErrorCodes.EngineError, "The vision helper did not say it was ready.");
+            catch (OperationCanceledException)
+            {
+                throw CancelReason(ct, start);
+            }
+
+            _conn = conn;
+            if (_disposed != 0)
+            {
+                Kill(conn);
+                throw Stopping();
+            }
+
+            try
+            {
+                using var reg = start.Token.Register(static s => KillQuietly((VisionHelperConnection)s!), conn);
+                var ready = await ReadLineAsync(conn.Output, start.Token).ConfigureAwait(false);
+                if ((string?)ready["event"] != "ready")
+                {
+                    throw new IOException("The vision helper did not say it was ready.");
+                }
+            }
+            catch (Exception e)
+            {
+                Kill(conn);
+                ct.ThrowIfCancellationRequested();
+                ThrowIfDisposed();
+                throw new EngineException(start.IsCancellationRequested ? ErrorCodes.EngineRestarting : ErrorCodes.EngineError,
+                    "The vision helper did not say it was ready.", e);
+            }
         }
 
         // Models loaded before a restart are loaded again, so a crash is invisible to the caller.
-        foreach (var (slot, path) in _loaded.ToList())
+        KeyValuePair<string, string>[] again;
+        lock (_loaded)
+        {
+            again = [.. _loaded];
+        }
+
+        foreach (var (slot, path) in again)
         {
             await LoadCoreAsync(slot, path, ct).ConfigureAwait(false);
+        }
+    }
+
+    private Exception CancelReason(CancellationToken ct, CancellationTokenSource limit)
+    {
+        if (ct.IsCancellationRequested)
+        {
+            return new OperationCanceledException(ct);
+        }
+
+        return _disposed != 0 ? Stopping() : new EngineException(ErrorCodes.EngineRestarting, "The vision helper did not answer in time. Try again.");
+    }
+
+    private static void KillQuietly(VisionHelperConnection c)
+    {
+        try
+        {
+            c.Kill();
+        }
+        catch (Exception e) when (e is InvalidOperationException or Win32Exception or IOException or ObjectDisposedException)
+        {
+            // Already gone.
         }
     }
 
@@ -219,8 +376,8 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
             req["threads"] = _threads;
         }
 
-        var r = await RequestAsync(req, null, ct).ConfigureAwait(false);
-        return new VisionModelIo((string?)r["device"] ?? "cpu", (string?)r["fallback"], Metas(r["inputs"]), Metas(r["outputs"]));
+        return await RequestAsync(req, null, _timeouts.Load,
+            (r, _, _) => Task.FromResult(new VisionModelIo((string?)r["device"] ?? "cpu", (string?)r["fallback"], Metas(r["inputs"]), Metas(r["outputs"]))), ct).ConfigureAwait(false);
     }
 
     private static List<VisionTensorMeta> Metas(JsonNode? node) =>
@@ -237,27 +394,39 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
         return a;
     }
 
-    /// <summary>Sends one request (and its payload) and reads its reply. A cancel or broken pipe ends the helper: its state is unknown.</summary>
-    private async Task<JsonObject> RequestAsync(JsonObject req, IReadOnlyList<VisionTensor>? payload, CancellationToken ct)
+    /// <summary>A reply the helper itself called an error: the pipe is in step, so the helper stays up.</summary>
+    private sealed class HelperReportedException(string message) : Exception(message);
+
+    /// <summary>
+    /// Sends one request (and its payload), reads its reply and everything <paramref name="readReply"/> reads after it, all
+    /// within <paramref name="timeout"/>. Any failure but an error the helper reported ends the helper: its state is unknown
+    /// and its pipe may still hold bytes of this request.
+    /// </summary>
+    private async Task<T> RequestAsync<T>(JsonObject req, IReadOnlyList<VisionTensor>? payload, TimeSpan timeout,
+        Func<JsonObject, Stream, CancellationToken, Task<T>> readReply, CancellationToken ct)
     {
         var conn = _conn ?? throw new EngineException(ErrorCodes.EngineError, "The vision helper is not running.");
-        var id = (++_nextId).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var id = Interlocked.Increment(ref _nextId).ToString(System.Globalization.CultureInfo.InvariantCulture);
         req["id"] = id;
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct, _lifetime.Token);
+        limit.CancelAfter(timeout);
+        // Killing the process is what unblocks a pipe read that ignores the token.
+        using var reg = limit.Token.Register(static s => KillQuietly((VisionHelperConnection)s!), conn);
         try
         {
-            await conn.Input.WriteAsync(Encoding.UTF8.GetBytes(req.ToJsonString() + "\n"), ct).ConfigureAwait(false);
+            await conn.Input.WriteAsync(Encoding.UTF8.GetBytes(req.ToJsonString() + "\n"), limit.Token).ConfigureAwait(false);
             if (payload is not null)
             {
                 foreach (var t in payload)
                 {
-                    await conn.Input.WriteAsync(MemoryMarshal.AsBytes(t.Data.AsSpan()).ToArray(), ct).ConfigureAwait(false);
+                    await conn.Input.WriteAsync(MemoryMarshal.AsBytes(t.Data.AsSpan()).ToArray(), limit.Token).ConfigureAwait(false);
                 }
             }
 
-            await conn.Input.FlushAsync(ct).ConfigureAwait(false);
+            await conn.Input.FlushAsync(limit.Token).ConfigureAwait(false);
             while (true)
             {
-                var msg = await ReadLineAsync(conn.Output, ct).ConfigureAwait(false);
+                var msg = await ReadLineAsync(conn.Output, limit.Token).ConfigureAwait(false);
                 if ((string?)msg["id"] != id)
                 {
                     continue; // A stray line (an earlier error without an id): skip it.
@@ -265,21 +434,40 @@ public sealed class VisionHelper : ITensorRunner, IAsyncDisposable
 
                 if ((string?)msg["event"] == "error")
                 {
-                    throw new EngineException(ErrorCodes.EngineError, (string?)msg["message"] ?? "The vision helper reported an error.");
+                    throw new HelperReportedException((string?)msg["message"] ?? "The vision helper reported an error.");
                 }
 
-                return msg;
+                return await readReply(msg, conn.Output, limit.Token).ConfigureAwait(false);
             }
         }
-        catch (OperationCanceledException)
+        catch (HelperReportedException h)
         {
-            Kill();
-            throw;
+            throw new EngineException(ErrorCodes.EngineError, h.Message);
         }
-        catch (Exception e) when (e is IOException or ObjectDisposedException or EndOfStreamException)
+        catch (Exception e)
         {
-            Kill();
-            throw new EngineException(ErrorCodes.EngineError, "The vision helper stopped.", e);
+            Kill(conn);
+            if (ct.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(ct);
+            }
+
+            if (_disposed != 0)
+            {
+                throw Stopping();
+            }
+
+            if (limit.IsCancellationRequested)
+            {
+                throw new EngineException(ErrorCodes.EngineRestarting, "The vision helper did not answer in time. Try again.", e);
+            }
+
+            if (e is EngineException)
+            {
+                throw;
+            }
+
+            throw new EngineException(ErrorCodes.EngineError, "The vision helper stopped or sent something unexpected.", e);
         }
     }
 

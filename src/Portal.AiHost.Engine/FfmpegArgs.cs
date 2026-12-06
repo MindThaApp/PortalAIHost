@@ -73,9 +73,11 @@ public static partial class FfmpegArgs
     /// <paramref name="height"/> (area filter). <c>-noautorotate</c>: the caller applies the EXIF orientation itself, so it
     /// is never applied twice. Local files only.
     /// </summary>
-    public static IReadOnlyList<string> DecodeImageRgb(string input, int width, int height) =>
+    public static IReadOnlyList<string> DecodeImageRgb(string input, int width, int height, int maxPixels = 150_000_000) =>
     [
-        "-hide_banner", "-nostdin", "-loglevel", "error", "-noautorotate", "-protocol_whitelist", "file", "-i", Full(input),
+        "-hide_banner", "-nostdin", "-loglevel", "error", "-noautorotate", "-protocol_whitelist", "file",
+        // The decoder refuses a picture over this many pixels, whatever its header claimed.
+        "-max_pixels", maxPixels.ToString(System.Globalization.CultureInfo.InvariantCulture), "-i", Full(input),
         "-frames:v", "1", "-an", "-vf", FormattableString.Invariant($"scale={width}:{height}:flags=area"),
         "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
     ];

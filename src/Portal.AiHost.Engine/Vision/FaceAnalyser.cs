@@ -37,6 +37,8 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
     private readonly FacePipeline _pipeline;
     private readonly SemaphoreSlim _one = new(1, 1);
     private readonly Timer _idle;
+    private readonly CancellationTokenSource _shutdown = new();
+    private int _disposed;
 
     public FaceAnalyser(FaceAnalyserOptions options)
     {
@@ -78,7 +80,24 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
         var face = models.FirstOrDefault(m => m.Id == id && m.Task == VisionTasks.Face)
             ?? throw new ApiException(ErrorCodes.ModelNotInstalled, "No face model with that id is installed on this PC.", "model");
 
-        await _one.WaitAsync(ct).ConfigureAwait(false);
+        ThrowIfDisposed();
+        using var link = CancellationTokenSource.CreateLinkedTokenSource(ct, _shutdown.Token);
+        ct = link.Token;
+        try
+        {
+            await _one.WaitAsync(ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (_disposed != 0)
+        {
+            throw Stopping();
+        }
+
+        if (_disposed != 0)
+        {
+            _one.Release();
+            throw Stopping();
+        }
+
         _idle.Change(Timeout.Infinite, Timeout.Infinite);
         try
         {
@@ -99,9 +118,14 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
             {
                 faces = await _pipeline.RunAsync(picture, detector, face, ct).ConfigureAwait(false);
             }
-            catch
+            catch (Exception e)
             {
                 _pipeline.Reset(); // The helper may have restarted: load again next time.
+                if (_disposed != 0 && e is OperationCanceledException or EngineException)
+                {
+                    throw Stopping();
+                }
+
                 throw;
             }
 
@@ -115,18 +139,35 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
         }
         finally
         {
-            if (_o.IdleUnload > TimeSpan.Zero)
+            if (_o.IdleUnload > TimeSpan.Zero && _disposed == 0)
             {
-                _idle.Change(_o.IdleUnload, Timeout.InfiniteTimeSpan);
+                try
+                {
+                    _idle.Change(_o.IdleUnload, Timeout.InfiniteTimeSpan);
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Disposed meanwhile.
+                }
             }
 
             _one.Release();
         }
     }
 
+    private static ApiException Stopping() => new(ErrorCodes.HostStopping, "Face analysis is shutting down.");
+
+    private void ThrowIfDisposed()
+    {
+        if (_disposed != 0)
+        {
+            throw Stopping();
+        }
+    }
+
     private void IdleStop()
     {
-        if (!_one.Wait(0))
+        if (_disposed != 0 || !_one.Wait(0))
         {
             return; // Busy: the timer is set again when the work ends.
         }
@@ -143,9 +184,41 @@ public sealed class FaceAnalyser : IFaceAnalyser, IDisposable
         }
     }
 
+    /// <summary>
+    /// Never waits for a call in flight: it cancels them, ends the helper process and disposes the runner. Later calls
+    /// fail with host_stopping.
+    /// </summary>
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+        {
+            return;
+        }
+
+        try
+        {
+            _shutdown.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // Already gone.
+        }
+
         _idle.Dispose();
-        _o.StopRunner?.Invoke();
+        try
+        {
+            _o.StopRunner?.Invoke();
+        }
+        finally
+        {
+            if (_o.Runner is IAsyncDisposable d)
+            {
+                _ = d.DisposeAsync().AsTask(); // Ends the process and returns at once.
+            }
+            else if (_o.Runner is IDisposable sync)
+            {
+                sync.Dispose();
+            }
+        }
     }
 }
