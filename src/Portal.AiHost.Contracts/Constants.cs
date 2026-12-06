@@ -318,6 +318,12 @@ public static class EndpointNames
     /// <summary>Listed while the vision helper, ffmpeg and the embedding model are installed (POST /host/vision/embed).</summary>
     public const string VisionEmbed = "vision.embed";
 
+    /// <summary>Listed while a caption model is installed (POST /host/vision/caption).</summary>
+    public const string VisionCaption = "vision.caption";
+
+    /// <summary>Listed while an OCR model is installed (POST /host/vision/ocr).</summary>
+    public const string VisionOcr = "vision.ocr";
+
     /// <summary>Listed while music creation is available (POST /host/music/jobs; apps on this PC only).</summary>
     public const string MusicJobs = "music.jobs";
 
@@ -373,6 +379,12 @@ public static class Routes
 
     /// <summary>POST: embeds up to 32 picture uploads and texts into one shared vector space (local apps only).</summary>
     public const string VisionEmbed = "/host/vision/embed";
+
+    /// <summary>POST: describes one picture upload in words (local apps only).</summary>
+    public const string VisionCaption = "/host/vision/caption";
+
+    /// <summary>POST: reads the text of one picture upload (local apps only).</summary>
+    public const string VisionOcr = "/host/vision/ocr";
 
     /// <summary>The job collection route of a generation kind (image or video), or null for any other kind.</summary>
     public static string? JobsFor(string kind) => kind switch

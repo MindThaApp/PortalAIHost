@@ -11,6 +11,29 @@ public static class VisionTasks
 
     /// <summary>Turns a whole picture, or a text, into an embedding of one shared space (POST /host/vision/embed).</summary>
     public const string Embed = "embed";
+
+    /// <summary>Describes a picture in words (POST /host/vision/caption).</summary>
+    public const string Caption = "caption";
+
+    /// <summary>Reads the text in a picture (POST /host/vision/ocr).</summary>
+    public const string Ocr = "ocr";
+}
+
+/// <summary>Values of <see cref="CaptionRequest.Style"/>.</summary>
+public static class CaptionStyles
+{
+    /// <summary>One short sentence (the default).</summary>
+    public const string Short = "short";
+
+    /// <summary>A few sentences.</summary>
+    public const string Detailed = "detailed";
+}
+
+/// <summary>Values of <see cref="VisionCapability.Detail"/> (open set: an unknown value means not available).</summary>
+public static class VisionDetailStates
+{
+    public const string Ready = "ready";
+    public const string NoModel = "no_model";
 }
 
 /// <summary>Values of <see cref="VisionModelInfo.LicenceClass"/>.</summary>
@@ -129,4 +152,89 @@ public sealed class EmbedResponse
 {
     public required EmbedModelRef Model { get; set; }
     public required List<EmbedVector> Vectors { get; set; }
+}
+
+/// <summary>POST /host/vision/caption.</summary>
+public sealed class CaptionRequest
+{
+    /// <summary>The id of one of this app's picture uploads.</summary>
+    public string? UploadId { get; set; }
+
+    /// <summary><see cref="CaptionStyles"/>. Missing: <c>short</c>.</summary>
+    public string? Style { get; set; }
+
+    /// <summary>A language tag such as <c>en</c> or <c>de-DE</c>. A model that cannot write it answers in its own language.</summary>
+    public string? Language { get; set; }
+
+    /// <summary>A caption model id from GET /host/vision/models with task <c>caption</c>. Default: the installed one.</summary>
+    public string? Model { get; set; }
+}
+
+/// <summary>The model that produced a caption or an OCR text.</summary>
+public sealed class VisionModelRef
+{
+    public required string Id { get; set; }
+    public required string Version { get; set; }
+}
+
+/// <summary>Answer of POST /host/vision/caption.</summary>
+public sealed class CaptionResponse
+{
+    public required VisionModelRef Model { get; set; }
+
+    /// <summary>Plain text, at most 4000 characters, without control characters.</summary>
+    public required string Text { get; set; }
+}
+
+/// <summary>POST /host/vision/ocr.</summary>
+public sealed class OcrRequest
+{
+    /// <summary>The id of one of this app's picture uploads.</summary>
+    public string? UploadId { get; set; }
+
+    /// <summary>Up to 8 language tags to expect (a hint). Missing: the model decides.</summary>
+    public List<string>? Languages { get; set; }
+
+    /// <summary>An OCR model id from GET /host/vision/models with task <c>ocr</c>. Default: the installed one.</summary>
+    public string? Model { get; set; }
+}
+
+/// <summary>One line of recognised text with its box (pixels of the upright picture).</summary>
+public sealed class OcrLine
+{
+    public required string Text { get; set; }
+
+    /// <summary>x, y, width, height.</summary>
+    public required float[] Box { get; set; }
+}
+
+/// <summary>Answer of POST /host/vision/ocr.</summary>
+public sealed class OcrResponse
+{
+    public required VisionModelRef Model { get; set; }
+
+    /// <summary>All text in reading order, lines joined by a line feed; at most 100000 characters.</summary>
+    public required string Text { get; set; }
+
+    /// <summary>The lines with their boxes, when the model gives them (at most 2000).</summary>
+    public List<OcrLine>? Lines { get; set; }
+}
+
+/// <summary>One of the caption or OCR parts of <see cref="VisionCapabilities"/>.</summary>
+public sealed class VisionCapability
+{
+    public bool Available { get; set; }
+
+    /// <summary><see cref="VisionDetailStates"/>.</summary>
+    public string Detail { get; set; } = VisionDetailStates.NoModel;
+
+    /// <summary>The installed models of the task, with their <c>licence_class</c>.</summary>
+    public List<VisionModelInfo> Models { get; set; } = [];
+}
+
+/// <summary><c>vision</c> of GET /host/capabilities (additive; older Hosts leave it out).</summary>
+public sealed class VisionCapabilities
+{
+    public VisionCapability Caption { get; set; } = new();
+    public VisionCapability Ocr { get; set; } = new();
 }

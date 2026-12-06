@@ -479,11 +479,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         var chatSup = Supervisor(ModelKinds.Chat);
         var placement = chatSup?.Current?.Placement;
         var generation = WithMusic(GenerationInfo?.Invoke(), deviceId);
+        var vision = VisionInfoSafe(deviceId);
         return new HostCapabilities
         {
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
             HostFeatures = [.. HostFeatureList],
             Generation = generation,
+            Vision = vision,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
             CapabilitiesRevision = CapabilitiesRevision,
             ModelControl = deviceId is null ? null : DeviceModelControl?.Invoke(deviceId) ?? false,
@@ -555,6 +557,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. UploadMaxBytes > 0 ? [EndpointNames.Uploads] : Array.Empty<string>(),
                 .. FacesAvailable?.Invoke() == true ? [EndpointNames.FacesAnalyse] : Array.Empty<string>(),
                 .. EmbedAvailable?.Invoke() == true ? [EndpointNames.VisionEmbed] : Array.Empty<string>(),
+                .. vision is { Caption.Available: true } ? [EndpointNames.VisionCaption] : Array.Empty<string>(),
+                .. vision is { Ocr.Available: true } ? [EndpointNames.VisionOcr] : Array.Empty<string>(),
                 .. _o.Voice is null ? Array.Empty<string>() : new[] { EndpointNames.Voices, EndpointNames.Speech },
                 .. MusicEndpoints(generation),
             ],
