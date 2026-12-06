@@ -1,0 +1,44 @@
+<UserControl
+    x:Class="PortalAIHost.App.Controls.SettingsStatusCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:PortalAIHost.App.Controls"
+    IsTabStop="False"
+    HorizontalContentAlignment="Stretch">
+    <!-- One home card: a button that opens the topic (icon, title, marks, live sentence), and the card's quick control below it. -->
+    <Border Style="{StaticResource SettingsCard}">
+        <StackPanel Spacing="12">
+            <Button x:Name="OpenButton" Click="OnOpen"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" BorderThickness="0" Background="Transparent"
+                    AutomationProperties.Name="{x:Bind Card.AutomationName, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind Card.AutomationHelp, Mode=OneWay}">
+                <Grid ColumnSpacing="12" Padding="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="{x:Bind Card.Glyph}" />
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="{x:Bind Card.Title}" Style="{StaticResource SettingsCardTitle}" />
+                        <ctl:ChipWrap Spacing="8">
+                            <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind Card.HasPill, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="{x:Bind Card.PillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="{x:Bind Card.Pill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind Card.Changed, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
+                                <TextBlock Text="{x:Bind Card.ChangedText, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
+                            </Border>
+                        </ctl:ChipWrap>
+                        <TextBlock Text="{x:Bind Card.Sentence, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                    </StackPanel>
+                    <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12" VerticalAlignment="Center" MirroredWhenRightToLeft="True"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+                </Grid>
+            </Button>
+            <ContentPresenter Content="{x:Bind Quick, Mode=OneWay}" Margin="32,0,0,0" HorizontalAlignment="Stretch" />
+        </StackPanel>
+    </Border>
+</UserControl>

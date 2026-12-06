@@ -274,15 +274,12 @@ Ctrl+2: Model
 Ctrl+3: Perangkat dan aplikasi
 Ctrl+4: Coba
 Ctrl+, : Pengaturan
+Ctrl+F: Cari pengaturan
 F1: Tentang
 Esc: tutup Yang baru atau dialog</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Umum</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang pengaturan umum ke bawaan</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Notifikasi</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang ke bawaan, pengaturan notifikasi</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Pesan singkat dari Windows saat ada yang membutuhkan perhatian Anda dan jendela ini ditutup. Pesan tetap senyap saat program layar penuh berada di depan, dan tidak diulang lebih dari sekali setiap beberapa menit.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Unduhan model selesai atau gagal</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Aktif</value></data>
@@ -297,8 +294,6 @@ Esc: tutup Yang baru atau dialog</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Beri tahu saat mesin AI berhenti atau pemeriksaan gagal</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Privasi</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang ke bawaan, pengaturan privasi</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Kirim laporan crash</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Aktif</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
@@ -309,12 +304,8 @@ Esc: tutup Yang baru atau dialog</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Kirim laporan crash agar kami bisa memperbaiki masalah dengan cepat. Laporan tidak pernah menyertakan file Anda atau apa yang Anda ketik.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kirim laporan crash agar kami bisa memperbaiki masalah dengan cepat. Laporan tidak pernah menyertakan file Anda atau apa yang Anda ketik.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Folder model</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang folder model ke bawaan</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Berlaku saat Anda menekan Enter atau meninggalkan kotak. Kosongkan untuk folder bawaan. Model yang sudah Anda miliki tetap di tempatnya kecuali Anda memilih untuk memindahkannya.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Tampilan</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang tampilan ke bawaan</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Material jendela</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Aplikasi di PC ini kini dapat mencari di pustaka foto berdasarkan apa yang ditampilkan gambar, dengan kata dalam banyak bahasa. Semuanya tetap di PC ini. Tersedia di PC Intel dan AMD, tidak di PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Lebih jelas di mana obrolan Anda berjalan</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikasi kini dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Alat lain di PC ini dapat diizinkan memakai Portal AI Host lewat token yang Anda buat dan setujui di Pengaturan &gt; Akses alat. Fitur ini mati secara default, setiap token punya batas, dan Anda bisa mencabutnya seketika.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Pengaturan lebih mudah ditemukan</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang: AI di PC ini, Kecepatan dan memori, Model dan penyimpanan, Perangkat lain, Tampilan dan nuansa, Privasi, Akses alat. Deskripsi pembaca layar untuk dua sakelar juga sudah diperbaiki.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Biarkan permintaan tetap di PC ini</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikasi kini dapat meminta agar suatu permintaan tidak pernah dikirim ke PC Anda yang lain.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Tunjukkan: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Mengerti</value></data>
@@ -495,8 +492,8 @@ Model Anda yang lain tidak disentuh.</value></data>
 {1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Ruang tidak dapat dibebaskan: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Model tidak dapat dihapus</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Pindahkan model saya ke sana</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Batalkan pemindahan</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Pindahkan model saya ke sana</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Batalkan pemindahan</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Terakhir digunakan hari ini</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Terakhir digunakan kemarin</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>Terakhir digunakan {0} hari lalu</value></data>
@@ -537,8 +534,6 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_MoveYes" xml:space="preserve"><value>Pindahkan model saya</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Memindahkan model Anda, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Performa</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Atur ulang ke bawaan</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atur ulang pengaturan performa ke bawaan</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Performa</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Performa</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Memori maksimum untuk AI</value></data>
@@ -625,15 +620,15 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Izinkan perangkat lain menggunakan AI PC ini</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Saat aktif, ponsel, laptop, atau tablet Anda sendiri di jaringan rumah ini dapat meminta menggunakan AI PC ini. Perangkat harus dipasangkan dengan kode terlebih dahulu, dan setiap aplikasi di dalamnya tetap memerlukan persetujuan Anda. Anda dapat menghapus perangkat kapan saja.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Pasangkan perangkat</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Pasangkan perangkat</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pasangkan perangkat</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Di perangkat lain, buka aplikasi Portal-nya, pilih untuk terhubung ke PC, lalu pindai kode ini atau ketik huruf dan angkanya. Perangkat memeriksa bahwa ia berbicara dengan PC ini sebelum mengirim apa pun. Kode hanya bisa dipakai sekali, selama 5 menit.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kode QR pemasangan</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Batalkan pemasangan</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Batalkan pemasangan</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Batalkan pemasangan</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Perangkat yang dipasangkan</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Belum ada perangkat yang dipasangkan.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Hapus</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Hapus</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Kontrol model</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Aktif</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
@@ -942,18 +937,14 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bebaskan memori saat aplikasi layar penuh atau game sedang berjalan</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka halaman Model untuk melihat model yang lebih baik</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka halaman Model untuk melihat model yang lebih baik</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan Performa ke bawaan</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan Performa ke bawaan</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bebaskan memori saat PC menggunakan baterai</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih keseimbangan siap pakai antara kecepatan dan penggunaan memori</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat yang dipasangkan mengakses PC ini dari luar jaringan rumah Anda</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buat kode untuk memasangkan perangkat baru</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buat kode untuk memasangkan perangkat baru</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kirim laporan crash untuk membantu memperbaiki masalah</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat mengganti pemasangan yang ada</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat membongkar model yang sedang dipakai aplikasi Anda sendiri</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Seberapa banyak animasi yang digunakan</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembali ke folder model bawaan</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembali ke folder model bawaan</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan mengakses PC rumah lewat relay saat Anda di luar rumah</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Coba muat daftar model lagi</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Coba muat daftar model lagi</value></data>
@@ -961,20 +952,16 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih apakah PC ini menjalankan model sendiri atau menggunakan PC rumah Anda</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mulai host agar aplikasi dapat menggunakannya</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mulai host agar aplikasi dapat menggunakannya</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan Umum ke bawaan</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan Umum ke bawaan</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Apa yang dilakukan saat PC rumah tidak dapat dijangkau</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Seberapa lebar ruang antar item</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Seberapa besar teksnya</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Berapa lama host menunggu tanpa permintaan sebelum membebaskan memori model</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bebaskan memori saat aplikasi lain sedang bekerja berat</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Turunkan prioritas dan penggunaan prosesor AI saat aplikasi Portal sedang sibuk dengan pekerjaan langsung</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus perangkat ini. Perangkat harus memasangkan ulang untuk terhubung.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus perangkat ini. Perangkat harus memasangkan ulang untuk terhubung.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hentikan pemindahan model</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hentikan pemindahan model</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tampilkan pemberitahuan saat unduhan selesai atau gagal</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan privasi ke bawaan</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan privasi ke bawaan</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jalankan pemeriksaan kesehatan lagi</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jalankan pemeriksaan kesehatan lagi</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Seberapa banyak memori yang boleh digunakan model</value></data>
@@ -983,8 +970,6 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tampilkan pemberitahuan saat ada yang memerlukan perhatian Anda</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka halaman obrolan untuk mencoba model yang aktif</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka halaman obrolan untuk mencoba model yang aktif</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan notifikasi ke bawaan</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan notifikasi ke bawaan</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wajibkan relay memeriksa perangkat sebelum terhubung</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bebaskan memori yang dipakai model. File model tetap tersimpan di disk.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bebaskan memori yang dipakai model. File model tetap tersimpan di disk.</value></data>
@@ -992,8 +977,6 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Telusuri setiap model yang dapat diunduh</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tampilkan pemberitahuan saat aplikasi meminta izin</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih kapan relay digunakan untuk menjangkau PC rumah</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan tampilan ke bawaan</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemeriksaan kesehatan</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Bahasa</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih bahasa untuk aplikasi. Default Windows mengikuti bahasa tampilan Windows Anda.</value></data>
@@ -1025,7 +1008,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1036,9 +1019,6 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Alat video tidak tersedia di perangkat ini.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1260,4 +1240,313 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Jeda tugas batch dalam antrean saat game atau beban GPU berat berjalan</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI di PC ini</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mulai bersama Windows, bebaskan memori saat tidak aktif, notifikasi, dan memakai PC rumah</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mulai bersama Windows, bebaskan memori saat tidak aktif, notifikasi, dan memakai PC rumah</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Kecepatan dan memori</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Preset kinerja, batas memori dan prosesor, kapan mengurangi beban, kartu grafis, dan mesin</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Preset kinerja, batas memori dan prosesor, kapan mengurangi beban, kartu grafis, dan mesin</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Model dan penyimpanan</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Folder model, model yang dipakai setiap aplikasi, dan keluaran video</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Folder model, model yang dipakai setiap aplikasi, dan keluaran video</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Perangkat lain</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat lain memakai PC ini, pasangkan perangkat, dan akses dari luar rumah</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Izinkan perangkat lain memakai PC ini, pasangkan perangkat, dan akses dari luar rumah</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Tampilan dan nuansa</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bahasa, tema, material, sudut, kepadatan, ukuran teks, dan gerakan</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bahasa, tema, material, sudut, kepadatan, ukuran teks, dan gerakan</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privasi</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laporan kerusakan dan apa yang dikirim</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laporan kerusakan dan apa yang dikirim</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan skrip dan alat lain di PC ini memakai AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Izinkan skrip dan alat lain di PC ini memakai AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Izinkan alat di PC ini</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Izinkan alat di PC ini</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Nyalakan atau matikan akses alat. Token yang sudah dibuat tetap disimpan saat dimatikan.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Token alat memungkinkan skrip, editor, atau program baris perintah di PC ini memakai AI di sini tanpa lewat aplikasi. Token hanya berfungsi di PC ini, tidak pernah dari perangkat lain. Setiap token punya batas: apa yang boleh dilakukan, berapa permintaan per menit, berapa yang sekaligus, dan kapan kedaluwarsa. Anda dapat mencabut token kapan saja. Teks token hanya ditampilkan sekali, saat Anda membuatnya.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Akses alat mati. Tidak ada alat yang dapat memakai token dan token baru tidak dapat dibuat. Token yang sudah dibuat tetap disimpan dan berfungsi lagi saat Anda menyalakannya.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Token alat</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buat token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buat token untuk sebuah alat. Anda memeriksa nama dan batasnya lebih dulu.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buat token untuk sebuah alat. Anda memeriksa nama dan batasnya lebih dulu.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Buat token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Belum ada token alat. Pilih Buat token untuk membuatnya bagi skrip atau editor.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cabut token ini. Alat langsung berhenti berfungsi. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cabut token ini. Alat langsung berhenti berfungsi. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Cabut</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Obrolan</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Mengajukan pertanyaan dan mendapat jawaban tertulis</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Mengubah teks menjadi angka untuk pencarian berdasarkan makna</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Membuat dan mengubah gambar</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Membuat video pendek</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Ucapan</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Mengubah teks menjadi ucapan dan ucapan menjadi teks</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Beri token nama, maksimal 64 karakter.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Centang setidaknya satu hal yang boleh dilakukan token.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Permintaan per menit harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Permintaan sekaligus harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Jumlah hari harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Isi kolom di atas untuk melihat apa yang diizinkan token ini.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” boleh memakai: {1}. Dapat mengirim hingga {2} permintaan per menit dan menjalankan {3} sekaligus. {4} Hanya berfungsi di PC ini, dan Anda dapat mencabutnya kapan saja.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Kedaluwarsa pada {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Tidak pernah kedaluwarsa.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Kedaluwarsa pada {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Dicabut</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Kedaluwarsa</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Dijeda: akses alat mati</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Terakhir dipakai: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Belum pernah dipakai</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Boleh memakai: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Hingga {0} permintaan per menit, {1} sekaligus</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Cabut {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token “{0}” dibuat.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Cabut “{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Alat yang memakai “{0}” langsung berhenti berfungsi. Tindakan ini tidak dapat dibatalkan, tetapi Anda dapat membuat token baru. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Cabut</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” dicabut.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Nama</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Contoh: Skrip build</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Apa yang boleh dilakukan token</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Permintaan per menit</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Permintaan sekaligus</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Kedaluwarsa setelah (hari)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Tidak pernah kedaluwarsa</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Token berfungsi sampai Anda mencabutnya. Token yang tidak pernah kedaluwarsa lebih berisiko jika bocor.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Apa yang diizinkan token ini</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Buat token alat</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Buat token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Token baru Anda</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token untuk “{0}”. Tempel ke alat.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Ini satu-satunya kesempatan Anda melihat token ini. Salin sekarang. Jika hilang, cabut dan buat yang baru.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Token alat</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Salin</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Disalin ke papan klip.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Tidak dapat menyalin. Pilih teksnya dan salin sendiri.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Berfungsi dengan</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gunakan model dari aplikasi yang sudah Anda miliki, seperti Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gunakan model dari aplikasi yang sudah Anda miliki, seperti Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Gunakan aplikasi yang sudah saya miliki</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gunakan aplikasi yang sudah saya miliki</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mengizinkan aplikasi yang Anda setujui memakai model dari aplikasi lain di PC ini. Nonaktif secara default.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mengizinkan aplikasi yang Anda setujui memakai model dari aplikasi lain di PC ini. Nonaktif secara default.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Saat aktif, aplikasi yang Anda setujui dapat memakai model dari aplikasi seperti Ollama, LM Studio, atau Jan yang berjalan di PC ini. Permintaan hanya dikirim ke aplikasi tersebut, di PC ini. Anda memilih aplikasi mana yang boleh memakainya di Perangkat dan aplikasi.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Dimatikan. Tidak ada aplikasi yang dapat memakai model dari aplikasi lain. Koneksi di bawah tetap disimpan.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Ditemukan di PC ini</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Memeriksa sekarang apakah aplikasi yang dikenal berjalan di PC ini. Tidak ada yang diperiksa di latar belakang.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Memeriksa sekarang apakah aplikasi yang dikenal berjalan di PC ini. Tidak ada yang diperiksa di latar belakang.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menambahkan aplikasi ini agar aplikasi yang Anda setujui dapat memakai modelnya.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menambahkan aplikasi ini agar aplikasi yang Anda setujui dapat memakai modelnya.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Tambah</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Aplikasi Anda</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Belum ada aplikasi yang ditambahkan. Pilih Cari lagi untuk menemukan aplikasi di PC ini, atau tambahkan satu lewat alamatnya.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menanyai aplikasi ini sekarang dan menampilkan hasilnya.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menanyai aplikasi ini sekarang dan menampilkan hasilnya.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Uji</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Meminta daftar model terbaru dari aplikasi ini.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Meminta daftar model terbaru dari aplikasi ini.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Segarkan model</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menghapus koneksi ini. Tidak ada yang dihapus dari aplikasinya sendiri.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menghapus koneksi ini. Tidak ada yang dihapus dari aplikasinya sendiri.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>Kunci API (opsional)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Tempel kunci</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menyimpan kunci. Kunci tidak ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menyimpan kunci. Kunci tidak ditampilkan lagi.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menghapus kunci yang tersimpan.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menghapus kunci yang tersimpan.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Hapus kunci</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menampilkan atau menyembunyikan model aplikasi ini.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menampilkan atau menyembunyikan model aplikasi ini.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menyalakan atau mematikan aplikasi ini di sini. Pengaturannya tetap disimpan.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menyalakan atau mematikan aplikasi ini di sini. Pengaturannya tetap disimpan.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Membiarkan aplikasi yang Anda setujui melihat dan memakai model ini.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Membiarkan aplikasi yang Anda setujui melihat dan memakai model ini.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Tampilkan ke aplikasi</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Centang jika Anda tahu model ini bisa melakukannya dan aplikasinya tidak melaporkannya. Tanpa centang, fitur ini tidak ditawarkan ke aplikasi.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Centang jika Anda tahu model ini bisa melakukannya dan aplikasinya tidak melaporkannya. Tanpa centang, fitur ini tidak ditawarkan ke aplikasi.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Saya tahu model ini bisa</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tambah secara manual</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menambahkan aplikasi lewat alamatnya di PC ini.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menambahkan aplikasi lewat alamatnya di PC ini.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Tambah secara manual</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Tidak berafiliasi dengan aplikasi ini. Namanya hanya digunakan untuk menyebut aplikasi mana yang dapat dipakai aplikasi ini.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Gunakan model dari aplikasi yang Anda jalankan, seperti Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mengizinkan aplikasi ini memakai model dari aplikasi lain di PC ini, seperti Ollama. Hanya berfungsi selama “Gunakan aplikasi yang sudah saya miliki” aktif di Pengaturan &gt; Berfungsi dengan.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mengizinkan aplikasi ini memakai model dari aplikasi lain di PC ini, seperti Ollama. Hanya berfungsi selama “Gunakan aplikasi yang sudah saya miliki” aktif di Pengaturan &gt; Berfungsi dengan.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Berfungsi dengan</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Pilih Cari lagi untuk memeriksa aplikasi yang berjalan di PC ini. Tidak ada yang dipindai di latar belakang.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Tidak ada aplikasi yang dikenal menjawab. Pastikan aplikasi terbuka dan server lokalnya dimulai, atau tambahkan lewat alamatnya.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Berjalan di PC ini</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Berjalan di PC ini, memerlukan kunci API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Menjawab di PC ini</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Berjalan</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Tidak berjalan</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Dimatikan</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Memerlukan kunci API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Tidak menjawab seperti yang diharapkan</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Belum diperiksa</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 model</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} model</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, versi {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>Kunci API (opsional)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Hanya diperlukan jika aplikasi memintanya. Disimpan di PC ini, dilindungi untuk akun Windows Anda, dan tidak pernah ditampilkan lagi.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Kunci disimpan</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Tidak ada kunci tersimpan</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Model ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Model tidak ditemukan. Pastikan aplikasi berjalan dan memiliki model.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Ya</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Tidak</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Tidak dilaporkan oleh aplikasi ini</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Ya, ditetapkan oleh Anda</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Alat</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Jawaban terstruktur (skema JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Gambar (visi)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Penalaran</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Obrolan</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Tambah aplikasi</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Nama (opsional)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Contoh: Server lokal saya</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Alamat</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Permintaan hanya dikirim ke aplikasi ini, di PC ini. Hanya alamat di PC ini (127.0.0.1 atau ::1) yang diterima.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Masukkan alamat sebagai 127.0.0.1:port, misalnya http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Nama maksimal {0} karakter.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Masalah</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}” ditambahkan.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}” dihapus. Tidak ada yang dihapus dari aplikasi itu.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Hapus “{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Ini hanya menghapus koneksi dari Portal AI Host. Tidak ada yang dihapus dari {0}, dan Anda dapat menambahkannya lagi kapan saja.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” menjawab: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” tidak tersedia: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Model “{0}” diperbarui: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Kunci disimpan untuk “{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Kunci dihapus untuk “{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Berfungsi dengan {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} dan {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Tambah {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Uji {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Segarkan model {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Hapus {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Gunakan {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>Kunci API untuk {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Simpan kunci untuk {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Hapus kunci untuk {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Model {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Tampilkan {0} ke aplikasi</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} untuk {1}, ditetapkan oleh Anda</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Gunakan model dari aplikasi yang Anda jalankan, untuk {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Penyetelan lanjutan</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Penyetelan lanjutan</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tampilkan atau sembunyikan pengaturan lanjutan halaman ini</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Pulihkan default</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pulihkan default</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kembalikan pengaturan halaman ini ke nilai default. File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembalikan pengaturan halaman ini ke nilai default. File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>Selengkapnya tentang {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Pulihkan default?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Pengaturan ini akan kembali ke nilai default:
+{0}
+
+File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Pulihkan default</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Semua di halaman ini sudah memakai nilai default.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Pengaturan dipulihkan ke nilai default.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Tidak dapat menjangkau Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Tidak merespons. Pastikan sedang berjalan, lalu coba lagi.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Diubah</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Beberapa pengaturan di sini diubah dari bawaannya.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Berjalan</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Berhenti</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Berjalan. {0} dimuat.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Berjalan. Tidak ada model yang dimuat.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Berhenti.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Menggunakan PC rumah Anda, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Hingga {1} untuk AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Hingga {1} untuk AI. Mengalah saat bermain game.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Memori dipilih otomatis.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Memori dipilih otomatis. Mengalah saat bermain game.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {0} di {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} model, {1} di {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Belum ada model. Model akan disimpan di {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Nonaktif. Tidak ada perangkat lain yang dapat memakai PC ini.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Aktif. Belum ada perangkat yang dipasangkan.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Aktif. 1 perangkat dipasangkan.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Aktif. {0} perangkat dipasangkan.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Material: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Laporan kerusakan aktif.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Laporan kerusakan nonaktif.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Nonaktif. Tidak ada alat yang dapat memakai AI PC ini.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Aktif. Belum ada alat yang diizinkan.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 alat diizinkan.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} alat diizinkan.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Nonaktif. Hanya model milik PC ini yang dipakai.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Aktif. Belum ada aplikasi ditambahkan.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Bekerja dengan {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Bekerja dengan {0} dan {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Bekerja dengan {0}, {1}, dan {2} lainnya.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Tidak ada pengaturan bernama "{0}". Coba kata lain, atau jelajahi kartu.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 hasil</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} hasil</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, di {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>mulai windows siaga memori notifikasi rumah pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>lebih cepat lambat lag kinerja game baterai prosesor grafis gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>ruang penyimpanan disk drive folder unduhan video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>ponsel telepon tablet laptop pasangkan luar relay jarak jauh</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>gelap terang tema warna teks ukuran gerakan</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>kerusakan laporan data pribadi privasi</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>skrip token pengembang akses</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio aplikasi yang ada</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cari pengaturan</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ketik kata seperti lebih cepat, ponsel, atau relay. Tekan Ctrl+F atau / untuk ke sini.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Buat lebih cepat</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Kecepatan dan memori dengan pilihan kinerja terpilih</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Kecepatan dan memori dengan pilihan kinerja terpilih</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Pakai dari ponsel saya</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Perangkat lain di tombol yang memasangkan ponsel atau laptop</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Perangkat lain di tombol yang memasangkan ponsel atau laptop</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Pakai aplikasi yang sudah ada</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Berfungsi dengan di sakelar yang membuat PC ini memakai model dari aplikasi seperti Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Berfungsi dengan di sakelar yang membuat PC ini memakai model dari aplikasi seperti Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Pilih tempat penyimpanan model</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka Model dan penyimpanan di folder model</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Model dan penyimpanan di folder model</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanya Portal AI Host lagi</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanya Portal AI Host lagi</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Tentang Portal AI Host</value></data>
 </root>

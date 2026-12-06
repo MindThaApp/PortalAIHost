@@ -75,6 +75,7 @@ internal static class Program
                     new EngineFileStatus(f, File.Exists(Path.Combine(AppContext.BaseDirectory, "engine", f, RuntimeProbe.ExeName))))],
                 KeyProtector = new DpapiHostKeyProtector(),
                 SecretProtector = new DpapiSecretProtector(),
+                BackendKeyProtector = new DpapiBackendKeyProtector(),
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
                 Hardware = new WindowsHardwareProbe(),

@@ -274,15 +274,12 @@ Ctrl+2: Modeller
 Ctrl+3: Cihazlar ve uygulamalar
 Ctrl+4: Deneyin
 Ctrl+, : Ayarlar
+Ctrl+F: Bir ayar bul
 F1: Hakkında
 Esc: Yenilikler'i veya bir iletişim kutusunu kapat</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Genel</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Genel ayarları varsayılana sıfırla</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Bildirimler</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Varsayılana sıfırla, bildirim ayarları</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Bir şey dikkatinizi gerektirdiğinde ve bu pencere kapalıyken Windows'tan kısa mesajlar. Tam ekran bir program önde çalışırken sessiz kalırlar ve bir mesaj birkaç dakikada bir kereden fazla tekrarlanmaz.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Bir model indirmesi biter veya başarısız olur</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Açık</value></data>
@@ -297,8 +294,6 @@ Esc: Yenilikler'i veya bir iletişim kutusunu kapat</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Kapalı</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yapay zekâ motoru durduğunda veya bir denetim başarısız olduğunda bildir</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Gizlilik</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Varsayılana sıfırla, gizlilik ayarları</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Çökme raporları gönder</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Açık</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Kapalı</value></data>
@@ -309,12 +304,8 @@ Esc: Yenilikler'i veya bir iletişim kutusunu kapat</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Sorunları hızla düzeltebilmemiz için çökme raporları gönder. Raporlar dosyalarınızı veya yazdıklarınızı asla içermez.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sorunları hızla düzeltebilmemiz için çökme raporları gönder. Raporlar dosyalarınızı veya yazdıklarınızı asla içermez.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Modeller klasörü</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller klasörünü varsayılana sıfırla</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Enter'a bastığınızda veya kutudan ayrıldığınızda uygulanır. Varsayılan klasör için boş bırakın. Zaten sahip olduğunuz modeller, siz taşımayı seçmediğiniz sürece olduğu yerde kalır.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Görünüm</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Görünümü varsayılana sıfırla</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Pencere malzemesi</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir. Her şey bu bilgisayarda kalır. Intel ve AMD bilgisayarlarda kullanılabilir, Arm bilgisayarlarda kullanılamaz.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Sohbetlerinizin nerede çalıştığı daha net</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Uygulamalar artık bir sohbeti bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Bu bilgisayardaki diğer araçların Portal AI Host'u kullanmasına, Ayarlar &gt; Araç erişimi bölümünde oluşturup onayladığınız bir belirteçle izin verilebilir. Varsayılan olarak kapalıdır, her belirtecin sınırları vardır ve istediğiniz an iptal edebilirsiniz.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Ayarları bulmak daha kolay</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi: Bu bilgisayarın yapay zekası, Hız ve bellek, Modeller ve depolama, Diğer cihazlar, Görünüm ve his, Gizlilik, Araç erişimi. İki anahtarın ekran okuyucu açıklamaları da düzeltildi.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Bir isteği bu bilgisayarda tut</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} yer açıldı. Bazı öğeler olduğu yerde bırakıldı:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Yer açılamadı: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Model kaldırılamadı</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Modellerimi oraya taşı</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Taşımayı iptal et</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Modellerimi oraya taşı</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Taşımayı iptal et</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Son kullanım bugün</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Son kullanım dün</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>Son kullanım {0} gün önce</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>Modellerimi taşı</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Modelleriniz taşınıyor, %{0}</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Performans</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Performans ayarlarını varsayılana sıfırla</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Performans</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Performans</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Yapay zekâ için en fazla bellek</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Kapalı</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Diğer cihazların bu PC'nin yapay zekâsını kullanmasına izin ver</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Açıkken, bu ev ağındaki kendi telefonunuz, dizüstü bilgisayarınız veya tabletiniz bu PC'nin yapay zekâsını kullanmak isteyebilir. Bir cihazın önce bir kodla eşleştirilmesi gerekir ve üzerindeki her uygulama yine sizin onayınızı ister. Bir cihazı istediğiniz zaman kaldırabilirsiniz.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Bir cihaz eşleştir</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Bir cihaz eşleştir</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bir cihaz eşleştir</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Diğer cihazda, Portal uygulamasını açın, bir PC'ye bağlanmayı seçin, ardından bu kodu tarayın veya harf ve rakamları yazın. Bir şey göndermeden önce bu PC ile konuştuğunu denetler. Kod bir kez çalışır ve 5 dakika geçerlidir.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eşleştirme QR kodu</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Eşleştirmeyi iptal et</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Eşleştirmeyi iptal et</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eşleştirmeyi iptal et</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Eşleştirilmiş cihazlar</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Henüz eşleştirilmiş bir cihaz yok.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Kaldır</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Model denetimi</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Açık</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Kapalı</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tam ekran bir uygulama veya oyun çalışırken bellek boşaltın</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Daha iyi modelleri görmek için Modeller sayfasını açın</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Daha iyi modelleri görmek için Modeller sayfasını açın</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Performans ayarlarını varsayılanlarına döndürün</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Performans ayarlarını varsayılanlarına döndürün</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bilgisayar pilde çalışırken bellek boşaltın</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hız ve bellek kullanımı arasında hazır bir denge seçin</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Eşleştirilmiş cihazların ev ağınızın dışından bu PC'ye ulaşmasına izin verin</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sorunları düzeltmeye yardımcı olmak için çökme raporları gönderin</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın mevcut bir eşleştirmenin yerine geçmesine izin verin</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın kendi uygulamalarınızın kullandığı modeli boşaltmasına izin verin</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ne kadar animasyon kullanılacağı</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dışarıdayken ev PC'sine röle üzerinden ulaşılmasına izin verin</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model listesini yeniden yüklemeyi deneyin</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model listesini yeniden yüklemeyi deneyin</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu PC'nin modelleri kendisinin çalıştırıp çalıştırmayacağını veya ev PC'nizi kullanıp kullanmayacağını seçin</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Uygulamaların kullanabilmesi için ana bilgisayarı başlatın</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uygulamaların kullanabilmesi için ana bilgisayarı başlatın</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Genel ayarları varsayılanlarına döndürün</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Genel ayarları varsayılanlarına döndürün</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ev PC'sine ulaşılamadığında ne yapılacağı</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öğeler arasında ne kadar boşluk olduğu</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Metnin ne kadar büyük olduğu</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ana bilgisayar, model belleğini boşaltmadan önce istek gelmeden ne kadar bekler</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Başka bir uygulama yoğun çalışırken bellek boşaltın</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir Portal uygulaması canlı bir işle meşgulken yapay zekanın önceliğini ve işlemci kullanımını düşürün</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelleri taşımayı durdur</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modelleri taşımayı durdur</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir indirme bittiğinde veya başarısız olduğunda bildirim gösterin</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gizlilik ayarlarını varsayılanlarına döndürün</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gizlilik ayarlarını varsayılanlarına döndürün</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sağlık denetimlerini yeniden çalıştırın</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sağlık denetimlerini yeniden çalıştırın</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellerin ne kadar bellek kullanabileceği</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir şey dikkatinizi gerektirdiğinde bildirim gösterin</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Etkin modeli denemek için sohbet sayfasını açın</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Etkin modeli denemek için sohbet sayfasını açın</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bildirim ayarlarını varsayılanlarına döndürün</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bildirim ayarlarını varsayılanlarına döndürün</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cihazlar bağlanmadan önce röleden denetlemesini isteyin</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilebilen tüm modellere göz atın</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir uygulama izin istediğinde bildirim gösterin</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ev PC'sine ulaşmak için rölenin ne zaman kullanılacağını seçin</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Görünüm ayarlarını varsayılanlarına döndürün</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sağlık denetimleri</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Dil</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Uygulama dilini seçin. Windows varsayılanı, Windows görüntüleme dilinizi izler.</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Video araçları bu cihazda kullanılamıyor.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Oyun veya yoğun GPU iş yükü çalışırken kuyruktaki toplu işleri duraklat</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>Bu bilgisayarın yapay zekası</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Hız ve bellek</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modeller ve depolama</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Diğer cihazlar</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Görünüm ve his</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayardaki betiklerin ve diğer araçların yapay zekayı kullanmasına izin ver</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayardaki betiklerin ve diğer araçların yapay zekayı kullanmasına izin ver</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Bu bilgisayarda araçlara izin ver</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu bilgisayarda araçlara izin ver</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Araç erişimini açın veya kapatın. Kapalıyken oluşturduğunuz belirteçler korunur.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Araç belirteci, bu bilgisayardaki bir betiğin, düzenleyicinin veya komut satırı programının bir uygulama üzerinden geçmeden buradaki yapay zekayı kullanmasını sağlar. Belirteçler yalnızca bu bilgisayarda çalışır, başka cihazlardan asla. Her belirtecin sınırları vardır: ne yapabileceği, dakikada kaç istek, aynı anda kaç istek ve ne zaman sona ereceği. Bir belirteci istediğiniz zaman iptal edebilirsiniz. Belirteç metni yalnızca oluşturulurken bir kez gösterilir.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Araç erişimi kapalı. Hiçbir araç belirteç kullanamaz ve yeni belirteç oluşturulamaz. Oluşturduğunuz belirteçler korunur ve açtığınızda yeniden çalışır.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Araç belirteçleri</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir araç için belirteç oluşturun. Önce adını ve sınırlarını kontrol edersiniz.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir araç için belirteç oluşturun. Önce adını ve sınırlarını kontrol edersiniz.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Henüz araç belirteci yok. Bir betik veya düzenleyici için oluşturmak üzere Belirteç oluştur'u seçin.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu belirteci iptal et. Araç hemen çalışmayı durdurur. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu belirteci iptal et. Araç hemen çalışmayı durdurur. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>İptal et</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Soru sormak ve yazılı yanıt almak</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Anlama göre arama için metni sayılara dönüştürmek</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Görseller</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Görsel oluşturmak ve değiştirmek</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Kısa videolar oluşturmak</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Konuşma</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Metni konuşmaya, konuşmayı metne dönüştürmek</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Belirtece en fazla 64 karakterlik bir ad verin.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Belirtecin yapabileceği en az bir şeyi işaretleyin.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Dakikadaki istek sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Eşzamanlı istek sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Gün sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Bu belirtecin nelere izin vereceğini görmek için yukarıdaki alanları doldurun.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” şunları kullanabilir: {1}. Dakikada en fazla {2} istek gönderebilir ve aynı anda {3} istek çalıştırabilir. {4} Yalnızca bu bilgisayarda çalışır ve istediğiniz zaman iptal edebilirsiniz.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Bitiş tarihi: {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Süresiz.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0} tarihinde sona erdi.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Süresi doldu</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Duraklatıldı: araç erişimi kapalı</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Son kullanım: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Hiç kullanılmadı</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Kullanabilir: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Dakikada en fazla {0} istek, aynı anda {1}</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} öğesini iptal et</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>“{0}” belirteci oluşturuldu.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}” iptal edilsin mi?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>“{0}” kullanan araç hemen çalışmayı durdurur. Bu geri alınamaz ama yeni bir belirteç oluşturabilirsiniz. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>İptal et</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” iptal edildi.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Ad</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Örneğin: Derleme betiği</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Belirtecin yapabilecekleri</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Dakikadaki istek</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Eşzamanlı istek</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Sona erme süresi (gün)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Süresiz</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Belirteç siz iptal edene kadar çalışır. Süresiz bir belirteç sızarsa daha risklidir.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Bu belirtecin izin verdikleri</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Araç belirteci oluştur</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Yeni belirteciniz</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>“{0}” için belirteç. Araca yapıştırın.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Bu belirteci görebileceğiniz tek an bu. Şimdi kopyalayın. Kaybederseniz iptal edip yenisini oluşturun.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Araç belirteci</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Bitti</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Panoya kopyalandı.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopyalanamadı. Metni seçip kendiniz kopyalayın.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Şunlarla çalışır</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama gibi zaten sahip olduğunuz uygulamaların modellerini kullanın</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama gibi zaten sahip olduğunuz uygulamaların modellerini kullanın</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların bu bilgisayardaki diğer uygulamaların modellerini kullanmasına izin verir. Varsayılan olarak kapalıdır.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların bu bilgisayardaki diğer uygulamaların modellerini kullanmasına izin verir. Varsayılan olarak kapalıdır.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Açıkken, onayladığınız uygulamalar bu bilgisayarda çalışan Ollama, LM Studio veya Jan gibi uygulamaların modellerini kullanabilir. İstemler yalnızca bu uygulamalara, bu bilgisayarda gider. Hangi uygulamaların kullanabileceğini Cihazlar ve uygulamalar bölümünden seçersiniz.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Kapalı. Hiçbir uygulama diğer uygulamaların modellerini kullanamaz. Aşağıdaki bağlantılar saklanır.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Bu bilgisayarda bulundu</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bilinen uygulamaların bu bilgisayarda çalışıp çalışmadığını şimdi denetler. Arka planda hiçbir şey denetlenmez.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bilinen uygulamaların bu bilgisayarda çalışıp çalışmadığını şimdi denetler. Arka planda hiçbir şey denetlenmez.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Yeniden ara</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların modellerini kullanabilmesi için bu uygulamayı ekler.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların modellerini kullanabilmesi için bu uygulamayı ekler.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Ekle</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Uygulamalarınız</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Henüz uygulama eklenmedi. Bu bilgisayardaki uygulamaları bulmak için Yeniden ara’yı seçin veya adresiyle bir uygulama ekleyin.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamaya şimdi sorar ve bulunanı gösterir.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamaya şimdi sorar ve bulunanı gösterir.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Test et</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamadan güncel model listesini ister.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamadan güncel model listesini ister.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Modelleri yenile</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bağlantıyı kaldırır. Uygulamanın kendisinden hiçbir şey silinmez.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bağlantıyı kaldırır. Uygulamanın kendisinden hiçbir şey silinmez.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API anahtarı (isteğe bağlı)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Bir anahtar yapıştırın</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Anahtarı kaydeder. Bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anahtarı kaydeder. Bir daha gösterilmez.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Anahtarı kaydet</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kayıtlı anahtarı kaldırır.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kayıtlı anahtarı kaldırır.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Anahtarı kaldır</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamanın modellerini gösterir veya gizler.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamanın modellerini gösterir veya gizler.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamayı buradan açar veya kapatır. Ayarları saklanır.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamayı buradan açar veya kapatır. Ayarları saklanır.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Onayladığınız uygulamaların bu modeli görmesine ve kullanmasına izin verir.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Onayladığınız uygulamaların bu modeli görmesine ve kullanmasına izin verir.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Uygulamalara göster</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu modelin bunu yapabildiğini biliyor ve uygulaması bunu bildirmiyorsa işaretleyin. İşaret yoksa bu özellik uygulamalara sunulmaz.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin bunu yapabildiğini biliyor ve uygulaması bunu bildirmiyorsa işaretleyin. İşaret yoksa bu özellik uygulamalara sunulmaz.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Yapabildiğini biliyorum</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>El ile ekle</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayardaki adresiyle bir uygulama ekler.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayardaki adresiyle bir uygulama ekler.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>El ile ekle</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Bu uygulamalarla bağlantılı değildir. Adları yalnızca bu uygulamanın hangi uygulamaları kullanabileceğini söylemek için kullanılır.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama gibi çalıştırdığınız uygulamaların modellerini kullanın</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu uygulamanın bu bilgisayardaki diğer uygulamaların modellerini, örneğin Ollama’yı, kullanmasına izin verir. Yalnızca Ayarlar &gt; Şunlarla çalışır içinde “Zaten sahip olduğum uygulamaları kullan” açıkken çalışır.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu uygulamanın bu bilgisayardaki diğer uygulamaların modellerini, örneğin Ollama’yı, kullanmasına izin verir. Yalnızca Ayarlar &gt; Şunlarla çalışır içinde “Zaten sahip olduğum uygulamaları kullan” açıkken çalışır.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Şunlarla çalışır</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Bu bilgisayarda çalışan uygulamaları denetlemek için Yeniden ara’yı seçin. Arka planda hiçbir şey taranmaz.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Bilinen hiçbir uygulama yanıt vermedi. Uygulamanın açık ve yerel sunucusunun başlatılmış olduğundan emin olun veya adresiyle ekleyin.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Bu bilgisayarda çalışıyor</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Bu bilgisayarda çalışıyor, API anahtarı gerekiyor</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Bu bilgisayarda yanıt veriyor</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Ekle</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Çalışmıyor</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API anahtarı gerekiyor</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Beklendiği gibi yanıt vermiyor</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Henüz denetlenmedi</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 model</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} model</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, sürüm {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API anahtarı (isteğe bağlı)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Yalnızca uygulama isterse gerekir. Bu bilgisayarda, Windows hesabınız için korunarak saklanır ve bir daha gösterilmez.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Anahtar kaydedildi</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Kayıtlı anahtar yok</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modeller ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Model bulunamadı. Uygulamanın çalıştığından ve bir modeli olduğundan emin olun.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Evet</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Hayır</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Bu uygulama bildirmiyor</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Evet, sizin ayarınız</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Yapılandırılmış yanıtlar (JSON şeması)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Görüntüler (görme)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Akıl yürütme</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Uygulama ekle</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Ad (isteğe bağlı)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Örneğin: Yerel sunucum</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>İstemler yalnızca bu uygulamaya, bu bilgisayarda gider. Yalnızca bu bilgisayardaki adresler (127.0.0.1 veya ::1) kabul edilir.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Adresi 127.0.0.1:bağlantınoktası biçiminde girin, örneğin http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Ad en fazla {0} karakter olabilir.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Sorun</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}” eklendi.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}” kaldırıldı. O uygulamadan hiçbir şey silinmedi.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>“{0}” kaldırılsın mı?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Bu yalnızca bağlantıyı Portal AI Host’tan kaldırır. {0} uygulamasından hiçbir şey silinmez ve istediğiniz zaman yeniden ekleyebilirsiniz.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” yanıt verdi: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” kullanılamıyor: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>“{0}” modelleri güncellendi: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>“{0}” için anahtar kaydedildi.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>“{0}” için anahtar kaldırıldı.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Şunlarla çalışır: {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} ve {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} ekle</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} test et</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0} modellerini yenile</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} kaldır</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} kullan</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} için API anahtarı</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0} için anahtarı kaydet</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0} için anahtarı kaldır</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} modelleri</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} uygulamalara göster</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} için {1}, sizin ayarınız</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Çalıştırdığınız uygulamaların modellerini kullanın, {0} için</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>İnce ayar</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>İnce ayar</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu sayfanın gelişmiş ayarlarını göster veya gizle</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu sayfanın ayarlarını varsayılan değerlerine döndürür. Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu sayfanın ayarlarını varsayılan değerlerine döndürür. Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>{0} hakkında daha fazla bilgi</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Varsayılanlar geri yüklensin mi?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Bu ayarlar varsayılan değerlerine dönecek:
+{0}
+
+Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Bu sayfadaki her şey zaten varsayılan değerde.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Ayarlar varsayılan değerlerine döndürüldü.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host'a ulaşılamıyor.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Yanıt vermiyor. Çalıştığından emin olun ve yeniden deneyin.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Değiştirildi</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Buradaki bazı ayarlar varsayılanlardan değiştirilmiş.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Durduruldu</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Çalışıyor. {0} yüklü.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Çalışıyor. Yüklü model yok.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Durduruldu.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Ev bilgisayarınız kullanılıyor: {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Yapay zekâ için en fazla {1}.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Yapay zekâ için en fazla {1}. Oyunlarda hızını düşürür.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Bellek otomatik seçilir.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Bellek otomatik seçilir. Oyunlarda hızını düşürür.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {1} içinde {0}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} model, {2} içinde {1}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Henüz model yok. {0} içinde saklanacak.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Kapalı. Başka hiçbir cihaz bu bilgisayarı kullanamaz.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Açık. Henüz eşleştirilmiş cihaz yok.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Açık. 1 cihaz eşleştirildi.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Açık. {0} cihaz eşleştirildi.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Malzeme: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Çökme raporları açık.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Çökme raporları kapalı.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Kapalı. Hiçbir araç bu bilgisayarın yapay zekâsını kullanamaz.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Açık. Henüz izin verilen araç yok.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 araca izin verildi.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} araca izin verildi.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Kapalı. Yalnızca bu bilgisayarın kendi modelleri kullanılır.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Açık. Henüz uygulama eklenmedi.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0} ile çalışır.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0} ve {1} ile çalışır.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}, {1} ve {2} tane daha ile çalışır.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>"{0}" adında bir ayar yok. Başka sözcükler deneyin ya da kartlara göz atın.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 sonuç</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} sonuç</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, {1} sayfasında</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>başlangıç windows boşta bellek bildirimler ev bilgisayar</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>daha hızlı yavaş takılma performans oyun pil işlemci grafik gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>alan depolama disk sürücü klasör indirmeler video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefon tablet dizüstü eşleştir dışarıda röle uzak</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>koyu açık tema renkler metin boyut hareket</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>çökme raporlar veri gizli gizlilik</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>betik jeton geliştirici erişim</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio uygulamalar mevcut</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Bir ayar bul</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bir ayar bul</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Daha hızlı, telefon ya da röle gibi bir sözcük yazın. Buraya gelmek için Ctrl+F veya / tuşuna basın.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Daha hızlı yap</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hız ve bellek sayfasını performans seçimiyle aç</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hız ve bellek sayfasını performans seçimiyle aç</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Telefonumdan kullan</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diğer cihazlar sayfasını telefon veya dizüstü eşleştiren düğmede aç</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diğer cihazlar sayfasını telefon veya dizüstü eşleştiren düğmede aç</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Zaten sahip olduğum uygulamaları kullan</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Şunlarla çalışır sayfasını bu bilgisayarın Ollama gibi uygulamaların modellerini kullanmasını sağlayan anahtarda aç</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Şunlarla çalışır sayfasını bu bilgisayarın Ollama gibi uygulamaların modellerini kullanmasını sağlayan anahtarda aç</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Modellerin saklanacağı yeri seç</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modeller ve depolama sayfasını modeller klasöründe aç</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modeller ve depolama sayfasını modeller klasöründe aç</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host'a yeniden sor</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host hakkında</value></data>
 </root>

@@ -1,0 +1,261 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
+using PortalAIHost.App.Services;
+
+namespace PortalAIHost.App.ViewModels;
+
+/// <summary>The capabilities a user can tick by hand for a model whose app does not report them.</summary>
+public enum BackendCapability
+{
+    Tools,
+    JsonSchema,
+    Vision,
+    Reasoning,
+    Embeddings,
+}
+
+/// <summary>An app that answered the probe: one chip in the "Found on this PC" strip.</summary>
+public sealed record DetectedAppRow(string ProfileId, string Name, string Address, string StatusText, bool CanAdd, string AddAutomation);
+
+/// <summary>One capability line of a model: its words, and the user's own tick when the app does not report it.</summary>
+public sealed partial class CapabilityRowViewModel : ObservableObject
+{
+    private readonly BackendModelRowViewModel _owner;
+    private bool _applying;
+
+    internal CapabilityRowViewModel(BackendModelRowViewModel owner, BackendCapability capability, IStrings s)
+    {
+        _owner = owner;
+        Capability = capability;
+        Label = s.Get("Vm_WwCap" + capability);
+        _s = s;
+    }
+
+    private readonly IStrings _s;
+
+    public BackendCapability Capability { get; }
+    public string Label { get; }
+
+    [ObservableProperty] private string _stateText = "";
+    [ObservableProperty] private bool _canTick;
+    [ObservableProperty] private bool _ticked;
+    [ObservableProperty] private string _tickAutomation = "";
+
+    partial void OnTickedChanged(bool value)
+    {
+        if (!_applying) _ = _owner.SetTickAsync(this, value);
+    }
+
+    internal void Apply(string features, string reported, bool manual, string modelName)
+    {
+        _applying = true;
+        StateText = features == FeatureSupport.Yes
+            ? _s.Get(manual && reported != FeatureSupport.Yes ? "Vm_WwStateYesByYou" : "Vm_WwStateYes")
+            : features == FeatureSupport.No ? _s.Get("Vm_WwStateNo") : _s.Get("Vm_WwStateUnknown");
+        CanTick = reported != FeatureSupport.Yes;
+        Ticked = manual;
+        TickAutomation = _s.Format("Vm_WwAutoTick", Label, modelName);
+        _applying = false;
+    }
+}
+
+/// <summary>One model of an app: its raw id, kind, whether apps see it, and its capabilities.</summary>
+public sealed partial class BackendModelRowViewModel : ObservableObject
+{
+    private readonly BackendRowViewModel _owner;
+    private readonly IStrings _s;
+    private bool _applying;
+
+    internal BackendModelRowViewModel(BackendRowViewModel owner, IStrings s, BackendModelSummary m)
+    {
+        _owner = owner;
+        _s = s;
+        RawId = m.RawId;
+        foreach (var c in Enum.GetValues<BackendCapability>()) Capabilities.Add(new CapabilityRowViewModel(this, c, s));
+        Apply(m);
+    }
+
+    /// <summary>The app's own id, as the app calls the model. This is also what goes back to the host.</summary>
+    public string RawId { get; }
+
+    public ObservableCollection<CapabilityRowViewModel> Capabilities { get; } = [];
+
+    [ObservableProperty] private string _displayId = "";
+    [ObservableProperty] private string _kindText = "";
+    [ObservableProperty] private bool _showToApps = true;
+    [ObservableProperty] private string _showAutomation = "";
+
+    partial void OnShowToAppsChanged(bool value)
+    {
+        if (!_applying) _ = _owner.SetModelFlagsAsync(new BackendModelFlagsCommand { Model = RawId, Hidden = !value });
+    }
+
+    internal Task SetTickAsync(CapabilityRowViewModel row, bool on)
+    {
+        var command = new BackendModelFlagsCommand { Model = RawId };
+        switch (row.Capability)
+        {
+            case BackendCapability.Tools: command.Tools = on; break;
+            case BackendCapability.JsonSchema: command.JsonSchema = on; break;
+            case BackendCapability.Vision: command.Vision = on; break;
+            case BackendCapability.Reasoning: command.Reasoning = on; break;
+            default: command.Embeddings = on; break;
+        }
+
+        return _owner.SetModelFlagsAsync(command);
+    }
+
+    internal void Apply(BackendModelSummary m)
+    {
+        _applying = true;
+        DisplayId = m.DisplayId.Length > 0 ? m.DisplayId : m.RawId;
+        KindText = _s.Get(m.Kind == ModelKinds.Embedding ? "Vm_WwKindEmbedding" : "Vm_WwKindChat");
+        ShowToApps = !m.Hidden;
+        ShowAutomation = _s.Format("Vm_WwAutoShow", DisplayId);
+        foreach (var row in Capabilities)
+        {
+            var (features, reported, manual) = row.Capability switch
+            {
+                BackendCapability.Tools => (m.Features.Tools, m.Reported.Tools, m.Manual.Tools),
+                BackendCapability.JsonSchema => (m.Features.JsonSchema, m.Reported.JsonSchema, m.Manual.JsonSchema),
+                BackendCapability.Vision => (m.Features.Vision, m.Reported.Vision, m.Manual.Vision),
+                BackendCapability.Reasoning => (m.Features.Reasoning, m.Reported.Reasoning, m.Manual.Reasoning),
+                _ => (m.Features.Embeddings, m.Reported.Embeddings, m.Manual.Embeddings),
+            };
+            row.Apply(features, reported, manual, DisplayId);
+        }
+
+        _applying = false;
+    }
+}
+
+/// <summary>One saved app: its card on the page.</summary>
+public sealed partial class BackendRowViewModel : ObservableObject
+{
+    private readonly WorksWithViewModel _owner;
+    private readonly IStrings _s;
+    private bool _applying;
+
+    internal BackendRowViewModel(WorksWithViewModel owner, IStrings s, BackendSummary b)
+    {
+        _owner = owner;
+        _s = s;
+        Id = b.Id;
+        Apply(b);
+    }
+
+    public string Id { get; }
+    public ObservableCollection<BackendModelRowViewModel> Models { get; } = [];
+
+    [ObservableProperty] private string _name = "";
+    [ObservableProperty] private string _address = "";
+    [ObservableProperty] private string _statusText = "";
+    [ObservableProperty] private bool _statusIsGood;
+    [ObservableProperty] private bool _statusNeedsAttention;
+    [ObservableProperty] private bool _statusIsQuiet;
+    /// <summary>"3 models", or "3 models, version 0.5.1" when the app reports its version.</summary>
+    [ObservableProperty] private string _modelCountText = "";
+    [ObservableProperty] private string _detailText = "";
+    [ObservableProperty] private bool _hasVersion;
+    [ObservableProperty] private bool _isOn;
+    [ObservableProperty] private bool _hasKey;
+    [ObservableProperty] private string _keyStateText = "";
+    [ObservableProperty] private bool _modelsExpanded;
+    [ObservableProperty] private bool _busy;
+    [ObservableProperty] private string _modelsToggleText = "";
+    [ObservableProperty] private string _noModelsText = "";
+    [ObservableProperty] private bool _hasModels;
+    [ObservableProperty] private string _autoTest = "";
+    [ObservableProperty] private string _autoRefresh = "";
+    [ObservableProperty] private string _autoRemove = "";
+    [ObservableProperty] private string _autoSwitch = "";
+    [ObservableProperty] private string _autoKey = "";
+    [ObservableProperty] private string _autoSaveKey = "";
+    [ObservableProperty] private string _autoRemoveKey = "";
+    [ObservableProperty] private string _autoModels = "";
+
+    /// <summary>The empty line of an open Models list (no model found).</summary>
+    public bool ShowNoModels => ModelsExpanded && !HasModels;
+
+    /// <summary>False while a check of this app runs, so a second one cannot start.</summary>
+    public bool NotBusy => !Busy;
+
+    partial void OnBusyChanged(bool value) => OnPropertyChanged(nameof(NotBusy));
+
+    partial void OnModelsExpandedChanged(bool value) => OnPropertyChanged(nameof(ShowNoModels));
+
+    partial void OnHasModelsChanged(bool value) => OnPropertyChanged(nameof(ShowNoModels));
+
+    partial void OnIsOnChanged(bool value)
+    {
+        if (!_applying) _ = _owner.SetBackendEnabledAsync(this, value);
+    }
+
+    internal void Apply(BackendSummary b)
+    {
+        _applying = true;
+        Name = b.Name;
+        Address = b.Address;
+        (StatusText, StatusIsGood, StatusNeedsAttention, StatusIsQuiet) = b.Status switch
+        {
+            BackendStatuses.Running => (_s.Get("Vm_WwStatusRunning"), true, false, false),
+            BackendStatuses.NotRunning => (_s.Get("Vm_WwStatusNotRunning"), false, false, true),
+            BackendStatuses.Disabled => (_s.Get("Vm_WwStatusOff"), false, false, true),
+            BackendStatuses.NeedsKey => (_s.Get("Vm_WwStatusNeedsKey"), false, true, false),
+            BackendStatuses.Error => (_s.Get("Vm_WwStatusError"), false, true, false),
+            _ => (_s.Get("Vm_WwStatusUnknown"), false, false, true),
+        };
+        ModelCountText = WorksWithViewModel.CountText(_s, b.Models.Count);
+        HasVersion = !string.IsNullOrWhiteSpace(b.Version);
+        DetailText = HasVersion ? _s.Format("Vm_WwCountVersion", ModelCountText, b.Version!) : ModelCountText;
+        IsOn = b.Enabled;
+        HasKey = b.HasKey;
+        KeyStateText = _s.Get(b.HasKey ? "Vm_WwKeySaved" : "Vm_WwKeyNone");
+        ModelsToggleText = _s.Format("Vm_WwModelsToggle", b.Models.Count);
+        NoModelsText = _s.Get("Vm_WwNoModels");
+        HasModels = b.Models.Count > 0;
+        AutoTest = _s.Format("Vm_WwAutoTest", b.Name);
+        AutoRefresh = _s.Format("Vm_WwAutoRefresh", b.Name);
+        AutoRemove = _s.Format("Vm_WwAutoRemove", b.Name);
+        AutoSwitch = _s.Format("Vm_WwAutoSwitch", b.Name);
+        AutoKey = _s.Format("Vm_WwAutoKey", b.Name);
+        AutoSaveKey = _s.Format("Vm_WwAutoSaveKey", b.Name);
+        AutoRemoveKey = _s.Format("Vm_WwAutoRemoveKey", b.Name);
+        AutoModels = _s.Format("Vm_WwAutoModels", b.Name);
+        ApplyModels(b.Models);
+        _applying = false;
+    }
+
+    private void ApplyModels(List<BackendModelSummary> models)
+    {
+        // Same models in the same order: update in place, so a ticked box keeps the keyboard focus.
+        if (Models.Count == models.Count && Models.Select(m => m.RawId).SequenceEqual(models.Select(m => m.RawId)))
+        {
+            for (var i = 0; i < models.Count; i++) Models[i].Apply(models[i]);
+            return;
+        }
+
+        Models.Clear();
+        foreach (var m in models) Models.Add(new BackendModelRowViewModel(this, _s, m));
+    }
+
+    internal Task SetModelFlagsAsync(BackendModelFlagsCommand command)
+    {
+        command.Id = Id;
+        return _owner.SetModelFlagsAsync(command);
+    }
+
+    [RelayCommand] private Task TestAsync() => _owner.TestAsync(this);
+
+    [RelayCommand] private Task RefreshAsync() => _owner.RefreshAsync(this);
+
+    [RelayCommand] private Task RemoveAsync() => _owner.RemoveAsync(this);
+
+    /// <summary>Saves the key typed in the box. The text is passed through and never kept in a property.</summary>
+    [RelayCommand] private Task SaveKeyAsync(string? key) => _owner.SetKeyAsync(this, key);
+
+    [RelayCommand] private Task RemoveKeyAsync() => _owner.SetKeyAsync(this, null);
+}

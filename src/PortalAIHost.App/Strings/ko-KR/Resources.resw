@@ -274,15 +274,12 @@ Ctrl+2: 모델
 Ctrl+3: 장치 및 앱
 Ctrl+4: 사용해 보기
 Ctrl+, : 설정
+Ctrl+F: 설정 찾기
 F1: 정보
 Esc: 새로운 기능 또는 대화 상자 닫기</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>닫기</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>일반</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>일반 설정을 기본값으로 재설정</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>알림</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>기본값으로 재설정, 알림 설정</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>창이 닫혀 있을 때 사용자의 확인이 필요한 일이 생기면 Windows에서 짧은 메시지를 보내요. 전체 화면 프로그램이 앞에 있을 때는 알리지 않으며, 같은 알림은 몇 분에 한 번을 넘지 않아요.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>모델 다운로드가 완료되거나 실패할 때</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>켬</value></data>
@@ -297,8 +294,6 @@ Esc: 새로운 기능 또는 대화 상자 닫기</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>끔</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>AI 엔진이 중지되거나 검사에 실패하면 알림</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>개인 정보</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>기본값으로 재설정, 개인 정보 설정</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>충돌 보고서 보내기</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>켬</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>끔</value></data>
@@ -309,12 +304,8 @@ Esc: 새로운 기능 또는 대화 상자 닫기</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>문제를 빨리 해결할 수 있도록 충돌 보고서를 보내요. 파일이나 입력한 내용은 포함되지 않아요.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>문제를 빨리 해결할 수 있도록 충돌 보고서를 보내요. 파일이나 입력한 내용은 포함되지 않아요.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>모델 폴더</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모델 폴더를 기본값으로 재설정</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Enter 키를 누르거나 입력란을 벗어나면 적용돼요. 기본 폴더를 사용하려면 비워 두세요. 이미 있는 모델은 직접 이동하기로 하지 않는 한 그대로 남아 있어요.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>모양</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모양을 기본값으로 재설정</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>테마</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>테마</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>창 재질</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>이 PC의 앱이 이제 사진 속에 보이는 내용으로 사진 라이브러리를 검색할 수 있습니다. 여러 언어의 단어로 검색할 수 있으며, 모든 처리는 이 PC에서만 이루어집니다. Intel 및 AMD PC에서 사용할 수 있고 Arm PC에서는 사용할 수 없습니다.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>채팅이 어디에서 실행되는지 더 분명하게</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>이제 앱이 채팅에 응답하는 것이 이 PC인지 페어링된 PC인지 알 수 있습니다.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>도구 액세스</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>이 PC의 다른 도구가 Portal AI Host를 쓰도록 허용하려면 설정 &gt; 도구 액세스에서 직접 만들고 승인하는 토큰을 사용합니다. 기본값은 꺼짐이고, 토큰마다 제한이 있으며, 언제든 바로 취소할 수 있습니다.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>설정을 더 쉽게 찾을 수 있습니다</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>설정이 긴 한 페이지 대신 짧은 항목 목록으로 바뀌었습니다: 이 PC의 AI, 속도 및 메모리, 모델 및 저장소, 다른 장치, 모양과 느낌, 개인 정보, 도구 액세스. 스위치 두 개의 화면 읽기 프로그램 설명도 바로잡았습니다.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>요청을 이 PC에 두기</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>앱이 요청을 다른 PC로 보내지 않도록 요구할 수 있습니다.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>보여 주기</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>보여 주기: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>확인</value></data>
@@ -495,8 +492,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 {1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>공간을 확보하지 못했어요: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>모델을 제거할 수 없어요</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>모델을 그곳으로 이동</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>이동 취소</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>모델을 그곳으로 이동</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>이동 취소</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>오늘 마지막으로 사용</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>어제 마지막으로 사용</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>마지막 사용: {0}일 전</value></data>
@@ -537,8 +534,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>모델 이동</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>모델을 이동하는 중, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>성능</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>기본값으로 재설정</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>성능 설정을 기본값으로 재설정</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>성능</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>성능</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>AI 최대 메모리</value></data>
@@ -625,15 +620,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>끔</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다른 장치에서 이 PC의 AI 사용 허용</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>기본적으로 꺼져 있어요. 켜면 이 홈 네트워크의 내 휴대폰, 노트북, 태블릿이 이 PC의 AI 사용을 요청할 수 있어요. 장치는 먼저 코드로 페어링해야 하며, 장치의 각 앱도 사용자의 승인이 필요해요. 장치는 언제든지 제거할 수 있어요.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>장치 페어링</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>장치 페어링</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>장치 페어링</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>다른 장치에서 Portal 앱을 열고 PC에 연결을 선택한 다음 이 코드를 스캔하거나 문자와 숫자를 입력하세요. 무언가를 보내기 전에 이 PC와 통신하는지 확인해요. 코드는 5분 동안 한 번만 사용할 수 있어요.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>페어링 QR 코드</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>페어링 취소</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>페어링 취소</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>페어링 취소</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>페어링된 장치</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>아직 페어링된 장치가 없어요.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>제거</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>제거</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>모델 제어</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>켬</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>끔</value></data>
@@ -942,18 +937,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>전체 화면 앱이나 게임이 실행되는 동안 메모리 확보</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 페이지를 열어 더 나은 모델 보기</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 페이지를 열어 더 나은 모델 보기</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 설정을 기본값으로 되돌리기</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 설정을 기본값으로 되돌리기</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>PC가 배터리로 작동하는 동안 메모리 확보</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>속도와 메모리 사용의 균형을 미리 구성된 값으로 선택</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>페어링된 장치가 홈 네트워크 밖에서 이 PC에 연결하도록 허용</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>새 장치를 페어링할 코드 만들기</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>새 장치를 페어링할 코드 만들기</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>문제 해결에 도움이 되도록 충돌 보고서 보내기</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>장치가 기존 페어링을 대체하도록 허용</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>장치가 내 앱에서 사용 중인 모델을 언로드하도록 허용</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>애니메이션 사용 정도</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>기본 모델 폴더로 되돌리기</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>기본 모델 폴더로 되돌리기</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>집 밖에 있을 때 릴레이를 통해 집 PC에 연결하도록 허용</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 목록을 다시 불러오기</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 목록을 다시 불러오기</value></data>
@@ -961,20 +952,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC에서 모델을 직접 실행할지 집 PC를 사용할지 선택</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>앱에서 사용할 수 있도록 호스트 시작</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>앱에서 사용할 수 있도록 호스트 시작</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>일반 설정을 기본값으로 되돌리기</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>일반 설정을 기본값으로 되돌리기</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>집 PC에 연결할 수 없을 때 수행할 작업</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>항목 사이의 간격 크기</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>텍스트 크기</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>요청이 없을 때 호스트가 모델 메모리를 해제하기까지 대기하는 시간</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다른 앱이 많은 자원을 사용하는 동안 메모리 확보</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal 앱이 실시간 작업으로 바쁜 동안 AI의 우선순위와 프로세서 사용량을 낮춤</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 장치를 제거해요. 연결하려면 다시 페어링해야 해요.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 장치를 제거해요. 연결하려면 다시 페어링해야 해요.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 이동 중지</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 이동 중지</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다운로드가 완료되거나 실패하면 알림 표시</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>개인 정보 설정을 기본값으로 되돌리기</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>개인 정보 설정을 기본값으로 되돌리기</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>상태 검사 다시 실행</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>상태 검사 다시 실행</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델이 사용할 수 있는 메모리 양</value></data>
@@ -983,8 +970,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>확인이 필요한 일이 있으면 알림 표시</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>채팅 페이지를 열어 활성 모델 사용해 보기</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>채팅 페이지를 열어 활성 모델 사용해 보기</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>알림 설정을 기본값으로 되돌리기</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>알림 설정을 기본값으로 되돌리기</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>장치가 연결되기 전에 릴레이가 장치를 확인하도록 요구</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델이 사용하는 메모리를 해제해요. 모델 파일은 디스크에 남아 있어요.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델이 사용하는 메모리를 해제해요. 모델 파일은 디스크에 남아 있어요.</value></data>
@@ -992,8 +977,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다운로드할 수 있는 모든 모델 찾아보기</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>앱이 권한을 요청하면 알림 표시</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>집 PC에 연결할 때 릴레이를 사용할 시점 선택</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모양 설정을 기본값으로 되돌리기</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모양 설정을 기본값으로 되돌리기</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>상태 검사</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>언어</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>앱 언어를 선택합니다. Windows 기본값은 Windows 표시 언어를 따릅니다.</value></data>
@@ -1025,7 +1008,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1036,9 +1019,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>이 장치에서는 비디오 도구를 사용할 수 없습니다.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1260,4 +1240,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>게임 또는 과부하 GPU 작업 실행 중 대기 중인 배치 작업 일시 중지</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>이 PC의 AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>속도 및 메모리</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>모델 및 저장소</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>다른 장치</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>모양과 느낌</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>설정</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>도구 액세스</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC의 스크립트와 다른 도구가 AI를 사용하도록 허용합니다</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 PC의 스크립트와 다른 도구가 AI를 사용하도록 허용합니다</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>도구 액세스</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>이 PC에서 도구 허용</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>이 PC에서 도구 허용</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>도구 액세스를 켜거나 끕니다. 꺼져 있는 동안에도 만든 토큰은 유지됩니다.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>기본값은 꺼짐입니다. 도구 토큰을 사용하면 이 PC의 스크립트, 편집기 또는 명령줄 프로그램이 앱을 거치지 않고 여기의 AI를 사용할 수 있습니다. 토큰은 이 PC에서만 작동하며 다른 기기에서는 사용할 수 없습니다. 각 토큰에는 할 수 있는 일, 분당 요청 수, 동시 요청 수, 만료 시점이라는 제한이 있습니다. 토큰은 언제든지 취소할 수 있습니다. 토큰 문자열은 만들 때 한 번만 표시됩니다.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>도구 액세스가 꺼져 있습니다. 어떤 도구도 토큰을 사용할 수 없고 새 토큰도 만들 수 없습니다. 만든 토큰은 유지되며 다시 켜면 작동합니다.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>도구 토큰</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>토큰 만들기</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>도구용 토큰을 만듭니다. 먼저 이름과 제한을 확인합니다.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>도구용 토큰을 만듭니다. 먼저 이름과 제한을 확인합니다.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>토큰 만들기</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>아직 도구 토큰이 없습니다. '토큰 만들기'를 선택해 스크립트나 편집기용으로 만드세요.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 토큰을 취소합니다. 도구가 즉시 작동을 멈춥니다. 토큰은 회색으로 목록에 남습니다.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 토큰을 취소합니다. 도구가 즉시 작동을 멈춥니다. 토큰은 회색으로 목록에 남습니다.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>취소</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>채팅</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>질문하고 글로 된 답변을 받습니다</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>임베딩</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>텍스트를 숫자로 바꿔 의미로 검색할 수 있게 합니다</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>이미지</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>이미지를 만들고 편집합니다</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>동영상</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>짧은 동영상을 만듭니다</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>음성</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>텍스트를 음성으로, 음성을 텍스트로 바꿉니다</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>토큰 이름을 64자 이내로 입력하세요.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>토큰이 할 수 있는 일을 하나 이상 선택하세요.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>분당 요청 수는 {0}에서 {1} 사이의 정수여야 합니다.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>동시 요청 수는 {0}에서 {1} 사이의 정수여야 합니다.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>일수는 {0}에서 {1} 사이의 정수여야 합니다.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>위 항목을 입력하면 이 토큰이 허용하는 내용이 표시됩니다.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” 토큰이 사용할 수 있는 것: {1}. 분당 최대 {2}건의 요청을 보내고 동시에 {3}건까지 실행할 수 있습니다. {4} 이 PC에서만 작동하며 언제든지 취소할 수 있습니다.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>만료일: {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>만료되지 않습니다.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0}에 만료되었습니다.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>사용 중</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>취소됨</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>만료됨</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>일시 중지됨: 도구 액세스가 꺼져 있음</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>마지막 사용: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>사용한 적 없음</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>사용 가능: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>분당 최대 {0}건, 동시에 {1}건</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} 취소</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>토큰 “{0}”을(를) 만들었습니다.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}”을(를) 취소할까요?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>“{0}”을(를) 사용하는 도구가 즉시 작동을 멈춥니다. 되돌릴 수 없지만 새 토큰을 만들 수 있습니다. 토큰은 회색으로 목록에 남습니다.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>취소</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}”이(가) 취소되었습니다.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>이름</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>예: 빌드 스크립트</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>토큰이 할 수 있는 일</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>분당 요청 수</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>동시 요청 수</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>만료까지(일)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>만료 없음</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>취소할 때까지 토큰이 작동합니다. 만료되지 않는 토큰은 유출되면 더 위험합니다.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>이 토큰이 허용하는 내용</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>도구 토큰 만들기</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>토큰 만들기</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>새 토큰</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>“{0}”용 토큰입니다. 도구에 붙여넣으세요.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>이 토큰을 볼 수 있는 것은 이번 한 번뿐입니다. 지금 복사하세요. 잃어버리면 취소하고 새로 만드세요.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>도구 토큰</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>복사</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>완료</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>클립보드에 복사했습니다.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>함께 작동하는 앱</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama 등 이미 가지고 있는 앱의 모델을 사용합니다</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama 등 이미 가지고 있는 앱의 모델을 사용합니다</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>이미 있는 앱 사용</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>이미 있는 앱 사용</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 PC에서 실행 중인 다른 앱의 모델을 사용할 수 있게 합니다. 기본적으로 꺼져 있습니다.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 PC에서 실행 중인 다른 앱의 모델을 사용할 수 있게 합니다. 기본적으로 꺼져 있습니다.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>기본적으로 꺼져 있습니다. 켜면 승인한 앱이 이 PC에서 실행 중인 Ollama, LM Studio, Jan 같은 앱의 모델을 사용할 수 있습니다. 요청은 이 PC의 해당 앱으로만 전달됩니다. 어떤 앱이 사용할 수 있는지는 장치 및 앱에서 선택합니다.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>꺼져 있습니다. 어떤 앱도 다른 앱의 모델을 사용할 수 없습니다. 아래 연결은 그대로 보관됩니다.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>이 PC에서 찾은 앱</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>알려진 앱이 이 PC에서 실행 중인지 지금 확인합니다. 백그라운드에서는 아무것도 확인하지 않습니다.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>알려진 앱이 이 PC에서 실행 중인지 지금 확인합니다. 백그라운드에서는 아무것도 확인하지 않습니다.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다시 찾기</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>다시 찾기</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 앱의 모델을 사용할 수 있도록 추가합니다.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 앱의 모델을 사용할 수 있도록 추가합니다.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>추가</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>내 앱</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>추가된 앱이 없습니다. 다시 찾기를 선택해 이 PC의 앱을 찾거나, 주소로 앱을 추가하세요.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>지금 이 앱에 물어보고 찾은 내용을 표시합니다.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>지금 이 앱에 물어보고 찾은 내용을 표시합니다.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>테스트</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱에 현재 모델 목록을 요청합니다.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱에 현재 모델 목록을 요청합니다.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>모델 새로 고침</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 연결을 제거합니다. 앱 자체에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 연결을 제거합니다. 앱 자체에서는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>제거</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API 키(선택 사항)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>키 붙여넣기</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>키를 저장합니다. 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>키를 저장합니다. 다시 표시되지 않습니다.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>키 저장</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>저장된 키를 제거합니다.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>저장된 키를 제거합니다.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>키 제거</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱의 모델을 표시하거나 숨깁니다.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱의 모델을 표시하거나 숨깁니다.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>여기서 이 앱을 켜거나 끕니다. 설정은 유지됩니다.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>여기서 이 앱을 켜거나 끕니다. 설정은 유지됩니다.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>승인한 앱이 이 모델을 보고 사용할 수 있게 합니다.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>승인한 앱이 이 모델을 보고 사용할 수 있게 합니다.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>앱에 표시</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 모델이 가능하다는 것을 알지만 해당 앱이 보고하지 않을 때 선택하세요. 선택하지 않으면 이 기능은 앱에 제공되지 않습니다.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 모델이 가능하다는 것을 알지만 해당 앱이 보고하지 않을 때 선택하세요. 선택하지 않으면 이 기능은 앱에 제공되지 않습니다.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>할 수 있는 것을 알고 있음</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>직접 추가</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC의 앱을 주소로 추가합니다.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 PC의 앱을 주소로 추가합니다.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>직접 추가</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>이 앱들과 제휴 관계가 없습니다. 이름은 이 앱이 사용할 수 있는 앱을 알리기 위해서만 사용됩니다.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama 등 실행 중인 앱의 모델 사용</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 앱이 이 PC의 Ollama 같은 다른 앱의 모델을 사용할 수 있게 합니다. 설정 &gt; 함께 작동하는 앱에서 “이미 있는 앱 사용”이 켜져 있을 때만 작동합니다.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 앱이 이 PC의 Ollama 같은 다른 앱의 모델을 사용할 수 있게 합니다. 설정 &gt; 함께 작동하는 앱에서 “이미 있는 앱 사용”이 켜져 있을 때만 작동합니다.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>함께 작동하는 앱</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>다시 찾기를 선택하면 이 PC에서 실행 중인 앱을 확인합니다. 백그라운드에서는 아무것도 검색하지 않습니다.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>응답한 알려진 앱이 없습니다. 앱이 열려 있고 로컬 서버가 시작되었는지 확인하거나, 주소로 추가하세요.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>이 PC에서 실행 중</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>이 PC에서 실행 중, API 키 필요</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>이 PC에서 응답 중</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>추가됨</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>추가</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>실행 중</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>실행 중 아님</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API 키 필요</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>예상대로 응답하지 않음</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>아직 확인하지 않음</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>모델 1개</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>모델 {0}개</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, 버전 {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API 키(선택 사항)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>앱이 요구할 때만 필요합니다. 이 PC에 Windows 계정용으로 보호되어 저장되며 다시 표시되지 않습니다.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>키 저장됨</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>저장된 키 없음</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>모델({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>모델을 찾지 못했습니다. 앱이 실행 중이고 모델이 있는지 확인하세요.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>예</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>아니요</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>이 앱에서 보고하지 않음</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>예, 직접 설정함</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>도구</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>구조화된 답변(JSON 스키마)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>이미지(비전)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>추론</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>임베딩</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>채팅</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>임베딩</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>앱 추가</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>이름(선택 사항)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>예: 내 로컬 서버</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>주소</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>요청은 이 PC의 이 앱으로만 전달됩니다. 이 PC의 주소(127.0.0.1 또는 ::1)만 허용됩니다.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>주소를 127.0.0.1:포트 형식으로 입력하세요. 예: http://127.0.0.1:8080</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>이름은 최대 {0}자까지 입력할 수 있습니다.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>문제</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}”을(를) 추가했습니다.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}”을(를) 제거했습니다. 해당 앱에서는 아무것도 삭제되지 않았습니다.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>“{0}”을(를) 제거할까요?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Portal AI Host에서 연결만 제거합니다. {0}에서는 아무것도 삭제되지 않으며 언제든 다시 추가할 수 있습니다.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>제거</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” 응답: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}”을(를) 사용할 수 없음: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>“{0}”의 모델을 업데이트했습니다: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>“{0}”의 키를 저장했습니다.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>“{0}”의 키를 제거했습니다.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>{0}와(과) 함께 작동</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} 및 {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} 추가</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} 테스트</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0}의 모델 새로 고침</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} 제거</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} 사용</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0}의 API 키</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0}의 키 저장</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0}의 키 제거</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0}의 모델</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0}을(를) 앱에 표시</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1}의 {0}, 직접 설정함</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>실행 중인 앱의 모델 사용, {0}용</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>켬</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>끔</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>세부 조정</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>세부 조정</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 페이지의 고급 설정 표시 또는 숨기기</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>기본값 복원</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>기본값 복원</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 페이지의 설정을 기본값으로 되돌립니다. 파일, 모델, 페어링된 장치는 변경되지 않습니다.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 페이지의 설정을 기본값으로 되돌립니다. 파일, 모델, 페어링된 장치는 변경되지 않습니다.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>{0}에 대해 더 알아보기</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>기본값을 복원할까요?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>다음 설정이 기본값으로 돌아갑니다:
+{0}
+
+파일, 모델, 페어링된 장치는 변경되지 않습니다.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>기본값 복원</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>이 페이지의 모든 항목이 이미 기본값입니다.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>설정을 기본값으로 복원했습니다.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host에 연결할 수 없어요.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>응답이 없어요. 실행 중인지 확인한 뒤 다시 시도하세요.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>변경됨</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>여기에는 기본값에서 바뀐 설정이 있어요.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>실행 중</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>중지됨</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>켬</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>끔</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>실행 중. {0} 모델이 로드되어 있어요.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>실행 중. 로드된 모델이 없어요.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>중지됨.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>집 PC인 {0}을(를) 사용하고 있어요.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. AI용으로 최대 {1}.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. AI용으로 최대 {1}. 게임 중에는 사용량을 줄여요.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. 메모리는 자동으로 정해져요.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. 메모리는 자동으로 정해져요. 게임 중에는 사용량을 줄여요.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>모델 1개, {1}에 {0}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>모델 {0}개, {2}에 {1}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>아직 모델이 없어요. {0}에 저장돼요.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>끔. 다른 장치는 이 PC를 사용할 수 없어요.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>켬. 아직 페어링된 장치가 없어요.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>켬. 장치 1대가 페어링되어 있어요.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>켬. 장치 {0}대가 페어링되어 있어요.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>테마: {0}. 재질: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>시스템</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>충돌 보고서를 보내고 있어요.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>충돌 보고서를 보내지 않아요.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>끔. 이 PC의 AI를 사용할 수 있는 도구가 없어요.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>켬. 아직 허용된 도구가 없어요.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>허용된 도구 1개.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>허용된 도구 {0}개.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>끔. 이 PC 자체의 모델만 사용해요.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>켬. 아직 추가된 앱이 없어요.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0}와(과) 함께 작동해요.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0}, {1}와(과) 함께 작동해요.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}, {1} 외 {2}개와 함께 작동해요.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>"{0}"라는 설정이 없어요. 다른 단어를 입력하거나 카드를 둘러보세요.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>결과 1개</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>결과 {0}개</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>시작 프로그램 부팅 windows 유휴 메모리 알림 집 pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>더 빠르게 느림 끊김 성능 게임 배터리 프로세서 그래픽 gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>공간 저장소 디스크 드라이브 폴더 다운로드 비디오</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>휴대폰 스마트폰 태블릿 노트북 페어링 외출 릴레이 원격</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>어둡게 밝게 테마 색 글자 크기 모션</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>충돌 보고서 데이터 개인 정보 보호</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>스크립트 토큰 개발자 액세스</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio 앱 기존</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>설정 찾기</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정 찾기</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>빠르게, 휴대폰, 릴레이 같은 단어를 입력하세요. Ctrl+F 또는 /를 누르면 여기로 와요.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>더 빠르게 만들기</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 선택이 표시된 상태로 속도 및 메모리 열기</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 선택이 표시된 상태로 속도 및 메모리 열기</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>휴대폰에서 사용하기</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>휴대폰이나 노트북을 페어링하는 단추에서 다른 장치 열기</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>휴대폰이나 노트북을 페어링하는 단추에서 다른 장치 열기</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>이미 있는 앱 사용하기</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 PC가 Ollama 같은 앱의 모델을 쓰게 하는 스위치에서 함께 작동하는 앱 열기</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 PC가 Ollama 같은 앱의 모델을 쓰게 하는 스위치에서 함께 작동하는 앱 열기</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>모델 저장 위치 고르기</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 폴더에서 모델 및 저장소 열기</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 폴더에서 모델 및 저장소 열기</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host에 다시 물어보기</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host 정보</value></data>
 </root>

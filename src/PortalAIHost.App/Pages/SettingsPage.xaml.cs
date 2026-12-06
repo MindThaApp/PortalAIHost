@@ -1,28 +1,41 @@
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
-using Portal.AiHost.Core.Remote;
+using PortalAIHost.App.Pages.Settings;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Pages;
 
+/// <summary>
+/// Settings: a home with eight topics, and one topic page at a time (a content swap inside this page, so the main
+/// navigation never changes). Every topic page is bound to the one <see cref="SettingsViewModel"/> this page owns.
+/// </summary>
 public sealed partial class SettingsPage : Page
 {
+    private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
+    private readonly SettingsHome _homeControl;
+    private string? _currentPage;
+
     public SettingsPage()
     {
         ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
+        Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
+        WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
+        Home = new SettingsHomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, ViewModel);
         InitializeComponent();
-        CrashWhatsSent.NavigateUri = new Uri(Links.PrivacyUrl);
+        _homeControl = new SettingsHome(ViewModel, Home);
+        _homeControl.OpenRequested += OpenLink;
+        HomeHost.Content = _homeControl;
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SettingsViewModel.MessageKind)) ShowSeverity();
-            if (e.PropertyName == nameof(SettingsViewModel.PerformanceMessageKind)) ShowPerformanceSeverity();
-            if (e.PropertyName == nameof(SettingsViewModel.PairingQrText)) ShowQr();
         };
-        ShowPerformanceSeverity();
         ViewModel.PairRequested += () => _ = ClientFlows.PairHomePcAsync();
         ShowSeverity();
     }
@@ -31,96 +44,14 @@ public sealed partial class SettingsPage : Page
 
     public AppModelsViewModel AppModels { get; }
 
-    /// <summary>Copies the pairing link (the text of the QR code). Never throws: a busy clipboard is retried, then ignored.</summary>
-    private void OnCopyPairingLink(object sender, RoutedEventArgs e)
-    {
-        var text = ViewModel.PairingLinkText;
-        if (text.Length == 0) return;
-        for (var attempt = 0; attempt < 3; attempt++)
-        {
-            try
-            {
-                var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
-                package.SetText(text);
-                Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
-                return;
-            }
-            catch (System.Runtime.InteropServices.COMException)
-            {
-                System.Threading.Thread.Sleep(50);
-            }
-        }
-    }
+    /// <summary>The live cards of the Settings home.</summary>
+    public SettingsHomeViewModel Home { get; }
 
-    private void OnModelControlToggled(object sender, RoutedEventArgs e)
-    {
-        if (sender is ToggleSwitch { Tag: string id } toggle) _ = ViewModel.SetModelControlAsync(id, toggle.IsOn);
-    }
+    public ToolAccessViewModel Tools { get; }
 
-    private void OnTakeBack(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement { Tag: string kind }) ViewModel.TakeBackCommand.Execute(kind);
-    }
+    public WorksWithViewModel WorksWith { get; }
 
-    private void OnRemoveDevice(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement { Tag: string id }) ViewModel.RemoveDeviceCommand.Execute(id);
-    }
-
-    private void OnFlavourAction(object sender, RoutedEventArgs e)
-    {
-        if (sender is FrameworkElement { Tag: string id }) ViewModel.ActOnFlavourCommand.Execute(id);
-    }
-
-    /// <summary>Draws the pairing QR code: black modules on white with the 4-module quiet zone, 6 pixels per module.</summary>
-    private void ShowQr()
-    {
-        var text = ViewModel.PairingQrText;
-        if (text.Length == 0)
-        {
-            PairingQr.Source = null;
-            return;
-        }
-
-        try
-        {
-            var qr = QrCode.Encode(text);
-            const int scale = 6, quiet = 4;
-            var side = (qr.Size + 2 * quiet) * scale;
-            var pixels = new byte[side * side * 4];
-            Array.Fill(pixels, (byte)0xFF);
-            for (var y = 0; y < qr.Size; y++)
-            {
-                for (var x = 0; x < qr.Size; x++)
-                {
-                    if (!qr[x, y]) continue;
-                    for (var dy = 0; dy < scale; dy++)
-                    {
-                        for (var dx = 0; dx < scale; dx++)
-                        {
-                            var i = (((y + quiet) * scale + dy) * side + (x + quiet) * scale + dx) * 4;
-                            pixels[i] = pixels[i + 1] = pixels[i + 2] = 0; // blue, green, red; alpha stays opaque
-                        }
-                    }
-                }
-            }
-
-            var bitmap = new Microsoft.UI.Xaml.Media.Imaging.WriteableBitmap(side, side);
-            using (var stream = System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions.AsStream(bitmap.PixelBuffer))
-            {
-                stream.Write(pixels, 0, pixels.Length);
-            }
-
-            bitmap.Invalidate();
-            PairingQr.Source = bitmap;
-        }
-        catch (ArgumentException)
-        {
-            PairingQr.Source = null; // too long for the code: the digits above still work
-        }
-    }
-
-    private void ShowPerformanceSeverity() => PerformanceResultBar.Severity = ViewModel.PerformanceMessageKind switch
+    private void ShowSeverity() => ResultBar.Severity = ViewModel.MessageKind switch
     {
         SettingsViewModel.MessageSuccess => InfoBarSeverity.Success,
         SettingsViewModel.MessageWarning => InfoBarSeverity.Warning,
@@ -128,60 +59,229 @@ public sealed partial class SettingsPage : Page
         _ => InfoBarSeverity.Informational,
     };
 
-    /// <summary>Brings the Performance section into view when a protocol link asked for it.</summary>
+    private UserControl CreateTopic(string page) => page switch
+    {
+        SettingsSections.Ai => new AiSettings(ViewModel),
+        SettingsSections.Speed => new SpeedSettings(ViewModel),
+        SettingsSections.Models => new ModelsSettings(ViewModel, AppModels),
+        SettingsSections.Devices => new DevicesSettings(ViewModel),
+        SettingsSections.Look => new LookSettings(ViewModel),
+        SettingsSections.Tools => new ToolsSettings(Tools),
+        SettingsSections.WorksWith => new WorksWithSettings(WorksWith),
+        _ => new PrivacySettings(ViewModel),
+    };
+
+    private bool ReducedMotion => AppearanceMath.ReducedMotion(AppServices.Shell.State.Appearance.Motion, _uiSettings.AnimationsEnabled);
+
+    /// <summary>Opens a topic page and brings the anchored part into view. The page is drawn first; the slide runs after.</summary>
+    public void ShowTopic(string page, string? anchor = null)
+    {
+        var topic = CreateTopic(page);
+        TopicHost.Content = topic;
+        _currentPage = page;
+        HomeHost.Visibility = Visibility.Collapsed;
+        TopicHost.Visibility = Visibility.Visible;
+        HomeTitle.Visibility = Visibility.Collapsed;
+        BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Visible;
+        TopicTitle.Text = Home.Card(page).Title;
+        Scroller.ChangeView(null, 0, null, true);
+        PlayDrillIn();
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            BackButton.Focus(FocusState.Programmatic);
+            if (topic is ISettingsTopic t) t.ShowAnchor(anchor);
+        });
+    }
+
+    /// <summary>Goes back to the topics and puts the focus on the topic just left.</summary>
+    public void ShowHome()
+    {
+        var left = _currentPage;
+        _currentPage = null;
+        TopicHost.Content = null;
+        TopicHost.Visibility = Visibility.Collapsed;
+        HomeHost.Visibility = Visibility.Visible;
+        HomeTitle.Visibility = Visibility.Visible;
+        BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Collapsed;
+        _ = Home.RefreshAsync();
+        if (left is not null) DispatcherQueue.TryEnqueue(() => _homeControl.FocusCard(left));
+    }
+
+    private void PlayDrillIn()
+    {
+        // The shared motion token; skipped when Windows animations are off or the user chose reduced motion.
+        if (ReducedMotion)
+        {
+            TopicHost.Opacity = 1;
+            return;
+        }
+
+        var slide = TopicHost.RenderTransform as TranslateTransform;
+        if (slide is null) TopicHost.RenderTransform = slide = new TranslateTransform();
+        var from = FlowDirection == FlowDirection.RightToLeft ? -24 : 24;
+        var board = new Storyboard();
+        board.Children.Add(Animate(TopicHost, "Opacity", 0, 1));
+        board.Children.Add(Animate(slide, "X", from, 0));
+        board.Begin();
+    }
+
+    private static DoubleAnimationUsingKeyFrames Animate(DependencyObject target, string property, double from, double to)
+    {
+        // Each key frame needs its own KeySpline: one instance cannot be attached to two frames.
+        var spline = new KeySpline
+        {
+            ControlPoint1 = new Windows.Foundation.Point(Motion.CurveX1, Motion.CurveY1),
+            ControlPoint2 = new Windows.Foundation.Point(Motion.CurveX2, Motion.CurveY2),
+        };
+        var a = new DoubleAnimationUsingKeyFrames();
+        a.KeyFrames.Add(new DiscreteDoubleKeyFrame { KeyTime = TimeSpan.Zero, Value = from });
+        a.KeyFrames.Add(new SplineDoubleKeyFrame { KeyTime = Motion.Base, Value = to, KeySpline = spline });
+        Storyboard.SetTarget(a, target);
+        Storyboard.SetTargetProperty(a, property);
+        return a;
+    }
+
+    /// <summary>Opens a link such as "speed", "speed/memory" or "devices/pair"; on the page it names, only the setting is shown.</summary>
+    private void OpenLink(string link)
+    {
+        var (page, anchor) = SettingsSections.Parse(link);
+        if (page is null) return;
+        if (_currentPage == page)
+        {
+            if (TopicHost.Content is ISettingsTopic same) DispatcherQueue.TryEnqueue(() => same.ShowAnchor(anchor));
+            return;
+        }
+
+        ShowTopic(page, anchor);
+    }
+
+    private void FocusSearch()
+    {
+        SearchBox.Focus(FocusState.Programmatic);
+        if (SearchBox.Text.Length > 0 && FindTextBox(SearchBox) is { } box) box.SelectAll();
+    }
+
+    private static TextBox? FindTextBox(DependencyObject root)
+    {
+        var count = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is TextBox box) return box;
+            if (FindTextBox(child) is { } found) return found;
+        }
+
+        return null;
+    }
+
+    private void OnFindAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        args.Handled = true;
+        FocusSearch();
+    }
+
+    private void OnSearchTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        if (args.Reason != AutoSuggestionBoxTextChangeReason.UserInput) return;
+        var results = Home.Search(sender.Text);
+        sender.ItemsSource = results.Count == 0 ? null : results;
+    }
+
+    private void OnSearchSubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        var chosen = args.ChosenSuggestion as SettingsSearchResult ?? Home.Search(args.QueryText).FirstOrDefault();
+        if (chosen is null) return;
+        sender.Text = "";
+        sender.ItemsSource = null;
+        Home.Announcement = "";
+        OpenLink(chosen.Hit.Link);
+    }
+
+    // Esc clears the search; a second Esc hands the focus on to the page.
+    private void OnSearchKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != Windows.System.VirtualKey.Escape || e.Handled) return;
+        e.Handled = true;
+        if (SearchBox.Text.Length > 0)
+        {
+            SearchBox.Text = "";
+            SearchBox.ItemsSource = null;
+            Home.Announcement = "";
+        }
+        else
+        {
+            FocusManager.TryMoveFocus(FocusNavigationDirection.Down);
+        }
+    }
+
+    private void OnBack(object sender, RoutedEventArgs e) => ShowHome();
+
+    private void OnBackAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (_currentPage is null) return;
+        args.Handled = true;
+        ShowHome();
+    }
+
+    // Backspace goes back too, but never while the user is typing.
+    private void OnPageKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        // "/" jumps to the search box, as in most apps, but never while the person is typing.
+        if (e.Key is Windows.System.VirtualKey.Divide or (Windows.System.VirtualKey)191 && !e.Handled
+            && e.OriginalSource is not (TextBox or PasswordBox or RichEditBox or AutoSuggestBox or ComboBox))
+        {
+            e.Handled = true;
+            FocusSearch();
+            return;
+        }
+
+        if (e.Key != Windows.System.VirtualKey.Back || _currentPage is null || e.Handled) return;
+        if (e.OriginalSource is TextBox or PasswordBox or RichEditBox or AutoSuggestBox) return;
+        e.Handled = true;
+        ShowHome();
+    }
+
+    // The mouse back button.
+    private void OnPagePointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (_currentPage is null || e.Pointer.PointerDeviceType != PointerDeviceType.Mouse) return;
+        if (!e.GetCurrentPoint(this).Properties.IsXButton1Pressed) return;
+        e.Handled = true;
+        ShowHome();
+    }
+
+    /// <summary>Opens the topic a link asked for ("speed", "speed/easeoff", or an old name such as "performance").</summary>
     public void ShowPendingSection()
     {
         var section = AppServices.PendingSettingsSection;
         AppServices.PendingSettingsSection = null;
-        if (section == "performance")
+        var (page, anchor) = SettingsSections.Parse(section);
+        if (page is null) return;
+        if (_currentPage == page)
         {
-            DispatcherQueue.TryEnqueue(() => PerformanceHeader.StartBringIntoView());
+            if (TopicHost.Content is ISettingsTopic same) DispatcherQueue.TryEnqueue(() => same.ShowAnchor(anchor));
+            return;
         }
-    }
 
-    private void ShowSeverity() => ResultBar.Severity = RemoteResultBar.Severity = ViewModel.MessageKind switch
-    {
-        SettingsViewModel.MessageSuccess => InfoBarSeverity.Success,
-        SettingsViewModel.MessageWarning => InfoBarSeverity.Warning,
-        SettingsViewModel.MessageError => InfoBarSeverity.Error,
-        _ => InfoBarSeverity.Informational,
-    };
-
-    // The folder applies when the box loses focus or Enter is pressed: checked first, then saved.
-    private void OnFolderLostFocus(object sender, RoutedEventArgs e) => ViewModel.CommitFolderCommand.Execute(null);
-
-    private void OnFolderKeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        if (e.Key != Windows.System.VirtualKey.Enter) return;
-        e.Handled = true;
-        ViewModel.CommitFolderCommand.Execute(null);
+        ShowTopic(page, anchor);
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         _ = AppModels.LoadAsync();
+        _ = Tools.LoadAsync();
+        _ = WorksWith.LoadAsync();
+        // The home reads the Host on its own, off the window thread; the cards show placeholders until it answers.
+        var refresh = Home.RefreshAsync();
         await ViewModel.LoadAsync();
         ShowPendingSection();
+        await refresh;
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
+        Home.Dispose();
         AppModels.Dispose();
         ViewModel.Dispose();
-    }
-
-    private void OnNvidiaTipClosed(InfoBar sender, InfoBarClosedEventArgs args)
-    {
-        if (args.Reason == InfoBarCloseReason.CloseButton) ViewModel.DismissNvidiaTip();
-    }
-
-    private void OnNvidiaTipShow(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => EnginesCard.StartBringIntoView();
-
-    private void OnDownloadEngine(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-    {
-        if (sender is Microsoft.UI.Xaml.Controls.Button { Tag: EngineRowViewModel row })
-        {
-            ViewModel.DownloadEngineCommand.Execute(row);
-        }
     }
 }

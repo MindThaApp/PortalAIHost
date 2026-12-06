@@ -166,6 +166,12 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 _digests.Add(_keyCreated ? [] : digest);
             }
 
+            _toolDigests.Clear();
+            foreach (var tool in data.ToolTokens)
+            {
+                _toolDigests.Add(_keyCreated ? [] : DecodeDigest(tool.TokenHash));
+            }
+
             _store = store;
             _data = data;
             _ready = true;
@@ -399,8 +405,54 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
             return stored is null
                 ? AppControl.Default
                 : new AppControl(stored.Paused, Enum.IsDefined((AppPriority)stored.Priority)
-                    ? (AppPriority)stored.Priority : AppPriority.Normal);
+                    ? (AppPriority)stored.Priority : AppPriority.Normal)
+                {
+                    UseExternalModels = stored.UseExternalModels,
+                };
         }
+    }
+
+    public Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(appId);
+        lock (_gate)
+        {
+            EnsureReadyLocked();
+            if (!_data.Clients.Any(c => c.AppId == appId))
+            {
+                throw new ApiException(ErrorCodes.NotFound, "Unknown app id.");
+            }
+
+            var existing = _data.AppControls.FirstOrDefault(a => a.AppId == appId);
+            var previous = existing?.UseExternalModels;
+            var target = existing ?? new StoredAppControl { AppId = appId };
+            if (existing is null)
+            {
+                _data.AppControls.Add(target);
+            }
+
+            target.UseExternalModels = allowed;
+            try
+            {
+                SaveLocked();
+            }
+            catch
+            {
+                if (previous is null)
+                {
+                    _data.AppControls.Remove(target);
+                }
+                else
+                {
+                    target.UseExternalModels = previous.Value;
+                }
+
+                throw;
+            }
+        }
+
+        Changed?.Invoke(this, EventArgs.Empty);
+        return Task.CompletedTask;
     }
 
     public Task SetAsync(string appId, bool? paused, AppPriority? priority, CancellationToken ct)
@@ -418,6 +470,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
             var previous = existing is null ? null : new StoredAppControl
             {
                 AppId = existing.AppId, Paused = existing.Paused, Priority = existing.Priority,
+                UseExternalModels = existing.UseExternalModels,
             };
             var target = existing ?? new StoredAppControl { AppId = appId };
             if (existing is null)
@@ -476,6 +529,19 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 var stored = _digests[i];
                 var equal = stored.Length == digest.Length && TokenHasher.DigestEquals(stored, digest);
                 match = equal ? i : match;
+            }
+
+            var toolMatch = -1;
+            for (var i = 0; i < _toolDigests.Count; i++)
+            {
+                var stored = _toolDigests[i];
+                var equal = stored.Length == digest.Length && TokenHasher.DigestEquals(stored, digest);
+                toolMatch = equal ? i : toolMatch;
+            }
+
+            if (toolMatch >= 0 && match < 0)
+            {
+                return Task.FromResult(ValidateToolLocked(_data.ToolTokens[toolMatch]));
             }
 
             if (match < 0)
@@ -594,6 +660,12 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         if (!validation.IsValid)
         {
             throw new ApiException(validation.ErrorCode ?? ErrorCodes.TokenInvalid, "The token is not valid.");
+        }
+
+        if (validation.Principal!.Tool is not null)
+        {
+            // Tool tokens are only ever made by the user in the host.
+            throw new ApiException(ErrorCodes.InvalidRequest, "Tool tokens cannot be rotated.");
         }
 
         lock (_gate)
@@ -796,7 +868,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         while (true)
         {
             var id = TokenFormat.NewId("tk_", 8);
-            if (!_data.Clients.Any(c => c.TokenId == id))
+            if (!_data.Clients.Any(c => c.TokenId == id) && !_data.ToolTokens.Any(t => t.TokenId == id))
             {
                 return id;
             }

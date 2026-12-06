@@ -274,15 +274,12 @@ Ctrl+2: Modellen
 Ctrl+3: Apparaten en apps
 Ctrl+4: Uitproberen
 Ctrl+, : Instellingen
+Ctrl+F: Een instelling zoeken
 F1: Over
 Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Sluiten</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Algemeen</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Algemene instellingen naar standaard herstellen</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Meldingen</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaard herstellen, meldingsinstellingen</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Korte berichten van Windows wanneer iets je aandacht nodig heeft en dit venster gesloten is. Ze blijven stil terwijl een programma op volledig scherm vooraan staat, en ze worden nooit vaker dan eens per paar minuten herhaald.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Een modeldownload is klaar of mislukt</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Aan</value></data>
@@ -297,8 +294,6 @@ Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Melden wanneer de AI-engine stopt of een controle mislukt</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Privacy</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaard herstellen, privacyinstellingen</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Crashrapporten versturen</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Uit</value></data>
@@ -309,12 +304,8 @@ Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Stuur crashrapporten zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stuur crashrapporten zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Modellenmap</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellenmap naar standaard herstellen</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Wordt toegepast wanneer je Enter drukt of het vak verlaat. Laat leeg voor de standaardmap. Modellen die je al hebt, blijven waar ze zijn, tenzij je ervoor kiest ze te verplaatsen.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Weergave</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Weergave naar standaard herstellen</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Thema</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thema</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Vensteroppervlak</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen. Alles blijft op deze pc. Beschikbaar op Intel- en AMD-pc&apos;s, niet op Arm-pc&apos;s.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Duidelijker waar uw chats draaien</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Apps kunnen nu zien of deze pc of een gekoppelde pc een chat beantwoordt.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Andere tools op deze pc kunnen toestemming krijgen om Portal AI Host te gebruiken via een token dat u maakt en goedkeurt in Instellingen &gt; Toegang voor tools. Het staat standaard uit, elk token heeft limieten en u kunt het meteen intrekken.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Instellingen zijn makkelijker te vinden</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Instellingen is nu een korte lijst met onderwerpen in plaats van één lange pagina: AI van deze pc, Snelheid en geheugen, Modellen en opslag, Andere apparaten, Uiterlijk en gevoel, Privacy, Toegang voor tools. De beschrijvingen voor schermlezers van twee schakelaars zijn ook gecorrigeerd.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Een verzoek op deze pc houden</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Apps kunnen nu vragen dat een verzoek nooit naar uw andere pc wordt gestuurd.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Toon het</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Toon: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Begrepen</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} vrijgemaakt. Sommige items zijn blijven staan waar ze staan:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Er is geen ruimte vrijgemaakt: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Het model kon niet worden verwijderd</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Mijn modellen daarheen verplaatsen</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Verplaatsen annuleren</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Mijn modellen daarheen verplaatsen</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Verplaatsen annuleren</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Vandaag laatst gebruikt</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Gisteren laatst gebruikt</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>{0} dagen geleden laatst gebruikt</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>Mijn modellen verplaatsen</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Je modellen worden verplaatst, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Prestaties</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Prestatie-instellingen naar standaard herstellen</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Prestaties</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Prestaties</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Maximaal geheugen voor AI</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Andere apparaten AI op deze pc laten gebruiken</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Standaard uit. Wanneer aan, kunnen je eigen telefoon, laptop of tablet op dit thuisnetwerk vragen om de AI op deze pc te gebruiken. Een apparaat moet eerst met een code worden gekoppeld, en elke app erop heeft nog steeds je goedkeuring nodig. Je kunt een apparaat op elk moment verwijderen.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Een apparaat koppelen</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Een apparaat koppelen</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Een apparaat koppelen</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Open op het andere apparaat de Portal-app, kies om verbinding te maken met een pc en scan deze code, of typ de letters en cijfers over. De app controleert eerst of hij met deze pc praat voordat er iets wordt verstuurd. De code werkt één keer, gedurende 5 minuten.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR-code voor koppelen</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Koppelen annuleren</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Koppelen annuleren</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Koppelen annuleren</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Gekoppelde apparaten</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Nog geen apparaat gekoppeld.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Verwijderen</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Modelbeheer</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Uit</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geheugen vrijmaken terwijl een programma op volledig scherm of een spel draait</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de pagina Modellen om betere modellen te zien</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de pagina Modellen om betere modellen te zien</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de prestatie-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de prestatie-instellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geheugen vrijmaken terwijl de pc op de accu draait</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een kant-en-klare balans tussen snelheid en geheugengebruik</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat gekoppelde apparaten deze pc bereiken van buiten je thuisnetwerk</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Maak een code om een nieuw apparaat te koppelen</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Maak een code om een nieuw apparaat te koppelen</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stuur crashrapporten om problemen te helpen oplossen</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta een apparaat toe een bestaande koppeling te vervangen</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta een apparaat toe een model te ontladen dat uw eigen apps gebruiken</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel animatie wordt gebruikt</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ga terug naar de standaard modellenmap</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ga terug naar de standaard modellenmap</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta toe dat de thuis-pc buitenshuis via de relay bereikt wordt</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Probeer de modellijst opnieuw te laden</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Probeer de modellijst opnieuw te laden</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies of deze pc zelf modellen draait of je thuis-pc gebruikt</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Start de host zodat apps hem kunnen gebruiken</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Start de host zodat apps hem kunnen gebruiken</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de algemene instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de algemene instellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wat er gebeurt wanneer de thuis-pc niet bereikbaar is</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel ruimte er tussen items zit</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoe groot de tekst is</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoelang de host zonder verzoeken wacht voordat hij het modelgeheugen vrijmaakt</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geheugen vrijmaken terwijl een andere app hard werkt</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verlaag de prioriteit en het processorgebruik van de AI terwijl een Portal-app bezig is met live werk</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit apparaat. Het moet opnieuw koppelen om verbinding te maken.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit apparaat. Het moet opnieuw koppelen om verbinding te maken.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop het verplaatsen van de modellen</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop het verplaatsen van de modellen</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer een download klaar is of mislukt</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de privacy-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de privacy-instellingen terug naar de standaardwaarden</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Voer de gezondheidscontroles opnieuw uit</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voer de gezondheidscontroles opnieuw uit</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel geheugen modellen mogen gebruiken</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer iets je aandacht nodig heeft</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de chatpagina om het actieve model te proberen</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de chatpagina om het actieve model te proberen</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de meldingsinstellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de meldingsinstellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vereis dat de relay apparaten controleert voordat ze verbinden</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Blader door alle modellen die gedownload kunnen worden</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer een app om toestemming vraagt</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies wanneer de relay wordt gebruikt om de thuis-pc te bereiken</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gezondheidscontroles</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Taal</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies de taal voor de app. Windows-standaard volgt de Windows-weergavetaal.</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Videohulpmiddelen zijn niet beschikbaar op dit apparaat.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Batchtaken in de wachtrij pauzeren tijdens een game of zware GPU-belasting</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI van deze pc</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Met Windows starten, geheugen vrijmaken bij inactiviteit, meldingen en een thuis-pc gebruiken</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Met Windows starten, geheugen vrijmaken bij inactiviteit, meldingen en een thuis-pc gebruiken</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Snelheid en geheugen</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prestatievoorinstelling, geheugen- en processorlimieten, wanneer terugschakelen, videokaarten en engines</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prestatievoorinstelling, geheugen- en processorlimieten, wanneer terugschakelen, videokaarten en engines</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modellen en opslag</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellenmap, het model van elke app en videouitvoer</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellenmap, het model van elke app en videouitvoer</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Andere apparaten</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat andere apparaten deze pc gebruiken, koppel een apparaat en toegang buitenshuis</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat andere apparaten deze pc gebruiken, koppel een apparaat en toegang buitenshuis</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Uiterlijk en gevoel</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Taal, thema, materiaal, hoeken, dichtheid, tekstgrootte en beweging</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Taal, thema, materiaal, hoeken, dichtheid, tekstgrootte en beweging</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Crashrapporten en wat er wordt verzonden</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Crashrapporten en wat er wordt verzonden</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Terug naar Instellingen</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Terug naar Instellingen</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat scripts en andere tools op deze pc de AI gebruiken</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat scripts en andere tools op deze pc de AI gebruiken</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Tools op deze pc toestaan</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tools op deze pc toestaan</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schakel toegang voor tools in of uit. Gemaakte tokens blijven bewaard zolang het uit staat.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Standaard uit. Met een tooltoken kan een script, editor of opdrachtregelprogramma op deze pc hier de AI gebruiken zonder via een app te gaan. Tokens werken alleen op deze pc, nooit vanaf andere apparaten. Elk token heeft limieten: wat het mag doen, hoeveel verzoeken per minuut, hoeveel tegelijk en wanneer het verloopt. U kunt een token op elk moment intrekken. De tekst van het token wordt maar één keer getoond, bij het maken.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Toegang voor tools staat uit. Geen enkele tool kan een token gebruiken en er kunnen geen nieuwe tokens worden gemaakt. Gemaakte tokens blijven bewaard en werken weer zodra u het inschakelt.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Tooltokens</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Token maken</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Maak een token voor een tool. U controleert eerst de naam en de limieten.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Maak een token voor een tool. U controleert eerst de naam en de limieten.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Token maken</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Nog geen tooltokens. Kies Token maken om er een te maken voor een script of editor.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dit token intrekken. De tool werkt meteen niet meer. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dit token intrekken. De tool werkt meteen niet meer. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Intrekken</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Vragen stellen en geschreven antwoorden krijgen</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Tekst omzetten in getallen om op betekenis te zoeken</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Afbeeldingen maken en wijzigen</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Korte video's maken</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Spraak</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Tekst in spraak en spraak in tekst omzetten</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Geef het token een naam van maximaal 64 tekens.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Vink minstens één ding aan dat het token mag doen.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Verzoeken per minuut moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Gelijktijdige verzoeken moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Dagen moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Vul de velden hierboven in om te zien wat dit token toestaat.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” mag gebruiken: {1}. Het mag maximaal {2} verzoeken per minuut sturen en {3} tegelijk uitvoeren. {4} Het werkt alleen op deze pc en u kunt het op elk moment intrekken.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Verloopt op {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Verloopt nooit.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Verlopen op {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Actief</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Ingetrokken</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Verlopen</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Gepauzeerd: toegang voor tools staat uit</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Laatst gebruikt: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Nog nooit gebruikt</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Mag gebruiken: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Maximaal {0} verzoeken per minuut, {1} tegelijk</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} intrekken</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token “{0}” is gemaakt.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}” intrekken?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>De tool die “{0}” gebruikt, werkt meteen niet meer. Dit kan niet ongedaan worden gemaakt, maar u kunt een nieuw token maken. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Intrekken</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” is ingetrokken.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Naam</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Bijvoorbeeld: buildscript</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Wat het token mag doen</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Verzoeken per minuut</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Gelijktijdige verzoeken</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Verloopt na (dagen)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Verloopt nooit</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Het token werkt tot u het intrekt. Een token dat nooit verloopt is riskanter als het uitlekt.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Wat dit token toestaat</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Een tooltoken maken</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Token maken</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Uw nieuwe token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token voor “{0}”. Plak het in de tool.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Dit is de enige keer dat u dit token kunt zien. Kopieer het nu. Als u het kwijtraakt, trek het dan in en maak een nieuw token.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Tooltoken</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Naar het klembord gekopieerd.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopiëren is mislukt. Selecteer de tekst en kopieer hem zelf.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Werkt met</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gebruik modellen van apps die u al hebt, zoals Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gebruik modellen van apps die u al hebt, zoals Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Apps gebruiken die ik al heb</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps gebruiken die ik al heb</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat apps die u goedkeurt de modellen van andere apps op deze pc gebruiken. Standaard uit.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat apps die u goedkeurt de modellen van andere apps op deze pc gebruiken. Standaard uit.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Standaard uit. Als dit aan staat, kunnen apps die u goedkeurt de modellen gebruiken van apps zoals Ollama, LM Studio of Jan die op deze pc draaien. Prompts gaan alleen naar die apps, op deze pc. Bij Apparaten en apps kiest u welke apps ze mogen gebruiken.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Uitgeschakeld. Geen enkele app kan modellen van andere apps gebruiken. De verbindingen hieronder blijven bewaard.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Gevonden op deze pc</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Controleert nu of bekende apps op deze pc draaien. Op de achtergrond wordt niets gecontroleerd.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Controleert nu of bekende apps op deze pc draaien. Op de achtergrond wordt niets gecontroleerd.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opnieuw zoeken</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Opnieuw zoeken</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Voegt deze app toe, zodat apps die u goedkeurt de modellen ervan kunnen gebruiken.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voegt deze app toe, zodat apps die u goedkeurt de modellen ervan kunnen gebruiken.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Uw apps</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Nog geen apps toegevoegd. Kies Opnieuw zoeken om apps op deze pc te vinden, of voeg er een toe met het adres.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vraagt deze app nu en toont wat er is gevonden.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vraagt deze app nu en toont wat er is gevonden.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Testen</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vraagt deze app om de huidige lijst met modellen.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vraagt deze app om de huidige lijst met modellen.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Modellen vernieuwen</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijdert deze verbinding. Er wordt niets verwijderd uit de app zelf.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijdert deze verbinding. Er wordt niets verwijderd uit de app zelf.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API-sleutel (optioneel)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Plak een sleutel</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alleen nodig als de app erom vraagt. De sleutel wordt op deze pc opgeslagen, beveiligd voor uw Windows-account, en nooit meer getoond.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alleen nodig als de app erom vraagt. De sleutel wordt op deze pc opgeslagen, beveiligd voor uw Windows-account, en nooit meer getoond.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slaat de sleutel op. Hij wordt niet meer getoond.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Slaat de sleutel op. Hij wordt niet meer getoond.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Sleutel opslaan</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijdert de opgeslagen sleutel.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijdert de opgeslagen sleutel.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Sleutel verwijderen</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toont of verbergt de modellen van deze app.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Toont of verbergt de modellen van deze app.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet deze app hier aan of uit. De instellingen blijven bewaard.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet deze app hier aan of uit. De instellingen blijven bewaard.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat de apps die u goedkeurt dit model zien en gebruiken.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat de apps die u goedkeurt dit model zien en gebruiken.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Tonen aan apps</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vink aan als u weet dat dit model dit kan en de app het niet meldt. Zonder vinkje wordt deze functie niet aan apps aangeboden.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vink aan als u weet dat dit model dit kan en de app het niet meldt. Zonder vinkje wordt deze functie niet aan apps aangeboden.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Ik weet dat het kan</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Handmatig toevoegen</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Voegt een app toe met het adres op deze pc.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voegt een app toe met het adres op deze pc.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Handmatig toevoegen</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Niet gelieerd aan deze apps. Hun namen worden alleen gebruikt om te zeggen welke apps deze app kan gebruiken.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Modellen gebruiken van apps die u uitvoert, zoals Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat deze app modellen van andere apps op deze pc gebruiken, zoals Ollama. Werkt alleen zolang “Apps gebruiken die ik al heb” aan staat in Instellingen &gt; Werkt met.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat deze app modellen van andere apps op deze pc gebruiken, zoals Ollama. Werkt alleen zolang “Apps gebruiken die ik al heb” aan staat in Instellingen &gt; Werkt met.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Werkt met</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Kies Opnieuw zoeken om te zien welke apps op deze pc draaien. Op de achtergrond wordt niets gescand.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Geen bekende app antwoordde. Controleer of de app open is en de lokale server is gestart, of voeg de app toe met het adres.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Draait op deze pc</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Draait op deze pc, vraagt om een API-sleutel</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Antwoordt op deze pc</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Toegevoegd</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Draait</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Draait niet</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Uitgeschakeld</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Vraagt om een API-sleutel</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Antwoordt niet zoals verwacht</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Nog niet gecontroleerd</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 model</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} modellen</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, versie {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API-sleutel (optioneel)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Alleen nodig als de app erom vraagt. De sleutel wordt op deze pc opgeslagen, beveiligd voor uw Windows-account, en nooit meer getoond.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Sleutel opgeslagen</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Geen sleutel opgeslagen</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modellen ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Geen modellen gevonden. Controleer of de app draait en een model heeft.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Nee</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Niet gemeld door deze app</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Ja, door u ingesteld</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Hulpmiddelen</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Gestructureerde antwoorden (JSON-schema)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Afbeeldingen (visie)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Redeneren</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Een app toevoegen</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Naam (optioneel)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Bijvoorbeeld: Mijn lokale server</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Prompts gaan alleen naar deze app op deze pc. Alleen adressen op deze pc (127.0.0.1 of ::1) worden geaccepteerd.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Voer het adres in als 127.0.0.1:poort, bijvoorbeeld http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>De naam mag maximaal {0} tekens lang zijn.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Probleem</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>“{0}” is toegevoegd.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>“{0}” is verwijderd. Er is niets verwijderd uit die app.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>“{0}” verwijderen?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Dit verwijdert alleen de verbinding uit Portal AI Host. Er wordt niets verwijderd uit {0}, en u kunt de app op elk moment opnieuw toevoegen.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” antwoordde: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” is niet beschikbaar: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Modellen van “{0}” bijgewerkt: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Sleutel opgeslagen voor “{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Sleutel verwijderd voor “{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Werkt met {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} en {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} toevoegen</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} testen</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Modellen van {0} vernieuwen</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} verwijderen</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} gebruiken</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>API-sleutel voor {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Sleutel voor {0} opslaan</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Sleutel voor {0} verwijderen</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Modellen van {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} tonen aan apps</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} voor {1}, door u ingesteld</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Modellen gebruiken van apps die u uitvoert, voor {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Fijnafstemming</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fijnafstemming</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geavanceerde instellingen van deze pagina tonen of verbergen</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de instellingen van deze pagina terug naar hun standaardwaarden. Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de instellingen van deze pagina terug naar hun standaardwaarden. Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>Meer over {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Standaardwaarden herstellen?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Deze instellingen gaan terug naar hun standaardwaarden:
+{0}
+
+Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Alles op deze pagina heeft al de standaardwaarde.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Instellingen hersteld naar de standaardwaarden.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host is niet bereikbaar.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Het antwoordt niet. Controleer of het draait en probeer het opnieuw.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Gewijzigd</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Sommige instellingen hier wijken af van de standaardwaarden.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Actief</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Gestopt</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Aan</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Uit</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Actief. {0} is geladen.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Actief. Er is geen model geladen.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Gestopt.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Je thuis-pc wordt gebruikt: {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Tot {1} voor de AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Tot {1} voor de AI. Gaat rustiger aan tijdens games.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Het geheugen wordt automatisch gekozen.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Het geheugen wordt automatisch gekozen. Gaat rustiger aan tijdens games.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 model, {0} in {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modellen, {1} in {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Nog geen modellen. Ze worden bewaard in {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Uit. Geen ander apparaat kan deze pc gebruiken.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Aan. Nog geen apparaat gekoppeld.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Aan. 1 apparaat gekoppeld.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Aan. {0} apparaten gekoppeld.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Thema: {0}. Materiaal: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Crashrapporten staan aan.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Crashrapporten staan uit.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Uit. Geen enkele tool kan de AI van deze pc gebruiken.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Aan. Nog geen tools toegestaan.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 tool toegestaan.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} tools toegestaan.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Uit. Alleen de eigen modellen van deze pc worden gebruikt.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Aan. Nog geen apps toegevoegd.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Werkt met {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Werkt met {0} en {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Werkt met {0}, {1} en {2} meer.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Geen instelling met de naam "{0}". Probeer andere woorden of blader door de kaarten.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 resultaat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} resultaten</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, in {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>opstarten windows inactief geheugen meldingen thuis pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>sneller trager haperen prestaties games accu processor graphics gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>ruimte opslag schijf station map downloads video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefoon tablet laptop koppelen onderweg relay extern</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>donker licht thema kleuren tekst grootte beweging</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>crash rapporten gegevens privé privacy</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>scripts tokens ontwikkelaar toegang</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio apps bestaande</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Een instelling zoeken</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Een instelling zoeken</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Typ een woord zoals sneller, telefoon of relay. Druk op Ctrl+F of / om hier te komen.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Sneller maken</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Snelheid en geheugen openen met de prestatiekeuze geselecteerd</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Snelheid en geheugen openen met de prestatiekeuze geselecteerd</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Gebruiken vanaf mijn telefoon</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Andere apparaten openen bij de knop die een telefoon of laptop koppelt</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Andere apparaten openen bij de knop die een telefoon of laptop koppelt</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Apps gebruiken die ik al heb</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Werkt met openen bij de schakelaar waarmee deze pc modellen van apps zoals Ollama gebruikt</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Werkt met openen bij de schakelaar waarmee deze pc modellen van apps zoals Ollama gebruikt</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Kiezen waar modellen worden bewaard</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellen en opslag openen bij de modellenmap</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellen en opslag openen bij de modellenmap</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host opnieuw vragen</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Over Portal AI Host</value></data>
 </root>

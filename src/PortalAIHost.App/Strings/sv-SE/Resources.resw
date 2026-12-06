@@ -274,15 +274,12 @@ Ctrl+2: Modeller
 Ctrl+3: Enheter och appar
 Ctrl+4: Testa
 Ctrl+, : Inställningar
+Ctrl+F: Hitta en inställning
 F1: Om
 Esc: stäng Nyheter eller en dialogruta</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Stäng</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Allmänt</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ de allmänna inställningarna till standard</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Aviseringar</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ till standard, aviseringsinställningar</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Korta meddelanden från Windows när något behöver dig och det här fönstret är stängt. De är tysta medan ett program i helskärm är i förgrunden och upprepas högst en gång var några minuter.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>En modellhämtning slutförs eller misslyckas</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>På</value></data>
@@ -297,8 +294,6 @@ Esc: stäng Nyheter eller en dialogruta</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Av</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Meddela när AI-motorn stoppar eller en kontroll misslyckas</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Integritet</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ till standard, integritetsinställningar</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Skicka kraschrapporter</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>På</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Av</value></data>
@@ -309,12 +304,8 @@ Esc: stäng Nyheter eller en dialogruta</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Skicka kraschrapporter så att vi kan åtgärda problem snabbt. De innehåller aldrig dina filer eller det du skriver.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Skicka kraschrapporter så att vi kan åtgärda problem snabbt. De innehåller aldrig dina filer eller det du skriver.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Mapp för modeller</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ modellmappen till standard</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Gäller när du trycker på Enter eller lämnar rutan. Lämna den tom för standardmappen. Modeller du redan har ligger kvar där de är om du inte väljer att flytta dem.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Utseende</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ utseendet till standard</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tema</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Fönstermaterial</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Appar på den här datorn kan nu söka i ett fotobibliotek efter vad bilderna visar, med ord på många språk. Allt stannar på den här datorn. Finns på Intel- och AMD-datorer, inte på Arm-datorer.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Tydligare var dina chattar körs</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Appar kan nu se om den här datorn eller en ihopparad dator svarar i en chatt.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Verktygsåtkomst</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Andra verktyg på den här datorn kan få tillåtelse att använda Portal AI Host med en token som du skapar och godkänner i Inställningar &gt; Verktygsåtkomst. Det är avstängt som standard, varje token har gränser och du kan återkalla den direkt.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Lättare att hitta i inställningarna</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Inställningar är nu en kort lista med ämnen i stället för en lång sida: AI på den här datorn, Hastighet och minne, Modeller och lagring, Andra enheter, Utseende och känsla, Integritet, Verktygsåtkomst. Skärmläsarbeskrivningarna för två reglage har också rättats.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Behåll en förfrågan på den här datorn</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Appar kan nu be om att en förfrågan aldrig skickas till din andra dator.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Visa mig</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Visa mig: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Jag förstår</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Frigjorde {0}. Vissa objekt lämnades kvar där de är:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Utrymmet frigjordes inte: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Det gick inte att ta bort modellen</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Flytta mina modeller dit</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Avbryt flytten</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Flytta mina modeller dit</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Avbryt flytten</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Senast använd idag</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Senast använd igår</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>Senast använd för {0} dagar sedan</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>Flytta mina modeller</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Flyttar dina modeller, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Prestanda</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Återställ till standard</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ prestandainställningarna till standard</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Prestanda</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Prestanda</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Största minne för AI</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Av</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Låt andra enheter använda AI på den här datorn</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Av som standard. När det är på kan din egen telefon, bärbara dator eller surfplatta i det här hemnätverket be om att få använda AI på den här datorn. En enhet måste först kopplas med en kod, och varje app på den behöver fortfarande ditt godkännande. Du kan ta bort en enhet när som helst.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Koppla en enhet</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Koppla en enhet</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Koppla en enhet</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>På den andra enheten öppnar du dess Portal-app, väljer att ansluta till en dator, och skannar sedan koden eller skriver bokstäverna och siffrorna. Den kontrollerar att den pratar med den här datorn innan något skickas. Koden fungerar en gång, i 5 minuter.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR-kod för kopplingen</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Avbryt kopplingen</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Avbryt kopplingen</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Avbryt kopplingen</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Kopplade enheter</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Ingen enhet är kopplad än.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Ta bort</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Modellstyrning</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>På</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Av</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minne medan ett program i helskärm eller ett spel körs</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna sidan Modeller för att se bättre modeller</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna sidan Modeller för att se bättre modeller</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ prestandainställningarna till standardvärdena</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ prestandainställningarna till standardvärdena</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minne medan datorn går på batteri</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj en färdig balans mellan hastighet och minnesanvändning</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låt kopplade enheter nå den här datorn utanför ditt hemnätverk</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skapa en kod för att koppla en ny enhet</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skapa en kod för att koppla en ny enhet</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skicka kraschrapporter för att hjälpa till att åtgärda problem</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att en enhet ersätter en befintlig koppling</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att en enhet avlastar en modell som dina egna appar använder</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur mycket animering som används</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gå tillbaka till standardmappen för modeller</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gå tillbaka till standardmappen för modeller</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att nå hemdatorn via reläet när du är borta</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Försök läsa in modelllistan igen</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Försök läsa in modelllistan igen</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj om den här datorn kör modeller själv eller använder din hemdator</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Starta värden så att appar kan använda den</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Starta värden så att appar kan använda den</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ de allmänna inställningarna till standardvärdena</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ de allmänna inställningarna till standardvärdena</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vad som ska göras när hemdatorn inte kan nås</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur mycket utrymme det är mellan objekten</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur stor texten är</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur länge värden väntar utan förfrågningar innan den frigör modellens minne</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minne medan en annan app arbetar hårt</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sänk AI:ns prioritet och processoranvändning medan en Portal-app är upptagen med liveuppgifter</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här enheten. Den måste koppla om sig för att ansluta igen.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här enheten. Den måste koppla om sig för att ansluta igen.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sluta flytta modellerna</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sluta flytta modellerna</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa ett meddelande när en hämtning slutförs eller misslyckas</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ integritetsinställningarna till standardvärdena</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ integritetsinställningarna till standardvärdena</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kör hälsokontrollerna igen</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kör hälsokontrollerna igen</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur mycket minne modellerna får använda</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa ett meddelande när något kräver din uppmärksamhet</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna chattsidan för att testa den aktiva modellen</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna chattsidan för att testa den aktiva modellen</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ aviseringsinställningarna till standardvärdena</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ aviseringsinställningarna till standardvärdena</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kräv att reläet kontrollerar enheter innan de ansluter</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bläddra bland alla modeller som kan hämtas</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa ett meddelande när en app begär tillstånd</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj när reläet används för att nå hemdatorn</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställ utseendeinställningarna till standardvärdena</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställ utseendeinställningarna till standardvärdena</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hälsokontroller</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Språk</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj språk för appen. Windows standard följer ditt visningsspråk i Windows.</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Videoverktyg är inte tillgängliga på den här enheten.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Pausa köade batchjobb när ett spel eller tung GPU-belastning körs</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI på den här datorn</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Starta med Windows, frigör minne vid inaktivitet, aviseringar och använda en hemdator</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Starta med Windows, frigör minne vid inaktivitet, aviseringar och använda en hemdator</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Hastighet och minne</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prestandaförval, minnes- och processorgränser, när AI ska gå ner i tempo, grafikkort och motorer</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prestandaförval, minnes- och processorgränser, när AI ska gå ner i tempo, grafikkort och motorer</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modeller och lagring</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellmapp, modellen varje app använder och videoutdata</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellmapp, modellen varje app använder och videoutdata</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Andra enheter</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låt andra enheter använda den här datorn, koppla en enhet och åtkomst på resande fot</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låt andra enheter använda den här datorn, koppla en enhet och åtkomst på resande fot</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Utseende och känsla</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Språk, tema, material, hörn, täthet, textstorlek och rörelse</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Språk, tema, material, hörn, täthet, textstorlek och rörelse</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Integritet</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kraschrapporter och vad som skickas</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kraschrapporter och vad som skickas</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Inställningar</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Verktygsåtkomst</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låt skript och andra verktyg på den här datorn använda AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låt skript och andra verktyg på den här datorn använda AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Verktygsåtkomst</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Tillåt verktyg på den här datorn</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillåt verktyg på den här datorn</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slå på eller av verktygsåtkomst. Skapade token behålls medan den är av.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Av som standard. Med ett verktygstoken kan ett skript, en redigerare eller ett kommandoradsprogram på den här datorn använda AI här utan att gå via en app. Token fungerar bara på den här datorn, aldrig från andra enheter. Varje token har gränser: vad det får göra, hur många förfrågningar per minut, hur många samtidigt och när det går ut. Du kan återkalla ett token när som helst. Tokentexten visas bara en gång, när du skapar det.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Verktygsåtkomst är av. Inget verktyg kan använda ett token och inga nya token kan skapas. Skapade token behålls och fungerar igen när du slår på den.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Verktygstoken</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skapa ett token för ett verktyg. Du kontrollerar namn och gränser först.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skapa ett token för ett verktyg. Du kontrollerar namn och gränser först.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Inga verktygstoken ännu. Välj Skapa token för att skapa ett för ett skript eller en redigerare.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återkalla det här token. Verktyget slutar fungera direkt. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återkalla det här token. Verktyget slutar fungera direkt. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Återkalla</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Ställa frågor och få skriftliga svar</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Inbäddningar</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Göra text till tal för sökning efter betydelse</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Skapa och ändra bilder</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Skapa korta videor</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Tal</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Göra text till tal och tal till text</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Ge token ett namn på högst 64 tecken.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Markera minst en sak som token får göra.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Förfrågningar per minut måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Samtidiga förfrågningar måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Antal dagar måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Fyll i fälten ovan för att se vad det här token tillåter.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>”{0}” får använda: {1}. Det får skicka upp till {2} förfrågningar per minut och köra {3} samtidigt. {4} Det fungerar bara på den här datorn, och du kan återkalla det när som helst.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Går ut {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Går aldrig ut.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Gick ut {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktivt</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Återkallat</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Utgånget</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Pausat: verktygsåtkomst är av</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Senast använt: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Aldrig använt</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Får använda: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Upp till {0} förfrågningar per minut, {1} samtidigt</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Återkalla {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token ”{0}” skapades.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Återkalla ”{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Verktyget som använder ”{0}” slutar fungera direkt. Det går inte att ångra, men du kan skapa ett nytt token. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Återkalla</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>”{0}” återkallades.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Namn</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Till exempel: Byggskript</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Vad token får göra</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Förfrågningar per minut</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Samtidiga förfrågningar</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Går ut efter (dagar)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Går aldrig ut</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Token fungerar tills du återkallar det. Ett token som aldrig går ut är riskablare om det läcker.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Vad det här token tillåter</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Skapa ett verktygstoken</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Ditt nya token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token för ”{0}”. Klistra in det i verktyget.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Det här är enda gången du kan se det här token. Kopiera det nu. Om du tappar bort det, återkalla det och skapa ett nytt.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Verktygstoken</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopiera</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Klart</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Kopierat till urklipp.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Det gick inte att kopiera. Markera texten och kopiera själv.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Fungerar med</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Använd modeller från appar du redan har, till exempel Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Använd modeller från appar du redan har, till exempel Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter appar du godkänner använda modellerna i andra appar på den här datorn. Av som standard.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter appar du godkänner använda modellerna i andra appar på den här datorn. Av som standard.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Av som standard. När det är på kan appar du godkänner använda modellerna i appar som Ollama, LM Studio eller Jan som körs på den här datorn. Förfrågningar går bara till de apparna, på den här datorn. Under Enheter och appar väljer du vilka appar som får använda dem.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Avstängt. Ingen app kan använda modeller från andra appar. Anslutningarna nedan sparas.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Hittade på den här datorn</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kontrollerar nu om kända appar körs på den här datorn. Inget kontrolleras i bakgrunden.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kontrollerar nu om kända appar körs på den här datorn. Inget kontrolleras i bakgrunden.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sök igen</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Sök igen</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lägger till den här appen så att appar du godkänner kan använda dess modeller.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lägger till den här appen så att appar du godkänner kan använda dess modeller.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Dina appar</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Inga appar tillagda ännu. Välj Sök igen för att hitta appar på den här datorn, eller lägg till en med adressen.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frågar den här appen nu och visar vad som hittades.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Frågar den här appen nu och visar vad som hittades.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Testa</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ber den här appen om sin aktuella modelllista.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ber den här appen om sin aktuella modelllista.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Uppdatera modeller</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tar bort den här anslutningen. Inget raderas i själva appen.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tar bort den här anslutningen. Inget raderas i själva appen.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API-nyckel (valfritt)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Klistra in en nyckel</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sparar nyckeln. Den visas inte igen.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sparar nyckeln. Den visas inte igen.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Spara nyckel</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tar bort den sparade nyckeln.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tar bort den sparade nyckeln.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Ta bort nyckel</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visar eller döljer den här appens modeller.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Visar eller döljer den här appens modeller.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slår på eller av den här appen. Dess inställningar sparas.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Slår på eller av den här appen. Dess inställningar sparas.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter appar du godkänner se och använda den här modellen.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter appar du godkänner se och använda den här modellen.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Visa för appar</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bocka i om du vet att modellen kan göra detta och appen inte rapporterar det. Utan bock erbjuds inte funktionen till appar.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bocka i om du vet att modellen kan göra detta och appen inte rapporterar det. Utan bock erbjuds inte funktionen till appar.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Jag vet att den kan</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lägg till manuellt</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lägger till en app med dess adress på den här datorn.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lägger till en app med dess adress på den här datorn.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Lägg till manuellt</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Inte knuten till de här apparna. Deras namn används bara för att säga vilka appar den här kan använda.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Använd modeller från appar du kör, till exempel Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låter den här appen använda modeller från andra appar på den här datorn, till exempel Ollama. Fungerar bara när ”Använd appar jag redan har” är på i Inställningar &gt; Fungerar med.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låter den här appen använda modeller från andra appar på den här datorn, till exempel Ollama. Fungerar bara när ”Använd appar jag redan har” är på i Inställningar &gt; Fungerar med.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Fungerar med</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Välj Sök igen för att se vilka appar som körs på den här datorn. Inget söks igenom i bakgrunden.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Ingen känd app svarade. Kontrollera att appen är öppen och att dess lokala server har startats, eller lägg till den med adressen.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Körs på den här datorn</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Körs på den här datorn, kräver en API-nyckel</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Svarar på den här datorn</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Tillagd</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Körs</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Körs inte</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Avstängd</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Kräver en API-nyckel</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Svarar inte som väntat</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Inte kontrollerad än</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 modell</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} modeller</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, version {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API-nyckel (valfritt)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Behövs bara om appen ber om en. Den sparas på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Nyckel sparad</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Ingen nyckel sparad</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Modeller ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Inga modeller hittades. Kontrollera att appen körs och har en modell.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Nej</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Rapporteras inte av den här appen</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Ja, angivet av dig</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Verktyg</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Strukturerade svar (JSON-schema)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Bilder (syn)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Resonemang</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Lägg till en app</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Namn (valfritt)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Till exempel: Min lokala server</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Förfrågningar går bara till den här appen på den här datorn. Bara adresser på den här datorn (127.0.0.1 eller ::1) godtas.</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Ange adressen som 127.0.0.1:port, till exempel http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Namnet får vara högst {0} tecken.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Problem</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>”{0}” lades till.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>”{0}” togs bort. Inget raderades i den appen.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Ta bort ”{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Det här tar bara bort anslutningen från Portal AI Host. Inget raderas i {0}, och du kan lägga till den igen när som helst.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>”{0}” svarade: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>”{0}” är inte tillgänglig: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Modellerna i ”{0}” uppdaterades: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Nyckel sparad för ”{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Nyckel borttagen för ”{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Fungerar med {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} och {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Lägg till {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Testa {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Uppdatera modeller i {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Ta bort {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Använd {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>API-nyckel för {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Spara nyckel för {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Ta bort nyckel för {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Modeller i {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Visa {0} för appar</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} för {1}, angivet av dig</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Använd modeller från appar du kör, för {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Finjustering</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Finjustering</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa eller dölj de avancerade inställningarna på den här sidan</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Återställ standardvärden</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ standardvärden</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återställer inställningarna på den här sidan till standardvärdena. Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återställer inställningarna på den här sidan till standardvärdena. Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>Mer om {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Återställa standardvärden?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>De här inställningarna går tillbaka till standardvärdena:
+{0}
+
+Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Återställ standardvärden</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Allt på den här sidan har redan standardvärdet.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Inställningarna har återställts till standardvärdena.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Det går inte att nå Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Den svarar inte. Kontrollera att den körs och försök igen.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Ändrad</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Vissa inställningar här skiljer sig från standardvärdena.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Körs</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Stoppad</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>På</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Av</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Körs. {0} är inläst.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Körs. Ingen modell är inläst.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Stoppad.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Använder din hem-dator, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Upp till {1} för AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Upp till {1} för AI. Backar under spel.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Minnet väljs automatiskt.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Minnet väljs automatiskt. Backar under spel.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 modell, {0} i {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modeller, {1} i {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Inga modeller än. De sparas i {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Av. Ingen annan enhet kan använda den här datorn.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>På. Ingen enhet är kopplad än.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>På. 1 enhet är kopplad.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>På. {0} enheter är kopplade.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Tema: {0}. Material: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Kraschrapporter är på.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Kraschrapporter är av.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Av. Inget verktyg kan använda den här datorns AI.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>På. Inga verktyg är tillåtna än.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 verktyg tillåtet.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} verktyg tillåtna.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Av. Bara den här datorns egna modeller används.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>På. Inga appar tillagda än.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Fungerar med {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Fungerar med {0} och {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Fungerar med {0}, {1} och {2} till.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Ingen inställning med namnet "{0}". Prova andra ord eller bläddra bland korten.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 resultat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} resultat</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, i {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>start windows vila minne aviseringar hem dator</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>snabbare långsammare hack prestanda spel batteri processor grafik gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>utrymme lagring disk enhet mapp nedladdningar video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>telefon surfplatta bärbar koppla borta relä fjärr</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>mörkt ljust tema färger text storlek rörelse</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>krasch rapporter data privat integritet</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>skript token utvecklare åtkomst</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio appar befintliga</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Hitta en inställning</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hitta en inställning</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skriv ett ord som snabbare, telefon eller relä. Tryck på Ctrl+F eller / för att komma hit.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Gör det snabbare</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Hastighet och minne med prestandavalet markerat</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Hastighet och minne med prestandavalet markerat</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Använd från min telefon</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Andra enheter vid knappen som kopplar en telefon eller dator</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Andra enheter vid knappen som kopplar en telefon eller dator</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Använd appar jag redan har</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Fungerar med vid reglaget som låter datorn använda modeller från appar som Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Fungerar med vid reglaget som låter datorn använda modeller från appar som Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Välj var modellerna sparas</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna Modeller och lagring vid modellmappen</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna Modeller och lagring vid modellmappen</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fråga Portal AI Host igen</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Om Portal AI Host</value></data>
 </root>

@@ -37,6 +37,7 @@ public sealed class ApiPipeline
     private readonly ApiPipelineOptions _options;
     private readonly TimeProvider _time;
     private readonly List<Route> _routes = new();
+    private readonly ToolRequestLimiter _toolLimiter;
 
     /// <summary>Cancelled when the host quits: cancels long polls, and cancellations then answer host_stopping.</summary>
     public CancellationToken HostStopping { get; set; }
@@ -47,6 +48,7 @@ public sealed class ApiPipeline
         _registry = registry;
         _options = options ?? new ApiPipelineOptions();
         _time = time ?? TimeProvider.System;
+        _toolLimiter = new ToolRequestLimiter(_time);
 
         Map("POST", Routes.AuthRequests, CreateAccessRequestAsync, requiresAuth: false);
         Map("GET", Routes.AuthRequests + "/{id}", PollAccessRequestAsync, requiresAuth: false);
@@ -160,12 +162,31 @@ public sealed class ApiPipeline
             context.Principal = await AuthenticateAsync(request, context.Aborted).ConfigureAwait(false);
         }
 
-        context.Options = RequestValidator.ParseOptions(request.Headers, _time.GetUtcNow());
-        await route.Handler(context).ConfigureAwait(false);
-
-        if (!context.ResponseStarted)
+        // Tool tokens: only the scopes the user granted, within the token's rate and concurrency limits.
+        IDisposable? toolLease = null;
+        if (context.Principal?.Tool is { } grant)
         {
-            throw new InvalidOperationException("The handler wrote no response.");
+            if (!ToolRouteScopes.Allows(grant, request.Method, request.Path))
+            {
+                throw new ApiException(ErrorCodes.ToolScopeDenied, "This tool token does not allow this endpoint.");
+            }
+
+            toolLease = _toolLimiter.Enter(context.Principal.TokenId, grant);
+        }
+
+        try
+        {
+            context.Options = RequestValidator.ParseOptions(request.Headers, _time.GetUtcNow());
+            await route.Handler(context).ConfigureAwait(false);
+
+            if (!context.ResponseStarted)
+            {
+                throw new InvalidOperationException("The handler wrote no response.");
+            }
+        }
+        finally
+        {
+            toolLease?.Dispose();
         }
     }
 
@@ -181,10 +202,16 @@ public sealed class ApiPipeline
         var result = await _registry.ValidateAsync(auth, ct).ConfigureAwait(false);
         if (result.Principal is null)
         {
-            var code = result.ErrorCode == ErrorCodes.TokenRevoked ? ErrorCodes.TokenRevoked : ErrorCodes.TokenInvalid;
-            throw new ApiException(code, code == ErrorCodes.TokenRevoked
-                ? "Access to Portal AI Host was removed for this app."
-                : "The token is not known to this host.");
+            throw result.ErrorCode switch
+            {
+                ErrorCodes.TokenRevoked => new ApiException(ErrorCodes.TokenRevoked,
+                    "Access to Portal AI Host was removed for this app."),
+                ErrorCodes.TokenExpired => new ApiException(ErrorCodes.TokenExpired,
+                    "This tool token has expired. Create a new one in Portal AI Host."),
+                ErrorCodes.ToolAccessOff => new ApiException(ErrorCodes.ToolAccessOff,
+                    "Tool access is switched off in Portal AI Host."),
+                _ => new ApiException(ErrorCodes.TokenInvalid, "The token is not known to this host."),
+            };
         }
 
         // A token belongs to one device: a LAN device cannot use a token issued on this PC or to another device,
@@ -293,6 +320,12 @@ public sealed class ApiPipeline
 
     private async Task RevokeOwnTokenAsync(ApiContext context)
     {
+        if (context.Principal!.Tool is not null)
+        {
+            // There is no HTTP route that mints or revokes tool tokens: the user does both in the host.
+            throw new ApiException(ErrorCodes.ToolScopeDenied, "Tool tokens are revoked by the user in Portal AI Host.");
+        }
+
         await _registry.RevokeAsync(context.Principal!.TokenId, context.Aborted).ConfigureAwait(false);
         await context.WriteEmptyAsync(204).ConfigureAwait(false);
     }

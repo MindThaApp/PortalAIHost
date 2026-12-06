@@ -103,6 +103,15 @@ Every endpoint except `/host/ping` and `/host/auth/requests*` needs `Authorizati
 - One pending request per `app_id`, and 10 requests per hour per app (`429 rate_limited`).
 - Requests from a process running as a different Windows user are refused.
 
+**Tool tokens (host 1.0.10, [design/tool-tokens.md](design/tool-tokens.md)):** scripts and other tools that are not
+apps use a token the user makes in the host ("Tool access", off by default). There is no HTTP route that mints or
+revokes one: the user creates it in the host, sees its limits, and copies it once. It is sent like any token
+(`Authorization: Bearer pah_...`), from this PC only. Each token has scopes (`chat`, `embeddings`, `images`, `video`,
+`speech`; read-only status routes are always allowed), a requests-per-minute limit, a concurrency limit and an
+optional expiry. Refusals: `403 tool_scope_denied` (route not granted), `429 tool_limit_reached`
+(`details.reason` `per_minute` or `concurrent`), `401 token_expired`, `403 tool_access_off` (the user switched tool
+access off; the token is kept) and `401 token_revoked`. `DELETE /host/auth/token` refuses tool tokens.
+
 ## 4. Request rules and headers
 
 **Request headers (all optional except auth):**
@@ -115,6 +124,18 @@ Every endpoint except `/host/ping` and `/host/auth/requests*` needs `Authorizati
 | `X-Portal-Load` | `wait`, `fail` | `wait` | If the model is not loaded: wait for it (within the deadline), or fail fast with `503 model_loading` while loading starts. |
 | `X-Portal-Client-Request-Id` | up to 64 chars `[A-Za-z0-9._-]` | — | Echoed back, for your logs. |
 | `X-Portal-Context-Tokens` | 512 up to `context_tokens` | — | Ask for a smaller working context for this request. Clamped, never an error (see below). |
+| `X-Portal-Local-Only` | `1` | — | Never send this request to another PC (host 1.0.10, see below). |
+
+**`X-Portal-Local-Only` (host 1.0.10, `host_features` lists `local_only_header`):**
+- **Server mode** (this PC runs the models): no change; the request is served here.
+- **Client mode** (this host sends model requests to a paired PC): with `1`, the request is never sent to the PC.
+  When the user allows this PC's own model (`client_fallback` is `local`) it is served here, even while the PC is
+  reachable. Otherwise the host answers `409 remote_route_refused` and sends nothing away. The refusal does not name
+  the PC, its address or the route. This applies to every model route (`/host/capabilities`, `/v1/models`,
+  `/host/performance`, `/host/health`, `/host/warmup`, `/host/tokenize`, chat and embeddings; ease-off is always
+  refused because it belongs to the PC).
+- A missing header, or any value other than `1`, leaves routing unchanged. Older hosts ignore the header, so check
+  `host_features` first.
 
 **`X-Portal-Context-Tokens` (chat requests, host 1.0.2):**
 - **What it does:** the engine's context size is fixed when the model loads, so the host cannot shrink it for one
@@ -181,7 +202,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 403 | `access_denied` | `permission_error` | no | The user denied the access request (24 h cool-down). |
 | 403 | `model_control_required` | `permission_error` | no | LAN and relay only: this paired device does not have Model control, so it may not list, load or unload the PC's models. The PC owner turns it on per device. |
 | 409 | `model_conflict` | `conflict_error` | no | A device model call conflicts with what is loaded. `details.reason` is `owner_changed`, `in_use_by_host`, `in_use_by_device` or `not_loaded_by_device` ([client-mode-v1.md](client-mode-v1.md) section 4.7). |
-| 404 | `model_not_found` | `not_found_error` | no | LAN and relay only: the paired device may not use that model (its allowed-models list on the PC). |
+| 404 | `model_not_found` | `not_found_error` | no | LAN and relay: the paired device may not use that model (its allowed-models list on the PC). On this PC: a model from another app (`<backend>/<id>`, section 6, `GET /v1/models`) that is not listed now (unknown, hidden, or the user switched that app off). The host never picks another model instead. |
 | 503 | `device_paused` | `unavailable` | yes | LAN and relay only: the PC owner paused this device or the calling app. `retry_after_ms` is set. |
 | 503 | `device_quiet_hours` | `unavailable` | yes | LAN and relay only: inside the device's quiet hours. `retry_after_ms` is the time until they end. |
 | 503 | `host_busy_gaming` | `unavailable` | yes | LAN and relay only: gaming mode is on and a full-screen game or heavy GPU use is detected. |
@@ -217,6 +238,14 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 400 | `decode_failed` | `invalid_request_error` | no | Faces and embeddings: the upload has a supported type but its picture cannot be decoded (damaged or cut off). Skip the file. |
 | 400 | `audio_too_long` | `invalid_request_error` | no | Music and stems: the source audio is longer than the job takes (`param` is `source`; `details.max_s` and `details.source_s`). 600 s for extend and loop sources, 1200 s for stems. |
 | 507 | `insufficient_storage` | `unavailable` | no | Music and stems: not enough free disk space on this PC for the outputs (`details.needed_bytes`). Tell the user to free space. |
+| 409 | `remote_route_refused` | `conflict_error` | no | `X-Portal-Local-Only: 1` was sent and this host could only serve the request through the paired PC. Nothing was sent away. Use your own built-in AI or ask the user to allow this PC's model. |
+| 401 | `token_expired` | `authentication_error` | no | Tool tokens only: the token's expiry date has passed. The user makes a new one in the host. |
+| 403 | `tool_access_off` | `permission_error` | no | Tool tokens only: the user switched tool access off in the host. The token is kept and works again when it is switched on. |
+| 403 | `tool_scope_denied` | `permission_error` | no | Tool tokens only: the token does not grant this endpoint. |
+| 429 | `tool_limit_reached` | `rate_limit_error` | yes | Tool tokens only: `details.reason` is `per_minute` or `concurrent`. Back off for `retry_after_ms`. |
+| 503 | `backend_unavailable` | `unavailable` | yes | Models from other apps only: the app that serves the model (for example Ollama or LM Studio) is not answering, needs a key, or answered in a way the host refuses. `details.backend` is the backend id, `details.reason` is `not_running`, `needs_key` or `error`; `retry_after_ms` is set. Nothing else was tried. Ask the user to start that app, or pick another model. |
+| 400 | `feature_not_supported` | `invalid_request_error` | no | Models from other apps only: the request needs something the app does not report for that model (`tools`, `json_schema` output, pictures, embeddings, or chat with an embedding model). `param` names the field. Unknown counts as not supported; the user can tick a feature in the host. |
+| 403 | `external_models_not_allowed` | `permission_error` | no | The request names a model from another app, and the user has not allowed your app to use them (off by default, per app). Tool tokens and paired devices never may. Use the host's own model (`default`). |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -327,12 +356,35 @@ the host re-plans memory; the revision number tells you when.
   "endpoints": ["chat.completions", "embeddings", "models", "tokenize", "warmup", "performance", "ease-off", "health",
                 "voices", "speech"],
   "serves_from": "this_pc",
+  "host_features": ["local_only_header"],
   "voice": { "cloning": true, "speech": true, "formats": ["wav"], "sample_formats": ["wav", "mp3"],
              "max_sample_seconds": 30, "max_text_chars": 20000, "max_jobs_per_app": 8,
              "seconds_per_1000_chars": 12, "seconds_per_1000_chars_cloned": 25,
              "estimate_source": "hardware", "estimate_source_cloned": "hardware" }
 }
 ```
+`host_features` (host 1.0.10) lists optional behaviours of the host you are talking to (in client mode too: it is
+never the paired PC's list). Today: `local_only_header` (`X-Portal-Local-Only`, section 4). Ignore names you do not
+know; a missing list means none.
+
+`chat.external_models` appears only for an app the user allowed to use models from other apps on this PC (section 6,
+`GET /v1/models`), and only while at least one of them answers. Every other field keeps its meaning: `chat.model`
+and `chat.features` still describe the host's own model. Older hosts, and apps without the permission, never see the
+field, so the shape is unchanged for them.
+```json
+"external_models": [
+  { "id": "ollama/llama3.2:3b", "backend": "ollama", "backend_name": "Ollama", "kind": "chat",
+    "context_tokens": 131072,
+    "features": { "streaming": true, "tools": "yes", "json_schema": "unknown", "vision": "no",
+                  "reasoning": "no", "embeddings": "no" } }
+]
+```
+- `features` values (except `streaming`) are `yes`, `no` or `unknown`. Only `yes` means the request is passed on; for
+  `no` and `unknown` the host answers `feature_not_supported`. A feature the app does not report stays `unknown`
+  unless the user ticks it in the host.
+- `kind` is `chat` or `embedding`. `context_tokens` is absent when the app does not say.
+- The list changes when the user changes the apps or when one starts or stops: `capabilities_revision` goes up.
+
 `endpoints` lists `"performance"` on hosts that have `GET /host/performance` (1.0.2 and later) and `"ease-off"` on
 hosts that have `POST /host/ease-off` (1.0.3 and later), and `"health"` on hosts that have `GET /host/health`
 (1.0.3 and later). Check for them before calling; older hosts do not list them.
@@ -487,6 +539,27 @@ OpenAI shape, with extra fields.
   too (same `kind: "chat"`, `active: true`), and a request that names it by id is served by it. Every other name still
   goes to the PC's own chat model. A device that names an installed model that is not loaded gets it loaded first when
   its grant and the conflict rules allow; otherwise it is served as above.
+
+**Models from other apps on this PC ("Works with").** The user can add apps that already serve models on this PC
+(Ollama, LM Studio, Jan, or any OpenAI-compatible server on 127.0.0.1 or ::1) in the host. When the user also allows
+your app to use them (per app, off by default), `GET /v1/models` lists their models too, with three extra fields:
+```json
+{ "id": "ollama/llama3.2:3b", "object": "model", "owned_by": "ollama", "kind": "chat", "active": true,
+  "loaded": false, "context_tokens": 131072, "source": "external", "backend": "ollama" }
+```
+- The id is `<backend>/<the model's id in that app>`. `source` is `external` and `backend` is the backend id; the
+  host's own models have neither field.
+- A request whose `model` is such an id goes to that app, through the same per-app queue, pause and ease-off as the
+  host's own model. Every other name is served as described above.
+- The host never falls back to another model: an app that does not answer gives `backend_unavailable` (503, with
+  `retry_after_ms`), a model that is no longer listed gives `model_not_found`.
+- Only the documented request fields are passed on; the answer comes back in the host's shape (its own response id,
+  `model` set to the full id, reasoning always in `reasoning_content`).
+- Without the user's permission for your app, these models are not listed and naming one gives
+  `external_models_not_allowed` (403). A model whose app is not answering drops out of the list.
+- Requests that need `tools`, `json_schema` output, pictures or embeddings are refused with `feature_not_supported`
+  (400) unless the app reports that feature for the model (see `chat.external_models[].features` in
+  `GET /host/capabilities`).
 
 ### `POST /host/warmup`
 Body `{ "kind": "chat" }` (or `"embedding"`). It starts loading in the background and returns `202` with
@@ -1299,6 +1372,59 @@ Not for client apps. The window talks to the host over `\.\pipe\PortalAIHost.Con
 only). Messages are JSON envelopes `{ "id", "type", "payload" }`; answers are `ok` or `error`
 (`{ "code", "message" }`, codes from section 5). Pushes have no `id`. Field names are snake_case.
 
+**Tool tokens (host 1.0.10)**
+
+- `tools.get`: answers `ToolTokenListing` `{ enabled, tokens: [ { token_id, name, scopes, requests_per_minute,
+  max_concurrent, created_at, expires_at, last_used_at, revoked, expired } ] }`. Never the token text.
+- `tools.set_enabled` `{ enabled }`: the "Tool access" switch (default off); answers the listing.
+- `tools.create` `{ name, scopes, requests_per_minute, max_concurrent, expires_in_days }`: the user approved these
+  limits; answers `{ token, summary }`. This is the only place the token text ever appears. `feature_disabled` while
+  tool access is off; `invalid_request` for a value out of range or more than 16 active tokens.
+- `tools.revoke` `{ token_id }`: revokes at once; answers the listing. The record is kept and marked revoked.
+
+**Works with: models from other apps on this PC**
+
+Only the pipe adds or changes these apps; there is no HTTP route for it. The list is saved in `backends.json` in the
+host's data folder (atomic temp-and-replace writes, like `settings.json`). API keys are protected with Windows DPAPI
+for the current user and never appear in an answer, a push, a log line or an error message.
+
+- `backends.get` answers `BackendListing` `{ enabled, backends: [...], profiles: [...] }`. No network call.
+  - `enabled` is the "Use apps I already have" switch (off by default). While it is off no app sees these models.
+  - Each backend: `id, name, profile_id, address, enabled, has_key, status, checked_at?, version?, models`. `status` is
+    `unknown`, `running`, `not_running`, `needs_key`, `error` or `disabled`.
+  - Each model: `id` (the full `<backend>/<id>`), `raw_id` (the id inside that app, used by `backends.set_model_flags`),
+    `display_id` (cleaned and cut for display), `kind`, `hidden`, `loaded?`, `context_tokens?`, `features` (what apps
+    see), `reported` (what the app itself said) and `manual` (the user's ticks: `tools, json_schema, vision, reasoning,
+    embeddings`, each true or false). Feature values are `yes`, `no` or `unknown`.
+  - Each profile: `id, name, ports, auth, embeddings, notes`. The profiles are built into the host (`ollama`,
+    `lmstudio`, `jan`, `llamacpp`, `koboldcpp`, `gpt4all`, `textgen`, `localai`, and `openai` for any
+    OpenAI-compatible server); they are never read from a file.
+- `backends.probe` answers `BackendProbeListing` `{ results: [ { profile_id, name, address, found, status, version?,
+  model_count?, already_added } ] }`. It asks each built-in profile's own ports on 127.0.0.1 once (11434, 1234, 1337,
+  9931, 8080, 5001, 4891, 5000; 1 second each) and nothing else: no scan, no other address, no background timer.
+  Nothing is saved. An app is named only when its fingerprint matches. When something answers on a profile port
+  without matching (or a port shared by two profiles asks for a key), one result with `profile_id` `openai` stands
+  for that address instead. At most one found result is returned per address.
+- `backends.add` `{ profile_id, name?, address?, key? }`: saves an app the user confirmed and asks it for its models
+  once; answers the listing. `address` defaults to the profile's port; it must be `http://127.0.0.1:<port>`,
+  `http://[::1]:<port>` or a name that resolves only to those (checked again on every connection). `https`, other
+  addresses, paths, the host's own ports 41890-41899 and an address already added are refused with
+  `invalid_request`. The id is the profile id (`ollama`) or, for `openai`, made from the name (`my-server`), with
+  `-2`, `-3` added when taken.
+- `backends.remove` `{ id }`: forgets the app and its key (only its record in `backends.json`); answers the listing.
+- `backends.set_enabled` `{ id?, enabled }`: one app on or off, or the main switch when `id` is missing.
+- `backends.refresh` `{ id? }`: asks one app, or every enabled one, for its models now.
+- `backends.set_key` `{ id, key? }`: saves the app's API key (sent only to that app, as `Authorization: Bearer`), or
+  removes it when `key` is missing or empty; then asks the app again. `feature_disabled` when keys cannot be
+  protected on this PC.
+- `backends.set_model_flags` `{ id, model, hidden?, tools?, json_schema?, vision?, reasoning?, embeddings? }`:
+  `model` is the `raw_id`. Hides or shows a model, or ticks a feature the app does not report. A tick only turns a
+  feature on; it never turns off what the app reported. A missing field keeps its value.
+- All answer `not_found` for an unknown `id`. The models apps see change at once; apps learn of it through
+  `capabilities_revision`.
+- The host never starts, stops, loads or unloads anything in these apps, and never sends them a request of its own
+  beyond `GET` of their model list, version and model details (Ollama `POST /api/show`).
+
 **Client mode (steps 3 and 5)**
 
 The current-user control pipe (api-v1 section 10) provides `client.status` and
@@ -1404,9 +1530,10 @@ Use these messages to change them; generic `settings.set` preserves the host-own
 **Live activity and the tray pop-up**
 
 - `clients.list` answers `{ clients: [...] }`; each client has `token_id, app_id, app_name, device_id, created_at,
-  last_used_at?, revoked, paused, priority` (`priority` is `high`, `normal` or `low`).
-- `apps.set_control` `{ app_id, paused?, priority? }`: pauses or resumes an approved app and/or sets its queue
-  priority. A missing field keeps its value. Pausing keeps the approval and the token. Errors: `not_found` (no
+  last_used_at?, revoked, paused, priority, use_external_models` (`priority` is `high`, `normal` or `low`;
+  `use_external_models` is the "Works with" permission, false by default).
+- `apps.set_control` `{ app_id, paused?, priority?, use_external_models? }`: pauses or resumes an approved app,
+  sets its queue priority, and/or allows or stops its use of models from other apps. A missing field keeps its value. Pausing keeps the approval and the token. Errors: `not_found` (no
   approved app with that id), `invalid_request` (priority is not `high`, `normal` or `low`). The setting is saved
   in `clients.json` (`app_controls`) with the approved apps and survives restarts. Removing access does not clear it.
 - `activity.get` answers `{ apps: [...] }`: today's per-app counts, newest first. Each app has `app_id, app_name,

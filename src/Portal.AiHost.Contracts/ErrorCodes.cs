@@ -69,6 +69,30 @@ public static class ErrorCodes
 
     /// <summary>Not enough free disk space on this PC for the job's outputs (details: needed_bytes).</summary>
     public const string InsufficientStorage = "insufficient_storage";
+
+    /// <summary>X-Portal-Local-Only was sent and the request could only be served by the paired PC (client mode).</summary>
+    public const string RemoteRouteRefused = "remote_route_refused";
+
+    /// <summary>A tool token whose expiry date has passed.</summary>
+    public const string TokenExpired = "token_expired";
+
+    /// <summary>The user switched tool access off in the host; tool tokens are kept but refused.</summary>
+    public const string ToolAccessOff = "tool_access_off";
+
+    /// <summary>The tool token does not grant the endpoint that was called.</summary>
+    public const string ToolScopeDenied = "tool_scope_denied";
+
+    /// <summary>The tool token's requests-per-minute or concurrency limit is used up; details.reason says which.</summary>
+    public const string ToolLimitReached = "tool_limit_reached";
+
+    /// <summary>The local app that serves an external model (Ollama, LM Studio, Jan...) is not answering; details.reason says why.</summary>
+    public const string BackendUnavailable = "backend_unavailable";
+
+    /// <summary>The request uses tools, json_schema, pictures or embeddings on an external model that does not report that feature.</summary>
+    public const string FeatureNotSupported = "feature_not_supported";
+
+    /// <summary>The request names an external model, and the user has not allowed this app to use models from other apps.</summary>
+    public const string ExternalModelsNotAllowed = "external_models_not_allowed";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -140,6 +164,14 @@ public static class ErrorCatalog
         [ErrorCodes.DecodeFailed] = new(400, ErrorTypes.InvalidRequest, false),
         [ErrorCodes.AudioTooLong] = new(400, ErrorTypes.InvalidRequest, false),
         [ErrorCodes.InsufficientStorage] = new(507, ErrorTypes.Unavailable, false),
+        [ErrorCodes.RemoteRouteRefused] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.TokenExpired] = new(401, ErrorTypes.Authentication, false),
+        [ErrorCodes.ToolAccessOff] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.ToolScopeDenied] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.ToolLimitReached] = new(429, ErrorTypes.RateLimit, true),
+        [ErrorCodes.BackendUnavailable] = new(503, ErrorTypes.Unavailable, true),
+        [ErrorCodes.FeatureNotSupported] = new(400, ErrorTypes.InvalidRequest, false),
+        [ErrorCodes.ExternalModelsNotAllowed] = new(403, ErrorTypes.Permission, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

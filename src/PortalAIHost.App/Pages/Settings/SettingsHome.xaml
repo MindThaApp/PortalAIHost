@@ -1,0 +1,88 @@
+<UserControl
+    x:Class="PortalAIHost.App.Pages.Settings.SettingsHome"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:PortalAIHost.App.Controls"
+    IsTabStop="False"
+    HorizontalContentAlignment="Stretch">
+    <StackPanel Spacing="16">
+        <InfoBar
+            Severity="Warning"
+            IsClosable="False"
+            IsOpen="{x:Bind Home.Unreachable, Mode=OneWay}"
+            Title="{x:Bind Home.UnreachableTitle, Mode=OneWay}"
+            Message="{x:Bind Home.UnreachableDetail, Mode=OneWay}">
+            <InfoBar.ActionButton>
+                <Button x:Uid="SettingsHomeRetry" Command="{x:Bind Home.RetryCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                        <TextBlock x:Uid="SettingsHomeRetryText" />
+                    </StackPanel>
+                </Button>
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <!-- Task chips: links into the right page and setting, never wizards. -->
+        <ctl:ChipWrap Spacing="8">
+            <Button x:Uid="SettingsChipFaster" Tag="speed/preset" Click="OnChip" CornerRadius="16" Padding="12,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE945;" FontSize="14" />
+                    <TextBlock x:Uid="SettingsChipFasterText" />
+                </StackPanel>
+            </Button>
+            <Button x:Uid="SettingsChipPhone" Tag="devices/pair" Click="OnChip" CornerRadius="16" Padding="12,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE772;" FontSize="14" />
+                    <TextBlock x:Uid="SettingsChipPhoneText" />
+                </StackPanel>
+            </Button>
+            <Button x:Uid="SettingsChipApps" Tag="works-with/enable" Click="OnChip" CornerRadius="16" Padding="12,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE71B;" FontSize="14" />
+                    <TextBlock x:Uid="SettingsChipAppsText" />
+                </StackPanel>
+            </Button>
+            <Button x:Uid="SettingsChipSpace" Tag="models/folder" Click="OnChip" CornerRadius="16" Padding="12,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                    <TextBlock x:Uid="SettingsChipSpaceText" />
+                </StackPanel>
+            </Button>
+        </ctl:ChipWrap>
+
+        <!-- The cards: one per topic, reading order left to right, top to bottom; arrow keys move between them. -->
+        <ctl:CardGrid XYFocusKeyboardNavigation="Enabled">
+            <ctl:SettingsStatusCard x:Name="AiCard" Card="{x:Bind Home.AiCard}" OpenRequested="OnCard">
+                <ctl:SettingsStatusCard.Quick>
+                    <ToggleSwitch x:Uid="SettingsStartWithWindows" IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.StartupChangeable, Mode=OneWay}" />
+                </ctl:SettingsStatusCard.Quick>
+            </ctl:SettingsStatusCard>
+            <ctl:SettingsStatusCard x:Name="SpeedCard" Card="{x:Bind Home.SpeedCard}" OpenRequested="OnCard">
+                <ctl:SettingsStatusCard.Quick>
+                    <ComboBox x:Uid="SettingsPreset" ItemsSource="{x:Bind ViewModel.PresetChoices, Mode=OneWay}" SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
+                              IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                </ctl:SettingsStatusCard.Quick>
+            </ctl:SettingsStatusCard>
+            <ctl:SettingsStatusCard x:Name="ModelsCard" Card="{x:Bind Home.ModelsCard}" OpenRequested="OnCard" />
+            <ctl:SettingsStatusCard x:Name="WorksWithCard" Card="{x:Bind Home.WorksWithCard}" OpenRequested="OnCard" />
+            <ctl:SettingsStatusCard x:Name="DevicesCard" Card="{x:Bind Home.DevicesCard}" OpenRequested="OnCard">
+                <ctl:SettingsStatusCard.Quick>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ToggleSwitch x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                        <Button x:Uid="SettingsPairDevice" Click="OnPair" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                <TextBlock x:Uid="SettingsPairDeviceText" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ctl:SettingsStatusCard.Quick>
+            </ctl:SettingsStatusCard>
+            <ctl:SettingsStatusCard x:Name="LookCard" Card="{x:Bind Home.LookCard}" OpenRequested="OnCard" />
+            <ctl:SettingsStatusCard x:Name="PrivacyCard" Card="{x:Bind Home.PrivacyCard}" OpenRequested="OnCard" />
+            <ctl:SettingsStatusCard x:Name="ToolsCard" Card="{x:Bind Home.ToolsCard}" OpenRequested="OnCard" />
+        </ctl:CardGrid>
+
+        <HyperlinkButton x:Uid="SettingsHomeAbout" Click="OnAbout" HorizontalAlignment="Right" />
+    </StackPanel>
+</UserControl>

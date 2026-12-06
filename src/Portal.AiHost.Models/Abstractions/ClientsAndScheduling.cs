@@ -29,7 +29,14 @@ public sealed record ClientPrincipal(string AppId, string DeviceId, Transport Tr
         string.IsNullOrEmpty(deviceId) || string.Equals(deviceId, LocalDevice, StringComparison.Ordinal)
             ? appId
             : $"{appId}@{deviceId}";
+
+    /// <summary>Set when the caller authenticated with a tool token: the limits the user approved. Null for apps.</summary>
+    public ToolGrant? Tool { get; init; }
 }
+
+/// <summary>The limits of a tool token (docs/design/tool-tokens.md), fixed when the user created it.</summary>
+public sealed record ToolGrant(
+    string Name, IReadOnlyList<string> Scopes, int RequestsPerMinute, int MaxConcurrent, DateTimeOffset? ExpiresAt);
 
 /// <summary>
 /// Identity of the calling process, shown to the user in the approval prompt. Verified means Windows reported a
@@ -152,6 +159,12 @@ public static class AppPriorityWire
 public sealed record AppControl(bool Paused, AppPriority Priority)
 {
     public static AppControl Default { get; } = new(false, AppPriority.Normal);
+
+    /// <summary>
+    /// The user let this app use models of other local apps ("Works with", docs/design/external-backends.md). Off by
+    /// default for every app, including apps approved before the grant existed.
+    /// </summary>
+    public bool UseExternalModels { get; init; }
 }
 
 /// <summary>Per-app pause and priority, kept with the approved apps and read by the scheduler.</summary>
@@ -161,6 +174,10 @@ public interface IAppControls
 
     /// <summary>Changes the fields given (null keeps the current value) and saves. Raises <see cref="Changed"/>.</summary>
     Task SetAsync(string appId, bool? paused, AppPriority? priority, CancellationToken ct);
+
+    /// <summary>Grants or withdraws the use of external models for one approved app and saves. Raises <see cref="Changed"/>.</summary>
+    Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct) =>
+        throw new NotSupportedException("These app controls cannot grant external models.");
 
     /// <summary>Raised after a change, outside any lock. The scheduler re-checks its queue.</summary>
     event EventHandler? Changed;

@@ -274,15 +274,12 @@ Ctrl+2: โมเดล
 Ctrl+3: อุปกรณ์และแอป
 Ctrl+4: ลองใช้
 Ctrl+, : การตั้งค่า
+Ctrl+F: ค้นหาการตั้งค่า
 F1: เกี่ยวกับ
 Esc: ปิดหน้ามีอะไรใหม่หรือกล่องโต้ตอบ</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>ปิด</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>ทั่วไป</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้นของการตั้งค่าทั่วไป</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>การแจ้งเตือน</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้น การตั้งค่าการแจ้งเตือน</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>ข้อความสั้น ๆ จาก Windows เมื่อมีสิ่งที่ต้องการให้คุณดูและหน้าต่างนี้ปิดอยู่ จะไม่แสดงขณะมีโปรแกรมแบบเต็มหน้าจออยู่ด้านหน้า และจะไม่ซ้ำบ่อยกว่าทุกไม่กี่นาที</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>การดาวน์โหลดโมเดลเสร็จหรือล้มเหลว</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>เปิด</value></data>
@@ -297,8 +294,6 @@ Esc: ปิดหน้ามีอะไรใหม่หรือกล่อ
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>ปิด</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>แจ้งเตือนเมื่อเอนจิน AI หยุดทำงานหรือการตรวจสอบล้มเหลว</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>ความเป็นส่วนตัว</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้น การตั้งค่าความเป็นส่วนตัว</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>ส่งรายงานข้อขัดข้อง</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>เปิด</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>ปิด</value></data>
@@ -309,12 +304,8 @@ Esc: ปิดหน้ามีอะไรใหม่หรือกล่อ
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อให้เราแก้ไขปัญหาได้เร็ว รายงานจะไม่มีไฟล์ของคุณหรือสิ่งที่คุณพิมพ์</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อให้เราแก้ไขปัญหาได้เร็ว รายงานจะไม่มีไฟล์ของคุณหรือสิ่งที่คุณพิมพ์</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>โฟลเดอร์โมเดล</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้นของโฟลเดอร์โมเดล</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>มีผลเมื่อคุณกด Enter หรือออกจากช่อง เว้นว่างไว้เพื่อใช้โฟลเดอร์เริ่มต้น โมเดลที่คุณมีอยู่แล้วจะอยู่ที่เดิม เว้นแต่คุณเลือกย้าย</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>รูปลักษณ์</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้นของรูปลักษณ์</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>ธีม</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ธีม</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>วัสดุหน้าต่าง</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>แอปบนพีซีเครื่องนี้ค้นหาในคลังรูปภาพได้แล้ว โดยดูจากสิ่งที่ปรากฏในรูป และใช้คำหลายภาษา ทุกอย่างอยู่บนพีซีเครื่องนี้ ใช้ได้บนพีซี Intel และ AMD ไม่รองรับพีซี Arm</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>รู้ชัดขึ้นว่าแชตของคุณทำงานที่ไหน</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>แอปบอกได้แล้วว่าพีซีเครื่องนี้หรือพีซีที่จับคู่ไว้เป็นผู้ตอบแชต</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>เครื่องมืออื่นบนพีซีเครื่องนี้สามารถได้รับอนุญาตให้ใช้ Portal AI Host ผ่านโทเค็นที่คุณสร้างและอนุมัติใน การตั้งค่า &gt; การเข้าถึงของเครื่องมือ ฟีเจอร์นี้ปิดอยู่ตามค่าเริ่มต้น โทเค็นแต่ละอันมีขีดจำกัด และคุณเพิกถอนได้ทันที</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>หาการตั้งค่าได้ง่ายขึ้น</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>การตั้งค่าตอนนี้เป็นรายการหัวข้อสั้น ๆ แทนที่จะเป็นหน้ายาวหน้าเดียว: AI ของพีซีเครื่องนี้, ความเร็วและหน่วยความจำ, โมเดลและพื้นที่จัดเก็บ, อุปกรณ์อื่น, รูปลักษณ์และการใช้งาน, ความเป็นส่วนตัว, การเข้าถึงของเครื่องมือ คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของสวิตช์สองตัวได้รับการแก้ไขแล้วด้วย</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>เก็บคำขอไว้บนพีซีเครื่องนี้</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>แอปสามารถขอให้คำขอหนึ่งไม่ถูกส่งไปยังพีซีเครื่องอื่นของคุณได้แล้ว</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>แสดงให้ดู</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>แสดงให้ดู: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>เข้าใจแล้ว</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว บางรายการถูกเก็บไว้ที่เดิม:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>ไม่ได้เพิ่มพื้นที่ว่าง: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>ไม่สามารถลบโมเดลได้</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>ย้ายโมเดลของฉันไปที่นั่น</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>ยกเลิกการย้าย</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>ย้ายโมเดลของฉันไปที่นั่น</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>ยกเลิกการย้าย</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>ใช้ล่าสุดวันนี้</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>ใช้ล่าสุดเมื่อวาน</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>ใช้ล่าสุด {0} วันที่แล้ว</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>ย้ายโมเดลของฉัน</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>กำลังย้ายโมเดลของคุณ {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>ประสิทธิภาพ</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้นของการตั้งค่าประสิทธิภาพ</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>ประสิทธิภาพ</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ประสิทธิภาพ</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>หน่วยความจำสูงสุดสำหรับ AI</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>ปิด</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ให้อุปกรณ์อื่นใช้ AI ของ PC เครื่องนี้</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด โทรศัพท์ แล็ปท็อป หรือแท็บเล็ตของคุณในเครือข่ายบ้านนี้จะขอใช้ AI ของ PC เครื่องนี้ได้ ต้องจับคู่อุปกรณ์ด้วยรหัสก่อน และแต่ละแอปบนอุปกรณ์ยังต้องได้รับการอนุมัติจากคุณ คุณลบอุปกรณ์ได้ทุกเมื่อ</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>บนอุปกรณ์อีกเครื่อง เปิดแอป Portal เลือกเชื่อมต่อกับ PC แล้วสแกนรหัสนี้หรือพิมพ์ตัวอักษรและตัวเลข อุปกรณ์จะตรวจสอบว่ากำลังคุยกับ PC เครื่องนี้ก่อนส่งข้อมูลใด ๆ รหัสใช้ได้ครั้งเดียวภายใน 5 นาที</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คิวอาร์โค้ดสำหรับจับคู่</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>ยกเลิกการจับคู่</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>ยกเลิกการจับคู่</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ยกเลิกการจับคู่</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>อุปกรณ์ที่จับคู่แล้ว</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>ยังไม่มีอุปกรณ์ที่จับคู่</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>ลบ</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>ลบ</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>การควบคุมโมเดล</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>เปิด</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>ปิด</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มหน่วยความจำว่างขณะแอปหรือเกมแบบเต็มหน้าจอทำงานอยู่</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าโมเดลเพื่อดูโมเดลที่ดีกว่า</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าโมเดลเพื่อดูโมเดลที่ดีกว่า</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่าประสิทธิภาพเป็นค่าเริ่มต้น</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่าประสิทธิภาพเป็นค่าเริ่มต้น</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มหน่วยความจำว่างขณะ PC ใช้แบตเตอรี่</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกสมดุลสำเร็จรูประหว่างความเร็วและการใช้หน่วยความจำ</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้อุปกรณ์ที่จับคู่เข้าถึง PC เครื่องนี้ได้จากนอกเครือข่ายบ้านของคุณ</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สร้างรหัสเพื่อจับคู่อุปกรณ์ใหม่</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างรหัสเพื่อจับคู่อุปกรณ์ใหม่</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อช่วยแก้ไขปัญหา</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์แทนที่การจับคู่ที่มีอยู่</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์ยกเลิกการโหลดโมเดลที่แอปของคุณเองกำลังใช้อยู่</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ปริมาณแอนิเมชันที่ใช้</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>กลับไปใช้โฟลเดอร์โมเดลเริ่มต้น</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กลับไปใช้โฟลเดอร์โมเดลเริ่มต้น</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้เข้าถึง PC ที่บ้านผ่านรีเลย์เมื่ออยู่นอกบ้าน</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลองโหลดรายการโมเดลอีกครั้ง</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลองโหลดรายการโมเดลอีกครั้ง</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกว่า PC เครื่องนี้จะเรียกใช้โมเดลเองหรือใช้ PC ที่บ้านของคุณ</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เริ่มโฮสต์เพื่อให้แอปใช้งานได้</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เริ่มโฮสต์เพื่อให้แอปใช้งานได้</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่าทั่วไปเป็นค่าเริ่มต้น</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่าทั่วไปเป็นค่าเริ่มต้น</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สิ่งที่ต้องทำเมื่อเข้าถึง PC ที่บ้านไม่ได้</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ระยะห่างระหว่างรายการ</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ขนาดของข้อความ</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ระยะเวลาที่โฮสต์รอโดยไม่มีคำขอก่อนจะคืนหน่วยความจำของโมเดล</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มหน่วยความจำว่างขณะแอปอื่นทำงานหนัก</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลดลำดับความสำคัญและการใช้ตัวประมวลผลของ AI ขณะที่แอป Portal กำลังทำงานแบบสด</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบอุปกรณ์นี้ ต้องจับคู่ใหม่จึงจะเชื่อมต่อได้</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบอุปกรณ์นี้ ต้องจับคู่ใหม่จึงจะเชื่อมต่อได้</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>หยุดการย้ายโมเดล</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>หยุดการย้ายโมเดล</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงการแจ้งเตือนเมื่อการดาวน์โหลดเสร็จหรือล้มเหลว</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่าความเป็นส่วนตัวเป็นค่าเริ่มต้น</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่าความเป็นส่วนตัวเป็นค่าเริ่มต้น</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เรียกใช้การตรวจสอบสุขภาพอีกครั้ง</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เรียกใช้การตรวจสอบสุขภาพอีกครั้ง</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>หน่วยความจำที่โมเดลใช้ได้</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงการแจ้งเตือนเมื่อมีสิ่งที่ต้องการให้คุณดู</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าแชตเพื่อลองโมเดลที่ใช้งานอยู่</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าแชตเพื่อลองโมเดลที่ใช้งานอยู่</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่าการแจ้งเตือนเป็นค่าเริ่มต้น</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่าการแจ้งเตือนเป็นค่าเริ่มต้น</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้รีเลย์ตรวจสอบอุปกรณ์ก่อนเชื่อมต่อ</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนหน่วยความจำที่โมเดลใช้ ไฟล์โมเดลยังอยู่ในดิสก์</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนหน่วยความจำที่โมเดลใช้ ไฟล์โมเดลยังอยู่ในดิสก์</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เรียกดูโมเดลทั้งหมดที่ดาวน์โหลดได้</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงการแจ้งเตือนเมื่อแอปขออนุญาต</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกเวลาที่ใช้รีเลย์เพื่อเข้าถึง PC ที่บ้าน</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่ารูปลักษณ์เป็นค่าเริ่มต้น</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่ารูปลักษณ์เป็นค่าเริ่มต้น</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การตรวจสอบสุขภาพ</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>ภาษา</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกภาษาสำหรับแอป ค่าเริ่มต้นของ Windows จะปฏิบัติตามภาษาแสดงผลของ Windows</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>เครื่องมือวิดีโอไม่พร้อมใช้งานบนอุปกรณ์นี้</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>หยุดชุดงานในคิวชั่วคราวขณะเล่นเกมหรือมีภาระงาน GPU สูง</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI ของพีซีเครื่องนี้</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เริ่มพร้อม Windows ปล่อยหน่วยความจำเมื่อว่าง การแจ้งเตือน และการใช้พีซีที่บ้าน</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เริ่มพร้อม Windows ปล่อยหน่วยความจำเมื่อว่าง การแจ้งเตือน และการใช้พีซีที่บ้าน</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>ความเร็วและหน่วยความจำ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค่าที่ตั้งไว้ล่วงหน้าด้านประสิทธิภาพ ขีดจำกัดหน่วยความจำและตัวประมวลผล เมื่อใดควรลดภาระ การ์ดจอ และเอนจิน</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค่าที่ตั้งไว้ล่วงหน้าด้านประสิทธิภาพ ขีดจำกัดหน่วยความจำและตัวประมวลผล เมื่อใดควรลดภาระ การ์ดจอ และเอนจิน</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>โมเดลและพื้นที่จัดเก็บ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>โฟลเดอร์โมเดล โมเดลที่แต่ละแอปใช้ และเอาต์พุตวิดีโอ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>โฟลเดอร์โมเดล โมเดลที่แต่ละแอปใช้ และเอาต์พุตวิดีโอ</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>อุปกรณ์อื่น</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้อุปกรณ์อื่นใช้พีซีเครื่องนี้ จับคู่อุปกรณ์ และการเข้าถึงเมื่ออยู่นอกบ้าน</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ให้อุปกรณ์อื่นใช้พีซีเครื่องนี้ จับคู่อุปกรณ์ และการเข้าถึงเมื่ออยู่นอกบ้าน</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>รูปลักษณ์และการใช้งาน</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ภาษา ธีม วัสดุ มุม ความหนาแน่น ขนาดข้อความ และการเคลื่อนไหว</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ภาษา ธีม วัสดุ มุม ความหนาแน่น ขนาดข้อความ และการเคลื่อนไหว</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>ความเป็นส่วนตัว</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>รายงานการขัดข้องและสิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>รายงานการขัดข้องและสิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหรือปิดการเข้าถึงของเครื่องมือ โทเค็นที่สร้างไว้จะยังอยู่ขณะปิด</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>ปิดไว้ตามค่าเริ่มต้น โทเค็นเครื่องมือทำให้สคริปต์ โปรแกรมแก้ไข หรือโปรแกรมบรรทัดคำสั่งบนพีซีเครื่องนี้ใช้ AI ที่นี่ได้โดยไม่ต้องผ่านแอป โทเค็นใช้ได้เฉพาะบนพีซีเครื่องนี้ ไม่ใช่จากอุปกรณ์อื่น โทเค็นแต่ละอันมีขีดจำกัด คือทำอะไรได้บ้าง กี่คำขอต่อนาที กี่คำขอพร้อมกัน และหมดอายุเมื่อใด คุณเพิกถอนโทเค็นได้ทุกเมื่อ ข้อความโทเค็นจะแสดงเพียงครั้งเดียวตอนที่คุณสร้าง</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือปิดอยู่ ไม่มีเครื่องมือใดใช้โทเค็นได้ และสร้างโทเค็นใหม่ไม่ได้ โทเค็นที่สร้างไว้จะยังอยู่และใช้ได้อีกเมื่อคุณเปิด</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>ยังไม่มีโทเค็นเครื่องมือ เลือกสร้างโทเค็นเพื่อสร้างสำหรับสคริปต์หรือโปรแกรมแก้ไข</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>แชต</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>ถามคำถามและรับคำตอบเป็นข้อความ</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>เอ็มเบดดิง</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>แปลงข้อความเป็นตัวเลขเพื่อค้นหาตามความหมาย</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>รูปภาพ</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>สร้างและแก้ไขรูปภาพ</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>วิดีโอ</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>สร้างวิดีโอสั้น</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>เสียงพูด</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>แปลงข้อความเป็นเสียงพูดและเสียงพูดเป็นข้อความ</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>ตั้งชื่อโทเค็นไม่เกิน 64 ตัวอักษร</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>เลือกสิ่งที่โทเค็นทำได้อย่างน้อยหนึ่งอย่าง</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>จำนวนคำขอต่อนาทีต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>จำนวนคำขอพร้อมกันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>จำนวนวันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>กรอกช่องด้านบนเพื่อดูว่าโทเค็นนี้อนุญาตอะไรบ้าง</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” ใช้ได้: {1} ส่งคำขอได้สูงสุด {2} ครั้งต่อนาที และทำงานพร้อมกันได้ {3} คำขอ {4} ใช้ได้เฉพาะบนพีซีเครื่องนี้ และคุณเพิกถอนได้ทุกเมื่อ</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>หมดอายุวันที่ {0}</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>หมดอายุเมื่อวันที่ {0}</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>ใช้งานอยู่</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>เพิกถอนแล้ว</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>หมดอายุแล้ว</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>หยุดชั่วคราว: การเข้าถึงของเครื่องมือปิดอยู่</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>ใช้ล่าสุด {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>ยังไม่เคยใช้</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>ใช้ได้: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>สูงสุด {0} คำขอต่อนาที พร้อมกัน {1} คำขอ</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>เพิกถอน {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>สร้างโทเค็น “{0}” แล้ว</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>เพิกถอน “{0}” หรือไม่</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>เครื่องมือที่ใช้ “{0}” จะหยุดทำงานทันที ย้อนกลับไม่ได้ แต่คุณสร้างโทเค็นใหม่ได้ โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>เพิกถอน “{0}” แล้ว</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>ชื่อ</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>ตัวอย่าง: สคริปต์บิลด์</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>สิ่งที่โทเค็นทำได้</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>คำขอต่อนาที</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>หมดอายุใน (วัน)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>โทเค็นใช้ได้จนกว่าคุณจะเพิกถอน โทเค็นที่ไม่มีวันหมดอายุเสี่ยงกว่าหากรั่วไหล</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>สิ่งที่โทเค็นนี้อนุญาต</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>โทเค็นใหม่ของคุณ</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>โทเค็นสำหรับ “{0}” วางลงในเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>นี่เป็นครั้งเดียวที่คุณจะเห็นโทเค็นนี้ คัดลอกตอนนี้ ถ้าทำหาย ให้เพิกถอนแล้วสร้างใหม่</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดแล้ว</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเอง</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>ทำงานร่วมกับ</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ใช้โมเดลจากแอปที่คุณมีอยู่แล้ว เช่น Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใช้โมเดลจากแอปที่คุณมีอยู่แล้ว เช่น Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>ใช้แอปที่ฉันมีอยู่แล้ว</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ใช้แอปที่ฉันมีอยู่แล้ว</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้แอปที่คุณอนุมัติใช้โมเดลของแอปอื่นบนพีซีเครื่องนี้ ปิดไว้ตามค่าเริ่มต้น</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้แอปที่คุณอนุมัติใช้โมเดลของแอปอื่นบนพีซีเครื่องนี้ ปิดไว้ตามค่าเริ่มต้น</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>ปิดไว้ตามค่าเริ่มต้น เมื่อเปิด แอปที่คุณอนุมัติจะใช้โมเดลของแอปอย่าง Ollama, LM Studio หรือ Jan ที่ทำงานบนพีซีเครื่องนี้ได้ คำขอจะส่งไปยังแอปเหล่านั้นบนพีซีเครื่องนี้เท่านั้น คุณเลือกได้ว่าแอปใดใช้ได้ใน อุปกรณ์และแอป</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>ปิดอยู่ ไม่มีแอปใดใช้โมเดลของแอปอื่นได้ การเชื่อมต่อด้านล่างยังคงถูกเก็บไว้</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>พบบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบตอนนี้ว่าแอปที่รู้จักกำลังทำงานบนพีซีเครื่องนี้หรือไม่ ไม่มีการตรวจสอบในเบื้องหลัง</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบตอนนี้ว่าแอปที่รู้จักกำลังทำงานบนพีซีเครื่องนี้หรือไม่ ไม่มีการตรวจสอบในเบื้องหลัง</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาอีกครั้ง</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>ค้นหาอีกครั้ง</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มแอปนี้เพื่อให้แอปที่คุณอนุมัติใช้โมเดลของแอปได้</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิ่มแอปนี้เพื่อให้แอปที่คุณอนุมัติใช้โมเดลของแอปได้</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>แอปของคุณ</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>ยังไม่ได้เพิ่มแอป เลือก ค้นหาอีกครั้ง เพื่อหาแอปบนพีซีเครื่องนี้ หรือเพิ่มแอปด้วยที่อยู่</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สอบถามแอปนี้ตอนนี้และแสดงสิ่งที่พบ</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สอบถามแอปนี้ตอนนี้และแสดงสิ่งที่พบ</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>ทดสอบ</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ขอรายการโมเดลปัจจุบันจากแอปนี้</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ขอรายการโมเดลปัจจุบันจากแอปนี้</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>รีเฟรชโมเดล</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>นำการเชื่อมต่อนี้ออก ไม่มีสิ่งใดถูกลบจากตัวแอป</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>นำการเชื่อมต่อนี้ออก ไม่มีสิ่งใดถูกลบจากตัวแอป</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>นำออก</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>คีย์ API (ไม่บังคับ)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>วางคีย์</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>จำเป็นเฉพาะเมื่อแอปขอ คีย์จะถูกเก็บบนพีซีเครื่องนี้ ป้องกันไว้สำหรับบัญชี Windows ของคุณ และจะไม่แสดงอีก</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>จำเป็นเฉพาะเมื่อแอปขอ คีย์จะถูกเก็บบนพีซีเครื่องนี้ ป้องกันไว้สำหรับบัญชี Windows ของคุณ และจะไม่แสดงอีก</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>บันทึกคีย์ คีย์จะไม่แสดงอีก</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บันทึกคีย์ คีย์จะไม่แสดงอีก</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>บันทึกคีย์</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>นำคีย์ที่บันทึกไว้ออก</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>นำคีย์ที่บันทึกไว้ออก</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>นำคีย์ออก</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงหรือซ่อนโมเดลของแอปนี้</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แสดงหรือซ่อนโมเดลของแอปนี้</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหรือปิดแอปนี้ที่นี่ การตั้งค่าของแอปยังคงอยู่</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหรือปิดแอปนี้ที่นี่ การตั้งค่าของแอปยังคงอยู่</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้แอปที่คุณอนุมัติเห็นและใช้โมเดลนี้ได้</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ให้แอปที่คุณอนุมัติเห็นและใช้โมเดลนี้ได้</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>แสดงให้แอป</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกหากคุณรู้ว่าโมเดลนี้ทำสิ่งนี้ได้แต่แอปของโมเดลไม่ได้รายงาน หากไม่เลือก จะไม่เสนอความสามารถนี้ให้แอป</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกหากคุณรู้ว่าโมเดลนี้ทำสิ่งนี้ได้แต่แอปของโมเดลไม่ได้รายงาน หากไม่เลือก จะไม่เสนอความสามารถนี้ให้แอป</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>ฉันรู้ว่าทำได้</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เพิ่มด้วยตนเอง</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มแอปด้วยที่อยู่บนพีซีเครื่องนี้</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิ่มแอปด้วยที่อยู่บนพีซีเครื่องนี้</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>เพิ่มด้วยตนเอง</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>ไม่มีส่วนเกี่ยวข้องกับแอปเหล่านี้ ชื่อของแอปใช้เพื่อบอกเท่านั้นว่าแอปนี้ใช้แอปใดได้</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>ใช้โมเดลจากแอปที่คุณเรียกใช้ เช่น Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้แอปนี้ใช้โมเดลของแอปอื่นบนพีซีเครื่องนี้ เช่น Ollama ใช้งานได้เฉพาะเมื่อเปิด “ใช้แอปที่ฉันมีอยู่แล้ว” ใน การตั้งค่า &gt; ทำงานร่วมกับ</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้แอปนี้ใช้โมเดลของแอปอื่นบนพีซีเครื่องนี้ เช่น Ollama ใช้งานได้เฉพาะเมื่อเปิด “ใช้แอปที่ฉันมีอยู่แล้ว” ใน การตั้งค่า &gt; ทำงานร่วมกับ</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>ทำงานร่วมกับ</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>เลือก ค้นหาอีกครั้ง เพื่อตรวจสอบแอปที่ทำงานบนพีซีเครื่องนี้ ไม่มีการสแกนในเบื้องหลัง</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>ไม่มีแอปที่รู้จักตอบกลับ ตรวจสอบว่าแอปเปิดอยู่และเซิร์ฟเวอร์ภายในเครื่องของแอปเริ่มทำงานแล้ว หรือเพิ่มแอปด้วยที่อยู่</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>กำลังทำงานบนพีซีเครื่องนี้</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>กำลังทำงานบนพีซีเครื่องนี้ ต้องใช้คีย์ API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>ตอบกลับบนพีซีเครื่องนี้</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>เพิ่มแล้ว</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>ไม่ได้ทำงาน</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>ปิดอยู่</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>ต้องใช้คีย์ API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>ไม่ตอบกลับตามที่คาด</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>ยังไม่ได้ตรวจสอบ</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 โมเดล</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} โมเดล</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, เวอร์ชัน {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>คีย์ API (ไม่บังคับ)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>จำเป็นเฉพาะเมื่อแอปขอ คีย์จะถูกเก็บบนพีซีเครื่องนี้ ป้องกันไว้สำหรับบัญชี Windows ของคุณ และจะไม่แสดงอีก</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>บันทึกคีย์แล้ว</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>ไม่มีคีย์ที่บันทึกไว้</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>โมเดล ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>ไม่พบโมเดล ตรวจสอบว่าแอปกำลังทำงานและมีโมเดล</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>ใช่</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>ไม่</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>แอปนี้ไม่ได้รายงาน</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>ใช่ คุณตั้งค่าไว้</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>เครื่องมือ</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>คำตอบแบบมีโครงสร้าง (สคีมา JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>รูปภาพ (การมองเห็น)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>การให้เหตุผล</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>แชท</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>เพิ่มแอป</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>ชื่อ (ไม่บังคับ)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>ตัวอย่าง: เซิร์ฟเวอร์ในเครื่องของฉัน</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>ที่อยู่</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>คำขอจะส่งไปยังแอปนี้บนพีซีเครื่องนี้เท่านั้น รับเฉพาะที่อยู่บนพีซีเครื่องนี้ (127.0.0.1 หรือ ::1)</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>ป้อนที่อยู่ในรูปแบบ 127.0.0.1:พอร์ต เช่น http://127.0.0.1:8080</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>ชื่อยาวได้ไม่เกิน {0} อักขระ</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>ปัญหา</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>เพิ่ม “{0}” แล้ว</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>นำ “{0}” ออกแล้ว ไม่มีสิ่งใดถูกลบจากแอปนั้น</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>นำ “{0}” ออกหรือไม่</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>การทำเช่นนี้เป็นเพียงการนำการเชื่อมต่อออกจาก Portal AI Host ไม่มีสิ่งใดถูกลบจาก {0} และคุณเพิ่มกลับได้ทุกเมื่อ</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>นำออก</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” ตอบกลับ: {1}</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” ไม่พร้อมใช้งาน: {1}</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>อัปเดตโมเดลของ “{0}” แล้ว: {1}</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>บันทึกคีย์สำหรับ “{0}” แล้ว</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>นำคีย์ของ “{0}” ออกแล้ว</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>ทำงานร่วมกับ {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} และ {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>เพิ่ม {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>ทดสอบ {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>รีเฟรชโมเดลของ {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>นำ {0} ออก</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>ใช้ {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>คีย์ API สำหรับ {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>บันทึกคีย์สำหรับ {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>นำคีย์ของ {0} ออก</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>โมเดลของ {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>แสดง {0} ให้แอป</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} สำหรับ {1} คุณตั้งค่าไว้</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>ใช้โมเดลจากแอปที่คุณเรียกใช้ สำหรับ {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>ปรับแต่งละเอียด</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ปรับแต่งละเอียด</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงหรือซ่อนการตั้งค่าขั้นสูงของหน้านี้</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนการตั้งค่าของหน้านี้เป็นค่าเริ่มต้น ไฟล์ โมเดล และอุปกรณ์ที่จับคู่ไว้จะไม่ได้รับผลกระทบ</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนการตั้งค่าของหน้านี้เป็นค่าเริ่มต้น ไฟล์ โมเดล และอุปกรณ์ที่จับคู่ไว้จะไม่ได้รับผลกระทบ</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>ดูเพิ่มเติมเกี่ยวกับ {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>คืนค่าเริ่มต้นหรือไม่</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>การตั้งค่าเหล่านี้จะกลับเป็นค่าเริ่มต้น:
+{0}
+
+ไฟล์ โมเดล และอุปกรณ์ที่จับคู่ไว้จะไม่ได้รับผลกระทบ</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>ทุกอย่างในหน้านี้เป็นค่าเริ่มต้นอยู่แล้ว</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>คืนการตั้งค่าเป็นค่าเริ่มต้นแล้ว</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>เข้าถึง Portal AI Host ไม่ได้</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>ไม่ตอบสนอง ตรวจสอบว่าทำงานอยู่ แล้วลองอีกครั้ง</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>มีการเปลี่ยนแปลง</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>การตั้งค่าบางอย่างที่นี่ถูกเปลี่ยนจากค่าเริ่มต้น</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>หยุดอยู่</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>เปิด</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>กำลังทำงาน โหลด {0} แล้ว</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>กำลังทำงาน ยังไม่ได้โหลดโมเดลใด</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>หยุดอยู่</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>กำลังใช้พีซีที่บ้านของคุณ {0}</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0} ใช้ได้สูงสุด {1} สำหรับ AI</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0} ใช้ได้สูงสุด {1} สำหรับ AI ลดการทำงานเมื่อเล่นเกม</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0} เลือกหน่วยความจำให้อัตโนมัติ</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0} เลือกหน่วยความจำให้อัตโนมัติ ลดการทำงานเมื่อเล่นเกม</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 โมเดล {0} ใน {1}</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} โมเดล {1} ใน {2}</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>ยังไม่มีโมเดล จะเก็บไว้ใน {0}</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>ปิด ไม่มีอุปกรณ์อื่นใช้พีซีเครื่องนี้ได้</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>เปิด ยังไม่มีอุปกรณ์ที่จับคู่</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>เปิด จับคู่อุปกรณ์แล้ว 1 เครื่อง</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>เปิด จับคู่อุปกรณ์แล้ว {0} เครื่อง</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>ธีม: {0} วัสดุ: {1}</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>ระบบ</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>เปิดรายงานข้อขัดข้องอยู่</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>ปิดรายงานข้อขัดข้องอยู่</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>ปิด ไม่มีเครื่องมือใดใช้ AI ของพีซีเครื่องนี้ได้</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>เปิด ยังไม่ได้อนุญาตเครื่องมือใด</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>อนุญาต 1 เครื่องมือ</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>อนุญาต {0} เครื่องมือ</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>ปิด ใช้เฉพาะโมเดลของพีซีเครื่องนี้เอง</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>เปิด ยังไม่ได้เพิ่มแอปใด</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>ทำงานร่วมกับ {0}</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>ทำงานร่วมกับ {0} และ {1}</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>ทำงานร่วมกับ {0}, {1} และอีก {2} แอป</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>ไม่มีการตั้งค่าชื่อ "{0}" ลองใช้คำอื่น หรือเลือกดูการ์ด</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 ผลลัพธ์</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} ผลลัพธ์</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0} ใน {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>เริ่มต้น เปิดเครื่อง windows ว่าง หน่วยความจำ การแจ้งเตือน บ้าน พีซี</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>เร็วขึ้น ช้า กระตุก ประสิทธิภาพ เกม แบตเตอรี่ โปรเซสเซอร์ กราฟิก gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>พื้นที่ ที่เก็บข้อมูล ดิสก์ ไดรฟ์ โฟลเดอร์ ดาวน์โหลด วิดีโอ</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>โทรศัพท์ มือถือ แท็บเล็ต แล็ปท็อป จับคู่ นอกบ้าน รีเลย์ ระยะไกล</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>มืด สว่าง ธีม สี ข้อความ ขนาด การเคลื่อนไหว</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>ขัดข้อง รายงาน ข้อมูล ส่วนตัว ความเป็นส่วนตัว</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>สคริปต์ โทเค็น นักพัฒนา การเข้าถึง</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio แอป ที่มีอยู่</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาการตั้งค่า</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>พิมพ์คำ เช่น เร็วขึ้น โทรศัพท์ หรือรีเลย์ กด Ctrl+F หรือ / เพื่อมาที่นี่</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>ทำให้เร็วขึ้น</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดความเร็วและหน่วยความจำ โดยเลือกตัวเลือกประสิทธิภาพไว้</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดความเร็วและหน่วยความจำ โดยเลือกตัวเลือกประสิทธิภาพไว้</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>ใช้จากโทรศัพท์ของฉัน</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดอุปกรณ์อื่นที่ปุ่มซึ่งจับคู่โทรศัพท์หรือแล็ปท็อป</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดอุปกรณ์อื่นที่ปุ่มซึ่งจับคู่โทรศัพท์หรือแล็ปท็อป</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>ใช้แอปที่ฉันมีอยู่แล้ว</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดทำงานร่วมกับที่สวิตช์ซึ่งให้พีซีเครื่องนี้ใช้โมเดลจากแอปอย่าง Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดทำงานร่วมกับที่สวิตช์ซึ่งให้พีซีเครื่องนี้ใช้โมเดลจากแอปอย่าง Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>เลือกที่เก็บโมเดล</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดโมเดลและที่เก็บข้อมูลที่โฟลเดอร์โมเดล</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดโมเดลและที่เก็บข้อมูลที่โฟลเดอร์โมเดล</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ถาม Portal AI Host อีกครั้ง</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>เกี่ยวกับ Portal AI Host</value></data>
 </root>

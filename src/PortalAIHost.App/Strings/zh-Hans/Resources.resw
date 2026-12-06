@@ -274,15 +274,12 @@ Ctrl+2：模型
 Ctrl+3：设备和应用
 Ctrl+4：试一试
 Ctrl+, ：设置
+Ctrl+F: 查找设置
 F1：关于
 Esc：关闭“新增功能”或对话框</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>关闭</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>常规</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>将常规设置重置为默认值</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>通知</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重置为默认值，通知设置</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>当有事需要你处理而此窗口已关闭时，Windows 会发送简短消息。有全屏程序在前台时它们会保持安静，并且每隔几分钟最多重复一次。</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>模型下载完成或失败</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>开</value></data>
@@ -297,8 +294,6 @@ Esc：关闭“新增功能”或对话框</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>关</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>AI 引擎停止或检查失败时通知</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>隐私</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重置为默认值，隐私设置</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>发送崩溃报告</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>开</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>关</value></data>
@@ -309,12 +304,8 @@ Esc：关闭“新增功能”或对话框</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>发送崩溃报告，以便我们快速修复问题。报告绝不包含你的文件或你输入的内容。</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>发送崩溃报告，以便我们快速修复问题。报告绝不包含你的文件或你输入的内容。</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>模型文件夹</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>将模型文件夹重置为默认值</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>按 Enter 键或离开输入框时生效。留空则使用默认文件夹。除非你选择移动，否则你已有的模型会留在原处。</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>外观</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>将外观重置为默认值</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>主题</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>主题</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>窗口材质</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>此电脑上的应用现在可以按照片里的内容搜索照片库，并支持多种语言的文字。一切都只在此电脑上进行。适用于 Intel 和 AMD 电脑，不适用于 Arm 电脑。</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>更清楚聊天在哪里运行</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>应用现在可以知道是此电脑还是已配对的电脑在回答聊天。</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>工具访问</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>此电脑上的其他工具可以被允许通过令牌使用 Portal AI Host，令牌由你在“设置 &gt; 工具访问”中创建并批准。默认关闭，每个令牌都有限制，你也可以随时立即撤销。</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>设置更容易找到</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>设置现在是一份简短的主题列表，而不是一个很长的页面：此电脑的 AI、速度和内存、模型和存储、其他设备、外观和操作感、隐私、工具访问。还更正了两个开关的屏幕阅读器说明。</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>让请求留在此电脑上</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>应用现在可以要求某个请求永远不要发送到你的另一台电脑。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>带我看看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>带我看看：{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>
@@ -495,8 +492,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 {1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>未能释放空间：{0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>无法移除模型</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>将我的模型移到那里</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>取消移动</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>将我的模型移到那里</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>取消移动</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>上次使用：今天</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>上次使用：昨天</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>上次使用：{0} 天前</value></data>
@@ -537,8 +534,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>移动我的模型</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>正在移动你的模型，{0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>性能</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>重置为默认值</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>将性能设置重置为默认值</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>性能</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>性能</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>AI 可用的最大内存</value></data>
@@ -625,15 +620,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>关</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允许其他设备使用这台电脑的 AI</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>默认关闭。开启后，你家庭网络中自己的手机、笔记本电脑或平板电脑可以请求使用这台电脑的 AI。设备必须先通过代码配对，其上的每个应用仍需你的批准。你可以随时移除设备。</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>配对设备</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>配对设备</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>配对设备</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>在另一台设备上，打开其 Portal 应用，选择连接到电脑，然后扫描此代码或输入这些字母和数字。它会在发送任何内容之前确认自己正在与这台电脑通信。该代码有效期为 5 分钟，且只能使用一次。</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>配对二维码</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>取消配对</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>取消配对</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消配对</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>已配对的设备</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>尚未配对任何设备。</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>移除</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>模型控制</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>开</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>关</value></data>
@@ -942,18 +937,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>全屏应用或游戏运行时释放内存</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>打开“模型”页面查看更好的模型</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开“模型”页面查看更好的模型</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将性能设置恢复为默认值</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将性能设置恢复为默认值</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>电脑使用电池供电时释放内存</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择现成的速度与内存使用平衡方案</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许已配对的设备从家庭网络外访问这台电脑</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>创建用于配对新设备的代码</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>创建用于配对新设备的代码</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>发送崩溃报告以帮助修复问题</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许设备替换现有配对</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许设备卸载你自己的应用正在使用的模型</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用多少动画</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>返回默认模型文件夹</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回默认模型文件夹</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许你外出时通过中继访问家用电脑</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>尝试重新加载模型列表</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>尝试重新加载模型列表</value></data>
@@ -961,20 +952,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择这台电脑自己运行模型，还是使用你的家用电脑</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>启动主机，以便应用可以使用它</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>启动主机，以便应用可以使用它</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将常规设置恢复为默认值</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将常规设置恢复为默认值</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>家用电脑无法连接时该怎么做</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>项目之间的间距大小</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>文字的大小</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>主机在没有请求的情况下等待多久后释放模型内存</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>其他应用高负载工作时释放内存</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在 Portal 应用进行实时工作时，降低 AI 的优先级和处理器占用</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>移除此设备。它必须重新配对才能连接。</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除此设备。它必须重新配对才能连接。</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>停止移动模型</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止移动模型</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>下载完成或失败时显示通知</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将隐私设置恢复为默认值</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将隐私设置恢复为默认值</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次运行运行状况检查</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次运行运行状况检查</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>模型可使用多少内存</value></data>
@@ -983,8 +970,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>有事需要你注意时显示通知</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>打开聊天页面以试用当前模型</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开聊天页面以试用当前模型</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将通知设置恢复为默认值</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将通知设置恢复为默认值</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>要求中继在设备连接前对其进行检查</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>释放模型占用的内存。模型文件保留在磁盘上。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>释放模型占用的内存。模型文件保留在磁盘上。</value></data>
@@ -992,8 +977,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>浏览所有可下载的模型</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>应用请求权限时显示通知</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择何时使用中继访问家用电脑</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将外观设置恢复为默认值</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将外观设置恢复为默认值</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>运行状况检查</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>语言</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择应用程序的语言。Windows 默认值将遵循你的 Windows 显示语言。</value></data>
@@ -1025,7 +1008,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1036,9 +1019,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>此设备上无法使用视频工具。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1260,4 +1240,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>运行游戏或高负载 GPU 任务时暂停排队中的批处理作业</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>此电脑的 AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>随 Windows 启动、空闲时释放内存、通知以及使用家庭电脑</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>随 Windows 启动、空闲时释放内存、通知以及使用家庭电脑</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度和内存</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>性能预设、内存和处理器限制、何时降低负载、显卡和引擎</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>性能预设、内存和处理器限制、何时降低负载、显卡和引擎</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>模型和存储</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>模型文件夹、每个应用使用的模型以及视频输出</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>模型文件夹、每个应用使用的模型以及视频输出</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>其他设备</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许其他设备使用此电脑、配对设备以及离家访问</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许其他设备使用此电脑、配对设备以及离家访问</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外观和操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>语言、主题、材质、圆角、密度、文字大小和动效</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>语言、主题、材质、圆角、密度、文字大小和动效</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>隐私</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>崩溃报告及发送的内容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>崩溃报告及发送的内容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>返回设置</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回设置</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>工具访问</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许此电脑上的脚本和其他工具使用 AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许此电脑上的脚本和其他工具使用 AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>工具访问</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>允许此电脑上的工具</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允许此电脑上的工具</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>开启或关闭工具访问。关闭期间，已创建的令牌会保留。</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>默认关闭。工具令牌让此电脑上的脚本、编辑器或命令行程序无需通过应用即可使用这里的 AI。令牌只在此电脑上有效，不能从其他设备使用。每个令牌都有限制：可以做什么、每分钟多少请求、同时多少请求，以及何时过期。你可以随时撤销令牌。令牌文本只在创建时显示一次。</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>工具访问已关闭。没有工具可以使用令牌，也无法创建新令牌。已创建的令牌会保留，重新开启后即可再次使用。</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>工具令牌</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>创建令牌</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>为工具创建令牌。创建前会先让你确认名称和限制。</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>为工具创建令牌。创建前会先让你确认名称和限制。</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>创建令牌</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>还没有工具令牌。选择“创建令牌”，为脚本或编辑器创建一个。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>撤销此令牌。工具会立即停止工作。令牌会以灰色保留在列表中。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>撤销此令牌。工具会立即停止工作。令牌会以灰色保留在列表中。</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>撤销</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>提问并获得文字回答</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>将文本转换为数字，用于按含义搜索</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>图像</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>生成和修改图片</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>视频</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>生成短视频</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>语音</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>将文本转为语音，将语音转为文本</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>请为令牌命名，最多 64 个字符。</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>请至少勾选一项令牌可以执行的操作。</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>每分钟请求数必须是 {0} 到 {1} 之间的整数。</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>同时请求数必须是 {0} 到 {1} 之间的整数。</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>天数必须是 {0} 到 {1} 之间的整数。</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>填写上面的字段，即可查看此令牌允许的内容。</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}”可使用：{1}。每分钟最多发送 {2} 个请求，同时最多运行 {3} 个。{4}仅在此电脑上有效，你可以随时撤销。</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>到期日：{0}。</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>永不过期。</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>已于 {0} 过期。</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>有效</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>已撤销</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>已过期</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>已暂停：工具访问已关闭</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>上次使用：{0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>从未使用</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>可使用：{0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>每分钟最多 {0} 个请求，同时最多 {1} 个</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>撤销 {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>已创建令牌“{0}”。</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>撤销“{0}”？</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>使用“{0}”的工具会立即停止工作。此操作无法撤消，但你可以创建新令牌。令牌会以灰色保留在列表中。</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>撤销</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>已撤销“{0}”。</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>名称</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>例如：构建脚本</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>令牌可以做什么</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>每分钟请求数</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>同时请求数</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>有效期（天）</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>永不过期</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>令牌在你撤销之前一直有效。永不过期的令牌一旦泄露，风险更大。</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>此令牌允许的内容</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>创建工具令牌</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>创建令牌</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>你的新令牌</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>“{0}”的令牌。请粘贴到工具中。</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>这是你唯一一次看到此令牌的机会。请现在复制。如果丢失，请撤销它并创建新令牌。</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>工具令牌</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>复制</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完成</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>已复制到剪贴板。</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>无法复制。请选中文本后自行复制。</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>可搭配使用的应用</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用你已有的应用中的模型，例如 Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使用你已有的应用中的模型，例如 Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>使用我已有的应用</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用我已有的应用</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许你批准的应用使用此电脑上其他应用的模型。默认关闭。</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许你批准的应用使用此电脑上其他应用的模型。默认关闭。</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>默认关闭。开启后，你批准的应用可以使用此电脑上运行的 Ollama、LM Studio 或 Jan 等应用的模型。请求只会发送到此电脑上的这些应用。你可以在“设备和应用”中选择哪些应用可以使用。</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>已关闭。没有应用可以使用其他应用的模型。下面的连接会保留。</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>在此电脑上找到</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>立即检查已知应用是否正在此电脑上运行。不会在后台检查任何内容。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即检查已知应用是否正在此电脑上运行。不会在后台检查任何内容。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新查找</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>重新查找</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>添加此应用，以便你批准的应用可以使用它的模型。</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>添加此应用，以便你批准的应用可以使用它的模型。</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>添加</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>你的应用</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>尚未添加应用。选择“重新查找”以查找此电脑上的应用，或通过地址添加。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>立即询问此应用并显示找到的内容。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即询问此应用并显示找到的内容。</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>测试</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>向此应用请求当前的模型列表。</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>向此应用请求当前的模型列表。</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>刷新模型</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>移除此连接。不会删除应用本身的任何内容。</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除此连接。不会删除应用本身的任何内容。</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API 密钥（可选）</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>粘贴密钥</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>保存密钥。不会再次显示。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存密钥。不会再次显示。</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>保存密钥</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>移除已保存的密钥。</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除已保存的密钥。</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>移除密钥</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>显示或隐藏此应用的模型。</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>显示或隐藏此应用的模型。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在此开启或关闭此应用。它的设置会保留。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在此开启或关闭此应用。它的设置会保留。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>让你批准的应用可以看到并使用此模型。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>让你批准的应用可以看到并使用此模型。</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>对应用显示</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>如果你知道此模型支持该功能而其应用没有报告，请勾选。未勾选时，不会向应用提供此功能。</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>如果你知道此模型支持该功能而其应用没有报告，请勾选。未勾选时，不会向应用提供此功能。</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>我知道它支持</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>手动添加</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>通过地址添加此电脑上的应用。</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>通过地址添加此电脑上的应用。</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>手动添加</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>与这些应用没有关联。提到它们的名称只是为了说明本应用可以使用哪些应用。</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>使用你运行的应用中的模型，例如 Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许此应用使用此电脑上其他应用的模型，例如 Ollama。仅当“设置 &gt; 可搭配使用的应用”中的“使用我已有的应用”开启时才有效。</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允许此应用使用此电脑上其他应用的模型，例如 Ollama。仅当“设置 &gt; 可搭配使用的应用”中的“使用我已有的应用”开启时才有效。</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>可搭配使用的应用</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>选择“重新查找”以检查此电脑上正在运行的应用。不会在后台扫描任何内容。</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>没有已知应用响应。请确认应用已打开且其本地服务器已启动，或通过地址添加。</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>正在此电脑上运行</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>正在此电脑上运行，需要 API 密钥</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>正在此电脑上响应</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>已添加</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>添加</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>正在运行</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>未运行</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>需要 API 密钥</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>未按预期响应</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 个模型</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} 个模型</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}，版本 {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API 密钥（可选）</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>仅在应用要求时才需要。它保存在此电脑上，并为你的 Windows 账户加以保护，不会再次显示。</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>密钥已保存</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>没有已保存的密钥</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>模型（{0}）</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>未找到模型。请确认应用正在运行并且有模型。</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>是</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>否</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>此应用未报告</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>是，由你设置</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>工具</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>结构化回答（JSON 架构）</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>图像（视觉）</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>推理</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>添加应用</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>名称（可选）</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>例如：我的本地服务器</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>地址</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>请求只会发送到此电脑上的此应用。仅接受此电脑上的地址（127.0.0.1 或 ::1）。</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>请按 127.0.0.1:端口 的格式输入地址，例如 http://127.0.0.1:8080。</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>名称最多 {0} 个字符。</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>问题</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>已添加“{0}”。</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>已移除“{0}”。未从该应用中删除任何内容。</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>要移除“{0}”吗？</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>这只会从 Portal AI Host 中移除连接。不会从 {0} 中删除任何内容，你可以随时重新添加。</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>移除</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}”已响应：{1}。</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}”不可用：{1}。</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>已更新“{0}”的模型：{1}。</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>已保存“{0}”的密钥。</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>已移除“{0}”的密钥。</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>可搭配 {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0}和{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>添加 {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>测试 {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>刷新 {0} 的模型</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>使用 {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} 的 API 密钥</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>保存 {0} 的密钥</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>移除 {0} 的密钥</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} 的模型</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>对应用显示 {0}</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} 的{0}，由你设置</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>使用你运行的应用中的模型，适用于 {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>精细调整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>精细调整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>显示或隐藏此页面的高级设置</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将此页面的设置恢复为默认值。你的文件、模型和已配对的设备不会受到影响。</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将此页面的设置恢复为默认值。你的文件、模型和已配对的设备不会受到影响。</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>详细了解“{0}”</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>要恢复默认值吗?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>以下设置将恢复为默认值:
+{0}
+
+你的文件、模型和已配对的设备不会受到影响。</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>此页面上的所有设置都已是默认值。</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>设置已恢复为默认值。</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>无法连接到 Portal AI Host。</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>它没有响应。请确认它正在运行，然后重试。</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>已更改</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>这里有些设置已从默认值更改。</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>运行中</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>开</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>关</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>运行中。已加载 {0}。</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>运行中。未加载任何模型。</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>已停止。</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>正在使用你的家庭电脑 {0}。</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}。最多 {1} 用于 AI。</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}。最多 {1} 用于 AI。玩游戏时会减速。</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}。内存自动选择。</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}。内存自动选择。玩游戏时会减速。</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 个模型，{0}，位于 {1}。</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} 个模型，{1}，位于 {2}。</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>还没有模型。它们将保存在 {0}。</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>关。其他设备都无法使用这台电脑。</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>开。尚未配对任何设备。</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>开。已配对 1 台设备。</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>开。已配对 {0} 台设备。</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>主题：{0}。材质：{1}。</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>系统</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>崩溃报告已开启。</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>崩溃报告已关闭。</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>关。没有任何工具能使用这台电脑的 AI。</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>开。尚未允许任何工具。</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>已允许 1 个工具。</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>已允许 {0} 个工具。</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>关。只使用这台电脑自己的模型。</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>开。尚未添加任何应用。</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>可与 {0} 搭配使用。</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>可与 {0} 和 {1} 搭配使用。</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>可与 {0}、{1} 等另外 {2} 个应用搭配使用。</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>没有名为“{0}”的设置。请换个词试试，或浏览卡片。</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 个结果</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} 个结果</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}，位于 {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>开机启动 启动 windows 空闲 内存 通知 家庭 电脑</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>更快 更慢 卡顿 性能 游戏 电池 处理器 显卡 gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>空间 存储 磁盘 驱动器 文件夹 下载 视频</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>手机 平板 笔记本 配对 外出 中继 远程</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>深色 浅色 主题 颜色 文字 大小 动画</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>崩溃 报告 数据 隐私</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>脚本 令牌 开发者 访问</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio 应用 现有</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>查找设置</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>查找设置</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>输入一个词，例如更快、手机或中继。按 Ctrl+F 或 / 可跳到这里。</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>让它更快</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>打开“速度和内存”并选中性能选项</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开“速度和内存”并选中性能选项</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>在手机上使用</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在配对手机或笔记本的按钮处打开“其他设备”</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在配对手机或笔记本的按钮处打开“其他设备”</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>使用我已有的应用</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在让这台电脑使用 Ollama 等应用的模型的开关处打开“可搭配使用的应用”</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在让这台电脑使用 Ollama 等应用的模型的开关处打开“可搭配使用的应用”</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>选择模型的保存位置</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在模型文件夹处打开“模型和存储”</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在模型文件夹处打开“模型和存储”</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>重试</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次询问 Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次询问 Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>关于 Portal AI Host</value></data>
 </root>

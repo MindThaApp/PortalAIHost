@@ -259,6 +259,14 @@ gömmeler, model listesi). Bkz. `api-v1.md`.
 **Nerede saklanır:** izin verilen uygulamalar ve belirteçleri hostun veri klasöründe tutulur ve Windows kullanıcınız için
 korunur. Bir uygulamanın erişimini kaldırmak, onun belirtecini de kaldırır.
 
+### Araç erişimi
+
+Araç erişimi, bu bilgisayardaki bir betiğin, düzenleyicinin veya komut satırı programının bir uygulama üzerinden geçmeden buradaki yapay zekayı kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Araç erişimi** bölümüne gidin, özelliği açın ve **Belirteç oluştur** seçeneğini seçin. Adı ve sınırları (belirtecin neler yapabileceği ve isterseniz ne zaman çalışmayı bırakacağı) kontrol edin, sonra oluşturun. Belirteç yalnızca bir kez gösterilir, bu yüzden aracın içine kopyalayın. Belirteçler yalnızca bu bilgisayarda çalışır, diğer cihazlardan asla. **İptal et** aracı hemen durdurur; belirteç listede soluk olarak kalır.
+
+### Şunlarla çalışır
+
+“Şunlarla çalışır”, bu uygulamanın bu bilgisayarda zaten çalışan Ollama, LM Studio veya Jan gibi diğer uygulamaların modellerini kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Şunlarla çalışır** bölümünü açın, **Zaten sahip olduğum uygulamaları kullan** seçeneğini açın ve hangilerinin çalıştığını görmek için **Yeniden ara** düğmesini seçin. İstediklerinizin yanındaki **Ekle** düğmesini seçin ya da 127.0.0.1:8080 gibi bir adres yazmak için **El ile ekle** düğmesini seçin. Bu uygulamalar bu bilgisayarda yayımladıkları adres üzerinden çalışır ve yalnızca bu bilgisayardaki adresler kabul edilir. Bir uygulama API anahtarı isterse bir kez yapıştırın: anahtar bu bilgisayarda kalır, Windows hesabınız için korunur ve bir daha gösterilmez. Her uygulama çalışıp çalışmadığını ve kaç modeli olduğunu gösterir; her modelin neler yapabildiği sözcüklerle yazılır. Uygulama bildirmiyorsa “Bu uygulama bildirmiyor” yazar ve modelin bunu yapabildiğini biliyorsanız özelliği kendiniz işaretleyebilirsiniz. Ardından **Cihazlar ve uygulamalar** bölümünü açın ve izin verdiğiniz her uygulama için **Ollama gibi çalıştırdığınız uygulamaların modellerini kullanın** seçeneğini açın; varsayılan olarak kapalıdır. **Kaldır** yalnızca bağlantıyı kaldırır, diğer uygulamadan hiçbir şey silinmez. Bu uygulama söz konusu uygulamalarla bağlantılı değildir; adları yalnızca hangi uygulamaları kullanabileceğini söylemek için kullanılır.
+
 ---
 
 ## 6. Dene

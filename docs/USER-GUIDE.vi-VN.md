@@ -244,6 +244,14 @@ trực tiếp, embedding, danh sách mô hình). Xem `api-v1.md`.
 **Nơi lưu trữ:** các ứng dụng được cho phép và token của chúng được giữ trong thư mục dữ liệu của máy chủ, được bảo vệ cho tài khoản Windows
 của bạn. Xóa quyền truy cập của một ứng dụng sẽ xóa token của nó.
 
+### Truy cập công cụ
+
+Truy cập công cụ cho phép một tập lệnh, trình soạn thảo hoặc chương trình dòng lệnh trên PC này dùng AI ở đây mà không qua ứng dụng. Tính năng này tắt theo mặc định. Mở **Cài đặt > Truy cập công cụ**, bật lên rồi chọn **Tạo mã thông báo**. Kiểm tra tên và giới hạn (mã được làm gì và, nếu muốn, khi nào hết hiệu lực), sau đó tạo. Mã chỉ hiện một lần, nên hãy sao chép vào công cụ. Mã chỉ hoạt động trên PC này, không bao giờ từ thiết bị khác. **Thu hồi** dừng công cụ ngay; mã vẫn nằm trong danh sách, hiển thị màu xám.
+
+### Hoạt động với
+
+“Hoạt động với” cho phép ứng dụng này dùng mô hình của các ứng dụng khác đang chạy sẵn trên PC này, như Ollama, LM Studio hoặc Jan. Mặc định tắt. Mở **Cài đặt > Hoạt động với**, bật **Dùng các ứng dụng tôi đã có** rồi chọn **Tìm lại** để xem ứng dụng nào đang chạy. Chọn **Thêm** bên cạnh ứng dụng bạn muốn, hoặc **Thêm thủ công** để nhập địa chỉ như 127.0.0.1:8080. Các ứng dụng này hoạt động qua địa chỉ chúng công bố trên PC này, và chỉ địa chỉ trên PC này được chấp nhận. Nếu ứng dụng yêu cầu khóa API, hãy dán một lần: khóa nằm lại trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại. Mỗi ứng dụng cho biết nó có đang chạy không và có bao nhiêu mô hình, còn khả năng của từng mô hình được ghi bằng chữ; khi ứng dụng không cho biết, sẽ ghi “Ứng dụng này không báo cáo”, và bạn có thể tự đánh dấu khả năng đó nếu biết mô hình có. Sau đó mở **Thiết bị và ứng dụng** và bật **Dùng mô hình từ các ứng dụng bạn chạy, như Ollama** cho từng ứng dụng bạn cho phép; mặc định tắt. **Xóa** chỉ xóa kết nối, không có gì bị xóa khỏi ứng dụng kia. Ứng dụng này không liên kết với các ứng dụng đó; tên của chúng chỉ được dùng để nói ứng dụng này có thể dùng những ứng dụng nào.
+
 ---
 
 ## 6. Thử

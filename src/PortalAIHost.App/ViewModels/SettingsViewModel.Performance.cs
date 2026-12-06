@@ -392,6 +392,7 @@ public sealed partial class SettingsViewModel
                 BatchOvernightEndHour = 7;
                 _loading = false;
                 ShowPerformance(view);
+                CaptureAutoBaseline();
                 SayPerformance(ResultText(saved, view), MessageSuccess);
             });
         }

@@ -26,6 +26,9 @@ public static class ShellShortcuts
     public const string AboutKeyLabel = "F1";
     public const string PaletteKeyLabel = "Ctrl+K";
 
+    /// <summary>Jumps to the search box on the Settings pages ("/" does the same). Ctrl+K stays the command palette.</summary>
+    public const string SettingsSearchKeyLabel = "Ctrl+F";
+
     /// <summary>Page tag for Ctrl+1..5, or null when out of range.</summary>
     public static string? PageForNumber(int number) =>
         NavigationPages.FirstOrDefault(p => p.Number == number)?.PageTag;

@@ -210,6 +210,12 @@ public sealed class HostCapabilities
 
     /// <summary>The label the user gave the paired PC. Only while <c>serves_from</c> is <c>paired_pc</c>; never an address, id or token.</summary>
     public string? PairedPcName { get; set; }
+
+    /// <summary>
+    /// Optional behaviours of this host (<see cref="HostFeatureNames"/>), always this host's own list (in client mode too).
+    /// Null on older hosts: read as an empty list.
+    /// </summary>
+    public List<string>? HostFeatures { get; set; }
 }
 
 /// <summary>The values of <c>serves_from</c> in <c>/host/status</c> and <c>/host/capabilities</c>.</summary>
@@ -240,6 +246,12 @@ public sealed class ChatCapabilities
     public ChatFeatures? Features { get; init; }
     public PlacementInfo? Placement { get; init; }
     public SpeedEstimate? SpeedEstimate { get; init; }
+
+    /// <summary>
+    /// Models of other local apps this app may use (needs the user's "use models from other apps" grant). Additive: absent
+    /// on older hosts and when there are none. The other fields above always describe the host's own model.
+    /// </summary>
+    public List<ExternalModelInfo>? ExternalModels { get; set; }
 }
 
 public sealed class ChatModelInfo
@@ -342,6 +354,60 @@ public sealed class ModelEntry
     public bool Active { get; init; }
     public bool Loaded { get; init; }
     public int? ContextTokens { get; init; }
+
+    /// <summary><c>external</c> for a model served by another local app (Ollama, LM Studio, Jan...); absent for the host's own models.</summary>
+    public string? Source { get; init; }
+
+    /// <summary>For an external model: the id of the backend that serves it (the part before the first <c>/</c> of <see cref="Id"/>).</summary>
+    public string? Backend { get; init; }
+}
+
+/// <summary>Values of <see cref="ModelEntry.Source"/>.</summary>
+public static class ModelSources
+{
+    public const string External = "external";
+}
+
+/// <summary>Whether an external model can do something: reported by its app, set by the user, or not known.</summary>
+public static class FeatureSupport
+{
+    public const string Yes = "yes";
+    public const string No = "no";
+
+    /// <summary>The app did not report it. The host treats it as not available and refuses requests that need it.</summary>
+    public const string Unknown = "unknown";
+}
+
+/// <summary>One model served by another local app, as listed in <c>chat.external_models</c> of /host/capabilities.</summary>
+public sealed class ExternalModelInfo
+{
+    /// <summary>The id to send in <c>model</c>: <c>&lt;backend&gt;/&lt;model id in that app&gt;</c>.</summary>
+    public string Id { get; set; } = "";
+
+    /// <summary>The backend id (for example <c>ollama</c>).</summary>
+    public string Backend { get; set; } = "";
+
+    /// <summary>The app's name as the user sees it (for example "Ollama"). Display text, already cleaned.</summary>
+    public string BackendName { get; set; } = "";
+
+    /// <summary><c>chat</c> or <c>embedding</c>.</summary>
+    public string Kind { get; set; } = ModelKinds.Chat;
+
+    /// <summary>The model's context length when its app reports it; absent when unknown.</summary>
+    public int? ContextTokens { get; init; }
+
+    public ExternalModelFeatures Features { get; set; } = new();
+}
+
+/// <summary>Per-feature support of an external model: <see cref="FeatureSupport"/> values. Unknown is never reported as yes.</summary>
+public sealed class ExternalModelFeatures
+{
+    public bool Streaming { get; init; } = true;
+    public string Tools { get; init; } = FeatureSupport.Unknown;
+    public string JsonSchema { get; init; } = FeatureSupport.Unknown;
+    public string Vision { get; init; } = FeatureSupport.Unknown;
+    public string Reasoning { get; init; } = FeatureSupport.Unknown;
+    public string Embeddings { get; init; } = FeatureSupport.Unknown;
 }
 
 /// <summary>POST /host/warmup body.</summary>

@@ -269,14 +269,10 @@
   <data name="MenuWhatsNew.Text" xml:space="preserve"><value>新機能</value></data>
   <data name="MenuAbout.Text" xml:space="preserve"><value>Portal AI Host について</value></data>
   <data name="Vm_ShortcutsTitle" xml:space="preserve"><value>キーボード ショートカット</value></data>
-  <data name="Vm_ShortcutsBody" xml:space="preserve"><value>Ctrl+1: ホーム&#10;Ctrl+2: モデル&#10;Ctrl+3: デバイスとアプリ&#10;Ctrl+4: 試す&#10;Ctrl+, : 設定&#10;F1: 情報&#10;Esc: [新機能] またはダイアログを閉じる</value></data>
+  <data name="Vm_ShortcutsBody" xml:space="preserve"><value>Ctrl+1: ホーム&#10;Ctrl+2: モデル&#10;Ctrl+3: デバイスとアプリ&#10;Ctrl+4: 試す&#10;Ctrl+, : 設定&#10;Ctrl+F: 設定を検索&#10;F1: 情報&#10;Esc: [新機能] またはダイアログを閉じる</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>閉じる</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>全般</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全般設定を既定値に戻す</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>通知</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>既定値に戻す、通知設定</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>ウィンドウを閉じているときに対応が必要になると、Windows から短いメッセージが届きます。全画面表示のプログラムが前面にある間は表示されず、数分に 1 回を超えて繰り返されることもありません。</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>モデルのダウンロードが完了または失敗したとき</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>オン</value></data>
@@ -291,8 +287,6 @@
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>オフ</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>AI エンジンが停止したとき、またはチェックに失敗したときに通知する</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>プライバシー</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>既定値に戻す、プライバシー設定</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>クラッシュ レポートを送信</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>オン</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>オフ</value></data>
@@ -303,12 +297,8 @@
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>問題を迅速に修正できるよう、クラッシュ レポートを送信します。ファイルや入力内容は含まれません。</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>問題を迅速に修正できるよう、クラッシュ レポートを送信します。ファイルや入力内容は含まれません。</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>モデル フォルダー</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデル フォルダーを既定値に戻す</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Enter キーを押すか、ボックスからフォーカスを移すと適用されます。既定のフォルダーを使う場合は空のままにしてください。すでにあるモデルは、移動を選択しない限りそのまま残ります。</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>外観</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>外観を既定値に戻す</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>テーマ</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>テーマ</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>ウィンドウの素材</value></data>
@@ -394,6 +384,12 @@
   <data name="Vm_Wn17Body" xml:space="preserve"><value>この PC 上のアプリが、写真ライブラリを、写っているものから探せるようになりました。さまざまな言語の言葉で検索でき、すべてこの PC の中で行われます。Intel および AMD の PC で利用でき、Arm PC では利用できません。</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>チャットの実行場所がより分かりやすく</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>アプリが、チャットに答えているのがこの PC かペアリングした PC かを判別できるようになりました。</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>この PC 上の他のツールが Portal AI Host を使えるようにするには、設定 &gt; ツールのアクセス で自分で作成して承認するトークンを使います。初期状態ではオフで、トークンごとに制限があり、すぐに取り消せます。</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>設定が見つけやすくなりました</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>設定は、長い 1 ページではなく短いトピックの一覧になりました: この PC の AI、速度とメモリ、モデルとストレージ、その他のデバイス、外観と操作感、プライバシー、ツールのアクセス。2 つのスイッチのスクリーン リーダー向け説明も修正しました。</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>リクエストをこの PC に留める</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>アプリは、リクエストを別の PC に送らないよう求められるようになりました。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>
@@ -478,8 +474,8 @@
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} を解放しました。一部の項目はそのまま残されました。&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>空き領域を増やせませんでした: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>モデルを削除できませんでした</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>モデルをそこへ移動</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>移動をキャンセル</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>モデルをそこへ移動</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>移動をキャンセル</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>最終使用: 今日</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>最終使用: 昨日</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>最終使用: {0} 日前</value></data>
@@ -520,8 +516,6 @@
   <data name="Vm_MoveYes" xml:space="preserve"><value>モデルを移動</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>モデルを移動しています ({0}%)</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>パフォーマンス</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>既定値に戻す</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>パフォーマンス設定を既定値に戻す</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>パフォーマンス</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>パフォーマンス</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>AI に使用する最大メモリ</value></data>
@@ -608,15 +602,15 @@
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>オフ</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>他のデバイスにこの PC の AI の使用を許可する</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>既定ではオフです。オンにすると、このホーム ネットワーク上のご自身のスマートフォン、ノート PC、タブレットが、この PC の AI の使用を要求できます。デバイスは最初にコードでペアリングする必要があり、そのデバイスの各アプリにもあなたの承認が必要です。デバイスはいつでも削除できます。</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>デバイスをペアリング</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>デバイスをペアリング</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>デバイスをペアリング</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>もう一方のデバイスで Portal アプリを開き、PC に接続するを選んで、このコードをスキャンするか、文字と数字を入力します。何かを送信する前に、この PC と通信していることを確認します。コードは 5 分間、1 回のみ使用できます。</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ペアリング QR コード</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>ペアリングをキャンセル</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>ペアリングをキャンセル</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ペアリングをキャンセル</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>ペアリング済みのデバイス</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>ペアリングされたデバイスはまだありません。</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>削除</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>削除</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>モデル制御</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>オン</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>オフ</value></data>
@@ -925,18 +919,14 @@
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>全画面表示のアプリやゲームの実行中にメモリを解放します</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>[モデル] ページを開いて、より適したモデルを確認します</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>[モデル] ページを開いて、より適したモデルを確認します</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンス設定を既定値に戻します</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンス設定を既定値に戻します</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>PC がバッテリで動作している間、メモリを解放します</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>速度とメモリ使用量のバランスを、用意された設定から選択します</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ペアリング済みのデバイスが、ホーム ネットワークの外からこの PC に接続できるようにします</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>問題の修正に役立てるため、クラッシュ レポートを送信します</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが既存のペアリングを置き換えることを許可します</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが、自分のアプリで使用中のモデルをアンロードすることを許可します</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アニメーションの使用量です</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>外出先からリレー経由で自宅の PC に接続できるようにします</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル一覧をもう一度読み込みます</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル一覧をもう一度読み込みます</value></data>
@@ -944,20 +934,16 @@
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC でモデルを実行するか、自宅の PC を使用するかを選択します</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリが使用できるように、ホストを開始します</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリが使用できるように、ホストを開始します</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>全般設定を既定値に戻します</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>全般設定を既定値に戻します</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>自宅の PC に接続できない場合の動作です</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>項目間の余白の大きさです</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>文字の大きさです</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>リクエストがない状態が続いたあと、ホストがモデルのメモリを解放するまでの時間です</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のアプリが高負荷で動作している間、メモリを解放します</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal アプリがリアルタイム処理で忙しい間、AI の優先度とプロセッサ使用量を下げます</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルの移動を停止</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルの移動を停止</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードが完了または失敗したときに通知を表示します</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>プライバシー設定を既定値に戻します</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>プライバシー設定を既定値に戻します</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>正常性チェックをもう一度実行します</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>正常性チェックをもう一度実行します</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルが使用できるメモリの量です</value></data>
@@ -966,8 +952,6 @@
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>対応が必要なときに通知を表示します</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>チャット ページを開いて、アクティブなモデルを試します</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>チャット ページを開いて、アクティブなモデルを試します</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>通知設定を既定値に戻します</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>通知設定を既定値に戻します</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが接続する前に、リレーによる確認を必須にします</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルが使用しているメモリを解放します。モデル ファイルはディスクに残ります。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルが使用しているメモリを解放します。モデル ファイルはディスクに残ります。</value></data>
@@ -975,8 +959,6 @@
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロード可能なすべてのモデルを参照します</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリがアクセス許可を求めたときに通知を表示します</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>自宅の PC への接続にリレーを使用するタイミングを選択します</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>外観設定を既定値に戻します</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正常性チェック</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>言語</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリの言語を選択します。Windows の既定値は Windows の表示言語に従います。</value></data>
@@ -1008,7 +990,7 @@
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1019,9 +1001,6 @@
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>このデバイスではビデオツールを利用できません。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1243,4 +1222,313 @@
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>ゲームまたは高負荷の GPU 処理の実行中はキュー内のバッチ ジョブを一時停止する</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>この PC の AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度とメモリ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>モデルとストレージ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>その他のデバイス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外観と操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このPC上のスクリプトなどのツールにAIの利用を許可します</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このPC上のスクリプトなどのツールにAIの利用を許可します</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>このPCでツールを許可する</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このPCでツールを許可する</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ツールのアクセスをオンまたはオフにします。オフの間も作成済みのトークンは保持されます。</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>初期設定ではオフです。ツールトークンを使うと、このPC上のスクリプト、エディター、コマンドラインプログラムが、アプリを経由せずにここのAIを利用できます。トークンはこのPCでのみ使え、他のデバイスからは使えません。各トークンには、実行できること、1分あたりのリクエスト数、同時リクエスト数、有効期限という制限があります。トークンはいつでも取り消せます。トークンの文字列は、作成時に一度だけ表示されます。</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>ツールのアクセスはオフです。どのツールもトークンを使えず、新しいトークンも作成できません。作成済みのトークンは保持され、オンにすると再び使えます。</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>ツールトークン</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ツール用のトークンを作成します。先に名前と制限を確認できます。</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ツール用のトークンを作成します。先に名前と制限を確認できます。</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>ツールトークンはまだありません。「トークンを作成」を選ぶと、スクリプトやエディター用に作成できます。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このトークンを取り消します。ツールはすぐに使えなくなります。トークンは一覧にグレーで残ります。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このトークンを取り消します。ツールはすぐに使えなくなります。トークンは一覧にグレーで残ります。</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>取り消す</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>質問して文章で回答を受け取ります</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>文章を数値に変換し、意味で検索できるようにします</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>画像</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>画像を作成・編集します</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>動画</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>短い動画を作成します</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>音声</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>文章を音声に、音声を文章に変換します</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>トークンに64文字以内の名前を付けてください。</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>トークンに許可することを1つ以上選んでください。</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>1分あたりのリクエスト数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>同時リクエスト数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>日数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>上の項目を入力すると、このトークンで許可される内容が表示されます。</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>「{0}」が使えるもの：{1}。1分あたり最大{2}件のリクエストを送信でき、同時に{3}件まで実行できます。{4}このPCでのみ動作し、いつでも取り消せます。</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>有効期限：{0}。</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>有効期限はありません。</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0}に期限切れになりました。</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>有効</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>取り消し済み</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>期限切れ</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>一時停止中：ツールのアクセスがオフです</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>最終使用：{0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>未使用</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>使えるもの：{0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>1分あたり最大{0}件、同時に{1}件まで</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0}を取り消す</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>トークン「{0}」を作成しました。</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>「{0}」を取り消しますか？</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>「{0}」を使っているツールはすぐに使えなくなります。この操作は元に戻せませんが、新しいトークンを作成できます。トークンは一覧にグレーで残ります。</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>取り消す</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>「{0}」を取り消しました。</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>名前</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>例：ビルドスクリプト</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>トークンに許可すること</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>1分あたりのリクエスト数</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>同時リクエスト数</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>有効期間（日）</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>期限なし</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>取り消すまでトークンは使えます。期限のないトークンは、漏えいした場合のリスクが高くなります。</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>このトークンで許可される内容</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>ツールトークンを作成</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>新しいトークン</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>「{0}」用のトークンです。ツールに貼り付けてください。</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>このトークンを表示できるのは今回だけです。今すぐコピーしてください。紛失した場合は、取り消して新しく作成してください。</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>ツールトークン</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完了</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>クリップボードにコピーしました。</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>コピーできませんでした。テキストを選択して自分でコピーしてください。</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>連携できるアプリ</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ollama など、すでにお持ちのアプリのモデルを使います</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ollama など、すでにお持ちのアプリのモデルを使います</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>すでにあるアプリを使う</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すでにあるアプリを使う</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>承認したアプリが、この PC 上の他のアプリのモデルを使えるようにします。既定ではオフです。</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>承認したアプリが、この PC 上の他のアプリのモデルを使えるようにします。既定ではオフです。</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>既定ではオフです。オンにすると、承認したアプリは、この PC で動作している Ollama、LM Studio、Jan などのアプリのモデルを使えます。リクエストはこの PC 上のそれらのアプリにのみ送られます。使えるアプリは「デバイスとアプリ」で選べます。</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>オフです。どのアプリも他のアプリのモデルを使えません。下の接続は保存されたままです。</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>この PC で見つかったアプリ</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>既知のアプリがこの PC で動作しているかを今すぐ確認します。バックグラウンドでは何も確認しません。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既知のアプリがこの PC で動作しているかを今すぐ確認します。バックグラウンドでは何も確認しません。</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>もう一度探す</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>もう一度探す</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリを追加して、承認したアプリがそのモデルを使えるようにします。</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリを追加して、承認したアプリがそのモデルを使えるようにします。</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>追加</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>あなたのアプリ</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>まだアプリが追加されていません。「もう一度探す」でこの PC のアプリを探すか、アドレスで追加してください。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリに今すぐ問い合わせ、見つかった内容を表示します。</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリに今すぐ問い合わせ、見つかった内容を表示します。</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>テスト</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリに現在のモデル一覧を問い合わせます。</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリに現在のモデル一覧を問い合わせます。</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>モデルを更新</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この接続を削除します。アプリ本体からは何も削除されません。</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この接続を削除します。アプリ本体からは何も削除されません。</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>API キー (省略可)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>キーを貼り付け</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>キーを保存します。再表示はされません。</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>キーを保存します。再表示はされません。</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>キーを保存</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>保存したキーを削除します。</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存したキーを削除します。</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>キーを削除</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリのモデルを表示または非表示にします。</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリのモデルを表示または非表示にします。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリをここでオンまたはオフにします。設定は保持されます。</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリをここでオンまたはオフにします。設定は保持されます。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>承認したアプリがこのモデルを見て使えるようにします。</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>承認したアプリがこのモデルを見て使えるようにします。</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>アプリに表示</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このモデルが対応していて、アプリ側が報告しない場合にチェックします。チェックがないと、アプリにこの機能は提供されません。</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このモデルが対応していて、アプリ側が報告しない場合にチェックします。チェックがないと、アプリにこの機能は提供されません。</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>対応していることを知っている</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>手動で追加</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC 上のアプリをアドレスで追加します。</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この PC 上のアプリをアドレスで追加します。</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>手動で追加</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>これらのアプリとは提携していません。名前は、このアプリが使えるアプリを示すためだけに使っています。</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Ollama など、実行中のアプリのモデルを使う</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このアプリが、この PC 上の Ollama などの他のアプリのモデルを使えるようにします。設定 &gt; 連携できるアプリで「すでにあるアプリを使う」がオンのときだけ動作します。</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このアプリが、この PC 上の Ollama などの他のアプリのモデルを使えるようにします。設定 &gt; 連携できるアプリで「すでにあるアプリを使う」がオンのときだけ動作します。</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>連携できるアプリ</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>「もう一度探す」を選ぶと、この PC で動作しているアプリを確認します。バックグラウンドでは何もスキャンしません。</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>既知のアプリから応答がありませんでした。アプリが開いていてローカルサーバーが起動しているか確認するか、アドレスで追加してください。</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>この PC で動作中</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>この PC で動作中、API キーが必要</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>この PC で応答中</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>追加済み</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>追加</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>動作中</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>動作していません</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>API キーが必要</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>想定どおりに応答しません</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>まだ確認していません</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 個のモデル</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} 個のモデル</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}、バージョン {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>API キー (省略可)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>アプリが求める場合のみ必要です。この PC に、お使いの Windows アカウント用に保護して保存され、二度と表示されません。</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>キーを保存しました</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>保存されたキーはありません</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>モデル ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>モデルが見つかりません。アプリが動作していて、モデルがあることを確認してください。</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>はい</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>このアプリは報告していません</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>はい (あなたが設定)</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>ツール</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>構造化された回答 (JSON スキーマ)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>画像 (ビジョン)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>推論</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>アプリを追加</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>名前 (省略可)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>例: 自分のローカルサーバー</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>アドレス</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>リクエストはこの PC 上のこのアプリにのみ送られます。この PC のアドレス (127.0.0.1 または ::1) のみ使えます。</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>アドレスは 127.0.0.1:ポート の形式で入力してください (例: http://127.0.0.1:8080)。</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>名前は {0} 文字までです。</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>問題</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>「{0}」を追加しました。</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>「{0}」を削除しました。そのアプリからは何も削除されていません。</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>「{0}」を削除しますか?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Portal AI Host からこの接続を削除するだけです。{0} からは何も削除されず、いつでも追加し直せます。</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>「{0}」が応答しました: {1}。</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>「{0}」は利用できません: {1}。</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>「{0}」のモデルを更新しました: {1}。</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>「{0}」のキーを保存しました。</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>「{0}」のキーを削除しました。</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>連携: {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>{0} を追加</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>{0} をテスト</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>{0} のモデルを更新</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>{0} を削除</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>{0} を使う</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>{0} の API キー</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>{0} のキーを保存</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>{0} のキーを削除</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>{0} のモデル</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} をアプリに表示</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} の {0} (あなたが設定)</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>実行中のアプリのモデルを使う ({0} 用)</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>詳細調整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>詳細調整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このページの詳細設定を表示または非表示にします</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このページの設定を既定値に戻します。ファイル、モデル、ペアリング済みデバイスには影響しません。</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このページの設定を既定値に戻します。ファイル、モデル、ペアリング済みデバイスには影響しません。</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>{0} の詳細</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>既定値に戻しますか?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>次の設定が既定値に戻ります:
+{0}
+
+ファイル、モデル、ペアリング済みデバイスには影響しません。</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>このページはすべて既定値のままです。</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>設定を既定値に戻しました。</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Portal AI Host に接続できません。</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>応答がありません。実行中か確認して、もう一度お試しください。</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>変更あり</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>ここには、既定値から変更された設定があります。</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>実行中</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>停止中</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>オン</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>実行中。{0} を読み込み済みです。</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>実行中。モデルは読み込まれていません。</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>停止中。</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>自宅の PC「{0}」を使っています。</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}。AI 用に最大 {1}。</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}。AI 用に最大 {1}。ゲーム中は控えめに動作します。</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}。メモリは自動で選ばれます。</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}。メモリは自動で選ばれます。ゲーム中は控えめに動作します。</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>モデル 1 個、{1} に {0}。</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>モデル {0} 個、{2} に {1}。</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>モデルはまだありません。{0} に保存されます。</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>オフ。他のデバイスはこの PC を使えません。</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>オン。ペアリング済みのデバイスはまだありません。</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>オン。1 台のデバイスがペアリング済みです。</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>オン。{0} 台のデバイスがペアリング済みです。</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>テーマ: {0}。素材: {1}。</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>システム</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>クラッシュ レポートはオンです。</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>クラッシュ レポートはオフです。</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>オフ。この PC の AI を使えるツールはありません。</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>オン。許可されたツールはまだありません。</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>許可されたツール: 1 個。</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>許可されたツール: {0} 個。</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>オフ。この PC 自身のモデルだけを使います。</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>オン。追加されたアプリはまだありません。</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>{0} と連携します。</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>{0} と {1} と連携します。</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>{0}、{1} ほか {2} 件と連携します。</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>「{0}」という設定はありません。別の言葉を試すか、カードを見てみましょう。</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 件の結果</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} 件の結果</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}、{1} 内</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>スタートアップ 起動 windows アイドル メモリ 通知 自宅 pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>速く 遅い 重い パフォーマンス ゲーム バッテリー プロセッサ グラフィックス gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>容量 ストレージ ディスク ドライブ フォルダー ダウンロード ビデオ</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>スマホ 携帯 タブレット ノート ペアリング 外出先 リレー リモート</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>ダーク ライト テーマ 色 文字 サイズ アニメーション</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>クラッシュ レポート データ プライバシー</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>スクリプト トークン 開発者 アクセス</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio アプリ 既存</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>設定を検索</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定を検索</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>「速く」「スマホ」「リレー」などの言葉を入力します。Ctrl+F または / でここに移動できます。</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>もっと速くする</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンスの選択を示した状態で「速度とメモリ」を開く</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンスの選択を示した状態で「速度とメモリ」を開く</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>スマホから使う</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>スマホやノート PC をペアリングするボタンの位置で「その他のデバイス」を開く</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>スマホやノート PC をペアリングするボタンの位置で「その他のデバイス」を開く</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>すでにあるアプリを使う</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC が Ollama などのアプリのモデルを使えるようにするスイッチの位置で「連携できるアプリ」を開く</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この PC が Ollama などのアプリのモデルを使えるようにするスイッチの位置で「連携できるアプリ」を開く</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>モデルの保存場所を選ぶ</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルのフォルダーの位置で「モデルとストレージ」を開く</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルのフォルダーの位置で「モデルとストレージ」を開く</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>もう一度試す</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host にもう一度確認する</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host にもう一度確認する</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Portal AI Host について</value></data>
 </root>

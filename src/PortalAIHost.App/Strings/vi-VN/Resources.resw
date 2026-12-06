@@ -274,15 +274,12 @@ Ctrl+2: Mô hình
 Ctrl+3: Thiết bị và ứng dụng
 Ctrl+4: Dùng thử
 Ctrl+, : Cài đặt
+Ctrl+F: Tìm cài đặt
 F1: Giới thiệu
 Esc: đóng Có gì mới hoặc hộp thoại</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Đóng</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Chung</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục cài đặt chung về mặc định</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Thông báo</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục mặc định, cài đặt thông báo</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Thông báo ngắn từ Windows khi có việc cần bạn và cửa sổ này đang đóng. Thông báo sẽ im lặng khi có chương trình toàn màn hình ở phía trước, và không lặp lại quá một lần mỗi vài phút.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Khi tải mô hình xong hoặc lỗi</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Bật</value></data>
@@ -297,8 +294,6 @@ Esc: đóng Có gì mới hoặc hộp thoại</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Tắt</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thông báo khi bộ máy AI dừng hoặc kiểm tra lỗi</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Quyền riêng tư</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục mặc định, cài đặt quyền riêng tư</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Gửi báo cáo lỗi</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Bật</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Tắt</value></data>
@@ -309,12 +304,8 @@ Esc: đóng Có gì mới hoặc hộp thoại</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Gửi báo cáo lỗi để chúng tôi sửa sự cố nhanh hơn. Báo cáo không bao giờ chứa tệp hay nội dung bạn nhập.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gửi báo cáo lỗi để chúng tôi sửa sự cố nhanh hơn. Báo cáo không bao giờ chứa tệp hay nội dung bạn nhập.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Thư mục mô hình</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục thư mục mô hình về mặc định</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Áp dụng khi bạn nhấn Enter hoặc rời khỏi ô nhập. Để trống để dùng thư mục mặc định. Các mô hình bạn đã có sẽ ở nguyên vị trí trừ khi bạn chọn chuyển đi.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Giao diện</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục giao diện về mặc định</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Chủ đề</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chủ đề</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Chất liệu cửa sổ</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Các ứng dụng trên PC này giờ có thể tìm trong thư viện ảnh theo những gì có trong hình, bằng từ ngữ ở nhiều ngôn ngữ. Mọi thứ vẫn ở trên PC này. Có trên PC Intel và AMD, không có trên PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Rõ hơn về nơi trò chuyện của bạn chạy</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Các ứng dụng giờ có thể biết PC này hay một PC đã ghép nối đang trả lời cuộc trò chuyện.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Các công cụ khác trên PC này có thể được cho phép dùng Portal AI Host qua một mã thông báo do bạn tạo và phê duyệt trong Cài đặt &gt; Truy cập công cụ. Tính năng này tắt theo mặc định, mỗi mã có giới hạn riêng và bạn có thể thu hồi ngay.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Cài đặt dễ tìm hơn</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Cài đặt giờ là một danh sách ngắn các chủ đề thay vì một trang dài: AI trên PC này, Tốc độ và bộ nhớ, Mô hình và lưu trữ, Thiết bị khác, Giao diện và cảm giác, Quyền riêng tư, Truy cập công cụ. Mô tả cho trình đọc màn hình của hai công tắc cũng đã được sửa.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Giữ yêu cầu trên PC này</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Ứng dụng giờ có thể yêu cầu không bao giờ gửi một yêu cầu sang PC khác của bạn.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Hiển thị cho tôi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Hiển thị cho tôi: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Đã hiểu</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Đã giải phóng {0}. Một số mục được giữ nguyên vị trí:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Chưa giải phóng được dung lượng: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Không thể xóa mô hình</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Chuyển mô hình của tôi đến đó</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Hủy chuyển</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Chuyển mô hình của tôi đến đó</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Hủy chuyển</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Dùng lần cuối hôm nay</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Dùng lần cuối hôm qua</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>Dùng lần cuối {0} ngày trước</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>Chuyển mô hình của tôi</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Đang chuyển mô hình của bạn, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Hiệu năng</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Khôi phục mặc định</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục cài đặt hiệu năng về mặc định</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Hiệu năng</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hiệu năng</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Bộ nhớ tối đa cho AI</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Tắt</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cho phép thiết bị khác dùng AI của PC này</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Mặc định là tắt. Khi bật, điện thoại, laptop hoặc máy tính bảng của chính bạn trong mạng gia đình có thể yêu cầu dùng AI của PC này. Thiết bị phải được ghép bằng mã trước, và mỗi ứng dụng trên đó vẫn cần bạn phê duyệt. Bạn có thể xóa thiết bị bất cứ lúc nào.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Ghép thiết bị</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Ghép thiết bị</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ghép thiết bị</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Trên thiết bị kia, mở ứng dụng Portal của thiết bị đó, chọn kết nối tới PC, rồi quét mã này hoặc nhập các chữ và số. Thiết bị sẽ kiểm tra đang nói chuyện với đúng PC này trước khi gửi bất cứ thứ gì. Mã chỉ dùng được một lần, trong 5 phút.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mã QR ghép nối</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Hủy ghép nối</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Hủy ghép nối</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hủy ghép nối</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Thiết bị đã ghép</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Chưa có thiết bị nào được ghép.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Xóa</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Điều khiển mô hình</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Bật</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Tắt</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giải phóng bộ nhớ khi đang chạy ứng dụng hoặc game toàn màn hình</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở trang Mô hình để xem các mô hình tốt hơn</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở trang Mô hình để xem các mô hình tốt hơn</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Hiệu năng về mặc định</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Hiệu năng về mặc định</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giải phóng bộ nhớ khi PC đang dùng pin</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn mức cân bằng sẵn giữa tốc độ và mức dùng bộ nhớ</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép các thiết bị đã ghép truy cập PC này từ bên ngoài mạng gia đình</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gửi báo cáo lỗi để giúp sửa sự cố</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị thay thế việc ghép nối hiện có</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị gỡ mô hình mà các ứng dụng của bạn đang dùng</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mức độ sử dụng hoạt ảnh</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quay về thư mục mô hình mặc định</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quay về thư mục mô hình mặc định</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép truy cập PC ở nhà qua relay khi bạn ở ngoài</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thử tải lại danh sách mô hình</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thử tải lại danh sách mô hình</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn PC này tự chạy mô hình hay dùng PC ở nhà của bạn</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khởi động máy chủ để các ứng dụng có thể dùng</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khởi động máy chủ để các ứng dụng có thể dùng</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Chung về mặc định</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Chung về mặc định</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cần làm gì khi không kết nối được PC ở nhà</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khoảng cách giữa các mục</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kích thước chữ</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Máy chủ chờ bao lâu khi không có yêu cầu trước khi giải phóng bộ nhớ mô hình</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giải phóng bộ nhớ khi ứng dụng khác đang làm việc nặng</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giảm mức ưu tiên và mức dùng bộ xử lý của AI khi một ứng dụng Portal đang làm việc trực tiếp</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa thiết bị này. Thiết bị phải ghép lại để kết nối.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa thiết bị này. Thiết bị phải ghép lại để kết nối.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dừng việc chuyển mô hình</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dừng việc chuyển mô hình</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện thông báo khi tải xong hoặc lỗi</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Quyền riêng tư về mặc định</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Quyền riêng tư về mặc định</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chạy lại các kiểm tra tình trạng</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chạy lại các kiểm tra tình trạng</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mô hình được dùng tối đa bao nhiêu bộ nhớ</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện thông báo khi có việc cần bạn chú ý</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở trang trò chuyện để thử mô hình đang dùng</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở trang trò chuyện để thử mô hình đang dùng</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt thông báo về mặc định</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt thông báo về mặc định</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yêu cầu relay kiểm tra thiết bị trước khi chúng kết nối</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Giải phóng bộ nhớ đang dùng bởi mô hình. Tệp mô hình vẫn nằm trên đĩa.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Giải phóng bộ nhớ đang dùng bởi mô hình. Tệp mô hình vẫn nằm trên đĩa.</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xem mọi mô hình có thể tải xuống</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện thông báo khi một ứng dụng xin quyền</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn khi nào dùng relay để truy cập PC ở nhà</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa cài đặt Giao diện về mặc định</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kiểm tra tình trạng</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Ngôn ngữ</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn ngôn ngữ cho ứng dụng. Mặc định của Windows tuân theo ngôn ngữ hiển thị Windows của bạn.</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Các công cụ video không khả dụng trên thiết bị này.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Tạm dừng tác vụ hàng loạt trong hàng đợi khi đang chơi game hoặc tải GPU nặng</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI trên PC này</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khởi động cùng Windows, giải phóng bộ nhớ khi rảnh, thông báo và dùng PC ở nhà</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khởi động cùng Windows, giải phóng bộ nhớ khi rảnh, thông báo và dùng PC ở nhà</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Tốc độ và bộ nhớ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cấu hình hiệu năng có sẵn, giới hạn bộ nhớ và bộ xử lý, khi nào giảm tải, card đồ họa và công cụ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cấu hình hiệu năng có sẵn, giới hạn bộ nhớ và bộ xử lý, khi nào giảm tải, card đồ họa và công cụ</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Mô hình và lưu trữ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thư mục mô hình, mô hình mỗi ứng dụng dùng và đầu ra video</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thư mục mô hình, mô hình mỗi ứng dụng dùng và đầu ra video</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Thiết bị khác</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép thiết bị khác dùng PC này, ghép nối thiết bị và truy cập khi ở xa nhà</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép thiết bị khác dùng PC này, ghép nối thiết bị và truy cập khi ở xa nhà</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Giao diện và cảm giác</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ngôn ngữ, giao diện, chất liệu, góc bo, mật độ, cỡ chữ và chuyển động</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ngôn ngữ, giao diện, chất liệu, góc bo, mật độ, cỡ chữ và chuyển động</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Quyền riêng tư</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Báo cáo sự cố và những gì được gửi</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Báo cáo sự cố và những gì được gửi</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép tập lệnh và công cụ khác trên máy này dùng AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép tập lệnh và công cụ khác trên máy này dùng AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Cho phép công cụ trên máy này</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cho phép công cụ trên máy này</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật hoặc tắt quyền truy cập của công cụ. Các mã thông báo đã tạo vẫn được giữ khi tắt.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Mặc định là tắt. Mã thông báo công cụ cho phép tập lệnh, trình soạn thảo hoặc chương trình dòng lệnh trên máy này dùng AI ở đây mà không cần qua ứng dụng. Mã chỉ hoạt động trên máy này, không bao giờ từ thiết bị khác. Mỗi mã có giới hạn: được làm gì, bao nhiêu yêu cầu mỗi phút, bao nhiêu yêu cầu cùng lúc và khi nào hết hạn. Bạn có thể thu hồi mã bất cứ lúc nào. Nội dung mã chỉ hiện một lần, khi bạn tạo.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Quyền truy cập của công cụ đang tắt. Không công cụ nào dùng được mã và không thể tạo mã mới. Các mã đã tạo vẫn được giữ và hoạt động lại khi bạn bật.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Mã thông báo công cụ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tạo mã thông báo</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tạo mã thông báo cho một công cụ. Bạn kiểm tra tên và giới hạn trước.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã thông báo cho một công cụ. Bạn kiểm tra tên và giới hạn trước.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Tạo mã thông báo</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Chưa có mã thông báo công cụ. Chọn Tạo mã thông báo để tạo cho tập lệnh hoặc trình soạn thảo.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thu hồi mã này. Công cụ ngừng hoạt động ngay. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thu hồi mã này. Công cụ ngừng hoạt động ngay. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Thu hồi</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Đặt câu hỏi và nhận câu trả lời bằng văn bản</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Chuyển văn bản thành số để tìm kiếm theo ý nghĩa</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Hình ảnh</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Tạo và chỉnh sửa hình ảnh</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Tạo video ngắn</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Giọng nói</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Chuyển văn bản thành giọng nói và ngược lại</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Đặt tên cho mã, tối đa 64 ký tự.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Chọn ít nhất một việc mà mã được phép làm.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Số yêu cầu mỗi phút phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Số yêu cầu cùng lúc phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Số ngày phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Điền các trường ở trên để xem mã này sẽ cho phép những gì.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” được dùng: {1}. Có thể gửi tối đa {2} yêu cầu mỗi phút và chạy {3} yêu cầu cùng lúc. {4} Chỉ hoạt động trên máy này và bạn có thể thu hồi bất cứ lúc nào.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Hết hạn vào {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Không bao giờ hết hạn.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Đã hết hạn vào {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Đã thu hồi</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Đã hết hạn</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Tạm dừng: quyền truy cập của công cụ đang tắt</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Dùng lần cuối: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Chưa từng dùng</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Được dùng: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Tối đa {0} yêu cầu mỗi phút, {1} cùng lúc</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Thu hồi {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Đã tạo mã “{0}”.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Thu hồi “{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Công cụ đang dùng “{0}” sẽ ngừng hoạt động ngay. Không thể hoàn tác, nhưng bạn có thể tạo mã mới. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Thu hồi</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>Đã thu hồi “{0}”.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Tên</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Ví dụ: Tập lệnh build</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Mã được phép làm gì</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Yêu cầu mỗi phút</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Yêu cầu cùng lúc</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Hết hạn sau (ngày)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Không bao giờ hết hạn</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Mã hoạt động cho đến khi bạn thu hồi. Mã không bao giờ hết hạn rủi ro hơn nếu bị lộ.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Mã này cho phép những gì</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Tạo mã thông báo công cụ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Tạo mã</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Mã mới của bạn</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Mã cho “{0}”. Hãy dán vào công cụ.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Đây là lần duy nhất bạn thấy mã này. Hãy sao chép ngay. Nếu mất, hãy thu hồi và tạo mã mới.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Mã thông báo công cụ</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Sao chép</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Xong</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Đã sao chép vào bảng nhớ tạm.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Không sao chép được. Hãy chọn văn bản và tự sao chép.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>Hoạt động với</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn đã có, như Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn đã có, như Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>Dùng các ứng dụng tôi đã có</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dùng các ứng dụng tôi đã có</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt dùng mô hình của ứng dụng khác trên PC này. Mặc định tắt.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt dùng mô hình của ứng dụng khác trên PC này. Mặc định tắt.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>Mặc định tắt. Khi bật, các ứng dụng bạn đã duyệt có thể dùng mô hình của các ứng dụng như Ollama, LM Studio hoặc Jan chạy trên PC này. Yêu cầu chỉ được gửi đến các ứng dụng đó, ngay trên PC này. Bạn chọn ứng dụng nào được dùng trong Thiết bị và ứng dụng.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>Đã tắt. Không ứng dụng nào dùng được mô hình của ứng dụng khác. Các kết nối bên dưới vẫn được giữ.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>Tìm thấy trên PC này</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kiểm tra ngay xem các ứng dụng đã biết có đang chạy trên PC này không. Không có gì được kiểm tra ở chế độ nền.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra ngay xem các ứng dụng đã biết có đang chạy trên PC này không. Không có gì được kiểm tra ở chế độ nền.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>Tìm lại</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thêm ứng dụng này để các ứng dụng bạn đã duyệt dùng được mô hình của nó.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thêm ứng dụng này để các ứng dụng bạn đã duyệt dùng được mô hình của nó.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>Thêm</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>Ứng dụng của bạn</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>Chưa thêm ứng dụng nào. Chọn Tìm lại để tìm ứng dụng trên PC này, hoặc thêm một ứng dụng bằng địa chỉ.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hỏi ứng dụng này ngay và hiển thị những gì tìm thấy.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hỏi ứng dụng này ngay và hiển thị những gì tìm thấy.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>Kiểm tra</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yêu cầu ứng dụng này cung cấp danh sách mô hình hiện tại.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yêu cầu ứng dụng này cung cấp danh sách mô hình hiện tại.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>Làm mới mô hình</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa kết nối này. Không có gì bị xóa khỏi chính ứng dụng đó.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa kết nối này. Không có gì bị xóa khỏi chính ứng dụng đó.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>Khóa API (tùy chọn)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>Dán khóa</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lưu khóa. Khóa sẽ không hiển thị lại.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lưu khóa. Khóa sẽ không hiển thị lại.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>Lưu khóa</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa khóa đã lưu.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa khóa đã lưu.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>Xóa khóa</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện hoặc ẩn các mô hình của ứng dụng này.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hiện hoặc ẩn các mô hình của ứng dụng này.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật hoặc tắt ứng dụng này tại đây. Cài đặt của nó vẫn được giữ.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật hoặc tắt ứng dụng này tại đây. Cài đặt của nó vẫn được giữ.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt thấy và dùng mô hình này.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép các ứng dụng bạn đã duyệt thấy và dùng mô hình này.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>Hiện cho ứng dụng</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn nếu bạn biết mô hình này làm được điều này mà ứng dụng của nó không báo cáo. Nếu không chọn, tính năng này sẽ không được cung cấp cho ứng dụng.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn nếu bạn biết mô hình này làm được điều này mà ứng dụng của nó không báo cáo. Nếu không chọn, tính năng này sẽ không được cung cấp cho ứng dụng.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>Tôi biết nó làm được</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thêm thủ công</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thêm một ứng dụng bằng địa chỉ của nó trên PC này.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thêm một ứng dụng bằng địa chỉ của nó trên PC này.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>Thêm thủ công</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>Không liên kết với các ứng dụng này. Tên của chúng chỉ được dùng để nói ứng dụng này có thể dùng những ứng dụng nào.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn chạy, như Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép ứng dụng này dùng mô hình của các ứng dụng khác trên PC này, như Ollama. Chỉ hoạt động khi “Dùng các ứng dụng tôi đã có” được bật trong Cài đặt &gt; Hoạt động với.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép ứng dụng này dùng mô hình của các ứng dụng khác trên PC này, như Ollama. Chỉ hoạt động khi “Dùng các ứng dụng tôi đã có” được bật trong Cài đặt &gt; Hoạt động với.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>Hoạt động với</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>Chọn Tìm lại để kiểm tra các ứng dụng đang chạy trên PC này. Không có gì được quét ở chế độ nền.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>Không có ứng dụng đã biết nào phản hồi. Hãy chắc chắn ứng dụng đang mở và máy chủ cục bộ của nó đã khởi động, hoặc thêm nó bằng địa chỉ.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>Đang chạy trên PC này</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>Đang chạy trên PC này, cần khóa API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>Đang phản hồi trên PC này</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>Đã thêm</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>Không chạy</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>Cần khóa API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>Không phản hồi như mong đợi</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>1 mô hình</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} mô hình</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}, phiên bản {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>Khóa API (tùy chọn)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>Chỉ cần khi ứng dụng yêu cầu. Khóa được lưu trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>Đã lưu khóa</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>Chưa lưu khóa</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>Mô hình ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>Không tìm thấy mô hình. Hãy chắc chắn ứng dụng đang chạy và có một mô hình.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>Có</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>Không</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>Ứng dụng này không báo cáo</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>Có, do bạn đặt</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>Công cụ</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>Phản hồi có cấu trúc (lược đồ JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>Hình ảnh (thị giác)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>Suy luận</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>Thêm một ứng dụng</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>Tên (tùy chọn)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>Ví dụ: Máy chủ cục bộ của tôi</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>Yêu cầu chỉ được gửi đến ứng dụng này, ngay trên PC này. Chỉ chấp nhận địa chỉ trên PC này (127.0.0.1 hoặc ::1).</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>Nhập địa chỉ dạng 127.0.0.1:cổng, ví dụ http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>Tên có thể dài tối đa {0} ký tự.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>Sự cố</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>Đã thêm “{0}”.</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>Đã xóa “{0}”. Không có gì bị xóa khỏi ứng dụng đó.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>Xóa “{0}”?</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>Thao tác này chỉ xóa kết nối khỏi Portal AI Host. Không có gì bị xóa khỏi {0}, và bạn có thể thêm lại bất cứ lúc nào.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>“{0}” đã phản hồi: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>“{0}” không khả dụng: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>Đã cập nhật mô hình của “{0}”: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>Đã lưu khóa cho “{0}”.</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>Đã xóa khóa của “{0}”.</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>Hoạt động với {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} và {1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>Thêm {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>Kiểm tra {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>Làm mới mô hình của {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>Xóa {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>Dùng {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>Khóa API cho {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>Lưu khóa cho {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>Xóa khóa của {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>Mô hình của {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>Hiện {0} cho ứng dụng</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} cho {1}, do bạn đặt</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn chạy, cho {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Tinh chỉnh</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tinh chỉnh</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hiện hoặc ẩn các cài đặt nâng cao của trang này</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đưa các cài đặt của trang này về giá trị mặc định. Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh hưởng.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đưa các cài đặt của trang này về giá trị mặc định. Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh hưởng.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>Tìm hiểu thêm về {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Khôi phục mặc định?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Các cài đặt này sẽ trở về giá trị mặc định:
+{0}
+
+Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh hưởng.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Mọi thứ trên trang này đã ở giá trị mặc định.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Đã khôi phục cài đặt về giá trị mặc định.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Không thể kết nối với Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Portal AI Host không phản hồi. Hãy kiểm tra xem nó có đang chạy không rồi thử lại.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Đã thay đổi</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Một số cài đặt ở đây đã được thay đổi so với mặc định.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Đã dừng</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Bật</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>Đang chạy. {0} đã được tải.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>Đang chạy. Chưa tải mô hình nào.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Đã dừng.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Đang dùng PC ở nhà của bạn, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Tối đa {1} cho AI.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Tối đa {1} cho AI. Giảm tải khi chơi game.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. Bộ nhớ được chọn tự động.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. Bộ nhớ được chọn tự động. Giảm tải khi chơi game.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 mô hình, {0} trong {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} mô hình, {1} trong {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Chưa có mô hình nào. Chúng sẽ được lưu trong {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Tắt. Không thiết bị nào khác có thể dùng PC này.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Bật. Chưa ghép thiết bị nào.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Bật. Đã ghép 1 thiết bị.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Bật. Đã ghép {0} thiết bị.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Giao diện: {0}. Chất liệu: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Hệ thống</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Báo cáo sự cố đang bật.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Báo cáo sự cố đang tắt.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Tắt. Không công cụ nào có thể dùng AI của PC này.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Bật. Chưa cho phép công cụ nào.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>Đã cho phép 1 công cụ.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>Đã cho phép {0} công cụ.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Tắt. Chỉ dùng các mô hình riêng của PC này.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Bật. Chưa thêm ứng dụng nào.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Hoạt động với {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Hoạt động với {0} và {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Hoạt động với {0}, {1} và {2} ứng dụng khác.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Không có cài đặt nào tên "{0}". Hãy thử từ khác hoặc duyệt các thẻ.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 kết quả</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} kết quả</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, trong {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>khởi động windows nhàn rỗi bộ nhớ thông báo nhà pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>nhanh hơn chậm giật hiệu năng game pin bộ xử lý đồ họa gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>dung lượng lưu trữ ổ đĩa thư mục tải xuống video</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>điện thoại máy tính bảng laptop ghép xa nhà chuyển tiếp từ xa</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>tối sáng giao diện màu chữ cỡ chuyển động</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>sự cố báo cáo dữ liệu riêng tư quyền riêng tư</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>tập lệnh mã thông báo nhà phát triển truy cập</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio ứng dụng sẵn có</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Tìm cài đặt</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm cài đặt</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Nhập một từ như nhanh hơn, điện thoại hoặc relay. Nhấn Ctrl+F hoặc / để đến đây.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Làm cho nhanh hơn</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Tốc độ và bộ nhớ với lựa chọn hiệu năng được chọn</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Tốc độ và bộ nhớ với lựa chọn hiệu năng được chọn</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>Dùng từ điện thoại của tôi</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Thiết bị khác tại nút ghép điện thoại hoặc laptop</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Thiết bị khác tại nút ghép điện thoại hoặc laptop</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Dùng ứng dụng tôi đã có</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Hoạt động với tại công tắc cho phép PC này dùng mô hình từ các ứng dụng như Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Hoạt động với tại công tắc cho phép PC này dùng mô hình từ các ứng dụng như Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Chọn nơi lưu các mô hình</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở Mô hình và lưu trữ tại thư mục mô hình</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Mô hình và lưu trữ tại thư mục mô hình</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hỏi lại Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>Giới thiệu về Portal AI Host</value></data>
 </root>

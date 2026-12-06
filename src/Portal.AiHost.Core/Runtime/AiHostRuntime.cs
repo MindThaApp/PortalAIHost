@@ -93,6 +93,12 @@ public sealed class AiHostRuntimeOptions
 
     /// <summary>Voice library and speech jobs (api-v1 section 6, Voice). Null: this host has no voice feature and the routes do not exist.</summary>
     public Portal.AiHost.Core.Voice.VoiceService? Voice { get; init; }
+
+    /// <summary>
+    /// "Works with": models of other local apps (docs/design/external-backends.md). Null: the host serves only its own
+    /// models and every request is answered exactly as before.
+    /// </summary>
+    public Portal.AiHost.Core.Backends.ExternalBackendHub? ExternalBackends { get; init; }
 }
 
 /// <summary>
@@ -139,6 +145,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         }
 
         StartEaseOffTimer();
+        InitExternalBackends();
         MapEndpoints();
     }
 
@@ -461,6 +468,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return info.Value == ServesFromValues.PairedPc ? info : new ServesFromInfo(info.Value);
     }
 
+    /// <summary>This host's optional behaviours (<c>host_features</c>); in client mode the PC's list is replaced by this one.</summary>
+    public static IReadOnlyList<string> HostFeatureList { get; } = [HostFeatureNames.LocalOnlyHeader];
+
     public HostCapabilities BuildCapabilities(string? deviceId = null)
     {
         var serves = CurrentServesFrom();
@@ -472,6 +482,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return new HostCapabilities
         {
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
+            HostFeatures = [.. HostFeatureList],
             Generation = generation,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
             CapabilitiesRevision = CapabilitiesRevision,
@@ -1050,8 +1061,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         p.Map("DELETE", Routes.EaseOff, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.EaseOffClear, c)));
         p.Map("POST", Routes.Warmup, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Warmup, c)));
         p.Map("POST", Routes.Tokenize, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Tokenize, c)));
-        p.Map("POST", Routes.ChatCompletions, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.ChatCompletions, c)));
-        p.Map("POST", Routes.Embeddings, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Embeddings, c)));
+        p.Map("POST", Routes.ChatCompletions, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.ChatCompletions, c)));
+        p.Map("POST", Routes.Embeddings, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.Embeddings, c)));
         _o.Voice?.MapRoutes(p);
     }
 
@@ -1112,7 +1123,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         Generation = s.Generation, ServesFrom = s.ServesFrom, Route = s.Route, PairedPcName = s.PairedPcName,
     };
 
-    private Task ListModelsAsync(ApiContext ctx)
+    private async Task ListModelsAsync(ApiContext ctx)
     {
         var list = new ModelList();
         foreach (var (kind, sup) in _o.Supervisors)
@@ -1131,7 +1142,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             }
         }
 
-        return ctx.WriteJsonAsync(200, list, AiHostJsonContext.Default.ModelList);
+        // Models of other local apps, after the host's own and only for apps the user allowed.
+        if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal))
+        {
+            await hub.EnsureFreshAsync(ctx.Aborted).ConfigureAwait(false);
+            list.Data.AddRange(hub.ModelEntries());
+        }
+
+        await ctx.WriteJsonAsync(200, list, AiHostJsonContext.Default.ModelList).ConfigureAwait(false);
     }
 
     private async Task WarmupAsync(ApiContext ctx)

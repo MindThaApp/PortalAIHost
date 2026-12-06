@@ -34,7 +34,34 @@ public static class HeaderNames
 
     /// <summary>Asks for a smaller working context for this request; clamped, never an error.</summary>
     public const string ContextTokens = "X-Portal-Context-Tokens";
+
+    /// <summary>"1": never send this request to the paired PC (client mode); refused with 409 remote_route_refused instead.</summary>
+    public const string LocalOnly = "X-Portal-Local-Only";
     public const string RetryAfter = "Retry-After";
+}
+
+/// <summary>
+/// Optional host behaviours listed in <c>host_features</c> of /host/capabilities. Open strings: a client ignores names it
+/// does not know, and a missing name (or a missing list on an older host) means the behaviour is absent.
+/// </summary>
+public static class HostFeatureNames
+{
+    /// <summary>The host honours <see cref="HeaderNames.LocalOnly"/>.</summary>
+    public const string LocalOnlyHeader = "local_only_header";
+}
+
+/// <summary>What a tool token may call (docs/design/tool-tokens.md). Read-only status routes are always allowed.</summary>
+public static class ToolScopes
+{
+    public const string Chat = "chat";
+    public const string Embeddings = "embeddings";
+    public const string Images = "images";
+    public const string Video = "video";
+    public const string Speech = "speech";
+
+    public static IReadOnlyList<string> All { get; } = [Chat, Embeddings, Images, Video, Speech];
+
+    public static bool IsValid(string? scope) => scope is Chat or Embeddings or Images or Video or Speech;
 }
 
 /// <summary>Values of <see cref="HeaderNames.Priority"/>.</summary>

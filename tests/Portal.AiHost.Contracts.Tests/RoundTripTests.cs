@@ -333,7 +333,8 @@ public class RoundTripTests
         RoundTrip("""{ "request_id": "ar_1" }""", Ctx.ApprovalDecision);
         RoundTrip("""
             { "clients": [ { "token_id": "tk_1", "app_id": "a", "app_name": "A", "device_id": "local",
-              "created_at": "2026-11-20T21:14:11+00:00", "revoked": false, "paused": false, "priority": "normal" } ] }
+              "created_at": "2026-11-20T21:14:11+00:00", "revoked": false, "paused": false, "priority": "normal",
+              "use_external_models": false } ] }
             """, Ctx.ClientList);
         RoundTrip("""{ "token_id": "tk_1" }""", Ctx.ClientRevoke);
         RoundTrip("""{ "app_id": "a.b", "paused": true, "priority": "low" }""", Ctx.AppControlCommand);
@@ -422,7 +423,10 @@ public class RoundTripTests
             "invalid_request", "unsupported_parameter", "context_length_exceeded", "auth_required", "token_invalid",
             "token_revoked", "access_denied", "app_paused", "forbidden_origin", "not_found", "feature_disabled", "request_too_large",
             "queue_full", "rate_limited", "no_model", "model_loading", "engine_restarting", "insufficient_memory",
-            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "tier_unavailable", "not_paused", "decode_failed", "audio_encoder_missing", "audio_too_long", "insufficient_storage",
+            "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "tier_unavailable", "not_paused", "decode_failed", "audio_encoder_missing",
+            "audio_too_long", "insufficient_storage",
+            "remote_route_refused", "token_expired", "tool_access_off", "tool_scope_denied", "tool_limit_reached",
+            "backend_unavailable", "feature_not_supported", "external_models_not_allowed",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());
         Assert.Equal(400, ErrorCatalog.Get(ErrorCodes.InvalidRequest).HttpStatus);

@@ -25,6 +25,11 @@ public static class PageArgs
     /// <summary>Splits "settings/performance" into the page name and the section; the page is "home" when unknown.</summary>
     public static (string Page, string? Section) Split(string tag)
     {
+        // The deep link portal-ai-host://tools asks for the page "tools": it is the Tool access topic in Settings.
+        if (string.Equals(tag, "tools", StringComparison.OrdinalIgnoreCase)) return ("settings", "tools");
+        // Likewise portal-ai-host://works-with (or the older name "backends") is the Works with topic.
+        if (string.Equals(tag, "works-with", StringComparison.OrdinalIgnoreCase) || string.Equals(tag, "backends", StringComparison.OrdinalIgnoreCase))
+            return ("settings", "works-with");
         var slash = tag.IndexOf('/');
         var page = (slash < 0 ? tag : tag[..slash]).ToLowerInvariant();
         var section = slash < 0 || slash == tag.Length - 1 ? null : tag[(slash + 1)..].ToLowerInvariant();

@@ -274,15 +274,12 @@ Ctrl+2: النماذج
 Ctrl+3: الأجهزة والتطبيقات
 Ctrl+4: جرّبه
 Ctrl+, : الإعدادات
+Ctrl+F: البحث عن إعداد
 F1: حول
 Esc: إغلاق «الجديد» أو مربع حوار</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>عام</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة تعيين الإعدادات العامة إلى الافتراضي</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>الإشعارات</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي، إعدادات الإشعارات</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>رسائل قصيرة من Windows عندما يحتاج الأمر إلى انتباهك وتكون هذه النافذة مغلقة. تبقى هادئة أثناء وجود برنامج بملء الشاشة في المقدمة، ولا تتكرر أكثر من مرة كل بضع دقائق.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>اكتمال تنزيل نموذج أو فشله</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>تشغيل</value></data>
@@ -297,8 +294,6 @@ Esc: إغلاق «الجديد» أو مربع حوار</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>إيقاف</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>الإشعار عند توقف محرك الذكاء الاصطناعي أو فشل فحص</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>الخصوصية</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي، إعدادات الخصوصية</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>إرسال تقارير الأعطال</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>تشغيل</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>إيقاف</value></data>
@@ -309,12 +304,8 @@ Esc: إغلاق «الجديد» أو مربع حوار</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>أرسل تقارير الأعطال لنصلح المشكلات بسرعة. لا تتضمن ملفاتك ولا ما تكتبه.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>أرسل تقارير الأعطال لنصلح المشكلات بسرعة. لا تتضمن ملفاتك ولا ما تكتبه.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>مجلد النماذج</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة تعيين مجلد النماذج إلى الافتراضي</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>يُطبَّق عند الضغط على Enter أو مغادرة المربع. اتركه فارغًا لاستخدام المجلد الافتراضي. تبقى النماذج الموجودة لديك في أماكنها ما لم تختر نقلها.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>المظهر</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة تعيين المظهر إلى الافتراضي</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>السمة</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السمة</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>مادة النافذة</value></data>
@@ -408,6 +399,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>يمكن للتطبيقات على هذا الحاسوب الآن البحث في مكتبة صور بحسب ما تُظهره الصور، بكلمات بلغات كثيرة. يبقى كل شيء على هذا الحاسوب. متاح على حواسيب Intel وAMD، وغير متاح على حواسيب Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>وضوح أكبر في مكان تشغيل محادثاتك</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>يمكن للتطبيقات الآن معرفة ما إذا كان هذا الحاسوب أو حاسوب مقترن هو الذي يجيب عن المحادثة.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>يمكن السماح لأدوات أخرى على هذا الكمبيوتر باستخدام Portal AI Host عبر رمز تنشئه وتوافق عليه في الإعدادات &gt; وصول الأدوات. الميزة متوقفة افتراضياً، ولكل رمز حدود، ويمكنك إلغاؤه فوراً.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>إعدادات أسهل في العثور عليها</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>أصبحت الإعدادات الآن قائمة قصيرة بالمواضيع بدلاً من صفحة طويلة واحدة: الذكاء الاصطناعي على هذا الكمبيوتر، السرعة والذاكرة، النماذج والتخزين، أجهزة أخرى، المظهر والإحساس، الخصوصية، وصول الأدوات. كما جرى تصحيح أوصاف قارئ الشاشة لمفتاحين.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>إبقاء الطلب على هذا الكمبيوتر</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>يمكن للتطبيقات الآن أن تطلب ألا يُرسل طلب ما إلى كمبيوترك الآخر أبداً.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>أرني</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>أرني: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>حسنًا</value></data>
@@ -492,8 +489,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>تم تحرير {0}. تُركت بعض العناصر في أماكنها:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>لم يتم تحرير المساحة: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>تعذّرت إزالة النموذج</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>نقل نماذجي إلى هناك</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>إلغاء النقل</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>نقل نماذجي إلى هناك</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>إلغاء النقل</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>آخر استخدام اليوم</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>آخر استخدام أمس</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>آخر استخدام قبل {0} يومًا</value></data>
@@ -534,8 +531,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>نقل نماذجي</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>جارٍ نقل نماذجك، {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>الأداء</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>إعادة التعيين إلى الافتراضي</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إعادة تعيين إعدادات الأداء إلى الافتراضي</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>الأداء</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>الأداء</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>الحد الأقصى للذاكرة للذكاء الاصطناعي</value></data>
@@ -622,15 +617,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>إيقاف</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السماح للأجهزة الأخرى باستخدام الذكاء الاصطناعي في هذا الكمبيوتر</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. عند التشغيل، يمكن لهاتفك أو حاسوبك المحمول أو جهازك اللوحي على شبكة منزلك طلب استخدام الذكاء الاصطناعي في هذا الكمبيوتر. يجب اقتران الجهاز برمز أولًا، ويظل كل تطبيق عليه بحاجة إلى موافقتك. يمكنك إزالة جهاز في أي وقت.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>اقتران جهاز</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>اقتران جهاز</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>اقتران جهاز</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>على الجهاز الآخر، افتح تطبيق Portal الخاص به، واختر الاتصال بكمبيوتر، ثم امسح هذا الرمز أو اكتب الأحرف والأرقام. يتحقق من أنه يتحدث مع هذا الكمبيوتر قبل إرسال أي شيء. يعمل الرمز مرة واحدة لمدة 5 دقائق.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>رمز QR للاقتران</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>إلغاء الاقتران</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>إلغاء الاقتران</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إلغاء الاقتران</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>الأجهزة المقترنة</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>لا يوجد جهاز مقترن بعد.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>إزالة</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>إزالة</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>التحكم في النماذج</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>تشغيل</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>إيقاف</value></data>
@@ -939,18 +934,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحرير الذاكرة أثناء تشغيل تطبيق أو لعبة بملء الشاشة</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح صفحة النماذج لعرض نماذج أفضل</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح صفحة النماذج لعرض نماذج أفضل</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات الأداء إلى قيمها الافتراضية</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات الأداء إلى قيمها الافتراضية</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحرير الذاكرة أثناء عمل الكمبيوتر على البطارية</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر توازنًا جاهزًا بين السرعة واستخدام الذاكرة</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح للأجهزة المقترنة بالوصول إلى هذا الكمبيوتر من خارج شبكة منزلك</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إنشاء رمز لاقتران جهاز جديد</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إنشاء رمز لاقتران جهاز جديد</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إرسال تقارير الأعطال للمساعدة في إصلاح المشكلات</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح لجهاز باستبدال اقتران موجود</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح لجهاز بإلغاء تحميل نموذج تستخدمه تطبيقاتك</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مقدار الحركة المستخدمة</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>العودة إلى مجلد النماذج الافتراضي</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>العودة إلى مجلد النماذج الافتراضي</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح بالوصول إلى كمبيوتر المنزل عبر الوسيط عندما تكون خارج المنزل</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة محاولة تحميل قائمة النماذج</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة محاولة تحميل قائمة النماذج</value></data>
@@ -958,20 +949,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر ما إذا كان هذا الكمبيوتر يشغّل النماذج بنفسه أم يستخدم كمبيوتر منزلك</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تشغيل المضيف لتتمكن التطبيقات من استخدامه</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تشغيل المضيف لتتمكن التطبيقات من استخدامه</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة الإعدادات العامة إلى قيمها الافتراضية</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة الإعدادات العامة إلى قيمها الافتراضية</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ما يجب فعله عند تعذّر الوصول إلى كمبيوتر المنزل</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مقدار المسافة بين العناصر</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>حجم النص</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>المدة التي ينتظرها المضيف دون طلبات قبل أن يحرّر ذاكرة النموذج</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحرير الذاكرة أثناء عمل تطبيق آخر بجهد كبير</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>خفض أولوية الذكاء الاصطناعي واستخدامه للمعالج أثناء انشغال تطبيق Portal بعمل مباشر</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذا الجهاز. يجب أن يقترن مجددًا ليتصل.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا الجهاز. يجب أن يقترن مجددًا ليتصل.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إيقاف نقل النماذج</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إيقاف نقل النماذج</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>عرض إشعار عند اكتمال تنزيل أو فشله</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات الخصوصية إلى قيمها الافتراضية</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات الخصوصية إلى قيمها الافتراضية</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تشغيل فحوصات الصحة مجددًا</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تشغيل فحوصات الصحة مجددًا</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مقدار الذاكرة التي يمكن للنماذج استخدامها</value></data>
@@ -980,8 +967,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>عرض إشعار عندما يحتاج أمر إلى انتباهك</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح صفحة الدردشة لتجربة النموذج النشط</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح صفحة الدردشة لتجربة النموذج النشط</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات الإشعارات إلى قيمها الافتراضية</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات الإشعارات إلى قيمها الافتراضية</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اشتراط تحقق الوسيط من الأجهزة قبل اتصالها</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحرير الذاكرة التي يستخدمها النموذج. يبقى ملف النموذج على القرص.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تحرير الذاكرة التي يستخدمها النموذج. يبقى ملف النموذج على القرص.</value></data>
@@ -989,8 +974,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تصفح كل نموذج يمكن تنزيله</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>عرض إشعار عندما يطلب تطبيق إذنًا</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر متى يُستخدم الوسيط للوصول إلى كمبيوتر المنزل</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة إعدادات المظهر إلى قيمها الافتراضية</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فحوصات الصحة</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>اللغة</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر لغة التطبيق. يتبع افتراضي Windows لغة العرض في Windows.</value></data>
@@ -1022,7 +1005,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1033,9 +1016,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>أدوات الفيديو غير متوفرة على هذا الجهاز.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1257,4 +1237,313 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>إيقاف مهام الدُفعات المنتظرة مؤقتًا أثناء تشغيل لعبة أو حمل ثقيل على معالج الرسوميات</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>الذكاء الاصطناعي على هذا الكمبيوتر</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>البدء مع Windows وتحرير الذاكرة عند الخمول والإشعارات واستخدام كمبيوتر منزلي</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>البدء مع Windows وتحرير الذاكرة عند الخمول والإشعارات واستخدام كمبيوتر منزلي</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>السرعة والذاكرة</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعداد الأداء وحدود الذاكرة والمعالج ومتى يُخفَّف الحمل وبطاقات الرسومات والمحركات</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعداد الأداء وحدود الذاكرة والمعالج ومتى يُخفَّف الحمل وبطاقات الرسومات والمحركات</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>النماذج والتخزين</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مجلد النماذج والنموذج الذي يستخدمه كل تطبيق وإخراج الفيديو</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>مجلد النماذج والنموذج الذي يستخدمه كل تطبيق وإخراج الفيديو</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>أجهزة أخرى</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح للأجهزة الأخرى باستخدام هذا الكمبيوتر وإقران جهاز والوصول من خارج المنزل</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>السماح للأجهزة الأخرى باستخدام هذا الكمبيوتر وإقران جهاز والوصول من خارج المنزل</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>المظهر والإحساس</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اللغة والسمة والمادة والزوايا والكثافة وحجم النص والحركة</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اللغة والسمة والمادة والزوايا والكثافة وحجم النص والحركة</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تقارير الأعطال وما يتم إرساله</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تقارير الأعطال وما يتم إرساله</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح للنصوص البرمجية والأدوات الأخرى على هذا الكمبيوتر باستخدام الذكاء الاصطناعي</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>السماح للنصوص البرمجية والأدوات الأخرى على هذا الكمبيوتر باستخدام الذكاء الاصطناعي</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>السماح بالأدوات على هذا الكمبيوتر</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السماح بالأدوات على هذا الكمبيوتر</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تشغيل وصول الأدوات أو إيقافه. تبقى الرموز التي أنشأتها محفوظة أثناء إيقافه.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يتيح رمز الأداة لنص برمجي أو محرر أو برنامج سطر أوامر على هذا الكمبيوتر استخدام الذكاء الاصطناعي هنا دون المرور عبر تطبيق. تعمل الرموز على هذا الكمبيوتر فقط ولا تعمل من أجهزة أخرى. لكل رمز حدود: ما يُسمح له بفعله، وعدد الطلبات في الدقيقة، وعدد الطلبات المتزامنة، وموعد انتهاء الصلاحية. يمكنك إلغاء أي رمز في أي وقت. يظهر نص الرمز مرة واحدة فقط عند إنشائه.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>وصول الأدوات متوقف. لا تستطيع أي أداة استخدام رمز، ولا يمكن إنشاء رموز جديدة. تبقى الرموز التي أنشأتها محفوظة وتعمل من جديد عند تشغيله.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>رموز الأدوات</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إنشاء رمز</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إنشاء رمز لأداة. تراجع اسمه وحدوده أولًا.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إنشاء رمز لأداة. تراجع اسمه وحدوده أولًا.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>إنشاء رمز</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>لا توجد رموز أدوات بعد. اختر «إنشاء رمز» لإنشاء رمز لنص برمجي أو محرر.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إلغاء هذا الرمز. تتوقف الأداة عن العمل فورًا. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إلغاء هذا الرمز. تتوقف الأداة عن العمل فورًا. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>،</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>طرح الأسئلة والحصول على إجابات مكتوبة</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>تحويل النص إلى أرقام للبحث بالمعنى</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>الصور</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>إنشاء الصور وتعديلها</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>الفيديو</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>إنشاء مقاطع فيديو قصيرة</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>الكلام</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>تحويل النص إلى كلام والكلام إلى نص</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>أعطِ الرمز اسمًا لا يزيد على 64 حرفًا.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>حدد شيئًا واحدًا على الأقل يُسمح للرمز بفعله.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>يجب أن يكون عدد الطلبات في الدقيقة عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>يجب أن يكون عدد الطلبات المتزامنة عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>يجب أن يكون عدد الأيام عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>املأ الحقول أعلاه لمعرفة ما سيسمح به هذا الرمز.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>يمكن للرمز «{0}» استخدام: {1}. يمكنه إرسال حتى {2} طلبًا في الدقيقة وتشغيل {3} طلبًا في آن واحد. {4} يعمل على هذا الكمبيوتر فقط، ويمكنك إلغاؤه في أي وقت.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>تنتهي صلاحيته في {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>لا تنتهي صلاحيته أبدًا.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>انتهت صلاحيته في {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>نشط</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>ملغى</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>منتهي الصلاحية</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>متوقف مؤقتًا: وصول الأدوات متوقف</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>آخر استخدام: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>لم يُستخدم قط</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>يمكنه استخدام: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>حتى {0} طلبًا في الدقيقة، و{1} في آن واحد</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>إلغاء {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>تم إنشاء الرمز «{0}».</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>هل تريد إلغاء «{0}»؟</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>ستتوقف الأداة التي تستخدم «{0}» عن العمل فورًا. لا يمكن التراجع عن ذلك، لكن يمكنك إنشاء رمز جديد. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>تم إلغاء «{0}».</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>مثال: نص البناء البرمجي</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>ما يُسمح للرمز بفعله</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>الطلبات في الدقيقة</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>الطلبات المتزامنة</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>تنتهي بعد (أيام)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>لا تنتهي صلاحيته</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>يعمل الرمز حتى تلغيه. الرمز الذي لا تنتهي صلاحيته أكثر خطورة إذا تسرّب.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>ما يسمح به هذا الرمز</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>إنشاء رمز أداة</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>إنشاء الرمز</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>الرمز الجديد</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>الرمز الخاص بـ«{0}». الصقه في الأداة.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>هذه هي المرة الوحيدة التي يمكنك فيها رؤية هذا الرمز. انسخه الآن. إذا فقدته، فألغِه وأنشئ رمزًا جديدًا.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>رمز الأداة</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>تم</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>تم النسخ إلى الحافظة.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>تعذّر النسخ. حدد النص وانسخه بنفسك.</value></data>
+  <data name="SettingsPageWorksWithTitle.Text" xml:space="preserve"><value>يعمل مع</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>استخدم نماذج من التطبيقات التي تملكها بالفعل، مثل Ollama</value></data>
+  <data name="SettingsPageWorksWith.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>استخدم نماذج من التطبيقات التي تملكها بالفعل، مثل Ollama</value></data>
+  <data name="SettingsWwEnable.Header" xml:space="preserve"><value>استخدام التطبيقات التي أملكها بالفعل</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استخدام التطبيقات التي أملكها بالفعل</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر. متوقف افتراضيًا.</value></data>
+  <data name="SettingsWwEnable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر. متوقف افتراضيًا.</value></data>
+  <data name="SettingsWwEnableHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. عند التشغيل، يمكن للتطبيقات التي توافق عليها استخدام نماذج تطبيقات مثل Ollama أو LM Studio أو Jan التي تعمل على هذا الكمبيوتر. تذهب الطلبات إلى هذه التطبيقات فقط، على هذا الكمبيوتر. تختار التطبيقات المسموح لها باستخدامها من الأجهزة والتطبيقات.</value></data>
+  <data name="SettingsWwOffNote.Text" xml:space="preserve"><value>متوقف. لا يستطيع أي تطبيق استخدام نماذج التطبيقات الأخرى. تبقى الاتصالات أدناه محفوظة.</value></data>
+  <data name="SettingsWwDetectedHeader.Text" xml:space="preserve"><value>تم العثور عليها على هذا الكمبيوتر</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يتحقق الآن مما إذا كانت التطبيقات المعروفة تعمل على هذا الكمبيوتر. لا يتم التحقق من شيء في الخلفية.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يتحقق الآن مما إذا كانت التطبيقات المعروفة تعمل على هذا الكمبيوتر. لا يتم التحقق من شيء في الخلفية.</value></data>
+  <data name="SettingsWwLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث مرة أخرى</value></data>
+  <data name="SettingsWwLookText.Text" xml:space="preserve"><value>البحث مرة أخرى</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يضيف هذا التطبيق ليتمكن التطبيقات التي توافق عليها من استخدام نماذجه.</value></data>
+  <data name="SettingsWwChipAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يضيف هذا التطبيق ليتمكن التطبيقات التي توافق عليها من استخدام نماذجه.</value></data>
+  <data name="SettingsWwChipAddText.Text" xml:space="preserve"><value>إضافة</value></data>
+  <data name="SettingsWwListHeader.Text" xml:space="preserve"><value>تطبيقاتك</value></data>
+  <data name="SettingsWwEmpty.Text" xml:space="preserve"><value>لم تتم إضافة أي تطبيق بعد. اختر البحث مرة أخرى للعثور على تطبيقات على هذا الكمبيوتر، أو أضِف تطبيقًا بعنوانه.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسأل هذا التطبيق الآن ويعرض ما تم العثور عليه.</value></data>
+  <data name="SettingsWwTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسأل هذا التطبيق الآن ويعرض ما تم العثور عليه.</value></data>
+  <data name="SettingsWwTestText.Text" xml:space="preserve"><value>اختبار</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يطلب من هذا التطبيق قائمة نماذجه الحالية.</value></data>
+  <data name="SettingsWwRefresh.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يطلب من هذا التطبيق قائمة نماذجه الحالية.</value></data>
+  <data name="SettingsWwRefreshText.Text" xml:space="preserve"><value>تحديث النماذج</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يزيل هذا الاتصال. لا يُحذف شيء من التطبيق نفسه.</value></data>
+  <data name="SettingsWwRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يزيل هذا الاتصال. لا يُحذف شيء من التطبيق نفسه.</value></data>
+  <data name="SettingsWwRemoveText.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="SettingsWwKey.Header" xml:space="preserve"><value>مفتاح API (اختياري)</value></data>
+  <data name="SettingsWwKey.PlaceholderText" xml:space="preserve"><value>الصق مفتاحًا</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKey.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يحفظ المفتاح. لن يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يحفظ المفتاح. لن يُعرض مرة أخرى.</value></data>
+  <data name="SettingsWwKeySaveText.Text" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يزيل المفتاح المحفوظ.</value></data>
+  <data name="SettingsWwKeyRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يزيل المفتاح المحفوظ.</value></data>
+  <data name="SettingsWwKeyRemoveText.Text" xml:space="preserve"><value>إزالة المفتاح</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يعرض نماذج هذا التطبيق أو يخفيها.</value></data>
+  <data name="SettingsWwModelsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يعرض نماذج هذا التطبيق أو يخفيها.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يشغّل هذا التطبيق أو يوقفه هنا. تبقى إعداداته محفوظة.</value></data>
+  <data name="SettingsWwBackendSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يشغّل هذا التطبيق أو يوقفه هنا. تبقى إعداداته محفوظة.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها برؤية هذا النموذج واستخدامه.</value></data>
+  <data name="SettingsWwShow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح للتطبيقات التي توافق عليها برؤية هذا النموذج واستخدامه.</value></data>
+  <data name="SettingsWwShowText.Text" xml:space="preserve"><value>إظهار للتطبيقات</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>حدد هذا إذا كنت تعلم أن هذا النموذج قادر على ذلك وأن تطبيقه لا يبلغ عنه. بدون تحديد، لا تُعرض هذه الميزة على التطبيقات.</value></data>
+  <data name="SettingsWwTick.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>حدد هذا إذا كنت تعلم أن هذا النموذج قادر على ذلك وأن تطبيقه لا يبلغ عنه. بدون تحديد، لا تُعرض هذه الميزة على التطبيقات.</value></data>
+  <data name="SettingsWwTickText.Text" xml:space="preserve"><value>أعلم أنه قادر على ذلك</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إضافة يدوية</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يضيف تطبيقًا بعنوانه على هذا الكمبيوتر.</value></data>
+  <data name="SettingsWwAddManual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يضيف تطبيقًا بعنوانه على هذا الكمبيوتر.</value></data>
+  <data name="SettingsWwAddManualText.Text" xml:space="preserve"><value>إضافة يدوية</value></data>
+  <data name="SettingsWwFooter.Text" xml:space="preserve"><value>لا ارتباط لنا بهذه التطبيقات. تُستخدم أسماؤها فقط لبيان التطبيقات التي يمكن لهذا التطبيق استخدامها.</value></data>
+  <data name="AppUseExternal.Header" xml:space="preserve"><value>استخدام نماذج من التطبيقات التي تشغّلها، مثل Ollama</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>يسمح لهذا التطبيق باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر، مثل Ollama. يعمل فقط عندما يكون «استخدام التطبيقات التي أملكها بالفعل» قيد التشغيل في الإعدادات &gt; يعمل مع.</value></data>
+  <data name="AppUseExternal.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>يسمح لهذا التطبيق باستخدام نماذج التطبيقات الأخرى على هذا الكمبيوتر، مثل Ollama. يعمل فقط عندما يكون «استخدام التطبيقات التي أملكها بالفعل» قيد التشغيل في الإعدادات &gt; يعمل مع.</value></data>
+  <data name="Vm_WwTitlePlain" xml:space="preserve"><value>يعمل مع</value></data>
+  <data name="Vm_WwProbeIdle" xml:space="preserve"><value>اختر البحث مرة أخرى للتحقق من التطبيقات التي تعمل على هذا الكمبيوتر. لا يتم فحص شيء في الخلفية.</value></data>
+  <data name="Vm_WwProbeNone" xml:space="preserve"><value>لم يستجب أي تطبيق معروف. تأكد من أن التطبيق مفتوح وأن خادمه المحلي قد بدأ، أو أضِفه بعنوانه.</value></data>
+  <data name="Vm_WwChipRunning" xml:space="preserve"><value>يعمل على هذا الكمبيوتر</value></data>
+  <data name="Vm_WwChipNeedsKey" xml:space="preserve"><value>يعمل على هذا الكمبيوتر، ويحتاج إلى مفتاح API</value></data>
+  <data name="Vm_WwChipOther" xml:space="preserve"><value>يستجيب على هذا الكمبيوتر</value></data>
+  <data name="Vm_WwChipAdded" xml:space="preserve"><value>تمت الإضافة</value></data>
+  <data name="Vm_WwAddConfirm" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Vm_WwStatusRunning" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Vm_WwStatusNotRunning" xml:space="preserve"><value>لا يعمل</value></data>
+  <data name="Vm_WwStatusOff" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_WwStatusNeedsKey" xml:space="preserve"><value>يحتاج إلى مفتاح API</value></data>
+  <data name="Vm_WwStatusError" xml:space="preserve"><value>لا يستجيب كما هو متوقع</value></data>
+  <data name="Vm_WwStatusUnknown" xml:space="preserve"><value>لم يُفحص بعد</value></data>
+  <data name="Vm_WwModels1" xml:space="preserve"><value>نموذج واحد</value></data>
+  <data name="Vm_WwModelsN" xml:space="preserve"><value>{0} نماذج</value></data>
+  <data name="Vm_WwCountVersion" xml:space="preserve"><value>{0}، الإصدار {1}</value></data>
+  <data name="Vm_WwFieldKey" xml:space="preserve"><value>مفتاح API (اختياري)</value></data>
+  <data name="Vm_WwKeyHelp" xml:space="preserve"><value>مطلوب فقط إذا طلبه التطبيق. يُحفظ على هذا الكمبيوتر، ومحميًا لحساب Windows الخاص بك، ولا يُعرض مرة أخرى.</value></data>
+  <data name="Vm_WwKeySaved" xml:space="preserve"><value>تم حفظ المفتاح</value></data>
+  <data name="Vm_WwKeyNone" xml:space="preserve"><value>لا يوجد مفتاح محفوظ</value></data>
+  <data name="Vm_WwModelsToggle" xml:space="preserve"><value>النماذج ({0})</value></data>
+  <data name="Vm_WwNoModels" xml:space="preserve"><value>لم يتم العثور على نماذج. تأكد من أن التطبيق يعمل وأن لديه نموذجًا.</value></data>
+  <data name="Vm_WwStateYes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Vm_WwStateNo" xml:space="preserve"><value>لا</value></data>
+  <data name="Vm_WwStateUnknown" xml:space="preserve"><value>لم يبلغ عنه هذا التطبيق</value></data>
+  <data name="Vm_WwStateYesByYou" xml:space="preserve"><value>نعم، حددتَه أنت</value></data>
+  <data name="Vm_WwCapTools" xml:space="preserve"><value>الأدوات</value></data>
+  <data name="Vm_WwCapJsonSchema" xml:space="preserve"><value>إجابات منظمة (مخطط JSON)</value></data>
+  <data name="Vm_WwCapVision" xml:space="preserve"><value>الصور (الرؤية)</value></data>
+  <data name="Vm_WwCapReasoning" xml:space="preserve"><value>الاستدلال</value></data>
+  <data name="Vm_WwCapEmbeddings" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_WwKindChat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Vm_WwKindEmbedding" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_WwAddTitle" xml:space="preserve"><value>إضافة تطبيق</value></data>
+  <data name="Vm_WwFieldName" xml:space="preserve"><value>الاسم (اختياري)</value></data>
+  <data name="Vm_WwFieldNameHint" xml:space="preserve"><value>مثال: خادمي المحلي</value></data>
+  <data name="Vm_WwFieldAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Vm_WwFieldAddressHint" xml:space="preserve"><value>127.0.0.1:8080</value></data>
+  <data name="Vm_WwAddPrivacy" xml:space="preserve"><value>تذهب الطلبات إلى هذا التطبيق فقط، على هذا الكمبيوتر. تُقبل فقط العناوين الموجودة على هذا الكمبيوتر (127.0.0.1 أو ::1).</value></data>
+  <data name="Vm_WwErrAddress" xml:space="preserve"><value>أدخل العنوان بالشكل 127.0.0.1:المنفذ، مثل http://127.0.0.1:8080.</value></data>
+  <data name="Vm_WwErrName" xml:space="preserve"><value>يمكن أن يصل الاسم إلى {0} حرفًا.</value></data>
+  <data name="Vm_WwProblemName" xml:space="preserve"><value>مشكلة</value></data>
+  <data name="Vm_WwAdded" xml:space="preserve"><value>تمت إضافة «{0}».</value></data>
+  <data name="Vm_WwRemoved" xml:space="preserve"><value>تمت إزالة «{0}». لم يُحذف شيء من ذلك التطبيق.</value></data>
+  <data name="Vm_WwRemoveTitle" xml:space="preserve"><value>هل تريد إزالة «{0}»؟</value></data>
+  <data name="Vm_WwRemoveBody" xml:space="preserve"><value>هذا يزيل الاتصال من Portal AI Host فقط. لا يُحذف شيء من {0}، ويمكنك إضافته مرة أخرى في أي وقت.</value></data>
+  <data name="Vm_WwRemoveConfirm" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Vm_WwTestOk" xml:space="preserve"><value>ردّ «{0}»: {1}.</value></data>
+  <data name="Vm_WwTestNot" xml:space="preserve"><value>«{0}» غير متاح: {1}.</value></data>
+  <data name="Vm_WwRefreshed" xml:space="preserve"><value>تم تحديث نماذج «{0}»: {1}.</value></data>
+  <data name="Vm_WwKeySavedMsg" xml:space="preserve"><value>تم حفظ المفتاح لـ «{0}».</value></data>
+  <data name="Vm_WwKeyRemovedMsg" xml:space="preserve"><value>تمت إزالة مفتاح «{0}».</value></data>
+  <data name="Vm_WwTitle" xml:space="preserve"><value>يعمل مع {0}</value></data>
+  <data name="Vm_WwAnd" xml:space="preserve"><value>{0} و{1}</value></data>
+  <data name="Vm_WwListSeparator" xml:space="preserve"><value>، </value></data>
+  <data name="Vm_WwAutoAdd" xml:space="preserve"><value>إضافة {0}</value></data>
+  <data name="Vm_WwAutoTest" xml:space="preserve"><value>اختبار {0}</value></data>
+  <data name="Vm_WwAutoRefresh" xml:space="preserve"><value>تحديث نماذج {0}</value></data>
+  <data name="Vm_WwAutoRemove" xml:space="preserve"><value>إزالة {0}</value></data>
+  <data name="Vm_WwAutoSwitch" xml:space="preserve"><value>استخدام {0}</value></data>
+  <data name="Vm_WwAutoKey" xml:space="preserve"><value>مفتاح API لـ {0}</value></data>
+  <data name="Vm_WwAutoSaveKey" xml:space="preserve"><value>حفظ مفتاح {0}</value></data>
+  <data name="Vm_WwAutoRemoveKey" xml:space="preserve"><value>إزالة مفتاح {0}</value></data>
+  <data name="Vm_WwAutoModels" xml:space="preserve"><value>نماذج {0}</value></data>
+  <data name="Vm_WwAutoShow" xml:space="preserve"><value>إظهار {0} للتطبيقات</value></data>
+  <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} لـ {1}، حددتَه أنت</value></data>
+  <data name="Vm_AutoExternalModels" xml:space="preserve"><value>استخدام نماذج من التطبيقات التي تشغّلها، لـ {0}</value></data>
+  <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="AppUseExternal.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="AppUseExternal.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>ضبط دقيق</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ضبط دقيق</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إظهار الإعدادات المتقدمة لهذه الصفحة أو إخفاؤها</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>استعادة الإعدادات الافتراضية</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استعادة الإعدادات الافتراضية</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>أعد إعدادات هذه الصفحة إلى قيمها الافتراضية. ملفاتك ونماذجك وأجهزتك المقترنة لن تتأثر.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>أعد إعدادات هذه الصفحة إلى قيمها الافتراضية. ملفاتك ونماذجك وأجهزتك المقترنة لن تتأثر.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>المزيد حول {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>استعادة الإعدادات الافتراضية؟</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>ستعود هذه الإعدادات إلى قيمها الافتراضية:
+{0}
+
+لن تتأثر ملفاتك ونماذجك وأجهزتك المقترنة.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>استعادة الإعدادات الافتراضية</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>كل شيء في هذه الصفحة يحمل قيمته الافتراضية بالفعل.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>تمت استعادة الإعدادات إلى قيمها الافتراضية.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>تعذر الوصول إلى Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>لا يستجيب. تأكد من أنه يعمل ثم حاول مرة أخرى.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>تم التغيير</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>بعض الإعدادات هنا تختلف عن قيمها الافتراضية.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>يعمل. تم تحميل {0}.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>يعمل. لا يوجد نموذج محمّل.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>متوقف.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>يتم استخدام جهاز الكمبيوتر المنزلي، {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. حتى {1} للذكاء الاصطناعي.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. حتى {1} للذكاء الاصطناعي. يخفف الحمل أثناء الألعاب.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. تُختار الذاكرة تلقائيًا.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. تُختار الذاكرة تلقائيًا. يخفف الحمل أثناء الألعاب.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>نموذج واحد، {0} في {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} نماذج، {1} في {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>لا توجد نماذج بعد. ستُحفظ في {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>إيقاف. لا يمكن لأي جهاز آخر استخدام هذا الكمبيوتر.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>تشغيل. لم يتم اقتران أي جهاز بعد.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>تشغيل. تم اقتران جهاز واحد.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>تشغيل. تم اقتران {0} أجهزة.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>المظهر: {0}. المادة: {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>النظام</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>تقارير الأعطال قيد التشغيل.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>تقارير الأعطال متوقفة.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>إيقاف. لا يمكن لأي أداة استخدام الذكاء الاصطناعي في هذا الكمبيوتر.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>تشغيل. لم يُسمح بأي أدوات بعد.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>مسموح بأداة واحدة.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>مسموح بـ {0} أدوات.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>إيقاف. يتم استخدام نماذج هذا الكمبيوتر وحدها.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>تشغيل. لم تتم إضافة أي تطبيقات بعد.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>يعمل مع {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>يعمل مع {0} و{1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>يعمل مع {0} و{1} و{2} آخرين.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>لا يوجد إعداد باسم "{0}". جرّب كلمات أخرى أو تصفح البطاقات.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>نتيجة واحدة</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} نتائج</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}، في {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>بدء التشغيل ويندوز خمول ذاكرة إشعارات منزل كمبيوتر</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>أسرع أبطأ تقطع أداء ألعاب بطارية معالج رسومات gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>مساحة تخزين قرص محرك مجلد تنزيلات فيديو</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>هاتف جوال لوحي حاسوب محمول اقتران خارج المنزل ترحيل عن بعد</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>داكن فاتح مظهر ألوان نص حجم حركة</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>عطل تقارير بيانات خصوصية</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>سكربت رمز مطور وصول</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio تطبيقات موجودة</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>البحث عن إعداد</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث عن إعداد</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اكتب كلمة مثل أسرع أو هاتف أو ترحيل. اضغط Ctrl+F أو / للانتقال إلى هنا.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>اجعله أسرع</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح السرعة والذاكرة مع تحديد خيار الأداء</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح السرعة والذاكرة مع تحديد خيار الأداء</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>استخدمه من هاتفي</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح أجهزة أخرى عند الزر الذي يقترن بهاتف أو كمبيوتر محمول</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح أجهزة أخرى عند الزر الذي يقترن بهاتف أو كمبيوتر محمول</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>استخدم التطبيقات التي لدي بالفعل</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح يعمل مع عند المفتاح الذي يتيح لهذا الكمبيوتر استخدام نماذج تطبيقات مثل Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح يعمل مع عند المفتاح الذي يتيح لهذا الكمبيوتر استخدام نماذج تطبيقات مثل Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>اختر مكان حفظ النماذج</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح النماذج والتخزين عند مجلد النماذج</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح النماذج والتخزين عند مجلد النماذج</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>حاول مرة أخرى</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اسأل Portal AI Host مرة أخرى</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>حول Portal AI Host</value></data>
 </root>

@@ -29,6 +29,8 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\UiDirectionRule.cs" Link="App\Services\UiDirectionRule.cs" />
     <Compile Include="../../src/PortalAIHost.App/Services/TrayPopupArgs.cs" Link="App/Services/TrayPopupArgs.cs" />
     <Compile Include="../../src/PortalAIHost.App/Services/PageArgs.cs" Link="App/Services/PageArgs.cs" />
+    <Compile Include="../../src/PortalAIHost.App/Services/SettingsSections.cs" Link="App/Services/SettingsSections.cs" />
+    <Compile Include="../../src/PortalAIHost.App/Services/SettingsSearchIndex.cs" Link="App/Services/SettingsSearchIndex.cs" />
     <Compile Include="../../src/PortalAIHost.App/Services/TrayPlacement.cs" Link="App/Services/TrayPlacement.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudge.cs" Link="App\Services\UpdateNudge.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\UpdateNudgeStore.cs" Link="App\Services\UpdateNudgeStore.cs" />

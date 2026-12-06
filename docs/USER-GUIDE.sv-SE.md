@@ -205,6 +205,14 @@ För utvecklare: värdtjänsten erbjuder ett lokalt API som är kompatibelt med 
 
 **Var det lagras:** tillåtna appar och deras token sparas i värdtjänstens datamapp, skyddade för ditt Windows-användarkonto. Om du tar bort en apps åtkomst tas dess token bort.
 
+### Verktygsåtkomst
+
+Med verktygsåtkomst kan ett skript, en redigerare eller ett kommandoradsprogram på den här datorn använda AI:n här utan att gå via en app. Det är avstängt som standard. Öppna **Inställningar > Verktygsåtkomst**, slå på det och välj **Skapa token**. Kontrollera namnet och gränserna (vad token får göra och, om du vill, när den slutar fungera) och skapa den. Token visas bara en gång, så kopiera den till verktyget. Token fungerar bara på den här datorn, aldrig från andra enheter. **Återkalla** stoppar verktyget direkt; token ligger kvar i listan, nedtonad.
+
+### Fungerar med
+
+Med ”Fungerar med” kan den här appen använda modellerna i andra appar som redan körs på den här datorn, till exempel Ollama, LM Studio eller Jan. Det är av som standard. Öppna **Inställningar > Fungerar med**, slå på **Använd appar jag redan har** och välj **Sök igen** för att se vilka som körs. Välj **Lägg till** vid de du vill ha, eller **Lägg till manuellt** för att skriva en adress som 127.0.0.1:8080. De här apparna fungerar via adressen de publicerar på den här datorn, och bara adresser på den här datorn godtas. Om en app ber om en API-nyckel, klistra in den en gång: den stannar på den här datorn, skyddad för ditt Windows-konto, och visas aldrig igen. Varje app visar om den körs och hur många modeller den har, och vad varje modell kan visas med ord; när appen inte säger det står det ”Rapporteras inte av den här appen”, och du kan bocka i förmågan själv om du vet att modellen har den. Öppna sedan **Enheter och appar** och slå på **Använd modeller från appar du kör, till exempel Ollama** för varje app du tillåter; det är av som standard. **Ta bort** tar bara bort anslutningen, och inget raderas i den andra appen. Den här appen är inte knuten till de här apparna; deras namn används bara för att säga vilka appar den kan använda.
+
 ---
 
 ## 6. Prova

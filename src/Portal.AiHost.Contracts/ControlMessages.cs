@@ -183,6 +183,53 @@ public static class ControlTypes
     /// <summary>Reads or sets which PC model a local app asks for. Payload <see cref="AppModelCommand"/>; answers <see cref="AppModelList"/>.</summary>
     public const string ClientAppModel = "client.appmodel";
 
+    // Tool tokens (docs/design/tool-tokens.md). There is no HTTP route to mint or revoke them: only these messages.
+
+    /// <summary>Answers <see cref="ToolTokenListing"/>: the tool access switch and every tool token (never the token text).</summary>
+    public const string ToolsGet = "tools.get";
+
+    /// <summary>Turns tool access on or off. Payload <see cref="ToolAccessCommand"/>; answers <see cref="ToolTokenListing"/>.</summary>
+    public const string ToolsSetEnabled = "tools.set_enabled";
+
+    /// <summary>
+    /// The user approved a new tool token with these limits. Payload <see cref="ToolTokenCreate"/>; answers
+    /// <see cref="ToolTokenCreated"/>, the only place the token text ever appears. feature_disabled while tool access is off.
+    /// </summary>
+    public const string ToolsCreate = "tools.create";
+
+    /// <summary>Revokes one tool token at once. Payload <see cref="ClientRevoke"/>; answers <see cref="ToolTokenListing"/>.</summary>
+    public const string ToolsRevoke = "tools.revoke";
+
+    // "Works with": models of other local apps (docs/design/external-backends.md). No HTTP route adds or changes a
+    // backend: only these messages. A saved API key is never sent back.
+
+    /// <summary>Answers <see cref="BackendListing"/>: the switch, the saved backends with their last known models, and the profiles. No network call.</summary>
+    public const string BackendsGet = "backends.get";
+
+    /// <summary>Checks the known apps on their own ports on 127.0.0.1 only (no scan). Answers <see cref="BackendProbeListing"/>. Nothing is saved.</summary>
+    public const string BackendsProbe = "backends.probe";
+
+    /// <summary>Saves a backend the user confirmed. Payload <see cref="BackendAddCommand"/>; answers <see cref="BackendListing"/>.</summary>
+    public const string BackendsAdd = "backends.add";
+
+    /// <summary>Forgets a saved backend (and its key). Payload <see cref="BackendIdCommand"/>; answers <see cref="BackendListing"/>.</summary>
+    public const string BackendsRemove = "backends.remove";
+
+    /// <summary>
+    /// Turns one backend on or off, or (without an id) the "Use apps I already have" switch. Payload
+    /// <see cref="BackendEnableCommand"/>; answers <see cref="BackendListing"/>.
+    /// </summary>
+    public const string BackendsSetEnabled = "backends.set_enabled";
+
+    /// <summary>Asks one backend (or every enabled one, without an id) for its models now. Payload <see cref="BackendIdCommand"/> (optional); answers <see cref="BackendListing"/>.</summary>
+    public const string BackendsRefresh = "backends.refresh";
+
+    /// <summary>Saves or clears a backend's API key (DPAPI). Payload <see cref="BackendKeyCommand"/>; answers <see cref="BackendListing"/>, which never carries the key.</summary>
+    public const string BackendsSetKey = "backends.set_key";
+
+    /// <summary>Hides a model from apps or ticks capabilities its app does not report. Payload <see cref="BackendModelFlagsCommand"/>; answers <see cref="BackendListing"/>.</summary>
+    public const string BackendsSetModelFlags = "backends.set_model_flags";
+
     // Host -> UI answers.
     public const string Ok = "ok";
     public const string Error = "error";
@@ -288,6 +335,9 @@ public sealed class ClientSummary
 
     /// <summary>"high", "normal" or "low" (<see cref="AppPriorities"/>).</summary>
     public string Priority { get; init; } = AppPriorities.Normal;
+
+    /// <summary>The user let this app use models from other local apps ("Works with"). Off by default; a missing value reads as false.</summary>
+    public bool UseExternalModels { get; init; }
 }
 
 /// <summary>Values of the per-app priority.</summary>
@@ -306,6 +356,9 @@ public sealed class AppControlCommand
     public string AppId { get; set; } = "";
     public bool? Paused { get; set; }
     public string? Priority { get; set; }
+
+    /// <summary>Allows (true) or stops (false) this app's use of models from other local apps. Null keeps the current value.</summary>
+    public bool? UseExternalModels { get; set; }
 }
 
 public sealed class ClientList
@@ -316,6 +369,261 @@ public sealed class ClientList
 public sealed class ClientRevoke
 {
     public string TokenId { get; set; } = "";
+}
+
+/// <summary>Payload of tools.set_enabled.</summary>
+public sealed class ToolAccessCommand
+{
+    public bool Enabled { get; set; }
+}
+
+/// <summary>Payload of tools.create: the limits the user saw and approved.</summary>
+public sealed class ToolTokenCreate
+{
+    /// <summary>The user's label for the tool, 1-64 characters, shown in the list.</summary>
+    public string Name { get; set; } = "";
+
+    /// <summary>At least one of <see cref="ToolScopes"/>.</summary>
+    public List<string> Scopes { get; set; } = new();
+
+    /// <summary>1-600.</summary>
+    public int RequestsPerMinute { get; set; } = 30;
+
+    /// <summary>1-8.</summary>
+    public int MaxConcurrent { get; set; } = 1;
+
+    /// <summary>1-365 days; null means the token does not expire.</summary>
+    public int? ExpiresInDays { get; set; } = 30;
+}
+
+/// <summary>One tool token as listed: its limits and use, never the token text.</summary>
+public sealed class ToolTokenSummary
+{
+    public string TokenId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<string> Scopes { get; set; } = new();
+    public int RequestsPerMinute { get; init; }
+    public int MaxConcurrent { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+    public DateTimeOffset? ExpiresAt { get; init; }
+    public DateTimeOffset? LastUsedAt { get; init; }
+    public bool Revoked { get; init; }
+    public bool Expired { get; init; }
+}
+
+/// <summary>Answer of tools.get, tools.set_enabled and tools.revoke.</summary>
+public sealed class ToolTokenListing
+{
+    /// <summary>The tool access switch. Off by default.</summary>
+    public bool Enabled { get; init; }
+    public List<ToolTokenSummary> Tokens { get; set; } = new();
+}
+
+/// <summary>Answer of tools.create. <see cref="Token"/> is shown to the user once and never again.</summary>
+public sealed class ToolTokenCreated
+{
+    public string Token { get; set; } = "";
+    public ToolTokenSummary Summary { get; set; } = new();
+
+    /// <summary>Never prints the token.</summary>
+    public override string ToString() => $"ToolTokenCreated {{ TokenId = {Summary.TokenId}, Token = [redacted] }}";
+}
+
+// ---- "Works with" (external backends) ----------------------------------------
+
+/// <summary>Values of <see cref="BackendSummary.Status"/> and <see cref="BackendProbeResult.Status"/>.</summary>
+public static class BackendStatuses
+{
+    /// <summary>Not checked yet in this session.</summary>
+    public const string Unknown = "unknown";
+
+    public const string Running = "running";
+
+    /// <summary>Nothing answers on the address (the app is closed, or its server is not started).</summary>
+    public const string NotRunning = "not_running";
+
+    /// <summary>The app answered 401 or 403: it needs an API key, or the saved key is wrong.</summary>
+    public const string NeedsKey = "needs_key";
+
+    /// <summary>Something answers, but not in the expected shape (wrong app on that port, an error page, a redirect).</summary>
+    public const string Error = "error";
+
+    /// <summary>The user turned this backend off.</summary>
+    public const string Disabled = "disabled";
+}
+
+/// <summary>Values of <see cref="BackendProfileSummary.Auth"/>.</summary>
+public static class BackendAuthKinds
+{
+    public const string None = "none";
+
+    /// <summary>An optional API key, sent as <c>Authorization: Bearer</c>.</summary>
+    public const string Bearer = "bearer";
+}
+
+/// <summary>Answer of backends.get and of every backends.* change.</summary>
+public sealed class BackendListing
+{
+    /// <summary>The "Use apps I already have" switch. Off by default; while off no external model is listed or used.</summary>
+    public bool Enabled { get; init; }
+
+    public List<BackendSummary> Backends { get; set; } = new();
+
+    /// <summary>The apps the host knows how to recognise, plus the generic "OpenAI-compatible server".</summary>
+    public List<BackendProfileSummary> Profiles { get; set; } = new();
+}
+
+/// <summary>One saved backend. Never carries the API key: only whether one is saved.</summary>
+public sealed class BackendSummary
+{
+    /// <summary>Stable id, the prefix of its model ids (for example <c>ollama</c>).</summary>
+    public string Id { get; set; } = "";
+
+    /// <summary>Display name, already cleaned of control characters.</summary>
+    public string Name { get; set; } = "";
+    public string ProfileId { get; set; } = "";
+
+    /// <summary><c>http://127.0.0.1:&lt;port&gt;</c> (loopback only).</summary>
+    public string Address { get; set; } = "";
+    public bool Enabled { get; set; }
+    public bool HasKey { get; set; }
+
+    /// <summary>A <see cref="BackendStatuses"/> value from the last check.</summary>
+    public string Status { get; set; } = BackendStatuses.Unknown;
+    public DateTimeOffset? CheckedAt { get; set; }
+
+    /// <summary>The app's version when it reports one (cleaned, at most 40 characters).</summary>
+    public string? Version { get; init; }
+    public List<BackendModelSummary> Models { get; set; } = new();
+}
+
+/// <summary>One model of a backend as the Settings page lists it.</summary>
+public sealed class BackendModelSummary
+{
+    /// <summary>The id apps send: <c>&lt;backend&gt;/&lt;raw id&gt;</c>.</summary>
+    public string Id { get; set; } = "";
+
+    /// <summary>The app's own id, for display (control characters replaced, at most 120 characters).</summary>
+    public string DisplayId { get; set; } = "";
+
+    /// <summary>The exact id in the app, to send back in backends.set_model_flags.</summary>
+    public string RawId { get; set; } = "";
+    public string Kind { get; set; } = ModelKinds.Chat;
+    public bool Hidden { get; set; }
+
+    /// <summary>True or false when the app reports whether the model is loaded; null when it does not.</summary>
+    public bool? Loaded { get; init; }
+    public int? ContextTokens { get; init; }
+
+    /// <summary>What apps are told, after the user's own ticks: <see cref="FeatureSupport"/> values.</summary>
+    public ExternalModelFeatures Features { get; set; } = new();
+
+    /// <summary>What the app itself reported, before the user's ticks.</summary>
+    public ExternalModelFeatures Reported { get; set; } = new();
+
+    /// <summary>The user's own ticks.</summary>
+    public BackendModelFlags Manual { get; set; } = new();
+}
+
+/// <summary>Capabilities the user ticked by hand for a model whose app does not report them.</summary>
+public sealed class BackendModelFlags
+{
+    public bool Tools { get; set; }
+    public bool JsonSchema { get; set; }
+    public bool Vision { get; set; }
+    public bool Reasoning { get; set; }
+    public bool Embeddings { get; set; }
+}
+
+/// <summary>A known app (or the generic server) as offered in the add dialog.</summary>
+public sealed class BackendProfileSummary
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+
+    /// <summary>The ports a probe tries on 127.0.0.1; empty for the generic profile (manual add only).</summary>
+    public List<int> Ports { get; set; } = new();
+
+    /// <summary>A <see cref="BackendAuthKinds"/> value.</summary>
+    public string Auth { get; set; } = BackendAuthKinds.None;
+    public bool Embeddings { get; init; }
+    public string? Notes { get; init; }
+}
+
+/// <summary>Answer of backends.probe.</summary>
+public sealed class BackendProbeListing
+{
+    public List<BackendProbeResult> Results { get; set; } = new();
+}
+
+/// <summary>What answered on one known port. Found only when the answer matched the app's fingerprint.</summary>
+public sealed class BackendProbeResult
+{
+    public string ProfileId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Address { get; set; } = "";
+    public bool Found { get; init; }
+
+    /// <summary>A <see cref="BackendStatuses"/> value: running, needs_key, not_running or error.</summary>
+    public string Status { get; set; } = BackendStatuses.NotRunning;
+    public string? Version { get; init; }
+    public int? ModelCount { get; init; }
+
+    /// <summary>A saved backend already uses this address.</summary>
+    public bool AlreadyAdded { get; init; }
+}
+
+/// <summary>Payload of backends.add. Address defaults to the profile's first port on 127.0.0.1.</summary>
+public sealed class BackendAddCommand
+{
+    public string ProfileId { get; set; } = "";
+    public string? Name { get; set; }
+    public string? Address { get; set; }
+
+    /// <summary>Optional API key. Stored with DPAPI and never sent back.</summary>
+    public string? Key { get; set; }
+
+    /// <summary>Never prints the key.</summary>
+    public override string ToString() =>
+        $"BackendAddCommand {{ ProfileId = {ProfileId}, Address = {Address}, Key = {(string.IsNullOrEmpty(Key) ? "none" : "[redacted]")} }}";
+}
+
+/// <summary>Payload of backends.remove and backends.refresh.</summary>
+public sealed class BackendIdCommand
+{
+    public string? Id { get; set; }
+}
+
+/// <summary>Payload of backends.set_enabled: one backend, or the main switch when <see cref="Id"/> is null.</summary>
+public sealed class BackendEnableCommand
+{
+    public string? Id { get; set; }
+    public bool Enabled { get; set; }
+}
+
+/// <summary>Payload of backends.set_key. A null or empty key removes the saved one.</summary>
+public sealed class BackendKeyCommand
+{
+    public string Id { get; set; } = "";
+    public string? Key { get; set; }
+
+    /// <summary>Never prints the key.</summary>
+    public override string ToString() => $"BackendKeyCommand {{ Id = {Id}, Key = [redacted] }}";
+}
+
+/// <summary>Payload of backends.set_model_flags. A null field keeps its value.</summary>
+public sealed class BackendModelFlagsCommand
+{
+    public string Id { get; set; } = "";
+
+    /// <summary>The model's raw id in that app (<see cref="BackendModelSummary.RawId"/>).</summary>
+    public string Model { get; set; } = "";
+    public bool? Hidden { get; set; }
+    public bool? Tools { get; set; }
+    public bool? JsonSchema { get; set; }
+    public bool? Vision { get; set; }
+    public bool? Reasoning { get; set; }
+    public bool? Embeddings { get; set; }
 }
 
 public sealed class CatalogueModelSummary

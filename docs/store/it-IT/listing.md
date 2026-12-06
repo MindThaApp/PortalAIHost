@@ -74,9 +74,9 @@ I modelli vengono scaricati dalle pagine dei loro editori su Hugging Face. Ogni 
 
 Nessun nome di prodotti di terzi nelle parole chiave (politica Store 10.1.3).
 
-## Novità di questa versione (1.0.9)
+## Novità di questa versione (1.0.10)
 
-Le app su questo PC possono ora cercare in una libreria di foto in base a ciò che mostrano le immagini, usando parole in molte lingue, e tutto resta su questo PC. Le app possono anche sapere se a rispondere alle loro chat è questo PC o un PC associato. La ricerca di foto richiede un PC Intel o AMD; non è ancora disponibile sui PC Arm.
+Altri strumenti su questo PC possono essere autorizzati a usare Portal AI Host tramite un token che si crea e si approva in Impostazioni > Accesso degli strumenti. È disattivato per impostazione predefinita, ogni token ha dei limiti e si può revocare subito. Le impostazioni sono ora un breve elenco di argomenti invece di un'unica pagina lunga. Le app ora possono chiedere che una richiesta non venga mai inviata all'altro PC.
 
 Le funzionalità vocali, di creazione immagini e gli strumenti video richiedono un PC Intel o AMD. Non sono ancora disponibili sui PC Arm.
 

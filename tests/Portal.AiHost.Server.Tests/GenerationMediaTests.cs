@@ -421,6 +421,9 @@ public sealed class GenerationMediaTests : IAsyncLifetime
         var added = Assert.Single(after.Keys.Except(before.Keys));
         Assert.Equal("joined 3", after[added]);
         Assert.All(before, kv => Assert.Equal(kv.Value, after[kv.Key]));
+        // The work folder is cleaned just after the job reports success, so give it a moment under load.
+        for (var i = 0; i < 50 && Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories).Length > 0; i++)
+            await Task.Delay(100);
         Assert.Empty(Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories));
 
         using var download = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, result.GetProperty("url").GetString()!, token));
