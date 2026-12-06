@@ -14,6 +14,11 @@ public enum FakeOpenAiFlavor
     Generic,
     Ollama,
     LmStudio,
+    LlamaCpp,
+    KoboldCpp,
+    Gpt4All,
+    TextGenWebUi,
+    LocalAi,
 }
 
 /// <summary>One request the fake received.</summary>
@@ -239,6 +244,28 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
             case ("GET", "/api/v0/models") when Flavor == FakeOpenAiFlavor.LmStudio:
                 await WriteAsync(stream, 200, "application/json", LmStudioModels());
                 return;
+            case ("GET", "/props") when Flavor == FakeOpenAiFlavor.LlamaCpp:
+                await WriteAsync(stream, 200, "application/json",
+                    """{"default_generation_settings":{"n_ctx":4096},"total_slots":1,"model_path":"models/m.gguf","chat_template":"","build_info":"b7000-abc1234"}""");
+                return;
+            case ("GET", "/props") when Flavor == FakeOpenAiFlavor.KoboldCpp:
+                // KoboldCpp's look-alike /props: no build_info.
+                await WriteAsync(stream, 200, "application/json",
+                    """{"chat_template":"","id":0,"total_slots":1,"model_path":"m","n_ctx":4096,"default_generation_settings":{"n_ctx":4096}}""");
+                return;
+            case ("GET", "/api/extra/version") when Flavor == FakeOpenAiFlavor.KoboldCpp:
+                await WriteAsync(stream, 200, "application/json", """{"result": "KoboldCpp", "version": "1.99", "protected": false}""");
+                return;
+            case ("GET", "/v1/internal/model/info") when Flavor == FakeOpenAiFlavor.TextGenWebUi:
+                await WriteAsync(stream, 200, "application/json", """{"model_name":"m","lora_names":[]}""");
+                return;
+            case ("GET", "/.well-known/localai.json") when Flavor == FakeOpenAiFlavor.LocalAi:
+                await WriteAsync(stream, 200, "application/json",
+                    """{"version":"v5.2.0","endpoints":{"models":"/v1/models","chat_completions":"/v1/chat/completions"}}""");
+                return;
+            case ("GET", "/version") when Flavor == FakeOpenAiFlavor.LocalAi:
+                await WriteAsync(stream, 200, "application/json", """{"version":"v5.2.0"}""");
+                return;
             case ("GET", "/v1/models"):
                 await WriteAsync(stream, 200, "application/json", ModelList());
                 return;
@@ -254,12 +281,20 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
         }
     }
 
+    private string OwnedBy => Flavor switch
+    {
+        FakeOpenAiFlavor.Gpt4All => "humanity",
+        FakeOpenAiFlavor.LlamaCpp => "llamacpp",
+        FakeOpenAiFlavor.KoboldCpp => "koboldcpp",
+        _ => "library",
+    };
+
     private string ModelList()
     {
         var data = new JsonArray();
         foreach (var id in Models)
         {
-            data.Add(new JsonObject { ["id"] = id, ["object"] = "model", ["owned_by"] = "library" });
+            data.Add(new JsonObject { ["id"] = id, ["object"] = "model", ["owned_by"] = OwnedBy });
         }
 
         return new JsonObject { ["object"] = "list", ["data"] = data }.ToJsonString();
