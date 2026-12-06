@@ -46,7 +46,14 @@ at once if its own lane is free. The reverse is also true (a join does not delay
   what limits them, not a shared GPU slot. This is intentional for chat plus embeddings; it is the open point below.
 - Ease-off and memory budget rules apply to every kind, since they sit in the load path and not in the lanes.
 
-## Open point for the owner
+## Decided: GPU upscale keeps its own gate
+
+Option A was chosen (Orchestrator, 2026-12-06): `hardware-backends-and-upscaling.md` section 5.4 now says what the code does. A
+GPU-planned upscale takes `_upscaleGpuGate`, not the `generation` slot, so it can run beside an image or video job when the
+memory plan allows. Options B (a `generation` lease for GPU upscale, about a day) and C (one host-wide GPU slot, not
+recommended) stay on record below.
+
+### Options considered
 
 `hardware-backends-and-upscaling.md` section 5.4 says a GPU-planned upscale "takes the `generation` slot (shared with
 image and video jobs)". The code does not do that: `_upscaleGpuGate` is separate, so a GPU upscale and an image or video

@@ -264,7 +264,9 @@ Endpoints listed: `uploads`, `image.upscales`, `video.upscales`, `media.encoders
 without the driver string.
 
 ### 5.4 Scheduling and memory
-- One GPU job at a time: an upscale planned on the GPU takes the `generation` slot (shared with image and video jobs).
+- One GPU upscale at a time: an upscale planned on the GPU takes its own gate (`_upscaleGpuGate`), separate from the
+  `generation` slot. A GPU upscale and an image or video generation job can therefore run together when the memory plan
+  allows both (see docs/design/scheduling.md).
 - A CPU-planned upscale runs in the processor lane with joins (one at a time, thread cap from Settings,
   below-normal priority), so it never blocks the GPU queue.
 - Memory plan: weights plus tile activations (helper reports its peak after the benchmark tile); the plan is
