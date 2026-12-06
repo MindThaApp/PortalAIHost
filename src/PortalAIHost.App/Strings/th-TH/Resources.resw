@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>แอปบนพีซีเครื่องนี้ค้นหาในคลังรูปภาพได้แล้ว โดยดูจากสิ่งที่ปรากฏในรูป และใช้คำหลายภาษา ทุกอย่างอยู่บนพีซีเครื่องนี้ ใช้ได้บนพีซี Intel และ AMD ไม่รองรับพีซี Arm</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>รู้ชัดขึ้นว่าแชตของคุณทำงานที่ไหน</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>แอปบอกได้แล้วว่าพีซีเครื่องนี้หรือพีซีที่จับคู่ไว้เป็นผู้ตอบแชต</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>เครื่องมืออื่นบนพีซีเครื่องนี้สามารถได้รับอนุญาตให้ใช้ Portal AI Host ผ่านโทเค็นที่คุณสร้างและอนุมัติใน การตั้งค่า &gt; การเข้าถึงของเครื่องมือ ฟีเจอร์นี้ปิดอยู่ตามค่าเริ่มต้น โทเค็นแต่ละอันมีขีดจำกัด และคุณเพิกถอนได้ทันที</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>หาการตั้งค่าได้ง่ายขึ้น</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>การตั้งค่าตอนนี้เป็นรายการหัวข้อสั้น ๆ แทนที่จะเป็นหน้ายาวหน้าเดียว: AI ของพีซีเครื่องนี้, ความเร็วและหน่วยความจำ, โมเดลและพื้นที่จัดเก็บ, อุปกรณ์อื่น, รูปลักษณ์และการใช้งาน, ความเป็นส่วนตัว, การเข้าถึงของเครื่องมือ คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของสวิตช์สองตัวได้รับการแก้ไขแล้วด้วย</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>เก็บคำขอไว้บนพีซีเครื่องนี้</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>แอปสามารถขอให้คำขอหนึ่งไม่ถูกส่งไปยังพีซีเครื่องอื่นของคุณได้แล้ว</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>แสดงให้ดู</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>แสดงให้ดู: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>เข้าใจแล้ว</value></data>
@@ -947,7 +953,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สร้างรหัสเพื่อจับคู่อุปกรณ์ใหม่</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างรหัสเพื่อจับคู่อุปกรณ์ใหม่</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อช่วยแก้ไขปัญหา</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์แทนที่การจับคู่ที่มีอยู่</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์ยกเลิกการโหลดโมเดลที่แอปของคุณเองกำลังใช้อยู่</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ปริมาณแอนิเมชันที่ใช้</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>กลับไปใช้โฟลเดอร์โมเดลเริ่มต้น</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กลับไปใช้โฟลเดอร์โมเดลเริ่มต้น</value></data>
@@ -964,7 +970,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ระยะห่างระหว่างรายการ</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ขนาดของข้อความ</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ระยะเวลาที่โฮสต์รอโดยไม่มีคำขอก่อนจะคืนหน่วยความจำของโมเดล</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มหน่วยความจำว่างขณะแอปอื่นทำงานหนัก</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลดลำดับความสำคัญและการใช้ตัวประมวลผลของ AI ขณะที่แอป Portal กำลังทำงานแบบสด</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบอุปกรณ์นี้ ต้องจับคู่ใหม่จึงจะเชื่อมต่อได้</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบอุปกรณ์นี้ ต้องจับคู่ใหม่จึงจะเชื่อมต่อได้</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>หยุดการย้ายโมเดล</value></data>
@@ -1257,4 +1263,99 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>หยุดชุดงานในคิวชั่วคราวขณะเล่นเกมหรือมีภาระงาน GPU สูง</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI ของพีซีเครื่องนี้</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เริ่มพร้อม Windows ปล่อยหน่วยความจำเมื่อว่าง การแจ้งเตือน และการใช้พีซีที่บ้าน</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เริ่มพร้อม Windows ปล่อยหน่วยความจำเมื่อว่าง การแจ้งเตือน และการใช้พีซีที่บ้าน</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>ความเร็วและหน่วยความจำ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค่าที่ตั้งไว้ล่วงหน้าด้านประสิทธิภาพ ขีดจำกัดหน่วยความจำและตัวประมวลผล เมื่อใดควรลดภาระ การ์ดจอ และเอนจิน</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค่าที่ตั้งไว้ล่วงหน้าด้านประสิทธิภาพ ขีดจำกัดหน่วยความจำและตัวประมวลผล เมื่อใดควรลดภาระ การ์ดจอ และเอนจิน</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>โมเดลและพื้นที่จัดเก็บ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>โฟลเดอร์โมเดล โมเดลที่แต่ละแอปใช้ และเอาต์พุตวิดีโอ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>โฟลเดอร์โมเดล โมเดลที่แต่ละแอปใช้ และเอาต์พุตวิดีโอ</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>อุปกรณ์อื่น</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้อุปกรณ์อื่นใช้พีซีเครื่องนี้ จับคู่อุปกรณ์ และการเข้าถึงเมื่ออยู่นอกบ้าน</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ให้อุปกรณ์อื่นใช้พีซีเครื่องนี้ จับคู่อุปกรณ์ และการเข้าถึงเมื่ออยู่นอกบ้าน</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>รูปลักษณ์และการใช้งาน</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ภาษา ธีม วัสดุ มุม ความหนาแน่น ขนาดข้อความ และการเคลื่อนไหว</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ภาษา ธีม วัสดุ มุม ความหนาแน่น ขนาดข้อความ และการเคลื่อนไหว</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>ความเป็นส่วนตัว</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>รายงานการขัดข้องและสิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>รายงานการขัดข้องและสิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหรือปิดการเข้าถึงของเครื่องมือ โทเค็นที่สร้างไว้จะยังอยู่ขณะปิด</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>ปิดไว้ตามค่าเริ่มต้น โทเค็นเครื่องมือทำให้สคริปต์ โปรแกรมแก้ไข หรือโปรแกรมบรรทัดคำสั่งบนพีซีเครื่องนี้ใช้ AI ที่นี่ได้โดยไม่ต้องผ่านแอป โทเค็นใช้ได้เฉพาะบนพีซีเครื่องนี้ ไม่ใช่จากอุปกรณ์อื่น โทเค็นแต่ละอันมีขีดจำกัด คือทำอะไรได้บ้าง กี่คำขอต่อนาที กี่คำขอพร้อมกัน และหมดอายุเมื่อใด คุณเพิกถอนโทเค็นได้ทุกเมื่อ ข้อความโทเค็นจะแสดงเพียงครั้งเดียวตอนที่คุณสร้าง</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือปิดอยู่ ไม่มีเครื่องมือใดใช้โทเค็นได้ และสร้างโทเค็นใหม่ไม่ได้ โทเค็นที่สร้างไว้จะยังอยู่และใช้ได้อีกเมื่อคุณเปิด</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>ยังไม่มีโทเค็นเครื่องมือ เลือกสร้างโทเค็นเพื่อสร้างสำหรับสคริปต์หรือโปรแกรมแก้ไข</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>แชต</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>ถามคำถามและรับคำตอบเป็นข้อความ</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>เอ็มเบดดิง</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>แปลงข้อความเป็นตัวเลขเพื่อค้นหาตามความหมาย</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>รูปภาพ</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>สร้างและแก้ไขรูปภาพ</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>วิดีโอ</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>สร้างวิดีโอสั้น</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>เสียงพูด</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>แปลงข้อความเป็นเสียงพูดและเสียงพูดเป็นข้อความ</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>ตั้งชื่อโทเค็นไม่เกิน 64 ตัวอักษร</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>เลือกสิ่งที่โทเค็นทำได้อย่างน้อยหนึ่งอย่าง</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>จำนวนคำขอต่อนาทีต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>จำนวนคำขอพร้อมกันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>จำนวนวันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>กรอกช่องด้านบนเพื่อดูว่าโทเค็นนี้อนุญาตอะไรบ้าง</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” ใช้ได้: {1} ส่งคำขอได้สูงสุด {2} ครั้งต่อนาที และทำงานพร้อมกันได้ {3} คำขอ {4} ใช้ได้เฉพาะบนพีซีเครื่องนี้ และคุณเพิกถอนได้ทุกเมื่อ</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>หมดอายุวันที่ {0}</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>หมดอายุเมื่อวันที่ {0}</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>ใช้งานอยู่</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>เพิกถอนแล้ว</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>หมดอายุแล้ว</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>หยุดชั่วคราว: การเข้าถึงของเครื่องมือปิดอยู่</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>ใช้ล่าสุด {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>ยังไม่เคยใช้</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>ใช้ได้: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>สูงสุด {0} คำขอต่อนาที พร้อมกัน {1} คำขอ</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>เพิกถอน {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>สร้างโทเค็น “{0}” แล้ว</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>เพิกถอน “{0}” หรือไม่</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>เครื่องมือที่ใช้ “{0}” จะหยุดทำงานทันที ย้อนกลับไม่ได้ แต่คุณสร้างโทเค็นใหม่ได้ โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>เพิกถอน “{0}” แล้ว</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>ชื่อ</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>ตัวอย่าง: สคริปต์บิลด์</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>สิ่งที่โทเค็นทำได้</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>คำขอต่อนาที</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>หมดอายุใน (วัน)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>โทเค็นใช้ได้จนกว่าคุณจะเพิกถอน โทเค็นที่ไม่มีวันหมดอายุเสี่ยงกว่าหากรั่วไหล</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>สิ่งที่โทเค็นนี้อนุญาต</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>โทเค็นใหม่ของคุณ</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>โทเค็นสำหรับ “{0}” วางลงในเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>นี่เป็นครั้งเดียวที่คุณจะเห็นโทเค็นนี้ คัดลอกตอนนี้ ถ้าทำหาย ให้เพิกถอนแล้วสร้างใหม่</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดแล้ว</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเอง</value></data>
 </root>

@@ -85,9 +85,9 @@ kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
 
 Anahtar kelimelerde başka ürünlerin adları kullanılmaz (Store ilkesi 10.1.3).
 
-## Bu sürümdeki yenilikler (1.0.9)
+## Bu sürümdeki yenilikler (1.0.10)
 
-Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir; her şey bu bilgisayarda kalır. Uygulamalar ayrıca sohbetlerini bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir. Fotoğraf araması Intel veya AMD bilgisayar gerektirir; Arm bilgisayarlarda henüz kullanılamaz.
+Bu bilgisayardaki diğer araçların Portal AI Host'u kullanmasına, Ayarlar > Araç erişimi bölümünde oluşturup onayladığınız bir belirteçle izin verilebilir. Varsayılan olarak kapalıdır, her belirtecin sınırları vardır ve istediğiniz an iptal edebilirsiniz. Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi. Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.
 
 Sesler, görsel oluşturma ve video araçları Intel veya AMD bir bilgisayar gerektirir. Bu araçlar henüz Arm bilgisayarlarda kullanılamamaktadır.
 

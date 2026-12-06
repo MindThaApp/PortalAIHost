@@ -87,9 +87,9 @@ offers models whose licences allow commercial use (Apache 2.0 or MIT).
 
 No other products' names in keywords (Store policy 10.1.3; "llama" and "OpenAI" were rejected in certification).
 
-## What's new in this version (1.0.9)
+## What's new in this version (1.0.10)
 
-Apps on this PC can now search a photo library by what the pictures show, using words in many languages, and it all stays on this PC. Apps can also tell whether this PC or a paired PC is answering their chats. Photo search needs an Intel or AMD PC; it is not available on Arm PCs yet.
+Other tools on this PC can be allowed to use the Host through a token you create and approve in Settings > Tool access. It is off by default, each token has limits, and you can revoke it at once. Settings is now a short list of topics instead of one long page. Apps can now ask that a request is never sent to your other PC.
 
 Voices, image creation and video tools need an Intel or AMD PC. They are not available on Arm PCs yet.
 

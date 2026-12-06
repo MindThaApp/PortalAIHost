@@ -394,6 +394,12 @@
   <data name="Vm_Wn17Body" xml:space="preserve"><value>この PC 上のアプリが、写真ライブラリを、写っているものから探せるようになりました。さまざまな言語の言葉で検索でき、すべてこの PC の中で行われます。Intel および AMD の PC で利用でき、Arm PC では利用できません。</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>チャットの実行場所がより分かりやすく</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>アプリが、チャットに答えているのがこの PC かペアリングした PC かを判別できるようになりました。</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>この PC 上の他のツールが Portal AI Host を使えるようにするには、設定 &gt; ツールのアクセス で自分で作成して承認するトークンを使います。初期状態ではオフで、トークンごとに制限があり、すぐに取り消せます。</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>設定が見つけやすくなりました</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>設定は、長い 1 ページではなく短いトピックの一覧になりました: この PC の AI、速度とメモリ、モデルとストレージ、その他のデバイス、外観と操作感、プライバシー、ツールのアクセス。2 つのスイッチのスクリーン リーダー向け説明も修正しました。</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>リクエストをこの PC に留める</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>アプリは、リクエストを別の PC に送らないよう求められるようになりました。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>
@@ -933,7 +939,7 @@
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>問題の修正に役立てるため、クラッシュ レポートを送信します</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが既存のペアリングを置き換えることを許可します</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが、自分のアプリで使用中のモデルをアンロードすることを許可します</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アニメーションの使用量です</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既定のモデル フォルダーに戻します</value></data>
@@ -950,7 +956,7 @@
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>項目間の余白の大きさです</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>文字の大きさです</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>リクエストがない状態が続いたあと、ホストがモデルのメモリを解放するまでの時間です</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のアプリが高負荷で動作している間、メモリを解放します</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal アプリがリアルタイム処理で忙しい間、AI の優先度とプロセッサ使用量を下げます</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このデバイスを削除します。接続するには、再ペアリングが必要です。</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルの移動を停止</value></data>
@@ -1243,4 +1249,99 @@
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>ゲームまたは高負荷の GPU 処理の実行中はキュー内のバッチ ジョブを一時停止する</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>この PC の AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度とメモリ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>モデルとストレージ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>その他のデバイス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外観と操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このPC上のスクリプトなどのツールにAIの利用を許可します</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このPC上のスクリプトなどのツールにAIの利用を許可します</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>このPCでツールを許可する</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このPCでツールを許可する</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ツールのアクセスをオンまたはオフにします。オフの間も作成済みのトークンは保持されます。</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>初期設定ではオフです。ツールトークンを使うと、このPC上のスクリプト、エディター、コマンドラインプログラムが、アプリを経由せずにここのAIを利用できます。トークンはこのPCでのみ使え、他のデバイスからは使えません。各トークンには、実行できること、1分あたりのリクエスト数、同時リクエスト数、有効期限という制限があります。トークンはいつでも取り消せます。トークンの文字列は、作成時に一度だけ表示されます。</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>ツールのアクセスはオフです。どのツールもトークンを使えず、新しいトークンも作成できません。作成済みのトークンは保持され、オンにすると再び使えます。</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>ツールトークン</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ツール用のトークンを作成します。先に名前と制限を確認できます。</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ツール用のトークンを作成します。先に名前と制限を確認できます。</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>ツールトークンはまだありません。「トークンを作成」を選ぶと、スクリプトやエディター用に作成できます。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このトークンを取り消します。ツールはすぐに使えなくなります。トークンは一覧にグレーで残ります。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このトークンを取り消します。ツールはすぐに使えなくなります。トークンは一覧にグレーで残ります。</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>取り消す</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>質問して文章で回答を受け取ります</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>埋め込み</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>文章を数値に変換し、意味で検索できるようにします</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>画像</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>画像を作成・編集します</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>動画</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>短い動画を作成します</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>音声</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>文章を音声に、音声を文章に変換します</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>トークンに64文字以内の名前を付けてください。</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>トークンに許可することを1つ以上選んでください。</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>1分あたりのリクエスト数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>同時リクエスト数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>日数は{0}～{1}の整数にしてください。</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>上の項目を入力すると、このトークンで許可される内容が表示されます。</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>「{0}」が使えるもの：{1}。1分あたり最大{2}件のリクエストを送信でき、同時に{3}件まで実行できます。{4}このPCでのみ動作し、いつでも取り消せます。</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>有効期限：{0}。</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>有効期限はありません。</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0}に期限切れになりました。</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>有効</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>取り消し済み</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>期限切れ</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>一時停止中：ツールのアクセスがオフです</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>最終使用：{0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>未使用</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>使えるもの：{0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>1分あたり最大{0}件、同時に{1}件まで</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0}を取り消す</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>トークン「{0}」を作成しました。</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>「{0}」を取り消しますか？</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>「{0}」を使っているツールはすぐに使えなくなります。この操作は元に戻せませんが、新しいトークンを作成できます。トークンは一覧にグレーで残ります。</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>取り消す</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>「{0}」を取り消しました。</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>名前</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>例：ビルドスクリプト</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>トークンに許可すること</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>1分あたりのリクエスト数</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>同時リクエスト数</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>有効期間（日）</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>期限なし</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>取り消すまでトークンは使えます。期限のないトークンは、漏えいした場合のリスクが高くなります。</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>このトークンで許可される内容</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>ツールトークンを作成</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>トークンを作成</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>新しいトークン</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>「{0}」用のトークンです。ツールに貼り付けてください。</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>このトークンを表示できるのは今回だけです。今すぐコピーしてください。紛失した場合は、取り消して新しく作成してください。</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>ツールトークン</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完了</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>クリップボードにコピーしました。</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>コピーできませんでした。テキストを選択して自分でコピーしてください。</value></data>
 </root>

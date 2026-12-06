@@ -377,6 +377,24 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             new AppModelCommand { AppId = appId, ModelId = modelId }, AiHostJsonContext.Default.AppModelCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.AppModelList);
 
+    public Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.ToolsGet, AiHostJsonContext.Default.ToolTokenListing, ct);
+
+    public async Task<ToolTokenListing> SetToolAccessAsync(bool enabled, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ToolsSetEnabled, JsonSerializer.SerializeToElement(
+            new ToolAccessCommand { Enabled = enabled }, AiHostJsonContext.Default.ToolAccessCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ToolTokenListing);
+
+    public async Task<ToolTokenCreated> CreateToolTokenAsync(ToolTokenCreate request, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ToolsCreate, JsonSerializer.SerializeToElement(
+            request, AiHostJsonContext.Default.ToolTokenCreate), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ToolTokenCreated);
+
+    public async Task<ToolTokenListing> RevokeToolTokenAsync(string tokenId, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ToolsRevoke, JsonSerializer.SerializeToElement(
+            new ClientRevoke { TokenId = tokenId }, AiHostJsonContext.Default.ClientRevoke), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ToolTokenListing);
+
     private async Task SendAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
         await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false);
 

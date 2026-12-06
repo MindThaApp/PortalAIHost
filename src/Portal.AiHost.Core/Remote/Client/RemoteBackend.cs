@@ -581,6 +581,15 @@ public sealed class RemoteBackend(RemoteHostLink link, RemoteBackendOptions? opt
             }
         }
 
+        // Optional behaviours are this host's, not the PC's: the app talks to this host.
+        var features = new JsonArray();
+        foreach (var feature in AiHostRuntime.HostFeatureList)
+        {
+            features.Add((JsonNode?)JsonValue.Create(feature));
+        }
+
+        node["host_features"] = features;
+
         context.ResponseHeaders[HeaderNames.CapabilitiesRevision] = revision.ToString(CultureInfo.InvariantCulture);
         await context.StartRawAsync(200, "application/json; charset=utf-8", context.ResponseHeaders).ConfigureAwait(false);
         await context.WriteRawAsync(Encoding.UTF8.GetBytes(node.ToJsonString())).ConfigureAwait(false);

@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Приложения на этом ПК теперь могут искать по библиотеке фото по тому, что изображено на снимках, с помощью слов на многих языках. Всё остаётся на этом ПК. Доступно на ПК с Intel и AMD, не на ПК с Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Яснее, где работают ваши чаты</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Приложения теперь могут узнать, отвечает на чат этот ПК или связанный ПК.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Доступ для инструментов</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Другим инструментам на этом ПК можно разрешить пользоваться Portal AI Host с помощью токена, который вы создаёте и подтверждаете в разделе Параметры &gt; Доступ для инструментов. По умолчанию это выключено, у каждого токена есть ограничения, и его можно сразу отозвать.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Параметры стало проще найти</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Параметры теперь представляют собой короткий список разделов вместо одной длинной страницы: ИИ на этом ПК, Скорость и память, Модели и хранилище, Другие устройства, Вид и поведение, Конфиденциальность, Доступ для инструментов. Также исправлены описания двух переключателей для программ чтения с экрана.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Оставить запрос на этом ПК</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Приложения теперь могут потребовать, чтобы запрос никогда не отправлялся на ваш другой ПК.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Показать: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Понятно</value></data>
@@ -947,7 +953,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Создать код для связывания нового устройства</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Создать код для связывания нового устройства</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Отправлять отчёты о сбоях, чтобы помочь исправлять проблемы</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить устройству заменить существующую связь</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить устройству выгрузить модель, которую используют ваши приложения</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Насколько широко используется анимация</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Вернуться к папке моделей по умолчанию</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вернуться к папке моделей по умолчанию</value></data>
@@ -964,7 +970,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Сколько места между элементами</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Насколько крупный текст</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Сколько хост ждёт без запросов, прежде чем освободить память модели</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Освобождать память, пока другое приложение работает интенсивно</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Снижать приоритет и нагрузку ИИ на процессор, пока приложение Portal занято работой в реальном времени</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удалить это устройство. Для подключения его нужно связать заново.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить это устройство. Для подключения его нужно связать заново.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Остановить перемещение моделей</value></data>
@@ -1257,4 +1263,99 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Приостанавливать пакетные задачи из очереди во время игры или высокой нагрузки на GPU</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>ИИ на этом ПК</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Запуск с Windows, освобождение памяти в простое, уведомления и использование домашнего ПК</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Запуск с Windows, освобождение памяти в простое, уведомления и использование домашнего ПК</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Скорость и память</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Профиль производительности, лимиты памяти и процессора, когда снижать нагрузку, видеокарты и движки</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Профиль производительности, лимиты памяти и процессора, когда снижать нагрузку, видеокарты и движки</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Модели и хранилище</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Папка моделей, модель для каждого приложения и вывод видео</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Папка моделей, модель для каждого приложения и вывод видео</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Другие устройства</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить другим устройствам использовать этот ПК, подключить устройство и доступ вне дома</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Разрешить другим устройствам использовать этот ПК, подключить устройство и доступ вне дома</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Вид и поведение</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Язык, тема, материал, углы, плотность, размер текста и анимация</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Язык, тема, материал, углы, плотность, размер текста и анимация</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Конфиденциальность</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Отчёты о сбоях и что отправляется</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Отчёты о сбоях и что отправляется</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Назад к параметрам</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Назад к параметрам</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Параметры</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Доступ для инструментов</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить скриптам и другим инструментам на этом ПК использовать ИИ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Разрешить скриптам и другим инструментам на этом ПК использовать ИИ</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Доступ для инструментов</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Разрешить инструменты на этом ПК</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Разрешить инструменты на этом ПК</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Включить или выключить доступ для инструментов. Созданные токены сохраняются, пока доступ выключен.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>По умолчанию выключено. Токен инструмента позволяет скрипту, редактору или программе командной строки на этом ПК использовать ИИ здесь, не обращаясь через приложение. Токены работают только на этом ПК и никогда с других устройств. У каждого токена есть ограничения: что он может делать, сколько запросов в минуту, сколько одновременно и когда он истекает. Вы можете отозвать токен в любой момент. Текст токена показывается только один раз, при создании.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Доступ для инструментов выключен. Ни один инструмент не может использовать токен, а новые токены создать нельзя. Созданные токены сохраняются и снова заработают после включения.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Токены инструментов</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Создать токен</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Создать токен для инструмента. Сначала вы проверите его имя и ограничения.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Создать токен для инструмента. Сначала вы проверите его имя и ограничения.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Создать токен</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Токенов инструментов пока нет. Выберите «Создать токен», чтобы создать его для скрипта или редактора.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Отозвать этот токен. Инструмент сразу перестанет работать. Токен останется в списке серым.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Отозвать этот токен. Инструмент сразу перестанет работать. Токен останется в списке серым.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Отозвать</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Задавать вопросы и получать письменные ответы</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Эмбеддинги</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Превращать текст в числа для поиска по смыслу</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Изображения</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Создавать и изменять изображения</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Видео</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Создавать короткие видео</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Речь</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Превращать текст в речь и речь в текст</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Дайте токену имя, не длиннее 64 символов.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Отметьте хотя бы одно действие, которое разрешено токену.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Запросов в минуту должно быть целым числом от {0} до {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Одновременных запросов должно быть целым числом от {0} до {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Число дней должно быть целым числом от {0} до {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Заполните поля выше, чтобы увидеть, что разрешит этот токен.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>«{0}» может использовать: {1}. Может отправлять до {2} запросов в минуту и выполнять {3} одновременно. {4} Работает только на этом ПК, и вы можете отозвать его в любой момент.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Истекает {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Не истекает.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Истёк {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Активен</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Отозван</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Истёк</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Приостановлен: доступ для инструментов выключен</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Последнее использование: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Не использовался</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Может использовать: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>До {0} запросов в минуту, {1} одновременно</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Отозвать {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Токен «{0}» создан.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Отозвать «{0}»?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Инструмент, использующий «{0}», сразу перестанет работать. Это нельзя отменить, но вы можете создать новый токен. Токен останется в списке серым.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Отозвать</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>«{0}» отозван.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Имя</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Например: скрипт сборки</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Что разрешено токену</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Запросов в минуту</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Одновременных запросов</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Истекает через (дней)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Не истекает</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Токен работает, пока вы его не отзовёте. Токен без срока действия опаснее, если он утечёт.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Что разрешает этот токен</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Создать токен инструмента</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Создать токен</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Ваш новый токен</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Токен для «{0}». Вставьте его в инструмент.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Вы видите этот токен единственный раз. Скопируйте его сейчас. Если потеряете, отзовите его и создайте новый.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Токен инструмента</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Скопировано в буфер обмена.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Не удалось скопировать. Выделите текст и скопируйте его сами.</value></data>
 </root>

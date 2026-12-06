@@ -160,6 +160,9 @@ public sealed class UpscaleJobTests : IAsyncLifetime
 
         using var download = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, done.GetProperty("result").GetProperty("url").GetString()!, token));
         Assert.Equal(HttpStatusCode.OK, download.StatusCode);
+        // The work folder is cleaned just after the job reports success, so give it a moment under load.
+        for (var i = 0; i < 50 && Directory.Exists(_output.WorkRoot) && Directory.GetDirectories(_output.WorkRoot).Length > 0; i++)
+            await Task.Delay(100);
         Assert.Empty(Directory.Exists(_output.WorkRoot) ? Directory.GetDirectories(_output.WorkRoot) : []);
 
         var (_, list) = await SendAsync(HttpMethod.Get, Routes.ImageUpscales, token);

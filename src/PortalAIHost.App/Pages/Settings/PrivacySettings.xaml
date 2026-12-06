@@ -1,0 +1,21 @@
+<UserControl
+    x:Class="PortalAIHost.App.Pages.Settings.PrivacySettings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:PortalAIHost.App.ViewModels"
+    xmlns:ctl="using:PortalAIHost.App.Controls">
+    <StackPanel Spacing="16">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBlock x:Uid="SettingsPrivacyHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <HyperlinkButton x:Uid="SettingsResetPrivacy" Command="{x:Bind ViewModel.ResetPrivacyCommand}" Grid.Column="1" VerticalAlignment="Center" />
+            </Grid>
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel Spacing="8">
+                    <ToggleSwitch x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
+                    <TextBlock x:Uid="SettingsCrashReportsHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <HyperlinkButton x:Name="CrashWhatsSent" x:Uid="CrashWhatsSent" Padding="0,4" />
+                </StackPanel>
+            </Border>
+    </StackPanel>
+</UserControl>

@@ -205,6 +205,10 @@ Voor ontwikkelaars: de host biedt een OpenAI-compatibele lokale API op `http://1
 
 **Waar het wordt opgeslagen:** toegestane apps en hun tokens staan in de gegevensmap van de host, beveiligd voor jouw Windows-gebruiker. Toegang van een app intrekken verwijdert zijn token.
 
+### Toegang voor tools
+
+Met toegang voor tools kan een script, een editor of een opdrachtregelprogramma op deze pc de AI hier gebruiken zonder via een app te gaan. Het staat standaard uit. Open **Instellingen > Toegang voor tools**, zet het aan en kies **Token maken**. Controleer de naam en de limieten (wat het token mag doen en, als u wilt, wanneer het stopt met werken) en maak het aan. Het token wordt maar één keer getoond, dus kopieer het naar de tool. Tokens werken alleen op deze pc, nooit vanaf andere apparaten. Met **Intrekken** stopt de tool meteen; het token blijft grijs in de lijst staan.
+
 ---
 
 ## 6. Probeer het

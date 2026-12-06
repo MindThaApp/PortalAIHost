@@ -63,6 +63,21 @@ public static class ErrorCodes
 
     /// <summary>The upload has a supported type but its picture could not be decoded (damaged or truncated file).</summary>
     public const string DecodeFailed = "decode_failed";
+
+    /// <summary>X-Portal-Local-Only was sent and the request could only be served by the paired PC (client mode).</summary>
+    public const string RemoteRouteRefused = "remote_route_refused";
+
+    /// <summary>A tool token whose expiry date has passed.</summary>
+    public const string TokenExpired = "token_expired";
+
+    /// <summary>The user switched tool access off in the host; tool tokens are kept but refused.</summary>
+    public const string ToolAccessOff = "tool_access_off";
+
+    /// <summary>The tool token does not grant the endpoint that was called.</summary>
+    public const string ToolScopeDenied = "tool_scope_denied";
+
+    /// <summary>The tool token's requests-per-minute or concurrency limit is used up; details.reason says which.</summary>
+    public const string ToolLimitReached = "tool_limit_reached";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -132,6 +147,11 @@ public static class ErrorCatalog
         [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.DecodeFailed] = new(400, ErrorTypes.InvalidRequest, false),
+        [ErrorCodes.RemoteRouteRefused] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.TokenExpired] = new(401, ErrorTypes.Authentication, false),
+        [ErrorCodes.ToolAccessOff] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.ToolScopeDenied] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.ToolLimitReached] = new(429, ErrorTypes.RateLimit, true),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

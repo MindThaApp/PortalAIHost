@@ -29,7 +29,14 @@ public sealed record ClientPrincipal(string AppId, string DeviceId, Transport Tr
         string.IsNullOrEmpty(deviceId) || string.Equals(deviceId, LocalDevice, StringComparison.Ordinal)
             ? appId
             : $"{appId}@{deviceId}";
+
+    /// <summary>Set when the caller authenticated with a tool token: the limits the user approved. Null for apps.</summary>
+    public ToolGrant? Tool { get; init; }
 }
+
+/// <summary>The limits of a tool token (docs/design/tool-tokens.md), fixed when the user created it.</summary>
+public sealed record ToolGrant(
+    string Name, IReadOnlyList<string> Scopes, int RequestsPerMinute, int MaxConcurrent, DateTimeOffset? ExpiresAt);
 
 /// <summary>
 /// Identity of the calling process, shown to the user in the approval prompt. Verified means Windows reported a

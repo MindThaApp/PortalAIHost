@@ -74,9 +74,9 @@ Les modèles sont téléchargés depuis les pages de leurs éditeurs sur Hugging
 
 Aucun nom de produit tiers dans les mots-clés (politique du Store 10.1.3).
 
-## Nouveautés de cette version (1.0.9)
+## Nouveautés de cette version (1.0.10)
 
-Les applications de ce PC peuvent désormais chercher dans une photothèque selon ce que montrent les images, avec des mots dans de nombreuses langues, et tout reste sur ce PC. Elles peuvent aussi savoir si c'est ce PC ou un PC associé qui répond à leurs chats. La recherche de photos nécessite un PC Intel ou AMD ; elle n'est pas encore disponible sur les PC Arm.
+D'autres outils de ce PC peuvent être autorisés à utiliser Portal AI Host grâce à un jeton que vous créez et approuvez dans Paramètres > Accès des outils. C'est désactivé par défaut, chaque jeton a des limites et vous pouvez le révoquer aussitôt. Les paramètres sont maintenant une courte liste de thèmes au lieu d'une longue page. Les applications peuvent maintenant demander qu'une requête ne soit jamais envoyée à votre autre PC.
 
 Les outils vocaux, de création d'images et de vidéo nécessitent un PC Intel ou AMD. Ils ne sont pas encore disponibles sur les PC Arm.
 

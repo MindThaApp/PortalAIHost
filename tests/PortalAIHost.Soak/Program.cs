@@ -350,7 +350,7 @@ internal static class Soak
     private static async Task SeedAsync(string data, string id, string kind, string? sourceGguf)
     {
         // Put the model into the host's own store through the store API, never by touching the source file.
-        var store = ModelStore.OpenOrCreate(Path.Combine(data, "models"));
+        using var store = ModelStore.OpenOrCreate(Path.Combine(data, "models"));
         await store.EnsureModelAsync(id, id, kind, "llama-server", CancellationToken.None);
         var part = await store.BeginFileAsync(id, id + ".gguf", CancellationToken.None);
         await using (var fs = await store.OpenPartForWriteAsync(id, part, 81920, CancellationToken.None))

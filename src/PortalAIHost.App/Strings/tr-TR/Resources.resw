@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir. Her şey bu bilgisayarda kalır. Intel ve AMD bilgisayarlarda kullanılabilir, Arm bilgisayarlarda kullanılamaz.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Sohbetlerinizin nerede çalıştığı daha net</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Uygulamalar artık bir sohbeti bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Bu bilgisayardaki diğer araçların Portal AI Host'u kullanmasına, Ayarlar &gt; Araç erişimi bölümünde oluşturup onayladığınız bir belirteçle izin verilebilir. Varsayılan olarak kapalıdır, her belirtecin sınırları vardır ve istediğiniz an iptal edebilirsiniz.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Ayarları bulmak daha kolay</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi: Bu bilgisayarın yapay zekası, Hız ve bellek, Modeller ve depolama, Diğer cihazlar, Görünüm ve his, Gizlilik, Araç erişimi. İki anahtarın ekran okuyucu açıklamaları da düzeltildi.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Bir isteği bu bilgisayarda tut</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>
@@ -947,7 +953,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sorunları düzeltmeye yardımcı olmak için çökme raporları gönderin</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın mevcut bir eşleştirmenin yerine geçmesine izin verin</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın kendi uygulamalarınızın kullandığı modeli boşaltmasına izin verin</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ne kadar animasyon kullanılacağı</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Varsayılan modeller klasörüne geri dönün</value></data>
@@ -964,7 +970,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öğeler arasında ne kadar boşluk olduğu</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Metnin ne kadar büyük olduğu</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ana bilgisayar, model belleğini boşaltmadan önce istek gelmeden ne kadar bekler</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Başka bir uygulama yoğun çalışırken bellek boşaltın</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir Portal uygulaması canlı bir işle meşgulken yapay zekanın önceliğini ve işlemci kullanımını düşürün</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu cihazı kaldırın. Bağlanmak için yeniden eşleşmesi gerekir.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelleri taşımayı durdur</value></data>
@@ -1257,4 +1263,99 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Oyun veya yoğun GPU iş yükü çalışırken kuyruktaki toplu işleri duraklat</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>Bu bilgisayarın yapay zekası</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows ile başlat, boştayken belleği boşalt, bildirimler ve ev bilgisayarı kullanımı</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Hız ve bellek</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Performans ön ayarı, bellek ve işlemci sınırları, ne zaman yavaşlanacağı, ekran kartları ve motorlar</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modeller ve depolama</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model klasörü, her uygulamanın kullandığı model ve video çıkışı</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Diğer cihazlar</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diğer cihazların bu bilgisayarı kullanmasına izin ver, cihaz eşleştir ve evden uzakta erişim</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Görünüm ve his</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dil, tema, malzeme, köşeler, yoğunluk, metin boyutu ve hareket</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Çökme raporları ve nelerin gönderildiği</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ayarlar'a dön</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayardaki betiklerin ve diğer araçların yapay zekayı kullanmasına izin ver</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayardaki betiklerin ve diğer araçların yapay zekayı kullanmasına izin ver</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Bu bilgisayarda araçlara izin ver</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu bilgisayarda araçlara izin ver</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Araç erişimini açın veya kapatın. Kapalıyken oluşturduğunuz belirteçler korunur.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Araç belirteci, bu bilgisayardaki bir betiğin, düzenleyicinin veya komut satırı programının bir uygulama üzerinden geçmeden buradaki yapay zekayı kullanmasını sağlar. Belirteçler yalnızca bu bilgisayarda çalışır, başka cihazlardan asla. Her belirtecin sınırları vardır: ne yapabileceği, dakikada kaç istek, aynı anda kaç istek ve ne zaman sona ereceği. Bir belirteci istediğiniz zaman iptal edebilirsiniz. Belirteç metni yalnızca oluşturulurken bir kez gösterilir.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Araç erişimi kapalı. Hiçbir araç belirteç kullanamaz ve yeni belirteç oluşturulamaz. Oluşturduğunuz belirteçler korunur ve açtığınızda yeniden çalışır.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Araç belirteçleri</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir araç için belirteç oluşturun. Önce adını ve sınırlarını kontrol edersiniz.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir araç için belirteç oluşturun. Önce adını ve sınırlarını kontrol edersiniz.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Henüz araç belirteci yok. Bir betik veya düzenleyici için oluşturmak üzere Belirteç oluştur'u seçin.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu belirteci iptal et. Araç hemen çalışmayı durdurur. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu belirteci iptal et. Araç hemen çalışmayı durdurur. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>İptal et</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Soru sormak ve yazılı yanıt almak</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Gömmeler</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Anlama göre arama için metni sayılara dönüştürmek</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Görseller</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Görsel oluşturmak ve değiştirmek</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Kısa videolar oluşturmak</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Konuşma</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Metni konuşmaya, konuşmayı metne dönüştürmek</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Belirtece en fazla 64 karakterlik bir ad verin.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Belirtecin yapabileceği en az bir şeyi işaretleyin.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Dakikadaki istek sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Eşzamanlı istek sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Gün sayısı {0} ile {1} arasında bir tam sayı olmalıdır.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Bu belirtecin nelere izin vereceğini görmek için yukarıdaki alanları doldurun.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” şunları kullanabilir: {1}. Dakikada en fazla {2} istek gönderebilir ve aynı anda {3} istek çalıştırabilir. {4} Yalnızca bu bilgisayarda çalışır ve istediğiniz zaman iptal edebilirsiniz.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Bitiş tarihi: {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Süresiz.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0} tarihinde sona erdi.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Süresi doldu</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Duraklatıldı: araç erişimi kapalı</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Son kullanım: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Hiç kullanılmadı</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Kullanabilir: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Dakikada en fazla {0} istek, aynı anda {1}</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} öğesini iptal et</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>“{0}” belirteci oluşturuldu.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}” iptal edilsin mi?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>“{0}” kullanan araç hemen çalışmayı durdurur. Bu geri alınamaz ama yeni bir belirteç oluşturabilirsiniz. Belirteç listede soluk olarak kalır.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>İptal et</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” iptal edildi.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Ad</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Örneğin: Derleme betiği</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Belirtecin yapabilecekleri</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Dakikadaki istek</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Eşzamanlı istek</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Sona erme süresi (gün)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Süresiz</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Belirteç siz iptal edene kadar çalışır. Süresiz bir belirteç sızarsa daha risklidir.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Bu belirtecin izin verdikleri</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Araç belirteci oluştur</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Yeni belirteciniz</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>“{0}” için belirteç. Araca yapıştırın.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Bu belirteci görebileceğiniz tek an bu. Şimdi kopyalayın. Kaybederseniz iptal edip yenisini oluşturun.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Araç belirteci</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Bitti</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Panoya kopyalandı.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopyalanamadı. Metni seçip kendiniz kopyalayın.</value></data>
 </root>

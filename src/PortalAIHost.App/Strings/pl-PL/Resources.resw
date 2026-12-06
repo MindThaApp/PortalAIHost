@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Aplikacje na tym komputerze mogą teraz przeszukiwać bibliotekę zdjęć według tego, co widać na obrazach, za pomocą słów w wielu językach. Wszystko zostaje na tym komputerze. Dostępne na komputerach z procesorami Intel i AMD, nie na komputerach Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Jaśniej, gdzie działają Twoje czaty</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikacje mogą teraz sprawdzić, czy na czat odpowiada ten komputer, czy sparowany.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Dostęp narzędzi</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Inne narzędzia na tym komputerze mogą dostać zgodę na korzystanie z Portal AI Host przez token, który tworzysz i zatwierdzasz w Ustawienia &gt; Dostęp narzędzi. Domyślnie jest wyłączone, każdy token ma limity i możesz go od razu unieważnić.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Ustawienia łatwiej znaleźć</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Ustawienia to teraz krótka lista tematów zamiast jednej długiej strony: AI na tym komputerze, Szybkość i pamięć, Modele i miejsce, Inne urządzenia, Wygląd i działanie, Prywatność, Dostęp narzędzi. Poprawiono też opisy dla czytników ekranu dwóch przełączników.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Zostaw żądanie na tym komputerze</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikacje mogą teraz prosić, aby żądanie nigdy nie było wysyłane na drugi komputer.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Pokaż mi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Pokaż: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Rozumiem</value></data>
@@ -947,7 +953,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Utwórz kod, aby sparować nowe urządzenie</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Utwórz kod, aby sparować nowe urządzenie</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wysyłaj raporty o awariach, aby pomóc naprawiać problemy</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zezwól urządzeniu na zastąpienie istniejącego parowania</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zezwól urządzeniu na zwolnienie modelu używanego przez Twoje własne aplikacje</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jak dużo animacji jest używane</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wróć do domyślnego folderu modeli</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wróć do domyślnego folderu modeli</value></data>
@@ -964,7 +970,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ile miejsca jest między elementami</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jak duży jest tekst</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jak długo host czeka bez żądań, zanim zwolni pamięć modelu</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zwalniaj pamięć, gdy inna aplikacja intensywnie pracuje</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Obniżaj priorytet i użycie procesora przez AI, gdy aplikacja Portal jest zajęta pracą na żywo</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Usuń to urządzenie. Aby się połączyć, musi zostać sparowane ponownie.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usuń to urządzenie. Aby się połączyć, musi zostać sparowane ponownie.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zatrzymaj przenoszenie modeli</value></data>
@@ -1257,4 +1263,99 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Wstrzymaj zakolejkowane zadania wsadowe podczas gry lub dużego obciążenia GPU</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI na tym komputerze</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Uruchamiaj z systemem Windows, zwalniaj pamięć w bezczynności, powiadomienia i używanie komputera domowego</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uruchamiaj z systemem Windows, zwalniaj pamięć w bezczynności, powiadomienia i używanie komputera domowego</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Szybkość i pamięć</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ustawienie wydajności, limity pamięci i procesora, kiedy zwalniać tempo, karty graficzne i silniki</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ustawienie wydajności, limity pamięci i procesora, kiedy zwalniać tempo, karty graficzne i silniki</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modele i miejsce</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Folder modeli, model używany przez każdą aplikację i wyjście wideo</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Folder modeli, model używany przez każdą aplikację i wyjście wideo</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Inne urządzenia</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pozwól innym urządzeniom używać tego komputera, sparuj urządzenie i dostęp spoza domu</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pozwól innym urządzeniom używać tego komputera, sparuj urządzenie i dostęp spoza domu</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Wygląd i działanie</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Język, motyw, materiał, narożniki, gęstość, rozmiar tekstu i ruch</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Język, motyw, materiał, narożniki, gęstość, rozmiar tekstu i ruch</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Prywatność</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Raporty o awariach i co jest wysyłane</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Raporty o awariach i co jest wysyłane</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wróć do ustawień</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wróć do ustawień</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Dostęp narzędzi</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pozwól skryptom i innym narzędziom na tym komputerze korzystać ze sztucznej inteligencji</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pozwól skryptom i innym narzędziom na tym komputerze korzystać ze sztucznej inteligencji</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Dostęp narzędzi</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Zezwalaj na narzędzia na tym komputerze</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zezwalaj na narzędzia na tym komputerze</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Włącz lub wyłącz dostęp narzędzi. Utworzone tokeny są zachowane, gdy dostęp jest wyłączony.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Domyślnie wyłączone. Token narzędzia pozwala skryptowi, edytorowi lub programowi wiersza poleceń na tym komputerze korzystać tutaj ze sztucznej inteligencji bez pośrednictwa aplikacji. Tokeny działają tylko na tym komputerze, nigdy z innych urządzeń. Każdy token ma ograniczenia: co może robić, ile żądań na minutę, ile naraz i kiedy wygasa. Token można unieważnić w dowolnej chwili. Tekst tokenu jest wyświetlany tylko raz, podczas tworzenia.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Dostęp narzędzi jest wyłączony. Żadne narzędzie nie może użyć tokenu i nie można tworzyć nowych tokenów. Utworzone tokeny są zachowane i znów zadziałają po włączeniu.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Tokeny narzędzi</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Utwórz token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Utwórz token dla narzędzia. Najpierw sprawdzasz jego nazwę i ograniczenia.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Utwórz token dla narzędzia. Najpierw sprawdzasz jego nazwę i ograniczenia.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Utwórz token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Nie ma jeszcze tokenów narzędzi. Wybierz „Utwórz token”, aby utworzyć go dla skryptu lub edytora.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Unieważnij ten token. Narzędzie natychmiast przestaje działać. Token pozostaje na liście, wyszarzony.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Unieważnij ten token. Narzędzie natychmiast przestaje działać. Token pozostaje na liście, wyszarzony.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Unieważnij</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Czat</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Zadawać pytania i otrzymywać odpowiedzi tekstowe</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Osadzenia</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Zamieniać tekst na liczby do wyszukiwania według znaczenia</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Obrazy</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Tworzyć i zmieniać obrazy</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Wideo</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Tworzyć krótkie filmy</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Mowa</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Zamieniać tekst na mowę i mowę na tekst</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Nadaj tokenowi nazwę, maksymalnie 64 znaki.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Zaznacz co najmniej jedną rzecz, którą token może robić.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Liczba żądań na minutę musi być liczbą całkowitą od {0} do {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Liczba jednoczesnych żądań musi być liczbą całkowitą od {0} do {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Liczba dni musi być liczbą całkowitą od {0} do {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Wypełnij pola powyżej, aby zobaczyć, na co pozwoli ten token.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>„{0}” może używać: {1}. Może wysyłać do {2} żądań na minutę i wykonywać {3} naraz. {4} Działa tylko na tym komputerze i można go unieważnić w dowolnej chwili.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Wygasa {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Nigdy nie wygasa.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Wygasł {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktywny</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Unieważniony</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Wygasł</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Wstrzymany: dostęp narzędzi jest wyłączony</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Ostatnio użyty: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Nigdy nie użyty</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Może używać: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Do {0} żądań na minutę, {1} naraz</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Unieważnij {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Utworzono token „{0}”.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Unieważnić „{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Narzędzie używające „{0}” natychmiast przestanie działać. Tego nie można cofnąć, ale można utworzyć nowy token. Token pozostanie na liście, wyszarzony.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Unieważnij</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>Unieważniono „{0}”.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Na przykład: skrypt kompilacji</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Co może robić token</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Żądań na minutę</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Jednoczesne żądania</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Wygasa po (dniach)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Nigdy nie wygasa</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Token działa, dopóki go nie unieważnisz. Token bez daty wygaśnięcia jest bardziej ryzykowny w razie wycieku.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Na co pozwala ten token</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Utwórz token narzędzia</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Utwórz token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Twój nowy token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token dla „{0}”. Wklej go w narzędziu.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>To jedyny raz, kiedy możesz zobaczyć ten token. Skopiuj go teraz. Jeśli go zgubisz, unieważnij go i utwórz nowy.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Token narzędzia</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopiuj</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Skopiowano do schowka.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Nie udało się skopiować. Zaznacz tekst i skopiuj go samodzielnie.</value></data>
 </root>

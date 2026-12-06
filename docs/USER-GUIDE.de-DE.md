@@ -205,6 +205,10 @@ Für Entwickler: Der Host bietet eine OpenAI-kompatible lokale API unter `http:/
 
 **Wo es gespeichert wird:** Erlaubte Apps und ihre Tokens werden im Datenordner des Hosts gespeichert, geschützt für deinen Windows-Benutzer. Wenn du den Zugriff einer App entfernst, wird ihr Token entfernt.
 
+### Tool-Zugriff
+
+Mit dem Tool-Zugriff kann ein Skript, ein Editor oder ein Befehlszeilenprogramm auf diesem PC die KI hier nutzen, ohne den Weg über eine App. Er ist standardmäßig aus. Öffnen Sie **Einstellungen > Tool-Zugriff**, schalten Sie ihn ein und wählen Sie **Token erstellen**. Prüfen Sie Namen und Grenzen (was das Token darf und, wenn Sie möchten, wann es nicht mehr funktioniert) und erstellen Sie es dann. Das Token wird nur einmal angezeigt, kopieren Sie es also in das Tool. Token funktionieren nur auf diesem PC, nie von anderen Geräten. Mit **Widerrufen** stoppen Sie das Tool sofort; das Token bleibt ausgegraut in der Liste.
+
 ---
 
 ## 6. Ausprobieren

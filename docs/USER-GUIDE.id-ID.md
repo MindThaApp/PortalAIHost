@@ -255,6 +255,10 @@ streaming, embedding, daftar model). Lihat `api-v1.md`.
 **Tempat penyimpanannya:** aplikasi yang diizinkan dan tokennya disimpan di folder data host, dilindungi untuk pengguna Windows Anda.
 Menghapus akses aplikasi juga menghapus tokennya.
 
+### Akses alat
+
+Akses alat memungkinkan skrip, editor, atau program baris perintah di PC ini memakai AI di sini tanpa lewat aplikasi. Fitur ini mati secara default. Buka **Pengaturan > Akses alat**, nyalakan, lalu pilih **Buat token**. Periksa nama dan batasnya (apa yang boleh dilakukan token dan, jika mau, kapan token berhenti berlaku), lalu buat. Token hanya ditampilkan sekali, jadi salin ke alat tersebut. Token hanya berfungsi di PC ini, tidak pernah dari perangkat lain. **Cabut** langsung menghentikan alat itu; token tetap ada di daftar dalam warna abu-abu.
+
 ---
 
 ## 6. Coba

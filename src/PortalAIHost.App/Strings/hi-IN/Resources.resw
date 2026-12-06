@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>इस PC के ऐप अब फ़ोटो लाइब्रेरी में खोज सकते हैं कि तस्वीरों में क्या दिखता है, कई भाषाओं के शब्दों से। सब कुछ इसी PC पर रहता है। Intel और AMD PC पर उपलब्ध, Arm PC पर नहीं।</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>साफ़ पता चले कि आपकी चैट कहाँ चलती है</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>ऐप अब जान सकते हैं कि चैट का जवाब यह PC दे रहा है या जोड़ा गया PC।</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>टूल एक्सेस</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>इस पीसी के दूसरे टूल को Portal AI Host इस्तेमाल करने की अनुमति एक टोकन से दी जा सकती है, जिसे आप सेटिंग &gt; टूल एक्सेस में बनाते और मंज़ूर करते हैं। यह डिफ़ॉल्ट रूप से बंद है, हर टोकन की सीमाएँ हैं, और आप उसे तुरंत रद्द कर सकते हैं।</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>सेटिंग ढूँढना आसान</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>सेटिंग अब एक लंबे पेज की जगह विषयों की छोटी सूची है: इस पीसी का AI, गति और मेमोरी, मॉडल और स्टोरेज, अन्य डिवाइस, रूप और अनुभव, गोपनीयता, टूल एक्सेस। दो स्विच के स्क्रीन रीडर विवरण भी ठीक किए गए हैं।</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>अनुरोध को इसी पीसी पर रखें</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>ऐप अब कह सकते हैं कि कोई अनुरोध आपके दूसरे पीसी को कभी न भेजा जाए।</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>मुझे दिखाएँ</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>मुझे दिखाएँ: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>समझ गया</value></data>
@@ -950,7 +956,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>नया डिवाइस पेयर करने के लिए कोड बनाएँ</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>नया डिवाइस पेयर करने के लिए कोड बनाएँ</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>समस्याएँ ठीक करने में मदद के लिए क्रैश रिपोर्ट भेजें</value></data>
-  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी डिवाइस को मौजूदा पेयरिंग बदलने दें</value></data>
+  <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी डिवाइस को वह मॉडल अनलोड करने दें जिसे आपके अपने ऐप इस्तेमाल कर रहे हैं</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>कितने एनिमेशन उपयोग हों</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिफ़ॉल्ट मॉडल फ़ोल्डर पर वापस जाएँ</value></data>
   <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिफ़ॉल्ट मॉडल फ़ोल्डर पर वापस जाएँ</value></data>
@@ -967,7 +973,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>आइटम के बीच कितनी जगह हो</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>टेक्स्ट कितना बड़ा हो</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>अनुरोध न आने पर होस्ट मॉडल की मेमोरी खाली करने से पहले कितनी देर प्रतीक्षा करे</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जब कोई दूसरा ऐप भारी काम कर रहा हो तब मेमोरी खाली करें</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जब कोई Portal ऐप लाइव काम में व्यस्त हो तब AI की प्राथमिकता और प्रोसेसर उपयोग घटाएँ</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस डिवाइस को हटाएँ। जुड़ने के लिए इसे फिर से पेयर करना होगा।</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस डिवाइस को हटाएँ। जुड़ने के लिए इसे फिर से पेयर करना होगा।</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल ले जाना रोकें</value></data>
@@ -1260,4 +1266,99 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>गेम या भारी GPU कार्य चलने के दौरान कतारबद्ध बैच कार्य रोकें</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>इस पीसी का AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows के साथ शुरू करें, निष्क्रिय होने पर मेमोरी खाली करें, सूचनाएँ और होम पीसी का उपयोग</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows के साथ शुरू करें, निष्क्रिय होने पर मेमोरी खाली करें, सूचनाएँ और होम पीसी का उपयोग</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>गति और मेमोरी</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>परफ़ॉर्मेंस प्रीसेट, मेमोरी और प्रोसेसर की सीमाएँ, कब धीमा करना है, ग्राफ़िक्स कार्ड और इंजन</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>परफ़ॉर्मेंस प्रीसेट, मेमोरी और प्रोसेसर की सीमाएँ, कब धीमा करना है, ग्राफ़िक्स कार्ड और इंजन</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>मॉडल और स्टोरेज</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ोल्डर, हर ऐप जो मॉडल इस्तेमाल करता है और वीडियो आउटपुट</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल फ़ोल्डर, हर ऐप जो मॉडल इस्तेमाल करता है और वीडियो आउटपुट</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>अन्य डिवाइस</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>दूसरे डिवाइस को इस पीसी का उपयोग करने दें, डिवाइस पेयर करें और घर से बाहर पहुँच</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>दूसरे डिवाइस को इस पीसी का उपयोग करने दें, डिवाइस पेयर करें और घर से बाहर पहुँच</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>रूप और अनुभव</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>भाषा, थीम, मटीरियल, कोने, घनत्व, टेक्स्ट का आकार और गति</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>भाषा, थीम, मटीरियल, कोने, घनत्व, टेक्स्ट का आकार और गति</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>गोपनीयता</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>क्रैश रिपोर्ट और क्या भेजा जाता है</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>क्रैश रिपोर्ट और क्या भेजा जाता है</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सेटिंग पर वापस जाएँ</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सेटिंग पर वापस जाएँ</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>सेटिंग</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>टूल एक्सेस</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस PC के स्क्रिप्ट और दूसरे टूल को AI इस्तेमाल करने दें</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस PC के स्क्रिप्ट और दूसरे टूल को AI इस्तेमाल करने दें</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>टूल एक्सेस</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>इस PC पर टूल की अनुमति दें</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>इस PC पर टूल की अनुमति दें</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>टूल एक्सेस चालू या बंद करें। बंद रहने पर भी बनाए गए टोकन सुरक्षित रहते हैं।</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद। टूल टोकन से इस PC की कोई स्क्रिप्ट, एडिटर या कमांड-लाइन प्रोग्राम किसी ऐप के बिना यहाँ का AI इस्तेमाल कर सकता है। टोकन सिर्फ़ इसी PC पर काम करते हैं, दूसरे डिवाइस से कभी नहीं। हर टोकन की सीमाएँ होती हैं: वह क्या कर सकता है, प्रति मिनट कितने अनुरोध, एक साथ कितने, और कब समाप्त होगा। आप किसी भी समय टोकन रद्द कर सकते हैं। टोकन का टेक्स्ट बनाते समय सिर्फ़ एक बार दिखता है।</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>टूल एक्सेस बंद है। कोई टूल टोकन इस्तेमाल नहीं कर सकता और नए टोकन नहीं बन सकते। बनाए गए टोकन सुरक्षित रहते हैं और चालू करने पर फिर काम करेंगे।</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>टूल टोकन</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>टोकन बनाएँ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी टूल के लिए टोकन बनाएँ। पहले आप उसका नाम और सीमाएँ जाँचते हैं।</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>किसी टूल के लिए टोकन बनाएँ। पहले आप उसका नाम और सीमाएँ जाँचते हैं।</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>टोकन बनाएँ</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>अभी कोई टूल टोकन नहीं है। किसी स्क्रिप्ट या एडिटर के लिए बनाने को “टोकन बनाएँ” चुनें।</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस टोकन को रद्द करें। टूल तुरंत काम करना बंद कर देता है। टोकन सूची में धूसर रूप में रहता है।</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस टोकन को रद्द करें। टूल तुरंत काम करना बंद कर देता है। टोकन सूची में धूसर रूप में रहता है।</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>चैट</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>सवाल पूछें और लिखित जवाब पाएँ</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>एम्बेडिंग</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>अर्थ के आधार पर खोज के लिए टेक्स्ट को संख्याओं में बदलें</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>छवियाँ</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>चित्र बनाएँ और बदलें</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>वीडियो</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>छोटे वीडियो बनाएँ</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>बोली</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>टेक्स्ट को बोली में और बोली को टेक्स्ट में बदलें</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>टोकन को 64 अक्षरों तक का नाम दें।</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>टोकन जो कर सकता है उनमें से कम से कम एक चुनें।</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>प्रति मिनट अनुरोध {0} से {1} के बीच पूर्ण संख्या होनी चाहिए।</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>एक साथ अनुरोध {0} से {1} के बीच पूर्ण संख्या होनी चाहिए।</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>दिन {0} से {1} के बीच पूर्ण संख्या होने चाहिए।</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>यह टोकन क्या अनुमति देगा, यह देखने के लिए ऊपर के फ़ील्ड भरें।</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” इनका उपयोग कर सकता है: {1}। यह प्रति मिनट अधिकतम {2} अनुरोध भेज सकता है और एक साथ {3} चला सकता है। {4} यह सिर्फ़ इसी PC पर काम करता है, और आप इसे किसी भी समय रद्द कर सकते हैं।</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>{0} को समाप्त होगा।</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>कभी समाप्त नहीं होगा।</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>{0} को समाप्त हो गया।</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>सक्रिय</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>रद्द किया गया</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>समाप्त</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>रुका हुआ: टूल एक्सेस बंद है</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>अंतिम उपयोग: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>कभी उपयोग नहीं हुआ</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>उपयोग कर सकता है: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>प्रति मिनट अधिकतम {0} अनुरोध, एक साथ {1}</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} रद्द करें</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>टोकन “{0}” बना दिया गया।</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}” रद्द करें?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>“{0}” इस्तेमाल करने वाला टूल तुरंत काम करना बंद कर देगा। यह वापस नहीं हो सकता, पर आप नया टोकन बना सकते हैं। टोकन सूची में धूसर रूप में रहता है।</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” रद्द कर दिया गया।</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>नाम</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>उदाहरण: बिल्ड स्क्रिप्ट</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>टोकन क्या कर सकता है</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>प्रति मिनट अनुरोध</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>एक साथ अनुरोध</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>समाप्ति तक (दिन)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>कभी समाप्त नहीं</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>टोकन तब तक काम करता है जब तक आप उसे रद्द न करें। कभी समाप्त न होने वाला टोकन लीक होने पर ज़्यादा जोखिम भरा है।</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>यह टोकन क्या अनुमति देता है</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>टूल टोकन बनाएँ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>टोकन बनाएँ</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>आपका नया टोकन</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>“{0}” के लिए टोकन। इसे टूल में चिपकाएँ।</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>यह टोकन आप सिर्फ़ इसी बार देख सकते हैं। अभी कॉपी कर लें। खो जाए तो उसे रद्द करके नया बनाएँ।</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>टूल टोकन</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>कॉपी करें</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>हो गया</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>क्लिपबोर्ड पर कॉपी हो गया।</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।</value></data>
 </root>

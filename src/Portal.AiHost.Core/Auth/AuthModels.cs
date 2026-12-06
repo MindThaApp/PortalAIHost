@@ -212,12 +212,40 @@ internal sealed class StoredAppControl
     public int Priority { get; set; } = 1;
 }
 
+/// <summary>
+/// One tool token (docs/design/tool-tokens.md): created by the user in the host, never through HTTP. TokenHash is the
+/// keyed HMAC (base64), like <see cref="StoredClient"/>; the token itself is never stored.
+/// </summary>
+internal sealed class StoredToolToken
+{
+    public string TokenId { get; set; } = "";
+    public string TokenHash { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<string> Scopes { get; set; } = new();
+    public int RequestsPerMinute { get; set; }
+    public int MaxConcurrent { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset? ExpiresAt { get; set; }
+    public DateTimeOffset? LastUsedAt { get; set; }
+    public bool Revoked { get; set; }
+    public DateTimeOffset? RevokedAt { get; set; }
+}
+
 internal sealed class ClientRegistryData
 {
     public List<StoredAppControl> AppControls { get; set; } = new();
     public List<StoredClient> Clients { get; set; } = new();
     public List<StoredDenial> Denials { get; set; } = new();
     public List<StoredBinding> Bindings { get; set; } = new();
+
+    /// <summary>
+    /// Tool tokens, in their own list: an older host ignores it, so after a downgrade these tokens are unknown rather
+    /// than unlimited app tokens.
+    /// </summary>
+    public List<StoredToolToken> ToolTokens { get; set; } = new();
+
+    /// <summary>The "Tool access" switch. Off by default; while off every tool token is refused (tool_access_off).</summary>
+    public bool ToolAccessEnabled { get; set; }
 }
 
 [JsonSourceGenerationOptions(

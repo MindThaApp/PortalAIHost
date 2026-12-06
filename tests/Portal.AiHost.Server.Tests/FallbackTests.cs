@@ -690,4 +690,97 @@ public sealed class FallbackTests : IAsyncLifetime
         Assert.Equal("relay_busy", JsonDocument.Parse(body).RootElement.GetProperty("error").GetProperty("details").GetProperty("reason").GetString());
         Assert.Equal(1, _relayPc.Requests);
     }
+
+    // ---- X-Portal-Local-Only (api-v1 section 4) -------------------------------------------------------------------
+
+    private async Task<(HttpStatusCode Status, string Body)> LocalOnlyAsync(string path = Routes.ChatCompletions, string? value = "1")
+    {
+        using var request = path == Routes.ChatCompletions
+            ? _laptop.Authed(HttpMethod.Post, path, _token, Chat)
+            : _laptop.Authed(HttpMethod.Get, path, _token);
+        if (value is not null)
+        {
+            request.Headers.Add(HeaderNames.LocalOnly, value);
+        }
+
+        using var response = await _laptop.Http.SendAsync(request);
+        return (response.StatusCode, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task Local_only_is_refused_with_409_when_only_the_pc_could_serve_and_nothing_is_sent()
+    {
+        await StartAsync();
+        await GoClientAsync();
+
+        var (status, body) = await LocalOnlyAsync();
+
+        Assert.Equal(HttpStatusCode.Conflict, status);
+        Assert.Equal("remote_route_refused", ErrorCode(body));
+        Assert.Equal(0, _pc.Opened);
+        Assert.Equal(0, _laptop.Chat.LoadCount);
+        // The refusal never names the paired PC or where it is.
+        Assert.DoesNotContain("Desk PC", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("192.168.1.20", body, StringComparison.Ordinal);
+        Assert.DoesNotContain("relay", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("lan", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Local_only_runs_on_this_pc_when_the_laptop_model_is_allowed_even_while_the_pc_is_up()
+    {
+        await StartAsync(fallback: ClientFallbackModes.Local);
+        await GoClientAsync();
+
+        var (status, _) = await LocalOnlyAsync();
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(0, _pc.Opened);
+        Assert.Equal(1, _laptop.Chat.LoadCount);
+        // A per-request exception: where other apps' chats go does not change.
+        Assert.False(_mode!.Snapshot().UsingLaptopModel);
+
+        Assert.Equal(HttpStatusCode.OK, (await AppAsync()).Status);
+        Assert.Equal(1, _pc.Opened);
+    }
+
+    [Fact]
+    public async Task Without_the_header_or_with_another_value_routing_is_unchanged()
+    {
+        await StartAsync();
+        await GoClientAsync();
+
+        Assert.Equal(HttpStatusCode.OK, (await LocalOnlyAsync(value: null)).Status);
+        Assert.Equal(HttpStatusCode.OK, (await LocalOnlyAsync(value: "0")).Status);
+        Assert.Equal(2, _pc.Opened);
+        Assert.Equal(0, _laptop.Chat.LoadCount);
+    }
+
+    [Fact]
+    public async Task Local_only_in_server_mode_is_served_here_as_before()
+    {
+        await StartAsync();
+
+        var (status, _) = await LocalOnlyAsync();
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(0, _pc.Opened);
+    }
+
+    [Fact]
+    public async Task Capabilities_list_local_only_header_in_server_and_client_mode()
+    {
+        await StartAsync();
+        static bool Lists(string body) => JsonDocument.Parse(body).RootElement.GetProperty("host_features").EnumerateArray()
+            .Any(e => e.GetString() == HostFeatureNames.LocalOnlyHeader);
+
+        var (serverStatus, serverBody) = await LocalOnlyAsync(Routes.Capabilities, value: null);
+        Assert.Equal(HttpStatusCode.OK, serverStatus);
+        Assert.True(Lists(serverBody));
+
+        await GoClientAsync();
+        var (clientStatus, clientBody) = await LocalOnlyAsync(Routes.Capabilities, value: null);
+        Assert.Equal(HttpStatusCode.OK, clientStatus);
+        Assert.True(Lists(clientBody));
+    }
 }

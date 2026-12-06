@@ -257,6 +257,10 @@ strumieniowaniem, osadzenia, lista modeli). Zobacz `api-v1.md`.
 **Gdzie to jest przechowywane:** dozwolone aplikacje i ich tokeny znajdują się w folderze danych hosta, chronionym dla Twojego
 użytkownika Windows. Usunięcie dostępu aplikacji usuwa jej token.
 
+### Dostęp narzędzi
+
+Dostęp narzędzi pozwala skryptowi, edytorowi lub programowi wiersza poleceń na tym komputerze korzystać tutaj z AI bez pośrednictwa aplikacji. Domyślnie jest wyłączony. Otwórz **Ustawienia > Dostęp narzędzi**, włącz go i wybierz **Utwórz token**. Sprawdź nazwę i limity (co token może robić i, jeśli chcesz, kiedy przestaje działać), a potem go utwórz. Token jest pokazywany tylko raz, więc skopiuj go do narzędzia. Tokeny działają tylko na tym komputerze, nigdy z innych urządzeń. **Unieważnij** zatrzymuje narzędzie od razu; token zostaje na liście, wyszarzony.
+
 ---
 
 ## 6. Wypróbuj

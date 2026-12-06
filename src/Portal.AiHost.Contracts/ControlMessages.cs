@@ -183,6 +183,23 @@ public static class ControlTypes
     /// <summary>Reads or sets which PC model a local app asks for. Payload <see cref="AppModelCommand"/>; answers <see cref="AppModelList"/>.</summary>
     public const string ClientAppModel = "client.appmodel";
 
+    // Tool tokens (docs/design/tool-tokens.md). There is no HTTP route to mint or revoke them: only these messages.
+
+    /// <summary>Answers <see cref="ToolTokenListing"/>: the tool access switch and every tool token (never the token text).</summary>
+    public const string ToolsGet = "tools.get";
+
+    /// <summary>Turns tool access on or off. Payload <see cref="ToolAccessCommand"/>; answers <see cref="ToolTokenListing"/>.</summary>
+    public const string ToolsSetEnabled = "tools.set_enabled";
+
+    /// <summary>
+    /// The user approved a new tool token with these limits. Payload <see cref="ToolTokenCreate"/>; answers
+    /// <see cref="ToolTokenCreated"/>, the only place the token text ever appears. feature_disabled while tool access is off.
+    /// </summary>
+    public const string ToolsCreate = "tools.create";
+
+    /// <summary>Revokes one tool token at once. Payload <see cref="ClientRevoke"/>; answers <see cref="ToolTokenListing"/>.</summary>
+    public const string ToolsRevoke = "tools.revoke";
+
     // Host -> UI answers.
     public const string Ok = "ok";
     public const string Error = "error";
@@ -316,6 +333,64 @@ public sealed class ClientList
 public sealed class ClientRevoke
 {
     public string TokenId { get; set; } = "";
+}
+
+/// <summary>Payload of tools.set_enabled.</summary>
+public sealed class ToolAccessCommand
+{
+    public bool Enabled { get; set; }
+}
+
+/// <summary>Payload of tools.create: the limits the user saw and approved.</summary>
+public sealed class ToolTokenCreate
+{
+    /// <summary>The user's label for the tool, 1-64 characters, shown in the list.</summary>
+    public string Name { get; set; } = "";
+
+    /// <summary>At least one of <see cref="ToolScopes"/>.</summary>
+    public List<string> Scopes { get; set; } = new();
+
+    /// <summary>1-600.</summary>
+    public int RequestsPerMinute { get; set; } = 30;
+
+    /// <summary>1-8.</summary>
+    public int MaxConcurrent { get; set; } = 1;
+
+    /// <summary>1-365 days; null means the token does not expire.</summary>
+    public int? ExpiresInDays { get; set; } = 30;
+}
+
+/// <summary>One tool token as listed: its limits and use, never the token text.</summary>
+public sealed class ToolTokenSummary
+{
+    public string TokenId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<string> Scopes { get; set; } = new();
+    public int RequestsPerMinute { get; init; }
+    public int MaxConcurrent { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+    public DateTimeOffset? ExpiresAt { get; init; }
+    public DateTimeOffset? LastUsedAt { get; init; }
+    public bool Revoked { get; init; }
+    public bool Expired { get; init; }
+}
+
+/// <summary>Answer of tools.get, tools.set_enabled and tools.revoke.</summary>
+public sealed class ToolTokenListing
+{
+    /// <summary>The tool access switch. Off by default.</summary>
+    public bool Enabled { get; init; }
+    public List<ToolTokenSummary> Tokens { get; set; } = new();
+}
+
+/// <summary>Answer of tools.create. <see cref="Token"/> is shown to the user once and never again.</summary>
+public sealed class ToolTokenCreated
+{
+    public string Token { get; set; } = "";
+    public ToolTokenSummary Summary { get; set; } = new();
+
+    /// <summary>Never prints the token.</summary>
+    public override string ToString() => $"ToolTokenCreated {{ TokenId = {Summary.TokenId}, Token = [redacted] }}";
 }
 
 public sealed class CatalogueModelSummary

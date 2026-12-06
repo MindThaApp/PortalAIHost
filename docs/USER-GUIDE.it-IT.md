@@ -205,6 +205,10 @@ Per gli sviluppatori: l'host offre un'API locale compatibile con OpenAI su `http
 
 **Dove viene archiviato:** le app consentite e i loro token sono conservati nella cartella dati dell'host, protetti per il tuo utente Windows. Rimuovere l'accesso di un'app elimina il suo token.
 
+### Accesso degli strumenti
+
+L'accesso degli strumenti permette a uno script, a un editor o a un programma da riga di comando su questo PC di usare qui l'IA senza passare da un'app. È disattivato per impostazione predefinita. Apri **Impostazioni > Accesso degli strumenti**, attivalo e scegli **Crea token**. Controlla il nome e i limiti (cosa può fare il token e, se vuoi, quando smette di funzionare), poi crealo. Il token viene mostrato una sola volta: copialo nello strumento. I token funzionano solo su questo PC, mai da altri dispositivi. Con **Revoca** lo strumento si ferma subito; il token resta nell'elenco, in grigio.
+
 ---
 
 ## 6. Provalo

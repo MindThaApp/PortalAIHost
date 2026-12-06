@@ -166,6 +166,12 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 _digests.Add(_keyCreated ? [] : digest);
             }
 
+            _toolDigests.Clear();
+            foreach (var tool in data.ToolTokens)
+            {
+                _toolDigests.Add(_keyCreated ? [] : DecodeDigest(tool.TokenHash));
+            }
+
             _store = store;
             _data = data;
             _ready = true;
@@ -478,6 +484,19 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
                 match = equal ? i : match;
             }
 
+            var toolMatch = -1;
+            for (var i = 0; i < _toolDigests.Count; i++)
+            {
+                var stored = _toolDigests[i];
+                var equal = stored.Length == digest.Length && TokenHasher.DigestEquals(stored, digest);
+                toolMatch = equal ? i : toolMatch;
+            }
+
+            if (toolMatch >= 0 && match < 0)
+            {
+                return Task.FromResult(ValidateToolLocked(_data.ToolTokens[toolMatch]));
+            }
+
             if (match < 0)
             {
                 return Task.FromResult(Rejected(null, "unknown", ErrorCodes.TokenInvalid));
@@ -594,6 +613,12 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         if (!validation.IsValid)
         {
             throw new ApiException(validation.ErrorCode ?? ErrorCodes.TokenInvalid, "The token is not valid.");
+        }
+
+        if (validation.Principal!.Tool is not null)
+        {
+            // Tool tokens are only ever made by the user in the host.
+            throw new ApiException(ErrorCodes.InvalidRequest, "Tool tokens cannot be rotated.");
         }
 
         lock (_gate)
@@ -796,7 +821,7 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         while (true)
         {
             var id = TokenFormat.NewId("tk_", 8);
-            if (!_data.Clients.Any(c => c.TokenId == id))
+            if (!_data.Clients.Any(c => c.TokenId == id) && !_data.ToolTokens.Any(t => t.TokenId == id))
             {
                 return id;
             }

@@ -103,6 +103,15 @@ Every endpoint except `/host/ping` and `/host/auth/requests*` needs `Authorizati
 - One pending request per `app_id`, and 10 requests per hour per app (`429 rate_limited`).
 - Requests from a process running as a different Windows user are refused.
 
+**Tool tokens (host 1.0.10, [design/tool-tokens.md](design/tool-tokens.md)):** scripts and other tools that are not
+apps use a token the user makes in the host ("Tool access", off by default). There is no HTTP route that mints or
+revokes one: the user creates it in the host, sees its limits, and copies it once. It is sent like any token
+(`Authorization: Bearer pah_...`), from this PC only. Each token has scopes (`chat`, `embeddings`, `images`, `video`,
+`speech`; read-only status routes are always allowed), a requests-per-minute limit, a concurrency limit and an
+optional expiry. Refusals: `403 tool_scope_denied` (route not granted), `429 tool_limit_reached`
+(`details.reason` `per_minute` or `concurrent`), `401 token_expired`, `403 tool_access_off` (the user switched tool
+access off; the token is kept) and `401 token_revoked`. `DELETE /host/auth/token` refuses tool tokens.
+
 ## 4. Request rules and headers
 
 **Request headers (all optional except auth):**
@@ -115,6 +124,18 @@ Every endpoint except `/host/ping` and `/host/auth/requests*` needs `Authorizati
 | `X-Portal-Load` | `wait`, `fail` | `wait` | If the model is not loaded: wait for it (within the deadline), or fail fast with `503 model_loading` while loading starts. |
 | `X-Portal-Client-Request-Id` | up to 64 chars `[A-Za-z0-9._-]` | — | Echoed back, for your logs. |
 | `X-Portal-Context-Tokens` | 512 up to `context_tokens` | — | Ask for a smaller working context for this request. Clamped, never an error (see below). |
+| `X-Portal-Local-Only` | `1` | — | Never send this request to another PC (host 1.0.10, see below). |
+
+**`X-Portal-Local-Only` (host 1.0.10, `host_features` lists `local_only_header`):**
+- **Server mode** (this PC runs the models): no change; the request is served here.
+- **Client mode** (this host sends model requests to a paired PC): with `1`, the request is never sent to the PC.
+  When the user allows this PC's own model (`client_fallback` is `local`) it is served here, even while the PC is
+  reachable. Otherwise the host answers `409 remote_route_refused` and sends nothing away. The refusal does not name
+  the PC, its address or the route. This applies to every model route (`/host/capabilities`, `/v1/models`,
+  `/host/performance`, `/host/health`, `/host/warmup`, `/host/tokenize`, chat and embeddings; ease-off is always
+  refused because it belongs to the PC).
+- A missing header, or any value other than `1`, leaves routing unchanged. Older hosts ignore the header, so check
+  `host_features` first.
 
 **`X-Portal-Context-Tokens` (chat requests, host 1.0.2):**
 - **What it does:** the engine's context size is fixed when the model loads, so the host cannot shrink it for one
@@ -215,6 +236,11 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 409 | `tier_unavailable` | `conflict_error` | no | Video upscales: the tier needs hardware or an add-on this PC does not have. |
 | 409 | `not_paused` | `conflict_error` | no | Video upscales: `resume` was asked for a job that is not paused. |
 | 400 | `decode_failed` | `invalid_request_error` | no | Faces and embeddings: the upload has a supported type but its picture cannot be decoded (damaged or cut off). Skip the file. |
+| 409 | `remote_route_refused` | `conflict_error` | no | `X-Portal-Local-Only: 1` was sent and this host could only serve the request through the paired PC. Nothing was sent away. Use your own built-in AI or ask the user to allow this PC's model. |
+| 401 | `token_expired` | `authentication_error` | no | Tool tokens only: the token's expiry date has passed. The user makes a new one in the host. |
+| 403 | `tool_access_off` | `permission_error` | no | Tool tokens only: the user switched tool access off in the host. The token is kept and works again when it is switched on. |
+| 403 | `tool_scope_denied` | `permission_error` | no | Tool tokens only: the token does not grant this endpoint. |
+| 429 | `tool_limit_reached` | `rate_limit_error` | yes | Tool tokens only: `details.reason` is `per_minute` or `concurrent`. Back off for `retry_after_ms`. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -325,12 +351,17 @@ the host re-plans memory; the revision number tells you when.
   "endpoints": ["chat.completions", "embeddings", "models", "tokenize", "warmup", "performance", "ease-off", "health",
                 "voices", "speech"],
   "serves_from": "this_pc",
+  "host_features": ["local_only_header"],
   "voice": { "cloning": true, "speech": true, "formats": ["wav"], "sample_formats": ["wav", "mp3"],
              "max_sample_seconds": 30, "max_text_chars": 20000, "max_jobs_per_app": 8,
              "seconds_per_1000_chars": 12, "seconds_per_1000_chars_cloned": 25,
              "estimate_source": "hardware", "estimate_source_cloned": "hardware" }
 }
 ```
+`host_features` (host 1.0.10) lists optional behaviours of the host you are talking to (in client mode too: it is
+never the paired PC's list). Today: `local_only_header` (`X-Portal-Local-Only`, section 4). Ignore names you do not
+know; a missing list means none.
+
 `endpoints` lists `"performance"` on hosts that have `GET /host/performance` (1.0.2 and later) and `"ease-off"` on
 hosts that have `POST /host/ease-off` (1.0.3 and later), and `"health"` on hosts that have `GET /host/health`
 (1.0.3 and later). Check for them before calling; older hosts do not list them.
@@ -1194,6 +1225,16 @@ pinning) is in [remote-v1.md](remote-v1.md).
 Not for client apps. The window talks to the host over `\.\pipe\PortalAIHost.Control.<UserSID>` (current user
 only). Messages are JSON envelopes `{ "id", "type", "payload" }`; answers are `ok` or `error`
 (`{ "code", "message" }`, codes from section 5). Pushes have no `id`. Field names are snake_case.
+
+**Tool tokens (host 1.0.10)**
+
+- `tools.get`: answers `ToolTokenListing` `{ enabled, tokens: [ { token_id, name, scopes, requests_per_minute,
+  max_concurrent, created_at, expires_at, last_used_at, revoked, expired } ] }`. Never the token text.
+- `tools.set_enabled` `{ enabled }`: the "Tool access" switch (default off); answers the listing.
+- `tools.create` `{ name, scopes, requests_per_minute, max_concurrent, expires_in_days }`: the user approved these
+  limits; answers `{ token, summary }`. This is the only place the token text ever appears. `feature_disabled` while
+  tool access is off; `invalid_request` for a value out of range or more than 16 active tokens.
+- `tools.revoke` `{ token_id }`: revokes at once; answers the listing. The record is kept and marked revoked.
 
 **Client mode (steps 3 and 5)**
 

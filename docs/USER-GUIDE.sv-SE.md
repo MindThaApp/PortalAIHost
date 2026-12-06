@@ -205,6 +205,10 @@ För utvecklare: värdtjänsten erbjuder ett lokalt API som är kompatibelt med 
 
 **Var det lagras:** tillåtna appar och deras token sparas i värdtjänstens datamapp, skyddade för ditt Windows-användarkonto. Om du tar bort en apps åtkomst tas dess token bort.
 
+### Verktygsåtkomst
+
+Med verktygsåtkomst kan ett skript, en redigerare eller ett kommandoradsprogram på den här datorn använda AI:n här utan att gå via en app. Det är avstängt som standard. Öppna **Inställningar > Verktygsåtkomst**, slå på det och välj **Skapa token**. Kontrollera namnet och gränserna (vad token får göra och, om du vill, när den slutar fungera) och skapa den. Token visas bara en gång, så kopiera den till verktyget. Token fungerar bara på den här datorn, aldrig från andra enheter. **Återkalla** stoppar verktyget direkt; token ligger kvar i listan, nedtonad.
+
 ---
 
 ## 6. Prova

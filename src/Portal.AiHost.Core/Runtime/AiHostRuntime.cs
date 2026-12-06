@@ -461,6 +461,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return info.Value == ServesFromValues.PairedPc ? info : new ServesFromInfo(info.Value);
     }
 
+    /// <summary>This host's optional behaviours (<c>host_features</c>); in client mode the PC's list is replaced by this one.</summary>
+    public static IReadOnlyList<string> HostFeatureList { get; } = [HostFeatureNames.LocalOnlyHeader];
+
     public HostCapabilities BuildCapabilities(string? deviceId = null)
     {
         var serves = CurrentServesFrom();
@@ -472,6 +475,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return new HostCapabilities
         {
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
+            HostFeatures = [.. HostFeatureList],
             Generation = generation,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
             CapabilitiesRevision = CapabilitiesRevision,
