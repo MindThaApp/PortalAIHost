@@ -19,6 +19,7 @@ public enum FakeOpenAiFlavor
     Gpt4All,
     TextGenWebUi,
     LocalAi,
+    Vllm,
 }
 
 /// <summary>One request the fake received.</summary>
@@ -286,6 +287,7 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
         FakeOpenAiFlavor.Gpt4All => "humanity",
         FakeOpenAiFlavor.LlamaCpp => "llamacpp",
         FakeOpenAiFlavor.KoboldCpp => "koboldcpp",
+        FakeOpenAiFlavor.Vllm => "vllm",
         _ => "library",
     };
 
