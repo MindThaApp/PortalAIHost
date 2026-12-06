@@ -345,6 +345,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             await RefreshRemoteAsync().ConfigureAwait(false);
             await LoadHomePcAsync().ConfigureAwait(false);
             await LoadEnginesAsync().ConfigureAwait(false);
+            await LoadMusicAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {

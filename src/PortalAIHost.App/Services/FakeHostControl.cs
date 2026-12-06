@@ -71,6 +71,12 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public FakeScenario Scenario { get; }
 
+    /// <summary>What the host reports for music creation (generation.music). Null: an older host that leaves it out.</summary>
+    public MusicCapability? Music { get; set; } = new() { Available = false, Detail = GenerationDetailStates.NoModel };
+
+    /// <summary>What the host reports for stem separation (generation.stems). Null: an older host that leaves it out.</summary>
+    public MusicCapability? Stems { get; set; } = new() { Available = false, Detail = GenerationDetailStates.NoModel };
+
     /// <summary>When false the model list has only installed models, like a host with no trusted catalogue.</summary>
     public bool CatalogueAvailable { get; set; } = true;
 
@@ -1491,6 +1497,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                     Gpus = new() { new GpuInfo { Name = "AMD Radeon RX 6600", Vendor = "AMD", VramBytes = 8L * 1024 * 1024 * 1024, Backend = "vulkan" } },
                 },
                 UpgradeAvailable = Scenario is FakeScenario.Loaded or FakeScenario.SafeMode,
+                Generation = new GenerationAvailability { Music = Music, Stems = Stems },
                 Usage = loaded ? Usage : null,
                 Memory = loaded ? new MemoryBudgetStatus
                 {

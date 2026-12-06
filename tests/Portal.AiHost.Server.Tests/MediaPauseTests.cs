@@ -331,3 +331,23 @@ public sealed class MediaPauseTests : IAsyncLifetime
         }
     }
 }
+
+/// <summary>The window learns about music and stems through the control status; apps keep the status they had.</summary>
+public sealed class MusicForWindowTests
+{
+    [Fact]
+    public async Task OnlyTheWindowSectionCarriesMusicAndStems()
+    {
+        await using var host = await TestHost.StartAsync(withModels: false);
+        host.Runtime.MusicInfo = () => new MusicAvailability(
+            new MusicCapability { Available = false, Detail = GenerationDetailStates.NoModel },
+            new MusicCapability { Available = false, Detail = GenerationDetailStates.NoModel });
+
+        var forApps = host.Runtime.BuildStatus(null).Generation;
+        Assert.Null(forApps?.Music);
+
+        var forWindow = host.Runtime.WithMusicForWindow(new GenerationAvailability());
+        Assert.Equal(GenerationDetailStates.NoModel, forWindow?.Music?.Detail);
+        Assert.Equal(GenerationDetailStates.NoModel, forWindow?.Stems?.Detail);
+    }
+}

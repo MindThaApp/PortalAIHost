@@ -71,6 +71,7 @@ public static class SettingsSearchIndex
         new("SettingsFolder", SettingsSections.Models, "folder", "SettingsFolderHelp"),
         new("SettingsMediaHeader", SettingsSections.Models, "media", "SettingsMediaHelp"),
         new("SettingsAppModelsHeader", SettingsSections.Models, "appmodels", "SettingsAppModelsHelp"),
+        new("SettingsMusicHeader", SettingsSections.Models, "music", "SettingsMusicHelp"),
 
         // Other devices
         new("SettingsRemoteHeader", SettingsSections.Devices, "remote"),
