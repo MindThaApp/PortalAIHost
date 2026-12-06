@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>¿Crear una clave de acceso nueva para el relay?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Todos los dispositivos vinculados deben volver a vincularse para usar este PC a través del relay. En casa no cambia nada.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Crear clave nueva</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Se ha creado una nueva clave del relay. Vuelva a vincular sus dispositivos para usar este PC fuera de casa. La clave está dentro del código de vinculación, por eso no se muestra.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Este PC se conecta hacia fuera con un pequeño relay, de modo que un dispositivo vinculado puede llegar a él desde cualquier lugar. El relay solo transmite bytes cifrados que no puede leer, y cada dispositivo debe seguir vinculado y firmar cada solicitud.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Accesible fuera de casa</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Solo red doméstica</value></data>

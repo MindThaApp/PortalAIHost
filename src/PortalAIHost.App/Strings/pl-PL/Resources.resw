@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Utworzyć nowy klucz dostępu do przekaźnika?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Każde sparowane urządzenie musi sparować się ponownie, aby korzystać z tego komputera przez przekaźnik. W domu nic się nie zmienia.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Utwórz nowy klucz</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Utworzono nowy klucz przekaźnika. Sparuj urządzenia ponownie, aby korzystać z tego komputera poza domem. Klucz jest w kodzie parowania, więc nie jest wyświetlany.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Ten komputer łączy się na zewnątrz z małym przekaźnikiem, więc sparowane urządzenie może się z nim połączyć skądkolwiek. Przekaźnik przekazuje tylko zaszyfrowane bajty, których nie może odczytać, a każde urządzenie nadal musi być sparowane i podpisywać każde żądanie.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Dostępny poza domem</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Tylko sieć domowa</value></data>

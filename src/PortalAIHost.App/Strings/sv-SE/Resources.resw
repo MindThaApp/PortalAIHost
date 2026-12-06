@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Skapa en ny åtkomstnyckel för reläet?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Alla kopplade enheter måste koppla om sig för att använda den här datorn via reläet. Hemma ändras ingenting.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Skapa ny nyckel</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Ny relänyckel skapad. Koppla om dina enheter för att använda den här datorn borta från hemmet. Nyckeln finns i kopplingskoden och visas därför inte.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Den här datorn ansluter ut till ett litet relä, så att en kopplad enhet kan nå den var som helst. Reläet skickar bara vidare krypterade bytes som det inte kan läsa, och varje enhet måste fortfarande vara kopplad och signera varje förfrågan.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Går att nå utanför hemmet</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Endast hemmanätverket</value></data>

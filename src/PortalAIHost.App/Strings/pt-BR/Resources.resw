@@ -667,6 +667,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Criar uma nova chave de acesso do relay?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Todo dispositivo pareado precisa parear novamente para usar este PC pelo relay. Em casa nada muda.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Criar nova chave</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Nova chave do relay criada. Pareie seus dispositivos novamente para usar este PC fora de casa. A chave está dentro do código de pareamento, por isso não é exibida.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Este PC se conecta a um pequeno relay, para que um dispositivo pareado possa acessá-lo de qualquer lugar. O relay apenas repassa bytes embaralhados que não consegue ler, e cada dispositivo ainda precisa ser pareado e assinar cada solicitação.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Acessível fora de casa</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Somente rede doméstica</value></data>

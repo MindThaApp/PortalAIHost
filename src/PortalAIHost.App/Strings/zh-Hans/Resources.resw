@@ -670,6 +670,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>生成新的中继访问密钥？</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>每台已配对的设备都必须重新配对，才能通过中继使用这台电脑。在家时不受影响。</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>生成新密钥</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>已生成新的中继密钥。请重新配对你的设备，以便在外出时使用这台电脑。密钥包含在配对代码中，因此不会显示。</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>这台电脑会向外连接到一个小型中继，使已配对的设备可以从任何地方访问它。中继只传递它无法读取的加扰字节，每台设备仍必须经过配对并对每个请求签名。</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>外出时可访问</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>仅限家庭网络</value></data>

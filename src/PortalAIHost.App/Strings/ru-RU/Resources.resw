@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Создать новый ключ доступа к ретранслятору?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Каждое связанное устройство должно связаться заново, чтобы работать с этим ПК через ретранслятор. Дома ничего не меняется.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Создать новый ключ</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Создан новый ключ ретранслятора. Свяжите устройства заново, чтобы работать с этим ПК вне дома. Ключ находится внутри кода связывания, поэтому не показывается.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Этот ПК подключается наружу к небольшому ретранслятору, поэтому связанное устройство может обратиться к нему откуда угодно. Ретранслятор передаёт только зашифрованные данные, которые не может прочитать, и каждое устройство по-прежнему должно быть связано и подписывать каждый запрос.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Доступен вне дома</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Только домашняя сеть</value></data>

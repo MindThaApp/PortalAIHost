@@ -677,6 +677,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Make a new relay access key?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Every paired device must pair again to use this PC through the relay. At home nothing changes.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Make new key</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>New relay key made. Pair your devices again to use this PC away from home. The key is inside the pairing code, so it is not shown.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>This PC connects out to a small relay, so a paired device can reach it from anywhere. The relay only passes along scrambled bytes it cannot read, and each device still has to be paired and sign every request.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Reachable away from home</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Home network only</value></data>

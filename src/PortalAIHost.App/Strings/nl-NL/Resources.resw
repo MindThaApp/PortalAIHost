@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Een nieuwe toegangssleutel voor de relay maken?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Elk gekoppeld apparaat moet opnieuw koppelen om via de relay bij deze pc te komen. Thuis verandert er niets.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Nieuwe sleutel maken</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Nieuwe relaysleutel gemaakt. Koppel je apparaten opnieuw om deze pc buitenshuis te gebruiken. De sleutel zit in de koppelcode en wordt daarom niet getoond.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Deze pc maakt verbinding met een kleine relay, zodat een gekoppeld apparaat er van overal bij kan. De relay geeft alleen versleutelde gegevens door die hij niet kan lezen, en elk apparaat moet nog steeds gekoppeld zijn en elk verzoek ondertekenen.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Bereikbaar buitenshuis</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Alleen thuisnetwerk</value></data>

@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>สร้างคีย์การเข้าถึงรีเลย์ใหม่หรือไม่</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>อุปกรณ์ที่จับคู่ทุกเครื่องต้องจับคู่ใหม่เพื่อใช้ PC เครื่องนี้ผ่านรีเลย์ ที่บ้านไม่มีอะไรเปลี่ยนแปลง</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>สร้างคีย์ใหม่</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>สร้างคีย์รีเลย์ใหม่แล้ว จับคู่อุปกรณ์ของคุณใหม่เพื่อใช้ PC เครื่องนี้นอกบ้าน คีย์อยู่ในรหัสจับคู่ จึงไม่แสดงให้เห็น</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>PC เครื่องนี้เชื่อมต่อออกไปยังรีเลย์ขนาดเล็ก เพื่อให้อุปกรณ์ที่จับคู่เข้าถึงได้จากทุกที่ รีเลย์ส่งต่อเฉพาะไบต์ที่ถูกเข้ารหัสซึ่งอ่านไม่ได้ และแต่ละอุปกรณ์ยังต้องจับคู่และลงนามทุกคำขอ</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>เข้าถึงได้เมื่ออยู่นอกบ้าน</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>เฉพาะเครือข่ายบ้าน</value></data>

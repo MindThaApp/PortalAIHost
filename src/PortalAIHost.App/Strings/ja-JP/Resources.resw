@@ -653,6 +653,7 @@
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>新しいリレー アクセス キーを作成しますか?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>ペアリング済みのすべてのデバイスは、リレー経由でこの PC を使用するには再ペアリングが必要です。自宅では何も変わりません。</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>新しいキーを作成</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>新しいリレー キーを作成しました。外出先でこの PC を使うには、デバイスを再ペアリングしてください。キーはペアリング コードに含まれているため、表示されません。</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>この PC は小さなリレーに外向きに接続するため、ペアリング済みのデバイスはどこからでも接続できます。リレーは読み取れない暗号化されたバイトを受け渡すだけで、各デバイスはペアリングされ、すべてのリクエストに署名する必要があります。</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>外出先から接続可能</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>ホーム ネットワークのみ</value></data>

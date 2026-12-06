@@ -670,6 +670,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Créer une nouvelle clé d’accès au relais ?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Chaque appareil associé doit s’associer de nouveau pour utiliser ce PC via le relais. Chez vous, rien ne change.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Créer une nouvelle clé</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Nouvelle clé du relais créée. Associez de nouveau vos appareils pour utiliser ce PC hors de chez vous. La clé est dans le code d’association, elle n’est donc pas affichée.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Ce PC se connecte vers un petit relais, afin qu’un appareil associé puisse le joindre de n’importe où. Le relais ne transmet que des octets brouillés qu’il ne peut pas lire, et chaque appareil doit toujours être associé et signer chaque requête.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Joignable hors de chez vous</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Réseau domestique uniquement</value></data>

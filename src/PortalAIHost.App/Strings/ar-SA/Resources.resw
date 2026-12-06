@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>هل تريد إنشاء مفتاح وصول جديد عبر الوسيط؟</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>يجب على كل جهاز مقترن الاقتران مجددًا لاستخدام هذا الكمبيوتر عبر الوسيط. في المنزل لا يتغير شيء.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>إنشاء مفتاح جديد</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>تم إنشاء مفتاح وسيط جديد. اقترن بأجهزتك مجددًا لاستخدام هذا الكمبيوتر خارج المنزل. المفتاح موجود داخل رمز الاقتران، لذلك لا يُعرض.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>يتصل هذا الكمبيوتر بوسيط صغير، ليتمكن جهاز مقترن من الوصول إليه من أي مكان. لا يمرّر الوسيط سوى بايتات مشفّرة لا يستطيع قراءتها، ولا يزال على كل جهاز أن يكون مقترنًا وأن يوقّع كل طلب.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>يمكن الوصول إليه خارج المنزل</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>شبكة المنزل فقط</value></data>

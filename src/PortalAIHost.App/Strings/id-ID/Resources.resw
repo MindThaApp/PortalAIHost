@@ -670,6 +670,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Buat kunci akses relay baru?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Setiap perangkat yang dipasangkan harus memasangkan ulang untuk memakai PC ini lewat relay. Di rumah tidak ada yang berubah.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Buat kunci baru</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Kunci relay baru sudah dibuat. Pasangkan ulang perangkat Anda untuk memakai PC ini saat jauh dari rumah. Kunci ada di dalam kode pemasangan, jadi tidak ditampilkan.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>PC ini terhubung keluar ke relay kecil, sehingga perangkat yang dipasangkan dapat mengaksesnya dari mana saja. Relay hanya meneruskan byte yang diacak dan tidak dapat dibacanya, dan setiap perangkat tetap harus dipasangkan serta menandatangani setiap permintaan.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Dapat diakses dari luar rumah</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Hanya jaringan rumah</value></data>

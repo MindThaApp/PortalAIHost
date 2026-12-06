@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>要建立新的轉送存取金鑰嗎?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>每部已配對的裝置都必須重新配對，才能透過轉送使用此電腦。在家中則不受影響。</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>建立新金鑰</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>已產生新的轉送金鑰。請重新配對你的裝置，以便在外出時使用此電腦。金鑰包含在配對代碼中，因此不會顯示。</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>此電腦會對外連線到小型轉送服務，讓已配對的裝置可從任何地方連到它。轉送只會傳遞它無法讀取的加密位元組，且每部裝置仍須配對並簽署每個要求。</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>可在外出時連線</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>僅限家用網路</value></data>

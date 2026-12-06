@@ -667,6 +667,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RotateKeyTitle" xml:space="preserve"><value>Yeni bir röle erişim anahtarı oluşturulsun mu?</value></data>
   <data name="Vm_RotateKeyBody" xml:space="preserve"><value>Bu PC'ye röle üzerinden ulaşmak için eşleştirilmiş her cihazın yeniden eşleşmesi gerekir. Evde hiçbir şey değişmez.</value></data>
   <data name="Vm_RotateKeyConfirm" xml:space="preserve"><value>Yeni anahtar oluştur</value></data>
+  <data name="Vm_RotateKeyDone" xml:space="preserve"><value>Yeni röle anahtarı oluşturuldu. Bu PC&apos;yi evden uzakta kullanmak için cihazlarınızı yeniden eşleştirin. Anahtar eşleştirme kodunun içinde olduğu için gösterilmez.</value></data>
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>Bu PC küçük bir röleye dışarı bağlanır, böylece eşleştirilmiş bir cihaz her yerden ulaşabilir. Röle yalnızca okuyamadığı şifrelenmiş baytları iletir ve her cihazın yine eşleştirilmiş olması ve her isteği imzalaması gerekir.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Evin dışından ulaşılabilir</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Yalnızca ev ağı</value></data>
