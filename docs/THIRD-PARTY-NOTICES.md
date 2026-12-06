@@ -86,7 +86,7 @@ https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-11-27-12-42 .
 Source code of this exact build: FFmpeg release n8.1.3, https://github.com/FFmpeg/FFmpeg/tree/n8.1.3 (the build adds
 the commits up to a8029b6528, listed in the FFmpeg repository history), with the build recipe and patches in
 https://github.com/BtbN/FFmpeg-Builds . H.264 video is encoded with the Windows Media Foundation encoder that Windows
-provides (h264_mf), not with a bundled encoder; AAC audio uses FFmpeg's own encoder.
+provides (h264_mf), not with a bundled encoder; AAC audio is encoded with the Windows Media Foundation AAC encoder (aac_mf), also supplied by Windows. The host never calls FFmpeg's own AAC encoder.
 
 ## NVIDIA CUDA runtime
 

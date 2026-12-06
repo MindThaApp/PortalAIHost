@@ -11,13 +11,13 @@ public sealed record FfmpegMediaInfo(int Width, int Height, string FrameRate, do
 /// <summary>
 /// Command lines of the host's ffmpeg jobs. Builders are pure: they take full paths and return the argument list
 /// (never a shell string). Video is always H.264 from the Windows Media Foundation encoder (<c>h264_mf</c>, supplied
-/// by the OS; the LGPL build has no libx264) and audio is AAC from ffmpeg's own encoder. Inputs are limited to the
+/// by the OS; the LGPL build has no libx264) and audio is AAC from the Windows Media Foundation encoder (<c>aac_mf</c>, also supplied by the OS). Inputs are limited to the
 /// file and pipe protocols, and <c>-n</c> makes ffmpeg refuse to overwrite an existing output.
 /// </summary>
 public static partial class FfmpegArgs
 {
     public const string VideoEncoder = "h264_mf";
-    public const string AudioEncoder = "aac";
+    public const string AudioEncoder = "aac_mf";
 
     /// <summary>Shortest crossfade the join keeps; anything shorter is a cut.</summary>
     public const double MinCrossfadeSeconds = 0.05;
