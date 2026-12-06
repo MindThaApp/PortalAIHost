@@ -315,6 +315,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             {
                 _loading = true;
                 _current = s;
+                CaptureAutoBaseline();
                 ApplyStartup(startup);
                 // Windows owns the real state (Task Manager can turn it off); the saved value only mirrors it.
                 StartWithWindows = startup is StartupStates.Unavailable ? s.StartWithWindows
