@@ -354,6 +354,7 @@ public sealed class HostShell : IAsyncDisposable
             _o.Hardware, () => _settings.Current, kind => Runtime?.GetActive(kind)?.ModelId, PushDownloadAsync,
             isLoaded: IsLoaded, previousStores: previous)
         {
+            ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
             Hooks = new ModelCenterHooks
             {
                 Notes = _notes = new ModelNotes(Path.Combine(root, "model-notes.json")),

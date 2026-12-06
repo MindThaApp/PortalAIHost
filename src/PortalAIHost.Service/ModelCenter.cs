@@ -142,6 +142,12 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     /// <summary>Optional links to the rest of the host. Set once, right after construction.</summary>
     public ModelCenterHooks Hooks { get; init; } = new();
 
+    /// <summary>
+    /// Says whether the image and video engine (stable-diffusion.cpp) is installed. When it is not (an Arm PC, for example),
+    /// its models are listed as not available instead of offering a download that could never run. Null: not checked.
+    /// </summary>
+    public Func<bool>? ImageVideoEnginePresent { get; init; }
+
     /// <summary>False when no trusted model list was loaded (fail closed): only installed models are listed.</summary>
     /// <summary>Image and video models for the stable-diffusion.cpp engine: they download like any other model.</summary>
     private static bool IsGenerationModel(CatalogueEntry e) =>
@@ -165,6 +171,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         var models = new List<CatalogueModelSummary>();
         var plans = await RecommendAsync(stored, ct).ConfigureAwait(false);
 
+        var imageVideoEngine = ImageVideoEnginePresent?.Invoke() ?? true;
         foreach (var e in _catalogue ?? [])
         {
             byId.TryGetValue(e.Id, out var s);
@@ -174,7 +181,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             {
                 Id = e.Id, DisplayName = e.DisplayName, Kind = e.Kind, Engine = e.Engine, SizeBytes = e.TotalBytes,
                 Quality = e.Quality, Installed = installed, Active = _activeId(e.Kind) == e.Id,
-                Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e)),
+                Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e))
+                    || (!imageVideoEngine && e.Engine == EngineKinds.StableDiffusionCpp),
                 MinVramGb = e.MinVramGb, RecommendedVramGb = e.RecommendedVramGb,
                 Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? true, Reason = c.Candidate?.Reason,
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },
