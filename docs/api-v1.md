@@ -229,13 +229,15 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 409 | `voice_in_use` | `conflict_error` | no | A speech job that is queued or running uses the voice. Cancel it or wait, then remove the voice. |
 | 500 | `engine_error` | `server_error` | once | The engine failed unexpectedly. Retry at most once, then fall back. |
 | 500 | `internal_error` | `server_error` | once | Unexpected host error. Retry at most once, then fall back. |
-| 503 | `engine_missing` | `unavailable` | no | The engine the request needs is not part of this installation (today: the image and video engine). Tell the user; do not retry. `details.kind` is `image` or `video`. |
+| 503 | `engine_missing` | `unavailable` | no | The engine the request needs is not part of this installation (the image and video engine, or the music add-on). Tell the user; do not retry. `details.kind` is `image`, `video`, `music` or `stems`. |
 | 503 | `audio_encoder_missing` | `unavailable` | no | MP4 audio could not be encoded because the Windows AAC encoder is missing (Windows N editions without the Media Feature Pack). Tell the user in their language to add "Media Feature Pack" under Settings > System > Optional features (`ms-settings:optionalfeatures`); do not retry automatically. Video-only output is not affected. |
 | 503 | `engine_blocked_by_windows` | `unavailable` | no | Windows Smart App Control or Application Control policy blocked the engine or helper from starting. Tell the user how to recover; do not retry automatically. |
-| 404 | `model_not_installed` | `not_found_error` | no | Image and video jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image` or `video`. |
+| 404 | `model_not_installed` | `not_found_error` | no | Image, video, music and stems jobs: no installed model of the kind, or the named `model` is not installed (`param` is `model`). `details.kind` is `image`, `video`, `music` or `stems`. |
 | 409 | `tier_unavailable` | `conflict_error` | no | Video upscales: the tier needs hardware or an add-on this PC does not have. |
 | 409 | `not_paused` | `conflict_error` | no | Video upscales: `resume` was asked for a job that is not paused. |
 | 400 | `decode_failed` | `invalid_request_error` | no | Faces and embeddings: the upload has a supported type but its picture cannot be decoded (damaged or cut off). Skip the file. |
+| 400 | `audio_too_long` | `invalid_request_error` | no | Music and stems: the source audio is longer than the job takes (`param` is `source`; `details.max_s` and `details.source_s`). 600 s for extend and loop sources, 1200 s for stems. |
+| 507 | `insufficient_storage` | `unavailable` | no | Music and stems: not enough free disk space on this PC for the outputs (`details.needed_bytes`). Tell the user to free space. |
 | 409 | `remote_route_refused` | `conflict_error` | no | `X-Portal-Local-Only: 1` was sent and this host could only serve the request through the paired PC. Nothing was sent away. Use your own built-in AI or ask the user to allow this PC's model. |
 | 401 | `token_expired` | `authentication_error` | no | Tool tokens only: the token's expiry date has passed. The user makes a new one in the host. |
 | 403 | `tool_access_off` | `permission_error` | no | Tool tokens only: the user switched tool access off in the host. The token is kept and works again when it is switched on. |
@@ -950,13 +952,13 @@ relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the
 
 | Route | What it does |
 |---|---|
-| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm` or `video/x-matroska`; any other type is `400 unsupported_media`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` and a `Location` header. |
+| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
 | `GET /host/uploads/{id}` | The record of one upload (no content). |
 | `DELETE /host/uploads/{id}` | Deletes this app's upload (the host's copy only). `204`. |
 
 - A body over `limits.max_upload_bytes` (default 8 GiB) is `413 request_too_large`; a declared `Content-Length` over it is refused before any byte is read.
 - At most 4 uploads are open per app (`429 queue_full`); delete one to make room.
-- Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A refused or cancelled upload leaves no file.
+- Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A WAV is checked and measured by the host itself; the other audio types must start like their type and are measured with ffprobe (`503 engine_missing` without ffmpeg). A refused or cancelled upload leaves no file.
 - An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (a join that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
 - A join takes an upload id in `clips` like a job id: `{ "clips": ["upl_...", "gen_..."] }`. Only video uploads are clips; a picture is `404 not_found` there.
 
@@ -1135,6 +1137,111 @@ Job: `state` adds `paused` (with `paused_reason`); `stage` is `probing`, `upscal
 
 Client library: `CreateVideoUpscaleAsync`, `EstimateVideoUpscaleAsync`, `GetVideoUpscaleAsync`, `ListVideoUpscalesAsync`,
 `CancelVideoUpscaleAsync`, `ResumeVideoUpscaleAsync` and `DownloadVideoUpscaleResultAsync`.
+
+### Music and stems (apps on this PC only, host 1.1)
+
+Music creation (generate, extend, loop) and stem separation. Same PC only in this version: over the LAN or the relay
+every route below answers `404 feature_disabled`, and paired devices do not see the `music` and `stems` objects in
+capabilities. All routes need a token; a job belongs to the app that made it (another app's id is `404 not_found`).
+
+**What can run.** `GET /host/capabilities` carries two additive objects in `generation` (older hosts leave them out):
+
+```json
+"generation": { "image": true, "video": false, "queued": 0, "running": 0,
+  "detail": { "image": "ready", "video": "no_model", "music": "no_model", "stems": "no_model" },
+  "music": { "available": false, "detail": "no_model", "models": [], "max_duration_s": 240, "formats": [] },
+  "stems": { "available": false, "detail": "no_model", "models": [], "max_duration_s": 1200, "formats": [] } }
+```
+
+- `detail`: `ready`, `busy` (a job runs; new ones still queue; `available` stays true), `no_model`, `no_engine` (no music
+  engine on this PC), `worker_error` (the music engine failed to say what it has; the rest of capabilities is unaffected)
+  and later `needs_download`. `detail`, `licence_class`, `kind`, `stage` and output `role` are open
+  sets: keep unknown values as strings and treat an unknown `detail` as "not available, show the Host's Models page"
+  (`portal-ai-host:models?category=music` or `category=stems`).
+- `models` lists `{ id, name, kind, licence_class, max_duration_s, supports }` inside each object. `supports` is a
+  dictionary of booleans: music `generate`, `extend`, `loop`, `vocals`, `lyrics`; stems `vocals`, `drums`, `bass`, `other`,
+  `piano`, `guitar`. `licence_class` is `commercial_ok` or `non_commercial`; a `non_commercial` model only exists in the
+  owner's personal build, and the host never refuses a job because of it.
+- `formats` lists the output types this host makes now (`wav`; `flac` and `mp3` once the ffmpeg audio pipeline is in).
+  Stems never list `mp3`. Empty while not available.
+- The Store build reports `available: false, detail: "no_model"` until a cleared model is installed. That is a calm empty
+  state, not an error. A Store install never uses the personal add-on or custom models, whatever is on the PC.
+- `endpoints` lists `music.jobs` and `stems.jobs` while each is available.
+
+| Route | What it does |
+|---|---|
+| `GET /host/music/models` | The music and stems models: `[{ id, name, kind, licence_class, source ("catalogue" or "custom"), max_duration_s, supports, size_bytes, fits_this_pc, default }]`, each kind's default first. |
+| `POST /host/music/jobs` | Checks and queues a music job. `202` with the job (`state: "queued"`) and `Location: /host/music/jobs/{id}`. |
+| `POST /host/music/jobs/estimate` | The same checks as create; queues nothing and loads no model. `200` with an estimate. |
+| `POST /host/stems/jobs` | Checks and queues a stems job. `202` with the job and `Location: /host/stems/jobs/{id}`. |
+| `GET /host/{music,stems}/jobs` | `{ "object": "list", "data": [...] }`, newest first, this app's jobs only. |
+| `GET /host/{music,stems}/jobs/{id}` | The job. Poll every 1-2 s while running, less often while queued. |
+| `DELETE /host/{music,stems}/jobs/{id}` | Cancels a queued or running job and answers once it has ended (a cancelled job reads `cancelled` with no `result` and leaves no file); a finished job is returned unchanged. |
+| `GET /host/{music,stems}/jobs/{id}/result/{output_id}` | The file of one output (`out_1`, `out_2`...) with its `content_type`. `404 not_found` until `succeeded`. |
+| `GET /host/{music,stems}/jobs/{id}/result` | The first output (`out_1`). |
+
+**Music request:**
+`{ kind ("generate" | "extend" | "loop", default generate), prompt, lyrics?, instrumental? (default true), duration_s?
+(5-240, default 30; generate only), bpm? (40-220), key? ("C major", "F# minor"), seed?, count? (1-4, default 1; not
+extend), source? ({ "upload": "upl_..." }: extend needs one, loop may take one, generate takes none), extend_s? (5-240,
+default 30; extend only), bars? (1-32, default 4; loop only), format? ("wav" | "flac" | "mp3", default wav), model? }`.
+A loop's length is `bars` x 4 beats at `bpm`; without `bpm` it needs a `source` to take the tempo from. An extend output
+is the source plus its continuation as one file. Sources are your own audio uploads (`POST /host/uploads`); no field
+takes a path.
+
+**Stems request:** `{ source: { "upload": "upl_..." }, stems? (default ["vocals", "drums", "bass", "other"]; "piano" and
+"guitar" need a 6-stem model, which is then picked by default), format? ("wav" | "flac"), model? }`.
+
+**Checks** (each answers `param`):
+- `400 invalid_request`: an unknown `kind`, `format` or stem name; a missing `prompt` (generate); `duration_s`, `bpm`,
+  `count`, `extend_s` or `bars` out of range; `key` not in the form above; `extend` or a stems job without `source`; a loop
+  without `bpm` or `source`.
+- `400 unsupported_parameter`: `extend_s` on any kind but extend, `bars` on any kind but loop, `duration_s` on extend or
+  loop, `count` over 1 on extend, a `source` on generate; `lyrics` with `instrumental` true (or left out) or on a model
+  that cannot sing; a `format` this host does not make now (`formats`), `mp3` on a stems job; a `model` that cannot do the
+  kind (`param: "model"`), stems the model cannot make (`param: "stems"`).
+- `404 model_not_installed` (`param: "model"`, `details.kind` `music` or `stems`); `400 unsupported_media` (a picture or
+  video upload as `source`); `404 not_found` (an unknown or another app's upload); `400 audio_too_long` (`details.max_s`,
+  `details.source_s`; 600 s for extend and loop sources, 1200 s for stems); `429 queue_full` (8 open music and stems jobs
+  per app, with `retry_after_ms`); `507 insufficient_storage` (free disk below the space this job needs - source copy, work
+  files and outputs, with headroom - plus what the other open music and stems jobs on this PC need, plus 1 GB; checked
+  again when the job starts, which then fails with the same code);
+  `503 engine_missing` (no music engine on this PC, `details.kind`); `503 host_stopping`.
+
+**Job:**
+```json
+{ "id": "mus_6f1c2a9e4b7d4c0f9a51d3e8b2c47a10", "object": "generation.music", "state": "succeeded", "progress": 1,
+  "model": "ace-step-v1", "created_at": "2026-12-06T10:00:00Z", "started_at": "2026-12-06T10:00:01Z",
+  "finished_at": "2026-12-06T10:01:30Z", "seed": 7,
+  "result": { "outputs": [
+    { "id": "out_1", "role": "mix", "url": "/host/music/jobs/mus_6f1c.../result/out_1", "content_type": "audio/wav",
+      "duration_s": 30.0, "bytes": 7938044, "file_name": "20261206-100000-mus_6f1c...-mix.wav",
+      "path": "C:\\...\\generated\\music\\20261206-100000-mus_6f1c...-mix.wav" } ] } }
+```
+- `id` is `mus_` (or `stm_`) and 32 hex digits; `object` is `generation.music` or `generation.stems`; `state` is
+  `queued`, `running`, `succeeded`, `failed` or `cancelled`; `queue_position` while queued.
+- `stage` while running: `loading`, `preparing`, `generating` (music) or `separating` (stems), `encoding`, `saving`.
+  `progress` (0-1) never goes back: loading 0-0.10, preparing 0.10-0.15, generating or separating 0.15-0.85 (an equal slice
+  per output), encoding 0.85-0.97, saving 0.97-1.
+- Additive fields: `started_at`, `finished_at`, `estimated_seconds` (while queued or running), `seed` (music: the seed
+  used, so a variation can be repeated) and on each output `file_name` and `path` (the host's own file, for reading on
+  this PC; copy it into your own library before relying on it). `plan` (`{ backend, gpu_bytes, cpu_bytes, on_cpu }`)
+  comes with the real engine.
+- Roles: generate and loop give `mix` for the first output and `variation_2` to `variation_4` for the rest; extend gives
+  `mix`; stems give one output per stem asked for, in that order. Outputs are 24-bit WAV with the peak held at -1 dBFS (no
+  loudness change); `duration_s` and `bytes` are measured from the written file. Results get new unique file names and
+  never replace a file.
+- A failed job carries `error: { code, message, type }`: `engine_error` (retry once), `engine_restarting` (retry),
+  `engine_blocked_by_windows`, `model_not_installed`, `app_paused`. A job the host cancels because it is quitting reads
+  `cancelled` with `error.code` `host_stopping`. The host remembers the last 200 finished jobs until it quits.
+
+**Estimate:**
+```json
+{ "object": "generation.music.estimate", "model": "ace-step-v1", "estimated_seconds": 95,
+  "estimate_source": "hardware", "fits_this_pc": true, "output_bytes": 42336000 }
+```
+
+Music and stems jobs share the image and video queue (one heavy job at a time) and wait up to 12 hours.
 
 ### Voice: cloning and text to speech (host 1.1)
 

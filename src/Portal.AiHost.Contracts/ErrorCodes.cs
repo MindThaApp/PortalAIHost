@@ -64,6 +64,12 @@ public static class ErrorCodes
     /// <summary>The upload has a supported type but its picture could not be decoded (damaged or truncated file).</summary>
     public const string DecodeFailed = "decode_failed";
 
+    /// <summary>A source audio is longer than the job takes (details: max_s, source_s).</summary>
+    public const string AudioTooLong = "audio_too_long";
+
+    /// <summary>Not enough free disk space on this PC for the job's outputs (details: needed_bytes).</summary>
+    public const string InsufficientStorage = "insufficient_storage";
+
     /// <summary>X-Portal-Local-Only was sent and the request could only be served by the paired PC (client mode).</summary>
     public const string RemoteRouteRefused = "remote_route_refused";
 
@@ -156,6 +162,8 @@ public static class ErrorCatalog
         [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.DecodeFailed] = new(400, ErrorTypes.InvalidRequest, false),
+        [ErrorCodes.AudioTooLong] = new(400, ErrorTypes.InvalidRequest, false),
+        [ErrorCodes.InsufficientStorage] = new(507, ErrorTypes.Unavailable, false),
         [ErrorCodes.RemoteRouteRefused] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.TokenExpired] = new(401, ErrorTypes.Authentication, false),
         [ErrorCodes.ToolAccessOff] = new(403, ErrorTypes.Permission, false),

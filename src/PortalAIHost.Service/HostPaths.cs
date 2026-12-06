@@ -64,6 +64,9 @@ public sealed partial record HostPaths(string DataRoot, bool TestMode, string Di
         return Path.Combine(localAppData, "PortalAIHost", "LocalState");
     }
 
+    /// <summary>True when this process runs from its MSIX package (the Store build).</summary>
+    internal static bool IsPackaged => PackageFamilyName() is not null;
+
     private static unsafe string? PackageFamilyName()
     {
         uint length = 0;

@@ -272,6 +272,12 @@ public sealed class GenerationAvailability
 
     /// <summary>Image upscaling: availability, reason and tiers.</summary>
     public UpscaleAvailability? Upscale { get; init; }
+
+    /// <summary>Music creation (additive, apps on this PC only; older Hosts leave it out).</summary>
+    public MusicCapability? Music { get; set; }
+
+    /// <summary>Stem separation (additive, apps on this PC only; older Hosts leave it out).</summary>
+    public MusicCapability? Stems { get; set; }
 }
 
 /// <summary>Values of <see cref="GenerationDetail"/>. The set is open: clients ignore values they do not know.</summary>
@@ -288,6 +294,9 @@ public static class GenerationDetailStates
 
     /// <summary>The image and video engine is not installed on this PC.</summary>
     public const string NoEngine = "no_engine";
+
+    /// <summary>Music and stems: the engine failed to answer when asked what it has (the Host log says why).</summary>
+    public const string WorkerError = "worker_error";
 }
 
 /// <summary><c>generation.detail</c>: one state per kind, see <see cref="GenerationDetailStates"/>.</summary>
@@ -295,6 +304,12 @@ public sealed class GenerationDetail
 {
     public string Image { get; init; } = GenerationDetailStates.NoEngine;
     public string Video { get; init; } = GenerationDetailStates.NoEngine;
+
+    /// <summary>Additive: the same value as <c>generation.music.detail</c> (apps on this PC).</summary>
+    public string? Music { get; set; }
+
+    /// <summary>Additive: the same value as <c>generation.stems.detail</c> (apps on this PC).</summary>
+    public string? Stems { get; set; }
 }
 
 /// <summary>GET /host/image/models and /host/video/models: the installed models of that kind.</summary>
@@ -492,4 +507,7 @@ public sealed class UploadInfo
 
     /// <summary>UTC. Moves forward each time a job uses the upload.</summary>
     public DateTimeOffset ExpiresAt { get; set; }
+
+    /// <summary>Additive, audio uploads only: the length in seconds.</summary>
+    public double? DurationS { get; set; }
 }

@@ -1,0 +1,43 @@
+{
+  "note": "The music and stems models a Store package may ever ship (docs/design/music-stems.md section 3), read by the Store gate (scripts/check-vision-licences.ps1 -MusicLockFile, called by build-msix.ps1 -Store). A file may be staged only when it matches an entry here by name and SHA-256 and that entry has licence_class commercial_ok and no pending licence_review. ACE-Step stays non_commercial with licence_review pending until the owner clears both its weight licence and its training-data terms (OWNER-DECISIONS); only then is it pinned with real hashes, ported to a native helper and changed to commercial_ok with licence_review cleared. Its own separation path is the second entry (kind stems, the same weights). Demucs is never listed here: its weights are trained on MUSDB18-HQ, whose terms are non-commercial, so it exists only as a custom model in the owner's personal folder, and the gate refuses any file named like it. Nothing in this file is downloaded by any build script yet; the PLACEHOLDER values are filled when the model is cleared. allowed_archives lists the only archives a Store layout may hold ({ path in the layout, sha256 }); it is empty, so any archive fails the gate.",
+  "allowed_archives": [],
+  "models": [
+    {
+      "id": "ace-step-v1",
+      "version": "v1-3.5b",
+      "kind": "music",
+      "name": "ACE-Step v1 (3.5B)",
+      "source": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B",
+      "file": "ace-step-v1.transformer.safetensors",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0,
+      "parts": [
+        { "role": "dcae", "file": "ace-step-v1.dcae.safetensors", "sha256": "PLACEHOLDER-SHA256", "size": 0 },
+        { "role": "vocoder", "file": "ace-step-v1.vocoder.safetensors", "sha256": "PLACEHOLDER-SHA256", "size": 0 },
+        { "role": "text_encoder", "file": "ace-step-v1.umt5-base.safetensors", "sha256": "PLACEHOLDER-SHA256", "size": 0 }
+      ],
+      "license": "Apache-2.0 (code and weights, to confirm)",
+      "licence_class": "non_commercial",
+      "licence_review": "pending",
+      "licence_note": "Weight licence and training-data terms not yet reviewed by the owner. Personal build only until cleared.",
+      "max_duration_s": 240,
+      "supports": { "generate": true, "extend": true, "loop": true, "vocals": true, "lyrics": true }
+    },
+    {
+      "id": "ace-step-v1-stems",
+      "version": "v1-3.5b",
+      "kind": "stems",
+      "name": "ACE-Step v1 separation",
+      "source": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B",
+      "file": "ace-step-v1.transformer.safetensors",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0,
+      "license": "Apache-2.0 (code and weights, to confirm)",
+      "licence_class": "non_commercial",
+      "licence_review": "pending",
+      "licence_note": "The same weights as ace-step-v1; cleared together with it.",
+      "max_duration_s": 1200,
+      "supports": { "vocals": true, "drums": true, "bass": true, "other": true }
+    }
+  ]
+}
