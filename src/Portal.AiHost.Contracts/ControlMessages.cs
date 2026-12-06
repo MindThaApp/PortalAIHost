@@ -485,12 +485,12 @@ public sealed class BackendSummary
 
     /// <summary><c>http://127.0.0.1:&lt;port&gt;</c> (loopback only).</summary>
     public string Address { get; set; } = "";
-    public bool Enabled { get; init; }
-    public bool HasKey { get; init; }
+    public bool Enabled { get; set; }
+    public bool HasKey { get; set; }
 
     /// <summary>A <see cref="BackendStatuses"/> value from the last check.</summary>
     public string Status { get; set; } = BackendStatuses.Unknown;
-    public DateTimeOffset? CheckedAt { get; init; }
+    public DateTimeOffset? CheckedAt { get; set; }
 
     /// <summary>The app's version when it reports one (cleaned, at most 40 characters).</summary>
     public string? Version { get; init; }
@@ -509,7 +509,7 @@ public sealed class BackendModelSummary
     /// <summary>The exact id in the app, to send back in backends.set_model_flags.</summary>
     public string RawId { get; set; } = "";
     public string Kind { get; set; } = ModelKinds.Chat;
-    public bool Hidden { get; init; }
+    public bool Hidden { get; set; }
 
     /// <summary>True or false when the app reports whether the model is loaded; null when it does not.</summary>
     public bool? Loaded { get; init; }

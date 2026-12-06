@@ -243,6 +243,33 @@ public interface IHostControl
 
     /// <summary>Revokes a tool token at once. The record stays in the list, marked revoked.</summary>
     Task<ToolTokenListing> RevokeToolTokenAsync(string tokenId, CancellationToken ct = default);
+
+    /// <summary>Works with: the saved apps, their models and the built-in profiles. No network call.</summary>
+    Task<BackendListing> GetBackendsAsync(CancellationToken ct = default);
+
+    /// <summary>Asks each built-in profile's own port on 127.0.0.1 once. Saves nothing.</summary>
+    Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default);
+
+    /// <summary>Saves an app the user confirmed. The key (if any) is protected by the host and never comes back.</summary>
+    Task<BackendListing> AddBackendAsync(BackendAddCommand command, CancellationToken ct = default);
+
+    /// <summary>Forgets a saved app and its key.</summary>
+    Task<BackendListing> RemoveBackendAsync(string id, CancellationToken ct = default);
+
+    /// <summary>One app on or off, or the main switch when <paramref name="id"/> is null.</summary>
+    Task<BackendListing> SetBackendEnabledAsync(string? id, bool enabled, CancellationToken ct = default);
+
+    /// <summary>Asks one app (or every enabled one when null) for its models now.</summary>
+    Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default);
+
+    /// <summary>Saves an app's API key, or removes it when <paramref name="key"/> is null or empty.</summary>
+    Task<BackendListing> SetBackendKeyAsync(string id, string? key, CancellationToken ct = default);
+
+    /// <summary>Hides a model or ticks features its app does not report.</summary>
+    Task<BackendListing> SetBackendModelFlagsAsync(BackendModelFlagsCommand command, CancellationToken ct = default);
+
+    /// <summary>Allows (or stops) one approved app's use of models from other apps. Off by default.</summary>
+    Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct = default);
 }
 
 /// <summary>One piece of a "Try it" reply: the model's thinking text or its answer.</summary>

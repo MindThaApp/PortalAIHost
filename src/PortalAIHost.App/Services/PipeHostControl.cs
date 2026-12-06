@@ -395,6 +395,40 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             new ClientRevoke { TokenId = tokenId }, AiHostJsonContext.Default.ClientRevoke), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.ToolTokenListing);
 
+    public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.BackendsGet, AiHostJsonContext.Default.BackendListing, ct);
+
+    public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.BackendsProbe, AiHostJsonContext.Default.BackendProbeListing, ct);
+
+    public Task<BackendListing> AddBackendAsync(BackendAddCommand command, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsAdd, command, AiHostJsonContext.Default.BackendAddCommand, ct);
+
+    public Task<BackendListing> RemoveBackendAsync(string id, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsRemove, new BackendIdCommand { Id = id }, AiHostJsonContext.Default.BackendIdCommand, ct);
+
+    public Task<BackendListing> SetBackendEnabledAsync(string? id, bool enabled, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsSetEnabled, new BackendEnableCommand { Id = id, Enabled = enabled },
+            AiHostJsonContext.Default.BackendEnableCommand, ct);
+
+    public Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsRefresh, new BackendIdCommand { Id = id }, AiHostJsonContext.Default.BackendIdCommand, ct);
+
+    public Task<BackendListing> SetBackendKeyAsync(string id, string? key, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsSetKey, new BackendKeyCommand { Id = id, Key = key },
+            AiHostJsonContext.Default.BackendKeyCommand, ct);
+
+    public Task<BackendListing> SetBackendModelFlagsAsync(BackendModelFlagsCommand command, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsSetModelFlags, command, AiHostJsonContext.Default.BackendModelFlagsCommand, ct);
+
+    public Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.SetAppControl, new AppControlCommand { AppId = appId, UseExternalModels = allowed },
+            AiHostJsonContext.Default.AppControlCommand, ct);
+
+    private async Task<BackendListing> BackendCallAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
+        Read(await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false),
+            AiHostJsonContext.Default.BackendListing);
+
     private async Task SendAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
         await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false);
 
