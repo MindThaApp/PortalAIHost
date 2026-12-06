@@ -1256,4 +1256,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Engine_Extracting" xml:space="preserve"><value>Getting it ready...</value></data>
   <data name="Vm_Engine_Downloading" xml:space="preserve"><value>Downloading {0} of {1}</value></data>
   <data name="Vm_Engine_DownloadTip" xml:space="preserve"><value>Download {0}. It is checked before it is used.</value></data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>This PC's AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Start with Windows, free memory when idle, notifications and using a home PC</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Start with Windows, free memory when idle, notifications and using a home PC</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Speed and memory</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Performance preset, memory and processor limits, when to ease off, graphics cards and engines</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Performance preset, memory and processor limits, when to ease off, graphics cards and engines</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Models and storage</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Models folder, the model each app uses and video output</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Models folder, the model each app uses and video output</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Other devices</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Let other devices use this PC, pair a device and away-from-home access</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Let other devices use this PC, pair a device and away-from-home access</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Look and feel</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Language, theme, material, corners, density, text size and motion</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Language, theme, material, corners, density, text size and motion</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Crash reports and what is sent</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Crash reports and what is sent</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back to Settings</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Back to Settings</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Settings</value></data>
 </root>

@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>إيقاف مهام الدُفعات المنتظرة مؤقتًا أثناء تشغيل لعبة أو حمل ثقيل على معالج الرسوميات</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>الذكاء الاصطناعي على هذا الكمبيوتر</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>البدء مع Windows وتحرير الذاكرة عند الخمول والإشعارات واستخدام كمبيوتر منزلي</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>البدء مع Windows وتحرير الذاكرة عند الخمول والإشعارات واستخدام كمبيوتر منزلي</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>السرعة والذاكرة</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعداد الأداء وحدود الذاكرة والمعالج ومتى يُخفَّف الحمل وبطاقات الرسومات والمحركات</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعداد الأداء وحدود الذاكرة والمعالج ومتى يُخفَّف الحمل وبطاقات الرسومات والمحركات</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>النماذج والتخزين</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مجلد النماذج والنموذج الذي يستخدمه كل تطبيق وإخراج الفيديو</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>مجلد النماذج والنموذج الذي يستخدمه كل تطبيق وإخراج الفيديو</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>أجهزة أخرى</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح للأجهزة الأخرى باستخدام هذا الكمبيوتر وإقران جهاز والوصول من خارج المنزل</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>السماح للأجهزة الأخرى باستخدام هذا الكمبيوتر وإقران جهاز والوصول من خارج المنزل</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>المظهر والإحساس</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اللغة والسمة والمادة والزوايا والكثافة وحجم النص والحركة</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اللغة والسمة والمادة والزوايا والكثافة وحجم النص والحركة</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تقارير الأعطال وما يتم إرساله</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تقارير الأعطال وما يتم إرساله</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>الإعدادات</value></data>
 </root>

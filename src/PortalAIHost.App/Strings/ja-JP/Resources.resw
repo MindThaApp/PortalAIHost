@@ -1243,4 +1243,25 @@
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>ゲームまたは高負荷の GPU 処理の実行中はキュー内のバッチ ジョブを一時停止する</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>この PC の AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows と同時に起動、アイドル時のメモリ解放、通知、自宅 PC の利用</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度とメモリ</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>パフォーマンスのプリセット、メモリとプロセッサの上限、負荷を下げる条件、グラフィックス カードとエンジン</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>モデルとストレージ</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル フォルダー、各アプリが使うモデル、ビデオ出力</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>その他のデバイス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>他のデバイスにこの PC の利用を許可、デバイスのペアリング、外出先からのアクセス</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外観と操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>言語、テーマ、マテリアル、角、密度、文字サイズ、動き</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>プライバシー</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>クラッシュ レポートと送信される内容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定に戻る</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
 </root>

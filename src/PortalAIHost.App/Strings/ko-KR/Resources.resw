@@ -1260,4 +1260,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>게임 또는 과부하 GPU 작업 실행 중 대기 중인 배치 작업 일시 중지</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>이 PC의 AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows와 함께 시작, 유휴 시 메모리 확보, 알림, 집 PC 사용</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>속도 및 메모리</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>성능 프리셋, 메모리 및 프로세서 제한, 부하를 낮추는 시점, 그래픽 카드와 엔진</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>모델 및 저장소</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>모델 폴더, 각 앱이 사용하는 모델, 비디오 출력</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>다른 장치</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다른 장치가 이 PC를 사용하도록 허용, 장치 페어링, 외부에서 접속</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>모양과 느낌</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>언어, 테마, 재질, 모서리, 밀도, 텍스트 크기, 모션</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>충돌 보고서와 전송되는 내용</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>설정으로 돌아가기</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>설정</value></data>
 </root>

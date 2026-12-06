@@ -1260,4 +1260,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>गेम या भारी GPU कार्य चलने के दौरान कतारबद्ध बैच कार्य रोकें</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>इस पीसी का AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Windows के साथ शुरू करें, निष्क्रिय होने पर मेमोरी खाली करें, सूचनाएँ और होम पीसी का उपयोग</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Windows के साथ शुरू करें, निष्क्रिय होने पर मेमोरी खाली करें, सूचनाएँ और होम पीसी का उपयोग</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>गति और मेमोरी</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>परफ़ॉर्मेंस प्रीसेट, मेमोरी और प्रोसेसर की सीमाएँ, कब धीमा करना है, ग्राफ़िक्स कार्ड और इंजन</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>परफ़ॉर्मेंस प्रीसेट, मेमोरी और प्रोसेसर की सीमाएँ, कब धीमा करना है, ग्राफ़िक्स कार्ड और इंजन</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>मॉडल और स्टोरेज</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ोल्डर, हर ऐप जो मॉडल इस्तेमाल करता है और वीडियो आउटपुट</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल फ़ोल्डर, हर ऐप जो मॉडल इस्तेमाल करता है और वीडियो आउटपुट</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>अन्य डिवाइस</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>दूसरे डिवाइस को इस पीसी का उपयोग करने दें, डिवाइस पेयर करें और घर से बाहर पहुँच</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>दूसरे डिवाइस को इस पीसी का उपयोग करने दें, डिवाइस पेयर करें और घर से बाहर पहुँच</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>रूप और अनुभव</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>भाषा, थीम, मटीरियल, कोने, घनत्व, टेक्स्ट का आकार और गति</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>भाषा, थीम, मटीरियल, कोने, घनत्व, टेक्स्ट का आकार और गति</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>गोपनीयता</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>क्रैश रिपोर्ट और क्या भेजा जाता है</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>क्रैश रिपोर्ट और क्या भेजा जाता है</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सेटिंग पर वापस जाएँ</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सेटिंग पर वापस जाएँ</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>सेटिंग</value></data>
 </root>

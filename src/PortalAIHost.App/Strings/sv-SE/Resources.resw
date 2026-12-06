@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Pausa köade batchjobb när ett spel eller tung GPU-belastning körs</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI på den här datorn</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Starta med Windows, frigör minne vid inaktivitet, aviseringar och använda en hemdator</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Starta med Windows, frigör minne vid inaktivitet, aviseringar och använda en hemdator</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Hastighet och minne</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prestandaförval, minnes- och processorgränser, när AI ska gå ner i tempo, grafikkort och motorer</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prestandaförval, minnes- och processorgränser, när AI ska gå ner i tempo, grafikkort och motorer</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modeller och lagring</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellmapp, modellen varje app använder och videoutdata</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellmapp, modellen varje app använder och videoutdata</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Andra enheter</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låt andra enheter använda den här datorn, koppla en enhet och åtkomst på resande fot</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låt andra enheter använda den här datorn, koppla en enhet och åtkomst på resande fot</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Utseende och känsla</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Språk, tema, material, hörn, täthet, textstorlek och rörelse</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Språk, tema, material, hörn, täthet, textstorlek och rörelse</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Integritet</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kraschrapporter och vad som skickas</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kraschrapporter och vad som skickas</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Inställningar</value></data>
 </root>

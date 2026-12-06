@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>執行遊戲或高負載 GPU 工作時暫停佇列中的批次作業</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>此電腦的 AI</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>隨 Windows 啟動、閒置時釋放記憶體、通知以及使用家用電腦</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>隨 Windows 啟動、閒置時釋放記憶體、通知以及使用家用電腦</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>速度與記憶體</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>效能預設、記憶體與處理器限制、何時降低負載、顯示卡與引擎</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>效能預設、記憶體與處理器限制、何時降低負載、顯示卡與引擎</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>模型與儲存空間</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>模型資料夾、每個應用程式使用的模型以及視訊輸出</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>模型資料夾、每個應用程式使用的模型以及視訊輸出</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>其他裝置</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許其他裝置使用此電腦、配對裝置以及離家存取</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允許其他裝置使用此電腦、配對裝置以及離家存取</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>外觀與操作感</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>語言、主題、材質、圓角、密度、文字大小與動態效果</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>語言、主題、材質、圓角、密度、文字大小與動態效果</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>隱私權</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當機報告及傳送的內容</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>當機報告及傳送的內容</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>返回設定</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回設定</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
 </root>

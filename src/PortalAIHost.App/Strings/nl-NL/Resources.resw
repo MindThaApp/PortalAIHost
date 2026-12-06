@@ -1257,4 +1257,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Batchtaken in de wachtrij pauzeren tijdens een game of zware GPU-belasting</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI van deze pc</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Met Windows starten, geheugen vrijmaken bij inactiviteit, meldingen en een thuis-pc gebruiken</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Met Windows starten, geheugen vrijmaken bij inactiviteit, meldingen en een thuis-pc gebruiken</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Snelheid en geheugen</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prestatievoorinstelling, geheugen- en processorlimieten, wanneer terugschakelen, videokaarten en engines</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prestatievoorinstelling, geheugen- en processorlimieten, wanneer terugschakelen, videokaarten en engines</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Modellen en opslag</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modellenmap, het model van elke app en videouitvoer</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modellenmap, het model van elke app en videouitvoer</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Andere apparaten</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat andere apparaten deze pc gebruiken, koppel een apparaat en toegang buitenshuis</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat andere apparaten deze pc gebruiken, koppel een apparaat en toegang buitenshuis</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Uiterlijk en gevoel</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Taal, thema, materiaal, hoeken, dichtheid, tekstgrootte en beweging</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Taal, thema, materiaal, hoeken, dichtheid, tekstgrootte en beweging</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Crashrapporten en wat er wordt verzonden</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Crashrapporten en wat er wordt verzonden</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Terug naar Instellingen</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Terug naar Instellingen</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Instellingen</value></data>
 </root>

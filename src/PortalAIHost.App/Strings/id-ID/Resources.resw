@@ -1260,4 +1260,25 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsBatchPauseGpu.Content" xml:space="preserve">
     <value>Jeda tugas batch dalam antrean saat game atau beban GPU berat berjalan</value>
   </data>
+  <data name="SettingsPageAiTitle.Text" xml:space="preserve"><value>AI di PC ini</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mulai bersama Windows, bebaskan memori saat tidak aktif, notifikasi, dan memakai PC rumah</value></data>
+  <data name="SettingsPageAi.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mulai bersama Windows, bebaskan memori saat tidak aktif, notifikasi, dan memakai PC rumah</value></data>
+  <data name="SettingsPageSpeedTitle.Text" xml:space="preserve"><value>Kecepatan dan memori</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Preset kinerja, batas memori dan prosesor, kapan mengurangi beban, kartu grafis, dan mesin</value></data>
+  <data name="SettingsPageSpeed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Preset kinerja, batas memori dan prosesor, kapan mengurangi beban, kartu grafis, dan mesin</value></data>
+  <data name="SettingsPageModelsTitle.Text" xml:space="preserve"><value>Model dan penyimpanan</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Folder model, model yang dipakai setiap aplikasi, dan keluaran video</value></data>
+  <data name="SettingsPageModels.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Folder model, model yang dipakai setiap aplikasi, dan keluaran video</value></data>
+  <data name="SettingsPageDevicesTitle.Text" xml:space="preserve"><value>Perangkat lain</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat lain memakai PC ini, pasangkan perangkat, dan akses dari luar rumah</value></data>
+  <data name="SettingsPageDevices.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Izinkan perangkat lain memakai PC ini, pasangkan perangkat, dan akses dari luar rumah</value></data>
+  <data name="SettingsPageLookTitle.Text" xml:space="preserve"><value>Tampilan dan nuansa</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bahasa, tema, material, sudut, kepadatan, ukuran teks, dan gerakan</value></data>
+  <data name="SettingsPageLook.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bahasa, tema, material, sudut, kepadatan, ukuran teks, dan gerakan</value></data>
+  <data name="SettingsPagePrivacyTitle.Text" xml:space="preserve"><value>Privasi</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laporan kerusakan dan apa yang dikirim</value></data>
+  <data name="SettingsPagePrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laporan kerusakan dan apa yang dikirim</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
+  <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
+  <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Pengaturan</value></data>
 </root>
