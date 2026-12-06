@@ -150,6 +150,8 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(UploadInfo))]
 [JsonSerializable(typeof(FaceAnalyseRequest))]
 [JsonSerializable(typeof(FaceAnalyseResponse))]
+[JsonSerializable(typeof(FaceEmbedRequest))]
+[JsonSerializable(typeof(FaceEmbedResponse))]
 [JsonSerializable(typeof(EmbedRequest))]
 [JsonSerializable(typeof(EmbedResponse))]
 [JsonSerializable(typeof(List<VisionModelInfo>))]

@@ -109,6 +109,31 @@ public sealed class FaceAnalyseResponse
     public int Height { get; set; }
 }
 
+/// <summary>POST /host/faces/embed.</summary>
+public sealed class FaceEmbedRequest
+{
+    /// <summary>The id of one of this app's picture uploads.</summary>
+    public string? UploadId { get; set; }
+
+    /// <summary>x, y, width, height in pixels of the upright picture: the face the caller chose.</summary>
+    public double[]? Box { get; set; }
+
+    /// <summary>The face embedding model (an id from GET /host/vision/models with task <c>face</c>). Default: the built-in one.</summary>
+    public string? Model { get; set; }
+}
+
+/// <summary>Answer of POST /host/faces/embed: the one face that matched the requested box.</summary>
+public sealed class FaceEmbedResponse
+{
+    public required FaceModelRef Model { get; set; }
+
+    /// <summary>The detected face that was embedded (its own box, score, landmarks and quality).</summary>
+    public required FaceInfo Face { get; set; }
+
+    public int Width { get; set; }
+    public int Height { get; set; }
+}
+
 /// <summary>One item of POST /host/vision/embed: exactly one of <see cref="UploadId"/> and <see cref="Text"/>.</summary>
 public sealed class EmbedItemRequest
 {

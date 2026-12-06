@@ -129,6 +129,8 @@ public sealed class CaptionOcrDeviceTests : IAsyncLifetime
         {
             (Routes.VisionCaption, """{ "upload_id": "upl_00000000000000000000000000000000" }"""),
             (Routes.VisionOcr, """{ "upload_id": "upl_00000000000000000000000000000000" }"""),
+            (Routes.FacesEmbed, """{ "upload_id": "upl_00000000000000000000000000000000", "box": [1, 2, 3, 4] }"""),
+            (Routes.FacesEmbed, """{ "upload_id": """),
 
             // The device check comes before the body is read: a malformed body still answers feature_disabled.
             (Routes.VisionCaption, """{ "upload_id": """),
@@ -161,7 +163,7 @@ public sealed class CaptionOcrDeviceTests : IAsyncLifetime
             MaxConcurrent = 1,
         }, CancellationToken.None);
 
-        foreach (var route in new[] { Routes.VisionCaption, Routes.VisionOcr })
+        foreach (var route in new[] { Routes.VisionCaption, Routes.VisionOcr, Routes.FacesEmbed })
         {
             using var request = _host.Authed(HttpMethod.Post, route, created.Token, """{ "upload_id": """);
             using var response = await _host.Http.SendAsync(request);
