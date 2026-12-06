@@ -32,3 +32,4 @@ deleting user data, creating repos or accounts, and brand or identity choices. E
 - 2026-12-06, owner: 1.0.9 contains the vision groundwork, refreshed guides, cleanups and the 20-language text; faces stay in portable builds only.
 - 2026-12-06, owner via Orchestrator: MP4 AAC uses the Windows encoder for this version; `host/aac-mf` goes into the next release line (1.0.9) as normal, after review and tests; ffmpeg native AAC next version.
 - 2026-12-06, Orchestrator: signing key and `sentry-dsn.txt` are backed up and hash-verified in the owner's backup folder.
+- 2026-12-06, coordinator: local API server (spec 26 s3) is owned by the Host in its Settings as "tool tokens": off by default, per-token limits, the user approves each token in the Host, no API to mint or revoke tokens; AI Portal may deep-link to the Host page. Scheduled for 1.0.10, after 1.0.9.
