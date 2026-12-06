@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zurück zu den Einstellungen</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zurück zu den Einstellungen</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Tool-Zugriff</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skripte und andere Tools auf diesem PC dürfen die KI nutzen</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skripte und andere Tools auf diesem PC dürfen die KI nutzen</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Tool-Zugriff</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Tools auf diesem PC zulassen</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tools auf diesem PC zulassen</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tool-Zugriff ein- oder ausschalten. Erstellte Tokens bleiben erhalten, solange er aus ist.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Ein</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Aus</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Standardmäßig aus. Ein Tool-Token erlaubt einem Skript, Editor oder Befehlszeilenprogramm auf diesem PC, die KI hier zu nutzen, ohne eine App zu verwenden. Tokens funktionieren nur auf diesem PC, nie von anderen Geräten. Jedes Token hat Grenzen: was es darf, wie viele Anfragen pro Minute, wie viele gleichzeitig und wann es abläuft. Sie können ein Token jederzeit widerrufen. Der Token-Text wird nur einmal angezeigt, wenn Sie ihn erstellen.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Der Tool-Zugriff ist aus. Kein Tool kann ein Token nutzen, und neue Tokens können nicht erstellt werden. Erstellte Tokens bleiben erhalten und funktionieren wieder, sobald Sie ihn einschalten.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Tool-Tokens</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Token erstellen</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ein Token für ein Tool erstellen. Name und Grenzen prüfen Sie vorher.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ein Token für ein Tool erstellen. Name und Grenzen prüfen Sie vorher.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Token erstellen</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Noch keine Tool-Tokens. Wählen Sie „Token erstellen“, um eines für ein Skript oder einen Editor zu erstellen.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dieses Token widerrufen. Das Tool funktioniert sofort nicht mehr. Das Token bleibt ausgegraut in der Liste.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dieses Token widerrufen. Das Tool funktioniert sofort nicht mehr. Das Token bleibt ausgegraut in der Liste.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Widerrufen</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Fragen stellen und schriftliche Antworten erhalten</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Text in Zahlen umwandeln, um nach Bedeutung zu suchen</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Bilder erstellen und ändern</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Kurze Videos erstellen</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Text in Sprache und Sprache in Text umwandeln</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Geben Sie dem Token einen Namen mit höchstens 64 Zeichen.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Wählen Sie mindestens eine Berechtigung für das Token.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Anfragen pro Minute müssen eine ganze Zahl von {0} bis {1} sein.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Gleichzeitige Anfragen müssen eine ganze Zahl von {0} bis {1} sein.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Die Tage müssen eine ganze Zahl von {0} bis {1} sein.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Füllen Sie die Felder oben aus, um zu sehen, was dieses Token erlaubt.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>„{0}“ darf nutzen: {1}. Es darf bis zu {2} Anfragen pro Minute senden und {3} gleichzeitig ausführen. {4} Es funktioniert nur auf diesem PC, und Sie können es jederzeit widerrufen.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Läuft am {0} ab.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Läuft nie ab.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Am {0} abgelaufen.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Widerrufen</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Abgelaufen</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Pausiert: Tool-Zugriff ist aus</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Zuletzt verwendet {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Noch nie verwendet</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Darf nutzen: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Bis zu {0} Anfragen pro Minute, {1} gleichzeitig</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} widerrufen</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token „{0}“ wurde erstellt.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>„{0}“ widerrufen?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Das Tool, das „{0}“ nutzt, funktioniert sofort nicht mehr. Das lässt sich nicht rückgängig machen, aber Sie können ein neues Token erstellen. Das Token bleibt ausgegraut in der Liste.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Widerrufen</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>„{0}“ wurde widerrufen.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Name</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Zum Beispiel: Build-Skript</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Was das Token darf</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Anfragen pro Minute</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Gleichzeitige Anfragen</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Läuft ab nach (Tagen)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Läuft nie ab</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Das Token funktioniert, bis Sie es widerrufen. Ein Token ohne Ablauf ist riskanter, wenn es in falsche Hände gerät.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Was dieses Token erlaubt</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Tool-Token erstellen</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Token erstellen</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Ihr neues Token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token für „{0}“. Fügen Sie es in das Tool ein.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Dies ist das einzige Mal, dass Sie dieses Token sehen können. Kopieren Sie es jetzt. Wenn Sie es verlieren, widerrufen Sie es und erstellen ein neues.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Tool-Token</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>In die Zwischenablage kopiert.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopieren nicht möglich. Markieren Sie den Text und kopieren Sie ihn selbst.</value></data>
 </root>

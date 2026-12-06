@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กลับไปที่การตั้งค่า</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อนุญาตให้สคริปต์และเครื่องมืออื่นบนพีซีเครื่องนี้ใช้ AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>อนุญาตเครื่องมือบนพีซีเครื่องนี้</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหรือปิดการเข้าถึงของเครื่องมือ โทเค็นที่สร้างไว้จะยังอยู่ขณะปิด</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>ปิดไว้ตามค่าเริ่มต้น โทเค็นเครื่องมือทำให้สคริปต์ โปรแกรมแก้ไข หรือโปรแกรมบรรทัดคำสั่งบนพีซีเครื่องนี้ใช้ AI ที่นี่ได้โดยไม่ต้องผ่านแอป โทเค็นใช้ได้เฉพาะบนพีซีเครื่องนี้ ไม่ใช่จากอุปกรณ์อื่น โทเค็นแต่ละอันมีขีดจำกัด คือทำอะไรได้บ้าง กี่คำขอต่อนาที กี่คำขอพร้อมกัน และหมดอายุเมื่อใด คุณเพิกถอนโทเค็นได้ทุกเมื่อ ข้อความโทเค็นจะแสดงเพียงครั้งเดียวตอนที่คุณสร้าง</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>การเข้าถึงของเครื่องมือปิดอยู่ ไม่มีเครื่องมือใดใช้โทเค็นได้ และสร้างโทเค็นใหม่ไม่ได้ โทเค็นที่สร้างไว้จะยังอยู่และใช้ได้อีกเมื่อคุณเปิด</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างโทเค็นสำหรับเครื่องมือ คุณจะตรวจสอบชื่อและขีดจำกัดก่อน</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>ยังไม่มีโทเค็นเครื่องมือ เลือกสร้างโทเค็นเพื่อสร้างสำหรับสคริปต์หรือโปรแกรมแก้ไข</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิกถอนโทเค็นนี้ เครื่องมือจะหยุดทำงานทันที โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>แชต</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>ถามคำถามและรับคำตอบเป็นข้อความ</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>เอ็มเบดดิง</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>แปลงข้อความเป็นตัวเลขเพื่อค้นหาตามความหมาย</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>รูปภาพ</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>สร้างและแก้ไขรูปภาพ</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>วิดีโอ</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>สร้างวิดีโอสั้น</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>เสียงพูด</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>แปลงข้อความเป็นเสียงพูดและเสียงพูดเป็นข้อความ</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>ตั้งชื่อโทเค็นไม่เกิน 64 ตัวอักษร</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>เลือกสิ่งที่โทเค็นทำได้อย่างน้อยหนึ่งอย่าง</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>จำนวนคำขอต่อนาทีต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>จำนวนคำขอพร้อมกันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>จำนวนวันต้องเป็นจำนวนเต็มตั้งแต่ {0} ถึง {1}</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>กรอกช่องด้านบนเพื่อดูว่าโทเค็นนี้อนุญาตอะไรบ้าง</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” ใช้ได้: {1} ส่งคำขอได้สูงสุด {2} ครั้งต่อนาที และทำงานพร้อมกันได้ {3} คำขอ {4} ใช้ได้เฉพาะบนพีซีเครื่องนี้ และคุณเพิกถอนได้ทุกเมื่อ</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>หมดอายุวันที่ {0}</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>หมดอายุเมื่อวันที่ {0}</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>ใช้งานอยู่</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>เพิกถอนแล้ว</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>หมดอายุแล้ว</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>หยุดชั่วคราว: การเข้าถึงของเครื่องมือปิดอยู่</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>ใช้ล่าสุด {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>ยังไม่เคยใช้</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>ใช้ได้: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>สูงสุด {0} คำขอต่อนาที พร้อมกัน {1} คำขอ</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>เพิกถอน {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>สร้างโทเค็น “{0}” แล้ว</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>เพิกถอน “{0}” หรือไม่</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>เครื่องมือที่ใช้ “{0}” จะหยุดทำงานทันที ย้อนกลับไม่ได้ แต่คุณสร้างโทเค็นใหม่ได้ โทเค็นยังอยู่ในรายการเป็นสีจาง</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>เพิกถอน</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>เพิกถอน “{0}” แล้ว</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>ชื่อ</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>ตัวอย่าง: สคริปต์บิลด์</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>สิ่งที่โทเค็นทำได้</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>คำขอต่อนาที</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>หมดอายุใน (วัน)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>ไม่มีวันหมดอายุ</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>โทเค็นใช้ได้จนกว่าคุณจะเพิกถอน โทเค็นที่ไม่มีวันหมดอายุเสี่ยงกว่าหากรั่วไหล</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>สิ่งที่โทเค็นนี้อนุญาต</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>โทเค็นใหม่ของคุณ</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>โทเค็นสำหรับ “{0}” วางลงในเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>นี่เป็นครั้งเดียวที่คุณจะเห็นโทเค็นนี้ คัดลอกตอนนี้ ถ้าทำหาย ให้เพิกถอนแล้วสร้างใหม่</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>โทเค็นเครื่องมือ</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>คัดลอกไปยังคลิปบอร์ดแล้ว</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเอง</value></data>
 </root>

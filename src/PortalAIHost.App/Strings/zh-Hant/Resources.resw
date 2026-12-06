@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>返回設定</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回設定</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>工具存取</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許此電腦上的指令碼和其他工具使用 AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>允許此電腦上的指令碼和其他工具使用 AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>工具存取</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>允許此電腦上的工具</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允許此電腦上的工具</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟或關閉工具存取。關閉期間，已建立的權杖會保留。</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>開啟</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>關閉</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>預設為關閉。工具權杖讓此電腦上的指令碼、編輯器或命令列程式不需經過應用程式，就能使用這裡的 AI。權杖只在此電腦上有效，無法從其他裝置使用。每個權杖都有限制：可以做什麼、每分鐘多少要求、同時多少要求，以及何時到期。你可以隨時撤銷權杖。權杖文字只會在建立時顯示一次。</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>工具存取已關閉。沒有工具可以使用權杖，也無法建立新權杖。已建立的權杖會保留，重新開啟後即可再次使用。</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>工具權杖</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>建立權杖</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>為工具建立權杖。建立前會先讓你確認名稱和限制。</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>為工具建立權杖。建立前會先讓你確認名稱和限制。</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>建立權杖</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>還沒有工具權杖。選擇「建立權杖」，為指令碼或編輯器建立一個。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>撤銷此權杖。工具會立即停止運作。權杖會以灰色保留在清單中。</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>撤銷此權杖。工具會立即停止運作。權杖會以灰色保留在清單中。</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>撤銷</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>、</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>提問並取得文字回答</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>嵌入</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>將文字轉換為數字，用於依意義搜尋</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>影像</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>產生和修改圖片</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>影片</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>產生短影片</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>語音</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>將文字轉為語音，將語音轉為文字</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>請為權杖命名，最多 64 個字元。</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>請至少勾選一項權杖可以執行的操作。</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>每分鐘要求數必須是 {0} 到 {1} 之間的整數。</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>同時要求數必須是 {0} 到 {1} 之間的整數。</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>天數必須是 {0} 到 {1} 之間的整數。</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>填寫上方欄位，即可查看此權杖允許的內容。</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>「{0}」可使用：{1}。每分鐘最多傳送 {2} 個要求，同時最多執行 {3} 個。{4}僅在此電腦上有效，你可以隨時撤銷。</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>到期日：{0}。</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>永不到期。</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>已於 {0} 到期。</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>有效</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>已撤銷</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>已到期</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>已暫停：工具存取已關閉</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>上次使用：{0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>從未使用</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>可使用：{0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>每分鐘最多 {0} 個要求，同時最多 {1} 個</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>撤銷 {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>已建立權杖「{0}」。</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>撤銷「{0}」？</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>使用「{0}」的工具會立即停止運作。此操作無法復原，但你可以建立新權杖。權杖會以灰色保留在清單中。</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>撤銷</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>已撤銷「{0}」。</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>名稱</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>例如：建置指令碼</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>權杖可以做什麼</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>每分鐘要求數</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>同時要求數</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>有效期（天）</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>永不到期</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>權杖在你撤銷之前一直有效。永不到期的權杖一旦外洩，風險更大。</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>此權杖允許的內容</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>建立工具權杖</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>建立權杖</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>你的新權杖</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>「{0}」的權杖。請貼到工具中。</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>這是你唯一一次看到此權杖的機會。請現在複製。如果遺失，請撤銷它並建立新權杖。</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>工具權杖</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>複製</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>完成</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>已複製到剪貼簿。</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>無法複製。請選取文字後自行複製。</value></data>
 </root>

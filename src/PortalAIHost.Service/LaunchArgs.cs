@@ -62,6 +62,7 @@ internal static class LaunchArgs
             return link switch
             {
                 "settings/performance" => "settings/performance",
+                "tools" or "settings/tools" => "settings/tools",
                 "models" => "models",
                 "apps" => "apps",
                 "try" => "tryit",

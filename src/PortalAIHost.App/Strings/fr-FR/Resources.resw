@@ -1281,4 +1281,78 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Retour aux paramètres</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Retour aux paramètres</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Accès des outils</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser les scripts et autres outils de ce PC à utiliser l'IA</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Autoriser les scripts et autres outils de ce PC à utiliser l'IA</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Accès des outils</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Autoriser les outils sur ce PC</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Autoriser les outils sur ce PC</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Activer ou désactiver l'accès des outils. Les jetons créés sont conservés tant qu'il est désactivé.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Activé</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Désactivé par défaut. Un jeton d'outil permet à un script, un éditeur ou un programme en ligne de commande de ce PC d'utiliser l'IA ici sans passer par une application. Les jetons fonctionnent uniquement sur ce PC, jamais depuis d'autres appareils. Chaque jeton a des limites : ce qu'il peut faire, le nombre de requêtes par minute, le nombre simultané et sa date d'expiration. Vous pouvez révoquer un jeton à tout moment. Le texte du jeton n'est affiché qu'une seule fois, à sa création.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>L'accès des outils est désactivé. Aucun outil ne peut utiliser de jeton et aucun nouveau jeton ne peut être créé. Les jetons créés sont conservés et refonctionnent dès que vous l'activez.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Jetons d'outil</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Créer un jeton</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Créer un jeton pour un outil. Vous vérifiez d'abord son nom et ses limites.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Créer un jeton pour un outil. Vous vérifiez d'abord son nom et ses limites.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Créer un jeton</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Aucun jeton d'outil pour l'instant. Choisissez « Créer un jeton » pour en créer un pour un script ou un éditeur.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Révoquer ce jeton. L'outil cesse de fonctionner aussitôt. Le jeton reste dans la liste, grisé.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Révoquer ce jeton. L'outil cesse de fonctionner aussitôt. Le jeton reste dans la liste, grisé.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Révoquer</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Discussion</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Poser des questions et recevoir des réponses écrites</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Transformer du texte en nombres pour chercher par le sens</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Images</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Créer et modifier des images</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Vidéo</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Créer de courtes vidéos</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Voix</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Transformer du texte en voix et la voix en texte</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Donnez un nom au jeton, 64 caractères au maximum.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Cochez au moins une chose que le jeton peut faire.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Les requêtes par minute doivent être un nombre entier de {0} à {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Les requêtes simultanées doivent être un nombre entier de {0} à {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Les jours doivent être un nombre entier de {0} à {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Remplissez les champs ci-dessus pour voir ce que ce jeton autorisera.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>« {0} » peut utiliser : {1}. Il peut envoyer jusqu'à {2} requêtes par minute et en exécuter {3} à la fois. {4} Il fonctionne uniquement sur ce PC et vous pouvez le révoquer à tout moment.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Expire le {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>N'expire jamais.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>A expiré le {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Actif</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Révoqué</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Expiré</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>En pause : l'accès des outils est désactivé</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Dernière utilisation : {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Jamais utilisé</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Peut utiliser : {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Jusqu'à {0} requêtes par minute, {1} à la fois</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Révoquer {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Le jeton « {0} » a été créé.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Révoquer « {0} » ?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>L'outil qui utilise « {0} » cesse de fonctionner aussitôt. C'est irréversible, mais vous pouvez créer un nouveau jeton. Le jeton reste dans la liste, grisé.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Révoquer</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>« {0} » a été révoqué.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Nom</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Par exemple : script de build</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Ce que le jeton peut faire</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Requêtes par minute</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Requêtes simultanées</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Expire après (jours)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>N'expire jamais</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Le jeton fonctionne jusqu'à ce que vous le révoquiez. Un jeton sans expiration est plus risqué s'il fuite.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Ce que ce jeton autorise</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Créer un jeton d'outil</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Créer le jeton</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Votre nouveau jeton</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Jeton pour « {0} ». Collez-le dans l'outil.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>C'est la seule fois que vous pouvez voir ce jeton. Copiez-le maintenant. Si vous le perdez, révoquez-le et créez-en un nouveau.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Jeton d'outil</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Copier</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Terminé</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Copié dans le presse-papiers.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Copie impossible. Sélectionnez le texte et copiez-le vous-même.</value></data>
 </root>

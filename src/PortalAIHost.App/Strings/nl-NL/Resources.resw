@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Terug naar Instellingen</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Terug naar Instellingen</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat scripts en andere tools op deze pc de AI gebruiken</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat scripts en andere tools op deze pc de AI gebruiken</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Tools op deze pc toestaan</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tools op deze pc toestaan</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schakel toegang voor tools in of uit. Gemaakte tokens blijven bewaard zolang het uit staat.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Standaard uit. Met een tooltoken kan een script, editor of opdrachtregelprogramma op deze pc hier de AI gebruiken zonder via een app te gaan. Tokens werken alleen op deze pc, nooit vanaf andere apparaten. Elk token heeft limieten: wat het mag doen, hoeveel verzoeken per minuut, hoeveel tegelijk en wanneer het verloopt. U kunt een token op elk moment intrekken. De tekst van het token wordt maar één keer getoond, bij het maken.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Toegang voor tools staat uit. Geen enkele tool kan een token gebruiken en er kunnen geen nieuwe tokens worden gemaakt. Gemaakte tokens blijven bewaard en werken weer zodra u het inschakelt.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Tooltokens</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Token maken</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Maak een token voor een tool. U controleert eerst de naam en de limieten.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Maak een token voor een tool. U controleert eerst de naam en de limieten.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Token maken</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Nog geen tooltokens. Kies Token maken om er een te maken voor een script of editor.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dit token intrekken. De tool werkt meteen niet meer. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dit token intrekken. De tool werkt meteen niet meer. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Intrekken</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Vragen stellen en geschreven antwoorden krijgen</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Tekst omzetten in getallen om op betekenis te zoeken</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Afbeeldingen maken en wijzigen</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Korte video's maken</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Spraak</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Tekst in spraak en spraak in tekst omzetten</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Geef het token een naam van maximaal 64 tekens.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Vink minstens één ding aan dat het token mag doen.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Verzoeken per minuut moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Gelijktijdige verzoeken moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Dagen moet een geheel getal van {0} tot {1} zijn.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Vul de velden hierboven in om te zien wat dit token toestaat.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” mag gebruiken: {1}. Het mag maximaal {2} verzoeken per minuut sturen en {3} tegelijk uitvoeren. {4} Het werkt alleen op deze pc en u kunt het op elk moment intrekken.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Verloopt op {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Verloopt nooit.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Verlopen op {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Actief</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Ingetrokken</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Verlopen</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Gepauzeerd: toegang voor tools staat uit</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Laatst gebruikt: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Nog nooit gebruikt</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Mag gebruiken: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Maximaal {0} verzoeken per minuut, {1} tegelijk</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>{0} intrekken</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token “{0}” is gemaakt.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>“{0}” intrekken?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>De tool die “{0}” gebruikt, werkt meteen niet meer. Dit kan niet ongedaan worden gemaakt, maar u kunt een nieuw token maken. Het token blijft grijs in de lijst staan.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Intrekken</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” is ingetrokken.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Naam</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Bijvoorbeeld: buildscript</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Wat het token mag doen</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Verzoeken per minuut</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Gelijktijdige verzoeken</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Verloopt na (dagen)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Verloopt nooit</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Het token werkt tot u het intrekt. Een token dat nooit verloopt is riskanter als het uitlekt.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Wat dit token toestaat</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Een tooltoken maken</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Token maken</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Uw nieuwe token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token voor “{0}”. Plak het in de tool.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Dit is de enige keer dat u dit token kunt zien. Kopieer het nu. Als u het kwijtraakt, trek het dan in en maak een nieuw token.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Tooltoken</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Naar het klembord gekopieerd.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Kopiëren is mislukt. Selecteer de tekst en kopieer hem zelf.</value></data>
 </root>

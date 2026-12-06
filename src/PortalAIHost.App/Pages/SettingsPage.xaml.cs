@@ -12,7 +12,7 @@ using PortalAIHost.App.ViewModels;
 namespace PortalAIHost.App.Pages;
 
 /// <summary>
-/// Settings: a home with six topics, and one topic page at a time (a content swap inside this page, so the main
+/// Settings: a home with seven topics, and one topic page at a time (a content swap inside this page, so the main
 /// navigation never changes). Every topic page is bound to the one <see cref="SettingsViewModel"/> this page owns.
 /// </summary>
 public sealed partial class SettingsPage : Page
@@ -24,6 +24,7 @@ public sealed partial class SettingsPage : Page
     {
         ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
+        Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         InitializeComponent();
         ViewModel.PropertyChanged += (_, e) =>
         {
@@ -36,6 +37,8 @@ public sealed partial class SettingsPage : Page
     public SettingsViewModel ViewModel { get; }
 
     public AppModelsViewModel AppModels { get; }
+
+    public ToolAccessViewModel Tools { get; }
 
     private void ShowSeverity() => ResultBar.Severity = ViewModel.MessageKind switch
     {
@@ -52,6 +55,7 @@ public sealed partial class SettingsPage : Page
         SettingsSections.Models => new ModelsSettings(ViewModel, AppModels),
         SettingsSections.Devices => new DevicesSettings(ViewModel),
         SettingsSections.Look => new LookSettings(ViewModel),
+        SettingsSections.Tools => new ToolsSettings(Tools),
         _ => new PrivacySettings(ViewModel),
     };
 
@@ -62,6 +66,7 @@ public sealed partial class SettingsPage : Page
         SettingsSections.Models => (ModelsButton, ModelsTitle),
         SettingsSections.Devices => (DevicesButton, DevicesTitle),
         SettingsSections.Look => (LookButton, LookTitle),
+        SettingsSections.Tools => (ToolsButton, ToolsTitle),
         _ => (PrivacyButton, PrivacyTitle),
     };
 
@@ -87,7 +92,7 @@ public sealed partial class SettingsPage : Page
         });
     }
 
-    /// <summary>Goes back to the six topics and puts the focus on the topic just left.</summary>
+    /// <summary>Goes back to the seven topics and puts the focus on the topic just left.</summary>
     public void ShowHome()
     {
         var left = _currentPage;
@@ -185,6 +190,7 @@ public sealed partial class SettingsPage : Page
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         _ = AppModels.LoadAsync();
+        _ = Tools.LoadAsync();
         await ViewModel.LoadAsync();
         ShowPendingSection();
     }

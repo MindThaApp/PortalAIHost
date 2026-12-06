@@ -29,10 +29,10 @@ public class SettingsPagesResourceTests
             .Append(Path.Combine(AppDir, "Pages", "SettingsPage.xaml"));
 
     [Fact]
-    public void The_settings_pages_are_the_six_topics()
+    public void The_settings_pages_are_the_seven_topics()
     {
         var files = Directory.GetFiles(Path.Combine(AppDir, "Pages", "Settings"), "*Settings.xaml").Select(f => Path.GetFileNameWithoutExtension(f)!).OrderBy(n => n).ToArray();
-        Assert.Equal(["AiSettings", "DevicesSettings", "LookSettings", "ModelsSettings", "PrivacySettings", "SpeedSettings"], files);
+        Assert.Equal(["AiSettings", "DevicesSettings", "LookSettings", "ModelsSettings", "PrivacySettings", "SpeedSettings", "ToolsSettings"], files);
     }
 
     [Fact]
@@ -58,6 +58,7 @@ public class SettingsPagesResourceTests
     [InlineData("Devices")]
     [InlineData("Look")]
     [InlineData("Privacy")]
+    [InlineData("Tools")]
     public void Each_topic_has_a_title_and_a_tip_in_every_language(string page)
     {
         foreach (var lang in Directory.GetDirectories(Path.Combine(AppDir, "Strings")).Select(Path.GetFileName))

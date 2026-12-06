@@ -1277,4 +1277,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back to Settings</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Back to Settings</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Tool access</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Let scripts and other tools on this PC use the AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Let scripts and other tools on this PC use the AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Tool access</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Allow tools on this PC</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Allow tools on this PC</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Turn tool access on or off. Tokens you made are kept while it is off.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Off by default. A tool token lets a script, editor or command-line program on this PC use the AI here without going through an app. Tokens work on this PC only, never from other devices. Each token has limits: what it may do, how many requests a minute, how many at once, and when it expires. You can revoke a token at any time. The token text is shown only once, when you make it.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Tool access is off. No tool can use a token and no new token can be made. Tokens you made are kept and work again when you turn this on.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Tool tokens</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Create token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Make a token for a tool. You check its name and limits first.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Make a token for a tool. You check its name and limits first.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Create token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>No tool tokens yet. Choose Create token to make one for a script or editor.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Revoke this token. The tool stops working at once. The token stays in the list, greyed out.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Revoke this token. The tool stops working at once. The token stays in the list, greyed out.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Ask questions and get written answers</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embeddings</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Turn text into numbers for search by meaning</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Images</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Make and change pictures</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Make short videos</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Speech</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Turn text into speech and speech into text</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Give the token a name, up to 64 characters.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Tick at least one thing the token may do.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Requests a minute must be a whole number from {0} to {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Requests at once must be a whole number from {0} to {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Days must be a whole number from {0} to {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Fill in the fields above to see what this token will allow.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” may use: {1}. It may send up to {2} requests a minute and run {3} at once. {4} It works on this PC only, and you can revoke it at any time.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Expires on {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Never expires.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Expired on {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Revoked</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Paused: tool access is off</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Last used {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Never used</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>May use: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Up to {0} requests a minute, {1} at once</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Revoke {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token “{0}” was created.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Revoke “{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>The tool using “{0}” stops working at once. This cannot be undone, but you can make a new token. The token stays in the list, greyed out.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” was revoked.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Name</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>For example: Build script</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>What the token may do</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Requests a minute</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Requests at once</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Expires after (days)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Never expires</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>The token works until you revoke it. A token that never expires is riskier if it leaks.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>What this token allows</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Create a tool token</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Create token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Your new token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token for “{0}”. Paste it into the tool.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>This is the only time you can see this token. Copy it now. If you lose it, revoke it and make a new one.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Tool token</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Done</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Could not copy. Select the text and copy it yourself.</value></data>
 </root>

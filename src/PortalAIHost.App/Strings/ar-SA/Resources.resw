@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>العودة إلى الإعدادات</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح للنصوص البرمجية والأدوات الأخرى على هذا الكمبيوتر باستخدام الذكاء الاصطناعي</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>السماح للنصوص البرمجية والأدوات الأخرى على هذا الكمبيوتر باستخدام الذكاء الاصطناعي</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>السماح بالأدوات على هذا الكمبيوتر</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>السماح بالأدوات على هذا الكمبيوتر</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تشغيل وصول الأدوات أو إيقافه. تبقى الرموز التي أنشأتها محفوظة أثناء إيقافه.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يتيح رمز الأداة لنص برمجي أو محرر أو برنامج سطر أوامر على هذا الكمبيوتر استخدام الذكاء الاصطناعي هنا دون المرور عبر تطبيق. تعمل الرموز على هذا الكمبيوتر فقط ولا تعمل من أجهزة أخرى. لكل رمز حدود: ما يُسمح له بفعله، وعدد الطلبات في الدقيقة، وعدد الطلبات المتزامنة، وموعد انتهاء الصلاحية. يمكنك إلغاء أي رمز في أي وقت. يظهر نص الرمز مرة واحدة فقط عند إنشائه.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>وصول الأدوات متوقف. لا تستطيع أي أداة استخدام رمز، ولا يمكن إنشاء رموز جديدة. تبقى الرموز التي أنشأتها محفوظة وتعمل من جديد عند تشغيله.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>رموز الأدوات</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إنشاء رمز</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إنشاء رمز لأداة. تراجع اسمه وحدوده أولًا.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إنشاء رمز لأداة. تراجع اسمه وحدوده أولًا.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>إنشاء رمز</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>لا توجد رموز أدوات بعد. اختر «إنشاء رمز» لإنشاء رمز لنص برمجي أو محرر.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إلغاء هذا الرمز. تتوقف الأداة عن العمل فورًا. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إلغاء هذا الرمز. تتوقف الأداة عن العمل فورًا. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>،</value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>طرح الأسئلة والحصول على إجابات مكتوبة</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>التضمينات</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>تحويل النص إلى أرقام للبحث بالمعنى</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>الصور</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>إنشاء الصور وتعديلها</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>الفيديو</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>إنشاء مقاطع فيديو قصيرة</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>الكلام</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>تحويل النص إلى كلام والكلام إلى نص</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>أعطِ الرمز اسمًا لا يزيد على 64 حرفًا.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>حدد شيئًا واحدًا على الأقل يُسمح للرمز بفعله.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>يجب أن يكون عدد الطلبات في الدقيقة عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>يجب أن يكون عدد الطلبات المتزامنة عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>يجب أن يكون عدد الأيام عددًا صحيحًا من {0} إلى {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>املأ الحقول أعلاه لمعرفة ما سيسمح به هذا الرمز.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>يمكن للرمز «{0}» استخدام: {1}. يمكنه إرسال حتى {2} طلبًا في الدقيقة وتشغيل {3} طلبًا في آن واحد. {4} يعمل على هذا الكمبيوتر فقط، ويمكنك إلغاؤه في أي وقت.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>تنتهي صلاحيته في {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>لا تنتهي صلاحيته أبدًا.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>انتهت صلاحيته في {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>نشط</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>ملغى</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>منتهي الصلاحية</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>متوقف مؤقتًا: وصول الأدوات متوقف</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>آخر استخدام: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>لم يُستخدم قط</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>يمكنه استخدام: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>حتى {0} طلبًا في الدقيقة، و{1} في آن واحد</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>إلغاء {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>تم إنشاء الرمز «{0}».</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>هل تريد إلغاء «{0}»؟</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>ستتوقف الأداة التي تستخدم «{0}» عن العمل فورًا. لا يمكن التراجع عن ذلك، لكن يمكنك إنشاء رمز جديد. يبقى الرمز في القائمة باللون الرمادي.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>تم إلغاء «{0}».</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>مثال: نص البناء البرمجي</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>ما يُسمح للرمز بفعله</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>الطلبات في الدقيقة</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>الطلبات المتزامنة</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>تنتهي بعد (أيام)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>لا تنتهي صلاحيته</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>يعمل الرمز حتى تلغيه. الرمز الذي لا تنتهي صلاحيته أكثر خطورة إذا تسرّب.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>ما يسمح به هذا الرمز</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>إنشاء رمز أداة</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>إنشاء الرمز</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>الرمز الجديد</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>الرمز الخاص بـ«{0}». الصقه في الأداة.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>هذه هي المرة الوحيدة التي يمكنك فيها رؤية هذا الرمز. انسخه الآن. إذا فقدته، فألغِه وأنشئ رمزًا جديدًا.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>رمز الأداة</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>تم</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>تم النسخ إلى الحافظة.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>تعذّر النسخ. حدد النص وانسخه بنفسك.</value></data>
 </root>

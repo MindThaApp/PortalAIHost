@@ -12,9 +12,10 @@ public static class SettingsSections
     public const string Devices = "devices";
     public const string Look = "look";
     public const string Privacy = "privacy";
+    public const string Tools = "tools";
 
     /// <summary>Every topic page, in the order the Settings home lists them.</summary>
-    public static readonly string[] Pages = [Ai, Speed, Models, Devices, Look, Privacy];
+    public static readonly string[] Pages = [Ai, Speed, Models, Devices, Look, Privacy, Tools];
 
     private static readonly Dictionary<string, (string Page, string? Anchor)> Aliases = new(StringComparer.OrdinalIgnoreCase)
     {

@@ -1205,6 +1205,89 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public void Dispose() => _timer?.Dispose();
 
+    // ---- Tool access (scripted; the same rules the host applies) ----
+
+    private bool _toolAccess;
+    private readonly List<ToolTokenSummary> _toolTokens = new();
+
+    /// <summary>The token text the last create call answered, for tests that check it is shown once and not kept.</summary>
+    public string? LastIssuedToolToken { get; private set; }
+
+    /// <summary>Every create request received, for tests.</summary>
+    public List<ToolTokenCreate> ToolCreateCalls { get; } = new();
+
+    /// <summary>Adds a listed tool token without going through create (for tests that start with tokens).</summary>
+    public void SeedToolToken(ToolTokenSummary token)
+    {
+        lock (_gate) _toolTokens.Add(token);
+    }
+
+    public Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(ToolListing());
+    }
+
+    public Task<ToolTokenListing> SetToolAccessAsync(bool enabled, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            _toolAccess = enabled;
+            return Task.FromResult(ToolListing());
+        }
+    }
+
+    public Task<ToolTokenCreated> CreateToolTokenAsync(ToolTokenCreate request, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            ToolCreateCalls.Add(request);
+            if (!_toolAccess) throw new HostRequestException(ErrorCodes.FeatureDisabled, "Tool access is off.");
+            var name = request.Name?.Trim() ?? "";
+            if (name.Length is < 1 or > 64 || request.Scopes.Count == 0 || !request.Scopes.All(ToolScopes.IsValid)
+                || request.RequestsPerMinute is < 1 or > 600 || request.MaxConcurrent is < 1 or > 8
+                || request.ExpiresInDays is < 1 or > 365
+                || _toolTokens.Count(t => !t.Revoked && !t.Expired) >= 16)
+                throw new HostRequestException(ErrorCodes.InvalidRequest, "The limits are not valid.");
+            var now = DateTimeOffset.Now;
+            var summary = new ToolTokenSummary
+            {
+                TokenId = "tt" + (_toolTokens.Count + 1),
+                Name = name,
+                Scopes = request.Scopes.Distinct().ToList(),
+                RequestsPerMinute = request.RequestsPerMinute,
+                MaxConcurrent = request.MaxConcurrent,
+                CreatedAt = now,
+                ExpiresAt = request.ExpiresInDays is { } d ? now.AddDays(d) : null,
+            };
+            _toolTokens.Add(summary);
+            LastIssuedToolToken = "pah_fake_" + Guid.NewGuid().ToString("N");
+            return Task.FromResult(new ToolTokenCreated { Token = LastIssuedToolToken, Summary = summary });
+        }
+    }
+
+    public Task<ToolTokenListing> RevokeToolTokenAsync(string tokenId, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var i = _toolTokens.FindIndex(t => t.TokenId == tokenId);
+            if (i < 0) throw new HostRequestException(ErrorCodes.InvalidRequest, "No such tool token.");
+            var t = _toolTokens[i];
+            _toolTokens[i] = new ToolTokenSummary
+            {
+                TokenId = t.TokenId, Name = t.Name, Scopes = t.Scopes, RequestsPerMinute = t.RequestsPerMinute,
+                MaxConcurrent = t.MaxConcurrent, CreatedAt = t.CreatedAt, ExpiresAt = t.ExpiresAt, LastUsedAt = t.LastUsedAt,
+                Revoked = true, Expired = t.Expired,
+            };
+            return Task.FromResult(ToolListing());
+        }
+    }
+
+    private ToolTokenListing ToolListing() => new() { Enabled = _toolAccess, Tokens = _toolTokens.ToList() };
+
     private void Require()
     {
         lock (_gate)

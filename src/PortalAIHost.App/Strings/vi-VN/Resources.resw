@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quay lại Cài đặt</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép tập lệnh và công cụ khác trên máy này dùng AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho phép tập lệnh và công cụ khác trên máy này dùng AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Cho phép công cụ trên máy này</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cho phép công cụ trên máy này</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật hoặc tắt quyền truy cập của công cụ. Các mã thông báo đã tạo vẫn được giữ khi tắt.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Mặc định là tắt. Mã thông báo công cụ cho phép tập lệnh, trình soạn thảo hoặc chương trình dòng lệnh trên máy này dùng AI ở đây mà không cần qua ứng dụng. Mã chỉ hoạt động trên máy này, không bao giờ từ thiết bị khác. Mỗi mã có giới hạn: được làm gì, bao nhiêu yêu cầu mỗi phút, bao nhiêu yêu cầu cùng lúc và khi nào hết hạn. Bạn có thể thu hồi mã bất cứ lúc nào. Nội dung mã chỉ hiện một lần, khi bạn tạo.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Quyền truy cập của công cụ đang tắt. Không công cụ nào dùng được mã và không thể tạo mã mới. Các mã đã tạo vẫn được giữ và hoạt động lại khi bạn bật.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Mã thông báo công cụ</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tạo mã thông báo</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tạo mã thông báo cho một công cụ. Bạn kiểm tra tên và giới hạn trước.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã thông báo cho một công cụ. Bạn kiểm tra tên và giới hạn trước.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Tạo mã thông báo</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Chưa có mã thông báo công cụ. Chọn Tạo mã thông báo để tạo cho tập lệnh hoặc trình soạn thảo.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thu hồi mã này. Công cụ ngừng hoạt động ngay. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thu hồi mã này. Công cụ ngừng hoạt động ngay. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Thu hồi</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Đặt câu hỏi và nhận câu trả lời bằng văn bản</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Chuyển văn bản thành số để tìm kiếm theo ý nghĩa</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Hình ảnh</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Tạo và chỉnh sửa hình ảnh</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Tạo video ngắn</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Giọng nói</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Chuyển văn bản thành giọng nói và ngược lại</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Đặt tên cho mã, tối đa 64 ký tự.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Chọn ít nhất một việc mà mã được phép làm.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Số yêu cầu mỗi phút phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Số yêu cầu cùng lúc phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Số ngày phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Điền các trường ở trên để xem mã này sẽ cho phép những gì.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” được dùng: {1}. Có thể gửi tối đa {2} yêu cầu mỗi phút và chạy {3} yêu cầu cùng lúc. {4} Chỉ hoạt động trên máy này và bạn có thể thu hồi bất cứ lúc nào.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Hết hạn vào {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Không bao giờ hết hạn.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Đã hết hạn vào {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Đã thu hồi</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Đã hết hạn</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Tạm dừng: quyền truy cập của công cụ đang tắt</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Dùng lần cuối: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Chưa từng dùng</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Được dùng: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Tối đa {0} yêu cầu mỗi phút, {1} cùng lúc</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Thu hồi {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Đã tạo mã “{0}”.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Thu hồi “{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Công cụ đang dùng “{0}” sẽ ngừng hoạt động ngay. Không thể hoàn tác, nhưng bạn có thể tạo mã mới. Mã vẫn nằm trong danh sách, hiển thị mờ.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Thu hồi</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>Đã thu hồi “{0}”.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Tên</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Ví dụ: Tập lệnh build</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Mã được phép làm gì</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Yêu cầu mỗi phút</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Yêu cầu cùng lúc</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Hết hạn sau (ngày)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Không bao giờ hết hạn</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Mã hoạt động cho đến khi bạn thu hồi. Mã không bao giờ hết hạn rủi ro hơn nếu bị lộ.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Mã này cho phép những gì</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Tạo mã thông báo công cụ</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Tạo mã</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Mã mới của bạn</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Mã cho “{0}”. Hãy dán vào công cụ.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Đây là lần duy nhất bạn thấy mã này. Hãy sao chép ngay. Nếu mất, hãy thu hồi và tạo mã mới.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Mã thông báo công cụ</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Sao chép</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Xong</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Đã sao chép vào bảng nhớ tạm.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Không sao chép được. Hãy chọn văn bản và tự sao chép.</value></data>
 </root>

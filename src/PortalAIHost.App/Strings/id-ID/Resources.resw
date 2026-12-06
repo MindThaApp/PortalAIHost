@@ -1281,4 +1281,78 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kembali ke Pengaturan</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan skrip dan alat lain di PC ini memakai AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Izinkan skrip dan alat lain di PC ini memakai AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Izinkan alat di PC ini</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Izinkan alat di PC ini</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Nyalakan atau matikan akses alat. Token yang sudah dibuat tetap disimpan saat dimatikan.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Token alat memungkinkan skrip, editor, atau program baris perintah di PC ini memakai AI di sini tanpa lewat aplikasi. Token hanya berfungsi di PC ini, tidak pernah dari perangkat lain. Setiap token punya batas: apa yang boleh dilakukan, berapa permintaan per menit, berapa yang sekaligus, dan kapan kedaluwarsa. Anda dapat mencabut token kapan saja. Teks token hanya ditampilkan sekali, saat Anda membuatnya.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Akses alat mati. Tidak ada alat yang dapat memakai token dan token baru tidak dapat dibuat. Token yang sudah dibuat tetap disimpan dan berfungsi lagi saat Anda menyalakannya.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Token alat</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buat token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buat token untuk sebuah alat. Anda memeriksa nama dan batasnya lebih dulu.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buat token untuk sebuah alat. Anda memeriksa nama dan batasnya lebih dulu.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Buat token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Belum ada token alat. Pilih Buat token untuk membuatnya bagi skrip atau editor.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cabut token ini. Alat langsung berhenti berfungsi. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cabut token ini. Alat langsung berhenti berfungsi. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Cabut</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Obrolan</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Mengajukan pertanyaan dan mendapat jawaban tertulis</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Embedding</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Mengubah teks menjadi angka untuk pencarian berdasarkan makna</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Membuat dan mengubah gambar</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Membuat video pendek</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Ucapan</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Mengubah teks menjadi ucapan dan ucapan menjadi teks</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Beri token nama, maksimal 64 karakter.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Centang setidaknya satu hal yang boleh dilakukan token.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Permintaan per menit harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Permintaan sekaligus harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Jumlah hari harus bilangan bulat dari {0} sampai {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Isi kolom di atas untuk melihat apa yang diizinkan token ini.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>“{0}” boleh memakai: {1}. Dapat mengirim hingga {2} permintaan per menit dan menjalankan {3} sekaligus. {4} Hanya berfungsi di PC ini, dan Anda dapat mencabutnya kapan saja.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Kedaluwarsa pada {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Tidak pernah kedaluwarsa.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Kedaluwarsa pada {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Dicabut</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Kedaluwarsa</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Dijeda: akses alat mati</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Terakhir dipakai: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Belum pernah dipakai</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Boleh memakai: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Hingga {0} permintaan per menit, {1} sekaligus</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Cabut {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token “{0}” dibuat.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Cabut “{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Alat yang memakai “{0}” langsung berhenti berfungsi. Tindakan ini tidak dapat dibatalkan, tetapi Anda dapat membuat token baru. Token tetap ada di daftar, berwarna abu-abu.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Cabut</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>“{0}” dicabut.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Nama</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Contoh: Skrip build</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Apa yang boleh dilakukan token</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Permintaan per menit</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Permintaan sekaligus</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Kedaluwarsa setelah (hari)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Tidak pernah kedaluwarsa</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Token berfungsi sampai Anda mencabutnya. Token yang tidak pernah kedaluwarsa lebih berisiko jika bocor.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Apa yang diizinkan token ini</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Buat token alat</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Buat token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Token baru Anda</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token untuk “{0}”. Tempel ke alat.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Ini satu-satunya kesempatan Anda melihat token ini. Salin sekarang. Jika hilang, cabut dan buat yang baru.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Token alat</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Salin</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Disalin ke papan klip.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Tidak dapat menyalin. Pilih teksnya dan salin sendiri.</value></data>
 </root>

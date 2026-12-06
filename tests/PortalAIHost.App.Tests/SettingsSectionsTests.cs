@@ -34,3 +34,24 @@ public class SettingsSectionsTests
         Assert.Equal(SettingsSections.Speed, SettingsSections.Parse(section).Page);
     }
 }
+
+public class ToolsSectionLinkTests
+{
+    [Theory]
+    [InlineData("tools")]
+    [InlineData("settings/tools")]
+    [InlineData("Tools")]
+    public void The_tools_link_opens_the_tool_access_topic(string link)
+    {
+        var (tag, section) = PageArgs.Split(link);
+        Assert.Equal("settings", tag);
+        Assert.Equal((SettingsSections.Tools, (string?)null), SettingsSections.Parse(section));
+    }
+
+    [Fact]
+    public void Tools_is_the_seventh_topic()
+    {
+        Assert.Equal(7, SettingsSections.Pages.Length);
+        Assert.Equal(SettingsSections.Tools, SettingsSections.Pages[^1]);
+    }
+}

@@ -232,6 +232,17 @@ public interface IHostControl
     /// <summary>Chooses the PC model an app asks for; null clears the choice (the PC's choice).</summary>
     Task<AppModelList> SetAppModelAsync(string appId, string? modelId, CancellationToken ct = default);
 
+    /// <summary>Tool access: the switch and every tool token (never the token text).</summary>
+    Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default);
+
+    /// <summary>Turns tool access on or off. Tokens are kept while it is off.</summary>
+    Task<ToolTokenListing> SetToolAccessAsync(bool enabled, CancellationToken ct = default);
+
+    /// <summary>After the user approved the limits: makes a token. The answer holds the token text, shown once and never kept.</summary>
+    Task<ToolTokenCreated> CreateToolTokenAsync(ToolTokenCreate request, CancellationToken ct = default);
+
+    /// <summary>Revokes a tool token at once. The record stays in the list, marked revoked.</summary>
+    Task<ToolTokenListing> RevokeToolTokenAsync(string tokenId, CancellationToken ct = default);
 }
 
 /// <summary>One piece of a "Try it" reply: the model's thinking text or its answer.</summary>

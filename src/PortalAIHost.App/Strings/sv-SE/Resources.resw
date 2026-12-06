@@ -1278,4 +1278,78 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
   <data name="SettingsBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tillbaka till Inställningar</value></data>
   <data name="SettingsCrumbRoot.Content" xml:space="preserve"><value>Inställningar</value></data>
+  <data name="SettingsPageToolsTitle.Text" xml:space="preserve"><value>Verktygsåtkomst</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Låt skript och andra verktyg på den här datorn använda AI</value></data>
+  <data name="SettingsPageTools.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Låt skript och andra verktyg på den här datorn använda AI</value></data>
+  <data name="SettingsToolsHeader.Text" xml:space="preserve"><value>Verktygsåtkomst</value></data>
+  <data name="SettingsToolsEnable.Header" xml:space="preserve"><value>Tillåt verktyg på den här datorn</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tillåt verktyg på den här datorn</value></data>
+  <data name="SettingsToolsEnable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slå på eller av verktygsåtkomst. Skapade token behålls medan den är av.</value></data>
+  <data name="SettingsToolsEnable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsToolsEnable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsToolsEnableHelp.Text" xml:space="preserve"><value>Av som standard. Med ett verktygstoken kan ett skript, en redigerare eller ett kommandoradsprogram på den här datorn använda AI här utan att gå via en app. Token fungerar bara på den här datorn, aldrig från andra enheter. Varje token har gränser: vad det får göra, hur många förfrågningar per minut, hur många samtidigt och när det går ut. Du kan återkalla ett token när som helst. Tokentexten visas bara en gång, när du skapar det.</value></data>
+  <data name="SettingsToolsOffNote.Text" xml:space="preserve"><value>Verktygsåtkomst är av. Inget verktyg kan använda ett token och inga nya token kan skapas. Skapade token behålls och fungerar igen när du slår på den.</value></data>
+  <data name="SettingsToolsListHeader.Text" xml:space="preserve"><value>Verktygstoken</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skapa ett token för ett verktyg. Du kontrollerar namn och gränser först.</value></data>
+  <data name="SettingsToolsCreate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skapa ett token för ett verktyg. Du kontrollerar namn och gränser först.</value></data>
+  <data name="SettingsToolsCreateText.Text" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="SettingsToolsEmpty.Text" xml:space="preserve"><value>Inga verktygstoken ännu. Välj Skapa token för att skapa ett för ett skript eller en redigerare.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återkalla det här token. Verktyget slutar fungera direkt. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="SettingsToolsRevoke.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Återkalla det här token. Verktyget slutar fungera direkt. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="SettingsToolsRevokeText.Text" xml:space="preserve"><value>Återkalla</value></data>
+  <data name="Vm_ToolListSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Vm_ToolScope_chat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Vm_ToolScopeHelp_chat" xml:space="preserve"><value>Ställa frågor och få skriftliga svar</value></data>
+  <data name="Vm_ToolScope_embeddings" xml:space="preserve"><value>Inbäddningar</value></data>
+  <data name="Vm_ToolScopeHelp_embeddings" xml:space="preserve"><value>Göra text till tal för sökning efter betydelse</value></data>
+  <data name="Vm_ToolScope_images" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Vm_ToolScopeHelp_images" xml:space="preserve"><value>Skapa och ändra bilder</value></data>
+  <data name="Vm_ToolScope_video" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_ToolScopeHelp_video" xml:space="preserve"><value>Skapa korta videor</value></data>
+  <data name="Vm_ToolScope_speech" xml:space="preserve"><value>Tal</value></data>
+  <data name="Vm_ToolScopeHelp_speech" xml:space="preserve"><value>Göra text till tal och tal till text</value></data>
+  <data name="Vm_ToolErrName" xml:space="preserve"><value>Ge token ett namn på högst 64 tecken.</value></data>
+  <data name="Vm_ToolErrScopes" xml:space="preserve"><value>Markera minst en sak som token får göra.</value></data>
+  <data name="Vm_ToolErrRate" xml:space="preserve"><value>Förfrågningar per minut måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolErrConcurrent" xml:space="preserve"><value>Samtidiga förfrågningar måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolErrDays" xml:space="preserve"><value>Antal dagar måste vara ett heltal från {0} till {1}.</value></data>
+  <data name="Vm_ToolSummaryIncomplete" xml:space="preserve"><value>Fyll i fälten ovan för att se vad det här token tillåter.</value></data>
+  <data name="Vm_ToolSummary" xml:space="preserve"><value>”{0}” får använda: {1}. Det får skicka upp till {2} förfrågningar per minut och köra {3} samtidigt. {4} Det fungerar bara på den här datorn, och du kan återkalla det när som helst.</value></data>
+  <data name="Vm_ToolExpiresOn" xml:space="preserve"><value>Går ut {0}.</value></data>
+  <data name="Vm_ToolNeverExpires" xml:space="preserve"><value>Går aldrig ut.</value></data>
+  <data name="Vm_ToolExpiredOn" xml:space="preserve"><value>Gick ut {0}.</value></data>
+  <data name="Vm_ToolStatusActive" xml:space="preserve"><value>Aktivt</value></data>
+  <data name="Vm_ToolStatusRevoked" xml:space="preserve"><value>Återkallat</value></data>
+  <data name="Vm_ToolStatusExpired" xml:space="preserve"><value>Utgånget</value></data>
+  <data name="Vm_ToolStatusPaused" xml:space="preserve"><value>Pausat: verktygsåtkomst är av</value></data>
+  <data name="Vm_ToolLastUsed" xml:space="preserve"><value>Senast använt: {0}</value></data>
+  <data name="Vm_ToolNeverUsed" xml:space="preserve"><value>Aldrig använt</value></data>
+  <data name="Vm_ToolRowScopes" xml:space="preserve"><value>Får använda: {0}</value></data>
+  <data name="Vm_ToolRowLimits" xml:space="preserve"><value>Upp till {0} förfrågningar per minut, {1} samtidigt</value></data>
+  <data name="Vm_ToolAutoRevoke" xml:space="preserve"><value>Återkalla {0}</value></data>
+  <data name="Vm_ToolCreated" xml:space="preserve"><value>Token ”{0}” skapades.</value></data>
+  <data name="Vm_ToolRevokeTitle" xml:space="preserve"><value>Återkalla ”{0}”?</value></data>
+  <data name="Vm_ToolRevokeBody" xml:space="preserve"><value>Verktyget som använder ”{0}” slutar fungera direkt. Det går inte att ångra, men du kan skapa ett nytt token. Token ligger kvar i listan, nedtonat.</value></data>
+  <data name="Vm_ToolRevokeConfirm" xml:space="preserve"><value>Återkalla</value></data>
+  <data name="Vm_ToolRevoked" xml:space="preserve"><value>”{0}” återkallades.</value></data>
+  <data name="Vm_ToolFieldName" xml:space="preserve"><value>Namn</value></data>
+  <data name="Vm_ToolFieldNameHint" xml:space="preserve"><value>Till exempel: Byggskript</value></data>
+  <data name="Vm_ToolFieldScopes" xml:space="preserve"><value>Vad token får göra</value></data>
+  <data name="Vm_ToolFieldRate" xml:space="preserve"><value>Förfrågningar per minut</value></data>
+  <data name="Vm_ToolFieldConcurrent" xml:space="preserve"><value>Samtidiga förfrågningar</value></data>
+  <data name="Vm_ToolFieldDays" xml:space="preserve"><value>Går ut efter (dagar)</value></data>
+  <data name="Vm_ToolFieldNever" xml:space="preserve"><value>Går aldrig ut</value></data>
+  <data name="Vm_ToolFieldNeverHelp" xml:space="preserve"><value>Token fungerar tills du återkallar det. Ett token som aldrig går ut är riskablare om det läcker.</value></data>
+  <data name="Vm_ToolSummaryName" xml:space="preserve"><value>Vad det här token tillåter</value></data>
+  <data name="Vm_ToolCreateTitle" xml:space="preserve"><value>Skapa ett verktygstoken</value></data>
+  <data name="Vm_ToolCreateConfirm" xml:space="preserve"><value>Skapa token</value></data>
+  <data name="Vm_ToolTokenTitle" xml:space="preserve"><value>Ditt nya token</value></data>
+  <data name="Vm_ToolTokenFor" xml:space="preserve"><value>Token för ”{0}”. Klistra in det i verktyget.</value></data>
+  <data name="Vm_ToolTokenOnce" xml:space="preserve"><value>Det här är enda gången du kan se det här token. Kopiera det nu. Om du tappar bort det, återkalla det och skapa ett nytt.</value></data>
+  <data name="Vm_ToolTokenBoxName" xml:space="preserve"><value>Verktygstoken</value></data>
+  <data name="Vm_ToolTokenCopy" xml:space="preserve"><value>Kopiera</value></data>
+  <data name="Vm_ToolTokenDone" xml:space="preserve"><value>Klart</value></data>
+  <data name="Vm_ToolTokenCopied" xml:space="preserve"><value>Kopierat till urklipp.</value></data>
+  <data name="Vm_ToolTokenCopyFailed" xml:space="preserve"><value>Det gick inte att kopiera. Markera texten och kopiera själv.</value></data>
 </root>
