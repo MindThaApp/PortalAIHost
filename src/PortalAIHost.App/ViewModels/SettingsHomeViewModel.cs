@@ -7,6 +7,9 @@ using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
 
+/// <summary>One search result as the list shows it, with the text a screen reader reads.</summary>
+public sealed record SettingsSearchResult(SettingsSearchHit Hit, string Title, string PageTitle, string AutomationName);
+
 /// <summary>One status card of the Settings home: where it leads, its title, its live sentence and its marks.</summary>
 public sealed partial class SettingsCardViewModel : ObservableObject
 {
@@ -53,6 +56,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
     private readonly IStrings _s;
     private readonly SettingsViewModel _settings;
     private readonly HashSet<string> _watched;
+    private readonly SettingsSearch _search;
     private SettingsFacts _hostFacts = new();
     private string _lastStatusKey = "";
     private bool _recomputeQueued;
@@ -65,6 +69,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
         _ui = ui;
         _s = strings;
         _settings = settings;
+        _search = new SettingsSearch(strings);
         foreach (var page in SettingsSections.Pages)
             Cards.Add(new SettingsCardViewModel(page, GlyphFor(page), strings.Get(SettingsSearchIndex.PageTitleUid(page) + "/Text")));
         _watched = new HashSet<string>(SettingsViewModel.RestorablePages.SelectMany(p => settings.InspectRestore(p).Select(i => i.Property)))
@@ -92,6 +97,29 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
     [ObservableProperty] private string _announcement = "";
 
     public SettingsCardViewModel Card(string page) => Cards.First(c => c.Page == page);
+
+    public SettingsCardViewModel AiCard => Card(SettingsSections.Ai);
+    public SettingsCardViewModel SpeedCard => Card(SettingsSections.Speed);
+    public SettingsCardViewModel ModelsCard => Card(SettingsSections.Models);
+    public SettingsCardViewModel WorksWithCard => Card(SettingsSections.WorksWith);
+    public SettingsCardViewModel DevicesCard => Card(SettingsSections.Devices);
+    public SettingsCardViewModel LookCard => Card(SettingsSections.Look);
+    public SettingsCardViewModel PrivacyCard => Card(SettingsSections.Privacy);
+    public SettingsCardViewModel ToolsCard => Card(SettingsSections.Tools);
+
+    /// <summary>Finds settings by the words typed, in the current language, and announces how many were found.</summary>
+    public IReadOnlyList<SettingsSearchResult> Search(string? query)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            Announcement = "";
+            return [];
+        }
+
+        var hits = _search.Find(query);
+        AnnounceResults(hits.Count, query.Trim());
+        return [.. hits.Select(h => new SettingsSearchResult(h, h.Title, h.PageTitle, _s.Format("Vm_Search_ResultName", h.Title, h.PageTitle)))];
+    }
 
     public void Dispose()
     {
