@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1567,4 +1567,76 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>You don&apos;t have permission to access this file or folder.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Check folder permissions or sign in with an administrator account.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>There isn&apos;t enough free space on the destination drive to complete this operation.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Free up disk space or choose another drive.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Not enough disk space</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Another app is currently using this file.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Close the other app and try again.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>File is in use</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>This file has been moved or deleted since it was last listed.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Browse to the new location or check the Recycle Bin.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>No compatible GPU was detected, so processing has fallen back to your CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Performance may be slower. Update GPU drivers or select a smaller model.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Running on CPU</value>
+  </data>
+  <data name="Error_HostPortInUse_Message" xml:space="preserve">
+    <value>Another application is already using this port.</value>
+  </data>
+  <data name="Error_HostPortInUse_Recovery" xml:space="preserve">
+    <value>Choose a different port in Settings &gt; Network and restart the server.</value>
+  </data>
+  <data name="Error_HostPortInUse_Title" xml:space="preserve">
+    <value>Port already in use</value>
+  </data>
+  <data name="Error_HostVramExceeded_Message" xml:space="preserve">
+    <value>This model requires more VRAM than your GPU has available.</value>
+  </data>
+  <data name="Error_HostVramExceeded_Recovery" xml:space="preserve">
+    <value>Pick a smaller quantisation or enable CPU offloading.</value>
+  </data>
+  <data name="Error_HostVramExceeded_Title" xml:space="preserve">
+    <value>Not enough GPU memory</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Your settings file could not be read and has been restored to defaults.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Review your preferences in Settings.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Settings reset</value>
+  </data>
 </root>
