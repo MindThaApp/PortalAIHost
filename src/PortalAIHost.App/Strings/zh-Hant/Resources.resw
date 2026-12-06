@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>設定現在是一份簡短的主題清單，而不是一個很長的頁面：此電腦的 AI、速度與記憶體、模型與儲存空間、其他裝置、外觀與操作感、隱私權、工具存取。也更正了兩個開關的螢幕助讀程式說明。</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>讓要求留在此電腦上</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>應用程式現在可以指定某個要求永遠不要傳送到你的另一台電腦。</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>可搭配其他 AI 應用程式使用</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>主機現在可以使用此電腦上已在執行的其他 AI 應用程式中的模型。此功能預設為關閉，只連線此電腦上的應用程式，並且需要您為每個應用程式分別允許。這些應用程式所需的金鑰會在此電腦上受到保護。</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>全新的設定首頁</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>設定現在會先開啟首頁，其中有即時狀態卡片和搜尋方塊。每個頁面把不常用的選項放在精細調整下，並提供還原預設值按鈕。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>帶我看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>帶我看:{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>

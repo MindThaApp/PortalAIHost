@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>सेटिंग अब एक लंबे पेज की जगह विषयों की छोटी सूची है: इस पीसी का AI, गति और मेमोरी, मॉडल और स्टोरेज, अन्य डिवाइस, रूप और अनुभव, गोपनीयता, टूल एक्सेस। दो स्विच के स्क्रीन रीडर विवरण भी ठीक किए गए हैं।</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>अनुरोध को इसी पीसी पर रखें</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>ऐप अब कह सकते हैं कि कोई अनुरोध आपके दूसरे पीसी को कभी न भेजा जाए।</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>अन्य AI ऐप के साथ काम करता है</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>होस्ट अब इस PC पर पहले से चल रहे अन्य AI ऐप के मॉडल इस्तेमाल कर सकता है। यह सुविधा डिफ़ॉल्ट रूप से बंद है, केवल इसी PC के ऐप तक पहुँचती है, और आप इसे हर ऐप के लिए अलग से अनुमति देते हैं। इन ऐप को जो कुंजियाँ चाहिए, वे इसी PC पर सुरक्षित रहती हैं।</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>सेटिंग का नया होम पेज</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>सेटिंग अब एक होम पेज पर खुलती है, जिसमें लाइव स्थिति कार्ड और खोज बॉक्स है। हर पेज कम इस्तेमाल होने वाले विकल्प बारीक ट्यूनिंग में रखता है और उसमें डिफ़ॉल्ट बहाल करें बटन है।</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>मुझे दिखाएँ</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>मुझे दिखाएँ: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>समझ गया</value></data>

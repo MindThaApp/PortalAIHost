@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Le impostazioni sono ora un breve elenco di argomenti invece di un'unica pagina lunga: IA di questo PC, Velocità e memoria, Modelli e archiviazione, Altri dispositivi, Aspetto e stile, Privacy, Accesso degli strumenti. Sono state corrette anche le descrizioni per lo screen reader di due interruttori.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Tenere una richiesta su questo PC</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Le app ora possono chiedere che una richiesta non venga mai inviata all'altro PC.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Funziona con altre app di IA</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>L'host ora può usare i modelli di altre app di IA già in esecuzione su questo PC. È disattivato per impostazione predefinita, raggiunge solo app di questo PC e lo si consente app per app. Le chiavi necessarie a queste app restano protette su questo PC.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Una nuova home per le impostazioni</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Le impostazioni si aprono ora su una pagina iniziale con schede di stato in tempo reale e una casella di ricerca. Ogni pagina tiene le opzioni meno usate sotto Regolazione avanzata e ha un pulsante Ripristina predefiniti.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrami</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrami: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Ho capito</value></data>

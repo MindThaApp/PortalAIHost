@@ -405,6 +405,10 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_Wn20Body" xml:space="preserve"><value>As configurações agora são uma lista curta de tópicos em vez de uma página longa: IA deste PC, Velocidade e memória, Modelos e armazenamento, Outros dispositivos, Aparência e estilo, Privacidade, Acesso de ferramentas. As descrições para leitores de tela de dois botões de alternância também foram corrigidas.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Manter uma solicitação neste PC</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Os aplicativos agora podem pedir que uma solicitação nunca seja enviada ao seu outro PC.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Funciona com outros aplicativos de IA</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>O Host agora pode usar modelos de outros aplicativos de IA que já estão em execução neste PC. Vem desativado por padrão, só alcança aplicativos deste PC e você o permite para cada aplicativo. As chaves de que esses aplicativos precisam continuam protegidas neste PC.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Uma nova página inicial para as Configurações</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>As Configurações agora abrem em uma página inicial com cartões de status em tempo real e uma caixa de pesquisa. Cada página guarda as opções menos usadas em Ajuste fino e tem um botão Restaurar padrões.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrar: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Entendi</value></data>

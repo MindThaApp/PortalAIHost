@@ -16,6 +16,8 @@ Portal AI Host donne à votre PC son propre modèle d'IA et permet à vos autres
 
 Plutôt que chaque application télécharge son propre modèle ou envoie votre texte vers un service cloud, Portal AI Host conserve un seul modèle sur votre PC et le partage avec les applications que vous autorisez. Voice Portal et les autres applications Portal peuvent ainsi rédiger des résumés, des comptes rendus et des réponses avec un modèle plus grand et plus performant que ce qu'elles pourraient embarquer seules.
 
+L'hôte peut aussi fonctionner avec d'autres applications d'IA déjà présentes sur ce PC.
+
 Simple à configurer
 - Au premier lancement, l'application analyse votre PC (mémoire, carte graphique, espace disque libre) et recommande le meilleur modèle qui y tourne bien, avec une explication claire.
 - Un clic suffit pour le télécharger. Les téléchargements peuvent être mis en pause et repris, et chaque fichier est vérifié avant utilisation.
@@ -74,9 +76,9 @@ Les modèles sont téléchargés depuis les pages de leurs éditeurs sur Hugging
 
 Aucun nom de produit tiers dans les mots-clés (politique du Store 10.1.3).
 
-## Nouveautés de cette version (1.0.10)
+## Nouveautés de cette version (1.0.11)
 
-D'autres outils de ce PC peuvent être autorisés à utiliser Portal AI Host grâce à un jeton que vous créez et approuvez dans Paramètres > Accès des outils. C'est désactivé par défaut, chaque jeton a des limites et vous pouvez le révoquer aussitôt. Les paramètres sont maintenant une courte liste de thèmes au lieu d'une longue page. Les applications peuvent maintenant demander qu'une requête ne soit jamais envoyée à votre autre PC.
+L'hôte peut désormais aussi utiliser les modèles d'autres applications d'IA déjà en cours d'exécution sur ce PC. C'est désactivé par défaut, cela ne joint que des applications de ce PC, et vous l'autorisez application par application. Les paramètres s'ouvrent désormais sur une page d'accueil avec des cartes d'état en direct et une zone de recherche, et chaque page peut être réinitialisée avec Rétablir les valeurs par défaut.
 
 Les outils vocaux, de création d'images et de vidéo nécessitent un PC Intel ou AMD. Ils ne sont pas encore disponibles sur les PC Arm.
 

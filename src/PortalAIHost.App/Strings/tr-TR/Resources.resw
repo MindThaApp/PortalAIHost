@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi: Bu bilgisayarın yapay zekası, Hız ve bellek, Modeller ve depolama, Diğer cihazlar, Görünüm ve his, Gizlilik, Araç erişimi. İki anahtarın ekran okuyucu açıklamaları da düzeltildi.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Bir isteği bu bilgisayarda tut</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Diğer yapay zeka uygulamalarıyla çalışır</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Ana bilgisayar uygulaması artık bu bilgisayarda zaten çalışan diğer yapay zeka uygulamalarının modellerini kullanabilir. Varsayılan olarak kapalıdır, yalnızca bu bilgisayardaki uygulamalara ulaşır ve her uygulama için siz izin verirsiniz. Bu uygulamaların ihtiyaç duyduğu anahtarlar bu bilgisayarda korunur.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Ayarlar için yeni bir ana sayfa</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Ayarlar artık canlı durum kartları ve bir arama kutusu içeren bir ana sayfada açılır. Her sayfa, daha az kullanılan seçenekleri İnce ayar altında tutar ve Varsayılanları geri yükle düğmesine sahiptir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>

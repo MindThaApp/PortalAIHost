@@ -21,6 +21,8 @@ Her uygulamanın kendi modelini indirmesi ya da metninizi bir bulut hizmetine g�
 bir model tutar ve bunu izin verdiğiniz uygulamalarla paylaşır. Voice Portal ve diğer Portal uygulamaları, tek başlarına taşıyamayacakları
 daha büyük ve daha iyi bir modelle özet, toplantı notu ve yanıt yazabilir.
 
+Ana bilgisayar uygulaması, bu bilgisayarda zaten bulunan diğer yapay zeka uygulamalarıyla da çalışabilir.
+
 Kurulumu kolay
 - İlk çalıştırmada uygulama bilgisayarınızı (bellek, ekran kartı, boş disk alanı) denetler ve üzerinde iyi çalışan en iyi modeli,
   açık bir açıklamayla önerir.
@@ -85,9 +87,9 @@ kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
 
 Anahtar kelimelerde başka ürünlerin adları kullanılmaz (Store ilkesi 10.1.3).
 
-## Bu sürümdeki yenilikler (1.0.10)
+## Bu sürümdeki yenilikler (1.0.11)
 
-Bu bilgisayardaki diğer araçların Portal AI Host'u kullanmasına, Ayarlar > Araç erişimi bölümünde oluşturup onayladığınız bir belirteçle izin verilebilir. Varsayılan olarak kapalıdır, her belirtecin sınırları vardır ve istediğiniz an iptal edebilirsiniz. Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi. Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.
+Ana bilgisayar uygulaması artık bu bilgisayarda zaten çalışan diğer yapay zeka uygulamalarının modellerini de kullanabilir. Varsayılan olarak kapalıdır, yalnızca bu bilgisayardaki uygulamalara ulaşır ve her uygulama için siz izin verirsiniz. Ayarlar artık canlı durum kartları ve bir arama kutusu içeren bir ana sayfada açılır ve her sayfa Varsayılanları geri yükle ile sıfırlanabilir.
 
 Sesler, görsel oluşturma ve video araçları Intel veya AMD bir bilgisayar gerektirir. Bu araçlar henüz Arm bilgisayarlarda kullanılamamaktadır.
 

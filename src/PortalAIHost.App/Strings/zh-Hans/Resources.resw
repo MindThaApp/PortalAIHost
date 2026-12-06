@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>设置现在是一份简短的主题列表，而不是一个很长的页面：此电脑的 AI、速度和内存、模型和存储、其他设备、外观和操作感、隐私、工具访问。还更正了两个开关的屏幕阅读器说明。</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>让请求留在此电脑上</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>应用现在可以要求某个请求永远不要发送到你的另一台电脑。</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>可搭配其他 AI 应用使用</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>主机现在可以使用此电脑上已在运行的其他 AI 应用中的模型。此功能默认关闭，只连接此电脑上的应用，并且需要你为每个应用分别允许。这些应用所需的密钥会在此电脑上受到保护。</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>全新的设置主页</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>设置现在会先打开主页，其中有实时状态卡片和搜索框。每个页面把不常用的选项放在精细调整下，并提供恢复默认值按钮。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>带我看看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>带我看看：{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>

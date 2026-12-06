@@ -16,6 +16,8 @@ Portal AI Host ger din dator en egen AI-modell och låter dina andra appar anvä
 
 I stället för att varje app laddar ner sin egen modell, eller skickar din text till en molntjänst, behåller Portal AI Host en modell på din dator och delar den med de appar du tillåter. Voice Portal och de andra Portal-apparna kan då skriva sammanfattningar, protokoll och svar med en större och bättre modell än de skulle kunna bära på egen hand.
 
+Värden kan också arbeta med andra AI-appar som redan finns på den här datorn.
+
 Enkel att komma igång med
 - Vid första starten kontrollerar appen din dator (minne, grafikkort, ledigt diskutrymme) och rekommenderar den bästa modellen som fungerar bra på den, med en tydlig förklaring.
 - Ett klick laddar ner den. Nedladdningar kan pausas och återupptas, och varje fil kontrolleras innan den används.
@@ -74,9 +76,9 @@ Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har 
 
 Inga andra produkters namn som sökord (butikspolicy 10.1.3).
 
-## Nytt i den här versionen (1.0.10)
+## Nytt i den här versionen (1.0.11)
 
-Andra verktyg på den här datorn kan få tillåtelse att använda Portal AI Host med en token som du skapar och godkänner i Inställningar > Verktygsåtkomst. Det är avstängt som standard, varje token har gränser och du kan återkalla den direkt. Inställningar är nu en kort lista med ämnen i stället för en lång sida. Appar kan nu be om att en förfrågan aldrig skickas till din andra dator.
+Värden kan nu också använda modeller från andra AI-appar som redan körs på den här datorn. Det är avstängt som standard, når bara appar på den här datorn och du tillåter det för varje app. Inställningar öppnas nu på en startsida med statuskort i realtid och en sökruta, och varje sida kan återställas med Återställ standardvärden.
 
 Röster, bildskapande och videoverktyg kräver en Intel- eller AMD-dator. De är ännu inte tillgängliga på Arm-datorer.
 

@@ -405,6 +405,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Параметры теперь представляют собой короткий список разделов вместо одной длинной страницы: ИИ на этом ПК, Скорость и память, Модели и хранилище, Другие устройства, Вид и поведение, Конфиденциальность, Доступ для инструментов. Также исправлены описания двух переключателей для программ чтения с экрана.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Оставить запрос на этом ПК</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>Приложения теперь могут потребовать, чтобы запрос никогда не отправлялся на ваш другой ПК.</value></data>
+  <data name="Vm_Wn22Title" xml:space="preserve"><value>Работает с другими ИИ-приложениями</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>Теперь узел может использовать модели других ИИ-приложений, которые уже запущены на этом компьютере. По умолчанию это выключено, доступны только приложения на этом компьютере, а разрешение дается для каждого приложения отдельно. Ключи, которые нужны этим приложениям, остаются защищенными на этом компьютере.</value></data>
+  <data name="Vm_Wn23Title" xml:space="preserve"><value>Новая главная страница параметров</value></data>
+  <data name="Vm_Wn23Body" xml:space="preserve"><value>Параметры теперь открываются на главной странице с карточками состояния в реальном времени и полем поиска. На каждой странице реже используемые настройки собраны в разделе Тонкая настройка, а также есть кнопка Восстановить по умолчанию.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Показать: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Понятно</value></data>

@@ -21,6 +21,8 @@ Alih-alih setiap aplikasi mengunduh modelnya sendiri, atau mengirim teks Anda ke
 di PC Anda dan membagikannya ke aplikasi yang Anda izinkan. Voice Portal dan aplikasi Portal lainnya kemudian dapat membuat ringkasan,
 notulen, dan jawaban dengan model yang lebih besar dan lebih baik daripada yang bisa mereka bawa sendiri.
 
+Host juga dapat bekerja dengan aplikasi AI lain yang sudah ada di PC ini.
+
 Mudah diatur
 - Saat pertama dijalankan, aplikasi memeriksa PC Anda (memori, kartu grafis, ruang disk kosong) dan merekomendasikan model terbaik
   yang berjalan baik di PC tersebut, dengan penjelasan yang sederhana.
@@ -84,9 +86,9 @@ yang lisensinya mengizinkan penggunaan komersial (Apache 2.0 atau MIT).
 
 Tidak ada nama produk pihak lain dalam kata kunci (kebijakan Store 10.1.3).
 
-## Yang baru di versi ini (1.0.10)
+## Yang baru di versi ini (1.0.11)
 
-Alat lain di PC ini dapat diizinkan memakai Portal AI Host lewat token yang Anda buat dan setujui di Pengaturan > Akses alat. Fitur ini mati secara default, setiap token punya batas, dan Anda bisa mencabutnya seketika. Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang. Aplikasi kini dapat meminta agar suatu permintaan tidak pernah dikirim ke PC Anda yang lain.
+Host kini juga dapat memakai model dari aplikasi AI lain yang sudah berjalan di PC ini. Fitur ini nonaktif secara default, hanya menjangkau aplikasi di PC ini, dan Anda mengizinkannya untuk setiap aplikasi. Pengaturan kini terbuka di halaman beranda dengan kartu status langsung dan kotak pencarian, dan setiap halaman dapat direset dengan Pulihkan default.
 
 Alat suara, pembuatan gambar, dan video memerlukan PC Intel atau AMD. Alat tersebut belum tersedia di PC Arm.
 

@@ -16,6 +16,8 @@ Portal AI Host gibt deinem PC ein eigenes KI-Modell und lässt deine anderen App
 
 Statt dass jede App ihr eigenes Modell herunterlädt oder deinen Text an einen Cloud-Dienst schickt, behält Portal AI Host ein Modell auf deinem PC und teilt es mit den Apps, die du erlaubst. Voice Portal und die anderen Portal-Apps können damit Zusammenfassungen, Protokolle und Antworten mit einem größeren, besseren Modell erstellen, als sie allein tragen könnten.
 
+Der Host kann auch mit anderen KI-Apps arbeiten, die bereits auf diesem PC laufen.
+
 Einfach einzurichten
 - Beim ersten Start prüft die App deinen PC (Arbeitsspeicher, Grafikkarte, freier Speicherplatz) und empfiehlt das beste Modell, das darauf gut läuft, mit einer verständlichen Erklärung.
 - Ein Klick lädt es herunter. Downloads lassen sich anhalten und fortsetzen, und jede Datei wird geprüft, bevor sie verwendet wird.
@@ -74,9 +76,9 @@ Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen
 
 Keine Namen fremder Produkte als Schlüsselwörter (Store-Richtlinie 10.1.3).
 
-## Neu in dieser Version (1.0.10)
+## Neu in dieser Version (1.0.11)
 
-Andere Tools auf diesem PC können die Erlaubnis erhalten, Portal AI Host über ein Token zu nutzen, das Sie unter Einstellungen > Tool-Zugriff erstellen und freigeben. Die Funktion ist standardmäßig aus, jedes Token hat Grenzen, und Sie können es sofort widerrufen. Die Einstellungen sind jetzt eine kurze Liste von Themen statt einer langen Seite. Apps können jetzt verlangen, dass eine Anfrage nie an Ihren anderen PC gesendet wird.
+Der Host kann jetzt auch Modelle anderer KI-Apps nutzen, die bereits auf diesem PC laufen. Die Funktion ist standardmäßig aus, erreicht nur Apps auf diesem PC, und Sie erlauben sie für jede App einzeln. Die Einstellungen öffnen sich jetzt mit einer Startseite mit Live-Statuskarten und einem Suchfeld, und jede Seite lässt sich mit Standardwerte wiederherstellen zurücksetzen.
 
 Stimmen, Bilderstellung und Video-Tools erfordern einen Intel- oder AMD-PC. Sie sind auf Arm-PCs noch nicht verfügbar.
 
