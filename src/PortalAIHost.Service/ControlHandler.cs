@@ -131,6 +131,7 @@ internal sealed class ControlHandler(HostShell shell)
                         CreatedAt = c.CreatedAt, LastUsedAt = c.LastUsedAt, Revoked = c.Revoked,
                         Paused = ControlOf(runtime, c.AppId).Paused,
                         Priority = ControlOf(runtime, c.AppId).Priority.ToWire(),
+                        UseExternalModels = ControlOf(runtime, c.AppId).UseExternalModels,
                     }).ToList(),
                 }, AiHostJsonContext.Default.ClientList);
 
@@ -147,9 +148,50 @@ internal sealed class ControlHandler(HostShell shell)
                     return ControlPipe.Error(id, ErrorCodes.InvalidRequest, "priority must be high, normal or low.");
                 }
 
-                await controls.SetAsync(cmd.AppId, cmd.Paused, AppPriorityWire.Parse(cmd.Priority), ct).ConfigureAwait(false);
+                if (cmd.Paused is not null || cmd.Priority is not null || cmd.UseExternalModels is null)
+                {
+                    await controls.SetAsync(cmd.AppId, cmd.Paused, AppPriorityWire.Parse(cmd.Priority), ct).ConfigureAwait(false);
+                }
+
+                if (cmd.UseExternalModels is { } useExternal)
+                {
+                    await controls.SetUseExternalModelsAsync(cmd.AppId, useExternal, ct).ConfigureAwait(false);
+                }
+
                 return ControlPipe.Ok(id);
             }
+
+            // "Works with": backends are added and changed only here (the host window), never over HTTP.
+            case ControlTypes.BackendsGet:
+                return Ok(id, Backends(runtime).GetListing(), AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsProbe:
+                return Ok(id, await Backends(runtime).ProbeAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.BackendProbeListing);
+
+            case ControlTypes.BackendsAdd:
+                return Ok(id, await Backends(runtime).AddAsync(Payload(r, AiHostJsonContext.Default.BackendAddCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsRemove:
+                return Ok(id, Backends(runtime).Remove(Payload(r, AiHostJsonContext.Default.BackendIdCommand)!.Id),
+                    AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsSetEnabled:
+                return Ok(id, await Backends(runtime).SetEnabledAsync(Payload(r, AiHostJsonContext.Default.BackendEnableCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsRefresh:
+                return Ok(id, await Backends(runtime).RefreshAsync(
+                        Payload(r, AiHostJsonContext.Default.BackendIdCommand, optional: true)?.Id, ct).ConfigureAwait(false),
+                    AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsSetKey:
+                return Ok(id, await Backends(runtime).SetKeyAsync(Payload(r, AiHostJsonContext.Default.BackendKeyCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.BackendListing);
+
+            case ControlTypes.BackendsSetModelFlags:
+                return Ok(id, Backends(runtime).SetModelFlags(Payload(r, AiHostJsonContext.Default.BackendModelFlagsCommand)!),
+                    AiHostJsonContext.Default.BackendListing);
 
             case ControlTypes.RevokeClient:
                 await runtime.Registry.RevokeAsync(Payload(r, AiHostJsonContext.Default.ClientRevoke)!.TokenId, ct)
@@ -736,6 +778,9 @@ internal sealed class ControlHandler(HostShell shell)
     private static Portal.AiHost.Core.Auth.IToolTokens Tools(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.Registry as Portal.AiHost.Core.Auth.IToolTokens ??
         throw new ApiException(ErrorCodes.FeatureDisabled, "Tool tokens are not available.");
+
+    private static Portal.AiHost.Core.Backends.ExternalBackendHub Backends(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
+        runtime.ExternalBackends ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Working with other apps is not available.");
 
     private static T? Payload<T>(ControlEnvelope r, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info, bool optional = false)
         where T : class
