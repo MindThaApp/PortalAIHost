@@ -9,6 +9,7 @@ using Portal.AiHost.Core.Store;
 using Portal.AiHost.Core.Voice;
 using Portal.AiHost.Platform.Windows.Power;
 using Portal.AiHost.Engine;
+using Portal.AiHost.Engine.Vision;
 using Portal.AiHost.Platform.Windows.Hardware;
 using Portal.AiHost.Platform.Windows.Identity;
 using Portal.AiHost.Platform.Windows.Pipes;
@@ -58,6 +59,11 @@ internal static class Program
                 () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
         };
         var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
+        var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
+        {
+            ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
+        });
         try
         {
             shell = await HostShell.StartAsync(new HostShellOptions
@@ -80,12 +86,7 @@ internal static class Program
                 EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),
                 HostVersion = typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
-                // engine\ffmpeg\ffmpeg.exe beside the host, present only when scripts\fetch-ffmpeg.ps1 put it in the package.
-                MediaTools = new FfmpegRunner(new FfmpegRunnerOptions
-                {
-                    ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
-                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
-                }),
+                MediaTools = ffmpeg,
                 // engine\sdcpp\<flavour>\sd-cli.exe beside the host, present only when scripts\fetch-sdcpp.ps1 put it in the package.
                 GenerationEngine = new SdCppEngine(new SdCppEngineOptions
                 {
@@ -98,6 +99,7 @@ internal static class Program
                 Upscaler = new UpscaleHelperRunner(
                     Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
                     smartAppControl: SmartAppControl),
+                FaceAnalyser = CreateFaceAnalyser(ffmpeg),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -211,6 +213,28 @@ internal static class Program
 
     private static readonly Lazy<HttpClient> Http = new(() => new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
     private static readonly ISmartAppControlProbe SmartAppControl = new WindowsSmartAppControlProbe();
+
+    /// <summary>
+    /// Face analysis: engine\vision\portal-vision.exe (built by scripts\build-vision.ps1, x64 only) runs the models in
+    /// engine\vision-models (fetched by scripts\fetch-vision.ps1); the owner's own models may sit in PORTAL_CUSTOM_MODELS.
+    /// Without the helper, ffmpeg or the models the route answers engine_missing or model_not_installed.
+    /// </summary>
+    private static FaceAnalyser CreateFaceAnalyser(FfmpegRunner ffmpeg)
+    {
+        var exe = Path.Combine(AppContext.BaseDirectory, "engine", "vision", "portal-vision.exe");
+        var helper = new VisionHelper(exe, device: "dml", smartAppControl: SmartAppControl);
+        return new FaceAnalyser(new FaceAnalyserOptions
+        {
+            Models = new VisionModelRegistry(Path.Combine(AppContext.BaseDirectory, "engine", "vision-models"),
+                VisionModelRegistry.CustomFolderFromEnvironment(Environment.GetEnvironmentVariable),
+                line => Trace.WriteLine("Portal AI Host: " + line)),
+            Decoder = new FfmpegPictureDecoder(ffmpeg),
+            Runner = helper,
+            RunnerPresent = () => File.Exists(exe),
+            StopRunner = helper.Stop,
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
+        });
+    }
 
     /// <summary>The voice feature: library and speech jobs under the data root, a supervised voice helper, and ffmpeg for MP3 samples. The helper and models are fetched separately; without them the capability reports false.</summary>
     /// <summary>The pinned engine downloads that ship beside the host; an empty list when there is none or it is unreadable.</summary>

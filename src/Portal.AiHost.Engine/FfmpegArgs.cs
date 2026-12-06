@@ -68,6 +68,18 @@ public static partial class FfmpegArgs
         "-of", "default=noprint_wrappers=1", Full(input),
     ];
 
+    /// <summary>
+    /// Decodes the first picture of a still image to packed RGB on stdout, resized to <paramref name="width"/> x
+    /// <paramref name="height"/> (area filter). <c>-noautorotate</c>: the caller applies the EXIF orientation itself, so it
+    /// is never applied twice. Local files only.
+    /// </summary>
+    public static IReadOnlyList<string> DecodeImageRgb(string input, int width, int height) =>
+    [
+        "-hide_banner", "-nostdin", "-loglevel", "error", "-noautorotate", "-protocol_whitelist", "file", "-i", Full(input),
+        "-frames:v", "1", "-an", "-vf", FormattableString.Invariant($"scale={width}:{height}:flags=area"),
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
+    ];
+
     /// <summary>Reads the key=value lines of <see cref="Probe"/>. Null when width, height or duration are missing.</summary>
     public static FfmpegMediaInfo? ParseProbe(string text)
     {

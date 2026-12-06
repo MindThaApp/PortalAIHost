@@ -110,6 +110,9 @@ public sealed class HostShellOptions
     /// <summary>The upscale helper client (portal-upscale.exe); null leaves upscales answering engine_missing.</summary>
     public IUpscaleHelper? Upscaler { get; init; }
 
+    /// <summary>Local face analysis (portal-vision.exe with the face models); null leaves the face route answering engine_missing.</summary>
+    public IFaceAnalyser? FaceAnalyser { get; init; }
+
     /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
     public string? UpscaleModelFolder { get; init; }
 
@@ -669,6 +672,7 @@ public sealed class HostShell : IAsyncDisposable
         await GuardAsync(() =>
         {
             _uploads?.Dispose();
+            (_o.FaceAnalyser as IDisposable)?.Dispose();
             return Task.CompletedTask;
         }).ConfigureAwait(false);
         await GuardAsync(() => Runtime?.StopAsync(grace) ?? Task.CompletedTask).ConfigureAwait(false);
@@ -1151,6 +1155,15 @@ public sealed class HostShell : IAsyncDisposable
         {
             uploads = null; // No uploads folder: the routes stay unmapped and capabilities do not list them.
         }
+
+        // Face analysis takes picture uploads only; local apps only.
+        var vision = new Portal.AiHost.Core.Vision.VisionService(new Portal.AiHost.Core.Vision.VisionServiceOptions
+        {
+            Faces = _o.FaceAnalyser,
+            Uploads = uploads,
+        });
+        vision.MapRoutes(Runtime.Pipeline);
+        Runtime.FacesAvailable = () => vision.FacesAvailable;
 
         var upscaleModelFolder = _o.UpscaleModelFolder
             ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));

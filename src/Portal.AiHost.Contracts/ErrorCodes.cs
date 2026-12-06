@@ -58,6 +58,9 @@ public static class ErrorCodes
 
     /// <summary>Resume was asked for a job that is not paused.</summary>
     public const string NotPaused = "not_paused";
+
+    /// <summary>The upload has a supported type but its picture could not be decoded (damaged or truncated file).</summary>
+    public const string DecodeFailed = "decode_failed";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -125,6 +128,7 @@ public static class ErrorCatalog
         [ErrorCodes.ModelNotInstalled] = new(404, ErrorTypes.NotFound, false),
         [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.DecodeFailed] = new(400, ErrorTypes.InvalidRequest, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;
