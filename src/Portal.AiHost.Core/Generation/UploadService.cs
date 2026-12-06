@@ -42,21 +42,30 @@ public sealed partial class UploadService : IDisposable
 {
     public const string MarkerName = ".portal-ai-host-uploads";
 
-    private static readonly Dictionary<string, (string Ext, bool Video)> Types = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly Dictionary<string, (string Ext, bool Video, bool Audio)> Types = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["image/png"] = (".png", false),
-        ["image/jpeg"] = (".jpg", false),
-        ["image/webp"] = (".webp", false),
-        ["video/mp4"] = (".mp4", true),
-        ["video/quicktime"] = (".mov", true),
-        ["video/webm"] = (".webm", true),
-        ["video/x-matroska"] = (".mkv", true),
+        ["image/png"] = (".png", false, false),
+        ["image/jpeg"] = (".jpg", false, false),
+        ["image/webp"] = (".webp", false, false),
+        ["video/mp4"] = (".mp4", true, false),
+        ["video/quicktime"] = (".mov", true, false),
+        ["video/webm"] = (".webm", true, false),
+        ["video/x-matroska"] = (".mkv", true, false),
+        // Audio (music and stems sources). WAV is checked by the Host itself; the others need ffmpeg to read their length.
+        ["audio/wav"] = (".wav", false, true),
+        ["audio/x-wav"] = (".wav", false, true),
+        ["audio/wave"] = (".wav", false, true),
+        ["audio/mpeg"] = (".mp3", false, true),
+        ["audio/flac"] = (".flac", false, true),
+        ["audio/ogg"] = (".ogg", false, true),
+        ["audio/mp4"] = (".m4a", false, true),
+        ["audio/aac"] = (".aac", false, true),
     };
 
     [GeneratedRegex("^upl_[0-9a-f]{32}$", RegexOptions.CultureInvariant)]
     private static partial Regex IdPattern();
 
-    [GeneratedRegex(@"^upl_[0-9a-f]{32}\.(png|jpg|webp|mp4|mov|webm|mkv|part)$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^upl_[0-9a-f]{32}\.(png|jpg|webp|mp4|mov|webm|mkv|wav|mp3|flac|ogg|m4a|aac|part)$", RegexOptions.CultureInvariant)]
     private static partial Regex FilePattern();
 
     private sealed class Entry
@@ -67,6 +76,8 @@ public sealed partial class UploadService : IDisposable
         public required string ContentType { get; init; }
         public required string Path { get; init; }
         public required bool Video { get; init; }
+        public bool Audio { get; init; }
+        public double? DurationS { get; set; }
         public long Bytes { get; set; }
         public bool Done { get; set; }
         public DateTimeOffset LastUsed { get; set; }
@@ -161,7 +172,8 @@ public sealed partial class UploadService : IDisposable
         if (!Types.TryGetValue(mediaType, out var type))
         {
             throw new ApiException(ErrorCodes.UnsupportedMedia,
-                "Content-Type must be image/png, image/jpeg, image/webp, video/mp4, video/quicktime, video/webm or video/x-matroska.",
+                "Content-Type must be image/png, image/jpeg, image/webp, video/mp4, video/quicktime, video/webm, video/x-matroska, " +
+                "audio/wav, audio/mpeg, audio/flac, audio/ogg, audio/mp4 or audio/aac.",
                 "Content-Type");
         }
 
@@ -175,6 +187,11 @@ public sealed partial class UploadService : IDisposable
             throw new ApiException(ErrorCodes.EngineMissing, "Checking a video needs ffmpeg, which is not installed on this PC.");
         }
 
+        if (type.Audio && type.Ext != ".wav" && _o.Media is not { Available: true })
+        {
+            throw new ApiException(ErrorCodes.EngineMissing, "Checking this audio type needs ffmpeg, which is not installed on this PC.");
+        }
+
         var now = _o.Time.GetUtcNow();
         var id = "upl_" + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
         var entry = new Entry
@@ -185,6 +202,7 @@ public sealed partial class UploadService : IDisposable
             ContentType = mediaType.ToLowerInvariant(),
             Path = Path.Combine(Folder, id + type.Ext),
             Video = type.Video,
+            Audio = type.Audio,
             LastUsed = now,
         };
         lock (_gate)
@@ -215,6 +233,11 @@ public sealed partial class UploadService : IDisposable
                 {
                     throw new ApiException(ErrorCodes.UnsupportedMedia, "The upload is not a video this host can read.");
                 }
+            }
+            else if (type.Audio)
+            {
+                entry.DurationS = await AudioLengthAsync(part, type.Ext, ct).ConfigureAwait(false)
+                    ?? throw new ApiException(ErrorCodes.UnsupportedMedia, "The upload is not " + mediaType + " audio this host can read.");
             }
             else if (!LooksLikePicture(part, mediaType))
             {
@@ -276,6 +299,48 @@ public sealed partial class UploadService : IDisposable
     private static ApiException TooLarge() =>
         new(ErrorCodes.RequestTooLarge, "The upload is larger than this host takes (limits.max_upload_bytes in capabilities).");
 
+    /// <summary>
+    /// The length of an audio upload in seconds, or null when it is not audio of its type. WAV is read here (header only);
+    /// the other types must start like their type and are measured by ffmpeg.
+    /// </summary>
+    private async Task<double?> AudioLengthAsync(string path, string ext, CancellationToken ct)
+    {
+        if (ext == ".wav")
+        {
+            return Music.MusicAudio.ReadWavInfo(path) is { Frames: > 0 } wav ? wav.DurationS : null;
+        }
+
+        var head = new byte[12];
+        int n;
+        try
+        {
+            await using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            n = await f.ReadAsync(head, ct).ConfigureAwait(false);
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+
+        var h = head.AsSpan(0, n);
+        var looks = ext switch
+        {
+            ".mp3" => (n >= 3 && h[..3].SequenceEqual("ID3"u8)) || (n >= 2 && h[0] == 0xFF && (h[1] & 0xE0) == 0xE0),
+            ".flac" => n >= 4 && h[..4].SequenceEqual("fLaC"u8),
+            ".ogg" => n >= 4 && h[..4].SequenceEqual("OggS"u8),
+            ".m4a" => n >= 8 && h[4..8].SequenceEqual("ftyp"u8),
+            ".aac" => (n >= 2 && h[0] == 0xFF && (h[1] & 0xF6) == 0xF0) || (n >= 4 && h[..4].SequenceEqual("ADIF"u8)),
+            _ => false,
+        };
+        if (!looks)
+        {
+            return null;
+        }
+
+        var seconds = await _o.Media!.ProbeDurationAsync(path, ct).ConfigureAwait(false);
+        return seconds is > 0 and < double.PositiveInfinity ? seconds : null;
+    }
+
     private static bool LooksLikePicture(string path, string mediaType)
     {
         Span<byte> head = stackalloc byte[12];
@@ -313,6 +378,7 @@ public sealed partial class UploadService : IDisposable
         Bytes = e.Bytes,
         ContentType = e.ContentType,
         ExpiresAt = e.LastUsed + _o.Expiry,
+        DurationS = e.DurationS is { } d ? Math.Round(d, 3) : null,
     };
 
     public UploadInfo Get((string AppId, string DeviceId) owner, string id) => Info(Find(owner, id));
@@ -347,13 +413,28 @@ public sealed partial class UploadService : IDisposable
     /// <summary>The file of one of the caller's finished picture uploads (an upscale input), or null.</summary>
     public string? ResolveImage((string AppId, string DeviceId) owner, string id)
     {
-        if (!_entries.TryGetValue(id, out var e) || !e.Done || !Mine(e, owner) || e.Video || !File.Exists(e.Path))
+        if (!_entries.TryGetValue(id, out var e) || !e.Done || !Mine(e, owner) || e.Video || e.Audio || !File.Exists(e.Path))
         {
             return null;
         }
 
         e.LastUsed = _o.Time.GetUtcNow();
         return e.Path;
+    }
+
+    /// <summary>
+    /// One of the caller's finished audio uploads (a music or stems source): the Host's file and its length. Marks the
+    /// upload used. Another app's upload, a picture or video, or an expired one is null.
+    /// </summary>
+    public (string Path, double DurationS)? ResolveAudio((string AppId, string DeviceId) owner, string id)
+    {
+        if (!_entries.TryGetValue(id, out var e) || !e.Done || !Mine(e, owner) || !e.Audio || e.DurationS is not { } d || !File.Exists(e.Path))
+        {
+            return null;
+        }
+
+        e.LastUsed = _o.Time.GetUtcNow();
+        return (e.Path, d);
     }
 
     // ---- expiry ------------------------------------------------------------------------------------

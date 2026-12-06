@@ -468,7 +468,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         var emb = GetActive(ModelKinds.Embedding);
         var chatSup = Supervisor(ModelKinds.Chat);
         var placement = chatSup?.Current?.Placement;
-        var generation = GenerationInfo?.Invoke();
+        var generation = WithMusic(GenerationInfo?.Invoke(), deviceId);
         return new HostCapabilities
         {
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
@@ -545,6 +545,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. FacesAvailable?.Invoke() == true ? [EndpointNames.FacesAnalyse] : Array.Empty<string>(),
                 .. EmbedAvailable?.Invoke() == true ? [EndpointNames.VisionEmbed] : Array.Empty<string>(),
                 .. _o.Voice is null ? Array.Empty<string>() : new[] { EndpointNames.Voices, EndpointNames.Speech },
+                .. MusicEndpoints(generation),
             ],
             Voice = _o.Voice?.Capabilities(),
         };
