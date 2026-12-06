@@ -12,7 +12,10 @@
   Nothing secret is ever written into the repository.
 
   -Store builds an UNSIGNED .msixupload for Partner Center (the Store signs it) and refuses a version whose
-  revision (4th) field is not 0.
+  revision (4th) field is not 0. It also fails, listing everything at once, when the x64 package would lack a helper
+  or model it advertises: engine\upscale\portal-upscale.exe and the signed upscale list, engine\vision\portal-vision.exe
+  and the cleared vision models, engine\ffmpeg (ffmpeg.exe, ffprobe.exe) and engine\voice\portal-voice-server.exe.
+  Other builds only warn.
 .PARAMETER Version
   Package version, 4 parts. Default: the version in Package.appxmanifest.
 .PARAMETER Arch
@@ -27,6 +30,9 @@
 .PARAMETER Arm64Jit
   Developer fallback: build the arm64 host without NativeAOT (the arm64 C++ build tools are needed for AOT).
   Refused with -Store.
+.PARAMETER AllowMissingHelpers
+  Only with -Store -PlaceholderIdentity (a dry run): turns the missing-helper failure into warnings, for a deliberately
+  partial package. Refused for a real Store upload, so an upload can never be partial by accident.
 .PARAMETER SkipEngineCheck
   Do not require the engine folders (only for layout experiments; never for a release).
 #>
@@ -40,7 +46,8 @@ param(
     [string]$PublisherDisplayName,
     [switch]$PlaceholderIdentity,
     [switch]$Arm64Jit,
-    [switch]$SkipEngineCheck
+    [switch]$SkipEngineCheck,
+    [switch]$AllowMissingHelpers
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -75,6 +82,13 @@ if ($Store) {
     if (Test-Path (Join-Path $appDir 'Strings\qps-ploc')) { throw 'Store build: src\PortalAIHost.App\Strings\qps-ploc exists (pseudo-localisation output); remove it first.' }
 }
 elseif ($PlaceholderIdentity) { throw '-PlaceholderIdentity is only for -Store dry runs.' }
+if ($AllowMissingHelpers -and -not ($Store -and $PlaceholderIdentity)) { throw '-AllowMissingHelpers is only for -Store -PlaceholderIdentity dry runs.' }
+. (Join-Path $PSScriptRoot 'lib\Test-StoreHelpers.ps1')
+# Fail early (before the slow publishes) when the x64 helpers are missing. The voice helper is built by prepare-voice.ps1
+# during the build, so it is checked after that step instead.
+if ($Arch -contains 'x64') {
+    Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('upscale', 'vision', 'ffmpeg')
+}
 $identity = $m.SelectSingleNode('/f:Package/f:Identity', $ns)
 $effName = if ($IdentityName) { $IdentityName } else { $identity.GetAttribute('Name') }
 $effPublisher = if ($Publisher) { $Publisher } else { $identity.GetAttribute('Publisher') }
@@ -237,7 +251,7 @@ try {
             Copy-Item (Join-Path $voiceSrc '*') $voiceDest -Recurse -Force
             Remove-Item (Join-Path $voiceDest '.engine-fetch') -Force -ErrorAction SilentlyContinue
         }
-        elseif ($a -eq 'x64') { Write-Warning 'engine\voice\portal-voice-server.exe is missing: this package has no voice feature (run scripts\build-voice.ps1).' }
+        elseif ($a -eq 'x64') { Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('voice') }
 
         # The upscale helper (built by scripts\build-upscale.ps1) is x64 only; without it picture upscaling reports itself off.
         $upscaleSrc = Join-Path $repo 'engine\upscale'
