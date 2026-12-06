@@ -274,15 +274,12 @@ Ctrl+2 : Modèles
 Ctrl+3 : Appareils et applications
 Ctrl+4 : Essayer
 Ctrl+, : Paramètres
+Ctrl+F: Rechercher un réglage
 F1 : À propos
 Échap : fermer Nouveautés ou une boîte de dialogue</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Fermer</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Général</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir les paramètres généraux par défaut</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Notifications</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir les valeurs par défaut, paramètres de notification</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Courts messages de Windows lorsque quelque chose requiert votre attention et que cette fenêtre est fermée. Ils restent silencieux lorsqu’un programme est en plein écran et ne se répètent jamais plus d’une fois toutes les quelques minutes.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Un téléchargement de modèle se termine ou échoue</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Activé</value></data>
@@ -297,8 +294,6 @@ F1 : À propos
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Désactivé</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notifier lorsque le moteur d’IA s’arrête ou qu’une vérification échoue</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Confidentialité</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir les valeurs par défaut, paramètres de confidentialité</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Envoyer les rapports d’incident</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Activé</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Désactivé</value></data>
@@ -309,12 +304,8 @@ F1 : À propos
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Envoyer les rapports d’incident pour que nous puissions corriger rapidement les problèmes. Ils n’incluent jamais vos fichiers ni ce que vous saisissez.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Envoyer les rapports d’incident pour que nous puissions corriger rapidement les problèmes. Ils n’incluent jamais vos fichiers ni ce que vous saisissez.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Dossier des modèles</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir le dossier des modèles par défaut</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>S’applique lorsque vous appuyez sur Entrée ou quittez la zone. Laissez vide pour le dossier par défaut. Les modèles que vous avez déjà restent où ils sont, sauf si vous choisissez de les déplacer.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Apparence</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir l’apparence par défaut</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Thème</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thème</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Matériau de la fenêtre</value></data>
@@ -501,8 +492,8 @@ Vos autres modèles ne sont pas touchés.</value></data>
 {1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>L’espace n’a pas été libéré : {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Impossible de supprimer le modèle</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Y déplacer mes modèles</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Annuler le déplacement</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Y déplacer mes modèles</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Annuler le déplacement</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Utilisé aujourd’hui</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Utilisé hier</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>Utilisé il y a {0} jours</value></data>
@@ -543,8 +534,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_MoveYes" xml:space="preserve"><value>Déplacer mes modèles</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Déplacement de vos modèles, {0} %</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Performances</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir les paramètres de performances par défaut</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Performances</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Performances</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Mémoire maximale pour l’IA</value></data>
@@ -631,15 +620,15 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Désactivé</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Autoriser d’autres appareils à utiliser l’IA de ce PC</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Désactivé par défaut. Lorsque cette option est activée, votre téléphone, portable ou tablette sur ce réseau domestique peut demander à utiliser l’IA de ce PC. Un appareil doit d’abord être associé avec un code, et chaque application qu’il contient a toujours besoin de votre approbation. Vous pouvez supprimer un appareil à tout moment.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Associer un appareil</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Associer un appareil</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Associer un appareil</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Sur l’autre appareil, ouvrez son application Portal, choisissez de vous connecter à un PC, puis scannez ce code ou saisissez les lettres et chiffres. Il vérifie qu’il parle bien à ce PC avant d’envoyer quoi que ce soit. Le code fonctionne une seule fois, pendant 5 minutes.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Code QR d’association</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Annuler l’association</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Annuler l’association</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annuler l’association</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Appareils associés</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Aucun appareil n’est encore associé.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Supprimer</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Contrôle des modèles</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Activé</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Désactivé</value></data>
@@ -948,8 +937,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Libérer la mémoire pendant qu’une application ou un jeu en plein écran s’exécute</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir la page Modèles pour voir de meilleurs modèles</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir la page Modèles pour voir de meilleurs modèles</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres de performances par défaut</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres de performances par défaut</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Libérer la mémoire lorsque le PC fonctionne sur batterie</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisir un équilibre prédéfini entre vitesse et utilisation de la mémoire</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser les appareils associés à joindre ce PC depuis l’extérieur de votre réseau domestique</value></data>
@@ -958,8 +945,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Envoyer les rapports d’incident pour aider à corriger les problèmes</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser un appareil à décharger un modèle utilisé par vos propres applications</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quantité d’animations utilisées</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Revenir au dossier des modèles par défaut</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Revenir au dossier des modèles par défaut</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser l’accès au PC à la maison via le relais lorsque vous êtes absent</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Réessayer de charger la liste des modèles</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Réessayer de charger la liste des modèles</value></data>
@@ -967,8 +952,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisir si ce PC exécute lui-même les modèles ou utilise votre PC à la maison</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Démarrer l’hôte pour que les applications puissent l’utiliser</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Démarrer l’hôte pour que les applications puissent l’utiliser</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres généraux par défaut</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres généraux par défaut</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Que faire lorsque le PC à la maison est injoignable</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Espacement entre les éléments</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Taille du texte</value></data>
@@ -979,8 +962,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Arrêter le déplacement des modèles</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Arrêter le déplacement des modèles</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Afficher une notification lorsqu’un téléchargement se termine ou échoue</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres de confidentialité par défaut</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres de confidentialité par défaut</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Relancer les vérifications d’état</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Relancer les vérifications d’état</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quantité de mémoire que les modèles peuvent utiliser</value></data>
@@ -989,8 +970,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Afficher une notification lorsque quelque chose requiert votre attention</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir la page de conversation pour essayer le modèle actif</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir la page de conversation pour essayer le modèle actif</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres de notification par défaut</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres de notification par défaut</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Exiger que le relais vérifie les appareils avant leur connexion</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Libérer la mémoire utilisée par le modèle. Le fichier du modèle reste sur le disque.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Libérer la mémoire utilisée par le modèle. Le fichier du modèle reste sur le disque.</value></data>
@@ -998,8 +977,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Parcourir tous les modèles téléchargeables</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Afficher une notification lorsqu’une application demande une autorisation</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisir quand le relais est utilisé pour joindre le PC à la maison</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablir les paramètres d’apparence par défaut</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vérifications d’état</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Langue</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisissez la langue de l'application. Par défaut, Windows suit la langue d'affichage de Windows.</value></data>
@@ -1031,7 +1008,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1042,9 +1019,6 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Les outils vidéo ne sont pas disponibles sur cet appareil.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1491,4 +1465,88 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Désactivé</value></data>
   <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Activé</value></data>
   <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Réglages avancés</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Réglages avancés</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Afficher ou masquer les réglages avancés de cette page</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rétablit les réglages de cette page à leurs valeurs par défaut. Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rétablit les réglages de cette page à leurs valeurs par défaut. Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>En savoir plus sur {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Rétablir les valeurs par défaut ?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Ces réglages reprendront leurs valeurs par défaut :
+{0}
+
+Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Tout sur cette page a déjà sa valeur par défaut.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Réglages rétablis à leurs valeurs par défaut.</value></data>
+  <data name="Vm_Home_Unreachable" xml:space="preserve"><value>Impossible de joindre Portal AI Host.</value></data>
+  <data name="Vm_Home_UnreachableDetail" xml:space="preserve"><value>Il ne répond pas. Vérifiez qu’il est en cours d’exécution, puis réessayez.</value></data>
+  <data name="Vm_Home_Changed" xml:space="preserve"><value>Modifié</value></data>
+  <data name="Vm_Home_ChangedHelp" xml:space="preserve"><value>Certains réglages ici diffèrent des valeurs par défaut.</value></data>
+  <data name="Vm_Home_PillRunning" xml:space="preserve"><value>En cours</value></data>
+  <data name="Vm_Home_PillStopped" xml:space="preserve"><value>Arrêté</value></data>
+  <data name="Vm_Home_PillOn" xml:space="preserve"><value>Activé</value></data>
+  <data name="Vm_Home_PillOff" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Vm_Home_AiRunning" xml:space="preserve"><value>En cours. {0} est chargé.</value></data>
+  <data name="Vm_Home_AiRunningNoModel" xml:space="preserve"><value>En cours. Aucun modèle n’est chargé.</value></data>
+  <data name="Vm_Home_AiStopped" xml:space="preserve"><value>Arrêté.</value></data>
+  <data name="Vm_Home_AiClient" xml:space="preserve"><value>Utilisation de votre PC à la maison, {0}.</value></data>
+  <data name="Vm_Home_Speed" xml:space="preserve"><value>{0}. Jusqu’à {1} pour l’IA.</value></data>
+  <data name="Vm_Home_SpeedEase" xml:space="preserve"><value>{0}. Jusqu’à {1} pour l’IA. Se met en retrait pendant les jeux.</value></data>
+  <data name="Vm_Home_SpeedAuto" xml:space="preserve"><value>{0}. La mémoire est choisie automatiquement.</value></data>
+  <data name="Vm_Home_SpeedAutoEase" xml:space="preserve"><value>{0}. La mémoire est choisie automatiquement. Se met en retrait pendant les jeux.</value></data>
+  <data name="Vm_Home_Models1" xml:space="preserve"><value>1 modèle, {0} dans {1}.</value></data>
+  <data name="Vm_Home_ModelsN" xml:space="preserve"><value>{0} modèles, {1} dans {2}.</value></data>
+  <data name="Vm_Home_ModelsNone" xml:space="preserve"><value>Aucun modèle pour l’instant. Ils seront conservés dans {0}.</value></data>
+  <data name="Vm_Home_DevicesOff" xml:space="preserve"><value>Désactivé. Aucun autre appareil ne peut utiliser ce PC.</value></data>
+  <data name="Vm_Home_DevicesOnNone" xml:space="preserve"><value>Activé. Aucun appareil n’est encore associé.</value></data>
+  <data name="Vm_Home_DevicesOn1" xml:space="preserve"><value>Activé. 1 appareil associé.</value></data>
+  <data name="Vm_Home_DevicesOnN" xml:space="preserve"><value>Activé. {0} appareils associés.</value></data>
+  <data name="Vm_Home_Look" xml:space="preserve"><value>Thème : {0}. Matériau : {1}.</value></data>
+  <data name="Vm_Home_ThemeSystem" xml:space="preserve"><value>Système</value></data>
+  <data name="Vm_Home_MaterialMica" xml:space="preserve"><value>Mica</value></data>
+  <data name="Vm_Home_PrivacyOn" xml:space="preserve"><value>Les rapports de plantage sont activés.</value></data>
+  <data name="Vm_Home_PrivacyOff" xml:space="preserve"><value>Les rapports de plantage sont désactivés.</value></data>
+  <data name="Vm_Home_ToolsOff" xml:space="preserve"><value>Désactivé. Aucun outil ne peut utiliser l’IA de ce PC.</value></data>
+  <data name="Vm_Home_ToolsOnNone" xml:space="preserve"><value>Activé. Aucun outil n’est encore autorisé.</value></data>
+  <data name="Vm_Home_ToolsOn1" xml:space="preserve"><value>1 outil autorisé.</value></data>
+  <data name="Vm_Home_ToolsOnN" xml:space="preserve"><value>{0} outils autorisés.</value></data>
+  <data name="Vm_Home_WwOff" xml:space="preserve"><value>Désactivé. Seuls les modèles propres à ce PC sont utilisés.</value></data>
+  <data name="Vm_Home_WwNone" xml:space="preserve"><value>Activé. Aucune application ajoutée pour l’instant.</value></data>
+  <data name="Vm_Home_Ww1" xml:space="preserve"><value>Fonctionne avec {0}.</value></data>
+  <data name="Vm_Home_Ww2" xml:space="preserve"><value>Fonctionne avec {0} et {1}.</value></data>
+  <data name="Vm_Home_WwMany" xml:space="preserve"><value>Fonctionne avec {0}, {1} et {2} de plus.</value></data>
+  <data name="Vm_Search_NoMatch" xml:space="preserve"><value>Aucun réglage nommé « {0} ». Essayez d’autres mots ou parcourez les cartes.</value></data>
+  <data name="Vm_Search_Count1" xml:space="preserve"><value>1 résultat</value></data>
+  <data name="Vm_Search_CountN" xml:space="preserve"><value>{0} résultats</value></data>
+  <data name="Vm_Search_ResultName" xml:space="preserve"><value>{0}, dans {1}</value></data>
+  <data name="Vm_Syn_ai" xml:space="preserve"><value>démarrage windows inactif mémoire notifications maison pc</value></data>
+  <data name="Vm_Syn_speed" xml:space="preserve"><value>plus rapide lent saccades performance jeux batterie processeur graphique gpu</value></data>
+  <data name="Vm_Syn_models" xml:space="preserve"><value>espace stockage disque lecteur dossier téléchargements vidéo</value></data>
+  <data name="Vm_Syn_devices" xml:space="preserve"><value>téléphone mobile tablette portable associer extérieur relais distant</value></data>
+  <data name="Vm_Syn_look" xml:space="preserve"><value>sombre clair thème couleurs texte taille animation</value></data>
+  <data name="Vm_Syn_privacy" xml:space="preserve"><value>plantage rapports données privé confidentialité</value></data>
+  <data name="Vm_Syn_tools" xml:space="preserve"><value>scripts jetons développeur accès</value></data>
+  <data name="Vm_Syn_works_with" xml:space="preserve"><value>ollama jan lm studio applications existantes</value></data>
+  <data name="SettingsSearchBox.PlaceholderText" xml:space="preserve"><value>Rechercher un réglage</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rechercher un réglage</value></data>
+  <data name="SettingsSearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tapez un mot comme rapide, téléphone ou relais. Appuyez sur Ctrl+F ou / pour venir ici.</value></data>
+  <data name="SettingsChipFasterText.Text" xml:space="preserve"><value>Accélérer</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Vitesse et mémoire avec le choix de performance sélectionné</value></data>
+  <data name="SettingsChipFaster.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Vitesse et mémoire avec le choix de performance sélectionné</value></data>
+  <data name="SettingsChipPhoneText.Text" xml:space="preserve"><value>L’utiliser depuis mon téléphone</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Autres appareils au bouton qui associe un téléphone ou un portable</value></data>
+  <data name="SettingsChipPhone.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Autres appareils au bouton qui associe un téléphone ou un portable</value></data>
+  <data name="SettingsChipAppsText.Text" xml:space="preserve"><value>Utiliser mes applications existantes</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Fonctionne avec au commutateur qui laisse ce PC utiliser les modèles d’applications comme Ollama</value></data>
+  <data name="SettingsChipApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Fonctionne avec au commutateur qui laisse ce PC utiliser les modèles d’applications comme Ollama</value></data>
+  <data name="SettingsChipSpaceText.Text" xml:space="preserve"><value>Choisir où sont rangés les modèles</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir Modèles et stockage au dossier des modèles</value></data>
+  <data name="SettingsChipSpace.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir Modèles et stockage au dossier des modèles</value></data>
+  <data name="SettingsHomeRetryText.Text" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
+  <data name="SettingsHomeRetry.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Interroger de nouveau Portal AI Host</value></data>
+  <data name="SettingsHomeAbout.Content" xml:space="preserve"><value>À propos de Portal AI Host</value></data>
 </root>

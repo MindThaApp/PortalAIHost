@@ -18,21 +18,7 @@ public sealed partial class SpeedSettings : UserControl, ISettingsTopic
 
     public SettingsViewModel ViewModel { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-        switch (anchor)
-        {
-            case "performance":
-                DispatcherQueue.TryEnqueue(() => PerformanceHeader.StartBringIntoView());
-                break;
-            case "hardware":
-                DispatcherQueue.TryEnqueue(() => HardwareHeader.StartBringIntoView());
-                break;
-            case "engines":
-                DispatcherQueue.TryEnqueue(() => EnginesCard.StartBringIntoView());
-                break;
-        }
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 
     private void OnViewModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {

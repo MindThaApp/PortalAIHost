@@ -2,30 +2,34 @@
     x:Class="PortalAIHost.App.Pages.Settings.WorksWithSettings"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:PortalAIHost.App.ViewModels">
+    xmlns:vm="using:PortalAIHost.App.ViewModels"
+    xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="16">
         <InfoBar x:Name="ResultBar" IsOpen="{x:Bind WorksWith.HasMessage, Mode=OneWay}" Message="{x:Bind WorksWith.Message, Mode=OneWay}" IsClosable="False" />
 
         <!-- Header card: the title names the apps found or added, then the main switch. -->
-        <Border Style="{StaticResource CardBorder}">
+        <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="12">
-                <TextBlock Text="{x:Bind WorksWith.TitleText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap"
-                           AutomationProperties.HeadingLevel="Level2" />
-                <ToggleSwitch x:Name="AccessSwitch" x:Uid="SettingsWwEnable" IsOn="{x:Bind WorksWith.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}" />
-                <TextBlock x:Uid="SettingsWwEnableHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE71B;" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind WorksWith.TitleText, Mode=OneWay}" Style="{StaticResource SettingsCardTitle}" />
+                </Grid>
+                <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsWwEnable" IsOn="{x:Bind WorksWith.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}" />
+                <TextBlock x:Uid="SettingsWwEnableHelp" Style="{StaticResource SettingsCardDescription}" />
                 <TextBlock x:Uid="SettingsWwOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind WorksWith.IsOff, Mode=OneWay}" />
             </StackPanel>
         </Border>
 
         <!-- Placeholder while the first answer is on its way: same shapes as the cards, so nothing jumps. -->
         <StackPanel Spacing="12" Visibility="{x:Bind WorksWith.IsLoading, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
-            <Border Style="{StaticResource CardBorder}">
+            <Border Style="{StaticResource SettingsCard}">
                 <StackPanel Spacing="10">
                     <Border Height="16" Width="160" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
                     <Border Height="40" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
                 </StackPanel>
             </Border>
-            <Border Style="{StaticResource CardBorder}">
+            <Border Style="{StaticResource SettingsCard}">
                 <StackPanel Spacing="10">
                     <Border Height="16" Width="220" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
                     <Border Height="14" Width="140" HorizontalAlignment="Left" CornerRadius="4" Background="{ThemeResource ControlFillColorSecondaryBrush}" />
@@ -37,14 +41,14 @@
         <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" Visibility="{x:Bind WorksWith.IsReady, Mode=OneWay}" IsEnabled="{x:Bind WorksWith.Available, Mode=OneWay}">
         <StackPanel Spacing="16">
             <!-- Found on this PC: chips for the apps that answered the probe. The probe runs only on the button. -->
-            <Border Style="{StaticResource CardBorder}">
+            <Border Style="{StaticResource SettingsCard}">
                 <StackPanel Spacing="12">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock x:Uid="SettingsWwDetectedHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap"
+                        <TextBlock x:Name="Anchor_detected" x:Uid="SettingsWwDetectedHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap"
                                    AutomationProperties.HeadingLevel="Level2" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                             <ProgressRing Width="20" Height="20" IsActive="{x:Bind WorksWith.Probing, Mode=OneWay}" Visibility="{x:Bind WorksWith.Probing, Mode=OneWay}"
@@ -91,9 +95,9 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock x:Uid="SettingsWwListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" />
+            <TextBlock x:Name="Anchor_list" x:Uid="SettingsWwListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" />
 
-            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind WorksWith.ShowEmpty, Mode=OneWay}">
+            <Border Style="{StaticResource SettingsCard}" Visibility="{x:Bind WorksWith.ShowEmpty, Mode=OneWay}">
                 <TextBlock x:Uid="SettingsWwEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </Border>
 
@@ -105,7 +109,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:BackendRowViewModel">
-                        <Border Style="{StaticResource CardBorder}">
+                        <Border Style="{StaticResource SettingsCard}">
                             <StackPanel Spacing="14">
                                 <!-- Name, address, status in words, and the per-app switch. -->
                                 <Grid ColumnSpacing="12">

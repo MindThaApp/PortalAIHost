@@ -18,9 +18,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
 
     public ToolAccessViewModel Tools { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 
     private void OnToolsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -44,7 +42,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() =>
         {
             if (opener.XamlRoot is not null && opener is Control { IsEnabled: true, Visibility: Visibility.Visible } c && c.Focus(FocusState.Programmatic)) return;
-            if (!CreateButton.Focus(FocusState.Programmatic)) AccessSwitch.Focus(FocusState.Programmatic);
+            if (!CreateButton.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
         });
     }
 }

@@ -4,67 +4,285 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <StackPanel Spacing="16">
-            <Grid x:Name="PerformanceHeader" ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsPerformanceHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetPerformance" Command="{x:Bind ViewModel.ResetPerformanceCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+    <StackPanel Spacing="12">
+        <!-- Performance: the preset and what it means for the loaded model. -->
+        <Border Style="{StaticResource SettingsCard}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
+                    <ctl:SettingRow>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE9D9;" />
+                            <TextBlock x:Name="Anchor_performance" x:Uid="SettingsPerformanceHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                        </Grid>
+                    </ctl:SettingRow>
                     <InfoBar
                         x:Name="PerformanceResultBar"
                         IsOpen="{x:Bind ViewModel.HasPerformanceMessage, Mode=OneWay}"
                         Message="{x:Bind ViewModel.PerformanceMessage, Mode=OneWay}"
                         IsClosable="False" />
+                    <ComboBox
+                        x:Name="Anchor_preset" x:Uid="SettingsPreset"
+                        ItemsSource="{x:Bind ViewModel.PresetChoices}"
+                        SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
+                        MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                    <TextBlock Text="{x:Bind ViewModel.PresetHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.FitText, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.HasFit, Mode=OneWay}"
+                        Style="{StaticResource SettingsCardTitle}" />
+                </StackPanel>
+            </ContentControl>
+        </Border>
+
+        <!-- Ease off: when the AI should give way to what the person is doing. -->
+        <Border Style="{StaticResource SettingsCard}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="8">
+                    <ctl:SettingRow>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE708;" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                <TextBlock x:Name="Anchor_easeoff" x:Uid="SettingsEaseOffHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <ctl:InfoTip HelpKey="SettingsEaseOffHelp" SubjectKey="SettingsEaseOffHeader" />
+                            </StackPanel>
+                        </Grid>
+                    </ctl:SettingRow>
+                    <CheckBox x:Uid="SettingsEaseOffFullscreen" IsChecked="{x:Bind ViewModel.EaseOffFullscreen, Mode=TwoWay}" />
+                    <CheckBox x:Uid="SettingsEaseOffBattery" IsChecked="{x:Bind ViewModel.EaseOffBattery, Mode=TwoWay}" />
+                    <CheckBox x:Uid="SettingsEaseOffAppBusy" IsChecked="{x:Bind ViewModel.EaseOffAppBusy, Mode=TwoWay}" />
+                </StackPanel>
+            </ContentControl>
+        </Border>
+
+        <!-- Graphics cards and the engines that run on them. -->
+        <Border Style="{StaticResource SettingsCard}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="16">
+                    <ctl:SettingRow>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE7F4;" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                <TextBlock x:Name="Anchor_hardware" x:Uid="SettingsHardwareHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <ctl:InfoTip HelpKey="SettingsHardwareHelp" SubjectKey="SettingsHardwareHeader" />
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <ProgressRing IsActive="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" Width="16" Height="16" Visibility="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" />
+                            <Button x:Uid="SettingsHardwareCheckAgain" Command="{x:Bind ViewModel.CheckHardwareCommand}" IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="14" />
+                                    <TextBlock x:Uid="SettingsHardwareCheckAgainText" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </ctl:SettingRow>
+                    <InfoBar
+                        x:Name="SacBlockedBar"
+                        IsOpen="{x:Bind ViewModel.SmartAppControlBlocked, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.SmartAppControlMessage, Mode=OneWay}"
+                        Severity="Warning"
+                        IsClosable="False" />
+                    <InfoBar
+                        x:Name="NvidiaOfferBar"
+                        x:Uid="SettingsNvidiaOfferBar"
+                        IsOpen="{x:Bind ViewModel.NvidiaOfferOpen, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.NvidiaOfferMessage, Mode=OneWay}"
+                        Severity="Informational"
+                        IsClosable="False">
+                        <InfoBar.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+                                <Button x:Uid="SettingsNvidiaDownload" Command="{x:Bind ViewModel.DownloadNvidiaCudaCommand}" Style="{StaticResource AccentButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE896;" FontSize="14" />
+                                        <TextBlock x:Uid="SettingsNvidiaDownloadText" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Uid="SettingsNvidiaNotNow" Command="{x:Bind ViewModel.DismissNvidiaOfferCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE711;" FontSize="14" />
+                                        <TextBlock x:Uid="SettingsNvidiaNotNowText" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </InfoBar.Content>
+                    </InfoBar>
+                    <InfoBar
+                        IsOpen="{x:Bind ViewModel.HasHardwareMessage, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.HardwareMessage, Mode=OneWay}"
+                        Severity="Warning"
+                        IsClosable="False" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="Anchor_cards" x:Uid="SettingsDetectedCardsHeader" Style="{StaticResource SettingsGroupLabel}" />
+                        <TextBlock x:Uid="SettingsHardwareNoGpu" Style="{StaticResource SettingsCardDescription}" Visibility="{x:Bind ViewModel.NoDetectedGpus, Mode=OneWay}" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.DetectedGpus}" Visibility="{x:Bind ViewModel.HasDetectedGpus, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GpuRow">
+                                    <StackPanel Spacing="2" Margin="0,2">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SettingsCardDescription}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasEngineFlavours, Mode=OneWay}">
+                        <Border Style="{StaticResource SettingsDivider}" />
+                        <TextBlock x:Name="Anchor_flavours" x:Uid="SettingsEngineDownloadsHeader" Style="{StaticResource SettingsGroupLabel}" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.EngineFlavours}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:EngineFlavourRow">
+                                                                <Grid ColumnSpacing="12" Padding="0,4">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="*" />
+                                                                        <ColumnDefinition Width="Auto" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <StackPanel Spacing="4" VerticalAlignment="Center">
+                                                                        <TextBlock Text="{x:Bind DisplayName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                                                        <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                                                        <ProgressBar Value="{x:Bind ProgressPercent}" Maximum="100" Visibility="{x:Bind Downloading}" />
+                                                                    </StackPanel>
+                                                                    <Button
+                                                                        Grid.Column="1"
+                                                                        Tag="{x:Bind Id}"
+                                                                        Click="OnFlavourAction"
+                                                                        IsEnabled="{x:Bind CanAct}"
+                                                                        ToolTipService.ToolTip="{x:Bind ActionTooltip}"
+                                                                        AutomationProperties.HelpText="{x:Bind ActionTooltip}"
+                                                                        AutomationProperties.Name="{x:Bind ActionAutomation}"
+                                                                        VerticalAlignment="Center">
+                                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                            <FontIcon Glyph="{x:Bind ActionGlyph}" FontSize="14" />
+                                                                            <TextBlock Text="{x:Bind ActionLabel}" />
+                                                                        </StackPanel>
+                                                                    </Button>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ContentControl>
+        </Border>
+
+        <!-- Engines you can download. -->
+        <InfoBar x:Uid="SettingsNvidiaTip" Severity="Success" IsClosable="True" IsOpen="{x:Bind ViewModel.ShowNvidiaTip, Mode=OneWay}"
+                 Closed="OnNvidiaTipClosed">
+            <InfoBar.IconSource><FontIconSource Glyph="&#xE945;" /></InfoBar.IconSource>
+            <InfoBar.ActionButton>
+                <Button Click="OnNvidiaTipShow">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE896;" FontSize="16" />
+                        <TextBlock x:Uid="SettingsNvidiaTipShowText" />
+                    </StackPanel>
+                </Button>
+            </InfoBar.ActionButton>
+        </InfoBar>
+        <Border x:Name="EnginesCard" Style="{StaticResource SettingsCard}" Visibility="{x:Bind ViewModel.HasEngines, Mode=OneWay}">
+            <StackPanel Spacing="12">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE896;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Name="Anchor_engines" x:Uid="SettingsEnginesHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsEnginesHelp" SubjectKey="SettingsEnginesHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Engines}">
+                                        <ItemsControl.ItemContainerTransitions>
+                                            <TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" /></TransitionCollection>
+                                        </ItemsControl.ItemContainerTransitions>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:EngineRowViewModel">
+                                                <Grid ColumnSpacing="12" Padding="0,8" ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}"
+                                                      AutomationProperties.HelpText="{x:Bind Tooltip, Mode=OneWay}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <FontIcon Glyph="{x:Bind StateGlyph, Mode=OneWay}" FontSize="20" VerticalAlignment="Center"
+                                                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                                    <StackPanel Grid.Column="1" Spacing="2">
+                                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                        <ProgressBar Visibility="{x:Bind IsBusy, Mode=OneWay}" IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
+                                                                     Value="{x:Bind Progress, Mode=OneWay}" Maximum="100" Margin="0,4,0,0" />
+                                                    </StackPanel>
+                                                    <Button Grid.Column="2" VerticalAlignment="Center" Visibility="{x:Bind CanDownload, Mode=OneWay}"
+                                                            Click="OnDownloadEngine" Tag="{x:Bind}"
+                                                            ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind Tooltip, Mode=OneWay}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <FontIcon Glyph="&#xE896;" FontSize="16" />
+                                                            <TextBlock x:Uid="SettingsEngineDownloadText" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- Fine-tune: the expert limits. Closed until opened. -->
+        <Expander x:Name="FineTune" x:Uid="SettingsFineTune" Style="{StaticResource FineTuneExpander}">
+            <Expander.Header>
+                <Grid ColumnSpacing="12" Padding="0,4">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE713;" />
+                    <TextBlock x:Uid="SettingsFineTuneText" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                </Grid>
+            </Expander.Header>
+            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="16">
+                    <ctl:TipRow HelpKey="SettingsMemoryHelp" SubjectKey="SettingsMemory">
+                        <StackPanel Spacing="4">
+                            <Slider
+                                x:Name="Anchor_memory" x:Uid="SettingsMemory"
+                                Minimum="{x:Bind ViewModel.MemoryMinGb, Mode=OneWay}"
+                                Maximum="{x:Bind ViewModel.MemoryMaxGb, Mode=OneWay}"
+                                Value="{x:Bind ViewModel.MemoryGb, Mode=TwoWay}"
+                                StepFrequency="1" SmallChange="1" LargeChange="4" />
+                            <TextBlock Text="{x:Bind ViewModel.MemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind ViewModel.MemoryRangeText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                        </StackPanel>
+                    </ctl:TipRow>
+
+                    <ctl:TipRow HelpKey="SettingsKeepFreeHelp" SubjectKey="SettingsKeepFree">
+                        <StackPanel Spacing="4">
+                            <Slider
+                                x:Name="Anchor_keepfree" x:Uid="SettingsKeepFree"
+                                Minimum="{x:Bind ViewModel.KeepFreeMinGb, Mode=OneWay}"
+                                Maximum="{x:Bind ViewModel.KeepFreeMaxGb, Mode=OneWay}"
+                                Value="{x:Bind ViewModel.KeepFreeGb, Mode=TwoWay}"
+                                StepFrequency="1" SmallChange="1" LargeChange="4" />
+                            <TextBlock Text="{x:Bind ViewModel.KeepFreeLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </ctl:TipRow>
+
+                    <Border Style="{StaticResource SettingsDivider}" />
 
                     <StackPanel Spacing="4">
                         <ComboBox
-                            x:Uid="SettingsPreset"
-                            ItemsSource="{x:Bind ViewModel.PresetChoices}"
-                            SelectedIndex="{x:Bind ViewModel.PresetIndex, Mode=TwoWay}"
-                            MinWidth="260" />
-                        <TextBlock Text="{x:Bind ViewModel.PresetHelp, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-
-                    <StackPanel Spacing="4">
-                        <Slider
-                            x:Uid="SettingsMemory"
-                            Minimum="{x:Bind ViewModel.MemoryMinGb, Mode=OneWay}"
-                            Maximum="{x:Bind ViewModel.MemoryMaxGb, Mode=OneWay}"
-                            Value="{x:Bind ViewModel.MemoryGb, Mode=TwoWay}"
-                            StepFrequency="1" SmallChange="1" LargeChange="4" />
-                        <TextBlock Text="{x:Bind ViewModel.MemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.MemoryRangeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock x:Uid="SettingsMemoryHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-
-                    <StackPanel Spacing="4">
-                        <Slider
-                            x:Uid="SettingsKeepFree"
-                            Minimum="{x:Bind ViewModel.KeepFreeMinGb, Mode=OneWay}"
-                            Maximum="{x:Bind ViewModel.KeepFreeMaxGb, Mode=OneWay}"
-                            Value="{x:Bind ViewModel.KeepFreeGb, Mode=TwoWay}"
-                            StepFrequency="1" SmallChange="1" LargeChange="4" />
-                        <TextBlock Text="{x:Bind ViewModel.KeepFreeLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock x:Uid="SettingsKeepFreeHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-
-                    <StackPanel Spacing="4">
-                        <ComboBox
-                            x:Uid="SettingsRunOn"
+                            x:Name="Anchor_runon" x:Uid="SettingsRunOn"
                             ItemsSource="{x:Bind ViewModel.RunOnChoices}"
                             SelectedIndex="{x:Bind ViewModel.RunOnIndex, Mode=TwoWay}"
                             IsEnabled="{x:Bind ViewModel.RunOnEnabled, Mode=OneWay}"
-                            MinWidth="260" />
-                        <TextBlock Text="{x:Bind ViewModel.RunOnHelp, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                        <TextBlock Text="{x:Bind ViewModel.RunOnHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                         <TextBlock Text="{x:Bind ViewModel.GpuNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasGpuNote, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     </StackPanel>
 
                     <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.GpuMemoryVisible, Mode=OneWay}">
                         <Slider
-                            x:Uid="SettingsGpuMemory"
+                            x:Name="Anchor_gpumemory" x:Uid="SettingsGpuMemory"
                             Minimum="{x:Bind ViewModel.GpuMemoryMinGb, Mode=OneWay}"
                             Maximum="{x:Bind ViewModel.GpuMemoryMaxGb, Mode=OneWay}"
                             Value="{x:Bind ViewModel.GpuMemoryGb, Mode=TwoWay}"
@@ -72,46 +290,44 @@
                         <TextBlock Text="{x:Bind ViewModel.GpuMemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     </StackPanel>
 
-                    <StackPanel Spacing="4">
-                        <Slider
-                            x:Uid="SettingsCores"
-                            Minimum="{x:Bind ViewModel.CoresMin, Mode=OneWay}"
-                            Maximum="{x:Bind ViewModel.CoresMax, Mode=OneWay}"
-                            Value="{x:Bind ViewModel.CoresValue, Mode=TwoWay}"
-                            StepFrequency="1" SmallChange="1" LargeChange="2" />
-                        <TextBlock Text="{x:Bind ViewModel.CoresLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock x:Uid="SettingsCoresHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
+                    <ctl:TipRow HelpKey="SettingsCoresHelp" SubjectKey="SettingsCores">
+                        <StackPanel Spacing="4">
+                            <Slider
+                                x:Name="Anchor_cores" x:Uid="SettingsCores"
+                                Minimum="{x:Bind ViewModel.CoresMin, Mode=OneWay}"
+                                Maximum="{x:Bind ViewModel.CoresMax, Mode=OneWay}"
+                                Value="{x:Bind ViewModel.CoresValue, Mode=TwoWay}"
+                                StepFrequency="1" SmallChange="1" LargeChange="2" />
+                            <TextBlock Text="{x:Bind ViewModel.CoresLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </ctl:TipRow>
 
                     <StackPanel Spacing="4">
                         <ComboBox
-                            x:Uid="SettingsPriority"
+                            x:Name="Anchor_priority" x:Uid="SettingsPriority"
                             ItemsSource="{x:Bind ViewModel.PriorityChoices}"
                             SelectedIndex="{x:Bind ViewModel.PriorityIndex, Mode=TwoWay}"
-                            MinWidth="260" />
-                        <TextBlock Text="{x:Bind ViewModel.PriorityHelp, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                        <TextBlock Text="{x:Bind ViewModel.PriorityHelp, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                     </StackPanel>
 
-                    <StackPanel Spacing="4">
-                        <Slider
-                            x:Uid="SettingsCeiling"
-                            Minimum="20" Maximum="100"
-                            Value="{x:Bind ViewModel.CeilingValue, Mode=TwoWay}"
-                            StepFrequency="5" SmallChange="5" LargeChange="10" />
-                        <TextBlock Text="{x:Bind ViewModel.CeilingLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock x:Uid="SettingsCeilingHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
+                    <ctl:TipRow HelpKey="SettingsCeilingHelp" SubjectKey="SettingsCeiling">
+                        <StackPanel Spacing="4">
+                            <Slider
+                                x:Name="Anchor_ceiling" x:Uid="SettingsCeiling"
+                                Minimum="20" Maximum="100"
+                                Value="{x:Bind ViewModel.CeilingValue, Mode=TwoWay}"
+                                StepFrequency="5" SmallChange="5" LargeChange="10" />
+                            <TextBlock Text="{x:Bind ViewModel.CeilingLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                    </ctl:TipRow>
 
-                    <StackPanel Spacing="4">
-                        <TextBlock x:Uid="SettingsEaseOffHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <CheckBox x:Uid="SettingsEaseOffFullscreen" IsChecked="{x:Bind ViewModel.EaseOffFullscreen, Mode=TwoWay}" />
-                        <CheckBox x:Uid="SettingsEaseOffBattery" IsChecked="{x:Bind ViewModel.EaseOffBattery, Mode=TwoWay}" />
-                        <CheckBox x:Uid="SettingsEaseOffAppBusy" IsChecked="{x:Bind ViewModel.EaseOffAppBusy, Mode=TwoWay}" />
-                        <TextBlock x:Uid="SettingsEaseOffHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
+                    <Border Style="{StaticResource SettingsDivider}" />
 
                     <StackPanel Spacing="6">
-                        <TextBlock x:Uid="SettingsBatchHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <ctl:TipRow HelpKey="SettingsBatchHelp" SubjectKey="SettingsBatchHeader">
+                            <TextBlock x:Name="Anchor_batch" x:Uid="SettingsBatchHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
+                        </ctl:TipRow>
                         <CheckBox x:Uid="SettingsBatchPauseBattery" IsChecked="{x:Bind ViewModel.BatchPauseOnBattery, Mode=TwoWay}" />
                         <CheckBox x:Uid="SettingsBatchPauseGpu" IsChecked="{x:Bind ViewModel.BatchPauseWhenGpuBusy, Mode=TwoWay}" />
                         <CheckBox x:Uid="SettingsBatchOvernightOnly" IsChecked="{x:Bind ViewModel.BatchOvernightOnly, Mode=TwoWay}" />
@@ -127,181 +343,33 @@
                                 SelectedIndex="{x:Bind ViewModel.BatchOvernightEndHour, Mode=TwoWay}"
                                 MinWidth="120" />
                         </StackPanel>
-                        <TextBlock x:Uid="SettingsBatchHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
 
-                    <TextBlock
-                        Text="{x:Bind ViewModel.FitText, Mode=OneWay}"
-                        Visibility="{x:Bind ViewModel.HasFit, Mode=OneWay}"
-                        TextWrapping="Wrap"
-                        Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Border Style="{StaticResource SettingsDivider}" />
+
+                    <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="16">
+                            <ComboBox
+                                x:Name="Anchor_chatbackend" x:Uid="SettingsChatBackend"
+                                ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
+                                SelectedIndex="{x:Bind ViewModel.ChatBackendIndex, Mode=TwoWay}"
+                                MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                            <ComboBox
+                                x:Name="Anchor_generationbackend" x:Uid="SettingsGenerationBackend"
+                                ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
+                                SelectedIndex="{x:Bind ViewModel.GenerationBackendIndex, Mode=TwoWay}"
+                                MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </ContentControl>
                 </StackPanel>
-                </ContentControl>
-            </Border>
+            </ContentControl>
+        </Expander>
 
-            <Grid x:Name="HardwareHeader" ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsHardwareHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <ProgressRing IsActive="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" Width="16" Height="16" Visibility="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" />
-                    <Button x:Uid="SettingsHardwareCheckAgain" Command="{x:Bind ViewModel.CheckHardwareCommand}" IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon Glyph="&#xE72C;" FontSize="14" />
-                            <TextBlock x:Uid="SettingsHardwareCheckAgainText" />
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
-                    <StackPanel Spacing="16">
-                        <TextBlock x:Uid="SettingsHardwareHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <InfoBar
-                            x:Name="SacBlockedBar"
-                            IsOpen="{x:Bind ViewModel.SmartAppControlBlocked, Mode=OneWay}"
-                            Message="{x:Bind ViewModel.SmartAppControlMessage, Mode=OneWay}"
-                            Severity="Warning"
-                            IsClosable="False" />
-                        <InfoBar
-                            x:Name="NvidiaOfferBar"
-                            x:Uid="SettingsNvidiaOfferBar"
-                            IsOpen="{x:Bind ViewModel.NvidiaOfferOpen, Mode=OneWay}"
-                            Message="{x:Bind ViewModel.NvidiaOfferMessage, Mode=OneWay}"
-                            Severity="Informational"
-                            IsClosable="False">
-                            <InfoBar.Content>
-                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-                                    <Button x:Uid="SettingsNvidiaDownload" Command="{x:Bind ViewModel.DownloadNvidiaCudaCommand}" Style="{StaticResource AccentButtonStyle}">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon Glyph="&#xE896;" FontSize="14" />
-                                            <TextBlock x:Uid="SettingsNvidiaDownloadText" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button x:Uid="SettingsNvidiaNotNow" Command="{x:Bind ViewModel.DismissNvidiaOfferCommand}" />
-                                </StackPanel>
-                            </InfoBar.Content>
-                        </InfoBar>
-                        <InfoBar
-                            IsOpen="{x:Bind ViewModel.HasHardwareMessage, Mode=OneWay}"
-                            Message="{x:Bind ViewModel.HardwareMessage, Mode=OneWay}"
-                            Severity="Warning"
-                            IsClosable="False" />
-
-                        <StackPanel Spacing="4">
-                            <TextBlock x:Uid="SettingsDetectedCardsHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock x:Uid="SettingsHardwareNoGpu" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind ViewModel.NoDetectedGpus, Mode=OneWay}" TextWrapping="Wrap" />
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.DetectedGpus}" Visibility="{x:Bind ViewModel.HasDetectedGpus, Mode=OneWay}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:GpuRow">
-                                        <StackPanel Spacing="2" Margin="0,2">
-                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-
-                        <ComboBox
-                            x:Uid="SettingsChatBackend"
-                            ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
-                            SelectedIndex="{x:Bind ViewModel.ChatBackendIndex, Mode=TwoWay}"
-                            MinWidth="260" />
-                        <ComboBox
-                            x:Uid="SettingsGenerationBackend"
-                            ItemsSource="{x:Bind ViewModel.EngineBackendChoices}"
-                            SelectedIndex="{x:Bind ViewModel.GenerationBackendIndex, Mode=TwoWay}"
-                            MinWidth="260" />
-
-                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasEngineFlavours, Mode=OneWay}">
-                            <TextBlock x:Uid="SettingsEngineDownloadsHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.EngineFlavours}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:EngineFlavourRow">
-                                        <Grid ColumnSpacing="12" Padding="0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Spacing="4" VerticalAlignment="Center">
-                                                <TextBlock Text="{x:Bind DisplayName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                                <ProgressBar Value="{x:Bind ProgressPercent}" Maximum="100" Visibility="{x:Bind Downloading}" />
-                                            </StackPanel>
-                                            <Button
-                                                Grid.Column="1"
-                                                Tag="{x:Bind Id}"
-                                                Click="OnFlavourAction"
-                                                IsEnabled="{x:Bind CanAct}"
-                                                ToolTipService.ToolTip="{x:Bind ActionTooltip}"
-                                                AutomationProperties.HelpText="{x:Bind ActionTooltip}"
-                                                AutomationProperties.Name="{x:Bind ActionAutomation}"
-                                                VerticalAlignment="Center">
-                                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                                    <FontIcon Glyph="{x:Bind ActionGlyph}" FontSize="14" />
-                                                    <TextBlock Text="{x:Bind ActionLabel}" />
-                                                </StackPanel>
-                                            </Button>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </StackPanel>
-                </ContentControl>
-            </Border>
-
-            <TextBlock x:Uid="SettingsEnginesHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasEngines, Mode=OneWay}" />
-            <InfoBar x:Uid="SettingsNvidiaTip" Severity="Success" IsClosable="True" IsOpen="{x:Bind ViewModel.ShowNvidiaTip, Mode=OneWay}"
-                     Closed="OnNvidiaTipClosed">
-                <InfoBar.IconSource><FontIconSource Glyph="&#xE945;" /></InfoBar.IconSource>
-                <InfoBar.ActionButton>
-                    <Button Click="OnNvidiaTipShow">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE896;" FontSize="16" />
-                            <TextBlock x:Uid="SettingsNvidiaTipShowText" />
-                        </StackPanel>
-                    </Button>
-                </InfoBar.ActionButton>
-            </InfoBar>
-            <Border x:Name="EnginesCard" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.HasEngines, Mode=OneWay}">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsEnginesHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <ItemsControl ItemsSource="{x:Bind ViewModel.Engines}">
-                        <ItemsControl.ItemContainerTransitions>
-                            <TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" /></TransitionCollection>
-                        </ItemsControl.ItemContainerTransitions>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:EngineRowViewModel">
-                                <Grid ColumnSpacing="12" Padding="0,8" ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}"
-                                      AutomationProperties.HelpText="{x:Bind Tooltip, Mode=OneWay}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <FontIcon Glyph="{x:Bind StateGlyph, Mode=OneWay}" FontSize="20" VerticalAlignment="Center"
-                                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                    <StackPanel Grid.Column="1" Spacing="2">
-                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
-                                        <ProgressBar Visibility="{x:Bind IsBusy, Mode=OneWay}" IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
-                                                     Value="{x:Bind Progress, Mode=OneWay}" Maximum="100" Margin="0,4,0,0" />
-                                    </StackPanel>
-                                    <Button Grid.Column="2" VerticalAlignment="Center" Visibility="{x:Bind CanDownload, Mode=OneWay}"
-                                            Click="OnDownloadEngine" Tag="{x:Bind}"
-                                            ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind Tooltip, Mode=OneWay}">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon Glyph="&#xE896;" FontSize="16" />
-                                            <TextBlock x:Uid="SettingsEngineDownloadText" />
-                                        </StackPanel>
-                                    </Button>
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </Border>
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="speed" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <TextBlock x:Uid="SettingsRestoreDefaultsText" />
+            </StackPanel>
+        </Button>
     </StackPanel>
 </UserControl>

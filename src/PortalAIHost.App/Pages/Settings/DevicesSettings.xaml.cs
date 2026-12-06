@@ -20,10 +20,7 @@ public sealed partial class DevicesSettings : UserControl, ISettingsTopic
 
     public SettingsViewModel ViewModel { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-        if (anchor == "pair") DispatcherQueue.TryEnqueue(() => PairingPanel.StartBringIntoView());
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 
     private void OnViewModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {

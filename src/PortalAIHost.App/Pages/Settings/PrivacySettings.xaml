@@ -4,18 +4,28 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <StackPanel Spacing="16">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsPrivacyHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetPrivacy" Command="{x:Bind ViewModel.ResetPrivacyCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="8">
-                    <ToggleSwitch x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
-                    <TextBlock x:Uid="SettingsCrashReportsHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <HyperlinkButton x:Name="CrashWhatsSent" x:Uid="CrashWhatsSent" Padding="0,4" />
-                </StackPanel>
-            </Border>
+    <StackPanel Spacing="12">
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE72E;" />
+                        <TextBlock x:Name="Anchor_privacy" x:Uid="SettingsPrivacyHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                    </Grid>
+                </ctl:SettingRow>
+                <ctl:TipRow HelpKey="SettingsCrashReportsHelp" SubjectKey="SettingsCrashReports">
+                    <ToggleSwitch x:Name="Anchor_crash" x:Uid="SettingsCrashReports" IsOn="{x:Bind ViewModel.SendCrashReports, Mode=TwoWay}" />
+                </ctl:TipRow>
+                <HyperlinkButton x:Name="CrashWhatsSent" x:Uid="CrashWhatsSent" Padding="0,4" />
+            </StackPanel>
+        </Border>
+
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="privacy" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <TextBlock x:Uid="SettingsRestoreDefaultsText" />
+            </StackPanel>
+        </Button>
     </StackPanel>
 </UserControl>

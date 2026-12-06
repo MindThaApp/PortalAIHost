@@ -19,10 +19,7 @@ public sealed partial class ModelsSettings : UserControl, ISettingsTopic
 
     public AppModelsViewModel AppModels { get; }
 
-    public void ShowAnchor(string? anchor)
-    {
-        if (anchor == "media") DispatcherQueue.TryEnqueue(() => MediaHeader.StartBringIntoView());
-    }
+    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
 
     // The folder applies when the box loses focus or Enter is pressed: checked first, then saved.
     private void OnFolderLostFocus(object sender, RoutedEventArgs e) => ViewModel.CommitFolderCommand.Execute(null);

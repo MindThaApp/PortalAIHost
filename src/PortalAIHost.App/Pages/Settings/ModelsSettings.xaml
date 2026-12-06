@@ -4,88 +4,116 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <StackPanel Spacing="16">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsModelsHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetFolder" Command="{x:Bind ViewModel.ResetFolderCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
-                <StackPanel Spacing="8">
-                    <TextBox
-                        x:Name="FolderBox"
-                        x:Uid="SettingsFolder"
-                        Text="{x:Bind ViewModel.ModelsFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        PlaceholderText="{x:Bind ViewModel.FolderPlaceholder, Mode=OneWay}"
-                        IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}"
-                        LostFocus="OnFolderLostFocus"
-                        KeyDown="OnFolderKeyDown" />
-                    <TextBlock x:Uid="SettingsFolderHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.MoveOfferVisible, Mode=OneWay}">
-                        <TextBlock Text="{x:Bind ViewModel.MoveOfferText, Mode=OneWay}" TextWrapping="Wrap" />
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button x:Uid="SettingsMoveButton" Command="{x:Bind ViewModel.MoveCommand}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
-                            <Button x:Uid="SettingsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.Moving, Mode=OneWay}" />
+    <StackPanel Spacing="12">
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8B7;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Name="Anchor_storage" x:Uid="SettingsModelsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsFolderHelp" SubjectKey="SettingsFolder" />
                         </StackPanel>
-                        <ProgressBar Value="{x:Bind ViewModel.MovePercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.Moving, Mode=OneWay}" />
+                    </Grid>
+                </ctl:SettingRow>
+                <TextBox
+                    x:Name="Anchor_folder"
+                    x:Uid="SettingsFolder"
+                    Text="{x:Bind ViewModel.ModelsFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    PlaceholderText="{x:Bind ViewModel.FolderPlaceholder, Mode=OneWay}"
+                    IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}"
+                    LostFocus="OnFolderLostFocus"
+                    KeyDown="OnFolderKeyDown" />
+                <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.MoveOfferVisible, Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.MoveOfferText, Mode=OneWay}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Uid="SettingsMoveButton" Command="{x:Bind ViewModel.MoveCommand}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8DE;" FontSize="16" />
+                                <TextBlock x:Uid="SettingsMoveButtonText" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Uid="SettingsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.Moving, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE711;" FontSize="16" />
+                                <TextBlock x:Uid="SettingsMoveCancelText" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
+                    <ProgressBar Value="{x:Bind ViewModel.MovePercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.Moving, Mode=OneWay}" />
                 </StackPanel>
-            </Border>
-
-            <StackPanel Spacing="8" Visibility="{x:Bind AppModels.Available, Mode=OneWay}">
-                <TextBlock x:Uid="SettingsAppModelsHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-                <Border Style="{StaticResource CardBorder}">
-                    <StackPanel Spacing="12">
-                        <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False" />
-                        <TextBlock x:Uid="SettingsAppModelsHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                        <ItemsControl ItemsSource="{x:Bind AppModels.Rows}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="vm:AppModelRowViewModel">
-                                    <Grid ColumnSpacing="16" Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                        <ComboBox Grid.Column="1" MinWidth="220" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Automation}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </Border>
             </StackPanel>
+        </Border>
 
-            <Grid x:Name="MediaHeader" ColumnSpacing="12">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SettingsMediaHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                <HyperlinkButton x:Uid="SettingsResetMedia" Command="{x:Bind ViewModel.ResetMediaCommand}" Grid.Column="1" VerticalAlignment="Center" />
-            </Grid>
-            <Border Style="{StaticResource CardBorder}">
+        <Border Style="{StaticResource SettingsCard}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="16">
+                    <ctl:SettingRow>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE714;" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                <TextBlock x:Name="Anchor_media" x:Uid="SettingsMediaHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <ctl:InfoTip HelpKey="SettingsMediaHelp" SubjectKey="SettingsMediaHeader" />
+                            </StackPanel>
+                        </Grid>
+                    </ctl:SettingRow>
+                    <TextBlock x:Uid="SettingsMediaUnavailable" Style="{StaticResource SettingsCardDescription}" Visibility="{x:Bind ViewModel.MediaMissing, Mode=OneWay}" />
+                    <ComboBox
+                        x:Uid="SettingsMediaEncoder"
+                        ItemsSource="{x:Bind ViewModel.MediaEncoderChoices}"
+                        SelectedIndex="{x:Bind ViewModel.MediaEncoderIndex, Mode=TwoWay}"
+                        MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                    <ComboBox
+                        x:Uid="SettingsMediaCodec"
+                        ItemsSource="{x:Bind ViewModel.MediaCodecChoices}"
+                        SelectedIndex="{x:Bind ViewModel.MediaCodecIndex, Mode=TwoWay}"
+                        MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                </StackPanel>
+            </ContentControl>
+        </Border>
+
+        <Expander x:Name="FineTune" x:Uid="SettingsFineTune" Style="{StaticResource FineTuneExpander}">
+            <Expander.Header>
+                <Grid ColumnSpacing="12" Padding="0,4">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE713;" />
+                    <TextBlock x:Uid="SettingsFineTuneText" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                </Grid>
+            </Expander.Header>
+            <StackPanel Spacing="16">
+                <StackPanel Spacing="12" Visibility="{x:Bind AppModels.Available, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock x:Name="Anchor_appmodels" x:Uid="SettingsAppModelsHeader" Style="{StaticResource SettingsGroupLabel}" VerticalAlignment="Center" />
+                        <ctl:InfoTip HelpKey="SettingsAppModelsHelp" SubjectKey="SettingsAppModelsHeader" />
+                    </StackPanel>
+                    <InfoBar IsOpen="{x:Bind AppModels.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind AppModels.Message, Mode=OneWay}" IsClosable="False" />
+                    <ItemsControl ItemsSource="{x:Bind AppModels.Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AppModelRowViewModel">
+                                <ctl:SettingRow Margin="0,0,0,8">
+                                    <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <ComboBox MinWidth="200" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Automation}" />
+                                </ctl:SettingRow>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Border Style="{StaticResource SettingsDivider}" />
+                </StackPanel>
+
                 <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                     <StackPanel Spacing="16">
-                        <TextBlock x:Uid="SettingsMediaUnavailable" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.MediaMissing, Mode=OneWay}" />
-                        <TextBlock x:Uid="SettingsMediaHelp" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <ComboBox
-                            x:Uid="SettingsMediaEncoder"
-                            ItemsSource="{x:Bind ViewModel.MediaEncoderChoices}"
-                            SelectedIndex="{x:Bind ViewModel.MediaEncoderIndex, Mode=TwoWay}"
-                            MinWidth="260" />
-                        <ComboBox
-                            x:Uid="SettingsMediaCodec"
-                            ItemsSource="{x:Bind ViewModel.MediaCodecChoices}"
-                            SelectedIndex="{x:Bind ViewModel.MediaCodecIndex, Mode=TwoWay}"
-                            MinWidth="260" />
                         <ComboBox
                             x:Uid="SettingsMediaPreset"
                             ItemsSource="{x:Bind ViewModel.MediaPresetChoices}"
                             SelectedIndex="{x:Bind ViewModel.MediaPresetIndex, Mode=TwoWay}"
-                            MinWidth="260" />
+                            MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                         <ComboBox
                             x:Uid="SettingsMediaRateMode"
                             ItemsSource="{x:Bind ViewModel.MediaModeChoices}"
                             SelectedIndex="{x:Bind ViewModel.MediaRateModeIndex, Mode=TwoWay}"
-                            MinWidth="260" />
+                            MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                         <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.MediaQualityVisible, Mode=OneWay}">
                             <Slider
                                 x:Uid="SettingsMediaQuality"
@@ -103,10 +131,18 @@
                                 SmallChange="500" LargeChange="2000"
                                 MinWidth="200" MaxWidth="260"
                                 HorizontalAlignment="Left" />
-                            <TextBlock Text="{x:Bind ViewModel.MediaBitrateLabel, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.MediaBitrateLabel, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                         </StackPanel>
                     </StackPanel>
                 </ContentControl>
-            </Border>
+            </StackPanel>
+        </Expander>
+
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="models" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <TextBlock x:Uid="SettingsRestoreDefaultsText" />
+            </StackPanel>
+        </Button>
     </StackPanel>
 </UserControl>

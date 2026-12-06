@@ -18,6 +18,7 @@ namespace PortalAIHost.App.Pages;
 public sealed partial class SettingsPage : Page
 {
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
+    private readonly SettingsHome _homeControl;
     private string? _currentPage;
 
     public SettingsPage()
@@ -26,7 +27,11 @@ public sealed partial class SettingsPage : Page
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
+        Home = new SettingsHomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, ViewModel);
         InitializeComponent();
+        _homeControl = new SettingsHome(ViewModel, Home);
+        _homeControl.OpenRequested += OpenLink;
+        HomeHost.Content = _homeControl;
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(SettingsViewModel.MessageKind)) ShowSeverity();
@@ -38,6 +43,9 @@ public sealed partial class SettingsPage : Page
     public SettingsViewModel ViewModel { get; }
 
     public AppModelsViewModel AppModels { get; }
+
+    /// <summary>The live cards of the Settings home.</summary>
+    public SettingsHomeViewModel Home { get; }
 
     public ToolAccessViewModel Tools { get; }
 
@@ -63,18 +71,6 @@ public sealed partial class SettingsPage : Page
         _ => new PrivacySettings(ViewModel),
     };
 
-    private (Button Button, TextBlock Title) HomeEntry(string page) => page switch
-    {
-        SettingsSections.Ai => (AiButton, AiTitle),
-        SettingsSections.Speed => (SpeedButton, SpeedTitle),
-        SettingsSections.Models => (ModelsButton, ModelsTitle),
-        SettingsSections.Devices => (DevicesButton, DevicesTitle),
-        SettingsSections.Look => (LookButton, LookTitle),
-        SettingsSections.Tools => (ToolsButton, ToolsTitle),
-        SettingsSections.WorksWith => (WorksWithButton, WorksWithTitle),
-        _ => (PrivacyButton, PrivacyTitle),
-    };
-
     private bool ReducedMotion => AppearanceMath.ReducedMotion(AppServices.Shell.State.Appearance.Motion, _uiSettings.AnimationsEnabled);
 
     /// <summary>Opens a topic page and brings the anchored part into view. The page is drawn first; the slide runs after.</summary>
@@ -83,11 +79,11 @@ public sealed partial class SettingsPage : Page
         var topic = CreateTopic(page);
         TopicHost.Content = topic;
         _currentPage = page;
-        HomeList.Visibility = Visibility.Collapsed;
+        HomeHost.Visibility = Visibility.Collapsed;
         TopicHost.Visibility = Visibility.Visible;
         HomeTitle.Visibility = Visibility.Collapsed;
         BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Visible;
-        TopicTitle.Text = HomeEntry(page).Title.Text;
+        TopicTitle.Text = Home.Card(page).Title;
         Scroller.ChangeView(null, 0, null, true);
         PlayDrillIn();
         DispatcherQueue.TryEnqueue(() =>
@@ -104,10 +100,11 @@ public sealed partial class SettingsPage : Page
         _currentPage = null;
         TopicHost.Content = null;
         TopicHost.Visibility = Visibility.Collapsed;
-        HomeList.Visibility = Visibility.Visible;
+        HomeHost.Visibility = Visibility.Visible;
         HomeTitle.Visibility = Visibility.Visible;
         BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Collapsed;
-        if (left is not null) DispatcherQueue.TryEnqueue(() => HomeEntry(left).Button.Focus(FocusState.Programmatic));
+        _ = Home.RefreshAsync();
+        if (left is not null) DispatcherQueue.TryEnqueue(() => _homeControl.FocusCard(left));
     }
 
     private void PlayDrillIn()
@@ -144,9 +141,77 @@ public sealed partial class SettingsPage : Page
         return a;
     }
 
-    private void OnOpenTopic(object sender, RoutedEventArgs e)
+    /// <summary>Opens a link such as "speed", "speed/memory" or "devices/pair"; on the page it names, only the setting is shown.</summary>
+    private void OpenLink(string link)
     {
-        if (sender is FrameworkElement { Tag: string page }) ShowTopic(page);
+        var (page, anchor) = SettingsSections.Parse(link);
+        if (page is null) return;
+        if (_currentPage == page)
+        {
+            if (TopicHost.Content is ISettingsTopic same) DispatcherQueue.TryEnqueue(() => same.ShowAnchor(anchor));
+            return;
+        }
+
+        ShowTopic(page, anchor);
+    }
+
+    private void FocusSearch()
+    {
+        SearchBox.Focus(FocusState.Programmatic);
+        if (SearchBox.Text.Length > 0 && FindTextBox(SearchBox) is { } box) box.SelectAll();
+    }
+
+    private static TextBox? FindTextBox(DependencyObject root)
+    {
+        var count = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is TextBox box) return box;
+            if (FindTextBox(child) is { } found) return found;
+        }
+
+        return null;
+    }
+
+    private void OnFindAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        args.Handled = true;
+        FocusSearch();
+    }
+
+    private void OnSearchTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        if (args.Reason != AutoSuggestionBoxTextChangeReason.UserInput) return;
+        var results = Home.Search(sender.Text);
+        sender.ItemsSource = results.Count == 0 ? null : results;
+    }
+
+    private void OnSearchSubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        var chosen = args.ChosenSuggestion as SettingsSearchResult ?? Home.Search(args.QueryText).FirstOrDefault();
+        if (chosen is null) return;
+        sender.Text = "";
+        sender.ItemsSource = null;
+        Home.Announcement = "";
+        OpenLink(chosen.Hit.Link);
+    }
+
+    // Esc clears the search; a second Esc hands the focus on to the page.
+    private void OnSearchKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != Windows.System.VirtualKey.Escape || e.Handled) return;
+        e.Handled = true;
+        if (SearchBox.Text.Length > 0)
+        {
+            SearchBox.Text = "";
+            SearchBox.ItemsSource = null;
+            Home.Announcement = "";
+        }
+        else
+        {
+            FocusManager.TryMoveFocus(FocusNavigationDirection.Down);
+        }
     }
 
     private void OnBack(object sender, RoutedEventArgs e) => ShowHome();
@@ -161,6 +226,15 @@ public sealed partial class SettingsPage : Page
     // Backspace goes back too, but never while the user is typing.
     private void OnPageKeyDown(object sender, KeyRoutedEventArgs e)
     {
+        // "/" jumps to the search box, as in most apps, but never while the person is typing.
+        if (e.Key is Windows.System.VirtualKey.Divide or (Windows.System.VirtualKey)191 && !e.Handled
+            && e.OriginalSource is not (TextBox or PasswordBox or RichEditBox or AutoSuggestBox or ComboBox))
+        {
+            e.Handled = true;
+            FocusSearch();
+            return;
+        }
+
         if (e.Key != Windows.System.VirtualKey.Back || _currentPage is null || e.Handled) return;
         if (e.OriginalSource is TextBox or PasswordBox or RichEditBox or AutoSuggestBox) return;
         e.Handled = true;
@@ -197,12 +271,16 @@ public sealed partial class SettingsPage : Page
         _ = AppModels.LoadAsync();
         _ = Tools.LoadAsync();
         _ = WorksWith.LoadAsync();
+        // The home reads the Host on its own, off the window thread; the cards show placeholders until it answers.
+        var refresh = Home.RefreshAsync();
         await ViewModel.LoadAsync();
         ShowPendingSection();
+        await refresh;
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
+        Home.Dispose();
         AppModels.Dispose();
         ViewModel.Dispose();
     }
