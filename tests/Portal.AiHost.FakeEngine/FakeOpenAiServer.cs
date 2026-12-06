@@ -96,6 +96,12 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
     /// <summary>Embedding vector length.</summary>
     public int Dimensions { get; set; } = 3;
 
+    /// <summary>When true, GET /host/ping answers like the Host does (for clients that look for it).</summary>
+    public bool HostPing { get; set; }
+
+    /// <summary>When set, a failing chat or embeddings answer carries this error code.</summary>
+    public string? FailCode { get; set; }
+
     /// <summary>When set, a non-streaming chat answers this JSON text (200) instead of the canned answer.</summary>
     public string? ChatJson { get; set; }
 
@@ -231,6 +237,12 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
             return;
         }
 
+        if (HostPing && request is { Method: "GET", Path: "/host/ping" })
+        {
+            await WriteAsync(stream, 200, "application/json", """{"service":"portal-ai-host","api_version":"1","host_version":"1.0","instance_id":"fake"}""");
+            return;
+        }
+
         if (RequiredKey is { } key && (!request.Headers.TryGetValue("Authorization", out var auth) || auth != "Bearer " + key))
         {
             await WriteAsync(stream, 401, "application/json", """{"error":{"message":"missing key"}}""");
@@ -345,7 +357,7 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
     {
         if (FailStatus is { } status)
         {
-            await WriteAsync(stream, status, "application/json", new JsonObject { ["error"] = new JsonObject { ["message"] = FailText } }.ToJsonString());
+            await WriteAsync(stream, status, "application/json", new JsonObject { ["error"] = new JsonObject { ["message"] = FailText, ["code"] = FailCode } }.ToJsonString());
             return;
         }
 
