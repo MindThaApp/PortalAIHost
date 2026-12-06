@@ -46,7 +46,7 @@ public sealed class ExternalBackendPipeTests
         raws.Add(raw0);
         Assert.False(empty.Enabled);
         Assert.Empty(empty.Backends);
-        Assert.Equal(["ollama", "lmstudio", "jan", "llamacpp", "koboldcpp", "gpt4all", "textgen", "localai", BuiltInProfiles.GenericId], empty.Profiles.Select(p => p.Id));
+        Assert.Equal(["ollama", "lmstudio", "jan", "llamacpp", "koboldcpp", "gpt4all", "textgen", "localai", "vllm", BuiltInProfiles.GenericId], empty.Profiles.Select(p => p.Id));
 
         var (added, raw1) = await SendAsync(client, ControlTypes.BackendsAdd, Payload(new BackendAddCommand
         {
