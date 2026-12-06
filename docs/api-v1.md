@@ -252,6 +252,7 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   },
   "upgrade_available": false,
   "sharing": { "lan": false, "relay": false },
+  "serves_from": "this_pc",
   "usage": { "ram_used_bytes": 19327352832, "vram_used_bytes": 7516192768, "cpu_percent": 34,
              "generation_tokens_per_second": 21.5, "updated_at": "2026-11-23T21:40:02Z" }
 }
@@ -260,6 +261,8 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   next request loads it), `no_model`, `downloading` (no usable model yet) or `error`.
 - `client.paused` is `true` while the user has paused your app (new generation requests get `403 app_paused`).
   `client.priority` is `high`, `normal` or `low`.
+- `serves_from`, `route` and `paired_pc_name` say where chats are served from right now; see
+  [Where chats are served from](#where-chats-are-served-from).
 - `models.<kind>.state` is one of `unloaded`, `loading`, `loaded`, `failed` or `not_installed`. The keys under
   `models` are model kinds. Expect more kinds later (for example `transcription`) and ignore unknown ones. While a
   paired device holds a model in the second chat slot (Model control, [client-mode-v1.md](client-mode-v1.md) section
@@ -321,6 +324,7 @@ the host re-plans memory; the revision number tells you when.
   },
   "endpoints": ["chat.completions", "embeddings", "models", "tokenize", "warmup", "performance", "ease-off", "health",
                 "voices", "speech"],
+  "serves_from": "this_pc",
   "voice": { "cloning": true, "speech": true, "formats": ["wav"], "sample_formats": ["wav", "mp3"],
              "max_sample_seconds": 30, "max_text_chars": 20000, "max_jobs_per_app": 8,
              "seconds_per_1000_chars": 12, "seconds_per_1000_chars_cloned": 25,
@@ -349,6 +353,24 @@ output is not offered**; it may be added later, and will then appear in this lis
   - `features.tools`: the model and host support OpenAI tool calling (section 7).
   - `features.reasoning`: the model can produce separate reasoning text.
 - **`speed_estimate`** is a planning hint, not a promise.
+
+#### Where chats are served from
+`/host/status` and `/host/capabilities` both carry the same three additive, optional fields. They describe where chats
+are answered **right now**, so read them again when `capabilities_revision` changes or when you show the information.
+
+| Field | Values | When present |
+|---|---|---|
+| `serves_from` | `this_pc`, `paired_pc` or `unknown` | Always, on hosts that have the field. |
+| `route` | `lan` or `relay` | Only while `serves_from` is `paired_pc` and the route is known. Omitted while the paired PC cannot be reached. |
+| `paired_pc_name` | the label the user gave that PC | Only while `serves_from` is `paired_pc`. |
+
+- `this_pc`: this machine's own model answers. That is the normal host mode, and also a laptop in client mode that has
+  fallen back to its own model because the paired PC is away.
+- `paired_pc`: the host is in client mode and its paired PC answers, over the home network (`lan`) or the relay
+  (`relay`). If the paired PC cannot be reached and there is no fallback, it stays `paired_pc` with no `route`.
+- `unknown`: the host cannot tell yet (for example client mode before the link has reported its first state).
+- **Older hosts do not have these fields.** Treat a missing `serves_from` as `unknown`, never as `this_pc`.
+- Nothing else about the paired PC is ever shown here: no address, device id, key or token.
 
 ### `GET /host/performance` (host 1.0.2)
 The limits the host runs under. Read-only: apps show these and link to the host's Settings, they never change them.

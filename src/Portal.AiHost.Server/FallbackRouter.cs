@@ -52,6 +52,12 @@ public sealed class FallbackRouter : IInferenceBackend
     /// <summary>True while the laptop's own model answered the latest new request (the Home chip: "Using this laptop's model").</summary>
     public bool UsingLocal => _usingLocal;
 
+    /// <summary>
+    /// True while new chats run on this laptop's own model: the latest one did, or the PC is known to be away and the
+    /// fallback is <c>local</c> (so the next one will). What <c>serves_from</c> reports.
+    /// </summary>
+    public bool ServingLocally => _usingLocal || (LocalWanted(InferenceRoute.ChatCompletions) && LinkDown());
+
     /// <summary>Raised when <see cref="UsingLocal"/> changes.</summary>
     public event Action? UsingLocalChanged;
 

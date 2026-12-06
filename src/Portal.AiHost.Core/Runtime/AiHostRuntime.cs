@@ -7,6 +7,7 @@ using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Api;
 using Portal.AiHost.Core.Catalogue;
 using Portal.AiHost.Core.Planning;
+using Portal.AiHost.Core.Remote.Client;
 
 namespace Portal.AiHost.Core.Runtime;
 
@@ -406,6 +407,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             : anyReady ? HostStates.Ready
             : anyFailed ? HostStates.Error
             : HostStates.Idle;
+        var serves = CurrentServesFrom();
         var yours = principal is not null && snap.WaitingByApp.TryGetValue(principal.AppId, out var n) ? n : 0;
         return new HostStatus
         {
@@ -417,6 +419,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             Usage = _sampler?.Get(Activity.LastTokensPerSecond),
             Memory = BuildMemoryBudget(hardware ?? _hardwareProfile),
             Generation = GenerationInfo?.Invoke(),
+            ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
             Queue = new QueueStatus
             {
                 Running = snap.Running,
@@ -445,8 +448,22 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     /// </summary>
     public Func<string, bool>? DeviceModelControl { get; set; }
 
+    /// <summary>
+    /// Set while this host can be a client of a paired PC: where chats are served from right now. Null (or no answer)
+    /// means this PC's own model, the normal host mode.
+    /// </summary>
+    public Func<ServesFromInfo>? ServesFromProvider { get; set; }
+
+    /// <summary>Where chats are served from now. Only the PC label and the route leave the host, and only for <c>paired_pc</c>.</summary>
+    public ServesFromInfo CurrentServesFrom()
+    {
+        var info = ServesFromProvider?.Invoke() ?? ServesFromInfo.ThisPc;
+        return info.Value == ServesFromValues.PairedPc ? info : new ServesFromInfo(info.Value);
+    }
+
     public HostCapabilities BuildCapabilities(string? deviceId = null)
     {
+        var serves = CurrentServesFrom();
         var chat = GetActive(ModelKinds.Chat);
         var emb = GetActive(ModelKinds.Embedding);
         var chatSup = Supervisor(ModelKinds.Chat);
@@ -454,6 +471,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         var generation = GenerationInfo?.Invoke();
         return new HostCapabilities
         {
+            ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
             Generation = generation,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
             CapabilitiesRevision = CapabilitiesRevision,
@@ -1090,7 +1108,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         ApiVersion = s.ApiVersion, HostVersion = s.HostVersion, InstanceId = s.InstanceId, State = s.State,
         Client = client, Models = s.Models, Queue = s.Queue, Hardware = s.Hardware,
         UpgradeAvailable = s.UpgradeAvailable, Sharing = s.Sharing, Usage = s.Usage, Mode = s.Mode, Remote = s.Remote, Memory = s.Memory,
-        Generation = s.Generation,
+        Generation = s.Generation, ServesFrom = s.ServesFrom, Route = s.Route, PairedPcName = s.PairedPcName,
     };
 
     private Task ListModelsAsync(ApiContext ctx)
