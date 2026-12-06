@@ -278,11 +278,7 @@ F1: Over
 Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Sluiten</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Algemeen</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Algemene instellingen naar standaard herstellen</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>Meldingen</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaard herstellen, meldingsinstellingen</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>Korte berichten van Windows wanneer iets je aandacht nodig heeft en dit venster gesloten is. Ze blijven stil terwijl een programma op volledig scherm vooraan staat, en ze worden nooit vaker dan eens per paar minuten herhaald.</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>Een modeldownload is klaar of mislukt</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>Aan</value></data>
@@ -297,8 +293,6 @@ Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Melden wanneer de AI-engine stopt of een controle mislukt</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>Privacy</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaard herstellen, privacyinstellingen</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>Crashrapporten versturen</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>Uit</value></data>
@@ -309,12 +303,8 @@ Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>Stuur crashrapporten zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stuur crashrapporten zodat we problemen snel kunnen oplossen. Ze bevatten nooit je bestanden of wat je typt.</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>Modellenmap</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellenmap naar standaard herstellen</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>Wordt toegepast wanneer je Enter drukt of het vak verlaat. Laat leeg voor de standaardmap. Modellen die je al hebt, blijven waar ze zijn, tenzij je ervoor kiest ze te verplaatsen.</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Weergave</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Weergave naar standaard herstellen</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>Thema</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thema</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>Vensteroppervlak</value></data>
@@ -498,8 +488,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} vrijgemaakt. Sommige items zijn blijven staan waar ze staan:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Er is geen ruimte vrijgemaakt: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Het model kon niet worden verwijderd</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>Mijn modellen daarheen verplaatsen</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>Verplaatsen annuleren</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Mijn modellen daarheen verplaatsen</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>Verplaatsen annuleren</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>Vandaag laatst gebruikt</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>Gisteren laatst gebruikt</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>{0} dagen geleden laatst gebruikt</value></data>
@@ -540,8 +530,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>Mijn modellen verplaatsen</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>Je modellen worden verplaatst, {0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>Prestaties</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>Standaard herstellen</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Prestatie-instellingen naar standaard herstellen</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>Prestaties</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Prestaties</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>Maximaal geheugen voor AI</value></data>
@@ -628,15 +616,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Andere apparaten AI op deze pc laten gebruiken</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Standaard uit. Wanneer aan, kunnen je eigen telefoon, laptop of tablet op dit thuisnetwerk vragen om de AI op deze pc te gebruiken. Een apparaat moet eerst met een code worden gekoppeld, en elke app erop heeft nog steeds je goedkeuring nodig. Je kunt een apparaat op elk moment verwijderen.</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>Een apparaat koppelen</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Een apparaat koppelen</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Een apparaat koppelen</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>Open op het andere apparaat de Portal-app, kies om verbinding te maken met een pc en scan deze code, of typ de letters en cijfers over. De app controleert eerst of hij met deze pc praat voordat er iets wordt verstuurd. De code werkt één keer, gedurende 5 minuten.</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>QR-code voor koppelen</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>Koppelen annuleren</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>Koppelen annuleren</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Koppelen annuleren</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>Gekoppelde apparaten</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>Nog geen apparaat gekoppeld.</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>Verwijderen</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>Modelbeheer</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>Uit</value></data>
@@ -945,8 +933,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geheugen vrijmaken terwijl een programma op volledig scherm of een spel draait</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de pagina Modellen om betere modellen te zien</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de pagina Modellen om betere modellen te zien</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de prestatie-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de prestatie-instellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geheugen vrijmaken terwijl de pc op de accu draait</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een kant-en-klare balans tussen snelheid en geheugengebruik</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Laat gekoppelde apparaten deze pc bereiken van buiten je thuisnetwerk</value></data>
@@ -955,8 +941,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stuur crashrapporten om problemen te helpen oplossen</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta een apparaat toe een model te ontladen dat uw eigen apps gebruiken</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel animatie wordt gebruikt</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ga terug naar de standaard modellenmap</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ga terug naar de standaard modellenmap</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta toe dat de thuis-pc buitenshuis via de relay bereikt wordt</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Probeer de modellijst opnieuw te laden</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Probeer de modellijst opnieuw te laden</value></data>
@@ -964,8 +948,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies of deze pc zelf modellen draait of je thuis-pc gebruikt</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Start de host zodat apps hem kunnen gebruiken</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Start de host zodat apps hem kunnen gebruiken</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de algemene instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de algemene instellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wat er gebeurt wanneer de thuis-pc niet bereikbaar is</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel ruimte er tussen items zit</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoe groot de tekst is</value></data>
@@ -976,8 +958,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop het verplaatsen van de modellen</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop het verplaatsen van de modellen</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer een download klaar is of mislukt</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de privacy-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de privacy-instellingen terug naar de standaardwaarden</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Voer de gezondheidscontroles opnieuw uit</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voer de gezondheidscontroles opnieuw uit</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel geheugen modellen mogen gebruiken</value></data>
@@ -986,8 +966,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer iets je aandacht nodig heeft</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de chatpagina om het actieve model te proberen</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de chatpagina om het actieve model te proberen</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de meldingsinstellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de meldingsinstellingen terug naar de standaardwaarden</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vereis dat de relay apparaten controleert voordat ze verbinden</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
@@ -995,8 +973,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Blader door alle modellen die gedownload kunnen worden</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer een app om toestemming vraagt</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies wanneer de relay wordt gebruikt om de thuis-pc te bereiken</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de weergave-instellingen terug naar de standaardwaarden</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gezondheidscontroles</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>Taal</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies de taal voor de app. Windows-standaard volgt de Windows-weergavetaal.</value></data>
@@ -1028,7 +1004,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1039,9 +1015,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Videohulpmiddelen zijn niet beschikbaar op dit apparaat.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1488,4 +1461,20 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="AppUseExternal.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="AppUseExternal.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>Fijnafstemming</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fijnafstemming</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geavanceerde instellingen van deze pagina tonen of verbergen</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zet de instellingen van deze pagina terug naar hun standaardwaarden. Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zet de instellingen van deze pagina terug naar hun standaardwaarden. Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>Meer over {0}</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>Standaardwaarden herstellen?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>Deze instellingen gaan terug naar hun standaardwaarden:
+{0}
+
+Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>Alles op deze pagina heeft al de standaardwaarde.</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>Instellingen hersteld naar de standaardwaarden.</value></data>
 </root>

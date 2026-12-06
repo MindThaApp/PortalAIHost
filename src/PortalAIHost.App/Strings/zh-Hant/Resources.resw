@@ -278,11 +278,7 @@ F1: 關於
 Esc: 關閉新功能或對話方塊</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>關閉</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>一般</value></data>
-  <data name="SettingsResetGeneral.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>將一般設定重設為預設值</value></data>
   <data name="SettingsNotificationsHeader.Text" xml:space="preserve"><value>通知</value></data>
-  <data name="SettingsResetNotifications.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重設為預設值，通知設定</value></data>
   <data name="SettingsNotificationsHelp.Text" xml:space="preserve"><value>當有事情需要您處理，且此視窗已關閉時，Windows 會顯示簡短訊息。全螢幕程式在前景時不會打擾您，且每隔幾分鐘最多只會重複一次。</value></data>
   <data name="SettingsNotifyDownloads.Header" xml:space="preserve"><value>模型下載完成或失敗</value></data>
   <data name="SettingsNotifyDownloads.OnContent" xml:space="preserve"><value>開啟</value></data>
@@ -297,8 +293,6 @@ Esc: 關閉新功能或對話方塊</value></data>
   <data name="SettingsNotifyProblems.OffContent" xml:space="preserve"><value>關閉</value></data>
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>AI 引擎停止或檢查失敗時通知</value></data>
   <data name="SettingsPrivacyHeader.Text" xml:space="preserve"><value>隱私權</value></data>
-  <data name="SettingsResetPrivacy.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重設為預設值，隱私權設定</value></data>
   <data name="SettingsCrashReports.Header" xml:space="preserve"><value>傳送當機報告</value></data>
   <data name="SettingsCrashReports.OnContent" xml:space="preserve"><value>開啟</value></data>
   <data name="SettingsCrashReports.OffContent" xml:space="preserve"><value>關閉</value></data>
@@ -309,12 +303,8 @@ Esc: 關閉新功能或對話方塊</value></data>
   <data name="WelcomeCrashReports.Content" xml:space="preserve"><value>傳送當機報告，讓我們能快速修正問題。報告絕不包含您的檔案或您輸入的內容。</value></data>
   <data name="WelcomeCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>傳送當機報告，讓我們能快速修正問題。報告絕不包含您的檔案或您輸入的內容。</value></data>
   <data name="SettingsModelsHeader.Text" xml:space="preserve"><value>模型資料夾</value></data>
-  <data name="SettingsResetFolder.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>將模型資料夾重設為預設值</value></data>
   <data name="SettingsFolderHelp.Text" xml:space="preserve"><value>按 Enter 或離開輸入框時套用。留空則使用預設資料夾。您已有的模型會留在原處，除非您選擇移動它們。</value></data>
   <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>外觀</value></data>
-  <data name="SettingsResetAppearance.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>將外觀重設為預設值</value></data>
   <data name="SettingsTheme.Header" xml:space="preserve"><value>主題</value></data>
   <data name="SettingsTheme.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>主題</value></data>
   <data name="SettingsMaterial.Header" xml:space="preserve"><value>視窗材質</value></data>
@@ -498,8 +488,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>已釋放 {0}。部分項目留在原處:&#10;{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>未能釋放空間:{0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>無法移除模型</value></data>
-  <data name="SettingsMoveButton.Content" xml:space="preserve"><value>將我的模型移到那裡</value></data>
-  <data name="SettingsMoveCancel.Content" xml:space="preserve"><value>取消移動</value></data>
+  <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>將我的模型移到那裡</value></data>
+  <data name="SettingsMoveCancelText.Text" xml:space="preserve"><value>取消移動</value></data>
   <data name="Vm_UsedToday" xml:space="preserve"><value>今天使用過</value></data>
   <data name="Vm_UsedYesterday" xml:space="preserve"><value>昨天使用過</value></data>
   <data name="Vm_UsedDays" xml:space="preserve"><value>上次使用於 {0} 天前</value></data>
@@ -540,8 +530,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MoveYes" xml:space="preserve"><value>移動我的模型</value></data>
   <data name="Vm_MoveSettingsRunning" xml:space="preserve"><value>正在移動您的模型，{0}%</value></data>
   <data name="SettingsPerformanceHeader.Text" xml:space="preserve"><value>效能</value></data>
-  <data name="SettingsResetPerformance.Content" xml:space="preserve"><value>重設為預設值</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>將效能設定重設為預設值</value></data>
   <data name="SettingsPreset.Header" xml:space="preserve"><value>效能</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>效能</value></data>
   <data name="SettingsMemory.Header" xml:space="preserve"><value>AI 可使用的最大記憶體</value></data>
@@ -628,15 +616,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>關閉</value></data>
   <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>允許其他裝置使用此電腦的 AI</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>預設為關閉。開啟後，您家用網路上自己的手機、筆記型電腦或平板電腦可以要求使用此電腦的 AI。裝置必須先以代碼配對，且其上的每個應用程式仍需要您的核准。您隨時可以移除裝置。</value></data>
-  <data name="SettingsPairDevice.Content" xml:space="preserve"><value>配對裝置</value></data>
+  <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>配對裝置</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>配對裝置</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>在另一部裝置上開啟其 Portal 應用程式，選擇連線到電腦，然後掃描此代碼或輸入字母和數字。它在傳送任何內容之前，會先確認是在與此電腦通訊。代碼只能使用一次，有效時間為 5 分鐘。</value></data>
   <data name="SettingsPairingQr.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>配對 QR 代碼</value></data>
-  <data name="SettingsPairingCancel.Content" xml:space="preserve"><value>取消配對</value></data>
+  <data name="SettingsPairingCancelText.Text" xml:space="preserve"><value>取消配對</value></data>
   <data name="SettingsPairingCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消配對</value></data>
   <data name="SettingsDevicesHeader.Text" xml:space="preserve"><value>已配對的裝置</value></data>
   <data name="SettingsNoDevices.Text" xml:space="preserve"><value>尚未配對任何裝置。</value></data>
-  <data name="SettingsRemoveDevice.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsRemoveDeviceText.Text" xml:space="preserve"><value>移除</value></data>
   <data name="SettingsDeviceModelControl.Header" xml:space="preserve"><value>模型控制</value></data>
   <data name="SettingsDeviceModelControl.OnContent" xml:space="preserve"><value>開啟</value></data>
   <data name="SettingsDeviceModelControl.OffContent" xml:space="preserve"><value>關閉</value></data>
@@ -945,8 +933,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsEaseOffFullscreen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在全螢幕應用程式或遊戲執行時釋放記憶體</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟「模型」頁面以查看更好的模型</value></data>
   <data name="HomeSeeModelsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟「模型」頁面以查看更好的模型</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將效能設定恢復為預設值</value></data>
-  <data name="SettingsResetPerformance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將效能設定恢復為預設值</value></data>
   <data name="SettingsEaseOffBattery.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在電腦使用電池供電時釋放記憶體</value></data>
   <data name="SettingsPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇預先調整好的速度與記憶體使用平衡</value></data>
   <data name="SettingsRemoteRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>讓已配對的裝置從您的家用網路外連到此電腦</value></data>
@@ -955,8 +941,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>傳送當機報告以協助修正問題</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許裝置卸載你自己的應用程式正在使用的模型</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用多少動畫</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>恢復為預設的模型資料夾</value></data>
-  <data name="SettingsResetFolder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>恢復為預設的模型資料夾</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許在外出時透過轉送連到家用電腦</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次嘗試載入模型清單</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次嘗試載入模型清單</value></data>
@@ -964,8 +948,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsHomeMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇此電腦是自己執行模型，還是使用您的家用電腦</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>啟動主機，讓應用程式可使用它</value></data>
   <data name="HomeStartButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>啟動主機，讓應用程式可使用它</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將一般設定恢復為預設值</value></data>
-  <data name="SettingsResetGeneral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將一般設定恢復為預設值</value></data>
   <data name="SettingsHomeFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>無法連到家用電腦時的處理方式</value></data>
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>項目之間的間距大小</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>文字的大小</value></data>
@@ -976,8 +958,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>停止移動模型</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止移動模型</value></data>
   <data name="SettingsNotifyDownloads.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當下載完成或失敗時顯示通知</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將隱私權設定恢復為預設值</value></data>
-  <data name="SettingsResetPrivacy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將隱私權設定恢復為預設值</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次執行健康檢查</value></data>
   <data name="HealthCheckAgainButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再次執行健康檢查</value></data>
   <data name="SettingsMemory.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>模型可使用多少記憶體</value></data>
@@ -986,8 +966,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNotifyProblems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當有事情需要您注意時顯示通知</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟聊天頁面以試用使用中的模型</value></data>
   <data name="HomeTryItButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟聊天頁面以試用使用中的模型</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將通知設定恢復為預設值</value></data>
-  <data name="SettingsResetNotifications.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將通知設定恢復為預設值</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>要求轉送在裝置連線前先檢查它們</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>釋放模型使用的記憶體。模型檔案會保留在磁碟上。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>釋放模型使用的記憶體。模型檔案會保留在磁碟上。</value></data>
@@ -995,8 +973,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>瀏覽所有可下載的模型</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當應用程式要求權限時顯示通知</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇何時使用轉送連到家用電腦</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將外觀設定恢復為預設值</value></data>
-  <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將外觀設定恢復為預設值</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>健康檢查</value></data>
   <data name="LanguagePicker.Header" xml:space="preserve"><value>語言</value></data>
   <data name="LanguagePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇應用程式的語言。Windows 預設值將跟隨您的 Windows 顯示語言。</value></data>
@@ -1028,7 +1004,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
   <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNow.Content" xml:space="preserve"><value>Not now</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
   <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
@@ -1039,9 +1015,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsResetMedia.Content" xml:space="preserve"><value>Reset to default</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
-  <data name="SettingsResetMedia.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the media encoding settings back to their defaults</value></data>
   <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>此裝置無法使用影片工具。</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
@@ -1488,4 +1461,20 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwBackendSwitch.OffContent" xml:space="preserve"><value>關閉</value></data>
   <data name="AppUseExternal.OnContent" xml:space="preserve"><value>開啟</value></data>
   <data name="AppUseExternal.OffContent" xml:space="preserve"><value>關閉</value></data>
+  <data name="SettingsFineTuneText.Text" xml:space="preserve"><value>精細調整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>精細調整</value></data>
+  <data name="SettingsFineTune.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>顯示或隱藏此頁面的進階設定</value></data>
+  <data name="SettingsRestoreDefaultsText.Text" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將此頁面的設定還原為預設值。您的檔案、模型與已配對的裝置不會受到影響。</value></data>
+  <data name="SettingsRestoreDefaults.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將此頁面的設定還原為預設值。您的檔案、模型與已配對的裝置不會受到影響。</value></data>
+  <data name="SettingsInfoTipName.Text" xml:space="preserve"><value>進一步了解「{0}」</value></data>
+  <data name="Vm_RestoreTitle" xml:space="preserve"><value>要還原預設值嗎?</value></data>
+  <data name="Vm_RestoreBody" xml:space="preserve"><value>下列設定將還原為預設值:
+{0}
+
+您的檔案、模型與已配對的裝置不會受到影響。</value></data>
+  <data name="Vm_RestoreConfirm" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="Vm_RestoreNothing" xml:space="preserve"><value>此頁面上的所有設定都已是預設值。</value></data>
+  <data name="Vm_RestoreDone" xml:space="preserve"><value>設定已還原為預設值。</value></data>
 </root>
