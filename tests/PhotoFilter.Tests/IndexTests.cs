@@ -39,13 +39,12 @@ public class IndexTests
         Assert.InRange(host.MaxOpenUploads, 1, 3);
         Assert.Equal(0, host.UploadsOverLimit);
 
-        // Second run: nothing to do, and the Host is not even contacted.
-        var requests = host.AuthRequests;
+        // Second run: nothing to do, so nothing is uploaded or analysed.
         (code, text) = await Harness.RunHostAsync(host, "index", "--photos", fx.Photos, "--cache", fx.Cache);
         Assert.Equal(0, code);
         Assert.Contains("Nothing new", text);
         Assert.Equal(10, host.AnalyseCalls);
-        Assert.Equal(requests, host.AuthRequests);
+        Assert.Equal(10, host.UploadCalls);
     }
 
     [Fact]
@@ -234,7 +233,7 @@ public class IndexTests
         var (code, text) = await Harness.RunHostAsync(host, "index", "--photos", fx.Photos, "--cache", Path.Combine(fx.Photos, "cache"));
 
         Assert.Equal(ExitCodes.Usage, code);
-        Assert.Contains("must not be inside the photos folder", text);
+        Assert.Contains("must not be inside a photos or people folder", text);
         Assert.False(Directory.Exists(Path.Combine(fx.Photos, "cache")));
     }
 

@@ -39,12 +39,16 @@ internal static class MatchCommand
             }
         }
 
+        // The cache and the output stay away from the people folder and the photos folders, checked before anything is opened.
+        PathGuard.RequireSafeResultFolder("cache", cacheFolder, photoFilters.Append(peopleFolder), [outFolder]);
         var connect = Cli.ConnectSettingsFrom(args, analyserOptions);
         using var cache = FaceCache.Open(cacheFolder, forWrite: true);
-
-        // Result folders stay away from every photos folder the cache knows about, and from the people and cache folders.
-        var protectedFolders = cache.Roots.Concat(photoFilters).Append(peopleFolder).ToList();
+        PathGuard.RequireSafeResultFolder("cache", cacheFolder, cache.ProtectedFolders);
+        cache.AddProtected(peopleFolder);
+        var protectedFolders = cache.ProtectedFolders.Concat(photoFilters).Append(peopleFolder).ToList();
         PathGuard.RequireSafeResultFolder("output", outFolder, protectedFolders, [cacheFolder]);
+        connect.PreferredModelKey = ModelKeys.Primary(cache.Files);
+        Cli.WarnIfSynced(cacheFolder, log);
 
         // 1. Make sure the reference photos are analysed (through the same cache as the photos).
         await log.WriteLineAsync("Reading the reference photos...").ConfigureAwait(false);
@@ -56,11 +60,15 @@ internal static class MatchCommand
 
         using (var host = new LazyHost(connect, log))
         {
-            await Indexer.RunAsync(reference.Items, cache, host.GetAsync, log, ct,
+            var indexed = await Indexer.RunAsync(reference.Items, cache, host.GetAsync, log, ct,
                 new IndexOptions { Concurrency = 3, ProgressEvery = 50, RecordRun = false }).ConfigureAwait(false);
+            if (indexed.Cancelled)
+            {
+                throw new OperationCanceledException(ct);
+            }
         }
 
-        var people = Matcher.BuildPeople(peopleFolder, cache, log);
+        var people = Matcher.BuildPeople(peopleFolder, cache, log, settings.MinQuality);
         if (people.Count == 0)
         {
             throw new UsageException("None of the people has a usable reference face. Use clear, front-facing photos (3 to 5 per person).");
@@ -71,10 +79,12 @@ internal static class MatchCommand
             .Where(f => f.Error is null && f.Faces.Count > 0 && !PathGuard.IsInside(f.Path, peopleFolder))
             .Where(f => photoFilters.Count == 0 || photoFilters.Any(p => PathGuard.IsInside(f.Path, p)))
             .ToList();
-        var skippedModel = photos.Count(f => !people.Any(p => string.Equals(p.Model, f.Model, StringComparison.Ordinal)));
-        if (skippedModel > 0)
+        var skippedModel = photos.Where(f => !people.Any(p => string.Equals(ModelKeys.Key(p.Model), ModelKeys.Key(f.Model), StringComparison.Ordinal))).ToList();
+        if (photos.Select(f => ModelKeys.Key(f.Model)).Distinct().Count() > 1 || skippedModel.Count > 0)
         {
-            await log.WriteLineAsync($"Note: {skippedModel:N0} pictures were analysed with another face model and are not compared. Run index again after a model change.").ConfigureAwait(false);
+            await log.WriteLineAsync(
+                $"WARNING: the cache holds results of several face models: {ModelKeys.Describe(photos)}. Faces of different models cannot be compared, so {skippedModel.Count:N0} pictures are left out. Run \"photofilter index\" again to analyse them with the Host's current model.")
+                .ConfigureAwait(false);
         }
 
         var matches = Matcher.Match(photos, people, settings);
@@ -87,14 +97,22 @@ internal static class MatchCommand
         var copied = 0;
         var already = 0;
         var failed = 0;
+        var skipped = 0;
+        var cancelled = false;
         if (mode == "copy")
         {
             foreach (var match in matches)
             {
-                ct.ThrowIfCancellationRequested();
+                if (ct.IsCancellationRequested)
+                {
+                    cancelled = true; // stop copying, but still write the lists of what was done
+                    break;
+                }
+
+                var expected = new ScanItem(match.Photo.Path, match.Photo.Size, match.Photo.MtimeTicks);
                 foreach (var hit in match.Hits)
                 {
-                    var result = Copier.CopyUnique(match.Photo.Path, Path.Combine(outFolder, SafeFolderName(hit.Person.Name)));
+                    var result = Copier.CopyUnique(match.Photo.Path, Path.Combine(outFolder, SafeFolderName(hit.Person.Name)), outFolder, expected);
                     switch (result.Status)
                     {
                         case CopyStatus.Copied:
@@ -102,6 +120,9 @@ internal static class MatchCommand
                             break;
                         case CopyStatus.AlreadyThere:
                             already++;
+                            break;
+                        case CopyStatus.Skipped:
+                            skipped++;
                             break;
                         default:
                             failed++;
@@ -113,20 +134,31 @@ internal static class MatchCommand
             }
         }
 
-        var files = WriteResults(outFolder, matches, people, photos.Count, settings, mode, copied, already, failed, copyRows.ToString());
+        var files = WriteResults(outFolder, matches, people, photos.Count, settings, mode, copied, already, failed, skipped, cancelled, copyRows.ToString());
         await log.WriteLineAsync(mode == "copy"
-            ? $"Copied {copied:N0} photos ({already:N0} were already there, {failed:N0} could not be copied). Your originals were not touched."
+            ? $"Copied {copied:N0} photos ({already:N0} were already there, {skipped:N0} skipped, {failed:N0} could not be copied). Your originals were not touched."
             : "List mode: nothing was copied. Look at matches.csv, then run again with --mode copy.").ConfigureAwait(false);
+        if (skipped > 0)
+        {
+            await log.WriteLineAsync($"{skipped:N0} photos were skipped because they changed since indexing, are online-only, or the destination is a link; see copy-log.csv.").ConfigureAwait(false);
+        }
+
         foreach (var file in files)
         {
             await log.WriteLineAsync("  wrote " + file).ConfigureAwait(false);
+        }
+
+        if (cancelled)
+        {
+            await log.WriteLineAsync("Stopped while copying. The lists above cover what was done; run the same command again to finish.").ConfigureAwait(false);
+            return ExitCodes.Interrupted;
         }
 
         return failed > 0 ? ExitCodes.RunFailed : ExitCodes.Ok;
     }
 
     private static List<string> WriteResults(string outFolder, List<PhotoMatch> matches, List<Person> people, int photosWithFaces,
-        MatchSettings settings, string mode, int copied, int already, int failed, string copyLog)
+        MatchSettings settings, string mode, int copied, int already, int failed, int skipped, bool cancelled, string copyLog)
     {
         var files = new List<string>();
 
@@ -154,7 +186,7 @@ internal static class MatchCommand
         files.Add(SafeFiles.WriteNewText(outFolder, "unknown-faces", ".csv", unknown.ToString()));
 
         var summary = new StringBuilder();
-        summary.AppendLine(CultureInfo.InvariantCulture, $"Mode: {mode}");
+        summary.AppendLine(CultureInfo.InvariantCulture, $"Mode: {mode}{(cancelled ? " (stopped early)" : "")}");
         summary.AppendLine(CultureInfo.InvariantCulture, $"Threshold: {settings.Threshold:0.###}   Minimum face quality: {settings.MinQuality:0.##}   Tie margin: {settings.TieMargin:0.###}");
         summary.AppendLine(CultureInfo.InvariantCulture, $"Photos with faces looked at: {photosWithFaces:N0}");
         summary.AppendLine(CultureInfo.InvariantCulture, $"Photos with at least one match: {matches.Count:N0}");
@@ -167,7 +199,7 @@ internal static class MatchCommand
 
         if (mode == "copy")
         {
-            summary.AppendLine(CultureInfo.InvariantCulture, $"Copied: {copied:N0}   Already there: {already:N0}   Failed: {failed:N0}");
+            summary.AppendLine(CultureInfo.InvariantCulture, $"Copied: {copied:N0}   Already there: {already:N0}   Skipped: {skipped:N0}   Failed: {failed:N0}");
         }
 
         files.Add(SafeFiles.WriteNewText(outFolder, "summary", ".txt", summary.ToString()));

@@ -128,7 +128,7 @@ public class MatchTests
             var (code, text) = await Harness.RunHostAsync(host, "match", "--cache", fx.Cache, "--people", fx.People, "--out", inside, "--mode", "copy");
 
             Assert.Equal(ExitCodes.Usage, code);
-            Assert.Contains("must not be inside the photos folder", text);
+            Assert.Contains("must not be inside a photos or people folder", text);
             Assert.False(Directory.Exists(inside));
 
             (code, text) = await Harness.RunHostAsync(host, "cluster", "--cache", fx.Cache, "--out", Path.Combine(fx.Photos, "found"));
@@ -147,7 +147,7 @@ public class MatchTests
             var (code, text) = await Harness.RunHostAsync(host, "match", "--cache", fx.Cache, "--people", fx.People, "--out", fx.Root);
 
             Assert.Equal(ExitCodes.Usage, code);
-            Assert.Contains("must not contain the photos folder", text);
+            Assert.Contains("must be separate folders", text);
         }
     }
 

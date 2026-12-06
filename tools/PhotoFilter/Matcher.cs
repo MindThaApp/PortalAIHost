@@ -41,13 +41,14 @@ internal static class Matcher
     /// Reads the reference photos of each person folder from the cache. A photo with several faces gives its largest face.
     /// Returns the people that have at least one usable reference.
     /// </summary>
-    public static List<Person> BuildPeople(string peopleFolder, FaceCache cache, TextWriter log)
+    public static List<Person> BuildPeople(string peopleFolder, FaceCache cache, TextWriter log, float minQuality)
     {
         var people = new List<Person>();
         foreach (var dir in Directory.EnumerateDirectories(peopleFolder).Order(StringComparer.OrdinalIgnoreCase))
         {
             var name = Path.GetFileName(dir);
             var refs = new List<float[]>();
+            var weak = new List<(FaceRecord Face, string File, string? Model)>();
             string? model = null;
             var photos = Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories)
                 .Where(Scanner.IsPicture)
@@ -80,19 +81,29 @@ internal static class Matcher
                     log.WriteLine($"  {name}: {Path.GetFileName(file)} has {record.Faces.Count} faces; using the largest one. Make sure it is {name}.");
                 }
 
-                if (face.Quality < 0.3f)
+                if (face.Quality < minQuality)
                 {
-                    log.WriteLine($"  WARNING {name}: the face in {Path.GetFileName(file)} is small, blurred or turned away (quality {face.Quality:0.00}); it may match badly.");
+                    log.WriteLine($"  WARNING {name}: the face in {Path.GetFileName(file)} is small, blurred or turned away (quality {face.Quality:0.00}, below {minQuality:0.##}); it is not used if better references exist.");
+                    weak.Add((face, file, record.Model));
+                    continue;
                 }
 
                 model ??= record.Model;
-                if (!string.Equals(model, record.Model, StringComparison.Ordinal))
+                if (!string.Equals(ModelKeys.Key(model), ModelKeys.Key(record.Model), StringComparison.Ordinal))
                 {
                     log.WriteLine($"  {name}: {Path.GetFileName(file)} was made with a different face model; skipped.");
                     continue;
                 }
 
                 refs.Add(face.Embedding);
+            }
+
+            if (refs.Count == 0 && weak.Count > 0)
+            {
+                var best = weak.OrderByDescending(w => w.Face.Quality).First();
+                log.WriteLine($"  WARNING {name}: no reference reaches the minimum quality, so the best one ({Path.GetFileName(best.File)}, quality {best.Face.Quality:0.00}) is used. Matches may be poor; add clearer photos.");
+                refs.Add(best.Face.Embedding);
+                model = best.Model;
             }
 
             if (refs.Count == 0)
@@ -162,7 +173,7 @@ internal static class Matcher
                 var scores = new List<(Person Person, float Score)>();
                 foreach (var person in people)
                 {
-                    if (!string.Equals(person.Model, photo.Model, StringComparison.Ordinal))
+                    if (!string.Equals(ModelKeys.Key(person.Model), ModelKeys.Key(photo.Model), StringComparison.Ordinal))
                     {
                         continue;
                     }

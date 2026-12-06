@@ -115,7 +115,7 @@ public class SafetyTests
         using var fx = new Fixture();
         var result = Copier.CopyUnique(Path.Combine(fx.Root, "gone.jpg"), Path.Combine(fx.Out, "Mum"));
         Assert.Equal(CopyStatus.Failed, result.Status);
-        Assert.Empty(Directory.GetFiles(Path.Combine(fx.Out, "Mum")));
+        Assert.False(Directory.Exists(Path.Combine(fx.Out, "Mum"))); // nothing is created for a file that is not there
     }
 
     [Fact]

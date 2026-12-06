@@ -24,6 +24,7 @@ internal sealed class FakeHost : IDisposable
     private int _uploadSeq;
     private int _inFlightUploads;
     private int _analyseCalls;
+    private int _completed;
 
     public FakeHost()
     {
@@ -57,9 +58,27 @@ internal sealed class FakeHost : IDisposable
     /// <summary>Answer every analyse call with this error code.</summary>
     public string? AlwaysError { get; set; }
 
+    public string FaceModelId { get; set; } = "sface-2021dec";
+
+    public string FaceModelVersion { get; set; } = "1";
+
+    /// <summary>The Host lists no face model.</summary>
+    public bool NoFaceModel { get; set; }
+
+    /// <summary>Describe every face with an embedding that cannot be read.</summary>
+    public bool BadEmbedding { get; set; }
+
+    /// <summary>Time every analysis takes, in milliseconds.</summary>
+    public int AnalyseDelayMs { get; set; }
+
+    /// <summary>Analyses that were answered (not cancelled halfway).</summary>
+    public int CompletedAnalyses => Volatile.Read(ref _completed);
+
     public int AnalyseCalls => Volatile.Read(ref _analyseCalls);
 
-    public int UploadCalls { get; private set; }
+    private int _uploadCalls;
+
+    public int UploadCalls => Volatile.Read(ref _uploadCalls);
 
     public int OpenUploads => _uploads.Count;
 
@@ -192,6 +211,17 @@ internal sealed class FakeHost : IDisposable
             {
                 await Json(ctx, 200, AiHostJson.Serialize(new HostStatus { State = HostStates.Ready, InstanceId = "fake-1" }, AiHostJsonContext.Default.HostStatus));
             }
+            else if (method == "GET" && path == "/host/vision/models")
+            {
+                var models = NoFaceModel
+                    ? []
+                    : new List<VisionModelInfo>
+                    {
+                        new() { Id = "yunet-detect", Version = "1", Task = VisionTasks.FaceDetect, LicenceClass = "commercial_ok", Source = "catalogue" },
+                        new() { Id = FaceModelId, Version = FaceModelVersion, Task = VisionTasks.Face, Dim = 128, LicenceClass = "commercial_ok", Source = "catalogue" },
+                    };
+                await Json(ctx, 200, AiHostJson.Serialize(models, AiHostJsonContext.Default.ListVisionModelInfo));
+            }
             else if (method == "GET" && path == "/host/capabilities")
             {
                 var caps = new HostCapabilities { Endpoints = FacesAvailable ? [EndpointNames.Uploads, EndpointNames.FacesAnalyse] : [EndpointNames.Uploads] };
@@ -227,7 +257,7 @@ internal sealed class FakeHost : IDisposable
 
     private async Task HandleUploadAsync(HttpListenerContext ctx)
     {
-        UploadCalls++;
+        Interlocked.Increment(ref _uploadCalls);
         var type = ctx.Request.ContentType ?? "";
         using var ms = new MemoryStream();
         await ctx.Request.InputStream.CopyToAsync(ms);
@@ -275,10 +305,16 @@ internal sealed class FakeHost : IDisposable
             return;
         }
 
+        if (request.Model is not null && request.Model != FaceModelId)
+        {
+            await Error(ctx, ErrorCodes.ModelNotInstalled);
+            return;
+        }
+
         Interlocked.Increment(ref _inFlightUploads);
         try
         {
-            await Task.Delay(3);
+            await Task.Delay(Math.Max(3, AnalyseDelayMs));
             var text = Encoding.ASCII.GetString(file, 0, Math.Min(file.Length, 400));
             var hash = Convert.ToHexString(SHA256.HashData(file));
             if (text.Contains("BAD", StringComparison.Ordinal))
@@ -309,7 +345,16 @@ internal sealed class FakeHost : IDisposable
                 var x = 10f;
                 foreach (var entry in list)
                 {
-                    var parts = entry.Split('*');
+                    var quality = 0.9f;
+                    var at = entry.IndexOf('@', StringComparison.Ordinal);
+                    var entryText = entry;
+                    if (at >= 0)
+                    {
+                        quality = float.Parse(entry[(at + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+                        entryText = entry[..at];
+                    }
+
+                    var parts = entryText.Split('*');
                     var size = parts.Length > 1 ? float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture) : 50f;
                     var vector = Embed(parts[0], file);
                     faces.Add(new FaceInfo
@@ -317,8 +362,8 @@ internal sealed class FakeHost : IDisposable
                         Box = [x, 10, size, size],
                         Score = 0.95f,
                         Landmarks = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]],
-                        Quality = 0.9f,
-                        Embedding = Convert.ToBase64String(MemoryMarshal.AsBytes<float>(vector)),
+                        Quality = quality,
+                        Embedding = BadEmbedding ? "AAAA" : Convert.ToBase64String(MemoryMarshal.AsBytes<float>(vector)),
                     });
                     x += size + 5;
                 }
@@ -326,11 +371,12 @@ internal sealed class FakeHost : IDisposable
 
             var response = new FaceAnalyseResponse
             {
-                Model = new FaceModelRef { Id = "sface-2021dec", Version = "1", Dim = 128 },
+                Model = new FaceModelRef { Id = FaceModelId, Version = FaceModelVersion, Dim = 128 },
                 Faces = faces,
                 Width = 800,
                 Height = 600,
             };
+            Interlocked.Increment(ref _completed);
             await Json(ctx, 200, AiHostJson.Serialize(response, AiHostJsonContext.Default.FaceAnalyseResponse));
         }
         finally

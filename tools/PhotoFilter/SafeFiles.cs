@@ -108,8 +108,12 @@ internal static class SafeFiles
         }
     }
 
-    /// <summary>Sets the last-write time of a file this tool just created.</summary>
-    public static void SetLastWrite(string path, DateTime utc) => File.SetLastWriteTimeUtc(path, utc);
+    /// <summary>Sets the last-write time of a temporary file this tool just created. Refuses any other name.</summary>
+    public static void SetLastWrite(string tempPath, DateTime utc)
+    {
+        RequireTempName(tempPath);
+        File.SetLastWriteTimeUtc(tempPath, utc);
+    }
 
     private static void RequireTempName(string path)
     {
@@ -117,5 +121,73 @@ internal static class SafeFiles
         {
             throw new InvalidOperationException("Not a temporary file of this tool.");
         }
+    }
+}
+
+/// <summary>Remembers whether reading the wrapped file stream failed, because HTTP wraps such errors as connection errors.</summary>
+internal sealed class TrackingStream(Stream inner) : Stream
+{
+    public bool ReadFailed { get; private set; }
+
+    public override bool CanRead => true;
+    public override bool CanSeek => inner.CanSeek;
+    public override bool CanWrite => false;
+    public override long Length => inner.Length;
+
+    public override long Position
+    {
+        get => inner.Position;
+        set => inner.Position = value;
+    }
+
+    public override void Flush()
+    {
+    }
+
+    public override int Read(byte[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
+
+    public override int Read(Span<byte> buffer)
+    {
+        try
+        {
+            return inner.Read(buffer);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ReadFailed = true;
+            throw;
+        }
+    }
+
+    public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await inner.ReadAsync(buffer, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ReadFailed = true;
+            throw;
+        }
+    }
+
+    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+        ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+    public override long Seek(long offset, SeekOrigin origin) => inner.Seek(offset, origin);
+
+    public override void SetLength(long value) => throw new NotSupportedException();
+
+    public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            inner.Dispose();
+        }
+
+        base.Dispose(disposing);
     }
 }

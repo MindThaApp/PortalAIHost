@@ -31,11 +31,17 @@ public class ClusterAndStatusTests
 
             Assert.Equal(0, code);
             Assert.Contains("2 groups with at least 5 faces", text);
-            var rows = Harness.ReadCsv(Harness.CsvFiles(fx.Out, "clusters")[0]);
+            var run = Assert.Single(Directory.GetDirectories(fx.Out));
+            Assert.StartsWith("run-", Path.GetFileName(run), StringComparison.Ordinal);
+            var rows = Harness.ReadCsv(Harness.CsvFiles(run, "clusters")[0]);
             Assert.Equal(["cluster", "cluster", "rare", "rare"], rows.Select(r => r[1]).ToArray());
             Assert.Equal(["7", "7", "2", "1"], rows.Select(r => r[2]).ToArray()); // Mum and Dad: 6 + the group photo
             Assert.All(rows.Take(2), r => Assert.False(string.IsNullOrEmpty(r[5])));
-            Assert.Empty(Directory.GetDirectories(fx.Out));
+            Assert.Empty(Directory.GetDirectories(run)); // list mode copies nothing
+
+            // a second run gets a folder of its own, so runs are never mixed
+            await Harness.RunAsync(CancellationToken.None, "cluster", "--cache", fx.Cache, "--out", fx.Out);
+            Assert.Equal(2, Directory.GetDirectories(fx.Out).Length);
         }
     }
 
@@ -50,9 +56,10 @@ public class ClusterAndStatusTests
             var (code, _) = await Harness.RunAsync(CancellationToken.None, "cluster", "--cache", fx.Cache, "--out", fx.Out, "--mode", "copy");
 
             Assert.Equal(0, code);
-            var folders = Directory.GetDirectories(fx.Out).Select(d => Path.GetFileName(d)!).Order().ToArray();
+            var run = Assert.Single(Directory.GetDirectories(fx.Out));
+            var folders = Directory.GetDirectories(run).Select(d => Path.GetFileName(d)!).Order().ToArray();
             Assert.Equal(["cluster-0001", "cluster-0002"], folders);
-            Assert.All(folders, f => Assert.Equal(5, Directory.GetFiles(Path.Combine(fx.Out, f)).Length));
+            Assert.All(folders, f => Assert.Equal(5, Directory.GetFiles(Path.Combine(run, f)).Length));
             Assert.Equal(before, Fixture.Snapshot(fx.Photos));
         }
     }

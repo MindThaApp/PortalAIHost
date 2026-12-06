@@ -14,6 +14,12 @@ folders. In `copy` mode it makes new copies in a separate output folder, under a
   not, the tool says so (`faces.analyse` is not listed) and stops without doing anything.
 - A folder for the cache, for example `D:\PhotoFilter\cache`, and one for the results, for example
   `D:\PhotoFilter\out`. Neither may be inside your photos folder, and neither may be `C:\Dev` or directly inside it.
+  The check compares real locations, so a junction, symbolic link, `subst` drive, short (8.3) name or `\\localhost\C$`
+  share that leads into a photos or people folder is refused too.
+- **Keep the cache private.** It holds the face embeddings of your family (a numeric fingerprint of every face) and the
+  paths of every photo. Do not put it in OneDrive or any other synced or shared folder; the tool warns if you do.
+- Only the Host on this PC is used. If `PORTAL_AI_HOST_URL` is set to anything that is not `127.0.0.1`, `localhost` or
+  `[::1]`, the tool refuses to start, before it sends anything.
 
 Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` (see "Building it" at the end).
 
@@ -32,10 +38,26 @@ Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` 
 
    Add `--photos` more than once for more folders. It looks at `.jpg .jpeg .png .webp` (any letter case), skips files
    under 20 KB or over 64 MB, and tells you how many files of other types it ignored. Every 200 pictures it prints the
-   speed and the time left. Press **Ctrl+C** to stop. Everything done so far is saved, and running the same command again
+   speed and the time left. Press **Ctrl+C** to stop: pictures being analysed get up to 10 seconds to finish, a second
+   Ctrl+C stops at once. Everything done so far is saved, and running the same command again
    carries on where it stopped. Pictures that have not changed (same path, size and time) are never analysed twice.
    Damaged pictures are normal on a recovered disk; they are listed in `failures.csv` in the cache folder and the run
-   goes on.
+   goes on. A picture the Host could not decode is remembered as damaged; anything else that failed (a dropped face, a
+   busy Host, a read error) is tried again next run.
+
+   Other options:
+
+   - `--retry-failed`: also analyse again the pictures that failed for good (damaged or not a picture), for example
+     after a file was repaired or the Host was updated.
+   - `--face-model <id>`: use this face model of the Host. Without it the tool keeps the model already in the cache, if
+     the Host still has it, and otherwise uses the Host's first face model. Results of a different model cannot be
+     compared, so after a model change `index` analyses those pictures again and says how many. `cluster` and `match`
+     warn when the cache holds several models and use only the main one.
+   - `--no-token-file`, `--min-bytes`, `--max-bytes`, `--concurrency` (1 to 8, default 3).
+
+   Online-only cloud files (OneDrive and similar placeholders) are not read, so nothing is downloaded; they are counted
+   in the summary line. File names that are not valid text (unpaired surrogates, found on damaged disks) are skipped and
+   listed in `failures.csv`.
 
 3. **Look at who is in the photos.**
 
@@ -44,8 +66,9 @@ Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` 
    ```
 
    This groups all faces into people-like groups. `clusters.csv` lists each group (size, and its five best photos with
-   the face's position as `x y width height`). With `--mode copy` the best photos of the largest groups are copied into
-   `cluster-0001`, `cluster-0002`, ... (largest first). Open those folders to see who is who. Groups with fewer than
+   the face's position as `x y width height`). Every run writes into its own folder `<out>\run-YYYYMMDD-HHmmss\`. With
+   `--mode copy` the best photos of the largest groups are copied into `cluster-0001`, `cluster-0002`, ... inside it
+   (largest first). Open those folders to see who is who. Groups with fewer than
    `--min-faces` (default 5) faces are listed as `rare` and not copied.
 
 4. **Make the people folders.** Create one folder per person, with 3 to 5 clear photos of that person each: front-facing,
@@ -58,7 +81,9 @@ Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` 
    ```
 
    If a reference photo shows several faces, the tool uses the largest one and says so. Prefer photos with only that
-   person. It warns about a reference with no face.
+   person. It warns about a reference with no face. References below `--min-quality` are left out; if a person has
+   none above it, the best one is used anyway, with a warning. The people folder is also protected: the cache remembers
+   it, and no later command will accept it as a cache or output folder.
 
 5. **Match, first as a list, then copy.**
 
@@ -71,7 +96,13 @@ Run the tool from a terminal. Below, `photofilter` stands for `photofilter.exe` 
    `unknown-faces.csv` (photos with a match that also show faces nobody named) and `summary.txt`. Check the numbers, then
    run again with `--mode copy`. A photo with several family members is copied into each person's folder under
    `<out>\<Person>\`, and keeps its original last-write time. Running `copy` again does not duplicate photos that are
-   already there. Result files that already exist are never replaced; new ones get `(2)`, `(3)`, ... in the name.
+   already there (the same size and a last-write time within 2 seconds, under the name or any `name (2)` variant).
+   Result files that already exist are never replaced; new ones get `(2)`, `(3)`, ... in the name.
+
+   Before each copy the original is compared with what the cache recorded. If its size or date changed, it is skipped
+   (index again), and so are online-only cloud files and anything that would be written through a junction or link
+   below `<out>`. Skipped photos are listed with the reason in `copy-log.csv`, which is written even when you stop with
+   Ctrl+C part way through.
 
 `photofilter status --cache D:\PhotoFilter\cache` shows how many pictures are indexed, how many have faces, the failures
 and a time estimate for the rest.
@@ -116,12 +147,13 @@ Scores are the cosine similarity of two faces (1.0 = identical).
 
 | Where | What |
 |---|---|
-| cache folder | `segment-000001.jsonl` ... (results, append-only, never edited), `failures.csv`. Contains face data and photo paths: keep it private. |
-| output folder | `matches.csv`, `unknown-faces.csv`, `summary.txt`, `copy-log.csv` (copy mode), `<Person>\` copies, `clusters.csv`, `cluster-0001\...` |
+| cache folder | `segment-000001.jsonl` ... (results, append-only, never edited), `failures.csv`. Contains face embeddings and photo paths: keep it private and out of OneDrive or other synced folders. |
+| output folder (match) | `matches.csv`, `unknown-faces.csv`, `summary.txt`, `copy-log.csv` (copy mode), `<Person>\` copies |
+| output folder (cluster) | `run-YYYYMMDD-HHmmss\` with `clusters.csv` and `cluster-0001\...` |
 | `%LOCALAPPDATA%\PortalPhotoFilter` | The access token, encrypted for your Windows user. Delete it to sign out. |
 
 Exit codes: 0 done, 2 wrong command line or unsafe folder, 3 Host not running / not allowed, 4 Host has no face analysis,
-5 stopped with Ctrl+C, 6 some copies failed (see `copy-log.csv`).
+5 stopped with Ctrl+C, 6 the run failed or some copies failed (see `copy-log.csv`).
 
 ## Building it
 

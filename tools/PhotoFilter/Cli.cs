@@ -110,13 +110,14 @@ internal static class Cli
         photofilter finds the family's photos among many recovered pictures, using Portal AI Host's face analysis on this PC.
         Your photos are only ever read. Results go to the cache folder and to the output folder you choose.
 
-        photofilter index   --photos <folder> [--photos <folder2>] --cache <folder>
+        photofilter index   --photos <folder> [--photos <folder2>] --cache <folder> [--retry-failed] [--face-model <id>]
             Analyses every .jpg .jpeg .png .webp picture once. Safe to stop (Ctrl+C) and run again.
         photofilter cluster --cache <folder> --out <folder> [--threshold 0.45] [--min-faces 5] [--min-quality 0.3]
                             [--mode list|copy] [--max-copy-clusters 300]
+            Results go into a new run-YYYYMMDD-HHmmss folder inside --out.
             Groups all faces into people-like clusters so you can see who is in the photos.
         photofilter match   --cache <folder> --people <folder> --out <folder> [--threshold 0.363] [--min-quality 0.3]
-                            [--mode list|copy] [--tie-margin 0.05] [--photos <folder> ...]
+                            [--mode list|copy] [--tie-margin 0.05] [--photos <folder> ...] [--face-model <id>]
             --people has one folder per person (Mum, Dad, ...) with 3 to 5 clear photos of that person.
             list (default) writes matches.csv and a summary. copy also copies matching photos into <out>\<Person>\.
         photofilter status  --cache <folder>
@@ -139,10 +140,10 @@ internal static class Cli
             return args[0].ToLowerInvariant() switch
             {
                 "index" => await IndexCommand.RunAsync(
-                    ParsedArgs.Parse("index", rest, ["cache", "host-url", "min-bytes", "max-bytes", "concurrency"], ["photos"], ["no-token-file", "no-start"]),
+                    ParsedArgs.Parse("index", rest, ["cache", "host-url", "min-bytes", "max-bytes", "concurrency", "face-model"], ["photos"], ["no-token-file", "no-start", "retry-failed"]),
                     output, ct, analyserOptions).ConfigureAwait(false),
                 "match" => await MatchCommand.RunAsync(
-                    ParsedArgs.Parse("match", rest, ["cache", "people", "out", "threshold", "min-quality", "mode", "tie-margin", "host-url"], ["photos"], ["no-token-file", "no-start"]),
+                    ParsedArgs.Parse("match", rest, ["cache", "people", "out", "threshold", "min-quality", "mode", "tie-margin", "host-url", "face-model"], ["photos"], ["no-token-file", "no-start"]),
                     output, ct, analyserOptions).ConfigureAwait(false),
                 "cluster" => await ClusterCommand.RunAsync(
                     ParsedArgs.Parse("cluster", rest, ["cache", "out", "threshold", "min-faces", "min-quality", "mode", "max-copy-clusters"], [], []),
@@ -186,7 +187,21 @@ internal static class Cli
             PersistToken = !args.Flag("no-token-file"),
             StartHost = !args.Flag("no-start"),
             AnalyserOptions = analyserOptions,
+            FaceModelId = args.One("face-model"),
         };
+    }
+
+    /// <summary>The cache holds the faces of your family as numbers. Warn when it sits in a folder that syncs to the cloud.</summary>
+    public static void WarnIfSynced(string cacheFolder, TextWriter log)
+    {
+        foreach (var name in new[] { "OneDrive", "OneDriveConsumer", "OneDriveCommercial" })
+        {
+            if (Environment.GetEnvironmentVariable(name) is { Length: > 0 } root && PathGuard.IsInside(cacheFolder, root))
+            {
+                log.WriteLine("WARNING: the cache folder is inside OneDrive. It holds face data of your family; keep it in a folder that is not synced to the cloud.");
+                return;
+            }
+        }
     }
 
     public static string FormatOtherExtensions(ScanResult scan)

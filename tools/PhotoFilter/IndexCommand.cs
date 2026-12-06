@@ -24,8 +24,11 @@ internal static class IndexCommand
         var maxBytes = args.Long("max-bytes", Scanner.DefaultMaxBytes, 1, long.MaxValue);
         var concurrency = (int)args.Long("concurrency", 3, 1, 8);
         var settings = Cli.ConnectSettingsFrom(args, analyserOptions);
+        HostConnector.RequireLoopbackOverride();
 
         using var cache = FaceCache.Open(cacheFolder, forWrite: true);
+        PathGuard.RequireSafeResultFolder("cache", cacheFolder, cache.ProtectedFolders.Concat(photoFolders));
+        Cli.WarnIfSynced(cacheFolder, log);
         if (cache.BadLines > 0)
         {
             await log.WriteLineAsync($"Note: {cache.BadLines:N0} unreadable lines in the cache were ignored.").ConfigureAwait(false);
@@ -36,15 +39,23 @@ internal static class IndexCommand
             cache.AddRoot(folder);
         }
 
+        settings.PreferredModelKey = ModelKeys.Primary(cache.Files);
+
         await log.WriteLineAsync("Looking for pictures...").ConfigureAwait(false);
         var scan = await Task.Run(() => Scanner.Scan(photoFolders, minBytes, maxBytes, ct), ct).ConfigureAwait(false);
         await log.WriteLineAsync(
-            $"Found {scan.Items.Count:N0} pictures to use. Skipped: {scan.TooSmall:N0} under {minBytes / 1024:N0} KB, {scan.TooLarge:N0} over {maxBytes / (1024 * 1024):N0} MB. Other file types: {Cli.FormatOtherExtensions(scan)}.")
+            $"Found {scan.Items.Count:N0} pictures to use. Skipped: {scan.TooSmall:N0} under {minBytes / 1024:N0} KB, {scan.TooLarge:N0} over {maxBytes / (1024 * 1024):N0} MB, "
+            + $"{scan.CloudPlaceholders:N0} online-only cloud files (not read, nothing downloaded), {scan.InvalidNames.Count:N0} with invalid names. Other file types: {Cli.FormatOtherExtensions(scan)}.")
             .ConfigureAwait(false);
 
         using var host = new LazyHost(settings, log);
-        var summary = await Indexer.RunAsync(scan.Items, cache, host.GetAsync, log, ct, new IndexOptions { Concurrency = concurrency })
-            .ConfigureAwait(false);
+        var summary = await Indexer.RunAsync(scan.Items, cache, host.GetAsync, log, ct, new IndexOptions
+        {
+            Concurrency = concurrency,
+            CheckModel = true,
+            RetryFailed = args.Flag("retry-failed"),
+            SkippedNames = scan.InvalidNames,
+        }).ConfigureAwait(false);
 
         if (summary.Cancelled)
         {

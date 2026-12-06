@@ -21,7 +21,13 @@ internal sealed class HostAnalyserOptions
     public int MaxConsecutiveNetworkFailures { get; init; } = 10;
 
     public Func<TimeSpan, CancellationToken, Task> Delay { get; init; } = Task.Delay;
+
+    /// <summary>Opens a picture for reading. Tests replace it to make reads fail.</summary>
+    public Func<string, Stream> OpenSource { get; init; } = SafeFiles.OpenRead;
 }
+
+/// <summary>Reading the picture file failed (not the Host). The file is skipped, not retried, and the Host is not blamed.</summary>
+internal sealed class SourceReadException(Exception inner) : Exception("Could not read the picture file.", inner);
 
 /// <summary>An error answer of the host.</summary>
 internal sealed class HostApiException(string code, int status, int? retryAfterMs, string message) : Exception(message)
@@ -42,6 +48,8 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
     private readonly Func<string?> _token;
     private readonly HostAnalyserOptions _options;
     private int _networkFailuresInARow;
+    private string? _modelId;
+    private string _modelKey = "";
 
     public HostFaceAnalyser(Uri baseAddress, Func<string?> token, HostAnalyserOptions? options = null, HttpMessageHandler? handler = null)
     {
@@ -62,6 +70,50 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         {
             Timeout = Timeout.InfiniteTimeSpan,
         };
+    }
+
+    /// <summary>The face model used, as <c>id|version</c>. Empty until <see cref="ResolveModelAsync"/> has run.</summary>
+    public string ModelKey => _modelKey;
+
+    /// <summary>
+    /// Asks the Host which face models it has and picks one: the one asked for, else the one the cache was made with if it is
+    /// still installed, else the Host's first. Every analyse call then names that model.
+    /// </summary>
+    public async Task ResolveModelAsync(string? wantedId, string? cacheKey, CancellationToken ct)
+    {
+        List<VisionModelInfo> list;
+        try
+        {
+            using var request = NewRequest(HttpMethod.Get, Routes.VisionModels);
+            using var response = await SendAsync(request, ct).ConfigureAwait(false);
+            list = AiHostJson.Deserialize(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false),
+                AiHostJsonContext.Default.ListVisionModelInfo) ?? [];
+        }
+        catch (HostApiException ex)
+        {
+            throw new RunAbortedException($"Could not ask Portal AI Host for its face models ({ex.Code}).", ExitCodes.HostUnavailable);
+        }
+
+        var faceModels = list.Where(m => m.Task == VisionTasks.Face).ToList();
+        if (faceModels.Count == 0)
+        {
+            throw new RunAbortedException("Portal AI Host has no face model installed yet. Install the face models in the Host, then run again.",
+                ExitCodes.FacesUnavailable);
+        }
+
+        VisionModelInfo? chosen;
+        if (wantedId is not null)
+        {
+            chosen = faceModels.FirstOrDefault(m => string.Equals(m.Id, wantedId, StringComparison.Ordinal))
+                ?? throw new UsageException($"The Host has no face model \"{wantedId}\". It has: {string.Join(", ", faceModels.Select(m => m.Id))}.");
+        }
+        else
+        {
+            chosen = faceModels.FirstOrDefault(m => string.Equals(m.Id + "|" + m.Version, cacheKey, StringComparison.Ordinal)) ?? faceModels[0];
+        }
+
+        _modelId = chosen.Id;
+        _modelKey = chosen.Id + "|" + chosen.Version;
     }
 
     public static bool IsLoopback(Uri uri) =>
@@ -117,6 +169,10 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
                 var outcome = await AnalyseUploadAsync(uploadId, ct).ConfigureAwait(false);
                 _networkFailuresInARow = 0;
                 return outcome;
+            }
+            catch (SourceReadException)
+            {
+                return AnalyseOutcome.Fail("read_failed");
             }
             catch (HostApiException ex)
             {
@@ -201,9 +257,9 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         _ => $"Portal AI Host refused the request ({ex.Code}). Everything done so far is saved.",
     };
 
-    private static async Task<string?> SniffFileAsync(string path, CancellationToken ct)
+    private async Task<string?> SniffFileAsync(string path, CancellationToken ct)
     {
-        await using var stream = SafeFiles.OpenRead(path);
+        await using var stream = _options.OpenSource(path);
         var head = new byte[16];
         var read = 0;
         while (read < head.Length)
@@ -224,13 +280,23 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
     {
         return await WithQueueWaitAsync(async () =>
         {
-            await using var file = SafeFiles.OpenRead(path);
+            await using var file = new TrackingStream(_options.OpenSource(path));
             using var request = NewRequest(HttpMethod.Post, Routes.Uploads);
             var content = new StreamContent(file);
             content.Headers.ContentType = new MediaTypeHeaderValue(mime);
             content.Headers.ContentLength = file.Length;
             request.Content = content;
-            using var response = await SendAsync(request, ct).ConfigureAwait(false);
+            HttpResponseMessage response;
+            try
+            {
+                response = await SendAsync(request, ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (file.ReadFailed && ex is not OperationCanceledException)
+            {
+                throw new SourceReadException(ex); // the file could not be read: not a Host or network problem
+            }
+
+            using var _ = response;
             var info = AiHostJson.Deserialize(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false),
                 AiHostJsonContext.Default.UploadInfo);
             return string.IsNullOrEmpty(info?.Id) ? throw new HostApiException(ErrorCodes.InternalError, 502, null, "No upload id.") : info.Id;
@@ -242,7 +308,7 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
         return await WithQueueWaitAsync(async () =>
         {
             using var request = NewRequest(HttpMethod.Post, Routes.FacesAnalyse);
-            var body = AiHostJson.SerializeToUtf8(new FaceAnalyseRequest { UploadId = uploadId },
+            var body = AiHostJson.SerializeToUtf8(new FaceAnalyseRequest { UploadId = uploadId, Model = _modelId },
                 AiHostJsonContext.Default.FaceAnalyseRequest);
             request.Content = new ByteArrayContent(body);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
@@ -250,19 +316,25 @@ internal sealed class HostFaceAnalyser : IFaceAnalyser, IDisposable
             var result = AiHostJson.Deserialize(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false),
                 AiHostJsonContext.Default.FaceAnalyseResponse)
                 ?? throw new HostApiException(ErrorCodes.InternalError, 502, null, "Empty answer.");
-            return ToOutcome(result);
+            return ToOutcome(result, _modelKey);
         }, ct).ConfigureAwait(false);
     }
 
-    private static AnalyseOutcome ToOutcome(FaceAnalyseResponse result)
+    internal static AnalyseOutcome ToOutcome(FaceAnalyseResponse result, string expectedModelKey)
     {
+        if (expectedModelKey.Length > 0 && !string.Equals(result.Model.Id + "|" + result.Model.Version, expectedModelKey, StringComparison.Ordinal))
+        {
+            throw new HostApiException("model_mismatch", 200, null, "The Host answered with another face model than it listed.");
+        }
+
         var faces = new List<FaceRecord>();
         foreach (var f in result.Faces)
         {
             var embedding = Embeddings.Decode(f.Embedding, result.Model.Dim);
             if (embedding is null || f.Box is not { Length: 4 })
             {
-                continue; // a face the host described badly is left out rather than stored wrongly
+                // Never store "no face" for a picture whose face could not be read: that would hide the family's photo for good.
+                throw new HostApiException("bad_embedding", 200, null, "The Host described a face in a way that cannot be read.");
             }
 
             faces.Add(new FaceRecord

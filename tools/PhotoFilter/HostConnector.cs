@@ -16,6 +16,12 @@ internal sealed class ConnectSettings
     public bool StartHost { get; init; } = true;
 
     public HostAnalyserOptions? AnalyserOptions { get; init; }
+
+    /// <summary>Use this face model of the Host (<c>--face-model</c>). Null: the cache's model if the Host still has it, else the Host's first.</summary>
+    public string? FaceModelId { get; init; }
+
+    /// <summary>The <c>id|version</c> of the model the cache was made with.</summary>
+    public string? PreferredModelKey { get; set; }
 }
 
 /// <summary>A connected Host: its analyser and the client that owns discovery and the token.</summary>
@@ -41,8 +47,26 @@ internal static class HostConnector
     public static string TokenFolder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalPhotoFilter");
 
+    /// <summary>Refuses a Host address that is not on this PC, before any network call is made.</summary>
+    public static void RequireLoopbackOverride()
+    {
+        var env = Environment.GetEnvironmentVariable(ApiInfo.UrlOverrideEnvironmentVariable);
+        if (string.IsNullOrWhiteSpace(env))
+        {
+            return;
+        }
+
+        if (!Uri.TryCreate(env, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttp || !HostFaceAnalyser.IsLoopback(uri))
+        {
+            throw new RunAbortedException(
+                $"The environment variable {ApiInfo.UrlOverrideEnvironmentVariable} does not point to this PC (127.0.0.1). Photo Filter only talks to a Host on this PC, so it stopped before contacting anything. Remove the variable or set it to http://127.0.0.1:<port>.",
+                ExitCodes.Usage);
+        }
+    }
+
     public static async Task<HostConnection> ConnectAsync(ConnectSettings settings, TextWriter log, CancellationToken ct)
     {
+        RequireLoopbackOverride();
         var client = AiHostClient.Create(new AiHostClientOptions
         {
             AppId = AppId,
@@ -64,6 +88,16 @@ internal static class HostConnector
 
             await CheckCapabilitiesAsync(client, ct).ConfigureAwait(false);
             var analyser = new HostFaceAnalyser(address, client.GetBearerToken, settings.AnalyserOptions);
+            try
+            {
+                await analyser.ResolveModelAsync(settings.FaceModelId, settings.PreferredModelKey, ct).ConfigureAwait(false);
+            }
+            catch
+            {
+                analyser.Dispose();
+                throw;
+            }
+
             return new HostConnection(client, analyser);
         }
         catch

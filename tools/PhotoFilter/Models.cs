@@ -58,6 +58,9 @@ internal sealed class AnalyseOutcome
 /// <summary>Something that turns a picture file into faces. The real one talks to Portal AI Host.</summary>
 internal interface IFaceAnalyser
 {
+    /// <summary>The face model this analyser uses, as <c>id|version</c>. Cached results of another model are stale.</summary>
+    string ModelKey { get; }
+
     Task<AnalyseOutcome> AnalyseAsync(ScanItem item, CancellationToken cancellationToken);
 }
 
@@ -69,6 +72,36 @@ internal sealed class RunAbortedException(string message, int exitCode) : Except
 
 /// <summary>A wrong command line or an unsafe folder choice.</summary>
 internal sealed class UsageException(string message) : Exception(message);
+
+internal static class ModelKeys
+{
+    /// <summary><c>id|version</c> of a stored <c>id|version|dim</c> model string.</summary>
+    public static string? Key(string? model)
+    {
+        if (model is null)
+        {
+            return null;
+        }
+
+        var parts = model.Split('|');
+        return parts.Length >= 2 ? parts[0] + "|" + parts[1] : model;
+    }
+
+    /// <summary>The most common model key among analysed records, or null for none.</summary>
+    public static string? Primary(IEnumerable<FileRecord> records) =>
+        records.Where(r => r.Error is null && r.Model is not null)
+            .GroupBy(r => Key(r.Model)!, StringComparer.Ordinal)
+            .OrderByDescending(g => g.Count())
+            .Select(g => g.Key)
+            .FirstOrDefault();
+
+    /// <summary>"sface 1 (1,200), other 2 (30)" for a message.</summary>
+    public static string Describe(IEnumerable<FileRecord> records) =>
+        string.Join(", ", records.Where(r => r.Error is null && r.Model is not null)
+            .GroupBy(r => Key(r.Model)!, StringComparer.Ordinal)
+            .OrderByDescending(g => g.Count())
+            .Select(g => $"{g.Key.Replace('|', ' ')} ({g.Count():N0})"));
+}
 
 internal static class ExitCodes
 {

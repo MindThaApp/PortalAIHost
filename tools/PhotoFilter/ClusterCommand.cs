@@ -23,12 +23,12 @@ internal static class ClusterCommand
         var maxCopyClusters = (int)args.Long("max-copy-clusters", 300, 1, 100_000);
 
         using var cache = FaceCache.Open(cacheFolder, forWrite: false);
-        PathGuard.RequireSafeResultFolder("output", outFolder, cache.Roots, [cacheFolder]);
+        PathGuard.RequireSafeResultFolder("output", outFolder, cache.ProtectedFolders, [cacheFolder]);
 
         var withFaces = cache.Files.Where(f => f.Error is null && f.Faces.Count > 0).ToList();
-        var primary = withFaces.GroupBy(f => f.Model, StringComparer.Ordinal).OrderByDescending(g => g.Count()).FirstOrDefault()?.Key;
+        var primary = ModelKeys.Primary(withFaces);
         var faces = new List<FaceRef>();
-        foreach (var photo in withFaces.Where(f => string.Equals(f.Model, primary, StringComparison.Ordinal)))
+        foreach (var photo in withFaces.Where(f => string.Equals(ModelKeys.Key(f.Model), primary, StringComparison.Ordinal)))
         {
             foreach (var face in photo.Faces)
             {
@@ -39,9 +39,12 @@ internal static class ClusterCommand
             }
         }
 
-        if (withFaces.Count > 0 && withFaces.Any(f => !string.Equals(f.Model, primary, StringComparison.Ordinal)))
+        var leftOut = withFaces.Count(f => !string.Equals(ModelKeys.Key(f.Model), primary, StringComparison.Ordinal));
+        if (leftOut > 0)
         {
-            await log.WriteLineAsync("Note: some pictures were analysed with another face model and are left out.").ConfigureAwait(false);
+            await log.WriteLineAsync(
+                $"WARNING: the cache holds results of several face models: {ModelKeys.Describe(withFaces)}. Only the most common one is grouped; {leftOut:N0} pictures are left out. Run \"photofilter index\" again to analyse them with the Host's current model.")
+                .ConfigureAwait(false);
         }
 
         await log.WriteLineAsync($"Grouping {faces.Count:N0} faces from {withFaces.Count:N0} photos (quality at least {minQuality:0.##})...").ConfigureAwait(false);
@@ -50,7 +53,10 @@ internal static class ClusterCommand
         var rare = clusters.Count - big.Count;
         await log.WriteLineAsync($"{big.Count:N0} groups with at least {minFaces} faces; {rare:N0} smaller (rare) groups.").ConfigureAwait(false);
 
-        Directory.CreateDirectory(outFolder);
+        // Each run gets its own folder, so nothing from an earlier run is mixed with this one.
+        var runFolder = MakeRunFolder(outFolder);
+        await log.WriteLineAsync($"Results go to {runFolder}").ConfigureAwait(false);
+        outFolder = runFolder;
         var csv = new StringBuilder("cluster_id,kind,faces,photos,mean_quality");
         for (var i = 1; i <= RepresentativesPerCluster; i++)
         {
@@ -91,17 +97,24 @@ internal static class ClusterCommand
 
         var copied = 0;
         var failed = 0;
+        var cancelled = false;
         if (mode == "copy")
         {
             var log2 = new StringBuilder("cluster_id,source,destination,status,message\r\n");
             foreach (var cluster in big.Take(maxCopyClusters))
             {
-                ct.ThrowIfCancellationRequested();
+                if (ct.IsCancellationRequested)
+                {
+                    cancelled = true;
+                    break;
+                }
+
                 var folder = Path.Combine(outFolder, $"cluster-{cluster.Id:D4}");
                 foreach (var rep in cluster.Representatives(RepresentativesPerCluster))
                 {
-                    var result = Copier.CopyUnique(rep.Photo.Path, folder);
-                    if (result.Status == CopyStatus.Failed)
+                    var result = Copier.CopyUnique(rep.Photo.Path, folder, outFolder,
+                        new ScanItem(rep.Photo.Path, rep.Photo.Size, rep.Photo.MtimeTicks));
+                    if (result.Status is CopyStatus.Failed or CopyStatus.Skipped)
                     {
                         failed++;
                     }
@@ -128,6 +141,28 @@ internal static class ClusterCommand
             await log.WriteLineAsync("  wrote " + file).ConfigureAwait(false);
         }
 
+        if (cancelled)
+        {
+            await log.WriteLineAsync("Stopped while copying. The lists above cover what was done.").ConfigureAwait(false);
+            return ExitCodes.Interrupted;
+        }
+
         return failed > 0 ? ExitCodes.RunFailed : ExitCodes.Ok;
+    }
+
+    /// <summary>A new folder <c>run-YYYYMMDD-HHmmss</c> (with <c>-2</c>, <c>-3</c> ... if that name is taken) inside the output folder.</summary>
+    private static string MakeRunFolder(string outFolder)
+    {
+        Directory.CreateDirectory(outFolder);
+        var stamp = "run-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+        for (var n = 1; ; n++)
+        {
+            var path = Path.Combine(outFolder, n == 1 ? stamp : $"{stamp}-{n}");
+            if (!Directory.Exists(path) && !File.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+                return path;
+            }
+        }
     }
 }

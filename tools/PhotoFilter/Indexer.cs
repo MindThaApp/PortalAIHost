@@ -13,6 +13,21 @@ internal sealed class IndexOptions
 
     /// <summary>Write run progress into the cache so <c>status</c> can show an estimate.</summary>
     public bool RecordRun { get; init; } = true;
+
+    /// <summary>
+    /// Connect first and treat results of another face model as stale. Off for the reference photos of <c>match</c>, which
+    /// only need the Host when a photo is really missing.
+    /// </summary>
+    public bool CheckModel { get; init; }
+
+    /// <summary>Also analyse again the pictures that failed for good (damaged, not a picture).</summary>
+    public bool RetryFailed { get; init; }
+
+    /// <summary>After the first Ctrl+C, how long running requests may finish before they are cancelled.</summary>
+    public TimeSpan StopGrace { get; init; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>Picture names that cannot be stored (unpaired surrogates), listed in the failures file.</summary>
+    public IReadOnlyList<string> SkippedNames { get; init; } = [];
 }
 
 internal sealed record IndexSummary(
@@ -33,18 +48,35 @@ internal static class Indexer
         IndexOptions? options = null)
     {
         options ??= new IndexOptions();
-        var todo = items.Where(i => !cache.IsCurrent(i)).ToList();
+        IFaceAnalyser? analyser = null;
+        if (options.CheckModel && items.Count > 0)
+        {
+            analyser = await analyserFactory(ct).ConfigureAwait(false);
+        }
+
+        var modelKey = analyser?.ModelKey;
+        var todo = items.Where(i => !cache.IsCurrent(i, modelKey, options.RetryFailed)).ToList();
         var unchanged = items.Count - todo.Count;
+        var stale = modelKey is null ? 0 : todo.Count(i => cache.Get(i.Path) is { Error: null, Size: var sz, MtimeTicks: var mt } r
+            && sz == i.Size && mt == i.MtimeTicks && r.Model is not null && ModelKeys.Key(r.Model) != modelKey);
+        if (stale > 0)
+        {
+            await log.WriteLineAsync(
+                $"{stale:N0} pictures in the cache were analysed with another face model than the Host uses now ({modelKey!.Replace('|', ' ')}). They are analysed again, because faces of different models cannot be compared.")
+                .ConfigureAwait(false);
+        }
+
         if (todo.Count == 0)
         {
             await log.WriteLineAsync($"Nothing new to analyse ({unchanged:N0} pictures are already in the cache).").ConfigureAwait(false);
+            await ReportSkippedNamesAsync(options.SkippedNames, log).ConfigureAwait(false);
             return new IndexSummary(items.Count, unchanged, 0, 0, 0, 0, false, null);
         }
 
         await log.WriteLineAsync(
             $"{todo.Count:N0} pictures to analyse ({unchanged:N0} already in the cache). Press Ctrl+C to stop; run the same command again to continue.")
             .ConfigureAwait(false);
-        var analyser = await analyserFactory(ct).ConfigureAwait(false);
+        analyser ??= await analyserFactory(ct).ConfigureAwait(false);
 
         var clock = Stopwatch.StartNew();
         var done = 0;
@@ -54,7 +86,9 @@ internal static class Indexer
         RunAbortedException? fatal = null;
         var oddFailuresInARow = 0;
         var printLock = new object();
-        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct); // stops handing out new pictures
+        using var hard = new CancellationTokenSource(); // cancels the requests that are running
+        using var graceTimer = ct.Register(() => hard.CancelAfter(options.StopGrace));
 
         void Progress()
         {
@@ -78,20 +112,21 @@ internal static class Indexer
         {
             await Parallel.ForEachAsync(todo,
                 new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, options.Concurrency), CancellationToken = linked.Token },
-                async (item, token) =>
+                async (item, _) =>
                 {
                     AnalyseOutcome outcome;
                     try
                     {
-                        outcome = await analyser.AnalyseAsync(item, token).ConfigureAwait(false);
+                        outcome = await analyser.AnalyseAsync(item, hard.Token).ConfigureAwait(false);
                     }
                     catch (RunAbortedException ex)
                     {
                         Interlocked.CompareExchange(ref fatal, ex, null);
                         await linked.CancelAsync().ConfigureAwait(false);
+                        await hard.CancelAsync().ConfigureAwait(false);
                         return;
                     }
-                    catch (OperationCanceledException) when (token.IsCancellationRequested)
+                    catch (OperationCanceledException) when (hard.IsCancellationRequested)
                     {
                         return;
                     }
@@ -127,6 +162,7 @@ internal static class Indexer
                                 + "those pictures will be tried again next time. Check the Host window, then run the same command again.",
                                 ExitCodes.RunFailed), null);
                             await linked.CancelAsync().ConfigureAwait(false);
+                            await hard.CancelAsync().ConfigureAwait(false);
                         }
                     }
                     else
@@ -162,7 +198,8 @@ internal static class Indexer
             $"Analysed {processed:N0} pictures in {FormatSpan(clock.Elapsed)} ({processed / Math.Max(seconds2, 0.001):0.0}/s): faces in {withFaces:N0}, no face in {noFaces:N0}, failed {failed:N0}."))
             .ConfigureAwait(false);
 
-        var failuresFile = FailuresFileFor(items, cache, log);
+        var failuresFile = FailuresFileFor(items, cache, log, options.SkippedNames);
+        await ReportSkippedNamesAsync(options.SkippedNames, log).ConfigureAwait(false);
         if (fatal is not null)
         {
             throw fatal;
@@ -171,13 +208,23 @@ internal static class Indexer
         return new IndexSummary(items.Count, unchanged, processed, withFaces, noFaces, failed, ct.IsCancellationRequested, failuresFile);
     }
 
+    private static async Task ReportSkippedNamesAsync(IReadOnlyList<string> names, TextWriter log)
+    {
+        if (names.Count == 0)
+        {
+            return;
+        }
+
+        await log.WriteLineAsync($"{names.Count:N0} pictures have file names that are not valid text and were skipped (for example {names[0]}).").ConfigureAwait(false);
+    }
+
     public static string FormatSpan(TimeSpan span) =>
         span.TotalHours >= 1
             ? string.Create(CultureInfo.InvariantCulture, $"{(int)span.TotalHours}h {span.Minutes:D2}m")
             : string.Create(CultureInfo.InvariantCulture, $"{span.Minutes}m {span.Seconds:D2}s");
 
     /// <summary>Writes <c>failures.csv</c> into the cache folder when any of these pictures failed. Returns its path.</summary>
-    private static string? FailuresFileFor(IReadOnlyList<ScanItem> items, FaceCache cache, TextWriter log)
+    private static string? FailuresFileFor(IReadOnlyList<ScanItem> items, FaceCache cache, TextWriter log, IReadOnlyList<string> skippedNames)
     {
         var rows = new StringBuilder("path,error,final\r\n");
         var count = 0;
@@ -188,6 +235,12 @@ internal static class Indexer
                 count++;
                 rows.Append(Csv.Row(item.Path, error, Failures.IsPermanent(error) ? "yes" : "retried next run")).Append("\r\n");
             }
+        }
+
+        foreach (var name in skippedNames)
+        {
+            count++;
+            rows.Append(Csv.Row(name, "invalid_name", "yes (skipped: the name is not valid text)")).Append("\r\n");
         }
 
         if (count == 0)

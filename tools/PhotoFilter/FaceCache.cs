@@ -57,6 +57,7 @@ internal sealed class FaceCache : IDisposable
     private readonly object _lock = new();
     private readonly Dictionary<string, FileRecord> _files = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _roots = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _protected = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<CacheLine> _buffer = [];
     private readonly Semaphore? _writerLock;
     private DateTime _bufferStarted = DateTime.UtcNow;
@@ -95,6 +96,18 @@ internal sealed class FaceCache : IDisposable
             lock (_lock)
             {
                 return [.. _roots];
+            }
+        }
+    }
+
+    /// <summary>Photos folders and people folders seen by any command. Result folders must stay away from all of them.</summary>
+    public IReadOnlyCollection<string> ProtectedFolders
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return [.. _roots.Concat(_protected)];
             }
         }
     }
@@ -143,13 +156,26 @@ internal sealed class FaceCache : IDisposable
         return cache;
     }
 
-    /// <summary>True if the cache holds a finished result for exactly this file version (failed reads that may succeed later do not count).</summary>
-    public bool IsCurrent(ScanItem item)
+    /// <summary>
+    /// True if the cache holds a finished result for exactly this file version. Failed reads that may succeed later do not
+    /// count, final failures count unless <paramref name="retryFailed"/>, and with a <paramref name="modelKey"/> a result of
+    /// another face model is stale.
+    /// </summary>
+    public bool IsCurrent(ScanItem item, string? modelKey = null, bool retryFailed = false)
     {
         lock (_lock)
         {
-            return _files.TryGetValue(item.Path, out var r) && r.Size == item.Size && r.MtimeTicks == item.MtimeTicks &&
-                (r.Error is null || Failures.IsPermanent(r.Error));
+            if (!_files.TryGetValue(item.Path, out var r) || r.Size != item.Size || r.MtimeTicks != item.MtimeTicks)
+            {
+                return false;
+            }
+
+            if (r.Error is not null)
+            {
+                return !retryFailed && Failures.IsPermanent(r.Error);
+            }
+
+            return modelKey is null || string.Equals(ModelKeys.Key(r.Model), modelKey, StringComparison.Ordinal);
         }
     }
 
@@ -196,6 +222,18 @@ internal sealed class FaceCache : IDisposable
             if (_roots.Add(root))
             {
                 Buffer(new CacheLine { Kind = "root", Root = root });
+            }
+        }
+    }
+
+    /// <summary>Records a folder that results must stay away from (for example the people folder).</summary>
+    public void AddProtected(string folder)
+    {
+        lock (_lock)
+        {
+            if (_protected.Add(folder))
+            {
+                Buffer(new CacheLine { Kind = "protect", Root = folder });
             }
         }
     }
@@ -321,9 +359,16 @@ internal sealed class FaceCache : IDisposable
                     continue;
                 }
 
-                if (line is null || !Apply(line))
+                try
                 {
-                    BadLines++;
+                    if (line is null || !Apply(line))
+                    {
+                        BadLines++;
+                    }
+                }
+                catch (Exception ex) when (ex is NullReferenceException or ArgumentException or InvalidOperationException or FormatException)
+                {
+                    BadLines++; // a damaged line (for example a null field) is skipped, not fatal
                 }
             }
         }
@@ -368,12 +413,13 @@ internal sealed class FaceCache : IDisposable
                 };
                 return true;
             case "root":
+            case "protect":
                 if (string.IsNullOrEmpty(line.Root))
                 {
                     return false;
                 }
 
-                _roots.Add(line.Root);
+                (line.Kind == "root" ? _roots : _protected).Add(line.Root);
                 return true;
             case "run":
                 if (DateTime.TryParse(line.At, System.Globalization.CultureInfo.InvariantCulture,
