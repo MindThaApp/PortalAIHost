@@ -33,6 +33,9 @@ public sealed class VisionService
 
     public VisionService(VisionServiceOptions options) => _o = options ?? throw new ArgumentNullException(nameof(options));
 
+    /// <summary>Requests running or waiting now.</summary>
+    public int Admitted => Volatile.Read(ref _admitted);
+
     /// <summary>True when face analysis can run now (for the capabilities list).</summary>
     public bool FacesAvailable => _o.Faces is { Blocker: null } && _o.Uploads is not null;
 

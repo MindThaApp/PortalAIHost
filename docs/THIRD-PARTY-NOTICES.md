@@ -15,6 +15,20 @@ ONNX Runtime: MIT licence, Copyright Microsoft Corporation.
 Model runtime used by the upscale helper `portal-upscale.exe`, which ships in `engine\upscale\` (Microsoft.ML.OnnxRuntime.DirectML 1.23.0, with DirectML).
 Licence: MIT, Copyright Microsoft Corporation. https://github.com/microsoft/onnxruntime
 The upscale models are downloaded by the user to the host's model folders; none is bundled.
+The same runtime runs the face models in the vision helper `portal-vision.exe` (`engine\vision\`).
+
+## YuNet face detector (face_detection_yunet_2023mar)
+
+Face detection model from the OpenCV model zoo (https://github.com/opencv/opencv_zoo, models/face_detection_yunet),
+by Shiqi Yu and contributors. Licence: MIT. Used unchanged (`engine\vision-models\face_detection_yunet_2023mar.onnx`).
+
+## SFace face recognition (face_recognition_sface_2021dec)
+
+Face recognition model from the OpenCV model zoo (https://github.com/opencv/opencv_zoo, models/face_recognition_sface),
+by Yaoyao Zhong and Weihong Deng (paper: "SFace: Sigmoid-Constrained Hypersphere Loss for Robust Face Recognition").
+Licence of the weights: Apache License 2.0. Used unchanged (`engine\vision-models\face_recognition_sface_2021dec.onnx`).
+The model was trained on MS-Celeb-1M; until the terms of that data set are reviewed it is listed as `non_commercial`
+and is left out of Store packages (portable and personal builds only).
 
 ## Kokoro-82M (built-in voices)
 
