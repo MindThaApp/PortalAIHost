@@ -116,6 +116,15 @@ public sealed class HostShellOptions
     /// <summary>Picture and text embedding (POST /host/vision/embed). Null: the route answers engine_missing.</summary>
     public IVisionEmbedder? VisionEmbedder { get; init; }
 
+    /// <summary>
+    /// The music and stems engine (docs/design/music-stems.md). Null: music reports no_engine in a personal build and
+    /// no_model in a packaged one. A packaged Host ignores an add-on worker whatever is set here.
+    /// </summary>
+    public Portal.AiHost.Core.Music.IMusicWorker? MusicWorker { get; init; }
+
+    /// <summary>True when the Host runs from its MSIX package (the Store build). Null: detected from the process.</summary>
+    public bool? IsPackaged { get; init; }
+
     /// <summary>Overrides the folder searched for ONNX upscale models; null uses the model store's upscale subfolder.</summary>
     public string? UpscaleModelFolder { get; init; }
 
@@ -204,6 +213,7 @@ public sealed class HostShell : IAsyncDisposable
     public GenerationService Generation { get; private set; } = null!;
 
     private UploadService? _uploads;
+    private Portal.AiHost.Core.Music.MusicService? _music;
 
     /// <summary>True from the start of a quit (pipe, tray or session end).</summary>
     public bool IsQuitting => Volatile.Read(ref _quitting) != 0;
@@ -671,6 +681,13 @@ public sealed class HostShell : IAsyncDisposable
             if (Generation is { } generation)
             {
                 await generation.DisposeAsync().ConfigureAwait(false);
+            }
+        }).ConfigureAwait(false);
+        await GuardAsync(async () =>
+        {
+            if (_music is { } music)
+            {
+                await music.DisposeAsync().ConfigureAwait(false);
             }
         }).ConfigureAwait(false);
         await GuardAsync(() =>
@@ -1171,6 +1188,7 @@ public sealed class HostShell : IAsyncDisposable
         vision.MapRoutes(Runtime.Pipeline);
         Runtime.FacesAvailable = () => vision.FacesAvailable;
         Runtime.EmbedAvailable = () => vision.EmbedAvailable;
+        CreateMusic(root, uploads);
 
         var upscaleModelFolder = _o.UpscaleModelFolder
             ?? (_store is { } store ? Path.Combine(store.Location.Path, "upscale") : Path.Combine(root, "models", "upscale"));
@@ -1201,6 +1219,40 @@ public sealed class HostShell : IAsyncDisposable
         });
         service.MapRoutes(Runtime.Pipeline);
         return service;
+    }
+
+    /// <summary>
+    /// Music creation and stems (apps on this PC only): results in &lt;data&gt;\generated\{music,stems}, work folders in
+    /// &lt;data&gt;\work. Leftover work folders of the Host's own jobs are swept first. Without a worker the routes still map
+    /// and answer engine_missing (personal) or model_not_installed (packaged).
+    /// </summary>
+    private void CreateMusic(string root, UploadService? uploads)
+    {
+        var output = new Portal.AiHost.Core.Music.MusicOutputFolder(root);
+        try
+        {
+            if (output.SweepWork() is var swept and > 0)
+            {
+                System.Diagnostics.Trace.WriteLine($"Portal AI Host: music sweep: {swept} work folder(s) removed.");
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
+
+        var music = new Portal.AiHost.Core.Music.MusicService(new Portal.AiHost.Core.Music.MusicServiceOptions
+        {
+            Scheduler = _scheduler!,
+            Output = output,
+            Worker = _o.MusicWorker,
+            IsPackaged = _o.IsPackaged ?? HostPaths.IsPackaged,
+            Uploads = uploads,
+            Stopping = () => Runtime.IsStopping,
+            Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+        });
+        music.MapRoutes(Runtime.Pipeline);
+        Runtime.MusicInfo = music.Availability;
+        _music = music;
     }
 
     internal static double DefaultUpscaleRate(string tier, bool gpu) => (tier, gpu) switch

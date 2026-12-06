@@ -50,6 +50,9 @@ public sealed class MusicServiceOptions
     public Action<string>? Log { get; init; }
 
     public TimeProvider Time { get; init; } = TimeProvider.System;
+
+    /// <summary>Tests only: awaited after each result file is moved into place (index, job token).</summary>
+    internal Func<int, CancellationToken, Task>? AfterSaveStep { get; init; }
 }
 
 /// <summary>
@@ -389,7 +392,7 @@ public sealed partial class MusicService : IAsyncDisposable
     }
 
     /// <summary>The model a job runs: the named one, or the first of the kind that can do the operation.</summary>
-    private MusicModel PickModel(IMusicWorker worker, string kind, string? wanted, Func<MusicModel, bool> can, string cannot)
+    private MusicModel PickModel(IMusicWorker worker, string kind, string? wanted, Func<MusicModel, bool> can, string cannot, string cannotParam = "model")
     {
         var models = ModelsOf(worker, kind);
         if (wanted is { Length: > 0 })
@@ -406,7 +409,7 @@ public sealed partial class MusicService : IAsyncDisposable
                 throw new ApiException(ErrorCodes.ModelNotInstalled, "That model is not installed on this PC.", "model") { Details = MusicErrorDetails.Kind(kind) };
             }
 
-            return can(named) ? named : throw Unsupported("model", cannot);
+            return can(named) ? named : throw Unsupported(cannotParam, cannot);
         }
 
         return models.FirstOrDefault(can)
@@ -546,7 +549,7 @@ public sealed partial class MusicService : IAsyncDisposable
 
         var stems = r.Stems ?? [.. StemNames.Four];
         var worker = RequireWorker(MusicModelKinds.Stems);
-        var picked = PickModel(worker, MusicModelKinds.Stems, r.Model, m => stems.All(m.Can), "That model cannot make every stem asked for.");
+        var picked = PickModel(worker, MusicModelKinds.Stems, r.Model, m => stems.All(m.Can), "That model cannot make every stem asked for (piano and guitar need a 6-stem model).", "stems");
         var fmt = PickFormat(r.Format, stems: true);
         var src = ResolveSource(owner, source, MusicLimits.MaxStemsSourceS);
         var template = new MusicWorkRequest

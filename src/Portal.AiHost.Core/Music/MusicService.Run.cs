@@ -170,6 +170,10 @@ public sealed partial class MusicService
                 ct.ThrowIfCancellationRequested();
                 moved.Add(_o.Output.Publish(encoded[i], job.Prepared.Stems, job.Id, job.Prepared.Roles[i], job.Prepared.Format, job.CreatedAt));
                 Report(job, MusicStages.Saving, (double)(i + 1) / encoded.Count);
+                if (_o.AfterSaveStep is { } hook)
+                {
+                    await hook(i, ct).ConfigureAwait(false);
+                }
             }
 
             ct.ThrowIfCancellationRequested();
