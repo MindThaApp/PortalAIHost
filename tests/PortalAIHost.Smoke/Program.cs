@@ -226,7 +226,7 @@ internal sealed class Smoke(string serviceExe, string dataRoot, string versionPr
             // ---- 7 sockets (the vision helper has run by now)
             var pids = OwnPids();
             var listeners = Listeners(pids);
-            var wild = listeners.Where(l => l.Address is "0.0.0.0" or "[::]" or "::").ToList();
+            var wild = listeners.Where(l => !(System.Net.IPAddress.TryParse(l.Address.Trim('[', ']'), out var ip) && System.Net.IPAddress.IsLoopback(ip))).ToList();
             var procs = string.Join(", ", pids.Select(p => $"{p.Value}:{p.Key}"));
             Check("7 sockets", wild.Count == 0 && listeners.Count > 0,
                 $"processes [{procs}] listening [{string.Join(", ", listeners.Select(l => $"{l.Process}:{l.Address}:{l.Port}"))}]");
