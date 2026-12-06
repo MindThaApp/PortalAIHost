@@ -49,6 +49,8 @@ public static class ErrorCodes
 
     /// <summary>Windows Smart App Control or Application Control policy blocked the engine or helper from starting.</summary>
     public const string EngineBlockedByWindows = "engine_blocked_by_windows";
+    /// <summary>MP4 audio needs the Windows AAC encoder (Media Feature Pack on Windows N editions); the client shows its own localized text.</summary>
+    public const string AudioEncoderMissing = "audio_encoder_missing";
 
     /// <summary>No installed model of the needed kind, or the named model is not installed.</summary>
     public const string ModelNotInstalled = "model_not_installed";
@@ -122,6 +124,7 @@ public static class ErrorCatalog
         [ErrorCodes.InternalError] = new(500, ErrorTypes.Server, true),
         [ErrorCodes.EngineMissing] = new(503, ErrorTypes.Unavailable, false),
         [ErrorCodes.EngineBlockedByWindows] = new(503, ErrorTypes.Unavailable, false),
+        [ErrorCodes.AudioEncoderMissing] = new(503, ErrorTypes.Unavailable, false),
         [ErrorCodes.ModelNotInstalled] = new(404, ErrorTypes.NotFound, false),
         [ErrorCodes.TierUnavailable] = new(409, ErrorTypes.Conflict, false),
         [ErrorCodes.NotPaused] = new(409, ErrorTypes.Conflict, false),

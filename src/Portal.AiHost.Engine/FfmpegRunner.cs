@@ -216,19 +216,36 @@ public sealed class FfmpegRunner : IMediaTools
     public async Task RunToolAsync(IReadOnlyList<string> args, TimeSpan timeout, CancellationToken ct)
     {
         RequireAvailable();
-        var code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, null, null, timeout, _o.Priority, _o.KillWait, ct).ConfigureAwait(false);
+        var tail = new Queue<string>();
+        var code = await FfmpegProcess.RunAsync(_o.ExePath, args, null, null, line => KeepTail(tail, line), timeout, _o.Priority, _o.KillWait, ct)
+            .ConfigureAwait(false);
         if (code != 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
-            throw new EngineException(ErrorCodes.EngineError, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
+            throw FfmpegFailure.ToException(tail, $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
+        }
+    }
+
+    /// <summary>Keeps the last stderr lines of a run (a few dozen are enough to name the cause of a failure).</summary>
+    private static void KeepTail(Queue<string> tail, string line)
+    {
+        lock (tail)
+        {
+            tail.Enqueue(line);
+            while (tail.Count > 40)
+            {
+                tail.Dequeue();
+            }
         }
     }
 
     private async Task RunToFileAsync(IReadOnlyList<string> args, string outputPath, double totalSeconds, IProgress<double>? progress,
         TimeSpan timeout, CancellationToken ct)
     {
+        var tail = new Queue<string>();
         void OnLine(string line)
         {
+            KeepTail(tail, line);
             if (progress is not null && totalSeconds > 0 && FfmpegProgress.TryParseSeconds(line, out var seconds))
             {
                 progress.Report(FfmpegProgress.Fraction(seconds, totalSeconds));
@@ -241,7 +258,7 @@ public sealed class FfmpegRunner : IMediaTools
         if (code != 0 || !info.Exists || info.Length == 0)
         {
             _o.Log?.Invoke($"ffmpeg ended with exit code {code.ToString(CultureInfo.InvariantCulture)}.");
-            throw new EngineException(ErrorCodes.EngineError, code == 0
+            throw FfmpegFailure.ToException(tail, code == 0
                 ? "ffmpeg wrote no output."
                 : $"ffmpeg failed (exit code {code.ToString(CultureInfo.InvariantCulture)}).");
         }
