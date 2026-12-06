@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Các ứng dụng trên PC này giờ đây có thể tạo giọng nói mới từ bản ghi âm ngắn của ai đó, bao gồm cả giọng của bạn, nhưng chỉ khi người đó đã đồng ý. Khả dụng trên PC dùng chip Intel và AMD, chưa hỗ trợ trên PC Arm.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Âm thanh trong video MP4</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>Âm thanh trong video MP4 giờ đây được tạo bằng bộ mã hóa âm thanh đi kèm với Windows. Nếu PC chưa có, bạn sẽ được yêu cầu thêm Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Tìm ảnh theo nội dung</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Các ứng dụng trên PC này giờ có thể tìm trong thư viện ảnh theo những gì có trong hình, bằng từ ngữ ở nhiều ngôn ngữ. Mọi thứ vẫn ở trên PC này. Có trên PC Intel và AMD, không có trên PC Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Rõ hơn về nơi trò chuyện của bạn chạy</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Các ứng dụng giờ có thể biết PC này hay một PC đã ghép nối đang trả lời cuộc trò chuyện.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Hiển thị cho tôi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Hiển thị cho tôi: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Đã hiểu</value></data>

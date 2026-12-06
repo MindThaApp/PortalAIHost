@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Приложения на этом ПК теперь могут создавать новый голос на основе короткой аудиозаписи речи (включая ваш собственный), но только с согласия этого человека. Доступно на ПК с процессорами Intel и AMD, пока недоступно на ПК с Arm.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Звук в видео MP4</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>Звук в видео MP4 теперь создается с помощью аудиокодировщика, входящего в состав Windows. Если на ПК он отсутствует, вам будет предложено установить Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Поиск фото по содержимому</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Приложения на этом ПК теперь могут искать по библиотеке фото по тому, что изображено на снимках, с помощью слов на многих языках. Всё остаётся на этом ПК. Доступно на ПК с Intel и AMD, не на ПК с Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Яснее, где работают ваши чаты</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Приложения теперь могут узнать, отвечает на чат этот ПК или связанный ПК.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Показать: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Понятно</value></data>

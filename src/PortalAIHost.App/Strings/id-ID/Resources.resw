@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Aplikasi di PC ini kini dapat membuat suara baru dari rekaman pendek seseorang yang berbicara, termasuk suara Anda sendiri, tetapi hanya jika orang tersebut telah menyetujuinya. Tersedia di PC Intel dan AMD, belum tersedia di PC Arm.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Suara dalam video MP4</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>Suara dalam video MP4 kini dibuat dengan enkoder audio bawaan Windows. Jika PC tidak memilikinya, Anda akan diminta untuk menambahkan Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Temukan foto dari isinya</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Aplikasi di PC ini kini dapat mencari di pustaka foto berdasarkan apa yang ditampilkan gambar, dengan kata dalam banyak bahasa. Semuanya tetap di PC ini. Tersedia di PC Intel dan AMD, tidak di PC Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Lebih jelas di mana obrolan Anda berjalan</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikasi kini dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Tunjukkan: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Mengerti</value></data>

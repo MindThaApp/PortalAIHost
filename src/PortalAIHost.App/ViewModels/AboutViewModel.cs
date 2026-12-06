@@ -52,8 +52,8 @@ public sealed class WhatsNewViewModel
         Cards = new[]
         {
             Card(s, "Vm_Wn1", ""),
-            Card(s, "Vm_Wn15", ""),
-            Card(s, "Vm_Wn16", ""),
+            Card(s, "Vm_Wn17", ""),
+            Card(s, "Vm_Wn18", ""),
         };
     }
 

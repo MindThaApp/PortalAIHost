@@ -390,6 +390,10 @@
   <data name="Vm_Wn15Body" xml:space="preserve"><value>このPC上のアプリで、短い会話の録音（あなたの声を含む）から新しい音声を作成できるようになりました。ただし、本人の同意がある場合に限られます。IntelおよびAMD搭載PCで利用可能で、Arm搭載PCではまだ利用できません。</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4動画の音声</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4動画の音声は、Windowsに付属するオーディオエンコーダーで作成されるようになりました。PCに含まれていない場合は、Windows Media Feature Packの追加が求められます。</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>写真の内容から探せます</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>この PC 上のアプリが、写真ライブラリを、写っているものから探せるようになりました。さまざまな言語の言葉で検索でき、すべてこの PC の中で行われます。Intel および AMD の PC で利用でき、Arm PC では利用できません。</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>チャットの実行場所がより分かりやすく</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>アプリが、チャットに答えているのがこの PC かペアリングした PC かを判別できるようになりました。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>

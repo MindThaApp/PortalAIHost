@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>此电脑上的应用现在可以通过某人说话的短录音（包括您自己的声音）创建新声音，但仅在获得该人同意的情况下方可操作。适用于 Intel 和 AMD 电脑，暂不支持 Arm 电脑。</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 视频中的声音</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 视频中的声音现在使用 Windows 自带的音频编码器生成。如果电脑没有该编码器，系统将提示您添加 Windows Media Feature Pack。</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>按内容查找照片</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>此电脑上的应用现在可以按照片里的内容搜索照片库，并支持多种语言的文字。一切都只在此电脑上进行。适用于 Intel 和 AMD 电脑，不适用于 Arm 电脑。</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>更清楚聊天在哪里运行</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>应用现在可以知道是此电脑还是已配对的电脑在回答聊天。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>带我看看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>带我看看：{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>

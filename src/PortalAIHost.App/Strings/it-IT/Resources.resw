@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Le app su questo PC possono ora creare una nuova voce da una breve registrazione vocale, compresa la tua, ma solo con il consenso della persona interessata. Disponibile su PC Intel e AMD, non ancora su PC Arm.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Audio nei video MP4</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>L'audio nei video MP4 viene ora creato con il codificatore audio fornito con Windows. Se un PC ne è privo, ti verrà chiesto di aggiungere il Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Trova le foto da ciò che contengono</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Le app su questo PC possono ora cercare in una libreria di foto in base a ciò che mostrano le immagini, usando parole in molte lingue. Tutto resta su questo PC. Disponibile su PC Intel e AMD, non su PC Arm.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Più chiaro dove vengono eseguite le chat</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Le app possono ora sapere se a rispondere a una chat è questo PC o un PC associato.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrami</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrami: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Ho capito</value></data>

@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>이제 이 PC의 앱이 음성 녹음(본인 포함)을 기반으로 새 음성을 생성할 수 있습니다. 단, 해당 사용자의 동의가 있는 경우에만 가능합니다. Intel 및 AMD PC에서 사용할 수 있으며, Arm PC에서는 아직 지원되지 않습니다.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 비디오의 오디오</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 비디오의 오디오는 이제 Windows에 기본 포함된 오디오 인코더로 생성됩니다. PC에 해당 인코더가 없는 경우 Windows Media Feature Pack을 추가하라는 메시지가 표시됩니다.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>사진 속 내용으로 사진 찾기</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>이 PC의 앱이 이제 사진 속에 보이는 내용으로 사진 라이브러리를 검색할 수 있습니다. 여러 언어의 단어로 검색할 수 있으며, 모든 처리는 이 PC에서만 이루어집니다. Intel 및 AMD PC에서 사용할 수 있고 Arm PC에서는 사용할 수 없습니다.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>채팅이 어디에서 실행되는지 더 분명하게</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>이제 앱이 채팅에 응답하는 것이 이 PC인지 페어링된 PC인지 알 수 있습니다.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>보여 주기</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>보여 주기: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>확인</value></data>

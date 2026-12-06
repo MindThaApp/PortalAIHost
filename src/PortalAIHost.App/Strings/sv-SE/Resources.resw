@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Appar på den här datorn kan nu skapa en ny röst från en kort inspelning av någon som talar, inklusive din egen, men endast om personen har godkänt det. Tillgängligt på Intel- och AMD-datorer, ännu inte på Arm-datorer.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Ljud i MP4-videor</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>Ljud i MP4-videor skapas nu med den ljudkodare som följer med Windows. Om en dator saknar den ombeds du att lägga till Windows Media Feature Pack.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Hitta foton efter vad de visar</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Appar på den här datorn kan nu söka i ett fotobibliotek efter vad bilderna visar, med ord på många språk. Allt stannar på den här datorn. Finns på Intel- och AMD-datorer, inte på Arm-datorer.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Tydligare var dina chattar körs</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Appar kan nu se om den här datorn eller en ihopparad dator svarar i en chatt.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Visa mig</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Visa mig: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Jag förstår</value></data>

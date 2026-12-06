@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>इस पीसी पर ऐप्स अब किसी व्यक्ति के बोलने की छोटी रिकॉर्डिंग (आपकी भी) से एक नई आवाज़ बना सकते हैं, लेकिन केवल तभी जब उस व्यक्ति ने सहमति दी हो। Intel और AMD पीसी पर उपलब्ध, Arm पीसी पर अभी उपलब्ध नहीं।</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 वीडियो में ध्वनि</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 वीडियो में ध्वनि अब Windows के साथ आने वाले ऑडियो एनकोडर से बनाई जाती है। यदि किसी पीसी में यह नहीं है, तो आपसे Windows Media Feature Pack जोड़ने के लिए कहा जाएगा।</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>फ़ोटो में क्या है, उससे फ़ोटो खोजें</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>इस PC के ऐप अब फ़ोटो लाइब्रेरी में खोज सकते हैं कि तस्वीरों में क्या दिखता है, कई भाषाओं के शब्दों से। सब कुछ इसी PC पर रहता है। Intel और AMD PC पर उपलब्ध, Arm PC पर नहीं।</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>साफ़ पता चले कि आपकी चैट कहाँ चलती है</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>ऐप अब जान सकते हैं कि चैट का जवाब यह PC दे रहा है या जोड़ा गया PC।</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>मुझे दिखाएँ</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>मुझे दिखाएँ: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>समझ गया</value></data>

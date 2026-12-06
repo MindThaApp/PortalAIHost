@@ -404,6 +404,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir kişinin (kendi sesiniz dâhil) kısa bir konuşma kaydından yeni bir ses oluşturabilir; ancak yalnızca o kişinin onayı olduğunda. Intel ve AMD bilgisayarlarda kullanılabilir, henüz Arm bilgisayarlarda desteklenmiyor.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>MP4 videolarındaki ses</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>MP4 videolarındaki ses artık Windows ile gelen ses kodlayıcısı kullanılarak oluşturulur. Bilgisayarda bu özellik yoksa Windows Media Feature Pack eklemeniz istenir.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Fotoğrafları içeriğine göre bulun</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir. Her şey bu bilgisayarda kalır. Intel ve AMD bilgisayarlarda kullanılabilir, Arm bilgisayarlarda kullanılamaz.</value></data>
+  <data name="Vm_Wn18Title" xml:space="preserve"><value>Sohbetlerinizin nerede çalıştığı daha net</value></data>
+  <data name="Vm_Wn18Body" xml:space="preserve"><value>Uygulamalar artık bir sohbeti bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>
