@@ -333,7 +333,8 @@ public class RoundTripTests
         RoundTrip("""{ "request_id": "ar_1" }""", Ctx.ApprovalDecision);
         RoundTrip("""
             { "clients": [ { "token_id": "tk_1", "app_id": "a", "app_name": "A", "device_id": "local",
-              "created_at": "2026-11-20T21:14:11+00:00", "revoked": false, "paused": false, "priority": "normal" } ] }
+              "created_at": "2026-11-20T21:14:11+00:00", "revoked": false, "paused": false, "priority": "normal",
+              "use_external_models": false } ] }
             """, Ctx.ClientList);
         RoundTrip("""{ "token_id": "tk_1" }""", Ctx.ClientRevoke);
         RoundTrip("""{ "app_id": "a.b", "paused": true, "priority": "low" }""", Ctx.AppControlCommand);
