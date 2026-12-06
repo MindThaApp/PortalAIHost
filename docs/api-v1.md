@@ -1455,6 +1455,10 @@ Everything a chat screen needs is in v1:
   - Responses carry `message.tool_calls`, and streams carry `delta.tool_calls` fragments, as OpenAI does.
   - Your app runs the tool and sends the result back as a `{"role":"tool","tool_call_id":...}` message.
   - Quality depends on the model, and the host does not run tools itself.
+  - The host never executes tools, for its own models or for models from other apps: it only relays `tools`, `tool_calls` and
+    `role: "tool"` messages. A request may carry at most 64 tools of at most 32 KB each (`400 invalid_request`), and a
+    reply from another app with more than 64 tool calls, or more than 64 KB of arguments in one call, is refused as an
+    `engine_error`.
 - **Structured output:** use `response_format` with `json_schema`.
 
 ## 8. Client checklist

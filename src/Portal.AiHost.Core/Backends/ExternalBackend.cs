@@ -27,6 +27,9 @@ public sealed class ExternalBackendOptions
     public int MaxReplyBytes { get; init; } = 16 * 1024 * 1024;
     public int MaxEmbeddingBytes { get; init; } = 64 * 1024 * 1024;
     public int MaxEventBytes { get; init; } = 1024 * 1024;
+    /// <summary>Most tool calls one reply may carry, and the most argument text one call may carry (a cap, never a rewrite).</summary>
+    public int MaxToolCalls { get; init; } = 64;
+    public int MaxToolArgumentBytes { get; init; } = 64 * 1024;
     public long MaxStreamBytes { get; init; } = 64L * 1024 * 1024;
 
     public TimeSpan ProgressInterval { get; init; } = TimeSpan.FromSeconds(ApiLimits.ProgressCommentIntervalSeconds);
@@ -198,6 +201,11 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
             throw AppFailed();
         }
 
+        foreach (var choice in answer.Choices)
+        {
+            CheckToolCalls(choice.Message.ToolCalls);
+        }
+
         answer.Id = responseId;
         answer.Object = "chat.completion";
         answer.Model = modelId;
@@ -265,6 +273,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
                 await using var stream = await response.Content.ReadAsStreamAsync(deadline.Token).ConfigureAwait(false);
                 var reader = new SseEventReader(stream, options.MaxEventBytes, options.MaxStreamBytes);
                 long pieces = 0;
+                var toolGuard = new ToolStreamGuard(options);
                 while (await reader.ReadEventAsync(deadline.Token).ConfigureAwait(false) is { } data)
                 {
                     if (data.Trim() == "[DONE]")
@@ -275,6 +284,11 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
                     if (ParseChunk(data, model.Id, responseId) is not { } chunk)
                     {
                         continue;
+                    }
+
+                    foreach (var choice in chunk.Choices)
+                    {
+                        toolGuard.Check(choice.Delta.ToolCalls);
                     }
 
                     await context.WriteSseDataAsync(chunk, AiHostJsonContext.Default.ChatCompletionChunk).ConfigureAwait(false);
@@ -293,6 +307,64 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
             catch (OperationCanceledException) when (deadline.IsDeadline)
             {
                 throw DeadlinePassed();
+            }
+        }
+    }
+
+    /// <summary>A reply may not carry more tool calls, or longer arguments, than the caps. Refused as a whole, never trimmed.</summary>
+    private void CheckToolCalls(List<ToolCall>? calls)
+    {
+        if (calls is null)
+        {
+            return;
+        }
+
+        if (calls.Count > options.MaxToolCalls)
+        {
+            throw AppFailed();
+        }
+
+        foreach (var call in calls)
+        {
+            if (call is null || (call.Function?.Arguments?.Length ?? 0) > options.MaxToolArgumentBytes)
+            {
+                throw AppFailed();
+            }
+        }
+    }
+
+    /// <summary>Counts the tool calls and argument text of a stream, per call index, against the same caps.</summary>
+    private sealed class ToolStreamGuard(ExternalBackendOptions options)
+    {
+        private readonly Dictionary<int, int> _argumentLength = new();
+
+        public void Check(List<ToolCall>? fragments)
+        {
+            if (fragments is null)
+            {
+                return;
+            }
+
+            foreach (var fragment in fragments)
+            {
+                if (fragment is null)
+                {
+                    throw AppFailed();
+                }
+
+                var index = fragment.Index ?? 0;
+                _argumentLength.TryGetValue(index, out var length);
+                length += fragment.Function?.Arguments?.Length ?? 0;
+                if (length > options.MaxToolArgumentBytes)
+                {
+                    throw AppFailed();
+                }
+
+                _argumentLength[index] = length;
+                if (_argumentLength.Count > options.MaxToolCalls)
+                {
+                    throw AppFailed();
+                }
             }
         }
     }

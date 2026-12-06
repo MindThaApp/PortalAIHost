@@ -334,4 +334,159 @@ public sealed class ExternalBackendApiTests
         Assert.All(rig.Upstream.Requests, q => Assert.Equal("Bearer " + key, q.Headers["Authorization"]));
         Assert.DoesNotContain(key, File.ReadAllText(rig.StoreFile), StringComparison.Ordinal);
     }
+
+    // ---- tool calls ----------------------------------------------------------------------------------------------
+
+    private const string OneTool =
+        """, "tools": [ { "type": "function", "function": { "name": "get_weather", "parameters": { "type": "object" } } } ]""";
+
+    private static async Task<Rig> ToolRigAsync(Action<FakeOpenAiServer>? upstream = null)
+    {
+        var rig = await Rig.StartAsync(upstream);
+        rig.Hub.SetModelFlags(new BackendModelFlagsCommand { Id = rig.BackendId, Model = "llama3.2:3b", Tools = true });
+        return rig;
+    }
+
+    private static string ToolCallsJson(int count, string arguments = """{\"city\":\"Paris\"}""") =>
+        "[" + string.Join(",", Enumerable.Range(0, count).Select(i =>
+            $$"""{ "id": "call_{{i}}", "type": "function", "function": { "name": "get_weather", "arguments": "{{arguments}}" } }""")) + "]";
+
+    private static string ToolReply(string toolCalls) =>
+        $$"""{ "id": "x", "object": "chat.completion", "created": 1, "model": "m", "choices": [ { "index": 0, "message": { "role": "assistant", "content": null, "tool_calls": {{toolCalls}} }, "finish_reason": "tool_calls" } ], "usage": { "prompt_tokens": 4, "completion_tokens": 6, "total_tokens": 10 } }""";
+
+    [Fact]
+    public async Task ToolCallsInAnAnswerReachTheAppUnchanged()
+    {
+        await using var rig = await ToolRigAsync(s => s.ChatJson = ToolReply(ToolCallsJson(2)));
+        var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, status);
+        var choice = Root(body).GetProperty("choices")[0];
+        Assert.Equal("tool_calls", choice.GetProperty("finish_reason").GetString());
+        var calls = choice.GetProperty("message").GetProperty("tool_calls");
+        Assert.Equal(2, calls.GetArrayLength());
+        Assert.Equal("call_1", calls[1].GetProperty("id").GetString());
+        Assert.Equal("get_weather", calls[1].GetProperty("function").GetProperty("name").GetString());
+        Assert.Equal("""{"city":"Paris"}""", calls[1].GetProperty("function").GetProperty("arguments").GetString());
+        Assert.True(Root(rig.Upstream.RequestsTo(Routes.ChatCompletions).Single().Body).TryGetProperty("tools", out _));
+    }
+
+    [Fact]
+    public async Task StreamedToolCallFragmentsArriveInOrderWithUsageAndDone()
+    {
+        string Chunk(string delta, string finish = "null") =>
+            $$"""{ "id": "x", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [ { "index": 0, "delta": {{delta}}, "finish_reason": {{finish}} } ] }""";
+        await using var rig = await ToolRigAsync(s => s.ChatEvents =
+        [
+            Chunk("""{ "role": "assistant" }"""),
+            Chunk("""{ "tool_calls": [ { "index": 0, "id": "call_a", "type": "function", "function": { "name": "get_weather", "arguments": "" } } ] }"""),
+            Chunk("""{ "tool_calls": [ { "index": 0, "function": { "arguments": "{\"ci" } } ] }"""),
+            Chunk("""{ "tool_calls": [ { "index": 0, "function": { "arguments": "ty\":\"Paris\"}" } } ] }"""),
+            Chunk("""{ "tool_calls": [ { "index": 1, "id": "call_b", "type": "function", "function": { "name": "get_time", "arguments": "{}" } } ] }"""),
+            Chunk("{}", "\"tool_calls\""),
+            """{ "id": "x", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [], "usage": { "prompt_tokens": 4, "completion_tokens": 6, "total_tokens": 10 } }""",
+        ]);
+        var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool + """, "stream": true, "stream_options": { "include_usage": true }""");
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, status);
+        var chunks = body.Split('\n').Where(l => l.StartsWith("data: {", StringComparison.Ordinal)).Select(l => Root(l["data: ".Length..])).ToList();
+        var fragments = chunks.Where(c => c.GetProperty("choices").GetArrayLength() > 0)
+            .SelectMany(c => c.GetProperty("choices").EnumerateArray())
+            .Where(c => c.GetProperty("delta").TryGetProperty("tool_calls", out _))
+            .SelectMany(c => c.GetProperty("delta").GetProperty("tool_calls").EnumerateArray()).ToList();
+        Assert.Equal(4, fragments.Count);
+        Assert.Equal("call_a", fragments[0].GetProperty("id").GetString());
+        Assert.Equal("""{"city":"Paris"}""", string.Concat(fragments.Where(f => f.GetProperty("index").GetInt32() == 0)
+            .Select(f => f.GetProperty("function").GetProperty("arguments").GetString())));
+        Assert.Equal("call_b", fragments[3].GetProperty("id").GetString());
+        Assert.Equal(1, fragments[3].GetProperty("index").GetInt32());
+        Assert.Contains(chunks, c => c.GetProperty("choices").GetArrayLength() > 0 &&
+            c.GetProperty("choices")[0].GetProperty("finish_reason").ValueKind == JsonValueKind.String &&
+            c.GetProperty("choices")[0].GetProperty("finish_reason").GetString() == "tool_calls");
+        Assert.Contains(chunks, c => c.TryGetProperty("usage", out var u) && u.ValueKind == JsonValueKind.Object && u.GetProperty("total_tokens").GetInt32() == 10);
+        Assert.EndsWith("data: [DONE]", body.TrimEnd(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AToolResultFollowUpIsForwardedIntact()
+    {
+        await using var rig = await ToolRigAsync();
+        var messages = """
+            [ { "role": "user", "content": "Weather in Paris?" },
+              { "role": "assistant", "content": null, "tool_calls": [ { "id": "call_7", "type": "function", "function": { "name": "get_weather", "arguments": "{\"city\":\"Paris\"}" } } ] },
+              { "role": "tool", "tool_call_id": "call_7", "content": "18 C, clear" } ]
+            """;
+        var (status, _, r) = await rig.SendAsync(HttpMethod.Post, Routes.ChatCompletions,
+            $$"""{ "model": "{{rig.Model("llama3.2:3b")}}", "messages": {{messages}} {{OneTool}} }""");
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.OK, status);
+        var sent = Root(rig.Upstream.RequestsTo(Routes.ChatCompletions).Single().Body).GetProperty("messages");
+        Assert.Equal(3, sent.GetArrayLength());
+        var call = sent[1].GetProperty("tool_calls")[0];
+        Assert.Equal("call_7", call.GetProperty("id").GetString());
+        Assert.Equal("""{"city":"Paris"}""", call.GetProperty("function").GetProperty("arguments").GetString());
+        Assert.Equal("tool", sent[2].GetProperty("role").GetString());
+        Assert.Equal("call_7", sent[2].GetProperty("tool_call_id").GetString());
+        Assert.Equal("18 C, clear", sent[2].GetProperty("content").GetString());
+    }
+
+    [Fact]
+    public async Task TooManyOrTooLargeToolDefinitionsAreRefused()
+    {
+        await using var rig = await ToolRigAsync();
+        var many = string.Join(",", Enumerable.Range(0, 65).Select(i =>
+            $$"""{ "type": "function", "function": { "name": "f{{i}}" } }"""));
+        var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), $", \"tools\": [ {many} ]");
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal(ErrorCodes.InvalidRequest, Code(body));
+        Assert.Equal("tools", Root(body).GetProperty("error").GetProperty("param").GetString());
+
+        var big = new string('x', 33 * 1024);
+        var (status2, body2, r2) = await rig.ChatAsync(rig.Model("llama3.2:3b"),
+            $$""", "tools": [ { "type": "function", "function": { "name": "f", "description": "{{big}}" } } ]""");
+        r2.Dispose();
+        Assert.Equal(HttpStatusCode.BadRequest, status2);
+        Assert.Equal(ErrorCodes.InvalidRequest, Code(body2));
+        Assert.Contains("KB", Root(body2).GetProperty("error").GetProperty("message").GetString(), StringComparison.Ordinal);
+        Assert.Empty(rig.Upstream.RequestsTo(Routes.ChatCompletions));
+    }
+
+    [Fact]
+    public async Task ExcessiveOrMalformedToolCallsInAnAnswerFailAsAnAppError()
+    {
+        foreach (var reply in new[]
+        {
+            ToolReply(ToolCallsJson(65)),
+            ToolReply(ToolCallsJson(1, new string('a', 64 * 1024 + 1))),
+            ToolReply("\"not a list\""),
+            ToolReply("[ 5 ]"),
+        })
+        {
+            await using var rig = await ToolRigAsync(s => s.ChatJson = reply);
+            var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+            r.Dispose();
+            Assert.Equal(HttpStatusCode.InternalServerError, status);
+            Assert.Equal(ErrorCodes.EngineError, Code(body));
+        }
+
+        // The same rule in a stream: too much argument text for one call ends the stream with an error.
+        var big = new string('a', 40 * 1024);
+        string Frag(string text) =>
+            $$"""{ "id": "x", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [ { "index": 0, "delta": { "tool_calls": [ { "index": 0, "function": { "arguments": "{{text}}" } } ] }, "finish_reason": null } ] }""";
+        await using var streamRig = await ToolRigAsync(s => s.ChatEvents = [Frag(big), Frag(big)]);
+        var (_, streamBody, sr) = await streamRig.ChatAsync(streamRig.Model("llama3.2:3b"), OneTool + """, "stream": true""");
+        sr.Dispose();
+        Assert.Contains("\"error\"", streamBody, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ModelsWithoutReportedToolSupportStillRefuseTools()
+    {
+        await using var rig = await Rig.StartAsync();
+        var (status, body, r) = await rig.ChatAsync(rig.Model("llama3.2:3b"), OneTool);
+        r.Dispose();
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal(ErrorCodes.FeatureNotSupported, Code(body));
+    }
 }

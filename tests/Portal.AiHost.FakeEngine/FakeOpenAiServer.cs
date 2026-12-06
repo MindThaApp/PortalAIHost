@@ -96,6 +96,12 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
     /// <summary>Embedding vector length.</summary>
     public int Dimensions { get; set; } = 3;
 
+    /// <summary>When set, a non-streaming chat answers this JSON text (200) instead of the canned answer.</summary>
+    public string? ChatJson { get; set; }
+
+    /// <summary>When set, a streaming chat sends these data payloads as events, then [DONE].</summary>
+    public List<string>? ChatEvents { get; set; }
+
     public IEnumerable<FakeHttpRequest> RequestsTo(string path) => Requests.Where(r => r.Path == path);
 
     public async ValueTask DisposeAsync()
@@ -351,6 +357,25 @@ public sealed class FakeOpenAiServer : IAsyncDisposable
 
         var body = JsonNode.Parse(request.Body)!.AsObject();
         var model = body["model"]?.GetValue<string>() ?? "";
+        if (body["stream"]?.GetValue<bool>() == true && ChatEvents is { } scripted)
+        {
+            var text = new StringBuilder();
+            foreach (var e in scripted)
+            {
+                text.Append("data: ").Append(e).Append("\n\n");
+            }
+
+            text.Append("data: [DONE]\n\n");
+            await WriteRawAsync(stream, 200, "text/event-stream", text.ToString());
+            return;
+        }
+
+        if (body["stream"]?.GetValue<bool>() != true && ChatJson is { } scriptedJson)
+        {
+            await WriteAsync(stream, 200, "application/json", scriptedJson);
+            return;
+        }
+
         if (body["stream"]?.GetValue<bool>() == true)
         {
             var events = new StringBuilder();

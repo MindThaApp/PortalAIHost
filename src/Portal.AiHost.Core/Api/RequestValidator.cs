@@ -9,6 +9,8 @@ namespace Portal.AiHost.Core.Api;
 public static class RequestValidator
 {
     public const int MaxStopSequences = 4;
+    public const int MaxTools = 64;
+    public const int MaxToolDefinitionBytes = 32 * 1024;
     public const int MaxRouteValueLength = 64;
 
     private static readonly string[] ReasoningEfforts = ["none", "low", "medium", "high"];
@@ -217,9 +219,36 @@ public static class RequestValidator
             }
         }
 
+        ValidateTools(request.Tools);
+
         if (request.ReasoningEffort is { } effort && Array.IndexOf(ReasoningEfforts, effort) < 0)
         {
             throw Invalid("reasoning_effort must be none, low, medium or high.", "reasoning_effort");
+        }
+    }
+
+    /// <summary>Caps the number of tools and the size of each definition; the definitions themselves are never changed.</summary>
+    private static void ValidateTools(List<ToolDefinition>? tools)
+    {
+        if (tools is null)
+        {
+            return;
+        }
+
+        if (tools.Count > MaxTools)
+        {
+            throw Invalid($"tools allows at most {MaxTools} definitions.", "tools");
+        }
+
+        for (var i = 0; i < tools.Count; i++)
+        {
+            var function = tools[i]?.Function ?? throw Invalid("A tool definition is null.", $"tools[{i}]");
+            var size = (long)(function.Name?.Length ?? 0) + (function.Description?.Length ?? 0) +
+                (function.Parameters is { } p ? p.GetRawText().Length : 0);
+            if (size > MaxToolDefinitionBytes)
+            {
+                throw Invalid($"A tool definition may be at most {MaxToolDefinitionBytes / 1024} KB.", $"tools[{i}]");
+            }
         }
     }
 
