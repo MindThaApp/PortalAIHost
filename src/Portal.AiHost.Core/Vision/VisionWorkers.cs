@@ -97,13 +97,12 @@ public static class VisionText
             }
 
             var v = rune.Value;
-            if (v == '\n')
+            if (v == '\n' || v == '\t' || (rune.IsBmp && char.IsWhiteSpace((char)v) && !Rune.IsControl(rune)))
             {
-                sb.Append(keepLineFeeds ? '\n' : ' ');
-            }
-            else if (v == '\t')
-            {
-                sb.Append(' ');
+                if (sb.Length > 0) // No leading blanks: the length cap counts what is kept.
+                {
+                    sb.Append(v == '\n' && keepLineFeeds ? '\n' : ' ');
+                }
             }
             else if (v == '\r' || Rune.IsControl(rune) || IsInvisibleFormat(v))
             {

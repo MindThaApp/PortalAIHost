@@ -252,7 +252,6 @@ public sealed class VisionService
     public async Task<CaptionResponse> CaptionAsync((string AppId, string DeviceId) owner, CaptionRequest request, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var path = ResolvePicture(owner, request.UploadId, "Captioning");
         var style = request.Style ?? CaptionStyles.Short;
         if (style is not (CaptionStyles.Short or CaptionStyles.Detailed))
         {
@@ -265,6 +264,7 @@ public sealed class VisionService
         }
 
         CheckModelId(request.Model);
+        var path = ResolvePicture(owner, request.UploadId, "Captioning");
         var worker = Captioner;
         var work = new CaptionWork(path, style, request.Language, request.Model);
         var answer = await RunQueuedAsync("Captioning", ct, () => worker.CaptionAsync(work, ct)).ConfigureAwait(false);
@@ -281,7 +281,6 @@ public sealed class VisionService
     public async Task<OcrResponse> RecogniseAsync((string AppId, string DeviceId) owner, OcrRequest request, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var path = ResolvePicture(owner, request.UploadId, "Reading text");
         var languages = new List<string>();
         if (request.Languages is { } given)
         {
@@ -302,6 +301,7 @@ public sealed class VisionService
         }
 
         CheckModelId(request.Model);
+        var path = ResolvePicture(owner, request.UploadId, "Reading text");
         var worker = Ocr;
         var work = new OcrWork(path, languages, request.Model);
         var answer = await RunQueuedAsync("Reading text", ct, () => worker.RecogniseAsync(work, ct)).ConfigureAwait(false);
