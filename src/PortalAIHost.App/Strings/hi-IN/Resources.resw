@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>इस PC के ऐप अब फ़ोटो लाइब्रेरी में खोज सकते हैं कि तस्वीरों में क्या दिखता है, कई भाषाओं के शब्दों से। सब कुछ इसी PC पर रहता है। Intel और AMD PC पर उपलब्ध, Arm PC पर नहीं।</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>साफ़ पता चले कि आपकी चैट कहाँ चलती है</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>ऐप अब जान सकते हैं कि चैट का जवाब यह PC दे रहा है या जोड़ा गया PC।</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>टूल एक्सेस</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>इस पीसी के दूसरे टूल को Portal AI Host इस्तेमाल करने की अनुमति एक टोकन से दी जा सकती है, जिसे आप सेटिंग &gt; टूल एक्सेस में बनाते और मंज़ूर करते हैं। यह डिफ़ॉल्ट रूप से बंद है, हर टोकन की सीमाएँ हैं, और आप उसे तुरंत रद्द कर सकते हैं।</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>सेटिंग ढूँढना आसान</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>सेटिंग अब एक लंबे पेज की जगह विषयों की छोटी सूची है: इस पीसी का AI, गति और मेमोरी, मॉडल और स्टोरेज, अन्य डिवाइस, रूप और अनुभव, गोपनीयता, टूल एक्सेस। दो स्विच के स्क्रीन रीडर विवरण भी ठीक किए गए हैं।</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>अनुरोध को इसी पीसी पर रखें</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>ऐप अब कह सकते हैं कि कोई अनुरोध आपके दूसरे पीसी को कभी न भेजा जाए।</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>मुझे दिखाएँ</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>मुझे दिखाएँ: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>समझ गया</value></data>

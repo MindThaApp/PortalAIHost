@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Aplikasi di PC ini kini dapat mencari di pustaka foto berdasarkan apa yang ditampilkan gambar, dengan kata dalam banyak bahasa. Semuanya tetap di PC ini. Tersedia di PC Intel dan AMD, tidak di PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Lebih jelas di mana obrolan Anda berjalan</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikasi kini dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Akses alat</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Alat lain di PC ini dapat diizinkan memakai Portal AI Host lewat token yang Anda buat dan setujui di Pengaturan &gt; Akses alat. Fitur ini mati secara default, setiap token punya batas, dan Anda bisa mencabutnya seketika.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Pengaturan lebih mudah ditemukan</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang: AI di PC ini, Kecepatan dan memori, Model dan penyimpanan, Perangkat lain, Tampilan dan nuansa, Privasi, Akses alat. Deskripsi pembaca layar untuk dua sakelar juga sudah diperbaiki.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Biarkan permintaan tetap di PC ini</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikasi kini dapat meminta agar suatu permintaan tidak pernah dikirim ke PC Anda yang lain.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Tunjukkan</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Tunjukkan: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Mengerti</value></data>

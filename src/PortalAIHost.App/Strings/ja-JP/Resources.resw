@@ -394,6 +394,12 @@
   <data name="Vm_Wn17Body" xml:space="preserve"><value>この PC 上のアプリが、写真ライブラリを、写っているものから探せるようになりました。さまざまな言語の言葉で検索でき、すべてこの PC の中で行われます。Intel および AMD の PC で利用でき、Arm PC では利用できません。</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>チャットの実行場所がより分かりやすく</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>アプリが、チャットに答えているのがこの PC かペアリングした PC かを判別できるようになりました。</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>ツールのアクセス</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>この PC 上の他のツールが Portal AI Host を使えるようにするには、設定 &gt; ツールのアクセス で自分で作成して承認するトークンを使います。初期状態ではオフで、トークンごとに制限があり、すぐに取り消せます。</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>設定が見つけやすくなりました</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>設定は、長い 1 ページではなく短いトピックの一覧になりました: この PC の AI、速度とメモリ、モデルとストレージ、その他のデバイス、外観と操作感、プライバシー、ツールのアクセス。2 つのスイッチのスクリーン リーダー向け説明も修正しました。</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>リクエストをこの PC に留める</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>アプリは、リクエストを別の PC に送らないよう求められるようになりました。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>表示</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>表示: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>了解</value></data>

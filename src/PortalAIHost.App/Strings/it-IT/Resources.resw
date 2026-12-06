@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Le app su questo PC possono ora cercare in una libreria di foto in base a ciò che mostrano le immagini, usando parole in molte lingue. Tutto resta su questo PC. Disponibile su PC Intel e AMD, non su PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Più chiaro dove vengono eseguite le chat</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Le app possono ora sapere se a rispondere a una chat è questo PC o un PC associato.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Accesso degli strumenti</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Altri strumenti su questo PC possono essere autorizzati a usare Portal AI Host tramite un token che si crea e si approva in Impostazioni &gt; Accesso degli strumenti. È disattivato per impostazione predefinita, ogni token ha dei limiti e si può revocare subito.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Impostazioni più facili da trovare</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Le impostazioni sono ora un breve elenco di argomenti invece di un'unica pagina lunga: IA di questo PC, Velocità e memoria, Modelli e archiviazione, Altri dispositivi, Aspetto e stile, Privacy, Accesso degli strumenti. Sono state corrette anche le descrizioni per lo screen reader di due interruttori.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Tenere una richiesta su questo PC</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Le app ora possono chiedere che una richiesta non venga mai inviata all'altro PC.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrami</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrami: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Ho capito</value></data>

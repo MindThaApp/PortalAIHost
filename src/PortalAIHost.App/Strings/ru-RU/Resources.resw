@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Приложения на этом ПК теперь могут искать по библиотеке фото по тому, что изображено на снимках, с помощью слов на многих языках. Всё остаётся на этом ПК. Доступно на ПК с Intel и AMD, не на ПК с Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Яснее, где работают ваши чаты</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Приложения теперь могут узнать, отвечает на чат этот ПК или связанный ПК.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Доступ для инструментов</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Другим инструментам на этом ПК можно разрешить пользоваться Portal AI Host с помощью токена, который вы создаёте и подтверждаете в разделе Параметры &gt; Доступ для инструментов. По умолчанию это выключено, у каждого токена есть ограничения, и его можно сразу отозвать.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Параметры стало проще найти</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Параметры теперь представляют собой короткий список разделов вместо одной длинной страницы: ИИ на этом ПК, Скорость и память, Модели и хранилище, Другие устройства, Вид и поведение, Конфиденциальность, Доступ для инструментов. Также исправлены описания двух переключателей для программ чтения с экрана.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Оставить запрос на этом ПК</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Приложения теперь могут потребовать, чтобы запрос никогда не отправлялся на ваш другой ПК.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Показать</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Показать: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Понятно</value></data>

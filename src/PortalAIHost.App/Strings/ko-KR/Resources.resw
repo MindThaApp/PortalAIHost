@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>이 PC의 앱이 이제 사진 속에 보이는 내용으로 사진 라이브러리를 검색할 수 있습니다. 여러 언어의 단어로 검색할 수 있으며, 모든 처리는 이 PC에서만 이루어집니다. Intel 및 AMD PC에서 사용할 수 있고 Arm PC에서는 사용할 수 없습니다.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>채팅이 어디에서 실행되는지 더 분명하게</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>이제 앱이 채팅에 응답하는 것이 이 PC인지 페어링된 PC인지 알 수 있습니다.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>도구 액세스</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>이 PC의 다른 도구가 Portal AI Host를 쓰도록 허용하려면 설정 &gt; 도구 액세스에서 직접 만들고 승인하는 토큰을 사용합니다. 기본값은 꺼짐이고, 토큰마다 제한이 있으며, 언제든 바로 취소할 수 있습니다.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>설정을 더 쉽게 찾을 수 있습니다</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>설정이 긴 한 페이지 대신 짧은 항목 목록으로 바뀌었습니다: 이 PC의 AI, 속도 및 메모리, 모델 및 저장소, 다른 장치, 모양과 느낌, 개인 정보, 도구 액세스. 스위치 두 개의 화면 읽기 프로그램 설명도 바로잡았습니다.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>요청을 이 PC에 두기</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>앱이 요청을 다른 PC로 보내지 않도록 요구할 수 있습니다.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>보여 주기</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>보여 주기: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>확인</value></data>

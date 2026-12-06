@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen. Alles blijft op deze pc. Beschikbaar op Intel- en AMD-pc&apos;s, niet op Arm-pc&apos;s.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Duidelijker waar uw chats draaien</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Apps kunnen nu zien of deze pc of een gekoppelde pc een chat beantwoordt.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Toegang voor tools</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Andere tools op deze pc kunnen toestemming krijgen om Portal AI Host te gebruiken via een token dat u maakt en goedkeurt in Instellingen &gt; Toegang voor tools. Het staat standaard uit, elk token heeft limieten en u kunt het meteen intrekken.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Instellingen zijn makkelijker te vinden</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Instellingen is nu een korte lijst met onderwerpen in plaats van één lange pagina: AI van deze pc, Snelheid en geheugen, Modellen en opslag, Andere apparaten, Uiterlijk en gevoel, Privacy, Toegang voor tools. De beschrijvingen voor schermlezers van twee schakelaars zijn ook gecorrigeerd.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Een verzoek op deze pc houden</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Apps kunnen nu vragen dat een verzoek nooit naar uw andere pc wordt gestuurd.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Toon het</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Toon: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Begrepen</value></data>

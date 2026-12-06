@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Las aplicaciones de este PC ya pueden buscar en una biblioteca de fotos según lo que muestran las imágenes, usando palabras en muchos idiomas. Todo se queda en este PC. Disponible en PC Intel y AMD, no en PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Más claro dónde se ejecutan tus chats</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Las aplicaciones ya pueden saber si responde a un chat este PC o un PC vinculado.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Acceso de herramientas</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Se puede permitir que otras herramientas de este PC usen Portal AI Host mediante un token que usted crea y aprueba en Configuración &gt; Acceso de herramientas. Está desactivado de forma predeterminada, cada token tiene límites y puede revocarlo al instante.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>La configuración es más fácil de encontrar</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>La configuración es ahora una lista corta de temas en lugar de una página larga: IA de este PC, Velocidad y memoria, Modelos y almacenamiento, Otros dispositivos, Aspecto y estilo, Privacidad, Acceso de herramientas. También se han corregido las descripciones para lectores de pantalla de dos interruptores.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Mantener una solicitud en este PC</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Las aplicaciones ahora pueden pedir que una solicitud no se envíe nunca a su otro PC.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Mostrar</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Mostrar: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Entendido</value></data>

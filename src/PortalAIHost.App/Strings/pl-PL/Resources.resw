@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Aplikacje na tym komputerze mogą teraz przeszukiwać bibliotekę zdjęć według tego, co widać na obrazach, za pomocą słów w wielu językach. Wszystko zostaje na tym komputerze. Dostępne na komputerach z procesorami Intel i AMD, nie na komputerach Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Jaśniej, gdzie działają Twoje czaty</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikacje mogą teraz sprawdzić, czy na czat odpowiada ten komputer, czy sparowany.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Dostęp narzędzi</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Inne narzędzia na tym komputerze mogą dostać zgodę na korzystanie z Portal AI Host przez token, który tworzysz i zatwierdzasz w Ustawienia &gt; Dostęp narzędzi. Domyślnie jest wyłączone, każdy token ma limity i możesz go od razu unieważnić.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Ustawienia łatwiej znaleźć</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Ustawienia to teraz krótka lista tematów zamiast jednej długiej strony: AI na tym komputerze, Szybkość i pamięć, Modele i miejsce, Inne urządzenia, Wygląd i działanie, Prywatność, Dostęp narzędzi. Poprawiono też opisy dla czytników ekranu dwóch przełączników.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Zostaw żądanie na tym komputerze</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Aplikacje mogą teraz prosić, aby żądanie nigdy nie było wysyłane na drugi komputer.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Pokaż mi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Pokaż: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Rozumiem</value></data>

@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Các ứng dụng trên PC này giờ có thể tìm trong thư viện ảnh theo những gì có trong hình, bằng từ ngữ ở nhiều ngôn ngữ. Mọi thứ vẫn ở trên PC này. Có trên PC Intel và AMD, không có trên PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Rõ hơn về nơi trò chuyện của bạn chạy</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Các ứng dụng giờ có thể biết PC này hay một PC đã ghép nối đang trả lời cuộc trò chuyện.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Truy cập công cụ</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Các công cụ khác trên PC này có thể được cho phép dùng Portal AI Host qua một mã thông báo do bạn tạo và phê duyệt trong Cài đặt &gt; Truy cập công cụ. Tính năng này tắt theo mặc định, mỗi mã có giới hạn riêng và bạn có thể thu hồi ngay.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Cài đặt dễ tìm hơn</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Cài đặt giờ là một danh sách ngắn các chủ đề thay vì một trang dài: AI trên PC này, Tốc độ và bộ nhớ, Mô hình và lưu trữ, Thiết bị khác, Giao diện và cảm giác, Quyền riêng tư, Truy cập công cụ. Mô tả cho trình đọc màn hình của hai công tắc cũng đã được sửa.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Giữ yêu cầu trên PC này</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Ứng dụng giờ có thể yêu cầu không bao giờ gửi một yêu cầu sang PC khác của bạn.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Hiển thị cho tôi</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Hiển thị cho tôi: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Đã hiểu</value></data>

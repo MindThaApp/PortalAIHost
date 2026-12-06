@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Les applications de ce PC peuvent désormais chercher dans une photothèque selon ce que montrent les images, avec des mots dans de nombreuses langues. Tout reste sur ce PC. Disponible sur les PC Intel et AMD, pas sur les PC Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Plus de clarté sur l&apos;endroit où vos chats s&apos;exécutent</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Les applications peuvent désormais savoir si c&apos;est ce PC ou un PC associé qui répond à un chat.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Accès des outils</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>D'autres outils de ce PC peuvent être autorisés à utiliser Portal AI Host grâce à un jeton que vous créez et approuvez dans Paramètres &gt; Accès des outils. C'est désactivé par défaut, chaque jeton a des limites et vous pouvez le révoquer aussitôt.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Des paramètres plus faciles à trouver</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Les paramètres sont maintenant une courte liste de thèmes au lieu d'une longue page : IA de ce PC, Vitesse et mémoire, Modèles et stockage, Autres appareils, Apparence et confort, Confidentialité, Accès des outils. Les descriptions pour lecteur d'écran de deux commutateurs sont aussi corrigées.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Garder une requête sur ce PC</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Les applications peuvent maintenant demander qu'une requête ne soit jamais envoyée à votre autre PC.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Me le montrer</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Me montrer : {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Compris</value></data>

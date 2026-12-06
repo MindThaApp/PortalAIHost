@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>Bu bilgisayardaki uygulamalar artık bir fotoğraf kitaplığında, resimlerde görünene göre ve birçok dilde sözcüklerle arama yapabilir. Her şey bu bilgisayarda kalır. Intel ve AMD bilgisayarlarda kullanılabilir, Arm bilgisayarlarda kullanılamaz.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Sohbetlerinizin nerede çalıştığı daha net</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Uygulamalar artık bir sohbeti bu bilgisayarın mı yoksa eşleştirilmiş bir bilgisayarın mı yanıtladığını öğrenebilir.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>Araç erişimi</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Bu bilgisayardaki diğer araçların Portal AI Host'u kullanmasına, Ayarlar &gt; Araç erişimi bölümünde oluşturup onayladığınız bir belirteçle izin verilebilir. Varsayılan olarak kapalıdır, her belirtecin sınırları vardır ve istediğiniz an iptal edebilirsiniz.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>Ayarları bulmak daha kolay</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>Ayarlar artık tek uzun bir sayfa yerine kısa bir konu listesi: Bu bilgisayarın yapay zekası, Hız ve bellek, Modeller ve depolama, Diğer cihazlar, Görünüm ve his, Gizlilik, Araç erişimi. İki anahtarın ekran okuyucu açıklamaları da düzeltildi.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>Bir isteği bu bilgisayarda tut</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>Uygulamalar artık bir isteğin diğer bilgisayarınıza asla gönderilmemesini isteyebilir.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>Göster</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>Göster: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>Anladım</value></data>

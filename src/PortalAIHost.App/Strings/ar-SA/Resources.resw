@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>يمكن للتطبيقات على هذا الحاسوب الآن البحث في مكتبة صور بحسب ما تُظهره الصور، بكلمات بلغات كثيرة. يبقى كل شيء على هذا الحاسوب. متاح على حواسيب Intel وAMD، وغير متاح على حواسيب Arm.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>وضوح أكبر في مكان تشغيل محادثاتك</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>يمكن للتطبيقات الآن معرفة ما إذا كان هذا الحاسوب أو حاسوب مقترن هو الذي يجيب عن المحادثة.</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>وصول الأدوات</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>يمكن السماح لأدوات أخرى على هذا الكمبيوتر باستخدام Portal AI Host عبر رمز تنشئه وتوافق عليه في الإعدادات &gt; وصول الأدوات. الميزة متوقفة افتراضياً، ولكل رمز حدود، ويمكنك إلغاؤه فوراً.</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>إعدادات أسهل في العثور عليها</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>أصبحت الإعدادات الآن قائمة قصيرة بالمواضيع بدلاً من صفحة طويلة واحدة: الذكاء الاصطناعي على هذا الكمبيوتر، السرعة والذاكرة، النماذج والتخزين، أجهزة أخرى، المظهر والإحساس، الخصوصية، وصول الأدوات. كما جرى تصحيح أوصاف قارئ الشاشة لمفتاحين.</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>إبقاء الطلب على هذا الكمبيوتر</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>يمكن للتطبيقات الآن أن تطلب ألا يُرسل طلب ما إلى كمبيوترك الآخر أبداً.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>أرني</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>أرني: {0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>حسنًا</value></data>

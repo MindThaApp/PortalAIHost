@@ -408,6 +408,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn17Body" xml:space="preserve"><value>此电脑上的应用现在可以按照片里的内容搜索照片库，并支持多种语言的文字。一切都只在此电脑上进行。适用于 Intel 和 AMD 电脑，不适用于 Arm 电脑。</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>更清楚聊天在哪里运行</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>应用现在可以知道是此电脑还是已配对的电脑在回答聊天。</value></data>
+  <data name="Vm_Wn19Title" xml:space="preserve"><value>工具访问</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>此电脑上的其他工具可以被允许通过令牌使用 Portal AI Host，令牌由你在“设置 &gt; 工具访问”中创建并批准。默认关闭，每个令牌都有限制，你也可以随时立即撤销。</value></data>
+  <data name="Vm_Wn20Title" xml:space="preserve"><value>设置更容易找到</value></data>
+  <data name="Vm_Wn20Body" xml:space="preserve"><value>设置现在是一份简短的主题列表，而不是一个很长的页面：此电脑的 AI、速度和内存、模型和存储、其他设备、外观和操作感、隐私、工具访问。还更正了两个开关的屏幕阅读器说明。</value></data>
+  <data name="Vm_Wn21Title" xml:space="preserve"><value>让请求留在此电脑上</value></data>
+  <data name="Vm_Wn21Body" xml:space="preserve"><value>应用现在可以要求某个请求永远不要发送到你的另一台电脑。</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>带我看看</value></data>
   <data name="Vm_WnShowMeName" xml:space="preserve"><value>带我看看：{0}</value></data>
   <data name="WhatsNewDone.Content" xml:space="preserve"><value>知道了</value></data>
