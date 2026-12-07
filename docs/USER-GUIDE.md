@@ -181,6 +181,20 @@ A model marked "This one may be too big for this PC" can still be downloaded, bu
 never changed or moved. The row is marked **Added by you**, and the host cannot estimate how much memory it needs, so try
 it and see. **Remove** on such a model deletes only the host's copy.
 
+### LoRAs and Fast (Lightning) presets
+
+- **LoRAs filter:** On **Models**, choose the **LoRAs** filter chip to view LoRA adapters. Local LoRA files found in
+  your `loras` folders (including ComfyUI `models\loras`) are shown read-only in place without copying or modifying the
+  original files.
+- **Base-model matching:** Each LoRA records the base-model family it targets (for example `SDXL`, `Wan 2.1`, `Wan 2.2`,
+  or `Qwen-Image`). Generation jobs support one or more LoRAs with strength `0.0`–`2.0` and block mismatched base-model
+  pairs with an error before running.
+- **Fast (Lightning) preset:** Supported image and video models show a **Fast (Lightning)** toggle on **Models** (and
+  accept `speed_preset: "fast_lightning"` on image/video jobs). Enabling it applies the matching Lightning LoRA and sets
+  steps and CFG to that LoRA's documented values (4 steps, CFG 1.0 for SDXL, Wan 2.1, and Wan 2.2).
+- **Store vs Personal licences:** Non-commercial or unclear-licence LoRA entries (such as Qwen-Image Lightning under the
+  Qwen Research License) are available only in Personal builds and are excluded from the Store build catalogue and filter.
+
 ### Free up space
 
 **Free up space** lists leftovers the app itself created: unfinished downloads nothing is resuming, old copies left after

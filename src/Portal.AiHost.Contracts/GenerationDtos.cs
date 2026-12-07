@@ -65,6 +65,44 @@ public static class GenerationLimits
 
     /// <summary>Most reference pictures a request may list (a model's own limit may be lower).</summary>
     public const int MaxReferenceImages = 4;
+
+    /// <summary>Minimum allowed LoRA strength multiplier (0.0 disables the LoRA).</summary>
+    public const double MinLoraStrength = 0.0;
+
+    /// <summary>Maximum allowed LoRA strength multiplier.</summary>
+    public const double MaxLoraStrength = 2.0;
+
+    /// <summary>Default LoRA strength multiplier when omitted.</summary>
+    public const double DefaultLoraStrength = 1.0;
+
+    /// <summary>Most LoRAs a single generation job may apply at once.</summary>
+    public const int MaxLorasPerJob = 8;
+}
+
+/// <summary>Speed presets for image and video generation jobs (open set).</summary>
+public static class GenerationSpeedPresets
+{
+    /// <summary>Model's default steps, CFG, and no automatic distillation LoRA.</summary>
+    public const string Default = "default";
+
+    /// <summary>Adds the matching Lightning distillation LoRA and sets steps and CFG to its documented values.</summary>
+    public const string FastLightning = "fast_lightning";
+}
+
+/// <summary>One LoRA adapter requested on top of a base image or video model.</summary>
+public sealed class GenerationLoraRequest
+{
+    /// <summary>Full path to a local LoRA file (.safetensors, .ckpt, or .pt).</summary>
+    public string Path { get; set; } = "";
+
+    /// <summary>Strength multiplier in [0.0, 2.0]. Omitted: 1.0.</summary>
+    public double? Strength { get; set; }
+
+    /// <summary>Base-model family the LoRA targets (e.g. sdxl, qwen-image, wan2.1, wan2.2).</summary>
+    public string? BaseFamily { get; set; }
+
+    /// <summary>Optional display label for diagnostics.</summary>
+    public string? Name { get; set; }
 }
 
 /// <summary>Ids in <c>generation.video_features</c> and in the <c>features</c> of a video model (an open set).</summary>
@@ -156,6 +194,12 @@ public sealed class GenerationJobRequest
     /// Windows encoder, as before.
     /// </summary>
     public EncodeRequest? Encode { get; set; }
+
+    /// <summary>Optional LoRA adapters applied on top of the base model. Each LoRA's base-model family must match the base model.</summary>
+    public List<GenerationLoraRequest>? Loras { get; set; }
+
+    /// <summary>Optional speed preset (see <see cref="GenerationSpeedPresets"/>), e.g. <c>fast_lightning</c>.</summary>
+    public string? SpeedPreset { get; set; }
 }
 
 /// <summary>Where the work runs, as planned against the memory left on this PC.</summary>

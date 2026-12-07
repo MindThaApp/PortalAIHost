@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Portal.AiHost.Models\Portal.AiHost.Models.csproj" />
   </ItemGroup>
   <!-- The view models and host services contain no window types, so they are compiled straight into the tests. -->
   <ItemGroup>

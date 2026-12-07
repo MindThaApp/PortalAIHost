@@ -914,6 +914,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>Arama ve gömmeler</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>Görsel üretimi</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>Video üretimi</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA&apos;lar</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA&apos;lar</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>{0} için Hızlı (Lightning) ön ayarı</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>Hızlı (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>Uyumlu Lightning LoRA kullanır ({0} adım, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Yerel LoRA klasörünüzde bulundu (salt okunur)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} temel modelleri için (salt okunur)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>&apos;{0}&apos; LoRA&apos;sı {1} içindir ve {2} temel modeliyle kullanılamaz.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Salt okunur</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Konuşma</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Diğer modeller</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>Modellerde ara</value></data>

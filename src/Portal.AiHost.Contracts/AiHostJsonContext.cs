@@ -169,6 +169,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ComfyUiTestResult))]
 [JsonSerializable(typeof(ComfyUiImportCommand))]
 [JsonSerializable(typeof(ComfyUiRemoveCommand))]
+[JsonSerializable(typeof(GenerationLoraRequest))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {
 }

@@ -127,6 +127,9 @@ public static class ModelKinds
 
     /// <summary>Short clips from a text prompt or a start picture (generation engine, <see cref="Routes.VideoJobs"/>).</summary>
     public const string Video = "video";
+
+    /// <summary>Low-Rank Adaptation weights applied on top of a compatible image or video base model.</summary>
+    public const string Lora = "lora";
 }
 
 /// <summary>
@@ -142,12 +145,13 @@ public static class ModelCategories
     public const string Search = "search";
     public const string Image = "image";
     public const string Video = "video";
+    public const string Lora = "lora";
     public const string Speech = "speech";
     public const string Other = "other";
 
     /// <summary>Display order of the known categories.</summary>
     public static IReadOnlyList<string> Ordered { get; } =
-        [Chat, Coding, Reasoning, Vision, Search, Image, Video, Speech, Other];
+        [Chat, Coding, Reasoning, Vision, Search, Image, Video, Lora, Speech, Other];
 
     /// <summary>Category for a model kind when the catalogue gives none.</summary>
     public static string FromKind(string? kind) => kind switch
@@ -159,6 +163,7 @@ public static class ModelCategories
         "speech" => Speech,
         "image" => Image,
         "video" => Video,
+        ModelKinds.Lora => Lora,
         _ => Other,
     };
 

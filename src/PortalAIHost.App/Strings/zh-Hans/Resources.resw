@@ -917,6 +917,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>搜索和嵌入</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>图像生成</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>视频生成</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>{0} 的快速 (Lightning) 预设</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>快速 (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>使用匹配的 Lightning LoRA（{0} 步，CFG {1}）</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>在本地 LoRA 文件夹中找到（只读）</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>适用于 {0} 基础模型（只读）</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; 适用于 {1}，不能与 {2} 基础模型一起使用。</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>只读</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>语音</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>其他模型</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>搜索模型</value></data>

@@ -899,6 +899,15 @@
   <data name="Vm_Cat_search" xml:space="preserve"><value>検索と埋め込み</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>画像生成</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>動画生成</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>{0} の高速 (Lightning) プリセット</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>高速 (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>対応する Lightning LoRA を使用します ({0} ステップ、CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>ローカルの LoRA フォルダーで検出されました (読み取り専用)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} ベースモデル用 (読み取り専用)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; は {1} 用であり、{2} ベースモデルでは使用できません。</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>読み取り専用</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>音声</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>その他のモデル</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>モデルを検索</value></data>

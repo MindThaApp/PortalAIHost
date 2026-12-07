@@ -49,6 +49,7 @@ public static class SdCppFlags
     public const string Preview = "preview";
     public const string PreviewMethod = "preview.method";
     public const string PreviewPath = "preview_path";
+    public const string LoraModelDir = "lora_model_dir";
 
     /// <summary>Prefix of the per-file entries: "file." + a <see cref="GenerationFileRoles"/> value.</summary>
     public const string FilePrefix = "file.";
@@ -109,6 +110,9 @@ public static class SdCppFlags
         new(Preview, "--preview", true),
         new(PreviewMethod, "proj", true),
         new(PreviewPath, "--preview-path", true),
+
+        // LoRA weights directory (prompt tags <lora:name:weight> resolve files inside this directory).
+        new(LoraModelDir, "--lora-model-dir", true),
     ];
 
     private static readonly Dictionary<string, string> ByOption = Table.ToDictionary(e => e.Option, e => e.Flag, StringComparer.Ordinal);
@@ -193,8 +197,68 @@ public static class SdCppArgs
             args.Add(c.Path);
         }
 
+        // Validate and wire LoRA adapters (if any).
+        var promptText = launch.Prompt;
+        if (launch.Loras.Count > 0)
+        {
+            if (launch.Loras.Count > Portal.AiHost.Contracts.GenerationLimits.MaxLorasPerJob)
+            {
+                throw new ArgumentException($"At most {Portal.AiHost.Contracts.GenerationLimits.MaxLorasPerJob} LoRAs are supported per job.", nameof(launch));
+            }
+
+            var launchBaseFamily = LoraBaseFamilies.Normalize(launch.BaseModelFamily ?? launch.Family);
+            var loraDirs = new List<string>(launch.Loras.Count);
+            foreach (var lora in launch.Loras)
+            {
+                if (string.IsNullOrWhiteSpace(lora.Path) || !Path.IsPathFullyQualified(lora.Path))
+                {
+                    throw new ArgumentException("LoRA file paths must be full paths.", nameof(launch));
+                }
+
+                if (!LoraValidation.IsValidStrength(lora.Strength))
+                {
+                    throw new ArgumentException(
+                        $"LoRA strength must be between {Portal.AiHost.Contracts.GenerationLimits.MinLoraStrength.ToString("0.0", CultureInfo.InvariantCulture)} and {Portal.AiHost.Contracts.GenerationLimits.MaxLoraStrength.ToString("0.0", CultureInfo.InvariantCulture)}.",
+                        nameof(launch));
+                }
+
+                if (!LoraValidation.AreCompatible(launchBaseFamily, lora.BaseFamily))
+                {
+                    throw new ArgumentException(
+                        LoraValidation.MismatchMessage(lora.Name ?? Path.GetFileNameWithoutExtension(lora.Path), lora.BaseFamily, launchBaseFamily),
+                        nameof(launch));
+                }
+
+                var dir = Path.GetDirectoryName(lora.Path);
+                if (string.IsNullOrEmpty(dir))
+                {
+                    throw new ArgumentException("LoRA file path must include a directory.", nameof(launch));
+                }
+
+                loraDirs.Add(dir);
+            }
+
+            var commonDir = FindCommonDirectory(loraDirs)
+                ?? throw new ArgumentException("All LoRA files for one job must be on the same drive.", nameof(launch));
+            args.AddRange([SdCppFlags.Of(SdCppFlags.LoraModelDir), commonDir]);
+
+            var tags = new List<string>(launch.Loras.Count);
+            foreach (var lora in launch.Loras)
+            {
+                var rel = Path.GetRelativePath(commonDir, lora.Path);
+                var ext = Path.GetExtension(rel);
+                var stem = ext.Length > 0 ? rel[..^ext.Length] : rel;
+                stem = stem.Replace('\\', '/');
+                tags.Add($"<lora:{stem}:{D(lora.Strength)}>");
+            }
+
+            promptText = string.IsNullOrWhiteSpace(promptText)
+                ? string.Join(' ', tags)
+                : promptText + " " + string.Join(' ', tags);
+        }
+
         args.Add(SdCppFlags.Of(SdCppFlags.Prompt));
-        args.Add(launch.Prompt);
+        args.Add(promptText);
         if (!string.IsNullOrEmpty(launch.NegativePrompt))
         {
             args.Add(SdCppFlags.Of(SdCppFlags.NegativePrompt));
@@ -361,7 +425,7 @@ public static class SdCppArgs
         }
 
         var protectedFlags = new[] { SdCppFlags.Of(SdCppFlags.Output), SdCppFlags.Of(SdCppFlags.Mode), SdCppFlags.Of(SdCppFlags.Backend), SdCppFlags.Of(SdCppFlags.MaxVram), SdCppFlags.Of(SdCppFlags.AutoFit),
-            SdCppFlags.Of(SdCppFlags.InitImage), SdCppFlags.Of(SdCppFlags.EndImage), SdCppFlags.Of(SdCppFlags.Mask) }
+            SdCppFlags.Of(SdCppFlags.InitImage), SdCppFlags.Of(SdCppFlags.EndImage), SdCppFlags.Of(SdCppFlags.Mask), SdCppFlags.Of(SdCppFlags.LoraModelDir) }
             .Concat(SdCppFlags.Table.Where(e => e.Option.StartsWith(SdCppFlags.FilePrefix, StringComparison.Ordinal)).Select(e => e.Flag))
             .ToHashSet(StringComparer.Ordinal);
         foreach (var extra in options.ExtraArgs)
@@ -375,5 +439,45 @@ public static class SdCppArgs
         }
 
         return args;
+    }
+
+    private static string? FindCommonDirectory(IReadOnlyList<string> dirs)
+    {
+        if (dirs.Count == 0)
+        {
+            return null;
+        }
+
+        var firstRoot = Path.GetPathRoot(dirs[0]);
+        if (string.IsNullOrEmpty(firstRoot))
+        {
+            return null;
+        }
+
+        var common = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dirs[0]));
+        for (var i = 1; i < dirs.Count; i++)
+        {
+            var next = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dirs[i]));
+            if (!string.Equals(Path.GetPathRoot(next), firstRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            while (!string.IsNullOrEmpty(common) &&
+                   !string.Equals(next, common, StringComparison.OrdinalIgnoreCase) &&
+                   !next.StartsWith(common + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                var parent = Path.GetDirectoryName(common);
+                if (string.IsNullOrEmpty(parent) || string.Equals(parent, common, StringComparison.OrdinalIgnoreCase))
+                {
+                    common = firstRoot;
+                    break;
+                }
+
+                common = Path.TrimEndingDirectorySeparator(parent);
+            }
+        }
+
+        return common;
     }
 }

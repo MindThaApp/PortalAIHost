@@ -914,6 +914,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>การค้นหาและเอมเบดดิง</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>การสร้างรูปภาพ</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>การสร้างวิดีโอ</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>พรีเซ็ตเร็ว (Lightning) สำหรับ {0}</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>เร็ว (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>ใช้ Lightning LoRA ที่ตรงกัน ({0} ขั้นตอน, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>พบในโฟลเดอร์ LoRA ในเครื่องของคุณ (อ่านอย่างเดียว)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>สำหรับโมเดลพื้นฐาน {0} (อ่านอย่างเดียว)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; ใช้สำหรับ {1} และไม่สามารถใช้ร่วมกับโมเดลพื้นฐาน {2} ได้</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>อ่านอย่างเดียว</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>เสียงพูด</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>โมเดลอื่น ๆ</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>ค้นหาโมเดล</value></data>

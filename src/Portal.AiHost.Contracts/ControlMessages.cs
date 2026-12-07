@@ -736,6 +736,16 @@ public sealed class CatalogueModelSummary
 
     public string? LicenceName { get; init; }
     public string? LicenceUrl { get; init; }
+
+    /// <summary>True when the licence permits commercial use (required for Store builds). Defaults to true for legacy hosts.</summary>
+    public bool CommercialOk { get; init; } = true;
+
+    /// <summary>Base-model family targeted by a LoRA entry (e.g. sdxl, qwen-image, wan2.1, wan2.2), or null.</summary>
+    public string? BaseModelFamily { get; init; }
+
+    /// <summary>True for read-only in-place discovered files (e.g. LoRAs in ComfyUI/watched folders) that the host never copies or deletes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ReadOnlyDiscovery { get; init; }
 }
 
 public sealed class ModelListing

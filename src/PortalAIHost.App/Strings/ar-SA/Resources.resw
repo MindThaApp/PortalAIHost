@@ -914,6 +914,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>البحث والتضمينات</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>إنشاء الصور</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>إنشاء الفيديو</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>ملفات LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>إعداد سريع (Lightning) لـ {0}</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>سريع (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>يستخدم ملف Lightning LoRA المطابق ({0} خطوات، CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>تم العثور عليه في مجلد LoRA المحلي (للقراءة فقط)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>لنماذج {0} الأساسية (للقراءة فقط)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>ملف LoRA &apos;{0}&apos; مخصص لـ {1} ولا يمكن استخدامه مع نموذج {2} الأساسي.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>للقراءة فقط</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>الكلام</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>نماذج أخرى</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>البحث في النماذج</value></data>

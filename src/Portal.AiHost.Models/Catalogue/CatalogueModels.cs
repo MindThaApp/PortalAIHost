@@ -55,7 +55,14 @@ public sealed partial class CatalogueEntry
     [JsonIgnore]
     public string EffectiveCategory => ModelCategories.Resolve(Category, Kind);
 
+    /// <summary>For LoRA entries: the base-model family this LoRA targets (e.g. sdxl, qwen-image, wan2.1, wan2.2). Null for base models.</summary>
+    public string? BaseModelFamily { get; init; }
+
     public CatalogueLicence Licence { get; set; } = new();
+
+    /// <summary>True only when the entry has a clear, commercially permitted licence (required for Store builds).</summary>
+    [JsonIgnore]
+    public bool IsStoreAllowed => Licence is { CommercialOk: true } && !string.IsNullOrWhiteSpace(Licence.Spdx);
 
     /// <summary>Comparable quality score (higher is better); includes the quantisation penalty.</summary>
     public double Quality { get; init; }
@@ -168,6 +175,28 @@ public sealed class CatalogueLicence
     public string Spdx { get; set; } = "";
     public string Url { get; set; } = "";
     public bool CommercialOk { get; init; }
+}
+
+/// <summary>
+/// Filters catalogue entries by build flavour.
+/// Store builds exclude every entry with a non-commercial or unclear licence (missing SPDX or <c>commercial_ok: false</c>).
+/// Personal builds keep all entries.
+/// </summary>
+public static class CatalogueLicenceFilter
+{
+    public static bool IsAllowedInBuild(CatalogueEntry entry, bool isStoreBuild)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        return !isStoreBuild || entry.IsStoreAllowed;
+    }
+
+    public static IReadOnlyList<CatalogueEntry> FilterForBuild(IEnumerable<CatalogueEntry> entries, bool isStoreBuild)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+        return isStoreBuild
+            ? entries.Where(e => e.IsStoreAllowed).ToList()
+            : entries.ToList();
+    }
 }
 
 /// <summary>Memory needs used by the placement planner. Bytes, f16 KV unless stated.</summary>

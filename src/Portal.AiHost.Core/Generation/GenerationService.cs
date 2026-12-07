@@ -93,6 +93,12 @@ public sealed class GenerationServiceOptions
     /// <summary>Optional ComfyUI generation backend. Null: no ComfyUI workflows.</summary>
     public ComfyUiBackend? ComfyUi { get; init; }
 
+    /// <summary>Optional read-only LoRA folders (e.g. ComfyUI loras / watched folders) searched for Lightning LoRAs.</summary>
+    public IReadOnlyList<string>? LoraFolders { get; init; }
+
+    /// <summary>True when running as a Store build: non-commercial Lightning presets (e.g. Qwen-Image) are excluded.</summary>
+    public bool IsStoreBuild { get; init; }
+
     /// <summary>Host log sink (never prompt text).</summary>
     public Action<string>? Log { get; init; }
 
@@ -444,7 +450,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         var inputs = video
             ? await ResolveInputsAsync(owner, request, model, video, ct).ConfigureAwait(false)
             : new JobInputs(init is null ? null : (init.Bytes, init.Extension), null, [], null, null, false);
-        var settings = Resolve(request, model, family, video, init) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
+        var settings = Resolve(request, model, family, video, init, _o.LoraFolders, _o.IsStoreBuild) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
 
         if (comfyWorkflow is null)
         {
@@ -671,14 +677,44 @@ public sealed partial class GenerationService : IAsyncDisposable
         {
             throw Bad("strength", "strength (0-1) is for image jobs with an init_image.");
         }
+
+        if (r.SpeedPreset is { Length: > 0 } preset &&
+            preset is not (GenerationSpeedPresets.Default or GenerationSpeedPresets.FastLightning))
+        {
+            throw Bad("speed_preset", $"speed_preset must be '{GenerationSpeedPresets.Default}' or '{GenerationSpeedPresets.FastLightning}'.");
+        }
+
+        if (r.Loras is { Count: > 0 } loras)
+        {
+            if (loras.Count > GenerationLimits.MaxLorasPerJob)
+            {
+                throw Bad("loras", $"At most {GenerationLimits.MaxLorasPerJob} LoRAs may be used in one job.");
+            }
+
+            foreach (var lora in loras)
+            {
+                if (lora is null || string.IsNullOrWhiteSpace(lora.Path) || !Path.IsPathFullyQualified(lora.Path))
+                {
+                    throw Bad("loras", "Each LoRA must specify a full local file path.");
+                }
+
+                var s = lora.Strength ?? GenerationLimits.DefaultLoraStrength;
+                if (!LoraValidation.IsValidStrength(s))
+                {
+                    throw Bad("loras",
+                        $"LoRA strength must be between {GenerationLimits.MinLoraStrength.ToString("0.0", CultureInfo.InvariantCulture)} and {GenerationLimits.MaxLoraStrength.ToString("0.0", CultureInfo.InvariantCulture)}.");
+                }
+            }
+        }
     }
 
     /// <summary>Request values, then the catalogue's defaults, then the engine's per-family defaults.</summary>
     internal sealed record JobSettings(string Prompt, string? NegativePrompt, int Width, int Height, int Steps, long Seed,
         double CfgScale, string? Sampler, double? FlowShift, int Frames, int Fps, double? Strength, string Container = GenerationContainers.Avi,
-        MediaEncodeSettings? Encode = null);
+        MediaEncodeSettings? Encode = null, string? BaseModelFamily = null, IReadOnlyList<GenerationLora>? Loras = null);
 
-    private static JobSettings Resolve(GenerationJobRequest r, GenerationModel model, string family, bool video, ImageInput? init = null)
+    private static JobSettings Resolve(GenerationJobRequest r, GenerationModel model, string family, bool video, ImageInput? init = null,
+        IReadOnlyList<string>? loraFolders = null, bool isStoreBuild = false)
     {
         var g = model.Entry?.Generation;
         var d = FamilyDefaults(family);
@@ -695,10 +731,66 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw new ApiException(ErrorCodes.InvalidRequest, $"This model makes at most {maxFrames} frames.", "frames");
         }
 
+        var baseModelFamily = LoraBaseFamilies.Normalize(model.Entry?.Family ?? model.Family, model.Id + " " + model.DisplayName)
+            ?? LoraBaseFamilies.Normalize(family, model.Id + " " + model.DisplayName)
+            ?? family;
+
+        var resolvedLoras = new List<GenerationLora>();
+        if (r.Loras is { Count: > 0 })
+        {
+            foreach (var reqLora in r.Loras)
+            {
+                var loraFamily = LoraBaseFamilies.Normalize(reqLora.BaseFamily, reqLora.Name ?? reqLora.Path);
+                if (!LoraValidation.AreCompatible(baseModelFamily, loraFamily))
+                {
+                    throw new ApiException(
+                        ErrorCodes.InvalidRequest,
+                        LoraValidation.MismatchMessage(reqLora.Name ?? Path.GetFileNameWithoutExtension(reqLora.Path), loraFamily ?? reqLora.BaseFamily, baseModelFamily),
+                        "loras");
+                }
+
+                resolvedLoras.Add(new GenerationLora(
+                    reqLora.Path,
+                    reqLora.Strength ?? GenerationLimits.DefaultLoraStrength,
+                    loraFamily!,
+                    reqLora.Name));
+            }
+        }
+
+        var steps = r.Steps ?? g?.DefaultSteps ?? d.Steps;
+        var cfgScale = r.CfgScale ?? g?.DefaultCfgScale ?? d.CfgScale;
+        var sampler = r.Sampler ?? g?.Sampler ?? d.Sampler;
+
+        if (string.Equals(r.SpeedPreset, GenerationSpeedPresets.FastLightning, StringComparison.Ordinal))
+        {
+            if (!LightningPresets.TryGet(baseModelFamily, out var preset, isStoreBuild) || preset is null)
+            {
+                throw new ApiException(
+                    ErrorCodes.UnsupportedParameter,
+                    $"No Fast (Lightning) preset is available for {LoraBaseFamilies.DisplayName(baseModelFamily)}.",
+                    "speed_preset");
+            }
+
+            steps = preset.Steps;
+            cfgScale = preset.CfgScale;
+            sampler = r.Sampler ?? preset.Sampler;
+
+            var alreadyHasLightning = resolvedLoras.Any(l =>
+                l.Path.Contains("lightning", StringComparison.OrdinalIgnoreCase)
+                || (l.Name?.Contains("lightning", StringComparison.OrdinalIgnoreCase) ?? false));
+            if (!alreadyHasLightning && loraFolders is { Count: > 0 } &&
+                LoraFolderScanner.FindLightningLora(loraFolders, preset) is { } found)
+            {
+                resolvedLoras.Add(new GenerationLora(found.FullPath, preset.DefaultStrength, preset.BaseFamily, found.DisplayName));
+            }
+        }
+
         var seed = r.Seed is { } s && s >= 0 ? s : RandomNumberGenerator.GetInt32(int.MaxValue);
-        return new JobSettings(r.Prompt, r.NegativePrompt, width, height, r.Steps ?? g?.DefaultSteps ?? d.Steps, seed,
-            r.CfgScale ?? g?.DefaultCfgScale ?? d.CfgScale, r.Sampler ?? g?.Sampler ?? d.Sampler, g?.FlowShift ?? d.FlowShift,
-            frames, r.Fps ?? g?.Fps ?? d.Fps, r.Strength, r.Container ?? GenerationContainers.Avi);
+        return new JobSettings(r.Prompt, r.NegativePrompt, width, height, steps, seed,
+            cfgScale, sampler, g?.FlowShift ?? d.FlowShift,
+            frames, r.Fps ?? g?.Fps ?? d.Fps, r.Strength, r.Container ?? GenerationContainers.Avi,
+            BaseModelFamily: baseModelFamily,
+            Loras: resolvedLoras);
     }
 
     /// <summary>Defaults per family (kept here so the host does not depend on one engine's adapter for them).</summary>
@@ -885,7 +977,9 @@ public sealed partial class GenerationService : IAsyncDisposable
             {
                 Kind = job.Kind,
                 Family = job.Family,
+                BaseModelFamily = s.BaseModelFamily,
                 Components = job.Model.Components,
+                Loras = s.Loras ?? [],
                 Prompt = s.Prompt,
                 NegativePrompt = s.NegativePrompt,
                 Width = s.Width,

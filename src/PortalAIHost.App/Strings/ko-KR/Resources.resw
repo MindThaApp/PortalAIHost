@@ -917,6 +917,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>검색 및 임베딩</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>이미지 생성</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>동영상 생성</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>{0}용 고속(Lightning) 프리셋</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>고속 (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>일치하는 Lightning LoRA를 사용합니다({0}단계, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>로컬 LoRA 폴더에서 발견됨(읽기 전용)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} 기본 모델용(읽기 전용)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos;은(는) {1}용이므로 {2} 기본 모델과 함께 사용할 수 없습니다.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>읽기 전용</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>음성</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>기타 모델</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>모델 검색</value></data>
