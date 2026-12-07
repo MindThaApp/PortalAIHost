@@ -1006,6 +1006,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gửi báo cáo lỗi để giúp sửa sự cố</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị gỡ mô hình mà các ứng dụng của bạn đang dùng</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Sử dụng máy chủ Automatic1111 hoặc Forge WebUI đang chạy trên PC này hoặc mạng cục bộ của bạn làm phần phụ trợ tạo ảnh. Portal AI Host không bao giờ tự khởi chạy hoặc cài đặt nó.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bật Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật để hiển thị các mô hình Automatic1111 hoặc Forge đã cài đặt dưới dạng công cụ tạo ảnh.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Các mô hình khả dụng</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Chưa tải mô hình nào. Nhấp Kiểm tra kết nối khi Automatic1111 / Forge đang chạy.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Lưu</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lưu cài đặt Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Kiểm tra kết nối</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra kết nối và liệt kê các mô hình khả dụng.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL máy chủ</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL máy chủ Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nhập địa chỉ loopback (http://127.0.0.1:7860) hoặc địa chỉ mạng cục bộ.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge trả về lỗi ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge trả về phản hồi không mong đợi.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Nhập địa chỉ http:// loopback hoặc mạng cục bộ hợp lệ (ví dụ http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Ngoại tuyến</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Trực tuyến (1 mô hình)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Trực tuyến ({0} mô hình)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mức độ sử dụng hoạt ảnh</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép truy cập PC ở nhà qua relay khi bạn ở ngoài</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thử tải lại danh sách mô hình</value></data>

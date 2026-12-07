@@ -1006,6 +1006,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sorunları düzeltmeye yardımcı olmak için çökme raporları gönderin</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın kendi uygulamalarınızın kullandığı modeli boşaltmasına izin verin</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Bu bilgisayarda veya yerel ağınızda çalışan bir Automatic1111 veya Forge WebUI sunucusunu üretim arka ucu olarak kullanın. Portal AI Host bunu asla başlatmaz veya kurmaz.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge'u etkinleştir</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yüklü Automatic1111 veya Forge modellerini görüntü oluşturma motoru olarak sunmak için açın.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Kullanılabilir modeller</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Henüz model yüklenmedi. Automatic1111 / Forge çalışırken Bağlantıyı test et'e tıklayın.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Automatic1111 / Forge ayarlarını kaydedin.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Bağlantıyı test et</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bağlantıyı test edin ve kullanılabilir modelleri listeleyin.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Sunucu URL'si</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge sunucu URL'si</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir geri döngü (http://127.0.0.1:7860) veya yerel ağ adresi girin.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge bir hata döndürdü ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge beklenmeyen bir yanıt döndürdü.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Geçerli bir geri döngü veya yerel ağ http:// adresi girin (örneğin http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Henüz test edilmedi</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Çevrimdışı</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Çevrimiçi (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Çevrimiçi ({0} model)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ne kadar animasyon kullanılacağı</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dışarıdayken ev PC'sine röle üzerinden ulaşılmasına izin verin</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model listesini yeniden yüklemeyi deneyin</value></data>

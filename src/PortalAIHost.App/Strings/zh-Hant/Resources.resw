@@ -1006,6 +1006,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>建立代碼以配對新裝置</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>傳送當機報告以協助修正問題</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許裝置卸載你自己的應用程式正在使用的模型</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>使用這部電腦或區域網路上執行中的 Automatic1111 或 Forge WebUI 伺服器作為生成後端。Portal AI Host 永遠不會啟動或安裝它。</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>關閉</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>開啟</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>啟用 Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟後即可將已安裝的 Automatic1111 或 Forge 模型作為圖像生成引擎。</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>可用模型</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>尚未載入模型。請在 Automatic1111 / Forge 執行時按一下「測試連線」。</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>儲存</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>儲存 Automatic1111 / Forge 設定。</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>測試連線</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>測試連線並列出可用模型。</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>伺服器 URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge 伺服器 URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>輸入本機迴路 (http://127.0.0.1:7860) 或區域網路位址。</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge 傳回錯誤 ({0})。</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge 傳回非預期的回應。</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>請輸入有效的迴路或區域網路 http:// 位址（例如 http://127.0.0.1:7860）。</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>已關閉</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>尚未測試</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>離線</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>線上 (1 個模型)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>線上 ({0} 個模型)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用多少動畫</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允許在外出時透過轉送連到家用電腦</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>再次嘗試載入模型清單</value></data>

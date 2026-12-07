@@ -1006,6 +1006,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إنشاء رمز لاقتران جهاز جديد</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إرسال تقارير الأعطال للمساعدة في إصلاح المشكلات</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح لجهاز بإلغاء تحميل نموذج تستخدمه تطبيقاتك</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>استخدم خادم Automatic1111 أو Forge WebUI قيد التشغيل على هذا الكمبيوتر أو شبكتك المحلية كواجهة خلفية للتوليد. لا يقوم Portal AI Host بتشغيله أو تثبيته أبداً.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>تفعيل Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فعّل هذا الخيار لإظهار نماذج Automatic1111 أو Forge المثبتة كمحركات لتوليد الصور.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>النماذج المتوفرة</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>لم يتم تحميل أي نماذج بعد. انقر فوق اختبار الاتصال أثناء تشغيل Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>حفظ</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>حفظ إعدادات Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>اختبار الاتصال</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختبار الاتصال وعرض النماذج المتوفرة.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>عنوان URL للخادم</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>عنوان URL لخادم Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>أدخل عنوان استرجاع (http://127.0.0.1:7860) أو عنوان شبكة محلية.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>أعاد Automatic1111 / Forge خطأً ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>أعاد Automatic1111 / Forge استجابة غير متوقعة.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>أدخل عنوان http:// صالحاً للاسترجاع المحلي أو الشبكة المحلية (مثلاً http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>لم يتم الاختبار بعد</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>متصل (نموذج واحد)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>متصل ({0} نماذج)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>مقدار الحركة المستخدمة</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>السماح بالوصول إلى كمبيوتر المنزل عبر الوسيط عندما تكون خارج المنزل</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة محاولة تحميل قائمة النماذج</value></data>

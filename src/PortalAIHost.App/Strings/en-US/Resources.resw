@@ -1016,6 +1016,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Create a code to pair a new device</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send crash reports to help fix problems</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Allow a device to unload a model your own apps are using</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Use a running Automatic1111 or Forge WebUI server on this PC or your local network as a generation backend. Portal AI Host never starts or installs it.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Enable Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Turn on to expose installed Automatic1111 or Forge models as image generation engines.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Available models</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>No models loaded yet. Click Test connection while Automatic1111 / Forge is running.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Save Automatic1111 / Forge settings.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Test connection</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Test connection and list available models.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Server URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge server URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enter a loopback (http://127.0.0.1:7860) or local network address.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge returned an error ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge returned an unexpected response.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Enter a valid loopback or local network http:// address (for example http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Turned off</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Not tested yet</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Online (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Online ({0} models)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>How much animation is used</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Allow reaching the home PC through the relay when you are away</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Try loading the model list again</value></data>

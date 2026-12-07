@@ -109,6 +109,7 @@ public static class SettingsSearchIndex
         new("SettingsWwListHeader", SettingsSections.WorksWith, "list"),
         new("SettingsPeerHostsHeader", SettingsSections.WorksWith, "peerhosts", "SettingsPeerHostsHelp"),
         new("SettingsComfyWorkflowsHeader", SettingsSections.WorksWith, "comfyui"),
+        new("SettingsA1111Header", SettingsSections.WorksWith, "a1111", "SettingsA1111Description"),
     ];
 
     /// <summary>The resource that names a page ("SettingsPageSpeedTitle").</summary>
