@@ -20,7 +20,7 @@ PortalAIHost currently ships Vulkan and CPU engine builds in its MSIX package an
 1. **Hardware-aware model catalogue** (DXGI vendor/VRAM detection, `"requires"` schema, UI visibility/grey-out rules, signed-catalogue workflow, Store vs Personal licence gating).
 2. **NVIDIA CUDA, TensorRT, and RTX/Maxine paths** (on-demand CUDA engine builds, redistributable EULA compliance, FP8/NVFP4 quantisation for RTX 40/50, ComfyUI CUDA integration).
 3. **Full 9-category capability matrix** covering both **NVIDIA-only / best-on-NVIDIA** and **AMD-only / ROCm / NPU** options (Video, Image, Chat/LLM, Speech-to-Text, Text-to-Speech, Upscaling, Face Restore, Live Video Effects, Vision).
-4. **AMD optimisation and CUDA-on-AMD** (legal analysis of NVIDIA's CUDA EULA translation clause, ZLUDA / SCALE / HIPIFY evaluation, native ROCm/HIP on Windows & Linux including **Strix Halo `gfx1151`**, Ryzen AI XDNA 2 NPU via Lemonade / ONNX Runtime GenAI, AMD-specific tools/models, and Unified Memory "Large model mode").
+4. **AMD optimisation and CUDA-on-AMD** (legal analysis of the EULA's output/reverse-engineering restriction (section 1.2 item 8), ZLUDA / SCALE / HIPIFY evaluation, native ROCm/HIP on Windows & Linux including **Strix Halo `gfx1151`**, Ryzen AI XDNA 2 NPU via Lemonade / ONNX Runtime GenAI, AMD-specific tools/models, and Unified Memory "Large model mode").
 5. **Testing, benchmarking, and feedback/learning loops** (NVIDIA real-hardware test plan, AMD reference benchmark template at `docs/benchmarks/amd.md`, and local-first Feedback & learning).
 
 ---
@@ -76,7 +76,7 @@ Memory check rule:
 1. **Signed-catalogue rule:** `catalogue/catalogue.json` and `catalogue/catalogue-gen.json` (and their `.sig` files) are **never edited directly** by automated branches. All new vendor-specific model entries are proposed in `docs/catalogue-*.proposed.json` (following the pattern in [catalogue-gen-wan22.proposed.json](../catalogue-gen-wan22.proposed.json)) for owner review and signing via `scripts/sign-catalogue.ps1`.
 2. **Store vs Personal gating by licence:**
    - **Microsoft Store build (commercial):** Only includes engines and models whose licences explicitly permit commercial use and redistribution (MIT, Apache-2.0, BSD-3-Clause, CC-BY-4.0, NVIDIA Open Model License / OpenMDW-1.1, and NVIDIA SDK Attachment A redistributables where all EULA conditions are met).
-   - **Personal build (non-Store):** May additionally surface non-commercial research models (e.g., S-Lab License 1.0) or experimental paths (e.g., CUDA-on-AMD translation layers such as ZLUDA), always behind an explicit opt-in warning and never enabled by default.
+   - **Personal build (non-Store):** May additionally surface non-commercial research models (e.g., S-Lab License 1.0) or experimental paths (such as **ZLUDA** as **Personal opt-in** only, intersecting the EULA's output/reverse-engineering restriction (section 1.2 item 8)), always behind an explicit opt-in warning and never enabled by default.
 
 ---
 
@@ -104,7 +104,7 @@ Key obligations for distributing `cudart`, `cuBLAS`, and `cuBLASLt` with PortalA
 1. **Binary form, unmodified:** Redistributable files listed in Attachment A may be distributed only in binary/object form, unmodified.
 2. **Material additional functionality:** Must be distributed as part of a larger application (PortalAIHost) that provides material functionality beyond the CUDA libraries.
 3. **End-user flow-down & notices:** End users must be bound by terms at least as protective of NVIDIA's IP as the CUDA EULA, and NVIDIA's copyright/licence notices must be included in `THIRD-PARTY-NOTICES.md` and shown before first CUDA download.
-4. **Hardware restriction:** Licensed for execution on NVIDIA hardware only (see Section 5.1 for the translation-layer prohibition).
+4. **Hardware restriction:** Licensed for execution on NVIDIA hardware only (see Section 5.1 for the EULA's output/reverse-engineering restriction (section 1.2 item 8)).
 
 ### 3.3 TensorRT / TensorRT-LLM and FP8 / NVFP4 Quantisation (RTX 40 & RTX 50)
 
@@ -144,24 +144,24 @@ Every category in PortalAIHost has both an **NVIDIA-only / best-on-NVIDIA** row 
 
 ## 5. AMD Optimisation & CUDA-on-AMD
 
-### 5.1 CUDA Translation Layers & NVIDIA EULA Legal Analysis
+### 5.1 NVIDIA CUDA EULA Output/Reverse-Engineering Restriction (Section 1.2 Item 8) & CUDA-on-AMD Analysis
 
 #### Verified NVIDIA CUDA EULA Clause
-The **NVIDIA CUDA Toolkit End User License Agreement** ([docs.nvidia.com/cuda/eula/index.html](https://docs.nvidia.com/cuda/eula/index.html)) contains an explicit restriction targeting translation layers:
+The **NVIDIA CUDA Toolkit End User License Agreement** ([docs.nvidia.com/cuda/eula/index.html](https://docs.nvidia.com/cuda/eula/index.html)) sets out **the EULA's output/reverse-engineering restriction (section 1.2 item 8)**:
 
 > **"You may not reverse engineer, decompile or disassemble any portion of the output generated using SDK elements for the purpose of translating such output artifacts to target a non-NVIDIA platform."**
 
-#### Evaluation of Translation Options
+#### Evaluation of CUDA-on-AMD Options
 
 | Tool | Mechanism | Current Status (2026) | Licence & Source | Legal Risk vs CUDA EULA | PortalAIHost Policy |
 |---|---|---|---|---|---|
-| **ZLUDA** (`vosen/ZLUDA`) | Binary/PTX runtime translation layer running unmodified CUDA binaries on AMD GPUs (via ROCm/HIP). | Active independent hobby project (AMD corporate funding ended; codebase rewritten cleanly; **ZLUDA 6** released June 2026 adding 32-bit PhysX & Blender texture support, ROCm 7 integration). | Dual **Apache-2.0 OR MIT** ([github.com/vosen/ZLUDA](https://github.com/vosen/ZLUDA)) | **HIGH RISK.** Translating compiled CUDA artifacts at runtime to run on AMD directly intersects the NVIDIA CUDA EULA clause above. | **Personal build ONLY. NEVER in Microsoft Store.** Must be off by default, opt-in behind an explicit warning dialog, and clearly labelled **"Experimental — Not for Commercial / Store Use"**. |
+| **ZLUDA** (`vosen/ZLUDA`) | Binary/PTX runtime compatibility layer running unmodified CUDA binaries on AMD GPUs (via ROCm/HIP). | Active independent hobby project (AMD corporate funding ended; codebase rewritten cleanly; **ZLUDA 6** released June 2026 adding 32-bit PhysX & Blender texture support, ROCm 7 integration). | Dual **Apache-2.0 OR MIT** ([github.com/vosen/ZLUDA](https://github.com/vosen/ZLUDA)) | **HIGH RISK.** Converting compiled CUDA artifacts at runtime to run on AMD directly intersects the EULA's output/reverse-engineering restriction (section 1.2 item 8) above. | **Personal opt-in ONLY. NEVER in Microsoft Store.** Must be off by default, opt-in behind an explicit warning dialog, and clearly labelled **"Experimental — Personal Opt-In Only (Not for Commercial / Store Use)"**. |
 | **SCALE** (Spectral Compute) | Clean-room CUDA C++ compiler toolchain (`nvcc` drop-in) compiling CUDA source directly to native AMD machine code + CUDA-X API replacements. | Active commercial company ($6M funding late 2025); targets **AMD Instinct CDNA 3/4** (MI300/MI350) and NVIDIA; expanding to PyTorch/vLLM. | **Proprietary** ([scale-lang.com](https://scale-lang.com/)). Free for non-commercial/academic only; commercial licensing required for enterprise/CSP. | Lower EULA conflict (compiles source directly without NVIDIA `nvcc` output), **but** proprietary commercial licence & datacentre-only GPU focus. | **Not adopted.** Does not target consumer Windows RDNA 3.5 (`gfx1151`) and cannot be redistributed in Store or Personal desktop builds (`ASSUMPTION`: revisit only if Spectral Compute releases a consumer Windows SDK with redistributable desktop terms). |
-| **HIPIFY / HIP Ports** (`ROCm/HIPIFY`, `ROCm/hipify_torch`) | Build-time source-to-source translation (`hipify-clang`, `hipify-perl`, Python regex) converting open-source CUDA C++ source into portable HIP C++ source. | Mature, actively maintained by AMD as part of ROCm. | **MIT License** ([github.com/ROCm/HIPIFY](https://github.com/ROCm/HIPIFY), [github.com/ROCm/hipify_torch](https://github.com/ROCm/hipify_torch)) | **LOW / CLEAN.** Operates on open-source C++ source code before compilation; does not reverse-engineer or translate NVIDIA SDK binary output. | **Allowed (Store & Personal)** when compiling open-source engines from source, though **native upstream ROCm/HIP builds are preferred**. |
+| **HIPIFY / HIP Ports** (`ROCm/HIPIFY`, `ROCm/hipify_torch`) | Build-time source-to-source conversion (`hipify-clang`, `hipify-perl`, Python regex) converting open-source CUDA C++ source into portable HIP C++ source. | Mature, actively maintained by AMD as part of ROCm. | **MIT License** ([github.com/ROCm/HIPIFY](https://github.com/ROCm/HIPIFY), [github.com/ROCm/hipify_torch](https://github.com/ROCm/hipify_torch)) | **LOW / CLEAN.** Operates on open-source C++ source code before compilation; does not reverse-engineer or convert NVIDIA SDK binary output under the EULA's output/reverse-engineering restriction (section 1.2 item 8). | **Allowed (Store & Personal)** when compiling open-source engines from source, though **native upstream ROCm/HIP builds are preferred**. |
 
-### 5.2 Native AMD Stack (Preferred Over Translation)
+### 5.2 Native AMD Stack (Preferred Over CUDA-on-AMD Binary Compatibility)
 
-Native AMD execution is strictly preferred over any CUDA translation layer for performance, stability, and legal clarity:
+Native AMD execution is strictly preferred over any binary compatibility layer restricted by the EULA's output/reverse-engineering restriction (section 1.2 item 8) for performance, stability, and legal clarity:
 
 1. **`llama.cpp` and `stable-diffusion.cpp` via AMD HIP SDK on Windows:**
    - Both engines are **MIT-licensed** and support native HIP/hipBLAS compilation on Windows (`-DGGML_HIP=ON` for `llama.cpp`, `-DSD_HIPBLAS=ON` for `stable-diffusion.cpp`) with `-DAMDGPU_TARGETS="gfx1151;gfx1100"`.

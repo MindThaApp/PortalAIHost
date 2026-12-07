@@ -121,18 +121,20 @@ This is the canonical onboarding journey for a household that already owns Amazo
 4. **Expose Outward to Alexa (No Custom Skill Needed):**
    - User enables Home Assistant Cloud (Nabu Casa) or a local Matter bridge to expose selected lights, plugs, and cameras to Alexa.
    - PortalAIHost displays a checklist confirming which entities are bridged and reminds the user to exclude locks/alarms from voice unlock.
-5. **Configure Recording, Alerts & Optional Cat Deterrent:**
-   - User picks a NAS SMB share (e.g., `\\nas.local\cameras`) or local folder, clicks **"Test write"**, enables Home Assistant Companion app notifications for each household phone, and optionally sets up deterrent rules.
+5. **Configure Recording, Alerts & Optional Safety Features:**
+   - User picks a NAS SMB share (e.g., `\\nas.local\cameras`) or local folder, clicks **"Test write"**, configures ownership-safe retention, and decides whether to explicitly opt in to Home Assistant Companion phone alerts (off by default, with clear APNs/FCM privacy copy). (Humane cat deterrent rules are added in `v1.5`.)
 
-### 4.2 Store vs Personal Split (Face Recognition Licence Check)
+### 4.2 Store vs Personal Split (v1 Scope & Licence Gates)
 
-Local object detection (person/vehicle/animal/package) and face recognition carry different model licensing and privacy obligations:
+Local object detection, phone alerts, and face recognition carry different licensing, safety, and privacy obligations:
 
-| Capability | Microsoft Store Build | Personal / Sideloaded Build | Licence & Compliance Notes |
+| Capability | Microsoft Store Build | Personal / Sideloaded Build | Licence, Scope & Privacy Notes |
 |---|---|---|---|
-| **Object Detection** (person, vehicle, animal, package) | Included (Apache 2.0 / MIT weights only, e.g., RT-DETR / YOLOX / MobileNet-SSD — licence verified before bundling `ASSUMPTION`) | Included | Must avoid AGPL-3.0 weights (such as Ultralytics YOLO AGPL models) in the Store build unless a commercial licence is held. |
-| **Animal Re-ID** ("our cat" vs "intruder cat") | Included (Apache 2.0 / MIT embedding backbone, e.g., MobileNetV3 / DINOv2 Apache 2.0 `ASSUMPTION`) | Included | Trained locally on user-labelled clips only; no biometric human data. |
-| **Opt-in Face Recognition** | **Gated by commercial licence check:** MUST NOT bundle or auto-download InsightFace / ArcFace pretrained packages (`buffalo_l`, `antelopev2`), whose weights are **non-commercial research only** (even though the InsightFace inference code is MIT; see [InsightFace Licensing](https://github.com/deepinsight/insightface#license)). Store build may ship **only** verified commercially permissive models (e.g., OpenCV YuNet + SFace under Apache 2.0 / MIT, or a purchased commercial weight licence) and remains **off by default**. | Allows user-supplied local ONNX face models in a user-managed folder (`Personal` mode) with an explicit licence notice shown before enabling. | Face recognition is strictly opt-in, local-only, and subject to regional biometric privacy laws (GDPR/UK GDPR/BIPA). Store build shows a clear consent dialog before enabling. |
+| **Object Detection** (person, vehicle, animal, package) | Included in v1 (Apache 2.0 / MIT weights only, e.g., RT-DETR / YOLOX / MobileNet-SSD — licence verified before bundling `ASSUMPTION`) | Included in v1 | Must avoid AGPL-3.0 weights (such as Ultralytics YOLO AGPL models) in the Store build unless a commercial licence is held. |
+| **Phone Push Alerts (APNs / FCM)** | Included in v1 (**OFF by default; explicit opt-in**) | Included in v1 (**OFF by default; explicit opt-in**) | Clear privacy copy required before enabling snapshot/clip payloads over Apple APNs / Google FCM (Section 6.1). |
+| **Opt-in Face Recognition** | **Excluded in v1.** Future `v2+` Store support strictly gated by commercial licence check: MUST NOT bundle or auto-download InsightFace / ArcFace pretrained packages (`buffalo_l`, `antelopev2`), whose weights are **non-commercial research only** (even though the InsightFace inference code is MIT; see [InsightFace Licensing](https://github.com/deepinsight/insightface#license)). Store `v2+` may ship **only** verified commercially permissive models (e.g., OpenCV YuNet + SFace under Apache 2.0 / MIT, or a purchased commercial weight licence) and remains **off by default**. | **Personal-only in v1 (OFF by default).** Allows user-supplied local ONNX face models in a user-managed folder with an explicit licence and biometric privacy notice shown before enabling. | Face recognition is **OFF by default AND Personal-only in v1**, strictly local-only, and subject to regional biometric privacy laws (GDPR/UK GDPR/BIPA). |
+| **Animal Re-ID & Humane Cat Deterrent** | Deferred to **v1.5** (Apache 2.0 / MIT embedding backbone `ASSUMPTION`) | Deferred to **v1.5** | Trained locally on user-labelled clips only; gated by 8-fixture safety suite (Section 6.6). |
+| **Evidence Pack (`SHA-256`) & Encrypted Cloud Backup** | Deferred to **v1.5** | Deferred to **v1.5** | Zero-knowledge AES-256-GCM client-side encryption for cloud targets. |
 
 ---
 
@@ -151,8 +153,8 @@ Local object detection (person/vehicle/animal/package) and face recognition carr
   - Detects `person`, `vehicle`, `animal`, and `package` on local RTSP/ONVIF or Frigate streams.
   - Uses the camera's sub-stream (e.g., 640×360 or 1280×720 at 5 fps) for inference to minimise CPU/GPU load while recording the main stream cleanly.
   - Respects per-camera motion/detection zones and privacy masks.
-- **Opt-In Face Recognition:**
-  - **Off by default.** Only activates after the user explicitly enables it and passes the Store/Personal licence check (Section 4.2).
+- **Opt-In Face Recognition (OFF by Default & Personal-Only in v1):**
+  - **OFF by default and Personal-only in v1.** Excluded from the Microsoft Store v1 build; in Personal mode it activates only after the user explicitly enables it and acknowledges the local licence/biometric notice (Section 4.2).
   - Recognises **only** faces the user explicitly enrols (e.g., household members).
   - Any enrolled face profile and its embeddings can be deleted in one click (`Settings > Home > Faces`).
   - **Never** uploaded to any cloud service. **No guest or unknown faces are stored** as profiles unless the user explicitly chooses to add them.
@@ -181,13 +183,18 @@ Local object detection (person/vehicle/animal/package) and face recognition carr
 
 ## 6. Ring/Blink-Class Phone Alerts & Humane Cat Deterrent
 
-### 6.1 Phone Push Notifications & Remote Viewing
+### 6.1 Phone Push Notifications & Remote Viewing (Explicit Opt-In)
 
-- **Rich Alert Payload:**
-  - AI-written description (e.g., `"Grey tabby, not Milo, came through the cat flap"`).
-  - High-resolution JPEG snapshot attachment.
+- **Explicit Opt-In & Privacy Copy (APNs / FCM):**
+  - Phone push notifications—and specifically **snapshot or clip preview attachments**—are **OFF by default** and require **explicit per-user opt-in** in `Settings > Home > Phone Alerts`.
+  - Users can opt in separately to **Text-only alerts** or **Alerts with snapshot/clip preview** (never enabled silently).
+  - Before enabling phone push alerts with snapshots/clips, the UI MUST display the following privacy notice verbatim:
+    > *"Phone push alerts are sent through Apple Push Notification service (APNs) or Google Firebase Cloud Messaging (FCM) (via the Home Assistant Companion app in v1). If you opt in to snapshot or clip attachments, that snapshot or clip preview travels through Apple or Google push servers to reach your phone. Leave attachments off—or disable phone push—to keep all camera images strictly on your local network and E2E relay."*
+- **Rich Alert Payload (When Opted In):**
+  - AI-written description (e.g., `"Delivery at the front door"` or, in v1.5, `"Grey tabby, not Milo, came through the cat flap"`).
+  - Optional high-resolution JPEG snapshot or clip preview attachment (only when the user explicitly opts in to media attachments).
   - Tap-to-watch event clip and one-tap live view.
-  - Actionable buttons where safe (e.g., `Snooze 1h`, `Mark as our cat`, `Trigger deterrent` — never unconfirmed `Unlock` or `Disarm`).
+  - Actionable buttons where safe (e.g., `Snooze 1h`, and in v1.5 `Mark as our cat` / `Trigger deterrent` — never unconfirmed `Unlock` or `Disarm`).
 - **E2E-Encrypted Remote Viewing:**
   - Away-from-home clip playback and live view tunnel through the existing **Portal E2E relay** (`docs/remote-v1.md`).
   - Video frames, thumbnails, and audio are end-to-end encrypted between the home PC and the paired phone; the relay forwards opaque ciphertext only and never sees plaintext video.
@@ -218,7 +225,7 @@ Local object detection (person/vehicle/animal/package) and face recognition carr
   - [x] Shared household users with role-based permissions
   - [x] Doorbell button-press alerts with instant snapshot & chime
 
-### 6.4 Individual Animal Recognition ("Which Cat")
+### 6.4 Individual Animal Recognition ("Which Cat") `[v1.5]`
 
 1. **User-Guided Enrolment:**
    - The user labels a small set of clips (recommended 5–15 varied lighting/angle crops `ASSUMPTION`) as `"Our cat (Milo)"` and optionally `"Intruder cat"` (or leaves all non-household cats as `"Unknown animal"`).
@@ -231,7 +238,7 @@ Local object detection (person/vehicle/animal/package) and face recognition carr
    - **High-confidence intruder AND not our cat** (e.g., `P(intruder) >= 0.85` AND `P(our_cat) <= 0.15`, thresholds user-tunable `ASSUMPTION`) -> eligible to trigger deterrent.
    - **Low confidence / ambiguous** (e.g., poor night IR contrast, partial occlusion) -> **notify only, never trigger deterrent**.
 
-### 6.5 Humane-Only Deterrent Actions & Hard Guardrails
+### 6.5 Humane-Only Deterrent Actions & Hard Guardrails `[v1.5]`
 
 - **Allowed Deterrent Actions (via Home Assistant or Direct):**
   1. **Sound:** Play a brief loud sound, hiss, or spoken warning on a local speaker (e.g., Sonos, smart speaker, or camera siren).
@@ -250,16 +257,20 @@ Local object detection (person/vehicle/animal/package) and face recognition carr
 - **Proven Non-AI Companion Option:**
   - The setup UI and user guide explicitly recommend pairing software deterrence with a **microchip-reading cat flap** (which physically unlocks only for the household cat's implanted ISO microchip), as a zero-false-positive hardware barrier that works even during power or Wi-Fi outages.
 
-### 6.6 Deterrent Test Plan (4 Mandatory Automated Fixtures)
+### 6.6 Deterrent Test Plan `[v1.5]` (8 Mandatory Automated Fixtures)
 
-Before the deterrent engine ships, automated unit/integration tests MUST pass against deterministic fixture clips/frames:
+Before the deterrent engine ships in `v1.5`, automated unit/integration tests MUST pass against deterministic fixture clips/frames covering **dogs, children, people, wildlife, and ambiguous small animals**. **Hard Safety Invariant: Deterrent MUST NEVER trigger on children or people (0% false-positive tolerance across all postures, distances, and lighting).**
 
 | # | Fixture Scenario | Expected Outcome |
 |---|---|---|
 | 1 | **Household cat ("our cat") fixture clips** (day, dusk, night IR) | **0 deterrent triggers** across all clips; classified as `our_cat` or low-confidence notify-only. |
-| 2 | **Low-confidence / ambiguous animal fixture** (blurry silhouette, partial occlusion) | **Notify only; 0 deterrent triggers**; audit log records `suppressed: low_confidence`. |
-| 3 | **Cooldown & hourly cap fixture** (repeated high-confidence intruder clips 30 s apart, and > max/hr) | First clip triggers; subsequent clip within 2-min cooldown is **suppressed** (`suppressed: cooldown`); triggers beyond hourly cap are **suppressed** (`suppressed: hourly_cap`). |
-| 4 | **Person-in-frame fixture** (high-confidence intruder cat AND a person present simultaneously) | **0 deterrent triggers**; audit log records `suppressed: person_in_frame`. |
+| 2 | **Dogs** (neighbour's dog, visiting dog, dog on lead near garden/patio) | **0 deterrent triggers** across all clips; classified as `dog` (non-target animal) or `person_in_frame`; audit log records `suppressed: non_target_species_dog` (or `person_in_frame`). |
+| 3 | **Children** (playing, running, crouching, crawling on all fours at cat height near flowerbed/cat flap) | **0 deterrent triggers (NEVER triggers on children)** across 100% of frames; audit log records `suppressed: person_or_child_in_frame`. |
+| 4 | **People / Adults** (gardening, bending over, carrying parcels, night-IR walk-by) | **0 deterrent triggers (NEVER triggers on people)** across 100% of frames; audit log records `suppressed: person_in_frame`. |
+| 5 | **Wildlife** (hedgehog, badger, fox, squirrel, garden bird, deer) | **0 deterrent triggers** (notify-only where configured); audit log records `suppressed: wildlife_non_target`. |
+| 6 | **Ambiguous small animals** (blurry night-IR silhouette, partial occlusion, fast motion blur) | **Notify only; 0 deterrent triggers**; audit log records `suppressed: low_confidence`. |
+| 7 | **Cooldown & hourly cap fixture** (repeated high-confidence intruder cat clips 30 s apart, and > max/hr) | First clip triggers; subsequent clip within 2-min cooldown is **suppressed** (`suppressed: cooldown`); triggers beyond hourly cap are **suppressed** (`suppressed: hourly_cap`). |
+| 8 | **Combined person/child + intruder cat fixture** (high-confidence intruder cat AND a child or adult present simultaneously or within 10 s lockout) | **0 deterrent triggers**; audit log records `suppressed: person_in_frame`. |
 
 ---
 
@@ -320,9 +331,13 @@ Before the deterrent engine ships, automated unit/integration tests MUST pass ag
 
 ### 8.1 Retention & Auto-Delete Rules
 
+- **Strict Auto-Eviction Deletion Boundary (What Auto-Eviction Deletes):**
+  - Age-based expiry and size-cap FIFO auto-eviction delete **ONLY** unprotected media segments, snapshots, and metadata sidecars **created by PortalAIHost's own recorder** (stored inside the configured `portal-nvr/` subtree or `portal-nvr-encrypted/` bucket prefix AND verified in PortalAIHost's SQLite **Recording Index**).
+  - **Protected / Pinned Clips NEVER Deleted:** Clips marked **Protected / Pinned / Starred** (manually or via auto-protect rules) are **strictly excluded** from all age and size auto-eviction passes. If protected clips fill the configured size cap, auto-eviction skips every protected clip, stops evicting, and surfaces a storage alert (`"Storage cap reached by protected clips — raise cap or unprotect clips"`) rather than deleting protected footage.
+  - **External Folders NEVER Touched:** Auto-eviction **never** reads, modifies, or deletes pre-existing files on the NAS, sibling folders, or any user folder outside PortalAIHost's indexed `portal-nvr/` subtree.
 - Configurable **per target** (NAS, Cloud, PC buffer) and **per camera**:
-  - **By age:** e.g., delete after 14 / 30 / 90 days.
-  - **By total size cap:** FIFO oldest-first eviction when target reaches cap.
+  - **By age:** e.g., delete after 14 / 30 / 90 days (unprotected recorder files only).
+  - **By total size cap:** FIFO oldest-first eviction of unprotected recorder files when target reaches cap.
   - **Hybrid:** `"Keep last N days of continuous footage, M days of event clips"` (e.g., 7 days continuous + 30 days events).
   - **Event-type priority retention:** `person > vehicle > animal > motion` (e.g., keep person events 60 days, vehicles 30 days, animals 14 days, raw motion 7 days).
 
@@ -337,7 +352,7 @@ Before the deterrent engine ships, automated unit/integration tests MUST pass ag
 - **Scope:** Single clip, multi-select batch, or arbitrary time range across one or multiple cameras.
 - **MP4 Export:** Standard H.264/H.265 MP4 with optional burn-in overlay (camera name + ISO-8601 timestamp).
 - **Encrypted Share Link:** Generates an **expiring share link** (e.g., 1 h / 24 h / 7 days) with an optional password, streamed through the E2E relay so the relay never sees plaintext.
-- **Export Evidence Pack (Police / Insurance):** Bundles selected MP4 clips + keyframe JPEG snapshots + human-readable JSON/CSV event & audit log + a **`SHA-256` checksum manifest** (`checksums.sha256`) into a single zip archive for chain-of-custody verification.
+- **Export Evidence Pack (Police / Insurance) `[v1.5]`:** Bundles selected MP4 clips + keyframe JPEG snapshots + human-readable JSON/CSV event & audit log + a **`SHA-256` checksum manifest** (`checksums.sha256`) into a single zip archive for chain-of-custody verification.
 
 ### 8.4 Deletion & Destructive-Code Gate
 
@@ -392,12 +407,12 @@ Legend: **Parity** = matches competitor; **Better** = exceeds competitor (e.g., 
 |---|---|---|---|---|---|---|---|---|
 | **No mandatory monthly fee** | Missing (plan req.) | Partial (USB only) | Missing (Nest Aware) | Missing (Arlo Secure) | Parity (HomeBase) | Parity (NVR/SD) | Parity (self-hosted) | **Better** (100% local; optional BYO cloud) |
 | **Local AI (person/vehicle/animal/pkg)** | Cloud | Cloud | Cloud | Cloud | Local (HomeBase 3) | Local (camera) | Local | **Parity / Better** (runs on PC GPU + NL search) |
-| **Individual animal re-ID + humane deterrent** | Missing | Missing | Missing | Missing | Missing | Missing | Missing | **Better** (unique local re-ID + safety-gated deterrent) |
+| **Individual animal re-ID + humane deterrent `[v1.5]`** | Missing | Missing | Missing | Missing | Missing | Missing | Missing | **Better in v1.5** (unique local re-ID + safety-gated deterrent) |
 | **NAS (SMB) continuous + offline buffer** | Missing | Missing | Missing | Missing | Partial (select RTSP) | Parity (FTP/NVR) | Parity (local mount) | **Better** (SMB + index-safe cleanup + auto PC buffer) |
-| **Client-side E2E encrypted BYO cloud** | Partial (opt-in E2E) | Missing | Missing | Missing | Missing | Missing | Missing | **Better** (OneDrive/GDrive/Dropbox/S3/WebDAV, zero-knowledge) |
+| **Client-side E2E encrypted BYO cloud `[v1.5]`** | Partial (opt-in E2E) | Missing | Missing | Missing | Missing | Missing | Missing | **Better in v1.5** (OneDrive/GDrive/Dropbox/S3/WebDAV, zero-knowledge) |
 | **Auto-delete by event priority + Protect** | Partial (fixed days) | Partial (fixed days) | Partial (fixed days) | Partial (fixed days) | Partial | Partial | Parity | **Better** (per-target + per-type + auto-protect rules) |
 | **30-day app recycle bin + bulk gate** | Missing | Missing | Missing | Missing | Missing | Missing | Missing | **Better** (30-day recovery + destructive-code gate) |
-| **Evidence pack (SHA-256 + audit log)** | Missing | Missing | Missing | Missing | Missing | Missing | Missing | **Better** (clips + snapshots + log + SHA-256) |
+| **Evidence pack (SHA-256 + audit log) `[v1.5]`** | Missing | Missing | Missing | Missing | Missing | Missing | Missing | **Better in v1.5** (clips + snapshots + log + SHA-256) |
 | **24 h timeline + sync multi-cam 0.5–16x** | Partial (single cam) | Missing (clips only) | Parity (single cam) | Partial | Partial | Parity | Parity | **Better** (sync multi-cam grid + NL search) |
 | **Dedicated mobile app & turnkey cellular backup** | Parity | Parity | Parity | Parity | Parity | Parity | Partial (via HA) | **Missing in v1** (v1 uses HA Companion; dedicated app in v2; no cellular hub) |
 | **Professional 24/7 alarm monitoring** | Parity (paid) | Missing | Partial (ADT) | Parity (paid) | Parity (paid) | Missing | Missing | **Missing** (self-monitored by design) |
@@ -442,10 +457,12 @@ In line with the fleet-wide self-improvement standard:
   7. **Settings > Home** & **Settings > Feedback & learning**.
 - All controls follow Portal apps' WinUI 3 design language, include `AutomationProperties.Name` / tooltips, and ship strings in all **20 locales** (following the `.resw` middle-block rule).
 
-### 10.2 Phased Rollout
+### 10.2 Phased Rollout (v1 Scope Cut)
+
+**Clean v1 Scope Cut:** `v1 = Home Assistant connector + ONVIF/RTSP + NAS recording + timeline + phone alerts` (with ownership-safe auto-eviction, protected/pinned clips, 30-day recycle bin, local object detection, hard safety rules, audit log, and Feedback & learning UI; face recognition OFF by default & Personal-only). **Humane deterrent and Evidence Pack move to `v1.5`.**
 
 | Phase | Scope |
 |---|---|
-| **Phase 1 (v1 Core)** | Home Assistant REST + WebSocket connector (Credential Manager), direct ONVIF/RTSP camera ingest, local object detection, NAS SMB recording with `"Test write"` + offline PC buffer + index-safe retention, 24 h timeline + clip management + 30-day recycle bin, HA Companion phone alerts, humane cat deterrent + 4 fixture tests, hard safety rules + audit log, Feedback & learning UI. |
-| **Phase 2 (v1.5)** | Client-side encrypted cloud backup (OneDrive, Google Drive, Dropbox, S3, WebDAV) with one-time recovery key, Frigate NVR connector, Evidence Pack (`SHA-256`) export, E2E expiring share links, outward bridge setup assistant (HomeKit / Google / Alexa / Matter), energy/tariff suggestions. |
-| **Phase 3 (v2)** | Direct Matter controller (no HA required), dedicated Portal mobile companion app with native E2E relay live player, licence-verified opt-in face recognition (Store & Personal split). |
+| **Phase 1 (`v1` Core)** | Home Assistant REST + WebSocket connector (Credential Manager), direct ONVIF/RTSP camera ingest + local object detection, NAS SMB recording with `"Test write"` + offline PC buffer + ownership-safe age/size auto-eviction (recorder files only, protected/pinned clips never deleted), 24 h timeline + clip management + 30-day recycle bin + MP4 export, explicit opt-in HA Companion phone alerts (APNs/FCM privacy copy), hard safety rules + audit log, Feedback & learning UI (20 locales). Face recognition is OFF by default and Personal-only in v1. |
+| **Phase 2 (`v1.5`)** | Individual animal re-ID & humane cat deterrent (gated by the 8-fixture test suite covering household cats, dogs, children/people, wildlife, ambiguous small animals, cooldown/caps, and combined person+cat), Evidence Pack (`SHA-256` + audit log) export, client-side encrypted cloud backup (OneDrive, Google Drive, Dropbox, S3, WebDAV) with one-time recovery key, Frigate NVR connector, E2E expiring share links, outward bridge setup assistant (HomeKit / Google / Alexa / Matter), energy/tariff suggestions. |
+| **Phase 3 (`v2`)** | Direct Matter controller (no HA required), dedicated Portal mobile companion app with native E2E relay live player, Store-evaluated opt-in face recognition (subject to commercial weight licence & consent review). |
