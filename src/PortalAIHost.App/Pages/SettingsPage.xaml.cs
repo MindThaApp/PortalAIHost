@@ -84,6 +84,7 @@ public sealed partial class SettingsPage : Page
         HomeTitle.Visibility = Visibility.Collapsed;
         BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Visible;
         TopicTitle.Text = Home.Card(page).Title;
+        TopicNew.Since = NewBadgeRule.SinceForPage(page);
         Scroller.ChangeView(null, 0, null, true);
         PlayDrillIn();
         DispatcherQueue.TryEnqueue(() =>
@@ -103,6 +104,7 @@ public sealed partial class SettingsPage : Page
         HomeHost.Visibility = Visibility.Visible;
         HomeTitle.Visibility = Visibility.Visible;
         BackButton.Visibility = CrumbRoot.Visibility = CrumbChevron.Visibility = TopicTitle.Visibility = Visibility.Collapsed;
+        TopicNew.Since = null;
         _ = Home.RefreshAsync();
         if (left is not null) DispatcherQueue.TryEnqueue(() => _homeControl.FocusCard(left));
     }

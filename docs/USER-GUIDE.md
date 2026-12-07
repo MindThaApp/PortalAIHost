@@ -256,6 +256,10 @@ Tool access lets a script, an editor or a command-line program on this PC use th
 
 Works with lets this app use the models of other apps that already run on this PC, such as Ollama, LM Studio or Jan. It is off by default. Open **Settings > Works with**, turn on **Use apps I already have** and choose **Look again** to see which of these apps are running. Choose **Add** next to the ones you want, or **Add manually** to type an address such as 127.0.0.1:8080. These apps work through the address they publish on this PC, and only addresses on this PC are accepted. If an app asks for an API key, paste it once: it stays on this PC, protected for your Windows account, and is never shown again. Each app shows whether it is running and how many models it has, and what each model can do is shown in words; when an app does not say, it reads “Not reported by this app”, and you can tick the ability yourself if you know the model has it. Then open **Devices and apps** and switch on **Use models from apps you run, such as Ollama** for each app you allow; it is off by default. **Remove** only removes the connection, and nothing is deleted from the other app. This app is not affiliated with these apps; their names are used only to say which apps it can use.
 
+### Editors and chat apps (MCP), personal build only
+
+The personal build includes a small program, `portal-ai-host-mcp.exe`, that lets editors and chat apps that support MCP use the models on this PC. Open **Settings > Tool access**. In the card **Editors and chat apps (MCP)**, choose **Create token for MCP** (it ticks chat and embeddings, and you check it before the token is made), then choose **Copy config** and paste the text into the app's MCP settings. Put your token where the text says “paste your tool token here”: the copied text never contains a token. The card shows where the program is; when it is not next to the app, it comes with the personal build. The program only reaches this PC, and **Revoke** under Tool access stops it at once.
+
 ---
 
 ## 6. Try it

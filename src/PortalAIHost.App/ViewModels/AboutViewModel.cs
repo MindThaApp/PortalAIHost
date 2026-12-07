@@ -46,15 +46,20 @@ public sealed partial class AboutViewModel : ObservableObject
 /// <summary>What's new for this release: a few highlight cards, each with a link to its page.</summary>
 public sealed class WhatsNewViewModel
 {
-    public WhatsNewViewModel(IStrings s)
+    public WhatsNewViewModel(IStrings s, bool? includeMcp = null)
     {
         Heading = s.Format("Vm_WhatsNewHeading", Links.WhatsNewVersion);
-        Cards = new[]
+        var cards = new List<WhatsNewCard>
         {
             Card(s, "Vm_Wn1", ""),
             Card(s, "Vm_Wn22", "settings"),
             Card(s, "Vm_Wn23", "settings"),
+            Card(s, "Vm_Wn24", "settings/works-with"),
+            Card(s, "Vm_Wn25", "settings/works-with"),
         };
+        // The MCP server is part of the personal build only; the Store build never mentions it.
+        if (includeMcp ?? !BuildFlavour.IsStoreBuild) cards.Add(Card(s, "Vm_Wn26", "settings/tools/mcp"));
+        Cards = cards;
     }
 
     private static WhatsNewCard Card(IStrings s, string key, string page) =>

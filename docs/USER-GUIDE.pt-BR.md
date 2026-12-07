@@ -213,6 +213,10 @@ O acesso de ferramentas permite que um script, um editor ou um programa de linha
 
 “Funciona com” permite que este app use os modelos de outros apps que já rodam neste PC, como Ollama, LM Studio ou Jan. Vem desativado por padrão. Abra **Configurações > Funciona com**, ative **Usar os apps que já tenho** e escolha **Procurar de novo** para ver quais estão rodando. Escolha **Adicionar** ao lado dos que você quer, ou **Adicionar manualmente** para digitar um endereço como 127.0.0.1:8080. Esses apps funcionam pelo endereço que publicam neste PC, e só são aceitos endereços deste PC. Se um app pedir uma chave de API, cole-a uma vez: ela fica neste PC, protegida para sua conta do Windows, e nunca é mostrada de novo. Cada app mostra se está rodando e quantos modelos tem, e o que cada modelo faz aparece em palavras; quando o app não informa, aparece “Não informado por este app”, e você pode marcar o recurso se souber que o modelo o tem. Depois abra **Dispositivos e aplicativos** e ative **Usar modelos de apps que você executa, como o Ollama** para cada app que você permitir; vem desativado por padrão. **Remover** só remove a conexão, e nada é excluído do outro app. Este app não tem afiliação com esses apps; os nomes deles são usados só para dizer quais apps ele pode usar.
 
+### Editores e apps de chat (MCP), somente na versão pessoal
+
+A versão pessoal inclui um pequeno programa, `portal-ai-host-mcp.exe`, que permite a editores e apps de chat compatíveis com MCP usar os modelos deste PC. Abra **Configurações > Acesso a ferramentas**. No cartão “Editors and chat apps (MCP)” (exibido em inglês), escolha **Create token for MCP** (chat e embeddings vêm marcados, e você confere tudo antes de o token ser criado), depois **Copy config** e cole o texto nas configurações MCP do app. Coloque seu token onde o texto diz “paste your tool token here”: o texto copiado nunca contém um token. O cartão mostra onde está o programa; se ele não estiver ao lado do app, vem com a versão pessoal. O programa só alcança este PC, e **Revogar** em Acesso a ferramentas o interrompe na hora.
+
 ---
 
 ## 6. Experimente

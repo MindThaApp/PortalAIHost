@@ -237,7 +237,7 @@ public class SettingsHomeTests
         using var _r = rig;
         foreach (var card in home.Cards)
         {
-            Assert.Equal(card.Title, card.AutomationName);
+            Assert.Equal(card.IsNew ? "Vm_NewBadgeName:" + card.Title : card.Title, card.AutomationName);
             Assert.StartsWith(card.Sentence, card.AutomationHelp);
         }
     }

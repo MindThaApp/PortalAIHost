@@ -1585,4 +1585,31 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="AppsGuide.Content" xml:space="preserve"><value>Open the guide</value></data>
   <data name="AppsGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
   <data name="AppsGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
+  <data name="Vm_Wn24Title" xml:space="preserve"><value>La página «Funciona con»</value></data>
+  <data name="Vm_Wn24Body" xml:space="preserve"><value>Ajustes tiene una página nueva, «Funciona con». Encuentra aplicaciones de IA en este PC, como Ollama, Jan, LM Studio y Open WebUI, para que otras aplicaciones usen sus modelos a través del host.</value></data>
+  <data name="Vm_Wn25Title" xml:space="preserve"><value>Llamadas a herramientas y dónde se ejecutan los chats</value></data>
+  <data name="Vm_Wn25Body" xml:space="preserve"><value>Los modelos de otras aplicaciones ahora pueden participar en llamadas a herramientas a través del host, con límites de tamaño estrictos. Cada modelo también indica si se ejecuta en este PC o en un PC vinculado.</value></data>
+  <data name="Vm_Wn26Title" xml:space="preserve"><value>Conecta editores con MCP</value></data>
+  <data name="Vm_Wn26Body" xml:space="preserve"><value>La versión personal incluye un servidor MCP para que editores y aplicaciones de chat usen tus modelos. Una tarjeta nueva en Ajustes, Acceso a herramientas, copia la configuración e inicia un token.</value></data>
+  <data name="Vm_NewBadgeName" xml:space="preserve"><value>Nuevo: {0}</value></data>
+  <data name="NewBadgeText.Text" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nuevo en esta versión</value></data>
+  <data name="SettingsMcpHeader.Text" xml:space="preserve"><value>Editors and chat apps (MCP)</value></data>
+  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP lets editors and chat apps that support it use your models. They start a small program (portal-ai-host-mcp) and use a tool token to ask the Host. Create a token with the chat and embeddings scopes, copy the setup into the app&apos;s MCP settings, then put your token where the snippet says.</value></data>
+  <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>Let an editor or chat app on this PC use your models through the Host. Copy the setup into its MCP settings.</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copy config</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
+  <data name="SettingsMcpCopyText.Text" xml:space="preserve"><value>Copy config</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Create token for MCP</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the create dialog with chat and embeddings ticked. You check it before the token is made.</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the create dialog with chat and embeddings ticked. You check it before the token is made.</value></data>
+  <data name="SettingsMcpTokenText.Text" xml:space="preserve"><value>Create token</value></data>
+  <data name="SettingsMcpGuide.Content" xml:space="preserve"><value>User guide</value></data>
+  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
+  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
+  <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
+  <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
+  <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
 </root>

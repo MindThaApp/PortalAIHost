@@ -115,10 +115,23 @@ public sealed partial class ToolAccessViewModel : ObservableObject
     /// once. The token text lives only in local variables here and is never put in a property or a message.
     /// </summary>
     [RelayCommand]
-    private async Task CreateAsync()
+    private Task CreateAsync() => CreateFromAsync(new ToolTokenDraft());
+
+    /// <summary>
+    /// The same create flow with a name and scopes filled in beforehand (the MCP card asks for chat and embeddings). The
+    /// dialog still shows them and its Create button is still the approval, so the user can change anything.
+    /// </summary>
+    public Task CreateForAsync(string name, params string[] scopes)
+    {
+        var draft = new ToolTokenDraft { Name = name };
+        draft.Scopes.Clear();
+        foreach (var scope in scopes.Where(Portal.AiHost.Contracts.ToolScopes.IsValid)) draft.Scopes.Add(scope);
+        return CreateFromAsync(draft);
+    }
+
+    private async Task CreateFromAsync(ToolTokenDraft draft)
     {
         if (!CanCreate) return;
-        var draft = new ToolTokenDraft();
         if (!await _tokenDialogs.ShowCreateAsync(draft).ConfigureAwait(false)) return;
         if (draft.Problem(_s) is { } problem)
         {

@@ -1,0 +1,27 @@
+<UserControl
+    x:Class="PortalAIHost.App.Controls.NewBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False"
+    Visibility="Collapsed">
+    <!-- The small "New" tag. Shows while Since equals the release the What's new page covers; see NewBadgeRule. -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <StaticResource x:Key="NewBadgeForeground" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                    <StaticResource x:Key="NewBadgeBorder" ResourceKey="AccentTextFillColorPrimaryBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="NewBadgeForeground" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="NewBadgeBorder" Color="{ThemeResource SystemColorHotlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border x:Name="NewBadgeRoot" x:Uid="NewBadgeRoot" VerticalAlignment="Center" CornerRadius="9" Padding="8,1" BorderThickness="1"
+            BorderBrush="{ThemeResource NewBadgeBorder}">
+        <TextBlock x:Uid="NewBadgeText" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
+                   Foreground="{ThemeResource NewBadgeForeground}" AutomationProperties.AccessibilityView="Raw" />
+    </Border>
+</UserControl>

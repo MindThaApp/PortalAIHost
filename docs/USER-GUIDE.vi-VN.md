@@ -252,6 +252,10 @@ Truy cập công cụ cho phép một tập lệnh, trình soạn thảo hoặc 
 
 “Hoạt động với” cho phép ứng dụng này dùng mô hình của các ứng dụng khác đang chạy sẵn trên PC này, như Ollama, LM Studio hoặc Jan. Mặc định tắt. Mở **Cài đặt > Hoạt động với**, bật **Dùng các ứng dụng tôi đã có** rồi chọn **Tìm lại** để xem ứng dụng nào đang chạy. Chọn **Thêm** bên cạnh ứng dụng bạn muốn, hoặc **Thêm thủ công** để nhập địa chỉ như 127.0.0.1:8080. Các ứng dụng này hoạt động qua địa chỉ chúng công bố trên PC này, và chỉ địa chỉ trên PC này được chấp nhận. Nếu ứng dụng yêu cầu khóa API, hãy dán một lần: khóa nằm lại trên PC này, được bảo vệ cho tài khoản Windows của bạn và không bao giờ hiển thị lại. Mỗi ứng dụng cho biết nó có đang chạy không và có bao nhiêu mô hình, còn khả năng của từng mô hình được ghi bằng chữ; khi ứng dụng không cho biết, sẽ ghi “Ứng dụng này không báo cáo”, và bạn có thể tự đánh dấu khả năng đó nếu biết mô hình có. Sau đó mở **Thiết bị và ứng dụng** và bật **Dùng mô hình từ các ứng dụng bạn chạy, như Ollama** cho từng ứng dụng bạn cho phép; mặc định tắt. **Xóa** chỉ xóa kết nối, không có gì bị xóa khỏi ứng dụng kia. Ứng dụng này không liên kết với các ứng dụng đó; tên của chúng chỉ được dùng để nói ứng dụng này có thể dùng những ứng dụng nào.
 
+### Trình chỉnh sửa và ứng dụng trò chuyện (MCP), chỉ bản cá nhân
+
+Bản cá nhân có một chương trình nhỏ, `portal-ai-host-mcp.exe`, cho phép trình chỉnh sửa và ứng dụng trò chuyện hỗ trợ MCP dùng các mô hình trên PC này. Mở **Cài đặt > Truy cập công cụ**. Trong thẻ “Editors and chat apps (MCP)” (hiển thị bằng tiếng Anh), chọn **Create token for MCP** (chat và embeddings đã được chọn, và bạn kiểm tra mọi thứ trước khi mã thông báo được tạo), rồi chọn **Copy config** và dán văn bản vào cài đặt MCP của ứng dụng. Đặt mã thông báo của bạn vào chỗ văn bản ghi “paste your tool token here”: văn bản được sao chép không bao giờ chứa mã thông báo. Thẻ cho biết chương trình ở đâu; nếu nó không nằm cạnh ứng dụng thì nó đi kèm bản cá nhân. Chương trình chỉ với tới PC này, và **Thu hồi** trong Truy cập công cụ sẽ dừng nó ngay.
+
 ---
 
 ## 6. Thử
