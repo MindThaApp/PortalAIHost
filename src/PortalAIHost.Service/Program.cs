@@ -291,6 +291,7 @@ internal static class Program
             LoadTimeout = TimeSpan.FromSeconds(120),
             IdleUnloadAfter = TimeSpan.FromMinutes(5),
             SmartAppControl = SmartAppControl,
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
         });
         return new VoiceService(
             new VoiceServiceOptions
@@ -314,6 +315,7 @@ internal static class Program
             EngineTag = cuda.EngineTag,
             CudaDriverVersion = cuda.DriverVersion,
             SmartAppControl = SmartAppControl,
+            Log = line => Trace.WriteLine("Portal AI Host: " + line),
             ResolveBinary = (spec, cpu) =>
             {
                 // CUDA first when it is downloaded, verified and the card and driver suit it; otherwise Vulkan, then the processor.

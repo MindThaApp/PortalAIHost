@@ -59,6 +59,9 @@ public sealed class EngineSupervisorOptions
     public Func<TimeSpan?>? IdleUnloadPolicy { get; init; }
 
     public TimeSpan KillWait { get; init; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>Host log line sink (plain status lines only: never prompts, paths or keys).</summary>
+    public Action<string>? Log { get; init; }
 }
 
 /// <summary>
@@ -601,7 +604,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
     }
 
-    private async Task TearDownRunAsync(Run run)
+    private async Task<TimeSpan?> TearDownRunAsync(Run run, Stopwatch? unloadWatch = null)
     {
         run.StopRequested = true;
         try
@@ -625,6 +628,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         {
         }
 
+        TimeSpan? exitElapsed = unloadWatch?.Elapsed;
         run.Http.Dispose();
         run.Proc.Dispose();
         lock (_sync)
@@ -635,9 +639,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 _current = null;
             }
         }
+
+        return exitElapsed;
     }
 
-    private async Task StopCoreAsync(string? reason, bool alreadyStopping = false)
+    private async Task<TimeSpan?> StopCoreAsync(string? reason, bool alreadyStopping = false, Stopwatch? unloadWatch = null)
     {
         Run? run;
         lock (_sync)
@@ -657,7 +663,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 SetState(EngineState.Stopped, 0, reason);
             }
 
-            return;
+            return null;
         }
 
         if (!alreadyStopping)
@@ -665,8 +671,9 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             SetState(EngineState.Stopping, 0, reason);
         }
 
-        await TearDownRunAsync(run).ConfigureAwait(false);
+        var exitElapsed = await TearDownRunAsync(run, unloadWatch).ConfigureAwait(false);
         SetState(EngineState.Stopped, 0, reason);
+        return exitElapsed;
     }
 
     private async Task CleanupFailedAsync()
@@ -922,8 +929,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 
                     if (due)
                     {
+                        var unloadWatch = Stopwatch.StartNew();
                         StateChanged?.Invoke(this, new EngineStateChange(_kind, EngineState.Stopping, 0, reason));
-                        await StopCoreAsync(reason, alreadyStopping: true).ConfigureAwait(false);
+                        var exitElapsed = await StopCoreAsync(reason, alreadyStopping: true, unloadWatch: unloadWatch).ConfigureAwait(false);
+                        if (exitElapsed is { } lag)
+                        {
+                            _o.Log?.Invoke(FormatIdleUnloadLog(_kind, lag));
+                        }
                     }
                 }
                 finally
@@ -935,6 +947,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         catch (OperationCanceledException)
         {
         }
+    }
+
+    internal static string FormatIdleUnloadLog(string kind, TimeSpan elapsed)
+    {
+        var ms = Math.Max(0, (long)Math.Round(elapsed.TotalMilliseconds));
+        return FormattableString.Invariant($"idle unload {kind}: engine exited in {ms} ms");
     }
 
     // ---- requests -----------------------------------------------------------------

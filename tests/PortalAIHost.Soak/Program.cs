@@ -156,6 +156,22 @@ internal static class Soak
             var total = TimeSpan.FromMinutes(o.Minutes);
             var clock = Stopwatch.StartNew();
             var counts = new Counters();
+            var idleTracker = new SoakIdleTracker(o.IdleSeconds);
+            pipe.EngineStateChanged += (_, e) =>
+            {
+                var q = counts.QuietFor(clock);
+                if (e.State == "stopping" && !counts.Stop && q >= TimeSpan.FromSeconds(Math.Max(0, o.IdleSeconds - 2)))
+                {
+                    idleTracker.MarkStopping(e.Kind, Stopwatch.GetTimestamp());
+                }
+                else if (e.State == "stopped")
+                {
+                    if (idleTracker.MarkStopped(e.Kind, Stopwatch.GetTimestamp()) is { } measured)
+                    {
+                        Log($"idle unload exit measured ({e.Kind}): {measured.TotalMilliseconds:F0} ms");
+                    }
+                }
+            };
             var ttft = new List<double>();
             var load = Task.Run(() => LoadAsync(apps, o, clock, total, counts, ttft, Log));
             var killTimes = new[] { total * 0.33, total * 0.66 };
@@ -179,13 +195,30 @@ internal static class Soak
                     foreach (var e in Engines(bin).Take(1)) { Log($"injected engine kill pid {e.Id}"); e.Kill(); }
                     killed++;
                 }
-                // Idle phase: once the loop has been quiet for longer than the idle timeout, no engine may remain.
+                // Idle phase: once the loop has been quiet for longer than idle timeout + measured exit time + 10 s, no engine may remain.
                 var quiet = counts.QuietFor(clock);
-                if (quiet > TimeSpan.FromSeconds(o.IdleSeconds + 20) && !counts.UnloadChecked)
+                if (quiet < TimeSpan.FromSeconds(Math.Max(0, o.IdleSeconds - 2)))
                 {
-                    counts.UnloadChecked = true;
-                    unloadChecked++;
-                    if (Engines(bin).Length > 0) failures.Add($"engine still running {quiet.TotalSeconds:F0}s after the last request (idle unload {o.IdleSeconds}s)");
+                    idleTracker.ClearPendingIfActive();
+                }
+                else if (quiet >= TimeSpan.FromSeconds(o.IdleSeconds))
+                {
+                    var engineCount = Engines(bin).Length;
+                    if (engineCount == 0 && idleTracker.RecordProcessExitIfPending(quiet) is { } observedExit)
+                    {
+                        Log($"idle unload exit observed: {observedExit.TotalMilliseconds:F0} ms");
+                    }
+
+                    if (quiet > idleTracker.CurrentDeadline() && !counts.UnloadChecked)
+                    {
+                        counts.UnloadChecked = true;
+                        unloadChecked++;
+                        if (engineCount > 0)
+                        {
+                            var exitUsed = idleTracker.EffectiveExitTime;
+                            failures.Add($"engine still running {quiet.TotalSeconds:F0}s after the last request (idle unload {o.IdleSeconds}s, exit {exitUsed.TotalSeconds:F1}s + 10s)");
+                        }
+                    }
                 }
                 await Task.Delay(1000);
             }
