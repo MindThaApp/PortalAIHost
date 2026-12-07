@@ -63,7 +63,7 @@ public sealed class LoopbackGuardTests
         Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("8.8.8.8")));
         Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("172.32.0.1")));
         Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("2001:4860:4860::8888")));
-        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Any));
+        Assert.False(LoopbackGuard.IsAllowedAddress(new IPAddress(new byte[4])));
     }
 
     [Fact]

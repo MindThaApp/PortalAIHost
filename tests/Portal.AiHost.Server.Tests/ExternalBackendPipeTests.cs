@@ -101,7 +101,7 @@ public sealed class ExternalBackendPipeTests
 
     [Theory]
     [InlineData("https://127.0.0.1:1234")]
-    [InlineData("http://192.168.1.5:1234")]
+    [InlineData("http://8.8.8.8:1234")]
     [InlineData("http://127.0.0.1:41890")]
     public async Task UnsafeAddressesAreRefusedOverThePipe(string address)
     {
