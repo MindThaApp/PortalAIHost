@@ -21,7 +21,7 @@
         </StackPanel>
 
         <!-- Scrollable middle tiles (20 px tray tile radius per portal-design.md 4.4) -->
-        <ScrollViewer IsTabStop="False" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="10">
                 <!-- Live active job row (shown only while generating; zero clutter when idle) -->
                 <Border CornerRadius="20" Padding="16,14"
