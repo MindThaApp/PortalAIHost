@@ -31,7 +31,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
         await Tools.CreateCommand.ExecuteAsync(null);
-        DispatcherQueue.TryEnqueue(() => CreateButton.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() => Anchor_create.Focus(FocusState.Programmatic));
     }
 
     private async void OnRevoke(object sender, RoutedEventArgs e)
@@ -42,7 +42,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() =>
         {
             if (opener.XamlRoot is not null && opener is Control { IsEnabled: true, Visibility: Visibility.Visible } c && c.Focus(FocusState.Programmatic)) return;
-            if (!CreateButton.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
+            if (!Anchor_create.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
         });
     }
 }

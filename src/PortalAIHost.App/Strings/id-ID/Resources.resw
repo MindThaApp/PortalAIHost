@@ -1571,4 +1571,10 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Tidak tersedia</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Tidak ada model terpasang. Pembuatan musik akan muncul di sini saat model tersedia.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Kode status: {0}</value></data>
+  <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
+  <data name="Vm_PalettePairDevice" xml:space="preserve"><value>Pair a device</value></data>
+  <data name="Vm_PaletteCreateToken" xml:space="preserve"><value>Create a tool token</value></data>
+  <data name="Vm_PaletteConnectEditor" xml:space="preserve"><value>Connect an editor (MCP)</value></data>
+  <data name="Vm_PaletteLookForApps" xml:space="preserve"><value>Look for apps (Works with)</value></data>
 </root>

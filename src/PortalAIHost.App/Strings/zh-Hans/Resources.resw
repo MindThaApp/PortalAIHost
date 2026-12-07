@@ -1571,4 +1571,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>不可用</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>未安装模型。有可用模型后，音乐创作将显示在此处。</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>状态代码：{0}</value></data>
+  <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
+  <data name="Vm_PalettePairDevice" xml:space="preserve"><value>Pair a device</value></data>
+  <data name="Vm_PaletteCreateToken" xml:space="preserve"><value>Create a tool token</value></data>
+  <data name="Vm_PaletteConnectEditor" xml:space="preserve"><value>Connect an editor (MCP)</value></data>
+  <data name="Vm_PaletteLookForApps" xml:space="preserve"><value>Look for apps (Works with)</value></data>
 </root>

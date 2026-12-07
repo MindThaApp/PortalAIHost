@@ -217,11 +217,14 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
         IAppState state,
         IHostControl host,
         Action<string> navigate,
-        Func<Task> showShortcuts)
+        Func<Task> showShortcuts,
+        bool? includeMcp = null)
     {
+        var withMcp = includeMcp ?? !BuildFlavour.IsStoreBuild;
         var pagesGroup = strings.Get("Vm_PaletteGroupPages");
         var profilesGroup = strings.Get("Vm_PaletteGroupProfiles");
         var actionsGroup = strings.Get("Vm_PaletteGroupActions");
+        var settingsGroup = strings.Get("Vm_PaletteGroupSettings");
 
         var list = new List<CommandPaletteItem>
         {
@@ -248,11 +251,43 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
                 async () => { try { await host.LoadEngineAsync().ConfigureAwait(false); } catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { } }),
             new("cmd.unload", strings.Get("Vm_PaletteUnloadModel"), actionsGroup, "\uE71A", null, "command", "unload stop free memory ram vram",
                 async () => { try { await host.UnloadEngineAsync().ConfigureAwait(false); } catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { } }),
+            new("cmd.pair", strings.Get("Vm_PalettePairDevice"), actionsGroup, "", null, "command", "pair phone tablet device qr code remote",
+                () => { navigate("settings/devices/pair"); return Task.CompletedTask; }),
+            new("cmd.token", strings.Get("Vm_PaletteCreateToken"), actionsGroup, "", null, "command", "tool token key script developer access api",
+                () => { navigate("settings/tools/create"); return Task.CompletedTask; }),
+            new("cmd.workswith", strings.Get("Vm_PaletteLookForApps"), actionsGroup, "", null, "command", "works with apps ollama jan lm studio open webui detect find",
+                () => { navigate("settings/works-with/detected"); return Task.CompletedTask; }),
             new("cmd.shortcuts", strings.Get("Vm_PaletteShortcuts"), actionsGroup, "\uE765", null, "command", "keyboard shortcuts keys help", showShortcuts),
             new("cmd.feedback", strings.Get("Vm_PaletteFeedback"), actionsGroup, "\uED15", null, "command", "send feedback report issue suggest",
                 () => { navigate("about"); return Task.CompletedTask; }),
         };
 
+        // One row per Settings topic, so every topic is one search away. Plain search only: "@" stays for the main pages.
+        foreach (var page in SettingsSections.Pages)
+        {
+            var title = strings.Get(SettingsSearchIndex.PageTitleUid(page) + "/Text");
+            list.Add(new("settings." + page, strings.Format("Vm_PaletteSettingsTopic", title), settingsGroup, SettingsGlyph(page), null, "setting",
+                "settings " + strings.Get(SettingsSearchIndex.SynonymKey(page)), () => { navigate("settings/" + page); return Task.CompletedTask; }));
+        }
+
+        if (withMcp)
+        {
+            list.Add(new("cmd.mcp", strings.Get("Vm_PaletteConnectEditor"), actionsGroup, "", null, "command", "mcp editor cursor chat app connect tool server",
+                () => { navigate("settings/tools/mcp"); return Task.CompletedTask; }));
+        }
+
         return list;
     }
+
+    private static string SettingsGlyph(string page) => page switch
+    {
+        SettingsSections.Ai => "",
+        SettingsSections.Speed => "",
+        SettingsSections.Models => "",
+        SettingsSections.WorksWith => "",
+        SettingsSections.Devices => "",
+        SettingsSections.Look => "",
+        SettingsSections.Privacy => "",
+        _ => "",
+    };
 }

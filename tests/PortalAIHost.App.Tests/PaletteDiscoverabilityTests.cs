@@ -1,0 +1,89 @@
+using PortalAIHost.App.Services;
+using PortalAIHost.App.ViewModels;
+
+namespace PortalAIHost.App.Tests;
+
+/// <summary>The command palette reaches every Settings topic and the main actions through the Settings deep links.</summary>
+public class PaletteDiscoverabilityTests
+{
+    private static IReadOnlyList<CommandPaletteItem> Build(Rig rig, List<string> navigated, bool mcp) =>
+        CommandPaletteViewModel.BuildDefaultItems(rig.Strings, rig.State, rig.Host, navigated.Add, () => Task.CompletedTask, mcp);
+
+    [Fact]
+    public async Task Every_settings_topic_has_a_palette_row_that_opens_it()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var navigated = new List<string>();
+        var items = Build(rig, navigated, mcp: true);
+        foreach (var page in SettingsSections.Pages)
+        {
+            var item = Assert.Single(items, i => i.Id == "settings." + page);
+            Assert.Equal("setting", item.Kind);
+            await item.Execute();
+        }
+
+        Assert.Equal(SettingsSections.Pages.Select(p => "settings/" + p), navigated);
+        // Each link is one the Settings page understands.
+        foreach (var link in navigated) Assert.NotNull(SettingsSections.Parse(link["settings/".Length..]).Page);
+    }
+
+    [Theory]
+    [InlineData("cmd.pair", "settings/devices/pair")]
+    [InlineData("cmd.token", "settings/tools/create")]
+    [InlineData("cmd.workswith", "settings/works-with/detected")]
+    [InlineData("cmd.mcp", "settings/tools/mcp")]
+    public async Task Action_rows_open_the_right_settings_anchor(string id, string expected)
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var navigated = new List<string>();
+        var item = Assert.Single(Build(rig, navigated, mcp: true), i => i.Id == id);
+        Assert.Equal("command", item.Kind);
+        await item.Execute();
+        Assert.Equal([expected], navigated);
+        var (page, anchor) = SettingsSections.Parse(expected["settings/".Length..]);
+        Assert.NotNull(page);
+        Assert.NotNull(anchor);
+    }
+
+    [Fact]
+    public void The_mcp_row_is_left_out_when_the_build_has_no_mcp()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var items = Build(rig, [], mcp: false);
+        Assert.DoesNotContain(items, i => i.Id == "cmd.mcp");
+        Assert.Contains(items, i => i.Id == "cmd.pair");
+    }
+
+    [Fact]
+    public void Settings_rows_are_found_by_plain_search_but_not_by_the_pages_prefix()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var items = Build(rig, [], mcp: true);
+        var palette = new CommandPaletteViewModel(rig.Strings, () => items);
+        palette.Open();
+        palette.Query = "SettingsPageSpeedTitle/Text";
+        Assert.Contains(palette.FilteredItems, i => i.Id == "settings.speed");
+        palette.Query = "@SettingsPageSpeedTitle";
+        Assert.Empty(palette.FilteredItems);
+    }
+
+    [Fact]
+    public void The_palette_button_tooltip_names_the_shortcut()
+    {
+        var resw = File.ReadAllText(Path.Combine(AppDir(), "Strings", "en-US", "Resources.resw"));
+        Assert.Matches(@"PaletteTriggerButton\.\[using:Microsoft\.UI\.Xaml\.Controls\]ToolTipService\.ToolTip"" xml:space=""preserve""><value>[^<]*Ctrl\+K", resw);
+    }
+
+    private static string AppDir()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "src", "PortalAIHost.App");
+            if (Directory.Exists(candidate)) return candidate;
+            dir = dir.Parent;
+        }
+
+        throw new DirectoryNotFoundException("App folder not found above the test output.");
+    }
+}

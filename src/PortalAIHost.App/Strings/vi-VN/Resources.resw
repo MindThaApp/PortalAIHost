@@ -1568,4 +1568,10 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Chưa cài mô hình. Tính năng tạo nhạc sẽ xuất hiện ở đây khi có mô hình.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Mã trạng thái: {0}</value></data>
+  <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
+  <data name="Vm_PalettePairDevice" xml:space="preserve"><value>Pair a device</value></data>
+  <data name="Vm_PaletteCreateToken" xml:space="preserve"><value>Create a tool token</value></data>
+  <data name="Vm_PaletteConnectEditor" xml:space="preserve"><value>Connect an editor (MCP)</value></data>
+  <data name="Vm_PaletteLookForApps" xml:space="preserve"><value>Look for apps (Works with)</value></data>
 </root>
