@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "catalogue_version": 6,
+  "published": "2026-12-07",
+  "notes": "PROPOSED DRAFT ONLY — DO NOT SHIP UNSIGNED. Companion to docs/specs/image-models.md. All unverified commits, file sizes and SHA-256 hashes carry placeholder markers until pinned from Hugging Face LFS metadata and signed into catalogue/catalogue-gen.json. Contains Store-safe commercially licensed image models only (HunyuanImage excluded: NOT LICENSED FOR UK USE; SD 3.5 and FLUX non-commercial variants omitted from Store draft).",
+  "models": [
+    {
+      "id": "sdxl-lightning-4step",
+      "display_name": "SDXL Lightning (4-step fast)",
+      "family": "sdxl",
+      "maker": "ByteDance / Stability AI",
+      "engine": "stable-diffusion-cpp",
+      "kind": "image",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "CreativeML-OpenRAIL++-M",
+        "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
+        "commercial_ok": true
+      },
+      "quality": 62,
+      "params_total_b": 3.5,
+      "params_active_b": 3.5,
+      "quant": "fp16",
+      "hf_repo": "ByteDance/SDXL-Lightning",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "sdxl_lightning_4step.safetensors",
+          "role": "checkpoint",
+          "size": 6938078334,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/PLACEHOLDER-COMMIT/sdxl_lightning_4step.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 6938078334,
+        "n_layers": 32,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 8,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler",
+        "max_side": 1536
+      },
+      "advice": {
+        "summary": "Immediate sd.cpp-ready 4-step image generator for 6 to 8 GB graphics cards.",
+        "good_for": [
+          "rapid 1024x1024 drafts",
+          "AMD and NVIDIA 6–8 GB cards on Vulkan today"
+        ],
+        "caveats": [
+          "older SDXL architecture; weaker text rendering than FLUX.2 or Qwen-Image"
+        ],
+        "hardware": "Graphics card with 6 GB or more, 16 GB of system memory"
+      },
+      "notes": "Placeholder draft. Runs on pinned sd.cpp (master-1142-908965d) with zero SdCppArgs changes."
+    },
+    {
+      "id": "flux1-schnell-q4",
+      "display_name": "FLUX.1 schnell (Q4_K_M)",
+      "family": "flux",
+      "maker": "Black Forest Labs",
+      "engine": "stable-diffusion-cpp",
+      "kind": "image",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell/blob/main/LICENSE.md",
+        "commercial_ok": true
+      },
+      "quality": 76,
+      "params_total_b": 12.0,
+      "params_active_b": 12.0,
+      "quant": "Q4_K_M diffusion + Q4_K_M T5-XXL + CLIP-L",
+      "hf_repo": "city96/FLUX.1-schnell-gguf",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "flux1-schnell-Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 7000000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/PLACEHOLDER-COMMIT/flux1-schnell-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "t5-v1_1-xxl-encoder-Q4_K_M.gguf",
+          "role": "t5xxl",
+          "hf_repo": "city96/t5-v1_1-xxl-encoder-gguf",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 3600000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/PLACEHOLDER-COMMIT/t5-v1_1-xxl-encoder-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "clip_l.safetensors",
+          "role": "clip_l",
+          "hf_repo": "comfyanonymous/flux_text_encoders",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 246144152,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/PLACEHOLDER-COMMIT/clip_l.safetensors"
+          ]
+        },
+        {
+          "name": "ae.safetensors",
+          "role": "vae",
+          "hf_repo": "black-forest-labs/FLUX.1-schnell",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 335304388,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 11181448540,
+        "n_layers": 38,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 8,
+      "recommended_vram_gb": 12,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler",
+        "max_side": 1536
+      },
+      "advice": {
+        "summary": "Apache-2.0 12B 4-step image model that runs on sd.cpp today.",
+        "good_for": [
+          "high-detail 1024x1024 images in 4 steps",
+          "commercial-safe baseline on 8–12 GB cards"
+        ],
+        "caveats": [
+          "requires CPU offload for T5-XXL on 8 GB cards"
+        ],
+        "hardware": "Graphics card with 8 GB or more (12 GB recommended), 16–32 GB of system memory"
+      },
+      "notes": "Placeholder draft. Runs on pinned sd.cpp today with zero SdCppArgs changes."
+    },
+    {
+      "id": "flux2-klein-4b-q4",
+      "display_name": "FLUX.2 klein 4B (Fast Default, Q4_K_M)",
+      "family": "flux2",
+      "maker": "Black Forest Labs",
+      "engine": "comfyui",
+      "kind": "image",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md",
+        "commercial_ok": true
+      },
+      "quality": 78,
+      "params_total_b": 4.0,
+      "params_active_b": 4.0,
+      "quant": "Q4_K_M diffusion + Q4_K_M Qwen3-4B",
+      "hf_repo": "black-forest-labs/FLUX.2-klein-4B",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "flux-2-klein-4b-Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 2600000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/PLACEHOLDER-COMMIT/flux-2-klein-4b-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "Qwen3-4B-Q4_K_M.gguf",
+          "role": "llm",
+          "hf_repo": "Qwen/Qwen3-4B-GGUF",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 2500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/PLACEHOLDER-COMMIT/Qwen3-4B-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "flux2_ae.safetensors",
+          "role": "vae",
+          "hf_repo": "black-forest-labs/FLUX.2-klein-4B",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 336000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 5436000000,
+        "n_layers": 24,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 8,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler",
+        "max_side": 1536
+      },
+      "advice": {
+        "summary": "Recommended Store-safe Fast default: compact 4B FLUX.2 model in Apache-2.0.",
+        "good_for": [
+          "very fast 1024x1024 generation on 6–8 GB graphics cards",
+          "shared Qwen3-4B text encoder with Z-Image-Turbo"
+        ],
+        "caveats": [
+          "routes via ComfyUI today; switches to sd.cpp once --llm flag is wired in SdCppArgs"
+        ],
+        "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
+      },
+      "notes": "Placeholder draft. Switch engine to stable-diffusion-cpp once SdCppArgs maps --llm and family flux2."
+    },
+    {
+      "id": "z-image-turbo-q4",
+      "display_name": "Z-Image Turbo 6B (Q4_K_M)",
+      "family": "z-image",
+      "maker": "Alibaba Tongyi Lab",
+      "engine": "comfyui",
+      "kind": "image",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/blob/main/LICENSE",
+        "commercial_ok": true
+      },
+      "quality": 80,
+      "params_total_b": 6.0,
+      "params_active_b": 6.0,
+      "quant": "Q4_K_M diffusion + Q4_K_M Qwen3-4B",
+      "hf_repo": "leejet/Z-Image-Turbo-GGUF",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "z_image_turbo-Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 4100000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/PLACEHOLDER-COMMIT/z_image_turbo-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "Qwen3-4B-Q4_K_M.gguf",
+          "role": "llm",
+          "hf_repo": "Qwen/Qwen3-4B-GGUF",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 2500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/PLACEHOLDER-COMMIT/Qwen3-4B-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "ae.safetensors",
+          "role": "vae",
+          "hf_repo": "Tongyi-MAI/Z-Image-Turbo",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 170000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 6770000000,
+        "n_layers": 30,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 8,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 8,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler",
+        "max_side": 1536
+      },
+      "advice": {
+        "summary": "Fast 8-step 6B photoreal and bilingual-text model under Apache-2.0.",
+        "good_for": [
+          "photorealistic images in 8 steps on 6–8 GB cards",
+          "English and Chinese text rendering"
+        ],
+        "caveats": [
+          "routes via ComfyUI today; switches to sd.cpp once --llm flag is wired in SdCppArgs"
+        ],
+        "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
+      },
+      "notes": "Placeholder draft. Switch engine to stable-diffusion-cpp once SdCppArgs maps --llm and family z-image."
+    },
+    {
+      "id": "qwen-image-2512-q4",
+      "display_name": "Qwen-Image-2512 (Best Quality Default, Q4_K_M)",
+      "family": "qwen-image",
+      "maker": "Alibaba Qwen",
+      "engine": "comfyui",
+      "kind": "image",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/LICENSE",
+        "commercial_ok": true
+      },
+      "quality": 90,
+      "params_total_b": 20.0,
+      "params_active_b": 20.0,
+      "quant": "Q4_K_M diffusion + FP8 Qwen2.5-VL text encoder",
+      "hf_repo": "Qwen/Qwen-Image-2512",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "qwen-image-2512-Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 13500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Qwen/Qwen-Image-2512/resolve/PLACEHOLDER-COMMIT/qwen-image-2512-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "role": "llm",
+          "hf_repo": "Comfy-Org/Qwen-Image_ComfyUI",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 8500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/PLACEHOLDER-COMMIT/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+          ]
+        },
+        {
+          "name": "qwen_image_vae.safetensors",
+          "role": "vae",
+          "hf_repo": "Comfy-Org/Qwen-Image_ComfyUI",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 254000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/PLACEHOLDER-COMMIT/split_files/vae/qwen_image_vae.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 22254000000,
+        "n_layers": 60,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 12,
+      "recommended_vram_gb": 16,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 25,
+        "default_cfg_scale": 4.0,
+        "sampler": "euler",
+        "max_side": 2048
+      },
+      "advice": {
+        "summary": "Recommended Store-safe Best Quality default: 20B Apache-2.0 model with flagship realism and typography.",
+        "good_for": [
+          "photorealistic portraits and natural textures",
+          "accurate in-image text and graphic layout"
+        ],
+        "caveats": [
+          "large download (~22 GB combined); needs 12–16 GB VRAM and 32 GB system RAM with offload"
+        ],
+        "hardware": "Graphics card with 12 GB or more (16 GB recommended), 32 GB of system memory"
+      },
+      "notes": "Placeholder draft. Pair with Qwen-Image-Lightning LoRA (~810 MB) for 4/8-step generation. Can switch to sd.cpp once --llm is wired."
+    },
+    {
+      "id": "qwen-image-edit-2511-q4",
+      "display_name": "Qwen-Image-Edit-2511 (Editing Default, Q4_K_M)",
+      "family": "qwen-image",
+      "maker": "Alibaba Qwen",
+      "engine": "comfyui",
+      "kind": "image",
+      "category": "image-edit",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/LICENSE",
+        "commercial_ok": true
+      },
+      "quality": 90,
+      "params_total_b": 20.0,
+      "params_active_b": 20.0,
+      "quant": "Q4_K_M diffusion + shared FP8 Qwen2.5-VL text encoder",
+      "hf_repo": "Qwen/Qwen-Image-Edit-2511",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "qwen-image-edit-2511-Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 13500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/resolve/PLACEHOLDER-COMMIT/qwen-image-edit-2511-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "role": "llm",
+          "hf_repo": "Comfy-Org/Qwen-Image_ComfyUI",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 8500000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/PLACEHOLDER-COMMIT/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+          ]
+        },
+        {
+          "name": "qwen_image_vae.safetensors",
+          "role": "vae",
+          "hf_repo": "Comfy-Org/Qwen-Image_ComfyUI",
+          "hf_commit": "PLACEHOLDER-COMMIT",
+          "size": 254000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/PLACEHOLDER-COMMIT/split_files/vae/qwen_image_vae.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 22254000000,
+        "n_layers": 60,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 12,
+      "recommended_vram_gb": 16,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 1024,
+        "default_height": 1024,
+        "default_steps": 25,
+        "default_cfg_scale": 4.0,
+        "sampler": "euler",
+        "max_side": 2048
+      },
+      "advice": {
+        "summary": "Recommended Store-safe Editing default: instruction-based single and multi-image editing under Apache-2.0.",
+        "good_for": [
+          "natural-language retouching, object removal and style transfer",
+          "identity preservation and multi-image compositing"
+        ],
+        "caveats": [
+          "shares Qwen2.5-VL encoder and VAE with Qwen-Image-2512; needs 12–16 GB VRAM and 32 GB RAM"
+        ],
+        "hardware": "Graphics card with 12 GB or more (16 GB recommended), 32 GB of system memory"
+      },
+      "notes": "Placeholder draft. Routed via ComfyUI for multi-reference and Lightning LoRA workflows."
+    }
+  ]
+}
