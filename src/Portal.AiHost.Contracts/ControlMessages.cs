@@ -1500,6 +1500,8 @@ public sealed class DiscoveryProgressEvent
 public sealed class WatchedFoldersResult
 {
     public List<string> Folders { get; init; } = [];
+}
+
 // ---- Paired Peer Host backends ---------------------------------------------------------------------------------
 
 /// <summary>Paired Portal AI Host backends configured on this host (admin pipe only).</summary>
