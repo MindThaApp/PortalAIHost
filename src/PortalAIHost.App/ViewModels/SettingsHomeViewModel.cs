@@ -30,6 +30,12 @@ public sealed partial class SettingsCardViewModel : ObservableObject
 
     public string Title { get; }
 
+    /// <summary>The release this topic arrived in while it is new, else null. The card shows a "New" tag for it.</summary>
+    public string? NewSince => NewBadgeRule.SinceForPage(Page);
+
+    /// <summary>True while the "New" tag shows on this card.</summary>
+    public bool IsNew => NewBadgeRule.IsNew(NewSince);
+
     [ObservableProperty] private string _sentence;
     [ObservableProperty] private bool _isPlaceholder = true;
     [ObservableProperty] private string _pill = "";
@@ -255,7 +261,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
             card.PillGlyph = text.Kind switch { PillKind.On => TickGlyph, PillKind.Off => PauseGlyph, _ => "" };
             card.Changed = _settings.Available && SettingsViewModel.RestorablePages.Contains(card.Page) && _settings.InspectRestore(card.Page).Any(i => !i.IsDefault);
             card.ChangedText = card.Changed ? _s.Get("Vm_Home_Changed") : "";
-            card.AutomationName = card.Title;
+            card.AutomationName = card.IsNew ? _s.Format("Vm_NewBadgeName", card.Title) : card.Title;
             card.AutomationHelp = card.Changed ? text.Sentence + " " + _s.Get("Vm_Home_ChangedHelp") : text.Sentence;
         }
     }

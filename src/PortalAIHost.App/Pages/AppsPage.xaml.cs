@@ -11,9 +11,13 @@ public sealed partial class AppsPage : Page
     {
         ViewModel = new AppsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs);
         InitializeComponent();
+        GuideLink.NavigateUri = new Uri(Links.UserGuideUrl);
     }
 
     public AppsViewModel ViewModel { get; }
+
+    // A script or editor gets in with a tool token: Settings, Tool access, Create token.
+    private void OnCreateToken(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => AppServices.NavigateTo?.Invoke("settings/tools/create");
 
     protected override async void OnNavigatedTo(NavigationEventArgs e) => await ViewModel.LoadAsync();
 

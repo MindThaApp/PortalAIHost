@@ -19,13 +19,47 @@
             </StackPanel>
         </Border>
 
+        <!-- Personal build only: x:Load keeps the card out of the Store package's page entirely. -->
+        <Border x:Name="Anchor_mcp" Style="{StaticResource SettingsCard}" x:Load="{x:Bind ShowMcp}">
+            <StackPanel Spacing="12">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE943;" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Uid="SettingsMcpHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                        <ctl:NewBadge Since="1.0.11" />
+                        <ctl:InfoTip HelpKey="SettingsMcpHelp" SubjectKey="SettingsMcpHeader" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Uid="SettingsMcpDescription" Style="{StaticResource SettingsCardDescription}" />
+                <TextBlock Text="{x:Bind Mcp.PathLine}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Uid="SettingsMcpCopy" Command="{x:Bind Mcp.CopyConfigCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8C8;" FontSize="16" />
+                            <TextBlock x:Uid="SettingsMcpCopyText" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Uid="SettingsMcpToken" Command="{x:Bind Mcp.CreateTokenCommand}" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="16" />
+                            <TextBlock x:Uid="SettingsMcpTokenText" />
+                        </StackPanel>
+                    </Button>
+                    <HyperlinkButton x:Uid="SettingsMcpGuide" NavigateUri="{x:Bind GuideUri}" />
+                </StackPanel>
+                <TextBlock Text="{x:Bind Mcp.CopyNote, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Border>
+
         <Grid ColumnSpacing="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="Anchor_list" x:Uid="SettingsToolsListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level2" />
-            <Button x:Name="CreateButton" x:Uid="SettingsToolsCreate" Grid.Column="1" Click="OnCreate" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
+            <Button x:Name="Anchor_create" x:Uid="SettingsToolsCreate" Grid.Column="1" Click="OnCreate" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="16" />
                     <TextBlock x:Uid="SettingsToolsCreateText" />

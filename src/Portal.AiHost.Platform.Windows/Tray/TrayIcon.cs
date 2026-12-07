@@ -2,8 +2,11 @@ using System.Runtime.InteropServices;
 
 namespace Portal.AiHost.Platform.Windows.Tray;
 
+/// <summary>One extra row of the tray's right-click menu.</summary>
+public sealed record TrayMenuEntry(string Text, Action Invoke);
+
 /// <summary>
-/// Plain <c>Shell_NotifyIcon</c> tray icon with Open and Quit, on its own message-loop thread. Its hidden
+/// Plain <c>Shell_NotifyIcon</c> tray icon with Open, Quit and the rows the host adds, on its own message-loop thread. Its hidden
 /// top-level window also receives <c>WM_POWERBROADCAST</c> (resume from sleep) and <c>WM_QUERYENDSESSION</c> /
 /// <c>WM_ENDSESSION</c> (shutdown, logoff, update), so the host can stop cleanly.
 /// Events are raised on the tray thread; handlers should hand work off quickly.
@@ -32,7 +35,7 @@ public sealed unsafe partial class TrayIcon : IDisposable
     private const uint NifMessage = 1, NifIcon = 2, NifTip = 4;
     private const uint MfString = 0, MfSeparator = 0x800;
     private const uint TpmReturnCmd = 0x100, TpmRightButton = 0x2;
-    private const int CmdOpen = 1, CmdQuit = 2;
+    private const int CmdOpen = 1, CmdQuit = 2, CmdExtraFirst = 100;
 
     private static readonly Dictionary<nint, TrayIcon> Windows = new();
     private static readonly Lock WindowsGate = new();
@@ -66,6 +69,12 @@ public sealed unsafe partial class TrayIcon : IDisposable
     public event EventHandler<(int X, int Y)>? PopupRequested;
 
     public event EventHandler? QuitRequested;
+
+    /// <summary>
+    /// Extra rows for the right-click menu, between Open and Quit. Asked each time the menu opens, on the tray thread, so
+    /// it must answer quickly. A row's action is started on the thread pool.
+    /// </summary>
+    public Func<IReadOnlyList<TrayMenuEntry>>? ExtraMenu { get; set; }
 
     public event EventHandler? Resumed;
 
@@ -314,12 +323,31 @@ public sealed unsafe partial class TrayIcon : IDisposable
         return null;
     }
 
+    // The menu keeps to a few rows: anything past three extra rows is left out.
+    private IReadOnlyList<TrayMenuEntry> ExtraRows()
+    {
+        try
+        {
+            return ExtraMenu?.Invoke() is { } rows ? [.. rows.Take(3)] : [];
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return [];
+        }
+    }
+
     private void ShowMenu()
     {
         var menu = CreatePopupMenu();
         try
         {
             AppendMenuW(menu, MfString, CmdOpen, _openText);
+            var extra = ExtraRows();
+            for (var i = 0; i < extra.Count; i++)
+            {
+                AppendMenuW(menu, MfString, (nint)(CmdExtraFirst + i), extra[i].Text);
+            }
+
             AppendMenuW(menu, MfSeparator, 0, null);
             AppendMenuW(menu, MfString, CmdQuit, _quitText);
             GetCursorPos(out var pt);
@@ -332,6 +360,11 @@ public sealed unsafe partial class TrayIcon : IDisposable
             else if (cmd == CmdQuit)
             {
                 QuitRequested?.Invoke(this, EventArgs.Empty);
+            }
+            else if (cmd >= CmdExtraFirst && cmd - CmdExtraFirst < extra.Count)
+            {
+                var action = extra[cmd - CmdExtraFirst].Invoke;
+                _ = Task.Run(action);
             }
         }
         finally

@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Pages.Settings;
@@ -10,6 +11,8 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
     public ToolsSettings(ToolAccessViewModel tools)
     {
         Tools = tools;
+        Mcp = new McpCardViewModel(AppServices.Strings, McpCardViewModel.FindExe(AppContext.BaseDirectory), CopyText,
+            () => tools.CreateForAsync("MCP", McpCardViewModel.Scopes));
         InitializeComponent();
         tools.PropertyChanged += OnToolsChanged;
         Unloaded += (_, _) => tools.PropertyChanged -= OnToolsChanged;
@@ -18,7 +21,34 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
 
     public ToolAccessViewModel Tools { get; }
 
-    public void ShowAnchor(string? anchor) => SettingsAnchors.Show(this, anchor);
+    /// <summary>The MCP card (personal build only).</summary>
+    public McpCardViewModel Mcp { get; }
+
+    /// <summary>False in the Store build: the MCP card is never created there.</summary>
+    public bool ShowMcp => !BuildFlavour.IsStoreBuild;
+
+    public Uri GuideUri { get; } = new(Links.UserGuideUrl);
+
+    public void ShowAnchor(string? anchor)
+    {
+        // A link to the MCP card does nothing in the Store build.
+        if (!ShowMcp && string.Equals(anchor, "mcp", StringComparison.OrdinalIgnoreCase)) return;
+        SettingsAnchors.Show(this, anchor);
+    }
+
+    private static void CopyText(string text)
+    {
+        try
+        {
+            var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            package.SetText(text);
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+            // The clipboard can be busy; the user can press Copy config again.
+        }
+    }
 
     private void OnToolsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -31,7 +61,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
         await Tools.CreateCommand.ExecuteAsync(null);
-        DispatcherQueue.TryEnqueue(() => CreateButton.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() => Anchor_create.Focus(FocusState.Programmatic));
     }
 
     private async void OnRevoke(object sender, RoutedEventArgs e)
@@ -42,7 +72,7 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() =>
         {
             if (opener.XamlRoot is not null && opener is Control { IsEnabled: true, Visibility: Visibility.Visible } c && c.Focus(FocusState.Programmatic)) return;
-            if (!CreateButton.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
+            if (!Anchor_create.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
         });
     }
 }

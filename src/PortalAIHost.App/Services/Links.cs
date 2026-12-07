@@ -8,6 +8,9 @@ public static class Links
     /// <summary>Feedback and suggestions go to the contact address on the privacy page.</summary>
     public const string FeedbackUrl = "mailto:mindthaapp@gmail.com?subject=Portal%20AI%20Host%20feedback";
 
+    /// <summary>The online user guide (the Settings, Tool access and Works with pages are explained there).</summary>
+    public const string UserGuideUrl = "https://mindthaapp.github.io/portal-ai-host/guide.html";
+
     public const string LlamaCppUrl = "https://github.com/ggml-org/llama.cpp";
 
     /// <summary>The release whose What's new notes ship in this build.</summary>

@@ -41,7 +41,18 @@
                 </ItemsControl>
             </StackPanel>
             <TextBlock x:Uid="AppsApprovedHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <TextBlock x:Uid="AppsNone" Visibility="{x:Bind ViewModel.NoClients, Mode=OneWay}" TextWrapping="Wrap" />
+            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.NoClients, Mode=OneWay}">
+                <TextBlock x:Uid="AppsNone" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Uid="AppsCreateToken" Click="OnCreateToken" Style="{StaticResource AccentButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE943;" FontSize="16" />
+                            <TextBlock x:Uid="AppsCreateTokenText" />
+                        </StackPanel>
+                    </Button>
+                    <HyperlinkButton x:Name="GuideLink" x:Uid="AppsGuide" />
+                </StackPanel>
+            </StackPanel>
             <ItemsControl ItemsSource="{x:Bind ViewModel.Clients}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:ClientRowViewModel">

@@ -11,7 +11,8 @@ namespace PortalAIHost.App.Services;
 /// <param name="Page">One of <see cref="SettingsSections.Pages"/>.</param>
 /// <param name="Anchor">The part of the page to open, or null for the page itself.</param>
 /// <param name="HelpKey">Resource name of the longer help text, also searched, or null.</param>
-public sealed record SettingsSearchEntry(string TitleUid, string Page, string? Anchor, string? HelpKey = null);
+/// <param name="PersonalOnly">True for a setting the Store build does not have; search leaves it out there.</param>
+public sealed record SettingsSearchEntry(string TitleUid, string Page, string? Anchor, string? HelpKey = null, bool PersonalOnly = false);
 
 /// <summary>A setting that matched a search, with the words to show for it.</summary>
 public sealed record SettingsSearchHit(string Title, string PageTitle, string Page, string? Anchor)
@@ -99,6 +100,7 @@ public static class SettingsSearchIndex
         new("SettingsToolsHeader", SettingsSections.Tools, "access"),
         new("SettingsToolsEnable", SettingsSections.Tools, "enable"),
         new("SettingsToolsListHeader", SettingsSections.Tools, "list"),
+        new("SettingsMcpHeader", SettingsSections.Tools, "mcp", "SettingsMcpHelp", PersonalOnly: true),
 
         // Works with
         new("SettingsWwEnable", SettingsSections.WorksWith, "enable"),
@@ -196,10 +198,11 @@ public sealed class SettingsSearch
 
     private readonly List<Item> _items = [];
 
-    public SettingsSearch(IStrings strings)
+    public SettingsSearch(IStrings strings, bool storeBuild = BuildFlavour.IsStoreBuild)
     {
         foreach (var entry in SettingsSearchIndex.Entries)
         {
+            if (storeBuild && entry.PersonalOnly) continue;
             var title = TitleOf(strings, entry.TitleUid);
             var pageTitle = TitleOf(strings, SettingsSearchIndex.PageTitleUid(entry.Page));
             var words = pageTitle;

@@ -166,7 +166,7 @@ $crashEnv = if ($Store) { 'store' } else { 'dev' }
 if ($Store -and -not $hasCrashDsn) { Write-Warning 'No crash-report address found: this build will not send crash reports.' }
 
 function Invoke-Publish([string]$project, [string[]]$extra) {
-    $log = & dotnet publish $project -c Release @extra "-p:CrashEnvironment=$crashEnv" -p:PathMap="$pathMap" -nologo -v q 2>&1
+    $log = & dotnet publish $project -c Release @extra "-p:CrashEnvironment=$crashEnv" "-p:StoreBuild=$($Store.IsPresent.ToString().ToLowerInvariant())" -p:PathMap="$pathMap" -nologo -v q 2>&1
     if ($LASTEXITCODE -ne 0) {
         $log | Select-String 'error' | Select-Object -First 5 | ForEach-Object { Write-Host $_.Line.Trim() }
         throw "dotnet publish failed: $project"

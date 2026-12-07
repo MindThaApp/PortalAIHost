@@ -169,6 +169,13 @@ internal static class Program
                 }
             };
             tray.QuitRequested += (_, _) => shell.RequestQuit();
+            // Right-click menu: Open, Load or Unload the chat model (as the window's button), Quit.
+            tray.ExtraMenu = () => shell.TrayModelActionNow() switch
+            {
+                "load" => [new TrayMenuEntry("Load model", () => _ = shell.TrayLoadOrUnloadAsync("load"))],
+                "unload" => [new TrayMenuEntry("Unload model", () => _ = shell.TrayLoadOrUnloadAsync("unload"))],
+                _ => [],
+            };
             if (!paths.TestMode)
             {
                 // Notifications come from the tray icon: no extra identity, activator or manifest entry, and safe in NativeAOT.
