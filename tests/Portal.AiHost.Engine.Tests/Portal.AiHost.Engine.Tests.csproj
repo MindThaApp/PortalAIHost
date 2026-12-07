@@ -10,6 +10,7 @@
     <Compile Remove="StubChild\**" />
     <Compile Remove="FakeSdCpp\**" />
     <Compile Remove="FakeBestWorker\**" />
+    <Compile Include="..\PortalAIHost.Soak\SoakIdleCheck.cs" Link="Soak\SoakIdleCheck.cs" />
     <ProjectReference Include="..\..\src\Portal.AiHost.Engine\Portal.AiHost.Engine.csproj" />
     <ProjectReference Include="..\Portal.AiHost.FakeEngine\Portal.AiHost.FakeEngine.csproj" />
     <ProjectReference Include="StubChild\StubChild.csproj" />
