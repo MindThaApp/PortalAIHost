@@ -88,7 +88,8 @@ public sealed class TestHost : IAsyncDisposable
     public static async Task<TestHost> StartAsync(FakeEngineOptions? chat = null, int maxRequestBytes = ApiLimits.MaxRequestBytes,
         bool withModels = true, int parallelSlots = 1, HostSettings? settings = null, IEaseOffSensors? sensors = null,
         bool secondSlot = false, FakeEngineOptions? chat2 = null, IHardwareProbe? hardware = null,
-        Portal.AiHost.Core.Voice.VoiceService? voice = null, Portal.AiHost.Core.Backends.ExternalBackendHub? external = null, GpuPressureTracker? gpuPressure = null)
+        Portal.AiHost.Core.Voice.VoiceService? voice = null, Portal.AiHost.Core.Backends.ExternalBackendHub? external = null,
+        Portal.AiHost.Core.Remote.Peers.PeerHostHub? peerHosts = null, GpuPressureTracker? gpuPressure = null)
     {
         var host = new TestHost();
         host.Voice = voice;
@@ -102,7 +103,7 @@ public sealed class TestHost : IAsyncDisposable
         host.Registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = host._root.Path }, new TestKeyProtector());
         host.Scheduler = new FairScheduler(new FairSchedulerOptions
         {
-            DefaultSlots = parallelSlots, AppControls = external is null ? null : host.Registry,
+            DefaultSlots = parallelSlots, AppControls = (external is null && peerHosts is null) ? null : host.Registry,
         });
         host.Runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
         {
@@ -120,8 +121,9 @@ public sealed class TestHost : IAsyncDisposable
             Hardware = hardware,
             Voice = voice,
             ExternalBackends = external,
+            PeerHosts = peerHosts,
             GpuPressure = gpuPressure,
-            AppControls = external is null ? null : host.Registry,
+            AppControls = (external is null && peerHosts is null) ? null : host.Registry,
         });
         if (settings is not null)
         {

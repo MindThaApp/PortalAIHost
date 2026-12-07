@@ -98,4 +98,116 @@ public sealed partial class WinUiDialogService : IBackendDialogs
             _one.Release();
         }
     }
+
+    public async Task<bool> ShowPairPeerAsync(PeerHostDraft draft)
+    {
+        if (Root is null) return false;
+        await _one.WaitAsync();
+        try
+        {
+            var link = new TextBox
+            {
+                Header = _s.Get("Vm_WwPeerFieldLink"),
+                PlaceholderText = _s.Get("Vm_WwPeerFieldLinkHint"),
+                Text = draft.Link,
+                IsSpellCheckEnabled = false,
+                IsTextPredictionEnabled = false,
+                FlowDirection = FlowDirection.LeftToRight,
+            };
+            AutomationProperties.SetName(link, _s.Get("Vm_WwPeerFieldLink"));
+
+            var address = new TextBox
+            {
+                Header = _s.Get("Vm_WwPeerFieldAddress"),
+                PlaceholderText = _s.Get("Vm_WwPeerFieldAddressHint"),
+                Text = draft.Address,
+                IsSpellCheckEnabled = false,
+                IsTextPredictionEnabled = false,
+                FlowDirection = FlowDirection.LeftToRight,
+            };
+            AutomationProperties.SetName(address, _s.Get("Vm_WwPeerFieldAddress"));
+
+            var port = new TextBox
+            {
+                Header = _s.Get("Vm_WwPeerFieldPort"),
+                Text = draft.PortText,
+                IsSpellCheckEnabled = false,
+                FlowDirection = FlowDirection.LeftToRight,
+            };
+            AutomationProperties.SetName(port, _s.Get("Vm_WwPeerFieldPort"));
+
+            var code = new TextBox
+            {
+                Header = _s.Get("Vm_WwPeerFieldCode"),
+                PlaceholderText = _s.Get("Vm_WwPeerFieldCodeHint"),
+                Text = draft.Code,
+                IsSpellCheckEnabled = false,
+                IsTextPredictionEnabled = false,
+                FlowDirection = FlowDirection.LeftToRight,
+            };
+            AutomationProperties.SetName(code, _s.Get("Vm_WwPeerFieldCode"));
+
+            var name = new TextBox
+            {
+                Header = _s.Get("Vm_WwPeerFieldName"),
+                PlaceholderText = _s.Get("Vm_WwPeerFieldNameHint"),
+                MaxLength = BackendDraft.MaxNameLength,
+                Text = draft.Name,
+            };
+            AutomationProperties.SetName(name, _s.Get("Vm_WwPeerFieldName"));
+
+            var problem = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"],
+            };
+            AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
+            AutomationProperties.SetName(problem, _s.Get("Vm_WwProblemName"));
+
+            var panel = new StackPanel { Spacing = 12, MinWidth = 360 };
+            foreach (var child in new UIElement[] { link, address, port, code, name, problem }) panel.Children.Add(child);
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = Root,
+                FlowDirection = UiDirection.Current,
+                RequestedTheme = ThemeOf(),
+                Title = _s.Get("Vm_WwPeerPairTitle"),
+                Content = new ScrollViewer { Content = panel },
+                PrimaryButtonText = _s.Get("Vm_WwPeerPairConfirm"),
+                CloseButtonText = _s.Get("Vm_Cancel"),
+                DefaultButton = ContentDialogButton.Primary,
+            };
+            AutomationProperties.SetName(dialog, _s.Get("Vm_WwPeerPairTitle"));
+
+            void Read()
+            {
+                draft.Link = link.Text;
+                draft.Address = address.Text;
+                draft.PortText = port.Text;
+                draft.Code = code.Text;
+                draft.Name = name.Text;
+                var first = draft.Problem(_s);
+                var empty = string.IsNullOrWhiteSpace(draft.Link) && string.IsNullOrWhiteSpace(draft.Address) && string.IsNullOrWhiteSpace(draft.Code);
+                problem.Text = empty ? draft.Error ?? "" : first ?? draft.Error ?? "";
+                dialog.IsPrimaryButtonEnabled = first is null;
+            }
+
+            link.TextChanged += (_, _) => { draft.Error = null; Read(); };
+            address.TextChanged += (_, _) => { draft.Error = null; Read(); };
+            port.TextChanged += (_, _) => { draft.Error = null; Read(); };
+            code.TextChanged += (_, _) => { draft.Error = null; Read(); };
+            name.TextChanged += (_, _) => { draft.Error = null; Read(); };
+            dialog.Opened += (_, _) => link.Focus(FocusState.Programmatic);
+            Read();
+
+            Current = dialog;
+            return await dialog.ShowAsync() == ContentDialogResult.Primary && draft.Problem(_s) is null;
+        }
+        finally
+        {
+            Current = null;
+            _one.Release();
+        }
+    }
 }

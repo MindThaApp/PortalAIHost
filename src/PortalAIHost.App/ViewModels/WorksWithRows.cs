@@ -278,3 +278,84 @@ public sealed partial class BackendRowViewModel : ObservableObject
 
     [RelayCommand] private Task RemoveKeyAsync() => _owner.SetKeyAsync(this, null);
 }
+
+/// <summary>One paired Portal AI Host peer backend card on the Works with page.</summary>
+public sealed partial class PeerHostRowViewModel : ObservableObject
+{
+    private readonly WorksWithViewModel _owner;
+    private readonly IStrings _s;
+    private bool _applying;
+
+    internal PeerHostRowViewModel(WorksWithViewModel owner, IStrings s, PeerHostSummary p)
+    {
+        _owner = owner;
+        _s = s;
+        Id = p.Id;
+        Apply(p);
+    }
+
+    public string Id { get; }
+
+    [ObservableProperty] private string _name = "";
+    [ObservableProperty] private string _address = "";
+    [ObservableProperty] private string _statusText = "";
+    [ObservableProperty] private bool _statusIsGood;
+    [ObservableProperty] private bool _statusNeedsAttention;
+    [ObservableProperty] private bool _statusIsQuiet;
+    [ObservableProperty] private bool _isOffline;
+    [ObservableProperty] private string _offlineChipText = "";
+    [ObservableProperty] private string _capabilitiesText = "";
+    [ObservableProperty] private bool _isOn;
+    [ObservableProperty] private bool _busy;
+    [ObservableProperty] private string _autoSwitch = "";
+    [ObservableProperty] private string _autoTest = "";
+    [ObservableProperty] private string _autoRemove = "";
+
+    public double CardOpacity => IsOffline ? 0.5 : 1.0;
+
+    public bool NotBusy => !Busy;
+
+    partial void OnIsOfflineChanged(bool value) => OnPropertyChanged(nameof(CardOpacity));
+
+    partial void OnBusyChanged(bool value) => OnPropertyChanged(nameof(NotBusy));
+
+    partial void OnIsOnChanged(bool value)
+    {
+        if (!_applying) _ = _owner.SetPeerHostEnabledAsync(this, value);
+    }
+
+    internal void Apply(PeerHostSummary p)
+    {
+        _applying = true;
+        Name = p.Name;
+        Address = $"{p.Address}:{p.Port}";
+        IsOn = p.Enabled;
+        IsOffline = p.Enabled && p.Status is BackendStatuses.NotRunning or BackendStatuses.Error;
+        OfflineChipText = _s.Get("Vm_WwStatusOffline");
+        (StatusText, StatusIsGood, StatusNeedsAttention, StatusIsQuiet) = IsOffline
+            ? (_s.Get("Vm_WwStatusOffline"), false, false, true)
+            : p.Status switch
+            {
+                BackendStatuses.Running => (_s.Get("Vm_WwStatusRunning"), true, false, false),
+                BackendStatuses.Disabled => (_s.Get("Vm_WwStatusOff"), false, false, true),
+                BackendStatuses.NeedsKey => (_s.Get("Vm_WwStatusNeedsKey"), false, true, false),
+                BackendStatuses.Error => (_s.Get("Vm_WwStatusError"), false, true, false),
+                _ => (_s.Get("Vm_WwStatusUnknown"), false, false, true),
+            };
+
+        var caps = new List<string>();
+        if (p.SupportsChat) caps.Add(_s.Get("Vm_WwPeerCapChat"));
+        if (p.SupportsImage) caps.Add(_s.Get("Vm_WwPeerCapImage"));
+        if (p.SupportsVideo) caps.Add(_s.Get("Vm_WwPeerCapVideo"));
+        if (p.SupportsSpeech) caps.Add(_s.Get("Vm_WwPeerCapSpeech"));
+        CapabilitiesText = string.Join(_s.Get("Vm_WwListSeparator"), caps);
+        AutoSwitch = _s.Format("Vm_WwPeerAutoSwitch", p.Name);
+        AutoTest = _s.Format("Vm_WwPeerAutoTest", p.Name);
+        AutoRemove = _s.Format("Vm_WwPeerAutoRemove", p.Name);
+        _applying = false;
+    }
+
+    [RelayCommand] private Task TestAsync() => _owner.TestPeerHostAsync(this);
+
+    [RelayCommand] private Task RemoveAsync() => _owner.RemovePeerHostAsync(this);
+}

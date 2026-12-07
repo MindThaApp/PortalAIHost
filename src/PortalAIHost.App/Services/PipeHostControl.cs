@@ -492,6 +492,25 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         Read(await CallAsync(ControlTypes.DiscoverRemoveFolder,
                 JsonSerializer.SerializeToElement(new DiscoveryFolderCommand { Path = path }, AiHostJsonContext.Default.DiscoveryFolderCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.WatchedFoldersResult).Folders;
+    public Task<PeerHostListing> GetPeerHostsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.PeerHostsGet, AiHostJsonContext.Default.PeerHostListing, ct);
+
+    public Task<PeerHostListing> PairPeerHostAsync(PeerPairCommand command, CancellationToken ct = default) =>
+        PeerCallAsync(ControlTypes.PeerHostsPair, command, AiHostJsonContext.Default.PeerPairCommand, ct);
+
+    public Task<PeerHostListing> RemovePeerHostAsync(string id, CancellationToken ct = default) =>
+        PeerCallAsync(ControlTypes.PeerHostsRemove, new PeerHostIdCommand { Id = id }, AiHostJsonContext.Default.PeerHostIdCommand, ct);
+
+    public Task<PeerHostListing> SetPeerHostEnabledAsync(string id, bool enabled, CancellationToken ct = default) =>
+        PeerCallAsync(ControlTypes.PeerHostsSetEnabled, new PeerHostEnableCommand { Id = id, Enabled = enabled },
+            AiHostJsonContext.Default.PeerHostEnableCommand, ct);
+
+    public Task<PeerHostListing> TestPeerHostAsync(string id, CancellationToken ct = default) =>
+        PeerCallAsync(ControlTypes.PeerHostsTest, new PeerHostIdCommand { Id = id }, AiHostJsonContext.Default.PeerHostIdCommand, ct);
+
+    private async Task<PeerHostListing> PeerCallAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
+        Read(await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false),
+            AiHostJsonContext.Default.PeerHostListing);
 
     private async Task<BackendListing> BackendCallAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
         Read(await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false),

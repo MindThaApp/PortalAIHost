@@ -1521,6 +1521,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Mostra {0} alle app</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} per {1}, impostato da te</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Usa i modelli delle app che esegui, per {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Nessun PC Portal AI Host ancora associato.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Portal AI Host associati</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Usa un altro PC Portal AI Host associato sulla tua rete per chat, immagini, video e voce.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Associa un altro PC Portal AI Host sulla tua rete locale usando il suo link o codice di associazione</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Associa host</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Associa un altro PC Portal AI Host sulla tua rete</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Associa host</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuovi questo Portal AI Host associato da questo PC</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuovi questo host associato</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Attiva o disattiva questo Portal AI Host associato</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Attiva o disattiva questo host associato</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Attivo</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verifica che questo Portal AI Host associato sia raggiungibile e vedi cosa supporta</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verifica la connessione a questo host associato</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Verifica</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>«{0}» è stato associato.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Rimuovi {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Usa {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Verifica {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Immagini</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Voce</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Indirizzo host</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Codice di associazione</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Codice di 6 caratteri mostrato sull&apos;altro PC</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Link di associazione (facoltativo)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Incolla un link di associazione oppure inserisci codice e indirizzo qui sotto</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Nome (facoltativo)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Ad esempio: PC Studio</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Porta</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Incolla un link di associazione oppure inserisci l&apos;indirizzo e il codice di associazione.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Associa</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Associa un Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Questo dissocia {0} da questo PC. Nulla viene eliminato da {0} e puoi associarlo di nuovo in qualsiasi momento.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>«{0}» è stato rimosso.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Rimuovere «{0}»?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>«{0}» non è disponibile: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>«{0}» è connesso ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>«{0}» è in attesa di approvazione sull&apos;altro PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Attivo</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Disattivato</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Attivo</value></data>

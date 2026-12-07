@@ -1524,6 +1524,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} को ऐप्स को दिखाएँ</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} के लिए {0}, आपने तय किया</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>आपके चलाए ऐप्स के मॉडल इस्तेमाल करें, {0} के लिए</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>अभी तक कोई Portal AI Host पीसी युग्मित नहीं है।</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>युग्मित Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>चैट, छवियों, वीडियो और वाणी के लिए अपने नेटवर्क पर किसी अन्य युग्मित Portal AI Host पीसी का उपयोग करें।</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>पेयरिंग लिंक या कोड का उपयोग करके अपने स्थानीय नेटवर्क पर किसी अन्य Portal AI Host पीसी को युग्मित करें</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>होस्ट युग्मित करें</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>अपने नेटवर्क पर किसी अन्य Portal AI Host पीसी को युग्मित करें</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>होस्ट युग्मित करें</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस युग्मित Portal AI Host को इस पीसी से हटाएँ</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस युग्मित होस्ट को हटाएँ</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस युग्मित Portal AI Host को चालू या बंद करें</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस युग्मित होस्ट को चालू या बंद करें</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>जाँचें कि यह युग्मित Portal AI Host पहुँच योग्य है और यह क्या समर्थित करता है</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस युग्मित होस्ट से कनेक्शन जाँचें</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>जाँचें</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” युग्मित हो गया।</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>{0} हटाएँ</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>{0} का उपयोग करें</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>{0} की जाँच करें</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>चैट</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>छवियाँ</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>वाणी</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>वीडियो</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>होस्ट पता</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>पेयरिंग कोड</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>दूसरे पीसी पर दिखाया गया 6-अक्षरीय कोड</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>पेयरिंग लिंक (वैकल्पिक)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>पेयरिंग लिंक चिपकाएँ, या नीचे कोड और पता दर्ज करें</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>नाम (वैकल्पिक)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>उदाहरण के लिए: स्टूडियो पीसी</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>पोर्ट</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>पेयरिंग लिंक चिपकाएँ, या पता और पेयरिंग कोड दर्ज करें।</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>युग्मित करें</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Portal AI Host युग्मित करें</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>यह {0} को इस पीसी से अनपेयर करता है। {0} से कुछ भी हटाया नहीं जाता है, और आप इसे किसी भी समय फिर से युग्मित कर सकते हैं।</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” हटाया गया।</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>“{0}” हटाएँ?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” उपलब्ध नहीं है: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” कनेक्टेड है ({1})।</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” दूसरे पीसी पर स्वीकृति की प्रतीक्षा कर रहा है।</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>चालू</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>बंद</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>चालू</value></data>

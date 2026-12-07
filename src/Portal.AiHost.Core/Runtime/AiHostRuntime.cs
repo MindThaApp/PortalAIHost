@@ -102,6 +102,9 @@ public sealed class AiHostRuntimeOptions
     /// models and every request is answered exactly as before.
     /// </summary>
     public Portal.AiHost.Core.Backends.ExternalBackendHub? ExternalBackends { get; init; }
+
+    /// <summary>Paired Portal AI Host peer backends on the LAN (all job types). Null when peer backends are not enabled.</summary>
+    public Portal.AiHost.Core.Remote.Peers.PeerHostHub? PeerHosts { get; init; }
 }
 
 /// <summary>
@@ -161,6 +164,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
         StartEaseOffTimer();
         InitExternalBackends();
+        InitPeerHosts();
         MapEndpoints();
         Pipeline.MapEventsFeed(BatchScheduler);
     }
@@ -1086,6 +1090,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         p.Map("POST", Routes.ChatCompletions, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.ChatCompletions, c)));
         p.Map("POST", Routes.Embeddings, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.Embeddings, c)));
         _o.Voice?.MapRoutes(p);
+        MapPeerFallbackRoutes();
     }
 
     private async Task Tracked(ApiContext ctx, Func<ApiContext, Task> handler)
@@ -1183,6 +1188,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 // Another app serves it; this PC's memory plan does not apply.
                 e.FitsThisPc = FitLevels.Unknown;
                 e.FitsThisPcReason = FitReasons.ExternalApp;
+                list.Data.Add(e);
+            }
+        }
+
+        if (_o.PeerHosts is { } peers && ctx.Principal is not { IsRemote: true } && !UsesRemoteBackend)
+        {
+            foreach (var e in peers.ModelEntries())
+            {
                 list.Data.Add(e);
             }
         }

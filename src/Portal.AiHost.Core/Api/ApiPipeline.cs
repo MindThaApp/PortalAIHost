@@ -38,6 +38,7 @@ public sealed class ApiPipeline
     private readonly TimeProvider _time;
     private readonly List<Route> _routes = new();
     private readonly ToolRequestLimiter _toolLimiter;
+    private Func<ApiContext, Task<bool>>? _interceptor;
 
     /// <summary>Cancelled when the host quits: cancels long polls, and cancellations then answer host_stopping.</summary>
     public CancellationToken HostStopping { get; set; }
@@ -66,6 +67,13 @@ public sealed class ApiPipeline
         _routes.RemoveAll(r => r.Method == method && r.Template == template);
         _routes.Add(new Route(method, template, template.Split('/'), handler, requiresAuth, Disabled: false, RawBody: rawBody));
     }
+
+    /// <summary>True when a non-disabled route is registered for <paramref name="method"/> and <paramref name="template"/>.</summary>
+    public bool HasRoute(string method, string template) =>
+        _routes.Any(r => !r.Disabled && r.Method == method && r.Template == template);
+
+    /// <summary>Installs an optional pre-handler interceptor invoked after auth for matched routes.</summary>
+    public void SetInterceptor(Func<ApiContext, Task<bool>> interceptor) => _interceptor = interceptor;
 
     /// <summary>A route that exists in the API but is switched off here (404 feature_disabled).</summary>
     public void MapDisabled(string method, string template)
@@ -208,6 +216,16 @@ public sealed class ApiPipeline
         try
         {
             context.Options = RequestValidator.ParseOptions(request.Headers, _time.GetUtcNow());
+            if (_interceptor is not null && await _interceptor(context).ConfigureAwait(false))
+            {
+                if (!context.ResponseStarted)
+                {
+                    throw new InvalidOperationException("The handler wrote no response.");
+                }
+
+                return;
+            }
+
             await route.Handler(context).ConfigureAwait(false);
 
             if (!context.ResponseStarted)

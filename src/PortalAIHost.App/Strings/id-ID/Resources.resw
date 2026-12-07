@@ -1524,6 +1524,50 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Tampilkan {0} ke aplikasi</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} untuk {1}, ditetapkan oleh Anda</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Gunakan model dari aplikasi yang Anda jalankan, untuk {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Belum ada PC Portal AI Host yang dipasangkan.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Portal AI Host yang Dipasangkan</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Gunakan PC Portal AI Host lain yang dipasangkan di jaringan Anda untuk obrolan, gambar, video, dan ucapan.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pasangkan PC Portal AI Host lain di jaringan lokal Anda menggunakan tautan atau kode pemasangan</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pasangkan host</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pasangkan PC Portal AI Host lain di jaringan Anda</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Pasangkan host</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus Portal AI Host yang dipasangkan ini dari PC ini</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus host yang dipasangkan ini</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Nyalakan atau matikan Portal AI Host yang dipasangkan ini</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nyalakan atau matikan host yang dipasangkan ini</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Mati</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Nyala</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Periksa apakah Portal AI Host yang dipasangkan ini dapat dijangkau dan lihat apa yang didukungnya</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uji koneksi ke host yang dipasangkan ini</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Uji</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” berhasil dipasangkan.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Hapus {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Gunakan {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Uji {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Obrolan</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Ucapan</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Alamat host</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Kode pemasangan</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Kode 6 karakter yang ditampilkan di PC lain</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Tautan pemasangan (opsional)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Tempel tautan pemasangan, atau masukkan kode dan alamat di bawah</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Nama (opsional)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Misalnya: PC Studio</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Tempel tautan pemasangan, atau masukkan alamat dan kode pemasangan.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Pasangkan</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Pasangkan Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Ini melepas pemasangan {0} dari PC ini. Tidak ada yang dihapus dari {0}, dan Anda dapat memasangkannya lagi kapan saja.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” telah dihapus.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Hapus “{0}”?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” tidak tersedia: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” terhubung ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” menunggu persetujuan di PC lain.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Aktif</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Aktif</value></data>

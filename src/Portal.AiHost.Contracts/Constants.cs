@@ -37,6 +37,9 @@ public static class HeaderNames
 
     /// <summary>"1": never send this request to the paired PC (client mode); refused with 409 remote_route_refused instead.</summary>
     public const string LocalOnly = "X-Portal-Local-Only";
+
+    /// <summary>Optional explicit peer host backend id to route a request to (must be paired).</summary>
+    public const string PeerHost = "X-Portal-Peer-Host";
     public const string RetryAfter = "Retry-After";
 }
 

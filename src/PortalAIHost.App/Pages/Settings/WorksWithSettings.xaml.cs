@@ -41,6 +41,23 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() => AddManualButton.Focus(FocusState.Programmatic));
     }
 
+    private async void OnPairPeer(object sender, RoutedEventArgs e)
+    {
+        await WorksWith.PairPeerHostCommand.ExecuteAsync(null);
+        DispatcherQueue.TryEnqueue(() => PairPeerButton.Focus(FocusState.Programmatic));
+    }
+
+    private async void OnRemovePeer(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: PeerHostRowViewModel row }) return;
+        await row.RemoveCommand.ExecuteAsync(null);
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (sender is Control { IsLoaded: true, IsEnabled: true } c && c.Focus(FocusState.Programmatic)) return;
+            if (!PairPeerButton.Focus(FocusState.Programmatic)) Anchor_enable.Focus(FocusState.Programmatic);
+        });
+    }
+
     private async void OnComfySave(object sender, RoutedEventArgs e) =>
         await WorksWith.ComfyUi.SaveCommand.ExecuteAsync(null);
 

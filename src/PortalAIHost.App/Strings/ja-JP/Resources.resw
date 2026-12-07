@@ -1506,6 +1506,50 @@
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} をアプリに表示</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} の {0} (あなたが設定)</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>実行中のアプリのモデルを使う ({0} 用)</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>ペアリングされた Portal AI Host PC はまだありません。</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>ペアリング済みの Portal AI Host</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>ネットワーク上の別のペアリング済み Portal AI Host PC をチャット、画像、動画、音声に使用します。</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ペアリングリンクまたはコードを使用して、ローカルネットワーク上の別の Portal AI Host PC をペアリングします</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ホストをペアリング</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ネットワーク上の別の Portal AI Host PC をペアリング</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>ホストをペアリング</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC からこのペアリング済み Portal AI Host を削除します</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このペアリング済みホストを削除</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このペアリング済み Portal AI Host をオンまたはオフにします</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このペアリング済みホストをオンまたはオフにする</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このペアリング済み Portal AI Host に接続できるかと対応機能を確認します</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このペアリング済みホストへの接続をテスト</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>テスト</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>「{0}」をペアリングしました。</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>{0} を削除</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>{0} を使用</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>{0} をテスト</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>画像</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>音声</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>動画</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>ホストアドレス</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>ペアリングコード</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>もう一方の PC に表示されている 6 文字のコード</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>ペアリングリンク (任意)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>ペアリングリンクを貼り付けるか、下にコードとアドレスを入力してください</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>名前 (任意)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>例: スタジオ PC</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>ポート</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>ペアリングリンクを貼り付けるか、アドレスとペアリングコードを入力してください。</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>ペアリング</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Portal AI Host をペアリング</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>これにより {0} とこの PC のペアリングが解除されます。{0} から何かが削除されることはなく、いつでも再ペアリングできます。</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>「{0}」を削除しました。</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>「{0}」を削除しますか？</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>「{0}」は利用できません: {1}。</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>「{0}」に接続しました ({1})。</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>「{0}」はもう一方の PC での承認待ちです。</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>オン</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>オフ</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>オン</value></data>

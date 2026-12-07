@@ -107,6 +107,7 @@ public static class SettingsSearchIndex
         new("SettingsWwEnable", SettingsSections.WorksWith, "enable"),
         new("SettingsWwDetectedHeader", SettingsSections.WorksWith, "detected"),
         new("SettingsWwListHeader", SettingsSections.WorksWith, "list"),
+        new("SettingsPeerHostsHeader", SettingsSections.WorksWith, "peerhosts", "SettingsPeerHostsHelp"),
         new("SettingsComfyWorkflowsHeader", SettingsSections.WorksWith, "comfyui"),
     ];
 

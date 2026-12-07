@@ -1605,6 +1605,106 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     private BackendListing BackendList() => new() { Enabled = _backendsEnabled, FallbackToLocal = _backendsFallbackToLocal, Backends = _backends.ToList(), Profiles = BackendProfiles() };
 
+    // ---- Paired Peer Host backends (in memory for tests) ----
+
+    private readonly List<PeerHostSummary> _peerHosts = new();
+    public bool PeerHostReachable { get; set; } = true;
+
+    public void SeedPeerHost(PeerHostSummary peer)
+    {
+        lock (_gate) _peerHosts.Add(peer);
+    }
+
+    public Task<PeerHostListing> GetPeerHostsAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(PeerList());
+    }
+
+    public Task<PeerHostListing> PairPeerHostAsync(PeerPairCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (string.IsNullOrWhiteSpace(command.Link) && (string.IsNullOrWhiteSpace(command.Address) || string.IsNullOrWhiteSpace(command.Code)))
+            {
+                throw new HostRequestException(ErrorCodes.InvalidRequest, "Enter a pairing link or address and code.");
+            }
+
+            var id = "peer-" + (_peerHosts.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var address = string.IsNullOrWhiteSpace(command.Address) ? "192.168.1.50" : command.Address.Trim();
+            var port = command.Port ?? RemoteApi.DefaultPort;
+            var name = string.IsNullOrWhiteSpace(command.Name) ? "Peer PC" : command.Name.Trim();
+            _peerHosts.Add(new PeerHostSummary
+            {
+                Id = id,
+                Name = name,
+                Address = address,
+                Port = port,
+                DeviceId = "dev_peer_" + (_peerHosts.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                Enabled = true,
+                Paired = true,
+                HasToken = true,
+                Status = PeerHostReachable ? BackendStatuses.Running : BackendStatuses.NotRunning,
+                RttMs = PeerHostReachable ? 4 : null,
+                CheckedAt = DateTimeOffset.Now,
+                SupportsChat = true,
+                SupportsImage = true,
+                SupportsVideo = true,
+                SupportsSpeech = true,
+            });
+            return Task.FromResult(PeerList());
+        }
+    }
+
+    public Task<PeerHostListing> RemovePeerHostAsync(string id, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (_peerHosts.RemoveAll(p => p.Id == id) == 0) throw new HostRequestException(ErrorCodes.NotFound, "Unknown peer host.");
+            return Task.FromResult(PeerList());
+        }
+    }
+
+    public Task<PeerHostListing> SetPeerHostEnabledAsync(string id, bool enabled, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var index = _peerHosts.FindIndex(p => p.Id == id);
+            if (index < 0) throw new HostRequestException(ErrorCodes.NotFound, "Unknown peer host.");
+            var p = _peerHosts[index];
+            _peerHosts[index] = CopyPeer(p, enabled: enabled, status: enabled ? (PeerHostReachable ? BackendStatuses.Running : BackendStatuses.NotRunning) : BackendStatuses.Disabled);
+            return Task.FromResult(PeerList());
+        }
+    }
+
+    public Task<PeerHostListing> TestPeerHostAsync(string id, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var index = _peerHosts.FindIndex(p => p.Id == id);
+            if (index < 0) throw new HostRequestException(ErrorCodes.NotFound, "Unknown peer host.");
+            var p = _peerHosts[index];
+            var status = !p.Enabled ? BackendStatuses.Disabled : (PeerHostReachable ? BackendStatuses.Running : BackendStatuses.NotRunning);
+            _peerHosts[index] = CopyPeer(p, enabled: p.Enabled, status: status, rttMs: PeerHostReachable ? 3 : null, checkedAt: DateTimeOffset.Now);
+            return Task.FromResult(PeerList());
+        }
+    }
+
+    private PeerHostListing PeerList() => new() { FallbackToLocal = _backendsFallbackToLocal, Peers = _peerHosts.ToList() };
+
+    private static PeerHostSummary CopyPeer(PeerHostSummary p, bool enabled, string status, int? rttMs = null, DateTimeOffset? checkedAt = null) => new()
+    {
+        Id = p.Id, Name = p.Name, Address = p.Address, Port = p.Port, DeviceId = p.DeviceId,
+        Enabled = enabled, Paired = p.Paired, HasToken = p.HasToken, Status = status,
+        RttMs = rttMs ?? p.RttMs, CheckedAt = checkedAt ?? p.CheckedAt, Problem = p.Problem,
+        SupportsChat = p.SupportsChat, SupportsImage = p.SupportsImage, SupportsVideo = p.SupportsVideo, SupportsSpeech = p.SupportsSpeech,
+        Models = p.Models,
+    };
+
     private static List<BackendProfileSummary> BackendProfiles() =>
     [
         new() { Id = "ollama", Name = "Ollama", Ports = [11434], Auth = BackendAuthKinds.None, Embeddings = true },

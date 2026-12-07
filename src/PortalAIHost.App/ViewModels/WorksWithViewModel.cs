@@ -15,6 +15,9 @@ public interface IBackendDialogs
     /// False when cancelled.
     /// </summary>
     Task<bool> ShowAddAsync(BackendDraft draft);
+
+    /// <summary>Asks for a pairing link (or address, port and code) to pair with another Portal AI Host.</summary>
+    Task<bool> ShowPairPeerAsync(PeerHostDraft draft);
 }
 
 /// <summary>
@@ -49,6 +52,8 @@ public sealed partial class WorksWithViewModel : ObservableObject
 
     public ObservableCollection<BackendRowViewModel> Backends { get; } = [];
 
+    public ObservableCollection<PeerHostRowViewModel> PeerHosts { get; } = [];
+
     public ObservableCollection<DetectedAppRow> Detected { get; } = [];
 
     [ObservableProperty] private bool _enabled;
@@ -70,6 +75,10 @@ public sealed partial class WorksWithViewModel : ObservableObject
 
     /// <summary>The empty state: loaded, the host answers, and no app added yet.</summary>
     public bool ShowEmpty => !IsLoading && Available && Backends.Count == 0;
+
+    public bool HasPeerHosts => PeerHosts.Count > 0;
+
+    public bool ShowNoPeers => !IsLoading && Available && PeerHosts.Count == 0;
 
     public bool HasDetected => Detected.Count > 0;
 
@@ -95,11 +104,13 @@ public sealed partial class WorksWithViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(IsReady));
         OnPropertyChanged(nameof(ShowEmpty));
+        OnPropertyChanged(nameof(ShowNoPeers));
     }
 
     partial void OnAvailableChanged(bool value)
     {
         OnPropertyChanged(nameof(ShowEmpty));
+        OnPropertyChanged(nameof(ShowNoPeers));
         OnPropertyChanged(nameof(CanProbe));
     }
 
@@ -114,6 +125,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
         try
         {
             Show(await _shell.Host.GetBackendsAsync().ConfigureAwait(false));
+            ShowPeers(await _shell.Host.GetPeerHostsAsync().ConfigureAwait(false));
             await ComfyUi.LoadAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
@@ -420,4 +432,139 @@ public sealed partial class WorksWithViewModel : ObservableObject
         MessageIsError = error;
         HasMessage = text.Length > 0;
     }
+
+    [RelayCommand]
+    private async Task PairPeerHostAsync()
+    {
+        var draft = new PeerHostDraft();
+        try
+        {
+            while (await _backendDialogs.ShowPairPeerAsync(draft).ConfigureAwait(false))
+            {
+                if (draft.Problem(_s) is { } problem)
+                {
+                    draft.Error = problem;
+                    continue;
+                }
+
+                try
+                {
+                    var listing = await _shell.Host.PairPeerHostAsync(draft.ToCommand()).ConfigureAwait(false);
+                    ShowPeers(listing);
+                    var added = listing.Peers.LastOrDefault()?.Name ?? "";
+                    _ui.Post(() => Say(_s.Format("Vm_WwPeerAdded", added), false));
+                    return;
+                }
+                catch (HostRequestException ex)
+                {
+                    draft.Error = ex.Message;
+                }
+                catch (HostUnavailableException)
+                {
+                    _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), true));
+                    return;
+                }
+            }
+        }
+        finally
+        {
+            draft.Clear();
+        }
+    }
+
+    internal async Task SetPeerHostEnabledAsync(PeerHostRowViewModel row, bool on)
+    {
+        if (!await CallPeersAsync(() => _shell.Host.SetPeerHostEnabledAsync(row.Id, on)).ConfigureAwait(false))
+        {
+            await LoadAsync().ConfigureAwait(false);
+        }
+    }
+
+    internal async Task TestPeerHostAsync(PeerHostRowViewModel row)
+    {
+        _ui.Post(() => row.Busy = true);
+        try
+        {
+            PeerHostListing? listing = null;
+            await CallPeersAsync(async () =>
+            {
+                listing = await _shell.Host.TestPeerHostAsync(row.Id).ConfigureAwait(false);
+                return listing;
+            }).ConfigureAwait(false);
+
+            if (listing?.Peers.FirstOrDefault(p => p.Id == row.Id) is not { } p) return;
+            _ui.Post(() =>
+            {
+                if (p.Status == BackendStatuses.Running)
+                {
+                    var caps = row.CapabilitiesText.Length > 0 ? row.CapabilitiesText : _s.Get("Vm_WwStatusRunning");
+                    Say(_s.Format("Vm_WwPeerTestOk", p.Name, caps), false);
+                }
+                else if (p.Status == BackendStatuses.NeedsKey)
+                {
+                    Say(_s.Format("Vm_WwPeerTestPending", p.Name), true);
+                }
+                else
+                {
+                    Say(_s.Format("Vm_WwPeerTestNot", p.Name, StatusWords(p.Status)), true);
+                }
+            });
+        }
+        finally
+        {
+            _ui.Post(() => row.Busy = false);
+        }
+    }
+
+    internal async Task RemovePeerHostAsync(PeerHostRowViewModel row)
+    {
+        var name = row.Name;
+        var sure = await _dialogs.ConfirmAsync(_s.Format("Vm_WwPeerRemoveTitle", name), _s.Format("Vm_WwPeerRemoveBody", name),
+            _s.Get("Vm_WwPeerRemoveConfirm"), _s.Get("Vm_Cancel")).ConfigureAwait(false);
+        if (!sure) return;
+        if (await CallPeersAsync(() => _shell.Host.RemovePeerHostAsync(row.Id)).ConfigureAwait(false))
+        {
+            _ui.Post(() => Say(_s.Format("Vm_WwPeerRemoved", name), false));
+        }
+    }
+
+    private async Task<bool> CallPeersAsync(Func<Task<PeerHostListing>> call)
+    {
+        try
+        {
+            ShowPeers(await call().ConfigureAwait(false));
+            return true;
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), true));
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() => Say(ex.Message, true));
+        }
+
+        return false;
+    }
+
+    private void ShowPeers(PeerHostListing listing) => _ui.Post(() =>
+    {
+        var kept = PeerHosts.ToDictionary(p => p.Id);
+        var next = new List<PeerHostRowViewModel>();
+        foreach (var p in listing.Peers)
+        {
+            if (kept.TryGetValue(p.Id, out var row)) row.Apply(p);
+            else row = new PeerHostRowViewModel(this, _s, p);
+            next.Add(row);
+        }
+
+        if (!PeerHosts.SequenceEqual(next))
+        {
+            PeerHosts.Clear();
+            foreach (var row in next) PeerHosts.Add(row);
+        }
+
+        OnPropertyChanged(nameof(HasPeerHosts));
+        OnPropertyChanged(nameof(ShowNoPeers));
+    });
 }

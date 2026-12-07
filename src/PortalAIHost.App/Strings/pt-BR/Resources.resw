@@ -1521,6 +1521,50 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Mostrar {0} aos apps</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} para {1}, definido por você</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Usar modelos de apps que você executa, para {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Nenhum PC Portal AI Host foi pareado ainda.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Portal AI Hosts pareados</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Use outro PC Portal AI Host pareado na sua rede para chat, imagens, vídeo e voz.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Parear outro PC Portal AI Host na sua rede local usando o link ou código de pareamento</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parear host</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Parear outro PC Portal AI Host na sua rede</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Parear host</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remover este Portal AI Host pareado deste PC</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remover este host pareado</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Remover</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ativar ou desativar este Portal AI Host pareado</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ativar ou desativar este host pareado</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Desligado</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Ligado</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verificar se este Portal AI Host pareado está acessível e o que ele suporta</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Testar conexão com este host pareado</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Testar</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” foi pareado.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Remover {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Usar {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Testar {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Imagens</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Voz</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Vídeo</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Endereço do host</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Código de pareamento</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Código de 6 caracteres mostrado no outro PC</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Link de pareamento (opcional)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Cole um link de pareamento ou digite o código e o endereço abaixo</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Nome (opcional)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Por exemplo: PC do estúdio</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Porta</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Cole um link de pareamento ou digite o endereço e o código de pareamento.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Parear</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Parear um Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Isso desfaz o pareamento de {0} deste PC. Nada é excluído de {0}, e você pode pareá-lo novamente a qualquer momento.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Remover</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” foi removido.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Remover “{0}”?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” não está disponível: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” está conectado ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” está aguardando aprovação no outro PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Ativado</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Desativado</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Ativado</value></data>
