@@ -182,20 +182,26 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private readonly Func<TimeSpan, CancellationToken, Task> _delay;
+    private readonly SuiteAppService _suiteApps;
     private readonly object _gate = new();
     private ClientRowViewModel? _pendingRevoke;
     private int _pendingIndex;
     private CancellationTokenSource? _undoTimer;
 
-    public AppsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, Func<TimeSpan, CancellationToken, Task>? delay = null)
+    public AppsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, Func<TimeSpan, CancellationToken, Task>? delay = null, SuiteAppService? suiteApps = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
         _ = dialogs;
         _delay = delay ?? Task.Delay;
+        _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, "apps");
+        _ = _suiteApps.EnsureDetectedAsync();
         shell.AddFlush(FlushAsync);
     }
+
+    public ContextualSuggestionsViewModel ContextualApps { get; }
 
     /// <summary>Shown above the list while a removal can still be undone: "Access removed for Notes."</summary>
     [ObservableProperty] private string _revokedLine = "";
@@ -369,7 +375,11 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
         }
     }
 
-    public void Dispose() => _shell.RemoveFlush(FlushAsync);
+    public void Dispose()
+    {
+        _shell.RemoveFlush(FlushAsync);
+        ContextualApps.Dispose();
+    }
 
     public async Task AnswerAsync(PendingRowViewModel row, bool allow)
     {

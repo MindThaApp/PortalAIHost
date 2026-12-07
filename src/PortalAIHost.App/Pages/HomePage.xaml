@@ -307,6 +307,46 @@
                     <Button x:Uid="HomeSeeModelsButton" Click="OnSeeModels" />
                 </StackPanel>
             </Border>
+
+            <!-- Compact companion Portal suite apps card. -->
+            <Border x:Name="HomeCompanionAppsCard" Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowCompanionCard, Mode=OneWay}">
+                <StackPanel Spacing="{Binding RowGap, Source={StaticResource Metrics}}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="HomeCompanionTitle" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                        <HyperlinkButton Grid.Column="1" x:Uid="HomeCompanionSeeAllLink" Click="OnSeeSuiteApps" Padding="0,2" VerticalAlignment="Center" />
+                    </Grid>
+                    <InfoBar Severity="Warning" IsClosable="True" IsOpen="{x:Bind ViewModel.HasCompanionError, Mode=TwoWay}" Message="{x:Bind ViewModel.CompanionError, Mode=OneWay}" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.CompanionApps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
+                                <Grid ColumnSpacing="12" Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Grid.Column="0" Glyph="{x:Bind IconGlyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                    <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Tagline}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2"
+                                            Content="{x:Bind ActionLabel, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind ActionAutomationName, Mode=OneWay}"
+                                            ToolTipService.ToolTip="{x:Bind ActionTooltip, Mode=OneWay}"
+                                            Command="{x:Bind ActivateCommand}"
+                                            IsEnabled="{x:Bind CanActivate, Mode=OneWay}"
+                                            VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>

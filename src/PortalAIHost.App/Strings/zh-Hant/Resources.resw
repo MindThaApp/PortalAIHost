@@ -886,6 +886,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>此 GGUF 模型用於影像或視訊擴散，無法在聊天引擎中執行。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host 不直接支援此模型檔案格式（需要 GGUF）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host 不直接支援 Safetensors 格式（需要 GGUF）。</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>適用於您電腦的本機 AI 引擎與共用模型管理員。</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>由您的電腦本機驅動的私密聊天與文件助理。</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>具備即時預覽與本機 AI 工具的現代檔案總管。</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>使用本機 AI 生成影像、影片片段與短片。</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>在本機錄製會議並將逐字稿整理成清晰筆記。</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>在您的電腦上本機創作與探索音樂。</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>在您的電腦上離線閱讀、標註、簽署與編輯 PDF。</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>在您的電腦上標記並測量施工 PDF 圖紙。</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>在施工 PDF 圖紙上測量數量與計數。</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>跨應用程式的快速離線聽寫與轉錄。</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>查看所有應用程式</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>查看所有應用程式</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟「應用程式」頁面檢視所有配套應用程式</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>更多 Portal AI 應用程式</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>探索並開啟 Portal 配套應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>應用程式</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>無法開啟應用程式</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>重新檢查此電腦上已安裝的 Portal 應用程式</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新整理</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重新檢查此電腦上已安裝的 Portal 應用程式</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>重新整理</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>還原已關閉的建議</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重新顯示先前關閉的配套應用程式建議</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>還原已關閉的建議</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>在此電腦上與 Portal AI Host 搭配運作的 Portal 配套應用程式。</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}，正在檢查安裝狀態</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>關閉 {0} 的建議</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>在 Microsoft Store 免費取得 {0}</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>已安裝 · 開啟 {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>檢查中...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>關閉建議</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>在 Store 免費取得</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>已安裝 · 開啟</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>無法開啟 {0}。</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>在 Microsoft Store 免費取得 {0}：{1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>開啟 {0}：{1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>要取消與此電腦的配對嗎?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>此筆記型電腦將忘記 {0} 並停止使用它。不會動到模型和下載內容。您之後可以再次配對。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>取消配對</value></data>

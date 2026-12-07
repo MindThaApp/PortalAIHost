@@ -115,6 +115,7 @@ public sealed partial class ModelsViewModel
         _settingChips = true;
         foreach (var c in Chips) c.Selected = c.Id == value;
         _settingChips = false;
+        ContextualApps.SetTrigger(MapCategoryToTrigger(value));
         _ = RegroupAsync();
     }
 

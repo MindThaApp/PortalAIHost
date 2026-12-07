@@ -886,6 +886,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Mô hình GGUF này dùng cho khuếch tán ảnh hoặc video và không thể chạy trong công cụ trò chuyện.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Định dạng tệp mô hình này không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Định dạng Safetensors không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Công cụ AI cục bộ và trình quản lý mô hình dùng chung cho PC của bạn.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Trợ lý trò chuyện và tài liệu riêng tư chạy trên PC của bạn.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Trình quản lý tệp hiện đại với xem trước tức thì và công cụ AI cục bộ.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Tạo hình ảnh, đoạn video và phim ngắn bằng AI cục bộ.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Ghi âm cuộc họp cục bộ và chuyển bản chép lời thành ghi chú rõ ràng.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Sáng tác và khám phá âm nhạc cục bộ trên PC của bạn.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Đọc, chú thích, ký và chỉnh sửa tệp PDF ngoại tuyến trên PC.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Đánh dấu và đo bản vẽ PDF xây dựng trên PC của bạn.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Đo khối lượng và số lượng trên bản vẽ PDF xây dựng.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Đọc chính tả và chép lời ngoại tuyến nhanh trên mọi ứng dụng.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Xem tất cả ứng dụng</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Xem tất cả ứng dụng</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở trang Ứng dụng để xem tất cả ứng dụng đồng hành</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Thêm ứng dụng Portal AI</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khám phá và mở các ứng dụng đồng hành của Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Không thể mở ứng dụng</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kiểm tra lại xem ứng dụng Portal nào đã được cài trên PC này</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra lại xem ứng dụng Portal nào đã được cài trên PC này</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Khôi phục gợi ý đã ẩn</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hiển thị lại các gợi ý ứng dụng đồng hành đã ẩn trước đó</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Khôi phục gợi ý đã ẩn</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Các ứng dụng đồng hành của Portal hoạt động cùng Portal AI Host trên PC này.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, đang kiểm tra trạng thái cài đặt</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Ẩn gợi ý cho {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Tải miễn phí {0} trên Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Đã cài đặt · Mở {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Đang kiểm tra...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Ẩn gợi ý</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Tải miễn phí trên Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Đã cài đặt · Mở</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Không thể mở {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Tải miễn phí {0} trên Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Mở {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Hủy ghép PC này?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Laptop này sẽ quên {0} và ngừng dùng PC đó. Mô hình và các lần tải không bị động đến. Bạn có thể ghép lại sau.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Hủy ghép</value></data>

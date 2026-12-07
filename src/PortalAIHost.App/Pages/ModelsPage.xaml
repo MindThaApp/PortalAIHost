@@ -2,6 +2,7 @@
     x:Class="PortalAIHost.App.Pages.ModelsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <Page.Resources>
         <DataTemplate x:Key="CleanupItemTemplate" x:DataType="vm:CleanupItemViewModel">
@@ -422,6 +423,8 @@
 
             <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}" ItemTemplate="{StaticResource ModelGroupTemplate}" />
+
+            <ctl:ContextualAppSuggestionBar Suggestions="{x:Bind ViewModel.ContextualApps}" />
         </StackPanel>
     </ScrollViewer>
 </Page>

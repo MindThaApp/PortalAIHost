@@ -1,0 +1,80 @@
+<Page
+    x:Class="PortalAIHost.App.Pages.SuiteAppsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:PortalAIHost.App.ViewModels">
+    <ScrollViewer IsTabStop="False">
+        <StackPanel Padding="32,24" Spacing="{Binding RowGap, Source={StaticResource Metrics}}" MaxWidth="760" HorizontalAlignment="Left">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="4">
+                    <TextBlock x:Uid="SuiteAppsTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Uid="SuiteAppsSubtitle" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+                <Button Grid.Column="1" x:Uid="SuiteAppsRefreshBtn" Command="{x:Bind ViewModel.RefreshCommand}" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                        <TextBlock x:Uid="SuiteAppsRefreshLabel" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <InfoBar
+                x:Uid="SuiteAppsErrorBar"
+                Severity="Warning"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasError, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+
+            <ItemsControl x:Name="SuiteAppsList" ItemsSource="{x:Bind ViewModel.Apps}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
+                        <Border Style="{StaticResource CardBorder}" Margin="{Binding CardMargin, Source={StaticResource Metrics}}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="40"
+                                        Height="40"
+                                        VerticalAlignment="Center"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{Binding ControlRadius, Source={StaticResource Metrics}}">
+                                    <FontIcon Glyph="{x:Bind IconGlyph}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind Tagline}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Button Grid.Column="2"
+                                        Content="{x:Bind ActionLabel, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind ActionAutomationName, Mode=OneWay}"
+                                        ToolTipService.ToolTip="{x:Bind ActionTooltip, Mode=OneWay}"
+                                        Command="{x:Bind ActivateCommand}"
+                                        IsEnabled="{x:Bind CanActivate, Mode=OneWay}"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button x:Uid="SuiteAppsResetDismissalsBtn"
+                    Command="{x:Bind ViewModel.ResetDismissalsCommand}"
+                    Visibility="{x:Bind ViewModel.HasDismissedSuggestions, Mode=OneWay}"
+                    HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock x:Uid="SuiteAppsResetDismissalsLabel" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -886,6 +886,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Эта модель GGUF предназначена для диффузии изображений или видео и не может работать в чате.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Этот формат модели не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Формат Safetensors не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Локальный движок ИИ и общий менеджер моделей для вашего ПК.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Приватный помощник для чата и документов на вашем ПК.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Современный проводник с мгновенным просмотром и локальными инструментами ИИ.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Создавайте изображения, видеоклипы и короткие ролики с помощью локального ИИ.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Записывайте встречи локально и превращайте расшифровки в чёткие заметки.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Создавайте и исследуйте музыку локально на вашем ПК.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Читайте, комментируйте, подписывайте и редактируйте PDF офлайн на вашем ПК.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Размечайте и измеряйте строительные PDF-чертежи на вашем ПК.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Измеряйте объёмы и количество элементов на строительных PDF-чертежах.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Быстрая офлайн-диктовка и расшифровка речи во всех ваших приложениях.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Показать все приложения</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Показать все приложения</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть страницу «Приложения», чтобы увидеть все сопутствующие приложения</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Другие приложения Portal AI</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Приложения</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Найти и открыть сопутствующие приложения Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Приложения</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Приложения</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Не удалось открыть приложение</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Проверить снова, какие приложения Portal установлены на этом ПК</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Обновить</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Проверить снова, какие приложения Portal установлены на этом ПК</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Обновить</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Восстановить скрытые рекомендации</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Снова показать скрытые ранее рекомендации сопутствующих приложений</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Восстановить скрытые рекомендации</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Сопутствующие приложения Portal, которые работают с Portal AI Host на этом ПК.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Приложения</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Приложения</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, проверка установки</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Скрыть рекомендацию для {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Скачать {0} бесплатно в Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Установлено · Открыть {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Проверка...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Скрыть рекомендацию</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Получить бесплатно в Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Установлено · Открыть</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Не удалось открыть {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Скачать {0} бесплатно в Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Открыть {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Разорвать связь с этим ПК?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Этот ноутбук забудет {0} и перестанет его использовать. Модели и загрузки не затрагиваются. Связать можно позже.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Разорвать связь</value></data>

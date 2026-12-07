@@ -886,6 +886,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>โมเดล GGUF นี้ใช้สำหรับสร้างภาพหรือวิดีโอและไม่สามารถทำงานในเครื่องมือแชทได้</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host ไม่รองรับรูปแบบไฟล์โมเดลนี้โดยตรง (ต้องใช้ GGUF)</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host ไม่รองรับรูปแบบ Safetensors โดยตรง (ต้องใช้ GGUF)</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>เอนจิน AI บนเครื่องและตัวจัดการโมเดลที่ใช้ร่วมกันสำหรับพีซีของคุณ</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>ผู้ช่วยแชทและเอกสารส่วนตัวที่ประมวลผลบนพีซีของคุณ</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>ตัวจัดการไฟล์สมัยใหม่พร้อมการแสดงตัวอย่างทันทีและเครื่องมือ AI บนเครื่อง</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>สร้างภาพ คลิปวิดีโอ และหนังสั้นด้วย AI บนเครื่อง</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>บันทึกการประชุมบนเครื่องและแปลงคำถอดเสียงเป็นบันทึกย่อที่ชัดเจน</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>สร้างและสำรวจเพลงบนเครื่องพีซีของคุณ</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>อ่าน ใส่คำอธิบายประกอบ เซ็นชื่อ และแก้ไข PDF แบบออฟไลน์บนพีซีของคุณ</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>ทำเครื่องหมายและวัดแบบก่อสร้าง PDF บนพีซีของคุณ</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>วัดปริมาณและนับจำนวนบนแบบก่อสร้าง PDF</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>พิมพ์ตามคำบอกและถอดเสียงแบบออฟไลน์ได้รวดเร็วในทุกแอปของคุณ</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>ดูแอปทั้งหมด</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ดูแอปทั้งหมด</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าแอปเพื่อดูแอปคู่หูทั้งหมด</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>แอป Portal AI เพิ่มเติม</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>แอป</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นพบและเปิดแอปคู่หูของ Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>แอป</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แอป</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>ไม่สามารถเปิดแอปได้</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่ามีแอป Portal ใดติดตั้งอยู่บนพีซีเครื่องนี้</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่ามีแอป Portal ใดติดตั้งอยู่บนพีซีเครื่องนี้</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>กู้คืนคำแนะนำที่ปิดไว้</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แสดงคำแนะนำแอปคู่หูที่เคยปิดไว้อีกครั้ง</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>กู้คืนคำแนะนำที่ปิดไว้</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>แอปคู่หูของ Portal ที่ทำงานร่วมกับ Portal AI Host บนพีซีเครื่องนี้</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>แอป</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>แอป</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0} กำลังตรวจสอบสถานะการติดตั้ง</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>ปิดคำแนะนำสำหรับ {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>รับ {0} ฟรีใน Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>ติดตั้งแล้ว · เปิด {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>กำลังตรวจสอบ...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>ปิดคำแนะนำ</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>รับฟรีใน Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>ติดตั้งแล้ว · เปิด</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>ไม่สามารถเปิด {0} ได้</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>รับ {0} ฟรีใน Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>เปิด {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>เลิกจับคู่ PC เครื่องนี้หรือไม่</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้จะลืม {0} และเลิกใช้ โมเดลและการดาวน์โหลดจะไม่ถูกแตะต้อง คุณจับคู่อีกครั้งได้ภายหลัง</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>เลิกจับคู่</value></data>

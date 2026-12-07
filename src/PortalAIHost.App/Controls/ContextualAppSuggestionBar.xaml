@@ -1,0 +1,55 @@
+<UserControl
+    x:Class="PortalAIHost.App.Controls.ContextualAppSuggestionBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:PortalAIHost.App.ViewModels">
+    <StackPanel Spacing="6" Visibility="{x:Bind Suggestions.HasSuggestions, Mode=OneWay}">
+        <InfoBar
+            Severity="Warning"
+            IsClosable="True"
+            IsOpen="{x:Bind Suggestions.HasError, Mode=TwoWay}"
+            Message="{x:Bind Suggestions.ErrorMessage, Mode=OneWay}" />
+        <ItemsControl ItemsSource="{x:Bind Suggestions.Items}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
+                    <Border Style="{StaticResource CardBorder}"
+                            Margin="{Binding CardMargin, Source={StaticResource Metrics}}"
+                            ToolTipService.ToolTip="{x:Bind ActionTooltip, Mode=OneWay}">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Grid.Column="0" Glyph="{x:Bind IconGlyph}" FontSize="18" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind Tagline}"
+                                           Visibility="{x:Bind ShowDescription}"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button Grid.Column="2"
+                                    Content="{x:Bind ActionLabel, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind ActionAutomationName, Mode=OneWay}"
+                                    ToolTipService.ToolTip="{x:Bind ActionTooltip, Mode=OneWay}"
+                                    Command="{x:Bind ActivateCommand}"
+                                    IsEnabled="{x:Bind CanActivate, Mode=OneWay}"
+                                    VerticalAlignment="Center" />
+                            <Button Grid.Column="3"
+                                    Style="{StaticResource InfoTipButtonStyle}"
+                                    Command="{x:Bind DismissCommand}"
+                                    AutomationProperties.Name="{x:Bind DismissAutomationName}"
+                                    ToolTipService.ToolTip="{x:Bind DismissLabel}"
+                                    VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE711;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

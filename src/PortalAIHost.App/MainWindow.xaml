@@ -75,6 +75,9 @@
                 <NavigationViewItem x:Uid="NavApps" Tag="apps" Icon="Contact" />
                 <NavigationViewItem x:Uid="NavDevices" Tag="devices" Icon="TwoPage" />
                 <NavigationViewItem x:Uid="NavTryIt" Tag="tryit" Icon="Message" />
+                <NavigationViewItem x:Uid="NavSuiteApps" Tag="suiteapps">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE71D;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
                 <NavigationViewItem x:Uid="NavSettings" Tag="settings" Icon="Setting" />

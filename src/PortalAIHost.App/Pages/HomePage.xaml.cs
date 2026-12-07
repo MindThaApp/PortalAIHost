@@ -10,7 +10,7 @@ public sealed partial class HomePage : Page
 {
     public HomePage()
     {
-        ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
+        ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, suiteApps: AppServices.SuiteApps);
         ViewModel.Health.Navigate = tag => Go(tag, typeof(SettingsPage));
         InitializeComponent();
     }
@@ -26,6 +26,8 @@ public sealed partial class HomePage : Page
     private void OnSeeModels(object sender, RoutedEventArgs e) => Go("models", typeof(ModelsPage));
 
     private void OnSeeApps(object sender, RoutedEventArgs e) => Go("apps", typeof(AppsPage));
+
+    private void OnSeeSuiteApps(object sender, RoutedEventArgs e) => Go("suiteapps", typeof(SuiteAppsPage));
 
     private void OnTryIt(object sender, RoutedEventArgs e) => Go("tryit", typeof(TryItPage));
 

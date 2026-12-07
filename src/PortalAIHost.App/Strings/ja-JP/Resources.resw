@@ -871,6 +871,46 @@
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>この GGUF モデルは画像・動画生成用であり、チャットエンジンでは実行できません。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>このモデル形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors 形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>PC 向けのローカル AI エンジンおよび共有モデルマネージャー。</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>PC 上でプライベートに動作するチャットとドキュメントのアシスタント。</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>即時プレビューとローカル AI ツールを備えたモダンなファイルエクスプローラー。</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>ローカル AI で画像、動画クリップ、ショートフィルムを生成します。</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>会議をローカルで録音し、文字起こしから分かりやすい議事録を作成します。</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>PC 上でローカルに音楽を作成・探索します。</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>PC 上でオフラインで PDF を閲覧、注釈付け、署名、編集します。</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>PC 上で建設 PDF 図面にマークアップと計測を行います。</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>建設 PDF 図面の数量と個数を計測します。</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>あらゆるアプリで使える高速なオフライン音声入力・文字起こし。</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>すべてのアプリを表示</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すべてのアプリを表示</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリページを開いてすべての連携アプリを表示します</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>その他の Portal AI アプリ</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>アプリ</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal 連携アプリを見つけて開く</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>アプリ</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリ</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>アプリを開けませんでした</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC にインストールされている Portal アプリを再確認します</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>更新</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この PC にインストールされている Portal アプリを再確認します</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>非表示にした提案を復元</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>以前に非表示にした連携アプリの提案を再表示します</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>非表示にした提案を復元</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>この PC で Portal AI Host と連携して動作する Portal アプリです。</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}、インストール状態を確認中</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>{0} の提案を閉じる</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Microsoft Store で {0} を無料入手</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>インストール済み · {0} を開く</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>確認中...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>提案を閉じる</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Store で無料入手</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>インストール済み · 開く</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} を開けませんでした。</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Microsoft Store で {0} を無料入手: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} を開く: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>この PC のペアリングを解除しますか?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>このノート PC は {0} を削除し、使用を停止します。モデルとダウンロードには影響しません。後で再びペアリングできます。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>ペアリング解除</value></data>
