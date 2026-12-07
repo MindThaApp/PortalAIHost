@@ -891,6 +891,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>Требуется {0} ГБ памяти видеокарты с выгрузкой на процессор; рекомендуется {1} ГБ.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Требуется {0} ГБ памяти видеокарты с выгрузкой на процессор.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>Рекомендуется {0} ГБ памяти видеокарты.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Требуется от 12 ГБ видеопамяти</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Требуется {0} свободного места на диске (доступно {1}).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>Моделей: {0}</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Показать все: {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Показать меньше</value></data>

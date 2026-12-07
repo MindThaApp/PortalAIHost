@@ -891,6 +891,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister; {1} GB önerilir.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB grafik belleği önerilir.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>12 GB+ VRAM gerektirir</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>{0} boş disk alanı gerekiyor ({1} kullanılabilir).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} model</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Tümünü göster ({0})</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Daha azını göster</value></data>

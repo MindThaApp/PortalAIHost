@@ -891,6 +891,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體; 建議 {1} GB。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體。</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>建議 {0} GB 的圖形記憶體。</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>需要 12 GB 及以上顯示記憶體</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>需要 {0} 可用磁碟空間（目前可用 {1}）。</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} 個模型</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>顯示全部 {0} 個</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>顯示較少</value></data>

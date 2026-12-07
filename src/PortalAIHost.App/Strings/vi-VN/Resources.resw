@@ -891,6 +891,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>Cần {0} GB bộ nhớ đồ họa khi có CPU hỗ trợ; khuyến nghị {1} GB.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Cần {0} GB bộ nhớ đồ họa khi có CPU hỗ trợ.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>Khuyến nghị {0} GB bộ nhớ đồ họa.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Cần 12 GB+ VRAM</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Cần {0} dung lượng đĩa trống (hiện có {1}).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} mô hình</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Hiện tất cả {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Hiện ít hơn</value></data>

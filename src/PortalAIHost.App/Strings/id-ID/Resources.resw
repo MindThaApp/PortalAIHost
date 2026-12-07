@@ -894,6 +894,8 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Membutuhkan {0} GB memori grafis dengan offload CPU; {1} GB direkomendasikan.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Membutuhkan {0} GB memori grafis dengan offload CPU.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB memori grafis direkomendasikan.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Membutuhkan 12 GB+ VRAM</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Membutuhkan {0} ruang disk kosong ({1} tersedia).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} model</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Tampilkan semua {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Tampilkan lebih sedikit</value></data>
