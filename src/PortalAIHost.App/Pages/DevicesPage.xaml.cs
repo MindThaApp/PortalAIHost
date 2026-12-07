@@ -19,4 +19,7 @@ public sealed partial class DevicesPage : Page
     protected override void OnNavigatedTo(NavigationEventArgs e) => _ = Task.Run(ViewModel.LoadAsync);
 
     protected override void OnNavigatedFrom(NavigationEventArgs e) => ViewModel.Dispose();
+
+    // Pairing lives in Settings, under Other devices.
+    private void OnPair(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) => AppServices.NavigateTo?.Invoke("settings/devices/pair");
 }

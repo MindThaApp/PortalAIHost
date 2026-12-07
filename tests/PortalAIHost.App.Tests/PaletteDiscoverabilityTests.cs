@@ -74,6 +74,37 @@ public class PaletteDiscoverabilityTests
         Assert.Matches(@"PaletteTriggerButton\.\[using:Microsoft\.UI\.Xaml\.Controls\]ToolTipService\.ToolTip"" xml:space=""preserve""><value>[^<]*Ctrl\+K", resw);
     }
 
+    // ---- empty states with a call to action
+
+    [Theory]
+    [InlineData("Pages/DevicesPage.xaml", "DevicesPair")]
+    [InlineData("Pages/AppsPage.xaml", "AppsCreateToken")]
+    [InlineData("Pages/AppsPage.xaml", "AppsGuide")]
+    public void Empty_state_buttons_have_a_tooltip_and_help_text(string page, string uid)
+    {
+        Assert.Contains($"x:Uid=\"{uid}\"", File.ReadAllText(Path.Combine(AppDir(), page)));
+        var resw = File.ReadAllText(Path.Combine(AppDir(), "Strings", "en-US", "Resources.resw"));
+        Assert.Contains($"name=\"{uid}.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip\"", resw);
+        Assert.Contains($"name=\"{uid}.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText\"", resw);
+    }
+
+    [Theory]
+    [InlineData("settings/devices/pair")]
+    [InlineData("settings/tools/create")]
+    public void Empty_state_buttons_open_a_settings_anchor_that_exists(string link)
+    {
+        var (page, anchor) = SettingsSections.Parse(link["settings/".Length..]);
+        Assert.NotNull(page);
+        var file = page == SettingsSections.Devices ? "DevicesSettings.xaml" : "ToolsSettings.xaml";
+        Assert.Contains($"x:Name=\"Anchor_{anchor}\"", File.ReadAllText(Path.Combine(AppDir(), "Pages", "Settings", file)));
+    }
+
+    [Fact]
+    public void The_user_guide_link_is_a_secure_address()
+    {
+        Assert.StartsWith("https://", Links.UserGuideUrl, StringComparison.Ordinal);
+    }
+
     private static string AppDir()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
