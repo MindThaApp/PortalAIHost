@@ -1626,6 +1626,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>หยุดชั่วคราวสำหรับเกม</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>เช่น Flux Schnell</value>
   </data>

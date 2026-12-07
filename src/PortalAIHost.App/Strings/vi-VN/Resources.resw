@@ -1626,6 +1626,7 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Tạm dừng khi chơi game</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>vd. Flux Schnell</value>
   </data>

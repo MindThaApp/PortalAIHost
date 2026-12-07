@@ -1611,6 +1611,7 @@
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>ゲーム中のため一時停止</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>例: Flux Schnell</value>
   </data>

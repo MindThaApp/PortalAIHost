@@ -1626,6 +1626,7 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Für Spiele pausiert</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>z. B. Flux Schnell</value>
   </data>

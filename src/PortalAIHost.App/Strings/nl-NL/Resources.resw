@@ -1626,6 +1626,7 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Gepauzeerd voor gamen</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>bijv. Flux Schnell</value>
   </data>

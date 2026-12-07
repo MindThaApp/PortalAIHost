@@ -1626,6 +1626,7 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Pausado por juego</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>p. ej. Flux Schnell</value>
   </data>

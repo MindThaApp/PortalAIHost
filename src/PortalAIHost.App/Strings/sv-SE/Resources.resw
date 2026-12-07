@@ -1626,6 +1626,7 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Pausad för spel</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>t.ex. Flux Schnell</value>
   </data>

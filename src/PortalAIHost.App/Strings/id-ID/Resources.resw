@@ -1629,6 +1629,7 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Dijeda untuk gim</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>mis. Flux Schnell</value>
   </data>

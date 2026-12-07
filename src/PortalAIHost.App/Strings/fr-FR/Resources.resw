@@ -1629,6 +1629,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>En pause pour le jeu</value>
+  </data>
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>ex. Flux Schnell</value>
   </data>
