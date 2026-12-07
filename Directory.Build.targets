@@ -1,15 +1,26 @@
 <Project>
   <!-- The Sentry package and its compiler extension record the project's folder (assembly metadata Sentry.ProjectDirectory and the
-       ProjectDir analyzer property). PathMap does not reach either, so the checkout folder is shown as a neutral one while they are produced. -->
-  <Target Name="NeutralProjectDirBegin" BeforeTargets="WriteSentryAttributes;GenerateMSBuildEditorConfigFileShouldRun">
+       ProjectDir analyzer property). PathMap does not reach either, so the checkout folder is shown as a neutral one while each is produced. -->
+  <Target Name="NeutralSentryDirBegin" BeforeTargets="WriteSentryAttributes">
     <PropertyGroup>
-      <_RealProjectDir Condition="'$(_RealProjectDir)' == ''">$(ProjectDir)</_RealProjectDir>
+      <_RealProjectDirA>$(ProjectDir)</_RealProjectDirA>
       <ProjectDir>/_/</ProjectDir>
     </PropertyGroup>
   </Target>
-  <Target Name="NeutralProjectDirEnd" AfterTargets="WriteSentryAttributes;GenerateMSBuildEditorConfigFileCore" Condition="'$(_RealProjectDir)' != ''">
+  <Target Name="NeutralSentryDirEnd" AfterTargets="WriteSentryAttributes" Condition="'$(_RealProjectDirA)' != ''">
     <PropertyGroup>
-      <ProjectDir>$(_RealProjectDir)</ProjectDir>
+      <ProjectDir>$(_RealProjectDirA)</ProjectDir>
+    </PropertyGroup>
+  </Target>
+  <Target Name="NeutralEditorConfigDirBegin" BeforeTargets="GenerateMSBuildEditorConfigFileCore">
+    <PropertyGroup>
+      <_RealProjectDirB>$(ProjectDir)</_RealProjectDirB>
+      <ProjectDir>/_/</ProjectDir>
+    </PropertyGroup>
+  </Target>
+  <Target Name="NeutralEditorConfigDirEnd" AfterTargets="GenerateMSBuildEditorConfigFileCore" Condition="'$(_RealProjectDirB)' != ''">
+    <PropertyGroup>
+      <ProjectDir>$(_RealProjectDirB)</ProjectDir>
     </PropertyGroup>
   </Target>
 </Project>
