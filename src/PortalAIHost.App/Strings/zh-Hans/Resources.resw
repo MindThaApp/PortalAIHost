@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>模型思考用完了全部时间限制，但没有给出答案。请尝试更简短的问题。</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>模型返回了空答案。请重新提问。</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>主机无法回答：{0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>主机无法回答。请重试。</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>无法打开文件夹。请检查它是否仍然存在。</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>正在检查你的电脑...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>无法读取</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>内存：{0}</value></data>

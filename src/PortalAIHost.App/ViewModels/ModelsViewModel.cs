@@ -599,7 +599,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            _ui.Post(() => ErrorLine = ex.Message);
+            _ui.Post(() => ErrorLine = FriendlyError.For(ex, _s.Get("Vm_FolderOpenFailed")));
         }
     }
 
@@ -621,7 +621,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is HostRequestException or IOException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            _ui.Post(() => ErrorLine = ex.Message);
+            _ui.Post(() => ErrorLine = FriendlyError.For(ex, _s.Get("Vm_FolderOpenFailed")));
         }
     }
 

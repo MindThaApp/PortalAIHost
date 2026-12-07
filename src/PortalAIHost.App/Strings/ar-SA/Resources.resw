@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>استنفد النموذج كامل المهلة في التفكير ولم يقدّم إجابة. جرّب سؤالًا أقصر.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>أرسل النموذج إجابة فارغة. جرّب السؤال مجددًا.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>تعذّرت إجابة المضيف: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>تعذّرت إجابة المضيف. حاول مرة أخرى.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>تعذّر فتح المجلد. تأكد من أنه لا يزال موجودًا.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>جارٍ فحص جهازك...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>تعذّرت القراءة</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>الذاكرة: {0}</value></data>

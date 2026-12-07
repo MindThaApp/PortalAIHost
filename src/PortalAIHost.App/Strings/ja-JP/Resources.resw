@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>モデルが制限時間をすべて考えることに使い、応答しませんでした。もっと短い質問をお試しください。</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>モデルから空の応答が返されました。もう一度質問してみてください。</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>ホストが応答できませんでした: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>ホストが応答できませんでした。もう一度お試しください。</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>フォルダーを開けませんでした。まだ存在しているか確認してください。</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>PC を確認しています...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>読み取れませんでした</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>メモリ: {0}</value></data>

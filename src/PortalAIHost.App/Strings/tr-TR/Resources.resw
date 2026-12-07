@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Model tüm süre sınırını düşünerek harcadı ve yanıt vermedi. Daha kısa bir soru deneyin.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Model boş bir yanıt gönderdi. Tekrar sormayı deneyin.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>Ana bilgisayar yanıt veremedi: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>Ana bilgisayar yanıt veremedi. Lütfen tekrar dene.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Klasör açılamadı. Klasörün hâlâ var olduğunu kontrol et.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Bilgisayarınız kontrol ediliyor...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>okunamadı</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Bellek: {0}</value></data>

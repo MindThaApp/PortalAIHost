@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Model menghabiskan seluruh batas waktunya untuk berpikir tanpa memberi jawaban. Coba pertanyaan yang lebih singkat.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Model mengirim jawaban kosong. Coba tanyakan lagi.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>Host tidak dapat menjawab: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>Host tidak dapat menjawab. Silakan coba lagi.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Tidak dapat membuka folder. Periksa apakah folder masih ada.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Memeriksa PC Anda...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>tidak dapat dibaca</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Memori: {0}</value></data>

@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Модель потратила всё отведённое время на раздумья и не дала ответа. Попробуйте более короткий вопрос.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Модель прислала пустой ответ. Попробуйте спросить ещё раз.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>Хост не смог ответить: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>Хост не смог ответить. Попробуйте ещё раз.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Не удалось открыть папку. Проверьте, что она ещё существует.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Проверка ПК...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>не удалось определить</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Память: {0}</value></data>

@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Il modello ha usato tutto il tempo a disposizione per ragionare e non ha dato una risposta. Prova con una domanda più breve.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Il modello ha inviato una risposta vuota. Prova a chiedere di nuovo.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>L'host non è riuscito a rispondere: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>L'host non è riuscito a rispondere. Riprova.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Impossibile aprire la cartella. Controlla che esista ancora.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Controllo del PC...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>non è stato possibile leggerlo</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Memoria: {0}</value></data>

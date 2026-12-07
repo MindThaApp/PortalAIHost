@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>模型用完了整個思考時間限制，卻沒有給出答案。請試著問較短的問題。</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>模型傳回了空白的答案。請再問一次。</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>主機無法回答:{0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>主機無法回答。請再試一次。</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>無法開啟資料夾。請檢查它是否仍然存在。</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>正在檢查您的電腦...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>無法讀取</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>記憶體:{0}</value></data>
