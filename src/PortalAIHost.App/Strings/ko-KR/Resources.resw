@@ -1615,4 +1615,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>예: Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ComfyUI가 꺼져 있습니다.</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>연결 테스트</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI가 응답하지 않습니다.</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>끔</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>워크플로 JSON (Save API Format)</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>엔진 이름</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>켬</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>ComfyUI에 연결되었습니다.</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>ComfyUI URL</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>워크플로 가져오기</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>이 PC 또는 로컬 네트워크에서 실행 중인 ComfyUI 서버를 생성 백엔드로 사용합니다. Portal AI Host는 ComfyUI를 시작하거나 설치하지 않습니다.</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>여기에 ComfyUI API 형식 JSON 붙여넣기</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>올바른 ComfyUI API 형식 JSON이 아닙니다. ComfyUI에서 Save (API Format)로 내보내세요.</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>워크플로 가져오기 (API 형식 JSON)</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>가져온 워크플로가 아직 없습니다.</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>가져온 워크플로</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>아직 테스트하지 않았습니다.</value>
+  </data>
 </root>

@@ -162,6 +162,12 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(OcrResponse))]
 [JsonSerializable(typeof(VisionCapabilities))]
 [JsonSerializable(typeof(TrayPopupEvent))]
+[JsonSerializable(typeof(ComfyUiConfig))]
+[JsonSerializable(typeof(ComfyUiSaveCommand))]
+[JsonSerializable(typeof(ComfyUiTestCommand))]
+[JsonSerializable(typeof(ComfyUiTestResult))]
+[JsonSerializable(typeof(ComfyUiImportCommand))]
+[JsonSerializable(typeof(ComfyUiRemoveCommand))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {
 }

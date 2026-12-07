@@ -295,6 +295,63 @@
                 </StackPanel>
             </Button>
 
+            <!-- ComfyUI generation backend card -->
+            <Border x:Name="Anchor_comfyui" Style="{StaticResource SettingsCard}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE91B;" />
+                        <TextBlock Grid.Column="1" x:Uid="SettingsComfyTitle" Style="{StaticResource SettingsCardTitle}" />
+                        <ToggleSwitch Grid.Column="2" x:Uid="SettingsComfyEnable" IsOn="{x:Bind WorksWith.ComfyUi.Enabled, Mode=TwoWay}" />
+                    </Grid>
+                    <TextBlock x:Uid="SettingsComfyDescription" Style="{StaticResource SettingsCardDescription}" />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Uid="SettingsComfyUrl" Text="{x:Bind WorksWith.ComfyUi.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" x:Uid="SettingsComfySave" Click="OnComfySave" VerticalAlignment="Bottom" />
+                        <Button Grid.Column="2" x:Uid="SettingsComfyTest" Click="OnComfyTest" IsEnabled="{x:Bind WorksWith.ComfyUi.CanTest, Mode=OneWay}" VerticalAlignment="Bottom" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind WorksWith.ComfyUi.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <InfoBar IsOpen="{x:Bind WorksWith.ComfyUi.HasError, Mode=OneWay}" Message="{x:Bind WorksWith.ComfyUi.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False" />
+
+                    <TextBlock x:Uid="SettingsComfyWorkflowsHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level3" />
+                    <TextBlock x:Uid="SettingsComfyNoWorkflows" Visibility="{x:Bind WorksWith.ComfyUi.ShowNoWorkflows, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <ItemsControl ItemsSource="{x:Bind WorksWith.ComfyUi.Workflows}" Visibility="{x:Bind WorksWith.ComfyUi.HasWorkflows, Mode=OneWay}" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ComfyUiWorkflowRow">
+                                <Grid ColumnSpacing="12" Padding="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ModelId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Uid="SettingsComfyRemoveWorkflow" Tag="{x:Bind Id}" Click="OnComfyRemoveWorkflow" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Expander x:Uid="SettingsComfyImportExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="8">
+                            <TextBox x:Uid="SettingsComfyWorkflowName" Text="{x:Bind WorksWith.ComfyUi.ImportName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox x:Uid="SettingsComfyWorkflowJson" Text="{x:Bind WorksWith.ComfyUi.ImportJson, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                            <Button x:Uid="SettingsComfyImportButton" Click="OnComfyImport" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
             <TextBlock x:Uid="SettingsWwFooter" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         </ContentControl>

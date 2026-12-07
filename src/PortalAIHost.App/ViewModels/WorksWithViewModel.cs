@@ -42,7 +42,10 @@ public sealed partial class WorksWithViewModel : ObservableObject
         _backendDialogs = backendDialogs;
         _titleText = strings.Get("Vm_WwTitlePlain");
         _detectedNote = strings.Get("Vm_WwProbeIdle");
+        ComfyUi = new ComfyUiViewModel(shell, ui, strings);
     }
+
+    public ComfyUiViewModel ComfyUi { get; }
 
     public ObservableCollection<BackendRowViewModel> Backends { get; } = [];
 
@@ -104,6 +107,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
         try
         {
             Show(await _shell.Host.GetBackendsAsync().ConfigureAwait(false));
+            await ComfyUi.LoadAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {

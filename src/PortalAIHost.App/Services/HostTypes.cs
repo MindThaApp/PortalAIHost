@@ -247,6 +247,12 @@ public interface IHostControl
     /// <summary>Works with: the saved apps, their models and the built-in profiles. No network call.</summary>
     Task<BackendListing> GetBackendsAsync(CancellationToken ct = default);
 
+    Task<ComfyUiConfig> GetComfyUiAsync(CancellationToken ct = default);
+    Task<ComfyUiConfig> SaveComfyUiAsync(ComfyUiSaveCommand command, CancellationToken ct = default);
+    Task<ComfyUiTestResult> TestComfyUiAsync(string? url = null, CancellationToken ct = default);
+    Task<ComfyUiConfig> ImportComfyUiWorkflowAsync(ComfyUiImportCommand command, CancellationToken ct = default);
+    Task<ComfyUiConfig> RemoveComfyUiWorkflowAsync(string id, CancellationToken ct = default);
+
     /// <summary>Asks each built-in profile's own port on 127.0.0.1 once. Saves nothing.</summary>
     Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default);
 

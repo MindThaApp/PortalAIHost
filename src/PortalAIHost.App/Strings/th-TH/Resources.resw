@@ -1612,4 +1612,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>เช่น Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ปิดใช้งาน ComfyUI อยู่</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>ทดสอบการเชื่อมต่อ</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI ไม่ตอบสนอง</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>JSON เวิร์กโฟลว์ (Save API Format)</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>ชื่อเอนจิน</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>เชื่อมต่อกับ ComfyUI แล้ว</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>URL ของ ComfyUI</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>นำเข้าเวิร์กโฟลว์</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>ลบ</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>ใช้เซิร์ฟเวอร์ ComfyUI ที่ทำงานบนพีซีนี้หรือเครือข่ายท้องถิ่นเป็นแบ็กเอนด์สร้างภาพ Portal AI Host จะไม่เปิดหรือติดตั้ง ComfyUI</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>วาง JSON รูปแบบ API ของ ComfyUI ที่นี่</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>เวิร์กโฟลว์นี้ไม่ใช่ JSON รูปแบบ API ของ ComfyUI ที่ถูกต้อง โปรดส่งออกด้วย Save (API Format) ใน ComfyUI</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>นำเข้าเวิร์กโฟลว์ (JSON รูปแบบ API)</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>ยังไม่มีเวิร์กโฟลว์ที่นำเข้า</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>เวิร์กโฟลว์ที่นำเข้า</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>ยังไม่ได้ทดสอบ</value>
+  </data>
 </root>

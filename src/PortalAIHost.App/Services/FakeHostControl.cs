@@ -1311,6 +1311,86 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) _backends.Add(backend);
     }
 
+    private bool _comfyEnabled;
+    private string _comfyUrl = "http://127.0.0.1:8188";
+    private string _comfyStatus = BackendStatuses.Disabled;
+    private readonly List<ComfyUiWorkflowSummary> _comfyWorkflows = [];
+
+    public bool ComfyUiReachable { get; set; } = true;
+
+    public Task<ComfyUiConfig> GetComfyUiAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(ComfyUiConfigNow());
+    }
+
+    public Task<ComfyUiConfig> SaveComfyUiAsync(ComfyUiSaveCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            _comfyEnabled = command.Enabled;
+            _comfyUrl = string.IsNullOrWhiteSpace(command.Url) ? "http://127.0.0.1:8188" : command.Url.Trim();
+            _comfyStatus = _comfyEnabled ? BackendStatuses.Unknown : BackendStatuses.Disabled;
+            return Task.FromResult(ComfyUiConfigNow());
+        }
+    }
+
+    public Task<ComfyUiTestResult> TestComfyUiAsync(string? url = null, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            _comfyStatus = ComfyUiReachable ? BackendStatuses.Running : BackendStatuses.NotRunning;
+            return Task.FromResult(new ComfyUiTestResult { Reachable = ComfyUiReachable, Status = _comfyStatus });
+        }
+    }
+
+    public Task<ComfyUiConfig> ImportComfyUiWorkflowAsync(ComfyUiImportCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (string.IsNullOrWhiteSpace(command.Name) || string.IsNullOrWhiteSpace(command.WorkflowJson) || !command.WorkflowJson.TrimStart().StartsWith('{'))
+            {
+                throw new HostRequestException(ErrorCodes.InvalidRequest, "Invalid ComfyUI workflow.");
+            }
+
+            var id = "wf-" + (_comfyWorkflows.Count + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _comfyWorkflows.Add(new ComfyUiWorkflowSummary
+            {
+                Id = id,
+                ModelId = "comfyui/" + id,
+                Name = command.Name.Trim(),
+                Kind = command.Kind == "video" ? "video" : "image",
+                Mapping = command.Mapping ?? new ComfyUiWorkflowMappingDto(),
+            });
+            return Task.FromResult(ComfyUiConfigNow());
+        }
+    }
+
+    public Task<ComfyUiConfig> RemoveComfyUiWorkflowAsync(string id, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (_comfyWorkflows.RemoveAll(w => w.Id == id) == 0)
+            {
+                throw new HostRequestException(ErrorCodes.NotFound, "Unknown ComfyUI workflow.");
+            }
+
+            return Task.FromResult(ComfyUiConfigNow());
+        }
+    }
+
+    private ComfyUiConfig ComfyUiConfigNow() => new()
+    {
+        Enabled = _comfyEnabled,
+        Url = _comfyUrl,
+        Status = _comfyStatus,
+        Workflows = _comfyWorkflows.ToList(),
+    };
+
     public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default)
     {
         Require();

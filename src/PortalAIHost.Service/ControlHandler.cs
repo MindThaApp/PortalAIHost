@@ -193,6 +193,26 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, Backends(runtime).SetModelFlags(Payload(r, AiHostJsonContext.Default.BackendModelFlagsCommand)!),
                     AiHostJsonContext.Default.BackendListing);
 
+            case ControlTypes.ComfyUiGet:
+                return Ok(id, ComfyUiBackend().GetConfig(), AiHostJsonContext.Default.ComfyUiConfig);
+
+            case ControlTypes.ComfyUiSave:
+                return Ok(id, await ComfyUiBackend().SaveConfigAsync(Payload(r, AiHostJsonContext.Default.ComfyUiSaveCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiConfig);
+
+            case ControlTypes.ComfyUiTest:
+                return Ok(id, await ComfyUiBackend().TestConnectionAsync(
+                    Payload(r, AiHostJsonContext.Default.ComfyUiTestCommand, optional: true)?.Url, ct).ConfigureAwait(false),
+                    AiHostJsonContext.Default.ComfyUiTestResult);
+
+            case ControlTypes.ComfyUiImport:
+                return Ok(id, ComfyUiBackend().ImportWorkflow(Payload(r, AiHostJsonContext.Default.ComfyUiImportCommand)!),
+                    AiHostJsonContext.Default.ComfyUiConfig);
+
+            case ControlTypes.ComfyUiRemove:
+                return Ok(id, ComfyUiBackend().RemoveWorkflow(Payload(r, AiHostJsonContext.Default.ComfyUiRemoveCommand)!.Id),
+                    AiHostJsonContext.Default.ComfyUiConfig);
+
             case ControlTypes.RevokeClient:
                 await runtime.Registry.RevokeAsync(Payload(r, AiHostJsonContext.Default.ClientRevoke)!.TokenId, ct)
                     .ConfigureAwait(false);
@@ -781,6 +801,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static Portal.AiHost.Core.Backends.ExternalBackendHub Backends(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.ExternalBackends ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Working with other apps is not available.");
+
+    private Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend ComfyUiBackend() =>
+        shell.ComfyUi ?? throw new ApiException(ErrorCodes.FeatureDisabled, "ComfyUI backend is not available.");
 
     private static T? Payload<T>(ControlEnvelope r, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info, bool optional = false)
         where T : class
