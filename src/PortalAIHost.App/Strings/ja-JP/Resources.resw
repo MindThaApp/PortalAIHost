@@ -1687,4 +1687,6 @@
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>オン</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>オフ</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>可変グラフィックスメモリ: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>AMD Adrenalin または PC の BIOS で可変グラフィックスメモリを増やすと、より大きなモデルを GPU で実行できます。</value></data>
 </root>

@@ -619,6 +619,15 @@ public sealed class MemoryBudgetStatus
 
     public long VramFreeBytes { get; set; }
 
+    /// <summary>True when the active GPU uses unified/shared system memory (e.g. AMD Ryzen AI Max / iGPU).</summary>
+    public bool IsUnifiedMemory { get; set; }
+
+    /// <summary>
+    /// Dedicated graphics memory (Variable Graphics Memory / BIOS allocation) on a unified-memory GPU, in bytes.
+    /// 0 on discrete GPUs or when unknown.
+    /// </summary>
+    public long VariableGraphicsMemoryBytes { get; set; }
+
     /// <summary>Per engine split. Engines of other kinds and apps' own reservations use their own names.</summary>
     public List<EngineMemoryStatus> Engines { get; set; } = [];
 }

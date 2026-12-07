@@ -1702,4 +1702,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>เปิด</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>ปิด</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>เมื่อแบ็กเอนด์ระยะไกลบนเครือข่ายท้องถิ่นของคุณออฟไลน์ ให้รันงานบนเอ็นจินในเครื่องของพีซีนี้แทนการส่งคืนข้อผิดพลาด</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>หน่วยความจำกราฟิกแบบปรับได้: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>คุณสามารถเพิ่มหน่วยความจำกราฟิกแบบปรับได้ใน AMD Adrenalin หรือ BIOS ของพีซีเพื่อให้โมเดลขนาดใหญ่ทำงานบน GPU ได้</value></data>
 </root>

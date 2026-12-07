@@ -1705,4 +1705,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>开</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>关</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>当本地网络上的远程后端离线时，在此电脑的本地引擎上运行任务，而不是返回错误。</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>可变显存：{0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>您可以在 AMD Adrenalin 或电脑的 BIOS 中提高可变显存，以便在 GPU 上运行更大的模型。</value></data>
 </root>

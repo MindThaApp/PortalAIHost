@@ -1702,4 +1702,6 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Bật</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Tắt</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Khi máy chủ từ xa trong mạng cục bộ ngoại tuyến, hãy chạy tác vụ trên công cụ cục bộ của máy tính này thay vì trả về lỗi.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Bộ nhớ đồ họa biến thiên: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Bạn có thể tăng Bộ nhớ đồ họa biến thiên trong AMD Adrenalin hoặc BIOS của PC để chạy các mô hình lớn hơn trên GPU.</value></data>
 </root>

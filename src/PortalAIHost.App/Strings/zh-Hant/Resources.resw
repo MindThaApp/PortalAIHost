@@ -1702,4 +1702,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>開啟</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>關閉</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>當區域網路上的遠端後端離線時，在此電腦的本機引擎上執行工作，而不是傳回錯誤。</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>可變視訊記憶體：{0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>您可以在 AMD Adrenalin 或電腦的 BIOS 中提高可變視訊記憶體，以便在 GPU 上執行更大的模型。</value></data>
 </root>

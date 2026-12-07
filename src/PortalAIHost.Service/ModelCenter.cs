@@ -346,7 +346,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             FreeBytes(),
             Settings: PerformanceModel.PlannerFor(s, hw));
         var mem = _hardware.GetMemory();
-        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding })
+        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding, ModelKinds.Video })
         {
             var rec = Recommender.Recommend(_catalogue, kind, hw, mem, ctx);
             foreach (var c in rec.Candidates)

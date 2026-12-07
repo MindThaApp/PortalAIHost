@@ -1705,4 +1705,6 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Aktif</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Memori Grafis Variabel: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Anda dapat menaikkan Memori Grafis Variabel di AMD Adrenalin atau BIOS PC agar model yang lebih besar dapat berjalan di GPU.</value></data>
 </root>

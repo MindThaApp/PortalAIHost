@@ -1702,4 +1702,6 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Açık</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Kapalı</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Yerel ağınızdaki uzak bir arka uç çevrimdışı olduğunda, hata döndürmek yerine işi bu bilgisayarın yerel motorunda çalıştırın.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Değişken Grafik Belleği: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Daha büyük modellerin GPU&apos;da çalışması için AMD Adrenalin&apos;de veya bilgisayarınızın BIOS&apos;unda Değişken Grafik Belleğini artırabilirsiniz.</value></data>
 </root>

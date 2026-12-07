@@ -1702,4 +1702,6 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Wł.</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Wył.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Gdy zdalny backend w sieci lokalnej jest offline, uruchom zadanie na lokalnym silniku tego komputera zamiast zwracać błąd.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Zmienna pamięć graficzna: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Możesz zwiększyć zmienną pamięć graficzną w AMD Adrenalin lub BIOS-ie komputera, aby uruchamiać większe modele na GPU.</value></data>
 </root>

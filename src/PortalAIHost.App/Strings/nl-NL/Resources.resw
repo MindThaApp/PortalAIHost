@@ -1702,4 +1702,6 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Wanneer een externe backend in uw lokale netwerk offline is, wordt de taak uitgevoerd op de lokale engine van deze pc in plaats van een fout terug te geven.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Variabel grafisch geheugen: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Je kunt het variabele grafische geheugen verhogen in AMD Adrenalin of het BIOS van je pc om grotere modellen op de GPU te draaien.</value></data>
 </root>

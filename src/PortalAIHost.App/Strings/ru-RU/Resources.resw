@@ -1702,4 +1702,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Вкл.</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Выкл.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Если удалённый сервер в локальной сети не в сети, выполнять задачу на локальном движке этого ПК вместо возврата ошибки.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Переменная видеопамять: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Вы можете увеличить переменную видеопамять в AMD Adrenalin или BIOS ПК, чтобы запускать более крупные модели на ГП.</value></data>
 </root>

@@ -122,7 +122,7 @@ public static class GenerationPlanner
         var c = needs.ComputeBytes;
         var tiling = needs.Video || pixels > TilingAbovePixels;
         var wantCpu = string.Equals(backend, "cpu", StringComparison.OrdinalIgnoreCase);
-        var cardTooSmall = budget.Gpu is { } card && minVramBytes > 0 && card.VramBytes < minVramBytes;
+        var cardTooSmall = budget.Gpu is { } card && minVramBytes > 0 && card.EffectiveVramBytes < minVramBytes;
         var canGpu = !wantCpu && gpuBuild && budget.Gpu is not null && vram > 0 && !cardTooSmall;
 
         if (canGpu)

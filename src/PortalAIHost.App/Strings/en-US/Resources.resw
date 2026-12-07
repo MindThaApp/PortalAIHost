@@ -1701,4 +1701,6 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>On</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Off</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Variable Graphics Memory: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>You can raise Variable Graphics Memory in AMD Adrenalin or your PC&apos;s BIOS to let larger models run on the GPU.</value></data>
 </root>

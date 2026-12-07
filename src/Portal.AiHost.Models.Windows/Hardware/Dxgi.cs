@@ -4,7 +4,7 @@ namespace Portal.AiHost.Platform.Windows.Hardware;
 
 /// <summary>One hardware adapter as reported by DXGI.</summary>
 internal sealed record DxgiAdapter(
-    string Name, uint VendorId, long Luid, long DedicatedVideoMemory, long BudgetBytes, long CurrentUsageBytes, string Driver);
+    string Name, uint VendorId, long Luid, long DedicatedVideoMemory, long SharedSystemMemory, long BudgetBytes, long CurrentUsageBytes, string Driver);
 
 /// <summary>
 /// Minimal DXGI enumeration through raw vtable calls (no COM interop runtime, trimming and AOT safe).
@@ -143,7 +143,7 @@ internal static unsafe partial class Dxgi
             }
         }
 
-        return new DxgiAdapter(name, desc.VendorId, luid, (long)desc.DedicatedVideoMemory, budget, usage, driver);
+        return new DxgiAdapter(name, desc.VendorId, luid, (long)desc.DedicatedVideoMemory, (long)desc.SharedSystemMemory, budget, usage, driver);
     }
 
     private static nint* Vtbl(nint comObject) => *(nint**)comObject;

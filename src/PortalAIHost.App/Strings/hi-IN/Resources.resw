@@ -1705,4 +1705,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>चालू</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>बंद</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>जब आपके स्थानीय नेटवर्क पर कोई रिमोट बैकएंड ऑफ़लाइन हो, तो त्रुटि लौटाने के बजाय कार्य को इस पीसी के स्थानीय इंजन पर चलाएँ।</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>वेरिएबल ग्राफिक्स मेमोरी: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>GPU पर बड़े मॉडल चलाने के लिए आप AMD Adrenalin या अपने PC के BIOS में वेरिएबल ग्राफिक्स मेमोरी बढ़ा सकते हैं।</value></data>
 </root>

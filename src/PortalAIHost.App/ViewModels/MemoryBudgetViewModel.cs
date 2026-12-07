@@ -49,6 +49,11 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
     /// <summary>False until the host reported memory; the bars fade in without moving the layout.</summary>
     [ObservableProperty] private bool _hasData;
 
+    /// <summary>True on unified-memory GPUs when Variable Graphics Memory (AMD Adrenalin / BIOS) is reported.</summary>
+    [ObservableProperty] private bool _showVariableGraphicsMemory;
+    [ObservableProperty] private string _variableGraphicsMemoryText = "";
+    [ObservableProperty] private string _variableGraphicsMemoryHint = "";
+
     public double BarOpacity => HasData ? 1 : 0;
 
     public double PlaceholderOpacity => HasData ? 0 : 1;
@@ -66,6 +71,9 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
         if (m is null)
         {
             HasData = false;
+            ShowVariableGraphicsMemory = false;
+            VariableGraphicsMemoryText = "";
+            VariableGraphicsMemoryHint = "";
             return;
         }
 
@@ -79,6 +87,19 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
         var vramUsed = Math.Max(0, m.VramPlannedBytes - vramReserved);
         Vram.Set(_s.Format("Vm_MemLine", _s.Get("Vm_MemVram"), Fmt.Bytes(vramUsed), Fmt.Bytes(vramReserved),
             Fmt.Bytes(m.VramFreeBytes), Fmt.Bytes(m.VramTotalBytes)), m.VramTotalBytes, vramUsed, vramReserved);
+        if (m.IsUnifiedMemory && m.VariableGraphicsMemoryBytes > 0)
+        {
+            ShowVariableGraphicsMemory = true;
+            VariableGraphicsMemoryText = _s.Format("Vm_MemVgm", Fmt.Bytes(m.VariableGraphicsMemoryBytes));
+            VariableGraphicsMemoryHint = _s.Get("Vm_MemVgmHint");
+        }
+        else
+        {
+            ShowVariableGraphicsMemory = false;
+            VariableGraphicsMemoryText = "";
+            VariableGraphicsMemoryHint = "";
+        }
+
         HasData = true;
     }
 

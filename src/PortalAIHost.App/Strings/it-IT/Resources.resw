@@ -1702,4 +1702,6 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Attivo</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Disattivato</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Quando un backend remoto sulla rete locale è offline, esegui il processo sul motore locale di questo PC invece di restituire un errore.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Memoria grafica variabile: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Puoi aumentare la memoria grafica variabile in AMD Adrenalin o nel BIOS del PC per eseguire modelli più grandi sulla GPU.</value></data>
 </root>

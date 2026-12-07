@@ -36,8 +36,13 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
     {
         ct.ThrowIfCancellationRequested();
         var (total, _) = ReadRam();
-        var gpus = ReadGpus().Select(a => new GpuProfile(
-            a.Name, Dxgi.VendorName(a.VendorId), $"0x{a.Luid:x16}", a.Driver, a.DedicatedVideoMemory, a.BudgetBytes)).ToList();
+        var gpus = ReadGpus().Select(a =>
+        {
+            var vendor = Dxgi.VendorName(a.VendorId);
+            var integrated = IsIntegratedAdapter(a.Name, vendor, a.DedicatedVideoMemory, a.SharedSystemMemory);
+            return new GpuProfile(
+                a.Name, vendor, $"0x{a.Luid:x16}", a.Driver, a.DedicatedVideoMemory, a.BudgetBytes, a.SharedSystemMemory, integrated);
+        }).ToList();
         var drives = ReadDrives();
         var cores = Environment.ProcessorCount;
         var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
@@ -73,6 +78,57 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
     {
         var status = new MemoryStatusEx { Length = (uint)Marshal.SizeOf<MemoryStatusEx>() };
         return GlobalMemoryStatusEx(ref status) ? ((long)status.TotalPhys, (long)status.AvailPhys) : (0, 0);
+    }
+
+    /// <summary>
+    /// Identifies integrated / unified-memory GPUs on Windows (e.g. AMD Ryzen AI Max Radeon 8060S, Radeon 780M/890M,
+    /// Intel Iris/UHD/Arc integrated graphics, Qualcomm Adreno, or any adapter with small dedicated VRAM and large
+    /// shared system memory).
+    /// </summary>
+    internal static bool IsIntegratedAdapter(string name, string vendor, long dedicatedBytes, long sharedBytes)
+    {
+        if (vendor.Equals("apple", StringComparison.OrdinalIgnoreCase)
+            || vendor.Equals("qualcomm", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (sharedBytes >= 4L << 30 && dedicatedBytes <= 2L << 30)
+        {
+            return true;
+        }
+
+        if (vendor.Equals("amd", StringComparison.OrdinalIgnoreCase))
+        {
+            if (name.Contains("8060S", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("8050S", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("8040S", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("890M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("880M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("780M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("760M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("740M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("680M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("660M", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("Radeon(TM) Graphics", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("AMD Radeon Graphics", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        if (vendor.Equals("intel", StringComparison.OrdinalIgnoreCase))
+        {
+            if (name.Contains("UHD", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("Iris", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("Arc(TM) Graphics", StringComparison.OrdinalIgnoreCase)
+                || name.Contains("Arc Graphics", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Hardware adapters with real dedicated memory first; the same order is used by ProbeAsync and GetMemory.

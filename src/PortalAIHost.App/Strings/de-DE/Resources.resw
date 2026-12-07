@@ -1702,4 +1702,6 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Ein</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Aus</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Wenn ein Remote-Backend in Ihrem lokalen Netzwerk offline ist, wird der Auftrag auf der lokalen Engine dieses PCs ausgeführt, statt einen Fehler zurückzugeben.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Variabler Grafikspeicher: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Sie können den variablen Grafikspeicher in AMD Adrenalin oder im BIOS Ihres PCs erhöhen, damit größere Modelle auf der GPU laufen.</value></data>
 </root>

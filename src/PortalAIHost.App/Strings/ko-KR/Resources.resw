@@ -1705,4 +1705,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>켬</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>끔</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>로컬 네트워크의 원격 백엔드가 오프라인일 때 오류를 반환하는 대신 이 PC의 로컬 엔진에서 작업을 실행합니다.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>가변 그래픽 메모리: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>AMD Adrenalin 또는 PC BIOS에서 가변 그래픽 메모리를 늘리면 더 큰 모델을 GPU에서 실행할 수 있습니다.</value></data>
 </root>

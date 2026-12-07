@@ -97,7 +97,10 @@ public sealed partial class AiHostRuntime
         }
 
         var limit = RamLimitBytes(hw.RamBytes);
+        var bestGpu = PerformanceModel.BestGpuProfile(hw);
         var (_, vramTotal) = PerformanceModel.BestGpu(hw);
+        var isUnified = bestGpu is { IsUnifiedMemory: true };
+        var vgmBytes = isUnified && bestGpu is not null ? bestGpu.VramBytes : 0;
         return new MemoryBudgetStatus
         {
             RamLimitBytes = limit,
@@ -106,6 +109,8 @@ public sealed partial class AiHostRuntime
             VramTotalBytes = vramTotal,
             VramPlannedBytes = vram,
             VramFreeBytes = Math.Max(0, vramTotal - vram),
+            IsUnifiedMemory = isUnified,
+            VariableGraphicsMemoryBytes = vgmBytes,
             Engines = engines,
         };
     }

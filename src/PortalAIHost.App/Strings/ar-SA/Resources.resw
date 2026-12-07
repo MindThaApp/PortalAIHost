@@ -1702,4 +1702,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>تشغيل</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>إيقاف</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>عندما يكون الخادم البعيد على شبكتك المحلية غير متصل، شغّل المهمة على المحرك المحلي لهذا الكمبيوتر بدلاً من إرجاع خطأ.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>ذاكرة الرسومات المتغيرة: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>يمكنك زيادة ذاكرة الرسومات المتغيرة في AMD Adrenalin أو BIOS الخاص بجهازك لتشغيل نماذج أكبر على وحدة معالجة الرسومات.</value></data>
 </root>

@@ -1702,4 +1702,6 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Activado</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Desactivado</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Cuando un backend remoto de tu red local esté sin conexión, ejecuta la tarea en el motor local de este PC en lugar de devolver un error.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Memoria gráfica variable: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Puedes aumentar la memoria gráfica variable en AMD Adrenalin o en la BIOS de tu PC para ejecutar modelos más grandes en la GPU.</value></data>
 </root>

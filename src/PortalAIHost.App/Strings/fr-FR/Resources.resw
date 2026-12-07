@@ -1705,4 +1705,6 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Activé</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Désactivé</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Lorsqu&apos;un backend distant sur votre réseau local est hors ligne, exécutez la tâche sur le moteur local de ce PC au lieu de renvoyer une erreur.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Mémoire graphique variable : {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Vous pouvez augmenter la mémoire graphique variable dans AMD Adrenalin ou le BIOS de votre PC pour exécuter de plus grands modèles sur le GPU.</value></data>
 </root>

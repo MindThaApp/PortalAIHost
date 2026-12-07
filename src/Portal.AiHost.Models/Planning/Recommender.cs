@@ -57,30 +57,50 @@ public static class Recommender
 {
     public const long DiskFixedHeadroom = 2L << 30;
 
+    /// <summary>Effective GPU memory threshold (64 GB) for recommending large Q8/FP16 models and high-precision video variants.</summary>
+    public const long HighPrecisionVramThresholdBytes = 64L << 30;
+
+    /// <summary>True when the PC's best GPU has at least 64 GB of effective memory (dedicated, or dedicated + shared on unified-memory GPUs).</summary>
+    public static bool SupportsHighPrecisionTier(HardwareProfile? hw) =>
+        hw is not null && PerformanceModel.BestGpu(hw).Vram >= HighPrecisionVramThresholdBytes;
+
+    /// <summary>True when a catalogue entry is a high-precision (Q8 / FP16 / BF16) variant.</summary>
+    public static bool IsHighPrecisionVariant(CatalogueEntry entry) =>
+        entry.Quant.Contains("q8", StringComparison.OrdinalIgnoreCase)
+        || entry.Quant.Contains("fp16", StringComparison.OrdinalIgnoreCase)
+        || entry.Quant.Contains("bf16", StringComparison.OrdinalIgnoreCase)
+        || entry.Id.EndsWith("-q8", StringComparison.OrdinalIgnoreCase)
+        || entry.Id.EndsWith("-fp16", StringComparison.OrdinalIgnoreCase);
+
     public static Recommendation Recommend(
         IEnumerable<CatalogueEntry> catalogue, string kind, HardwareProfile hw, MemorySnapshot mem, RecommendContext ctx)
     {
         var settings = ctx.Settings ?? new PlannerSettings();
         var budget = MemoryBudget.From(hw, Typical(hw, mem, settings), settings, ctx.Committed);
+        var highPrecisionEligible = SupportsHighPrecisionTier(hw);
         var candidates = new List<Candidate>();
-        foreach (var e in catalogue.Where(e => e.Kind == kind && CatalogueValidator.IsSupported(e)))
+        foreach (var e in catalogue.Where(e => e.Kind == kind && IsRecommendableKind(e, kind)))
         {
             var plan = PlacementPlanner.Plan(e, budget, settings);
+            var minVramBytes = e.MinVramGb is { } minGb && minGb > 0 ? (long)(minGb * (1L << 30)) : 0;
+            var meetsMinVram = minVramBytes == 0 || (budget.Gpu is not null && budget.Gpu.EffectiveVramBytes >= minVramBytes);
+            var tierAllowed = kind != ModelKinds.Video || !IsHighPrecisionVariant(e) || minVramBytes < HighPrecisionVramThresholdBytes || highPrecisionEligible;
+            var fits = plan.Fits && meetsMinVram && tierAllowed;
             var installed = ctx.InstalledIds.Contains(e.Id);
             var diskNeed = e.TotalBytes + (long)(e.TotalBytes * 0.02) + DiskFixedHeadroom;
             var onDisk = installed || ctx.StoreFreeBytes >= diskNeed;
             var fastEnough = kind != ModelKinds.Chat || plan.TokensPerSecond >= settings.MinTokensPerSecond;
-            var reason = !plan.Fits ? plan.Reason
+            var reason = !fits ? (plan.Fits ? $"{e.DisplayName} needs at least {e.MinVramGb:0.#} GB of graphics memory" : plan.Reason)
                 : !fastEnough ? $"{e.DisplayName} would fit but run at about {plan.TokensPerSecond:0} words/s, too slow"
                 : !onDisk ? $"{e.DisplayName} needs {diskNeed / 1e9:0} GB; {ctx.StoreDriveName} has {ctx.StoreFreeBytes / 1e9:0} GB free"
                 : plan.Reason;
-            var code = !plan.Fits ? ReasonCode.NotEnoughMemory
+            var code = !fits ? ReasonCode.NotEnoughMemory
                 : !fastEnough ? ReasonCode.TooSlow
                 : !onDisk ? ReasonCode.NotEnoughDisk
                 : ReasonCode.Recommendable;
             var (need, give) = PlacementPlanner.MinimumMemory(e, budget, settings);
-            candidates.Add(new Candidate(e, plan, installed, onDisk, plan.Fits && fastEnough && onDisk, reason,
-                code, need, give, ctx.StoreFreeBytes));
+            candidates.Add(new Candidate(e, fits ? plan : plan with { Fits = false, Reason = reason }, installed, onDisk,
+                fits && fastEnough && onDisk, reason, code, need, give, ctx.StoreFreeBytes));
         }
 
         var best = candidates
@@ -91,6 +111,10 @@ public static class Recommender
             .FirstOrDefault();
         return new Recommendation(best, candidates);
     }
+
+    private static bool IsRecommendableKind(CatalogueEntry e, string kind) =>
+        CatalogueValidator.IsSupported(e)
+        || (kind == ModelKinds.Video && e.Engine == EngineKinds.StableDiffusionCpp && e.Available);
 
     /// <summary>
     /// The memory a recommendation counts on: total RAM minus what Windows and other apps typically use, and the
