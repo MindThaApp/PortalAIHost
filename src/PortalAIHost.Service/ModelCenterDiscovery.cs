@@ -146,10 +146,8 @@ internal sealed partial class ModelCenter
             return Task.CompletedTask;
         }
 
-        LoadDismissedPaths();
-        var effective = BuildOptions(options);
         var token = _discoveryLifetime.Token;
-        var task = Task.Run(() => RunStartupDiscoveryAsync(effective, token), CancellationToken.None);
+        var task = Task.Run(() => RunStartupDiscoveryAsync(options, token), CancellationToken.None);
         lock (_discoverySync)
         {
             _startupDiscoveryTask = task;
@@ -158,11 +156,13 @@ internal sealed partial class ModelCenter
         return task;
     }
 
-    private async Task RunStartupDiscoveryAsync(DiscoveryOptions options, CancellationToken ct)
+    private async Task RunStartupDiscoveryAsync(DiscoveryOptions? options, CancellationToken ct)
     {
         try
         {
-            var result = await ModelDiscoveryScanner.ScanKnownLocationsAsync(options, progress: null, ct).ConfigureAwait(false);
+            LoadDismissedPaths();
+            var effective = BuildOptions(options);
+            var result = await ModelDiscoveryScanner.ScanKnownLocationsAsync(effective, progress: null, ct).ConfigureAwait(false);
             if (_disposed || ct.IsCancellationRequested)
             {
                 return;

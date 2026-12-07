@@ -42,7 +42,8 @@ public static class HostPipeName
 /// <summary>Opens the current user's control pipe with a short timeout.</summary>
 public sealed class PipeControlChannelFactory : IControlChannelFactory
 {
-    private readonly string? _pipeName;
+    private const int ErrorFileNotFound = 2;
+    private readonly string _pipeName;
     private readonly TimeSpan _timeout;
 
     public PipeControlChannelFactory(string? pipeName = null, TimeSpan? timeout = null)
@@ -53,6 +54,12 @@ public sealed class PipeControlChannelFactory : IControlChannelFactory
 
     public async Task<IControlChannel?> TryConnectAsync(CancellationToken ct)
     {
+        if (!WaitNamedPipeW(@"\\.\pipe\" + _pipeName, 1)
+            && System.Runtime.InteropServices.Marshal.GetLastPInvokeError() == ErrorFileNotFound)
+        {
+            return null;
+        }
+
         try
         {
             var client = await ControlPipeClient.ConnectAsync(_pipeName, _timeout, ct).ConfigureAwait(false);
@@ -63,6 +70,10 @@ public sealed class PipeControlChannelFactory : IControlChannelFactory
             return null;
         }
     }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool WaitNamedPipeW(string name, uint nTimeOut);
 }
 
 /// <summary><see cref="IControlChannel"/> over <see cref="ControlPipeClient"/>.</summary>

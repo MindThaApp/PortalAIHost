@@ -13,20 +13,34 @@ public sealed class UpdateNudgeStore : IUpdateNudgeState
 
     private readonly string _path;
     private readonly object _gate = new();
+    private bool _loaded;
+    private string? _dismissedVersion;
 
-    public UpdateNudgeStore(string folder)
+    public UpdateNudgeStore(string folder) => _path = Path.Combine(folder, FileName);
+
+    public string? DismissedVersion
     {
-        _path = Path.Combine(folder, FileName);
-        DismissedVersion = Read();
-    }
+        get
+        {
+            lock (_gate)
+            {
+                if (!_loaded)
+                {
+                    _dismissedVersion = Read();
+                    _loaded = true;
+                }
 
-    public string? DismissedVersion { get; private set; }
+                return _dismissedVersion;
+            }
+        }
+    }
 
     public void SaveDismissed(string version)
     {
         lock (_gate)
         {
-            DismissedVersion = version;
+            _dismissedVersion = version;
+            _loaded = true;
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
             AtomicFile.WriteAllBytes(_path, JsonSerializer.SerializeToUtf8Bytes(new Data { DismissedVersion = version }));
         }

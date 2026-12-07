@@ -124,8 +124,8 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         await RefreshAsync().ConfigureAwait(false);
         if (!Snapshot.Connected)
             await StartHostAsync().ConfigureAwait(false);
-        await SyncCrashReportsAsync().ConfigureAwait(false);
         _ui.Post(() => ShowFirstRun = !State.FirstRunDone && NeedsSetup(Snapshot));
+        _ = SyncCrashReportsAsync();
         _ = PollAsync();
     }
 

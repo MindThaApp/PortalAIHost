@@ -33,22 +33,39 @@ public sealed partial class HomePage : Page
 
     private void OnDeviceNoticeClosed(InfoBar sender, object args) => ViewModel.Shell.DeviceNotice = "";
 
+    private bool _active;
+    private bool _windowVisible = true;
+
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
+        _active = true;
         AppServices.MainVisibilityChanged += OnWindowVisible;
-        ViewModel.Live.Start();
-        await ViewModel.LoadAsync();
+        AppServices.Shell.SnapshotChanged += OnShellSnapshot;
+        if (AppServices.Shell.Snapshot.Connected)
+        {
+            ViewModel.Live.Start();
+            await ViewModel.LoadAsync();
+        }
+    }
+
+    private void OnShellSnapshot()
+    {
+        if (_active && _windowVisible && AppServices.Shell.Snapshot.Connected) ViewModel.Live.Start();
+        else if (!AppServices.Shell.Snapshot.Connected) ViewModel.Live.Stop();
     }
 
     private void OnWindowVisible(bool visible)
     {
-        if (visible) ViewModel.Live.Start();
+        _windowVisible = visible;
+        if (visible && _active && AppServices.Shell.Snapshot.Connected) ViewModel.Live.Start();
         else ViewModel.Live.Stop();
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
+        _active = false;
         AppServices.MainVisibilityChanged -= OnWindowVisible;
+        AppServices.Shell.SnapshotChanged -= OnShellSnapshot;
         ViewModel.Dispose();
     }
 }

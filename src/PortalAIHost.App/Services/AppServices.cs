@@ -73,9 +73,15 @@ public static class AppServices
         {
             CrashReportsApplier = CrashReporting.SetEnabled,
         };
+    }
+
+    /// <summary>Starts crash reporting off the UI thread after first paint.</summary>
+    public static void StartDeferredBackground()
+    {
         // Not for fake or check runs, which never send anything.
-        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun)
-            CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+        if (AppOptions.Fake is not null || AppOptions.SkipFirstRun) return;
+        var version = typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        CrashReporting.Start("app", version, Shell.State.SendCrashReports);
     }
 
     private static bool IsPackaged()

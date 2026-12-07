@@ -40,6 +40,7 @@
     <Compile Include="../../src/PortalAIHost.App/Services/EngineTipStore.cs" Link="App/Services/EngineTipStore.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ShellShortcuts.cs" Link="App\Services\ShellShortcuts.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\StartupDeferral.cs" Link="App\Services\StartupDeferral.cs" />
     <Compile Include="..\..\src\Portal.AiHost.Core\Settings\AtomicFile.cs" Link="App\Services\AtomicFile.cs" />
   </ItemGroup>
 </Project>

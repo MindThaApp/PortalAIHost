@@ -14,6 +14,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private readonly Windows.UI.ViewManagement.AccessibilitySettings _access = new();
     private bool _firstRunShown;
     private readonly CancellationTokenSource _updateCts = new();
+    private readonly StartupDeferral _startupDeferral = new();
+    private readonly TaskCompletionSource _loadedTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _updateStarted;
     private string? _updateVersion;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
@@ -33,7 +35,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
-        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); };
+        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); _loadedTcs.TrySetResult(); };
         Root.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
@@ -55,6 +57,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             try { Task.Run(_shell.FlushAsync).Wait(TimeSpan.FromSeconds(3)); }
             catch (AggregateException) { }
             _updateCts.Cancel();
+            _startupDeferral.Dispose();
+            _loadedTcs.TrySetCanceled();
             _shell.Dispose();
         };
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
@@ -65,6 +69,11 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         {
             if (e.PropertyName == nameof(ShellViewModel.ShowFirstRun)) ApplyFirstRun();
         };
+        AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
+        _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
+        AppServices.NavigateTo = SelectPage;
+        Nav.SelectedItem = Nav.MenuItems[0];
     }
 
     /// <summary>
@@ -335,14 +344,24 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     /// <summary>Connects to the host (starting it if needed) and shows the first page.</summary>
     public async Task StartAsync()
     {
-        while (Root.XamlRoot is null) await Task.Delay(20);
+        var initTask = Task.Run(_shell.InitializeAsync);
+        try
+        {
+            await _loadedTcs.Task;
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
         AppServices.Dialogs.Root = Root.XamlRoot;
-        AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
-        _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
-        Nav.SelectedItem = Nav.MenuItems[0];
-        AppServices.NavigateTo = SelectPage;
-        await _shell.InitializeAsync();
+        _ = _startupDeferral.ScheduleOnceAsync(ct =>
+        {
+            if (!ct.IsCancellationRequested) AppServices.StartDeferredBackground();
+            return Task.CompletedTask;
+        });
+
+        await initTask;
         AppServices.Ui.Post(ApplyFirstRun);
         AppServices.Ui.Post(() => OpenStartPage());
         AppServices.Ui.Post(() =>

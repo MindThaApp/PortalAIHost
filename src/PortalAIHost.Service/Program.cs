@@ -58,7 +58,7 @@ internal static class Program
             [ModelSlots.Second(ModelKinds.Chat)] = CreateSupervisor(ModelSlots.Second(ModelKinds.Chat),
                 () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
         };
-        var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
+        var catalogue = () => CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
         var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
         {
             ExePath = Path.Combine(AppContext.BaseDirectory, "engine", "ffmpeg", "ffmpeg.exe"),
@@ -78,12 +78,12 @@ internal static class Program
                 BackendKeyProtector = new DpapiBackendKeyProtector(),
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
-                Hardware = new WindowsHardwareProbe(),
+                Hardware = new CachingHardwareProbe(new WindowsHardwareProbe(), TimeSpan.FromSeconds(5)),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
                 OpenPreviousStores = OpenPreviousStores,
-                Catalogue = catalogue,
+                LoadCatalogue = catalogue,
                 EngineManifest = engineManifest,
                 EngineHttp = Http.Value,
                 CreateDownloader = store => new ModelDownloader(Http.Value, store, options: null, sleep: new PowerRequestSleepBlocker()),

@@ -166,8 +166,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         var failed = false;
         try
         {
-            view = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
-            apps = (await _shell.Host.ListClientsAsync().ConfigureAwait(false)).Count;
+            var modelsTask = _shell.Host.ListModelsAsync();
+            var clientsTask = _shell.Host.ListClientsAsync();
+            await Task.WhenAll(modelsTask, clientsTask).ConfigureAwait(false);
+            view = await modelsTask;
+            apps = (await clientsTask).Count;
         }
         catch (HostUnavailableException)
         {
@@ -304,8 +307,18 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Update()
     {
-        RefreshEventsFeed();
         var snap = _shell.Snapshot;
+        if (snap.Connected)
+        {
+            RefreshEventsFeed();
+        }
+        else
+        {
+            PausedForGpu = false;
+            RecentJobs.Clear();
+            HasRecentJobs = false;
+        }
+
         NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
         StoreProblem = snap.Connected ? snap.StoreProblem ?? "" : "";

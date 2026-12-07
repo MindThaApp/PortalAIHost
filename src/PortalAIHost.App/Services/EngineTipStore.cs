@@ -21,20 +21,34 @@ public sealed class EngineTipStore : IEngineTipState
 
     private readonly string _path;
     private readonly object _gate = new();
+    private bool _loaded;
+    private string? _dismissedFingerprint;
 
-    public EngineTipStore(string folder)
+    public EngineTipStore(string folder) => _path = Path.Combine(folder, FileName);
+
+    public string? DismissedFingerprint
     {
-        _path = Path.Combine(folder, FileName);
-        DismissedFingerprint = Read();
-    }
+        get
+        {
+            lock (_gate)
+            {
+                if (!_loaded)
+                {
+                    _dismissedFingerprint = Read();
+                    _loaded = true;
+                }
 
-    public string? DismissedFingerprint { get; private set; }
+                return _dismissedFingerprint;
+            }
+        }
+    }
 
     public void SaveDismissed(string fingerprint)
     {
         lock (_gate)
         {
-            DismissedFingerprint = fingerprint;
+            _dismissedFingerprint = fingerprint;
+            _loaded = true;
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(_path)!);

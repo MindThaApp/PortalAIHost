@@ -50,7 +50,7 @@ public sealed class ProcessHostLauncher : IHostLauncher
         _start = start ?? StartProcess;
         _protocolStart = protocolStart;
         _wait = wait ?? TimeSpan.FromSeconds(20);
-        _poll = poll ?? TimeSpan.FromMilliseconds(250);
+        _poll = poll ?? TimeSpan.FromMilliseconds(50);
     }
 
     public string? FailureKey { get; private set; }
