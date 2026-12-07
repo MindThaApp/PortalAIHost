@@ -83,6 +83,9 @@
             <ctl:SettingsStatusCard x:Name="ToolsCard" Card="{x:Bind Home.ToolsCard}" OpenRequested="OnCard" />
         </ctl:CardGrid>
 
-        <HyperlinkButton x:Uid="SettingsHomeAbout" Click="OnAbout" HorizontalAlignment="Right" />
+        <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right">
+            <HyperlinkButton x:Uid="SettingsHomeFeedback" Click="OnFeedback" />
+            <HyperlinkButton x:Uid="SettingsHomeAbout" Click="OnAbout" />
+        </StackPanel>
     </StackPanel>
 </UserControl>

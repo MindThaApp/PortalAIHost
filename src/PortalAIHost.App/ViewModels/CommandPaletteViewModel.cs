@@ -218,7 +218,8 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
         IHostControl host,
         Action<string> navigate,
         Func<Task> showShortcuts,
-        bool? includeMcp = null)
+        bool? includeMcp = null,
+        Func<Task>? openFeedback = null)
     {
         var withMcp = includeMcp ?? !BuildFlavour.IsStoreBuild;
         var pagesGroup = strings.Get("Vm_PaletteGroupPages");
@@ -259,7 +260,7 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
                 () => { navigate("settings/works-with/detected"); return Task.CompletedTask; }),
             new("cmd.shortcuts", strings.Get("Vm_PaletteShortcuts"), actionsGroup, "\uE765", null, "command", "keyboard shortcuts keys help", showShortcuts),
             new("cmd.feedback", strings.Get("Vm_PaletteFeedback"), actionsGroup, "\uED15", null, "command", "send feedback report issue suggest",
-                () => { navigate("about"); return Task.CompletedTask; }),
+                openFeedback ?? (() => { navigate("about"); return Task.CompletedTask; })),
         };
 
         // One row per Settings topic, so every topic is one search away. Plain search only: "@" stays for the main pages.

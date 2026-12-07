@@ -21,6 +21,54 @@
             </StackPanel>
         </Border>
 
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="16">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Style="{StaticResource SettingsCardIcon}" Glyph="&#xED15;" />
+                        <TextBlock x:Name="Anchor_feedback" x:Uid="SettingsFeedbackHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
+                    </Grid>
+                </ctl:SettingRow>
+                <ctl:TipRow HelpKey="SettingsFeedbackHelp" SubjectKey="SettingsFeedbackHeader">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="Anchor_sendfeedback" x:Uid="SettingsSendFeedback" Click="OnSendFeedback" />
+                        <Button x:Uid="SettingsFeedbackClear" Command="{x:Bind LocalFeedback.ClearAllCommand}" />
+                    </StackPanel>
+                </ctl:TipRow>
+                <TextBlock Text="{x:Bind LocalFeedback.SummaryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{x:Bind LocalFeedback.Items}" Visibility="{x:Bind LocalFeedback.HasItems, Mode=OneWay}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LocalFeedbackRow">
+                            <Border Margin="0,0,0,8" Padding="12,8" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Grid.Column="0" Glyph="{x:Bind RatingGlyph}" FontSize="16" VerticalAlignment="Top" Margin="0,2,0,0" AutomationProperties.Name="{x:Bind RatingLabel}" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Text="{x:Bind MetaLine}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Reason}" Visibility="{x:Bind HasReason}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Snippet}" Visibility="{x:Bind HasSnippet}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Top">
+                                        <Button x:Uid="SettingsFeedbackShareItem" Tag="{x:Bind}" Click="OnShareFeedbackItem" Padding="8,4">
+                                            <FontIcon Glyph="&#xED15;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        </Button>
+                                        <Button x:Uid="SettingsFeedbackRemoveItem" Tag="{x:Bind Id}" Click="OnRemoveFeedbackItem" Padding="8,4">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
         <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="privacy" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />

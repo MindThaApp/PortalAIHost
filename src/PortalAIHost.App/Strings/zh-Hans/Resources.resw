@@ -828,6 +828,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} 毫秒</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>上次出现：{0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>正在使用这台笔记本电脑的模型</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>默认关闭。勾选后会附带此项目的脱敏摘要。</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>包含此示例</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>仅截取 Portal AI Host 窗口，绝不截取桌面或其他应用。</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>包含此窗口的截图</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>反馈类型</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>消息</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>告诉我们发生了什么或哪里可以改进...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>发送内容预览</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>发送关于 Portal AI Host 的反馈</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>发送反馈</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>清除所有本地保存的体验评分</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>清除历史</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>反馈与学习</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>发送前预览共享内容，或查看和清除本地保存的体验评分。</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>移除评分</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除这条已保存的评分</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用此项目发送反馈</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使用此项目发送反馈</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>发送关于 Portal AI Host 的反馈</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>发送反馈</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开反馈对话框</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>发送反馈</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>可选原因（仅保存在本地）</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在本地保存评分备注</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>保存</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>需要改进</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>需要改进</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>回答很好</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>回答很好</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>发送前请先输入简短说明。</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>目前无法发送反馈，请稍后再试。</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>建议</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>表扬</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>问题</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>已在“设置 &gt; 隐私”中关闭反馈发送。开启崩溃与反馈报告后即可发送。</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>发送</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>感谢您，反馈已发送。</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>无法截取此窗口的截图。</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>窗口截图已就绪（{0}x{1} PNG，{2} KB）。</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>发送反馈</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>此版本未配置反馈发送功能。</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>尚未保存任何本地评分。</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>需要改进</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>回答很好</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>已保存 {0} 条评分（{1} 条好评，{2} 条差评）— 仅本地存储在此电脑上。</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>已本地保存</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>无法连接到 {0}。请检查它是否已开机并在同一网络上，或开启中继。</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} 不再允许这台笔记本电脑接入。请重新配对以继续使用。</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>{0} 的身份已更改，因此这台笔记本电脑不再信任它。如果这不是你预期的情况，请不要重新配对。否则请取消配对，然后重新配对。</value></data>

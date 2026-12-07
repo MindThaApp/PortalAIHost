@@ -42,6 +42,11 @@ public sealed partial class SettingsHome : UserControl
 
     private void OnAbout(object sender, RoutedEventArgs e) => AppServices.NavigateTo?.Invoke("about");
 
+    private async void OnFeedback(object sender, RoutedEventArgs e)
+    {
+        if (AppServices.OpenFeedbackAsync is { } open) await open(null);
+    }
+
     /// <summary>Puts the keyboard focus on the card that opened a topic, so Back lands where the person was.</summary>
     public void FocusCard(string page)
     {

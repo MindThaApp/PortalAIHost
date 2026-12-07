@@ -825,6 +825,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} — {1} мс</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Последний раз в сети: {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Используется модель этого ноутбука</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Выключено по умолчанию. Если отмечено, прикрепляет очищенную сводку этого элемента.</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>Включить этот пример</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Захватывает только окно Portal AI Host, никогда не рабочий стол и не другие приложения.</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>Включить снимок этого окна</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>Тип отзыва</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>Сообщение</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>Расскажите, что произошло или что можно улучшить...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>Предпросмотр отправляемых данных</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Отправить отзыв о Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить все локально сохранённые оценки</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>Очистить историю</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>Отзывы и обучение</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>Отправьте отзыв с предпросмотром отправляемых данных или просмотрите и очистите локальные оценки.</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Удалить оценку</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить эту сохранённую оценку</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Отправить отзыв с этим элементом</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Отправить отзыв с этим элементом</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Отправить отзыв о Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть окно отзыва</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>Необязательная причина (хранится только локально)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сохранить заметку локально</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Нужно улучшить</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Нужно улучшить</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Хороший ответ</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Хороший ответ</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>Напишите короткое сообщение перед отправкой.</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>Не удалось отправить отзыв сейчас. Повторите попытку позже.</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>Идея</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>Похвала</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>Проблема</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>Отправка отзывов отключена в Параметры &gt; Конфиденциальность. Включите отчёты для отправки.</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>Отправить</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>Спасибо — ваш отзыв отправлен.</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>Не удалось сделать снимок этого окна.</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>Снимок окна готов ({0}x{1} PNG, {2} КБ).</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>Отправить отзыв</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>Отправка отзывов не настроена в этой сборке.</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>Локальных оценок пока нет.</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>Нужно улучшить</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>Хороший ответ</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>Сохранено оценок: {0} (положительных: {1}, отрицательных: {2}) — хранится локально на этом ПК.</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>Сохранено локально</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} недоступен. Проверьте, что он включён и подключён к той же сети, или включите ретранслятор.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} больше не пускает этот ноутбук. Свяжите его снова, чтобы продолжить использование.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>Идентификатор {0} изменился, поэтому этот ноутбук перестал ему доверять. Если вы этого не ожидали, не связывайте снова. Иначе разорвите связь и свяжите заново.</value></data>

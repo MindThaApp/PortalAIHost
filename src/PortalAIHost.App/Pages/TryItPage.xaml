@@ -46,6 +46,28 @@
                                 <Border Style="{StaticResource CardBorder}" HorizontalAlignment="Left">
                                     <ctl:MarkdownView x:Uid="TryItReply" Markdown="{x:Bind Text, Mode=OneWay}" MinHeight="24" />
                                 </Border>
+                                <StackPanel Spacing="6" Visibility="{x:Bind CanRate, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Button x:Uid="TryItThumbUp" Tag="{x:Bind}" Click="OnThumbUp" Padding="8,4">
+                                            <FontIcon Glyph="&#xE8E1;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        </Button>
+                                        <Button x:Uid="TryItThumbDown" Tag="{x:Bind}" Click="OnThumbDown" Padding="8,4">
+                                            <FontIcon Glyph="&#xE8E0;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        </Button>
+                                        <TextBlock Text="{x:Bind SavedNote, Mode=OneWay}" Visibility="{x:Bind HasSavedNote, Mode=OneWay}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <Grid ColumnSpacing="8" Visibility="{x:Bind ShowReasonInput, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Grid.Column="0" x:Uid="TryItReasonInput"
+                                                 Text="{x:Bind Reason, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        <Button Grid.Column="1" x:Uid="TryItReasonSave" Tag="{x:Bind}" Click="OnSaveReason" VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>

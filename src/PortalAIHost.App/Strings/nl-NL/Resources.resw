@@ -825,6 +825,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ms</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Laatst gezien {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Het model van deze laptop wordt gebruikt</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Standaard uit. Indien aangevinkt wordt een opgeschoonde samenvatting van dit item toegevoegd.</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>Dit voorbeeld meesturen</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Legt alleen het Portal AI Host-venster vast, nooit je bureaublad of andere apps.</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>Schermafbeelding van dit venster meesturen</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>Type feedback</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>Bericht</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>Vertel wat er gebeurde of wat beter kan...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>Voorbeeld van wat wordt verzonden</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Feedback verzenden over Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>Feedback verzenden</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alle lokaal opgeslagen beoordelingen wissen</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>Geschiedenis wissen</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>Feedback en leren</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>Verzend feedback met een voorbeeld van wat wordt gedeeld, of bekijk en wis je lokale beoordelingen.</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Beoordeling verwijderen</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deze opgeslagen beoordeling verwijderen</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feedback verzenden met dit item</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Feedback verzenden met dit item</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Feedback verzenden over Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>Feedback verzenden</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Feedbackvenster openen</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>Feedback verzenden</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>Optionele reden (alleen lokaal opgeslagen)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Notitie lokaal opslaan</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kan beter</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kan beter</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Goed antwoord</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Goed antwoord</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>Schrijf een kort bericht voordat je verzendt.</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>Kan feedback nu niet verzenden. Probeer het later opnieuw.</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>Idee</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>Compliment</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>Probleem</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>Feedback verzenden staat uit in Instellingen &gt; Privacy. Zet rapporten aan om te verzenden.</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>Verzenden</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>Bedankt — je feedback is verzonden.</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>Kon geen schermafbeelding van dit venster maken.</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>Vensteropname gereed ({0}x{1} PNG, {2} KB).</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>Feedback verzenden</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>Feedback verzenden is niet geconfigureerd in deze build.</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>Nog geen lokale beoordelingen opgeslagen.</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>Kan beter</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>Goed antwoord</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>{0} opgeslagen beoordelingen ({1} positief, {2} negatief) — lokaal opgeslagen op deze pc.</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>Lokaal opgeslagen</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} is niet bereikbaar. Controleer of het aan staat en op hetzelfde netwerk zit, of zet de relay aan.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} laat deze laptop niet meer toe. Koppel opnieuw om hem te blijven gebruiken.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>De identiteit van {0} is veranderd, dus deze laptop vertrouwt hem niet meer. Als je dit niet verwachtte, koppel dan niet opnieuw. Ontkoppel anders eerst en koppel daarna opnieuw.</value></data>

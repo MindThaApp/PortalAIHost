@@ -118,6 +118,36 @@ public static partial class CrashScrubber
         return e;
     }
 
+    /// <summary>
+    /// Scrubs a user-feedback event before it leaves the PC: removes device/user/machine/request metadata while
+    /// keeping the feedback payload the user explicitly reviewed and chose to send.
+    /// </summary>
+    public static SentryEvent? ScrubFeedback(SentryEvent? e)
+    {
+        if (e is null)
+        {
+            return null;
+        }
+
+        e.User = new SentryUser();
+        e.ServerName = null;
+        e.Request = new SentryRequest();
+        e.TransactionName = null;
+        e.Contexts.Device.Name = null;
+        e.Contexts.Device.Timezone = null;
+        e.Contexts.Device.BootTime = null;
+        e.Contexts.Remove("culture");
+        e.Contexts.Remove("response");
+        e.Contexts.Remove("app_name");
+        if (e.Contexts.App is { } app)
+        {
+            app.Identifier = null;
+            app.StartTime = null;
+        }
+
+        return e;
+    }
+
     private static void ScrubFrames(IList<SentryStackFrame> frames)
     {
         foreach (var f in frames)

@@ -30,6 +30,7 @@ public static class SettingsSections
         ["remote"] = (Devices, null),
         ["appearance"] = (Look, null),
         ["crash"] = (Privacy, null),
+        ["feedback"] = (Privacy, "feedback"),
         ["backends"] = (WorksWith, null),
     };
 

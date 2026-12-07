@@ -114,6 +114,26 @@ public class CrashScrubberTests
     }
 
     [Fact]
+    public void ScrubFeedback_strips_user_machine_ip_and_request_metadata()
+    {
+        var e = CrashScrubber.ScrubFeedback(Event("ignored"))!;
+        Assert.Null(e.ServerName);
+        Assert.Null(e.User.Username);
+        Assert.Null(e.User.IpAddress);
+        Assert.Null(e.User.Email);
+        Assert.Null(e.Request.Url);
+        Assert.Null(e.Contexts.Device.Name);
+    }
+
+    [Fact]
+    public async Task SendFeedback_respects_unavailable_or_opted_out_state()
+    {
+        CrashReporting.SetEnabled(false);
+        var result = await CrashReporting.SendFeedbackAsync("idea", "Test feedback");
+        Assert.True(result is CrashFeedbackResult.Unavailable or CrashFeedbackResult.OptedOut);
+    }
+
+    [Fact]
     public void Sends_no_word_of_a_prompt_sentence_in_any_exception_including_inner_ones()
     {
         const string prompt = "please summarise my confidential salary negotiation with Helena tomorrow";

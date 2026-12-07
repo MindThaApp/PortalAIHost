@@ -2,6 +2,16 @@ using Sentry;
 
 namespace Portal.AiHost.CrashReports;
 
+/// <summary>Outcome of attempting to send user feedback through the Sentry feedback channel.</summary>
+public enum CrashFeedbackResult
+{
+    Sent,
+    OptedOut,
+    Unavailable,
+    EmptyMessage,
+    Failed,
+}
+
 /// <summary>
 /// Crash reports for the window and the host. Off when the build has no address; otherwise on until the user turns
 /// it off. Turning it off takes effect at once (nothing more is sent) and the user is never asked again.
@@ -67,6 +77,68 @@ public static class CrashReporting
         }
     }
 
+    /// <summary>
+    /// Sends user feedback through the existing Sentry user-feedback channel, respecting opt-out rules.
+    /// Never sends when telemetry is turned off or when this build has no DSN.
+    /// </summary>
+    public static async Task<CrashFeedbackResult> SendFeedbackAsync(
+        string kind,
+        string message,
+        byte[]? screenshotPng = null,
+        CancellationToken ct = default)
+    {
+        if (!IsAvailable)
+        {
+            return CrashFeedbackResult.Unavailable;
+        }
+
+        if (!_enabled)
+        {
+            return CrashFeedbackResult.OptedOut;
+        }
+
+        if (string.IsNullOrWhiteSpace(message))
+        {
+            return CrashFeedbackResult.EmptyMessage;
+        }
+
+        try
+        {
+            var feedback = new SentryFeedback(message.Trim());
+            var hint = new SentryHint();
+            if (screenshotPng is { Length: > 0 })
+            {
+                hint.AddAttachment(screenshotPng, "window-screenshot.png", AttachmentType.Default, "image/png");
+            }
+
+            SentrySdk.CaptureFeedback(
+                feedback,
+                out var captureResult,
+                scope =>
+                {
+                    scope.SetTag("role", _role);
+                    scope.SetTag("feedback.kind", string.IsNullOrWhiteSpace(kind) ? "idea" : kind.Trim().ToLowerInvariant());
+                },
+                hint);
+
+            if (captureResult != CaptureFeedbackResult.Success)
+            {
+                return CrashFeedbackResult.Failed;
+            }
+
+            await SentrySdk.FlushAsync(TimeSpan.FromSeconds(3)).WaitAsync(ct).ConfigureAwait(false);
+            return CrashFeedbackResult.Sent;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception)
+        {
+            return CrashFeedbackResult.Failed;
+        }
+    }
+
     internal static void Configure(SentryOptions o)
     {
         o.Dsn = CrashBuildInfo.Dsn;
@@ -81,6 +153,7 @@ public static class CrashReporting
         o.IsGlobalModeEnabled = true;
         o.StackTraceMode = StackTraceMode.Original;
         o.SetBeforeSend((e, _) => _enabled ? CrashScrubber.Scrub(Tag(e)) : null);
+        o.SetBeforeSendFeedback((e, _) => _enabled ? CrashScrubber.ScrubFeedback(Tag(e)) : null);
         o.SetBeforeBreadcrumb((_, _) => null);
     }
 

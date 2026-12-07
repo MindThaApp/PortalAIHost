@@ -27,6 +27,7 @@ public sealed partial class SettingsPage : Page
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
+        LocalFeedback = new LocalFeedbackViewModel(AppServices.LocalFeedback, AppServices.Ui, AppServices.Strings);
         Home = new SettingsHomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, ViewModel);
         InitializeComponent();
         _homeControl = new SettingsHome(ViewModel, Home);
@@ -51,6 +52,8 @@ public sealed partial class SettingsPage : Page
 
     public WorksWithViewModel WorksWith { get; }
 
+    public LocalFeedbackViewModel LocalFeedback { get; }
+
     private void ShowSeverity() => ResultBar.Severity = ViewModel.MessageKind switch
     {
         SettingsViewModel.MessageSuccess => InfoBarSeverity.Success,
@@ -68,7 +71,7 @@ public sealed partial class SettingsPage : Page
         SettingsSections.Look => new LookSettings(ViewModel),
         SettingsSections.Tools => new ToolsSettings(Tools),
         SettingsSections.WorksWith => new WorksWithSettings(WorksWith),
-        _ => new PrivacySettings(ViewModel),
+        _ => new PrivacySettings(ViewModel, LocalFeedback),
     };
 
     private bool ReducedMotion => AppearanceMath.ReducedMotion(AppServices.Shell.State.Appearance.Motion, _uiSettings.AnimationsEnabled);
@@ -284,6 +287,7 @@ public sealed partial class SettingsPage : Page
     {
         Home.Dispose();
         AppModels.Dispose();
+        LocalFeedback.Dispose();
         ViewModel.Dispose();
     }
 }

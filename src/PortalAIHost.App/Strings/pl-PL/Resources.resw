@@ -825,6 +825,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ms</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Ostatnio widziany {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Używa modelu tego laptopa</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Domyślnie wyłączone. Po zaznaczeniu dołącza zanonimizowane podsumowanie tego elementu.</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>Dołącz ten przykład</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Przechwytuje tylko okno Portal AI Host, nigdy pulpitu ani innych aplikacji.</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>Dołącz zrzut tego okna</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>Typ opinii</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>Wiadomość</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>Napisz, co się stało lub co można poprawić...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>Podgląd tego, co zostanie wysłane</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wyślij opinię o Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>Wyślij opinię</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wyczyść wszystkie lokalnie zapisane oceny</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>Wyczyść historię</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>Opinie i uczenie</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>Wyślij opinię z podglądem udostępnianych danych lub przejrzyj i wyczyść lokalne oceny.</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usuń ocenę</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usuń tę zapisaną ocenę</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyślij opinię z tym elementem</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wyślij opinię z tym elementem</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wyślij opinię o Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>Wyślij opinię</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Otwórz okno opinii</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>Wyślij opinię</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>Opcjonalny powód (zapisywany tylko lokalnie)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zapisz notatkę lokalnie</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wymaga poprawy</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wymaga poprawy</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dobra odpowiedź</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dobra odpowiedź</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>Wpisz krótką wiadomość przed wysłaniem.</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>Nie można teraz wysłać opinii. Spróbuj ponownie później.</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>Pomysł</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>Pochwała</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>Problem</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>Wysyłanie opinii jest wyłączone w Ustawienia &gt; Prywatność. Włącz raporty, aby wysłać.</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>Wyślij</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>Dziękujemy — Twoja opinia została wysłana.</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>Nie udało się wykonać zrzutu tego okna.</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>Zrzut okna gotowy ({0}x{1} PNG, {2} KB).</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>Wyślij opinię</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>Wysyłanie opinii nie jest skonfigurowane w tej kompilacji.</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>Brak lokalnie zapisanych ocen.</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>Wymaga poprawy</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>Dobra odpowiedź</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>Zapisane oceny: {0} ({1} pozytywnych, {2} negatywnych) — przechowywane lokalnie na tym komputerze.</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>Zapisano lokalnie</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} jest nieosiągalny. Sprawdź, czy jest włączony i w tej samej sieci, albo włącz przekaźnik.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} nie wpuszcza już tego laptopa. Sparuj ponownie, aby dalej z niego korzystać.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>Tożsamość {0} się zmieniła, więc ten laptop przestał jej ufać. Jeśli się tego nie spodziewasz, nie paruj ponownie. W przeciwnym razie rozparuj, a potem sparuj ponownie.</value></data>

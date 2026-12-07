@@ -825,6 +825,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} มิลลิวินาที</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>พบล่าสุด {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>ใช้โมเดลของแล็ปท็อปเครื่องนี้</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ปิดไว้เป็นค่าเริ่มต้น เมื่อเลือกจะแนบสรุปที่ปกปิดข้อมูลสำคัญของรายการนี้</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>แนบตัวอย่างนี้</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>จับภาพเฉพาะหน้าต่าง Portal AI Host เท่านั้น ไม่จับภาพเดสก์ท็อปหรือแอปอื่น</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>แนบภาพหน้าจอของหน้าต่างนี้</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>ประเภทความคิดเห็น</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>ข้อความ</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>บอกเราว่าเกิดอะไรขึ้นหรือควรปรับปรุงอะไร...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>ตัวอย่างข้อมูลที่จะส่ง</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ส่งความคิดเห็นเกี่ยวกับ Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ล้างการให้คะแนนทั้งหมดที่บันทึกไว้ในเครื่อง</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>ล้างประวัติ</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>ความคิดเห็นและการเรียนรู้</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>ส่งความคิดเห็นพร้อมดูตัวอย่างข้อมูลที่จะแชร์ หรือตรวจสอบและล้างการให้คะแนนในเครื่องของคุณ</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ลบการให้คะแนน</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบการให้คะแนนที่บันทึกไว้นี้</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ส่งความคิดเห็นพร้อมรายการนี้</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ส่งความคิดเห็นพร้อมรายการนี้</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ส่งความคิดเห็นเกี่ยวกับ Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าต่างส่งความคิดเห็น</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>เหตุผลเพิ่มเติม (บันทึกไว้ในเครื่องเท่านั้น)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บันทึกหมายเหตุการให้คะแนนไว้ในเครื่อง</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ควรปรับปรุง</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ควรปรับปรุง</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คำตอบดี</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คำตอบดี</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>กรุณาพิมพ์ข้อความสั้นๆ ก่อนส่ง</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>ไม่สามารถส่งความคิดเห็นได้ในขณะนี้ ลองใหม่อีกครั้งภายหลัง</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>ไอเดีย</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>คำชม</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>ปัญหา</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>ปิดการส่งความคิดเห็นไว้ใน การตั้งค่า &gt; ความเป็นส่วนตัว เปิดรายงานเพื่อส่ง</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>ส่ง</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>ขอบคุณ — ส่งความคิดเห็นของคุณแล้ว</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>ไม่สามารถจับภาพหน้าต่างนี้ได้</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>ภาพหน้าต่างพร้อมแล้ว ({0}x{1} PNG, {2} KB)</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>ไม่ได้กำหนดค่าการส่งความคิดเห็นในบิลด์นี้</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>ยังไม่มีการให้คะแนนที่บันทึกไว้ในเครื่อง</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>ควรปรับปรุง</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>คำตอบดี</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>บันทึกไว้ {0} รายการ (ดี {1}, ควรปรับปรุง {2}) — เก็บไว้ในเครื่องนี้เท่านั้น</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>บันทึกไว้ในเครื่องแล้ว</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>เข้าถึง {0} ไม่ได้ ตรวจสอบว่าเปิดอยู่และอยู่ในเครือข่ายเดียวกัน หรือเปิดรีเลย์</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} ไม่อนุญาตให้แล็ปท็อปเครื่องนี้เข้าอีกต่อไป จับคู่อีกครั้งเพื่อใช้งานต่อ</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>ตัวตนของ {0} เปลี่ยนไป แล็ปท็อปเครื่องนี้จึงหยุดเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าจับคู่อีก มิฉะนั้นให้เลิกจับคู่แล้วจับคู่ใหม่</value></data>

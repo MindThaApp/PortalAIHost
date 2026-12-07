@@ -9,21 +9,48 @@ namespace PortalAIHost.App.ViewModels;
 /// <summary>One bubble of the Try it conversation. Lives in memory only.</summary>
 public sealed partial class TryItMessage : ObservableObject
 {
-    public TryItMessage(bool isUser, string text = "")
+    public TryItMessage(bool isUser, string text = "", string resultKind = "chat", string? promptText = null, string? modelName = null)
     {
         IsUser = isUser;
         _text = text;
+        ResultKind = resultKind;
+        PromptText = promptText;
+        ModelName = modelName;
+        FeedbackId = Guid.NewGuid().ToString("N");
     }
 
+    public string FeedbackId { get; }
+    public string ResultKind { get; }
+    public string? PromptText { get; }
+    public string? ModelName { get; }
     public bool IsUser { get; }
     public bool IsAssistant => !IsUser;
 
     [ObservableProperty] private string _text;
     [ObservableProperty] private string _thinking = "";
+    [ObservableProperty] private bool _isStreaming;
+    [ObservableProperty] private LocalFeedbackRating? _rating;
+    [ObservableProperty] private string _reason = "";
+    [ObservableProperty] private bool _showReasonInput;
+    [ObservableProperty] private string _savedNote = "";
 
     public bool HasThinking => Thinking.Length > 0;
+    public bool CanRate => IsAssistant && !IsStreaming && Text.Trim().Length > 0;
+    public bool IsRatedPositive => Rating == LocalFeedbackRating.Positive;
+    public bool IsRatedNegative => Rating == LocalFeedbackRating.Negative;
+    public bool HasSavedNote => SavedNote.Length > 0;
 
+    partial void OnTextChanged(string value) => OnPropertyChanged(nameof(CanRate));
     partial void OnThinkingChanged(string value) => OnPropertyChanged(nameof(HasThinking));
+    partial void OnIsStreamingChanged(bool value) => OnPropertyChanged(nameof(CanRate));
+
+    partial void OnRatingChanged(LocalFeedbackRating? value)
+    {
+        OnPropertyChanged(nameof(IsRatedPositive));
+        OnPropertyChanged(nameof(IsRatedNegative));
+    }
+
+    partial void OnSavedNoteChanged(string value) => OnPropertyChanged(nameof(HasSavedNote));
 }
 
 /// <summary>
@@ -38,13 +65,15 @@ public sealed partial class TryItViewModel : ObservableObject
     private readonly ShellViewModel _shell;
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
+    private readonly ILocalFeedbackStore? _localFeedback;
     private CancellationTokenSource? _cts;
 
-    public TryItViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
+    public TryItViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, ILocalFeedbackStore? localFeedback = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
+        _localFeedback = localFeedback;
         Suggestions = [_s.Get("Vm_TrySuggest1"), _s.Get("Vm_TrySuggest2"), _s.Get("Vm_TrySuggest3")];
         Messages.CollectionChanged += (_, _) =>
         {
@@ -117,7 +146,11 @@ public sealed partial class TryItViewModel : ObservableObject
         while (turns.Count > 0 && !turns[0].IsUser) turns.RemoveAt(0);
         turns.Add(new TryItTurn(true, text));
         Messages.Add(new TryItMessage(true, text));
-        var answer = new TryItMessage(false);
+        var activeModel = _shell.Snapshot.Status is { } st
+            && st.Models.TryGetValue(Portal.AiHost.Contracts.ModelKinds.Chat, out var cm)
+            ? cm.DisplayName
+            : null;
+        var answer = new TryItMessage(false, promptText: text, modelName: activeModel) { IsStreaming = true };
         Messages.Add(answer);
 
         var cts = _cts = new CancellationTokenSource();
@@ -148,6 +181,7 @@ public sealed partial class TryItViewModel : ObservableObject
 
             _ui.Post(() =>
             {
+                answer.IsStreaming = false;
                 if (answer.Text.Trim().Length > 0)
                 {
                     Status = "";
@@ -193,9 +227,43 @@ public sealed partial class TryItViewModel : ObservableObject
 
     private void AfterStop(TryItMessage answer)
     {
+        answer.IsStreaming = false;
         Status = "";
         // A stopped answer with no words yet leaves no empty bubble behind.
         if (answer.Text.Trim().Length == 0) Messages.Remove(answer);
+    }
+
+    /// <summary>Records a thumbs up or thumbs down rating for one AI result locally in Host's data root.</summary>
+    public void RateMessage(TryItMessage? message, LocalFeedbackRating rating)
+    {
+        if (message is null || !message.CanRate) return;
+        message.Rating = rating;
+        message.ShowReasonInput = true;
+        PersistRating(message);
+    }
+
+    /// <summary>Saves the optional reason text alongside the already chosen rating locally.</summary>
+    public void SaveRatingReason(TryItMessage? message)
+    {
+        if (message is null || message.Rating is null) return;
+        PersistRating(message);
+        message.ShowReasonInput = false;
+    }
+
+    private void PersistRating(TryItMessage message)
+    {
+        if (message.Rating is not { } rating) return;
+        var snippet = message.Text.Trim();
+        if (snippet.Length > 240) snippet = snippet[..240] + "...";
+        _localFeedback?.SaveOrUpdate(new LocalFeedbackEntry(
+            Id: message.FeedbackId,
+            CreatedUtc: DateTimeOffset.UtcNow,
+            ResultKind: message.ResultKind,
+            Rating: rating,
+            Reason: string.IsNullOrWhiteSpace(message.Reason) ? null : message.Reason.Trim(),
+            ModelName: message.ModelName,
+            Snippet: snippet));
+        message.SavedNote = _s.Get("Vm_TryFeedbackSaved");
     }
 
     private void ShowStats(TryItStats stats)

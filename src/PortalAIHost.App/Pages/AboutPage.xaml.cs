@@ -12,7 +12,6 @@ public sealed partial class AboutPage : Page
         ViewModel = new AboutViewModel(AppServices.Strings, CopyText);
         InitializeComponent();
         // The addresses live in Links only.
-        FeedbackLink.NavigateUri = new Uri(Links.FeedbackUrl);
         PrivacyLink.NavigateUri = new Uri(Links.PrivacyUrl);
         LlamaLink.NavigateUri = new Uri(Links.LlamaCppUrl);
         DataFolderLink.Visibility = Directory.Exists(DataFolder) ? Visibility.Visible : Visibility.Collapsed;
@@ -39,6 +38,11 @@ public sealed partial class AboutPage : Page
     }
 
     private void OnWhatsNew(object sender, RoutedEventArgs e) => AppServices.NavigateTo?.Invoke("whatsnew");
+
+    private async void OnSendFeedback(object sender, RoutedEventArgs e)
+    {
+        if (AppServices.OpenFeedbackAsync is { } open) await open(null);
+    }
 
     /// <summary>Opens the folder in Explorer. Nothing is created, changed or removed.</summary>
     private void OnOpenDataFolder(object sender, RoutedEventArgs e)

@@ -20,7 +20,7 @@
             <TextBlock x:Uid="AboutHelpHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="4">
-                    <HyperlinkButton x:Name="FeedbackLink" x:Uid="AboutFeedback" Padding="0,4" />
+                    <HyperlinkButton x:Name="FeedbackLink" x:Uid="AboutFeedback" Click="OnSendFeedback" Padding="0,4" />
                     <HyperlinkButton x:Name="PrivacyLink" x:Uid="AboutPrivacy" Padding="0,4" />
                     <HyperlinkButton x:Name="DataFolderLink" x:Uid="AboutDataFolder" Click="OnOpenDataFolder" Padding="0,4" />
                 </StackPanel>

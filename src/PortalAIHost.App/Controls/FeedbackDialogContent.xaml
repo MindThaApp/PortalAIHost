@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="PortalAIHost.App.Controls.FeedbackDialogContent"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer MaxHeight="520" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="12" MinWidth="420" Padding="0,0,8,0">
+            <InfoBar
+                Severity="Warning"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.ShowOptOutBanner, Mode=OneWay}"
+                Message="{x:Bind ViewModel.OptOutBannerText, Mode=OneWay}" />
+
+            <ComboBox
+                x:Uid="FeedbackKind"
+                ItemsSource="{x:Bind ViewModel.KindChoices}"
+                SelectedIndex="{x:Bind ViewModel.KindIndex, Mode=TwoWay}"
+                HorizontalAlignment="Stretch" />
+
+            <TextBox
+                x:Uid="FeedbackMessage"
+                Text="{x:Bind ViewModel.Message, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                MinHeight="88"
+                MaxHeight="180" />
+
+            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.CanCaptureScreenshot}">
+                <CheckBox
+                    x:Name="ShotCheck"
+                    x:Uid="FeedbackIncludeShot"
+                    IsChecked="{x:Bind ViewModel.IncludeScreenshot, Mode=OneWay}"
+                    Click="OnScreenshotClick" />
+                <TextBlock
+                    Text="{x:Bind ViewModel.ScreenshotNote, Mode=OneWay}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <CheckBox
+                x:Uid="FeedbackIncludeExample"
+                IsChecked="{x:Bind ViewModel.IncludeExample, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.HasExample}" />
+
+            <Expander
+                x:Uid="FeedbackPreviewExpander"
+                IsExpanded="True"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch">
+                <TextBox
+                    Text="{x:Bind ViewModel.PreviewText, Mode=OneWay}"
+                    IsReadOnly="True"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    FontFamily="Consolas"
+                    FontSize="12"
+                    MaxHeight="180" />
+            </Expander>
+
+            <InfoBar
+                Severity="Informational"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.HasStatusMessage, Mode=OneWay}"
+                Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

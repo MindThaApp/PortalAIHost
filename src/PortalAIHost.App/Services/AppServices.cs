@@ -36,6 +36,14 @@ public static class AppServices
     public static IStartupControl Startup { get; private set; } = new UnavailableStartupControl();
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
+    /// <summary>Locally persisted Try it result ratings stored in the Host's data root.</summary>
+    public static ILocalFeedbackStore LocalFeedback { get; private set; } = null!;
+    /// <summary>Sends redacted user feedback through the Sentry user-feedback channel.</summary>
+    public static IFeedbackSender FeedbackSender { get; private set; } = new SentryFeedbackSender();
+    /// <summary>Opens the Send Feedback dialog from any page or menu. Set by the main window.</summary>
+    public static Func<FeedbackExampleContext?, Task>? OpenFeedbackAsync { get; set; }
+    /// <summary>Main window handle used for window-only screenshot capture (PrintWindow).</summary>
+    public static nint MainWindowHandle { get; set; }
 
     public static void Build()
     {
@@ -44,6 +52,7 @@ public static class AppServices
         Dialogs = new WinUiDialogService(Strings);
         IHostLauncher launcher;
         string stateFolder;
+        string feedbackRoot;
         if (AppOptions.Fake is { } scenario)
         {
             var fake = new FakeHostControl(scenario);
@@ -51,6 +60,7 @@ public static class AppServices
             launcher = new FakeHostLauncher(fake, succeeds: false);
             // A fake run never reads or writes the real app folder.
             stateFolder = Path.Combine(Path.GetTempPath(), "PortalAIHost.fake-" + Environment.ProcessId);
+            feedbackRoot = stateFolder;
         }
         else
         {
@@ -60,11 +70,19 @@ public static class AppServices
                 async ct => (await pipe.GetStatusAsync(ct).ConfigureAwait(false)).Connected,
                 protocolStart: StartByProtocolAsync);
             Startup = new WindowsStartupControl();
-            stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
-                ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
-            if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
+            var dataRoot = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+                ? Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost");
+            stateFolder = Path.Combine(dataRoot, "app");
+            feedbackRoot = dataRoot;
+            if (AppOptions.StateFolder is { Length: > 0 } custom)
+            {
+                stateFolder = custom;
+                feedbackRoot = custom;
+            }
         }
+        LocalFeedback = new LocalFeedbackStore(feedbackRoot);
+        FeedbackSender = new SentryFeedbackSender();
         EngineTip = new EngineTipStore(stateFolder);
         IAppState state = AppOptions.SkipFirstRun ? new FixedAppState(true) : new AppStateStore(stateFolder);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
@@ -330,6 +348,72 @@ public sealed partial class WinUiDialogService : IDialogService
         }
         finally
         {
+            Current = null;
+            _one.Release();
+        }
+    }
+
+    /// <summary>Shows the in-app Send Feedback dialog with live preview and optional window-only screenshot.</summary>
+    public async Task ShowFeedbackAsync(FeedbackDialogViewModel vm)
+    {
+        if (Root is null) return;
+        await _one.WaitAsync();
+        ContentDialog? dialog = null;
+        System.ComponentModel.PropertyChangedEventHandler? propHandler = null;
+        Windows.Foundation.TypedEventHandler<ContentDialog, ContentDialogButtonClickEventArgs>? primaryHandler = null;
+        try
+        {
+            var content = new Controls.FeedbackDialogContent(vm);
+            dialog = new ContentDialog
+            {
+                XamlRoot = Root,
+                FlowDirection = UiDirection.Current,
+                RequestedTheme = ThemeOf(),
+                Title = _s.Get("Vm_FeedbackTitle"),
+                Content = content,
+                PrimaryButtonText = _s.Get("Vm_FeedbackSend"),
+                CloseButtonText = _s.Get("Vm_Close"),
+                DefaultButton = ContentDialogButton.Primary,
+                IsPrimaryButtonEnabled = vm.CanSend,
+            };
+
+            propHandler = (_, e) =>
+            {
+                if (e.PropertyName is nameof(FeedbackDialogViewModel.CanSend) or nameof(FeedbackDialogViewModel.SentSuccessfully))
+                {
+                    AppServices.Ui.Post(() =>
+                    {
+                        if (dialog is not null) dialog.IsPrimaryButtonEnabled = vm.CanSend;
+                    });
+                }
+            };
+            vm.PropertyChanged += propHandler;
+
+            primaryHandler = async (_, args) =>
+            {
+                var deferral = args.GetDeferral();
+                try
+                {
+                    var result = await vm.SendAsync();
+                    if (result != FeedbackSendStatus.Sent)
+                    {
+                        args.Cancel = true;
+                    }
+                }
+                finally
+                {
+                    deferral.Complete();
+                }
+            };
+            dialog.PrimaryButtonClick += primaryHandler;
+
+            Current = dialog;
+            await dialog.ShowAsync();
+        }
+        finally
+        {
+            if (propHandler is not null) vm.PropertyChanged -= propHandler;
+            if (dialog is not null && primaryHandler is not null) dialog.PrimaryButtonClick -= primaryHandler;
             Current = null;
             _one.Release();
         }

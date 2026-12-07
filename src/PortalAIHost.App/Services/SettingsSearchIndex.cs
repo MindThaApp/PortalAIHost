@@ -95,6 +95,8 @@ public static class SettingsSearchIndex
         // Privacy
         new("SettingsPrivacyHeader", SettingsSections.Privacy, "privacy"),
         new("SettingsCrashReports", SettingsSections.Privacy, "crash", "SettingsCrashReportsHelp"),
+        new("SettingsFeedbackHeader", SettingsSections.Privacy, "feedback", "SettingsFeedbackHelp"),
+        new("SettingsSendFeedback", SettingsSections.Privacy, "sendfeedback"),
 
         // Tool access
         new("SettingsToolsHeader", SettingsSections.Tools, "access"),

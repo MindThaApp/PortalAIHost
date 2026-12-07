@@ -33,7 +33,7 @@
                             <MenuFlyoutItem x:Uid="MenuWhatsNew" Tag="whatsnew" Click="OnMenuPage">
                                 <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE789;" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="MenuFeedback" Tag="about" Click="OnMenuPage">
+                            <MenuFlyoutItem x:Uid="MenuFeedback" Click="OnMenuFeedback">
                                 <MenuFlyoutItem.Icon><FontIcon Glyph="&#xED15;" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuAbout" Tag="about" Click="OnMenuPage" KeyboardAcceleratorTextOverride="F1">
@@ -68,7 +68,8 @@
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             OpenPaneLength="240"
-            SelectionChanged="OnSelectionChanged">
+            SelectionChanged="OnSelectionChanged"
+            ItemInvoked="OnNavItemInvoked">
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="NavHome" Tag="home" Icon="Home" />
                 <NavigationViewItem x:Uid="NavModels" Tag="models" Icon="Download" />
@@ -77,6 +78,9 @@
                 <NavigationViewItem x:Uid="NavTryIt" Tag="tryit" Icon="Message" />
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Uid="NavFeedback" Tag="feedback" SelectsOnInvoked="False">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xED15;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="NavSettings" Tag="settings" Icon="Setting" />
                 <NavigationViewItem x:Uid="NavAbout" Tag="about" Icon="Help" />
             </NavigationView.FooterMenuItems>

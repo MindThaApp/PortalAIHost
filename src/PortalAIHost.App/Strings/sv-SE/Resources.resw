@@ -825,6 +825,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ms</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Senast sedd {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Använder den här bärbara datorns modell</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Av som standard. När den är markerad bifogas en rensad sammanfattning av objektet.</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>Ta med det här exemplet</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fångar bara fönstret för Portal AI Host, aldrig skrivbordet eller andra appar.</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>Ta med en skärmbild av det här fönstret</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>Typ av feedback</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>Meddelande</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>Berätta vad som hände eller vad som kan bli bättre...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>Förhandsgranskning av vad som skickas</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skicka feedback om Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rensa alla lokalt sparade betyg</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>Rensa historik</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>Feedback och lärande</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>Skicka feedback med förhandsgranskning av vad som delas, eller granska och rensa dina lokala betyg.</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ta bort betyg</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort det här sparade betyget</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Skicka feedback med det här objektet</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skicka feedback med det här objektet</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skicka feedback om Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna feedbackdialogen</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>Valfri orsak (sparas bara lokalt)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Spara betygsanteckning lokalt</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>Spara</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Behöver förbättras</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Behöver förbättras</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bra svar</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bra svar</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>Skriv ett kort meddelande innan du skickar.</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>Det gick inte att skicka feedback just nu. Försök igen senare.</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>Idé</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>Beröm</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>Problem</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>Feedback är avstängt i Inställningar &gt; Sekretess. Slå på rapporter för att skicka.</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>Skicka</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>Tack — din feedback har skickats.</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>Det gick inte att ta en skärmbild av det här fönstret.</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>Fönsterskärmbild klar ({0}x{1} PNG, {2} KB).</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>Skicka feedback</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>Feedbacksändning är inte konfigurerad i den här versionen.</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>Inga lokala betyg sparade ännu.</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>Behöver förbättras</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>Bra svar</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>{0} sparade betyg ({1} positiva, {2} negativa) — lagras lokalt på den här datorn.</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>Sparat lokalt</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} kan inte nås. Kontrollera att den är på och i samma nätverk, eller slå på reläet.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} släpper inte längre in den här bärbara datorn. Koppla igen för att fortsätta använda den.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>Identiteten för {0} ändrades, så den här bärbara datorn slutade lita på den. Om du inte väntade dig detta, koppla inte igen. Annars: koppla bort och koppla sedan igen.</value></data>

@@ -810,6 +810,53 @@
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ミリ秒</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>最終確認: {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>このノート PC のモデルを使用中</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>既定でオフです。オンにすると、この項目の秘匿済み要約を添付します。</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>この例を含める</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host ウィンドウのみを撮影し、デスクトップや他のアプリは含めません。</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>このウィンドウのスクリーンショットを含める</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>フィードバックの種類</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>メッセージ</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>起きたことや改善点をご記入ください...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>送信内容のプレビュー</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host に関するフィードバックを送信</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ローカルに保存されたすべての評価を消去</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>履歴をクリア</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>フィードバックと学習</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>共有内容のプレビュー付きでフィードバックを送信したり、ローカルの評価を確認・消去したりできます。</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>評価を削除</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存されたこの評価を削除</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>この項目でフィードバックを送信</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この項目でフィードバックを送信</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host に関するフィードバックを送信</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>フィードバックダイアログを開く</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>任意の理由（ローカルのみに保存）</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>評価メモをローカルに保存</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>保存</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>改善が必要</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>改善が必要</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>良い回答</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>良い回答</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>送信する前に短いメッセージを入力してください。</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>現在フィードバックを送信できません。後でもう一度お試しください。</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>アイデア</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>称賛</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>問題</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>フィードバック送信は「設定 &gt; プライバシー」でオフになっています。送信するにはレポートをオンにしてください。</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>送信</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>ありがとうございます。フィードバックを送信しました。</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>このウィンドウのスクリーンショットを撮影できませんでした。</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>ウィンドウのスクリーンショット準備完了 ({0}x{1} PNG、{2} KB)。</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>フィードバックを送信</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>このビルドではフィードバック送信が構成されていません。</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>ローカルに保存された評価はまだありません。</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>改善が必要</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>良い回答</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>{0} 件の評価を保存済み（良い {1}、改善 {2}）— この PC にローカル保存。</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>ローカルに保存済み</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} に接続できません。電源が入っていて同じネットワーク上にあることを確認するか、リレーをオンにしてください。</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} は、このノート PC を受け付けなくなりました。引き続き使用するには、再ペアリングしてください。</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>{0} の ID が変更されたため、このノート PC は信頼を停止しました。心当たりがない場合は、再ペアリングしないでください。そうでない場合は、ペアリングを解除してから再ペアリングしてください。</value></data>

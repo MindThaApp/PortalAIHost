@@ -828,6 +828,53 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ms</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>अंतिम बार देखा गया {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>इस लैपटॉप का मॉडल उपयोग हो रहा है</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद। चुनने पर इस आइटम का संपादित सारांश संलग्न होता है।</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>यह उदाहरण शामिल करें</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>केवल Portal AI Host विंडो कैप्चर करता है, आपका डेस्कटॉप या अन्य ऐप कभी नहीं।</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>इस विंडो का स्क्रीनशॉट शामिल करें</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>फ़ीडबैक प्रकार</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>संदेश</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>बताएँ कि क्या हुआ या क्या बेहतर हो सकता है...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>भेजे जाने वाले डेटा का पूर्वावलोकन</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host के बारे में फ़ीडबैक भेजें</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>फ़ीडबैक भेजें</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>स्थानीय रूप से सहेजी गई सभी रेटिंग साफ़ करें</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>इतिहास साफ़ करें</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>फ़ीडबैक और सीखना</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>साझा किए जाने वाले डेटा के पूर्वावलोकन के साथ फ़ीडबैक भेजें, या अपनी स्थानीय रेटिंग देखें और साफ़ करें।</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>रेटिंग हटाएँ</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>यह सहेजी गई रेटिंग हटाएँ</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>इस आइटम के साथ फ़ीडबैक भेजें</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस आइटम के साथ फ़ीडबैक भेजें</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host के बारे में फ़ीडबैक भेजें</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>फ़ीडबैक भेजें</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>फ़ीडबैक संवाद खोलें</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>फ़ीडबैक भेजें</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>वैकल्पिक कारण (केवल स्थानीय रूप से सहेजा गया)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>रेटिंग नोट स्थानीय रूप से सहेजें</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सुधार की आवश्यकता</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सुधार की आवश्यकता</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>अच्छा उत्तर</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>अच्छा उत्तर</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>भेजने से पहले एक छोटा संदेश लिखें।</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>अभी फ़ीडबैक नहीं भेजा जा सका। बाद में पुनः प्रयास करें।</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>विचार</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>प्रशंसा</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>समस्या</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>सेटिंग्स &gt; गोपनीयता में फ़ीडबैक भेजना बंद है। भेजने के लिए रिपोर्ट चालू करें।</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>भेजें</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>धन्यवाद — आपका फ़ीडबैक भेज दिया गया है।</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>इस विंडो का स्क्रीनशॉट कैप्चर नहीं हो सका।</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>विंडो स्क्रीनशॉट तैयार ({0}x{1} PNG, {2} KB)।</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>फ़ीडबैक भेजें</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>इस बिल्ड में फ़ीडबैक भेजना कॉन्फ़िगर नहीं है।</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>अभी तक कोई स्थानीय रेटिंग सहेजी नहीं गई है।</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>सुधार की आवश्यकता</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>अच्छा उत्तर</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>{0} सहेजी गई रेटिंग ({1} सकारात्मक, {2} नकारात्मक) — इस पीसी पर स्थानीय रूप से संग्रहीत।</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>स्थानीय रूप से सहेजा गया</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} तक नहीं पहुँचा जा सकता। जाँचें कि वह चालू है और उसी नेटवर्क पर है, या रिले चालू करें।</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} अब इस लैपटॉप को अंदर नहीं आने देता। इसे उपयोग करते रहने के लिए फिर से पेयर करें।</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>{0} की पहचान बदल गई, इसलिए इस लैपटॉप ने उस पर भरोसा करना बंद कर दिया। अगर आपको यह अपेक्षित नहीं था, तो फिर से पेयर न करें। अन्यथा अनपेयर करें, फिर पेयर करें।</value></data>

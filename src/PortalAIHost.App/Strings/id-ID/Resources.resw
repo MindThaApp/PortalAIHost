@@ -828,6 +828,53 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} md</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Terakhir terlihat {0}</value></data>
   <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Menggunakan model laptop ini</value></data>
+  <data name="FeedbackIncludeExample.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nonaktif secara default. Jika dicentang, melampirkan ringkasan item ini yang telah disamarkan.</value></data>
+  <data name="FeedbackIncludeExample.Content" xml:space="preserve"><value>Sertakan contoh ini</value></data>
+  <data name="FeedbackIncludeShot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hanya menangkap jendela Portal AI Host, tidak pernah desktop atau aplikasi lain.</value></data>
+  <data name="FeedbackIncludeShot.Content" xml:space="preserve"><value>Sertakan tangkapan layar jendela ini</value></data>
+  <data name="FeedbackKind.Header" xml:space="preserve"><value>Jenis masukan</value></data>
+  <data name="FeedbackMessage.Header" xml:space="preserve"><value>Pesan</value></data>
+  <data name="FeedbackMessage.PlaceholderText" xml:space="preserve"><value>Ceritakan apa yang terjadi atau apa yang bisa diperbaiki...</value></data>
+  <data name="FeedbackPreviewExpander.Header" xml:space="preserve"><value>Pratinjau yang akan dikirim</value></data>
+  <data name="NavFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kirim masukan tentang Portal AI Host</value></data>
+  <data name="NavFeedback.Content" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="SettingsFeedbackClear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus semua penilaian yang tersimpan secara lokal</value></data>
+  <data name="SettingsFeedbackClear.Content" xml:space="preserve"><value>Hapus riwayat</value></data>
+  <data name="SettingsFeedbackHeader.Text" xml:space="preserve"><value>Masukan &amp; pembelajaran</value></data>
+  <data name="SettingsFeedbackHelp.Text" xml:space="preserve"><value>Kirim masukan dengan pratinjau data yang dibagikan, atau tinjau dan hapus penilaian lokal Anda.</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hapus penilaian</value></data>
+  <data name="SettingsFeedbackRemoveItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus penilaian tersimpan ini</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kirim masukan dengan item ini</value></data>
+  <data name="SettingsFeedbackShareItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kirim masukan dengan item ini</value></data>
+  <data name="SettingsHomeFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kirim masukan tentang Portal AI Host</value></data>
+  <data name="SettingsHomeFeedback.Content" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="SettingsSendFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka dialog masukan</value></data>
+  <data name="SettingsSendFeedback.Content" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="TryItReasonInput.PlaceholderText" xml:space="preserve"><value>Alasan opsional (hanya disimpan secara lokal)</value></data>
+  <data name="TryItReasonSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Simpan catatan penilaian secara lokal</value></data>
+  <data name="TryItReasonSave.Content" xml:space="preserve"><value>Simpan</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Perlu perbaikan</value></data>
+  <data name="TryItThumbDown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Perlu perbaikan</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Respons bagus</value></data>
+  <data name="TryItThumbUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Respons bagus</value></data>
+  <data name="Vm_FeedbackEmpty" xml:space="preserve"><value>Tulis pesan singkat sebelum mengirim.</value></data>
+  <data name="Vm_FeedbackFailed" xml:space="preserve"><value>Tidak dapat mengirim masukan saat ini. Coba lagi nanti.</value></data>
+  <data name="Vm_FeedbackKindIdea" xml:space="preserve"><value>Ide</value></data>
+  <data name="Vm_FeedbackKindPraise" xml:space="preserve"><value>Pujian</value></data>
+  <data name="Vm_FeedbackKindProblem" xml:space="preserve"><value>Masalah</value></data>
+  <data name="Vm_FeedbackOptedOut" xml:space="preserve"><value>Pengiriman masukan dimatikan di Pengaturan &gt; Privasi. Aktifkan laporan untuk mengirim.</value></data>
+  <data name="Vm_FeedbackSend" xml:space="preserve"><value>Kirim</value></data>
+  <data name="Vm_FeedbackSent" xml:space="preserve"><value>Terima kasih — masukan Anda telah dikirim.</value></data>
+  <data name="Vm_FeedbackShotFailed" xml:space="preserve"><value>Tidak dapat mengambil tangkapan layar jendela ini.</value></data>
+  <data name="Vm_FeedbackShotReady" xml:space="preserve"><value>Tangkapan jendela siap ({0}x{1} PNG, {2} KB).</value></data>
+  <data name="Vm_FeedbackTitle" xml:space="preserve"><value>Kirim masukan</value></data>
+  <data name="Vm_FeedbackUnavailable" xml:space="preserve"><value>Pengiriman masukan tidak dikonfigurasi pada build ini.</value></data>
+  <data name="Vm_LocalFeedbackEmpty" xml:space="preserve"><value>Belum ada penilaian lokal yang disimpan.</value></data>
+  <data name="Vm_LocalFeedbackMeta" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Vm_LocalFeedbackNegative" xml:space="preserve"><value>Perlu perbaikan</value></data>
+  <data name="Vm_LocalFeedbackPositive" xml:space="preserve"><value>Respons bagus</value></data>
+  <data name="Vm_LocalFeedbackSummary" xml:space="preserve"><value>{0} penilaian tersimpan ({1} positif, {2} negatif) — disimpan secara lokal di PC ini.</value></data>
+  <data name="Vm_TryFeedbackSaved" xml:space="preserve"><value>Tersimpan secara lokal</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} tidak dapat dijangkau. Periksa apakah PC itu menyala dan berada di jaringan yang sama, atau aktifkan relay.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} tidak lagi mengizinkan laptop ini masuk. Pasangkan lagi untuk terus menggunakannya.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>Identitas {0} berubah, sehingga laptop ini berhenti mempercayainya. Jika Anda tidak menduga hal ini, jangan pasangkan lagi. Jika tidak, batalkan pemasangan, lalu pasangkan lagi.</value></data>

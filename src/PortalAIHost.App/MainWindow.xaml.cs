@@ -227,7 +227,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             _shell.State,
             _shell.Host,
             tag => AppServices.Ui.Post(() => SelectPage(tag)),
-            ShowShortcutsDialogAsync);
+            ShowShortcutsDialogAsync,
+            openFeedback: () => OpenFeedbackDialogAsync(null));
 
     private void TogglePalette()
     {
@@ -281,6 +282,27 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private void OnMenuPage(object sender, RoutedEventArgs e)
     {
         if (!_shell.ShowFirstRun && sender is FrameworkElement { Tag: string tag }) SelectPage(tag);
+    }
+
+    private async void OnMenuFeedback(object sender, RoutedEventArgs e)
+    {
+        if (!_shell.ShowFirstRun) await OpenFeedbackDialogAsync(null);
+    }
+
+    private async void OnNavItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+    {
+        if (_shell.ShowFirstRun) return;
+        if (args.InvokedItemContainer is NavigationViewItem { Tag: "feedback" })
+        {
+            await OpenFeedbackDialogAsync(null);
+        }
+    }
+
+    private Task OpenFeedbackDialogAsync(FeedbackExampleContext? example)
+    {
+        var capturer = new WindowScreenshotCapture(() => AppServices.MainWindowHandle);
+        var vm = new FeedbackDialogViewModel(AppServices.Strings, AppServices.FeedbackSender, capturer, example);
+        return AppServices.Dialogs.ShowFeedbackAsync(vm);
     }
 
     private async void OnMenuShortcuts(object sender, RoutedEventArgs e) => await ShowShortcutsDialogAsync();
@@ -337,7 +359,10 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         while (Root.XamlRoot is null) await Task.Delay(20);
         AppServices.Dialogs.Root = Root.XamlRoot;
-        AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        AppServices.MainWindowHandle = hwnd;
+        AppServices.FilePicker.WindowHandle = hwnd;
+        AppServices.OpenFeedbackAsync = OpenFeedbackDialogAsync;
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
         _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
         Nav.SelectedItem = Nav.MenuItems[0];
