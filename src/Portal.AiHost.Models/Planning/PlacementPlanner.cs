@@ -110,30 +110,65 @@ public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long Vra
             return new MemoryBudget(ram, null, 0, false, 0);
         }
 
-        var unifiedGpu = hw.Gpus.FirstOrDefault(g => g.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase));
-        if (unifiedGpu is not null)
+        // Prefer a discrete GPU with real dedicated VRAM, unless an integrated/unified-memory GPU has a larger
+        // unified pool (>= 32 GB) or no usable discrete GPU is present (e.g. Apple Silicon, AMD Ryzen AI Max).
+        var bestDiscrete = -1;
+        var bestUnified = -1;
+        for (var i = 0; i < hw.Gpus.Count; i++)
         {
-            var gpuShare = (long)(total * s.UnifiedGpuFraction) - (total - available) - committed.VramFor(0);
-            var bw = total >= 64L << 30 ? 400e9 : 250e9;
-            var unifiedVram = Math.Max(0, Math.Min(ram, gpuShare));
+            var g = hw.Gpus[i];
+            if (g.IsUnifiedMemory)
+            {
+                if ((g.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase) || g.EffectiveVramBytes >= s.MinUsableVramBytes)
+                    && (bestUnified < 0 || g.EffectiveVramBytes > hw.Gpus[bestUnified].EffectiveVramBytes))
+                {
+                    bestUnified = i;
+                }
+            }
+            else if (g.VramBytes >= s.MinUsableVramBytes
+                && (bestDiscrete < 0 || g.VramBytes > hw.Gpus[bestDiscrete].VramBytes))
+            {
+                bestDiscrete = i;
+            }
+        }
+
+        var useUnified = bestUnified >= 0 && (
+            hw.Gpus[bestUnified].Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase)
+            || bestDiscrete < 0
+            || (hw.Gpus[bestUnified].EffectiveVramBytes >= 32L << 30
+                && hw.Gpus[bestUnified].EffectiveVramBytes > hw.Gpus[bestDiscrete].VramBytes));
+
+        if (useUnified)
+        {
+            var unifiedGpu = hw.Gpus[bestUnified];
+            var isApple = unifiedGpu.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
+            long unifiedVram;
+            if (isApple)
+            {
+                var gpuShare = (long)(total * s.UnifiedGpuFraction) - (total - available) - committed.VramFor(bestUnified);
+                unifiedVram = Math.Max(0, Math.Min(ram, gpuShare));
+            }
+            else
+            {
+                // Windows integrated/unified-memory GPU: DedicatedVideoMemory (VGM) + SharedSystemMemory,
+                // capped by system RAM budget and reserving a small fraction for desktop/driver overhead.
+                var effective = total > 0 ? Math.Min(unifiedGpu.EffectiveVramBytes, total) : unifiedGpu.EffectiveVramBytes;
+                var usable = effective - (long)(effective * s.VramReserveFraction) - committed.VramFor(bestUnified);
+                unifiedVram = Math.Max(0, Math.Min(ram, usable));
+            }
+
+            var bw = isApple
+                ? (total >= 64L << 30 ? 400e9 : 250e9)
+                : (unifiedGpu.EffectiveVramBytes >= 64L << 30 ? 256e9 : 128e9);
             if (s.GpuMemoryLimitBytes is { } unifiedCap)
             {
-                unifiedVram = Math.Min(unifiedVram, Math.Max(0, unifiedCap - committed.VramFor(0)));
+                unifiedVram = Math.Min(unifiedVram, Math.Max(0, unifiedCap - committed.VramFor(bestUnified)));
             }
 
             return new MemoryBudget(ram, unifiedGpu, unifiedVram, true, bw);
         }
 
-        // Phase 1 uses the GPU with the most dedicated memory.
-        var best = -1;
-        for (var i = 0; i < hw.Gpus.Count; i++)
-        {
-            if (hw.Gpus[i].VramBytes >= s.MinUsableVramBytes && (best < 0 || hw.Gpus[i].VramBytes > hw.Gpus[best].VramBytes))
-            {
-                best = i;
-            }
-        }
-
+        var best = bestDiscrete;
         if (best < 0)
         {
             return new MemoryBudget(ram, null, 0, false, 0);
@@ -243,7 +278,8 @@ public static class PlacementPlanner
                 return CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken);
             }
 
-            return Result(model, "metal", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, 0,
+            var unifiedBackend = b.Gpu.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase) ? "metal" : "vulkan";
+            return Result(model, unifiedBackend, b.Gpu, n, n, null, ctxTotal, slots, kvType, need, 0,
                 perToken.Total / (b.GpuBandwidth * s.GpuEfficiency));
         }
 

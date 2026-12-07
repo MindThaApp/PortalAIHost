@@ -1612,4 +1612,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Переменная видеопамять: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Вы можете увеличить переменную видеопамять в AMD Adrenalin или BIOS ПК, чтобы запускать более крупные модели на ГП.</value></data>
 </root>

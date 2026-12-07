@@ -1612,4 +1612,6 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Değişken Grafik Belleği: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Daha büyük modellerin GPU&apos;da çalışması için AMD Adrenalin&apos;de veya bilgisayarınızın BIOS&apos;unda Değişken Grafik Belleğini artırabilirsiniz.</value></data>
 </root>

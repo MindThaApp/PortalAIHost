@@ -240,6 +240,10 @@
                                 <ProgressBar Value="{x:Bind Budget.Vram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" />
                             </Grid>
                         </StackPanel>
+                        <StackPanel Spacing="2" Visibility="{x:Bind Budget.ShowVariableGraphicsMemory, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryHint, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
                     </StackPanel>
                 </Grid>
             </Border>

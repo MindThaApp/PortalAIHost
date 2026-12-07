@@ -1612,4 +1612,6 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="Vm_MemVgm" xml:space="preserve"><value>Variabel grafisch geheugen: {0}</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>Je kunt het variabele grafische geheugen verhogen in AMD Adrenalin of het BIOS van je pc om grotere modellen op de GPU te draaien.</value></data>
 </root>

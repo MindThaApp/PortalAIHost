@@ -93,11 +93,35 @@ public static class PerformanceModel
         ? new NumberRange { Min = MinGpuLimitBytes, Max = Math.Max(MinGpuLimitBytes, vram - GpuReserveBytes), Step = Gb / 2 }
         : null;
 
-    /// <summary>The largest card and its memory.</summary>
+    /// <summary>The largest card and its effective graphics memory.</summary>
     public static (string? Name, long Vram) BestGpu(HardwareProfile hw)
     {
-        var best = hw.Gpus.OrderByDescending(g => g.VramBytes).FirstOrDefault();
-        return best is null ? (null, 0) : (best.Name, best.VramBytes);
+        var best = BestGpuProfile(hw);
+        if (best is null)
+        {
+            return (null, 0);
+        }
+
+        var vram = best.IsUnifiedMemory && hw.RamBytes > 0
+            ? Math.Min(best.EffectiveVramBytes, hw.RamBytes)
+            : best.EffectiveVramBytes;
+        return (best.Name, vram);
+    }
+
+    /// <summary>The best GPU profile on this PC, preferring discrete GPUs unless a unified-memory GPU is larger (>= 32 GB) or no discrete GPU exists.</summary>
+    public static GpuProfile? BestGpuProfile(HardwareProfile hw)
+    {
+        var bestDiscrete = hw.Gpus.Where(g => !g.IsUnifiedMemory).OrderByDescending(g => g.VramBytes).FirstOrDefault();
+        var bestUnified = hw.Gpus.Where(g => g.IsUnifiedMemory).OrderByDescending(g => g.EffectiveVramBytes).FirstOrDefault();
+        if (bestUnified is not null && (
+            bestUnified.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase)
+            || bestDiscrete is null
+            || (bestUnified.EffectiveVramBytes >= 32 * Gb && bestUnified.EffectiveVramBytes > bestDiscrete.VramBytes)))
+        {
+            return bestUnified;
+        }
+
+        return bestDiscrete ?? bestUnified;
     }
 
     /// <summary>Values of a preset on this PC.</summary>
@@ -161,7 +185,7 @@ public static class PerformanceModel
 
         var (_, vram) = BestGpu(hw);
         var gpuAvailable = vram >= MinGpuForChoiceBytes
-            || hw.Gpus.Any(g => g.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase));
+            || hw.Gpus.Any(g => g.IsUnifiedMemory);
         var compute = s.Compute is "gpu" or "cpu" ? s.Compute : s.Backend is "gpu" or "cpu" ? s.Backend : "auto";
         if (compute == "gpu" && !gpuAvailable)
         {

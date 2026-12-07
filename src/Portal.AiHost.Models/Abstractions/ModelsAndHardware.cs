@@ -74,7 +74,26 @@ public interface IModelStore
 }
 
 public sealed record GpuProfile(
-    string Name, string Vendor, string LuidOrId, string Driver, long VramBytes, long VramBudgetBytes);
+    string Name,
+    string Vendor,
+    string LuidOrId,
+    string Driver,
+    long VramBytes,
+    long VramBudgetBytes,
+    long SharedMemoryBytes = 0,
+    bool IsIntegrated = false)
+{
+    /// <summary>True when the GPU shares system RAM (Apple Silicon or Windows integrated/unified-memory APU).</summary>
+    public bool IsUnifiedMemory => IsIntegrated || Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Effective graphics memory available for model placement: on unified/integrated GPUs,
+    /// DedicatedVideoMemory (Variable Graphics Memory) plus SharedSystemMemory; on discrete GPUs, DedicatedVideoMemory only.
+    /// </summary>
+    public long EffectiveVramBytes => IsUnifiedMemory
+        ? VramBytes + Math.Max(0, SharedMemoryBytes)
+        : VramBytes;
+}
 
 public sealed record DriveProfile(string Root, string FileSystem, long FreeBytes);
 
