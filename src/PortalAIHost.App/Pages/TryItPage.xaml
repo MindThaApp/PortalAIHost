@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
-    <ScrollViewer x:Name="Scroller">
+    <ScrollViewer IsTabStop="False" x:Name="Scroller">
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
             <Grid ColumnSpacing="12">
                 <Grid.ColumnDefinitions>

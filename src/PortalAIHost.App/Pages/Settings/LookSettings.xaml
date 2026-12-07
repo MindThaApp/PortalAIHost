@@ -30,7 +30,7 @@
 
         <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="look" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Uid="SettingsRestoreDefaultsText" />
             </StackPanel>
         </Button>

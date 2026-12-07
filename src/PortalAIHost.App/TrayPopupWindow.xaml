@@ -21,7 +21,7 @@
         </StackPanel>
 
         <!-- Scrollable middle tiles (20 px tray tile radius per portal-design.md 4.4) -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer IsTabStop="False" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Spacing="10">
                 <!-- Live active job row (shown only while generating; zero clutter when idle) -->
                 <Border CornerRadius="20" Padding="16,14"
@@ -47,7 +47,7 @@
                                     AutomationProperties.Name="{x:Bind ViewModel.PauseActiveAppTip, Mode=OneWay}"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.PauseActiveAppTip, Mode=OneWay}"
                                     Width="34" Height="34" Padding="0" CornerRadius="17">
-                                <FontIcon Glyph="&#xE769;" FontSize="14" />
+                                <FontIcon Glyph="&#xE769;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                             </Button>
                             <Button x:Uid="TrayCancelJobButton"
                                     Command="{x:Bind ViewModel.Live.CancelActiveJobCommand}"
@@ -56,7 +56,7 @@
                                     AutomationProperties.Name="{x:Bind ViewModel.CancelActiveJobTip, Mode=OneWay}"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.CancelActiveJobTip, Mode=OneWay}"
                                     Width="34" Height="34" Padding="0" CornerRadius="17">
-                                <FontIcon Glyph="&#xE711;" FontSize="14" />
+                                <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                             </Button>
                         </StackPanel>
                     </Grid>
@@ -118,21 +118,21 @@
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
             <Button x:Uid="TrayOpenBtn" Command="{x:Bind ViewModel.OpenCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE8A7;" FontSize="14" />
+                    <FontIcon Glyph="&#xE8A7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="TrayOpenLabel" />
                 </StackPanel>
             </Button>
             <Button x:Uid="TrayUnloadBtn" Command="{x:Bind ViewModel.Live.UnloadCommand}"
                     Visibility="{x:Bind ViewModel.Live.CanUnload, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE71A;" FontSize="14" />
+                    <FontIcon Glyph="&#xE71A;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="TrayUnloadLabel" />
                 </StackPanel>
             </Button>
             <Button x:Uid="TrayLoadBtn" Command="{x:Bind ViewModel.Live.LoadCommand}"
                     Visibility="{x:Bind ViewModel.Live.CanLoad, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE768;" FontSize="14" />
+                    <FontIcon Glyph="&#xE768;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="TrayLoadLabel" />
                 </StackPanel>
             </Button>

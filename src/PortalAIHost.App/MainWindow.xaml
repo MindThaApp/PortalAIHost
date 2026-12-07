@@ -50,7 +50,7 @@
                     Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                     BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="PaletteTriggerLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                     <Border CornerRadius="4" Padding="5,1" Background="{ThemeResource ControlFillColorDefaultBrush}"
                             BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
@@ -88,7 +88,7 @@
                 <InfoBar.ActionButton>
                     <Button x:Uid="UpdateButton" Click="OnUpdateClick">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE896;" FontSize="16" />
+                            <FontIcon Glyph="&#xE896;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="UpdateButtonText" />
                         </StackPanel>
                     </Button>
@@ -121,7 +121,7 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <FontIcon Grid.Column="0" Glyph="{x:Bind Glyph}" FontSize="16" VerticalAlignment="Center" />
+                                    <FontIcon Grid.Column="0" Glyph="{x:Bind Glyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock Grid.Column="1" Text="{x:Bind Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Column="2" Text="{x:Bind Group}" Style="{StaticResource CaptionTextBlockStyle}"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />

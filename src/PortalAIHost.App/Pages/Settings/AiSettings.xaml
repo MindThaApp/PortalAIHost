@@ -78,13 +78,13 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button x:Uid="SettingsHomePair" Command="{x:Bind ViewModel.PairHomePcCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE71B;" FontSize="16" />
+                            <FontIcon Glyph="&#xE71B;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="SettingsHomePairText" />
                         </StackPanel>
                     </Button>
                     <Button x:Uid="SettingsHomeUnpair" Command="{x:Bind ViewModel.UnpairCommand}" Visibility="{x:Bind ViewModel.HomePaired, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                            <FontIcon Glyph="&#xE74D;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="SettingsHomeUnpairText" />
                         </StackPanel>
                     </Button>
@@ -95,7 +95,7 @@
 
         <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="ai" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Uid="SettingsRestoreDefaultsText" />
             </StackPanel>
         </Button>

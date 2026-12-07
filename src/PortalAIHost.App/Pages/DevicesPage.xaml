@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
-    <ScrollViewer>
+    <ScrollViewer IsTabStop="False">
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
             <TextBlock x:Uid="DevicesTitle" Style="{StaticResource TitleTextBlockStyle}" />
             <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
@@ -28,7 +28,7 @@
                 <TextBlock x:Uid="DevicesNone" TextWrapping="Wrap" />
                 <Button x:Uid="DevicesPair" Click="OnPair" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE8EA;" FontSize="16" />
+                        <FontIcon Glyph="&#xE8EA;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Uid="DevicesPairText" />
                     </StackPanel>
                 </Button>
@@ -53,13 +53,13 @@
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                                         <Button Command="{x:Bind TogglePauseCommand}" AutomationProperties.Name="{x:Bind PauseAutomation, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind PauseTip, Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE769;" FontSize="14" />
+                                                <FontIcon Glyph="&#xE769;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock Text="{x:Bind PauseLabel, Mode=OneWay}" />
                                             </StackPanel>
                                         </Button>
                                         <Button x:Uid="DevicesForget" Command="{x:Bind ForgetCommand}" AutomationProperties.Name="{x:Bind ForgetAutomation, Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                                <FontIcon Glyph="&#xE74D;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="DevicesForgetLabel" />
                                             </StackPanel>
                                         </Button>
@@ -94,7 +94,7 @@
                                                 </ItemsControl>
                                                 <Button Grid.Column="2" Command="{x:Bind TogglePauseCommand}" AutomationProperties.Name="{x:Bind PauseAutomation, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind PauseTip, Mode=OneWay}">
                                                     <StackPanel Orientation="Horizontal" Spacing="6">
-                                                        <FontIcon Glyph="&#xE769;" FontSize="14" />
+                                                        <FontIcon Glyph="&#xE769;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                         <TextBlock Text="{x:Bind PauseLabel, Mode=OneWay}" />
                                                     </StackPanel>
                                                 </Button>
@@ -109,7 +109,7 @@
                                     <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <Button x:Uid="DevicesTakeBack" Command="{x:Bind TakeBackCommand}" Visibility="{x:Bind HasLoaded, Mode=OneWay}" AutomationProperties.Name="{x:Bind TakeBackAutomation, Mode=OneWay}">
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon Glyph="&#xE777;" FontSize="14" />
+                                            <FontIcon Glyph="&#xE777;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="DevicesTakeBackLabel" />
                                         </StackPanel>
                                     </Button>
@@ -118,7 +118,7 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <Button x:Uid="DevicesRename">
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon Glyph="&#xE70F;" FontSize="14" />
+                                            <FontIcon Glyph="&#xE70F;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="DevicesRenameLabel" />
                                         </StackPanel>
                                         <Button.Flyout>
@@ -132,7 +132,7 @@
                                     </Button>
                                     <Button x:Uid="DevicesLimits">
                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon Glyph="&#xE713;" FontSize="14" />
+                                            <FontIcon Glyph="&#xE713;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="DevicesLimitsLabel" />
                                         </StackPanel>
                                         <Button.Flyout>
@@ -156,7 +156,7 @@
                                                     </ItemsControl>
                                                     <Button x:Uid="DevicesSave" Command="{x:Bind SaveSettingsCommand}">
                                                         <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <FontIcon Glyph="&#xE74E;" FontSize="14" />
+                                                            <FontIcon Glyph="&#xE74E;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                             <TextBlock x:Uid="DevicesSaveLabel" />
                                                         </StackPanel>
                                                     </Button>
