@@ -1,13 +1,13 @@
 <Project>
-  <!-- The Sentry package writes the project's folder into the assembly as metadata (Sentry.ProjectDirectory). PathMap does not
-       reach it, so show a neutral folder while that attribute is written, then restore the real one. -->
-  <Target Name="NeutralSentryProjectDir" BeforeTargets="WriteSentryAttributes">
+  <!-- The Sentry package and its compiler extension record the project's folder (assembly metadata Sentry.ProjectDirectory and the
+       ProjectDir analyzer property). PathMap does not reach either, so the checkout folder is shown as a neutral one while they are produced. -->
+  <Target Name="NeutralProjectDirBegin" BeforeTargets="WriteSentryAttributes;GenerateMSBuildEditorConfigFileShouldRun">
     <PropertyGroup>
-      <_RealProjectDir>$(ProjectDir)</_RealProjectDir>
+      <_RealProjectDir Condition="'$(_RealProjectDir)' == ''">$(ProjectDir)</_RealProjectDir>
       <ProjectDir>/_/</ProjectDir>
     </PropertyGroup>
   </Target>
-  <Target Name="RestoreProjectDirAfterSentry" AfterTargets="WriteSentryAttributes" Condition="'$(_RealProjectDir)' != ''">
+  <Target Name="NeutralProjectDirEnd" AfterTargets="WriteSentryAttributes;GenerateMSBuildEditorConfigFileCore" Condition="'$(_RealProjectDir)' != ''">
     <PropertyGroup>
       <ProjectDir>$(_RealProjectDir)</ProjectDir>
     </PropertyGroup>
