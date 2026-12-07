@@ -1615,7 +1615,6 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
-<<<<<<< HEAD
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>Tâches récentes</value>
   </data>
@@ -1630,7 +1629,6 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>En pause pour le jeu</value>
-=======
   <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
     <value>ex. Flux Schnell</value>
   </data>
@@ -1696,6 +1694,5 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   </data>
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Pas encore testé.</value>
->>>>>>> origin/fleet/portalaihost-comfyui-backend
   </data>
 </root>
