@@ -25,6 +25,27 @@ Provide a 100% local, privacy-first voice assistant experience powered by Portal
 - Always-listening or wake-word detection enabled by default.
 - Persisting raw microphone recordings to disk.
 - Full-duplex simultaneous talk-over (echo cancellation); v1 uses deterministic push-to-talk with instant barge-in.
+- Controlling physical security actuators by voice (locks, alarms, unlock actions — see §4.1 Home Hard Rules).
+
+### Store vs Personal Split
+| Capability | Store Build (`STORE_BUILD`) | Personal Build (`!IsStoreBuild`) | Notes |
+|---|---|---|---|
+| **Push-to-talk Voice Assistant (`TryIt` + `/v1/audio/transcriptions` + TTS)** | **Ships in v1** | **Ships in v1** | Same privacy invariants (mic off by default, RAM-only audio, no wake word). |
+| **Pinned STT model (`Whisper base.en` / `whisper.cpp` Whisper)** | **Ships in v1** (MIT) | **Ships in v1** (MIT) | Store-safe MIT licence (`THIRD-PARTY-NOTICES.md`); downloaded on demand, never bundled in MSIX. |
+| **Pinned Built-in TTS (`Kokoro-82M` v1.0)** | **Ships in v1** (Apache-2.0) | **Ships in v1** (Apache-2.0) | Store-safe Apache-2.0 licence (`af_heart`, `am_michael`, `bf_emma`, `bm_george`). |
+| **Pinned Voice Cloning TTS (`Pocket TTS`)** | **Ships in v1** (weights CC-BY-4.0, ONNX export Apache-2.0; attribution in `THIRD-PARTY-NOTICES.md`) | **Ships in v1** | Allowed **only** with verified consent metadata (`consent` badge required). |
+| **Custom / third-party `PORTAL_CUSTOM_MODELS` voice/STT weights** | **Excluded** | **Allowed** (opt-in local folder) | Non-commercial or unverified external weights never appear in Store builds. |
+
+### Pinned STT & TTS Models and Verified Licences
+Grounded in `PortalAIHost/docs/THIRD-PARTY-NOTICES.md`, `src/Portal.AiHost.VoiceServer/SherpaSynthesizer.cs`, `SherpaTranscriber.cs`, and `VoicePortal/src/VoicePortal.Capture/models.manifest.json`:
+
+| Role | Model Name / ID | Runtime | Verified Licence & Source | Store Status |
+|---|---|---|---|---|
+| **STT (Host default)** | **Whisper `base.en`** (`sherpa-onnx-whisper-base.en` int8 ONNX) | `sherpa-onnx` (Apache-2.0) + ONNX Runtime (MIT) via `portal-voice-server.exe` | **MIT** — see `THIRD-PARTY-NOTICES.md` (`Whisper base.en`) | **Store-safe** (`commercial_ok: true`) |
+| **STT (VoicePortal / optional multilingual GGML)** | **Whisper** `tiny` / `base` / `small` / `medium` / `large-v3-turbo` (`ggml-*.bin`, `q5_0` / `q5_1` / `q8_0`) | `Whisper.net` / `whisper.cpp` (MIT) | **MIT** — `https://huggingface.co/ggerganov/whisper.cpp` (`VoicePortal` `models.manifest.json`) | **Store-safe** (`commercial_ok: true`) |
+| **STT (Optional European ASR in VoicePortal)** | **NVIDIA Parakeet TDT 0.6B v3 int8** (`sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8`) | `sherpa-onnx` (Apache-2.0) | **CC-BY-4.0** (attribution required) — `VoicePortal` `models.manifest.json` | **Store-safe with attribution** |
+| **TTS (Built-in voices)** | **Kokoro-82M** (multi-lang v1.0 ONNX export; voices `af_heart`, `am_michael`, `bf_emma`, `bm_george`) | `sherpa-onnx` (Apache-2.0) via `portal-voice-server.exe` | **Apache-2.0** — `https://huggingface.co/hexgrad/Kokoro-82M` | **Store-safe** (`commercial_ok: true`) |
+| **TTS (Voice cloning)** | **Pocket TTS** by Kyutai (`cloning` ONNX export) | `sherpa-onnx` (Apache-2.0) via `portal-voice-server.exe` | Weights **CC-BY-4.0** (`https://huggingface.co/kyutai/pocket-tts`, attribution in `THIRD-PARTY-NOTICES.md`); ONNX export code **Apache-2.0** (`https://github.com/KevinAHM/pocket-tts-onnx-export`) | **Store-safe with attribution & consent gate** |
 
 ---
 
@@ -128,7 +149,9 @@ Two layers cooperate cleanly:
 
 ### 3.3 Stage 3 — Sentence-by-Sentence Local TTS (`/host/speech/jobs`)
 
-- **Voice selection:** populated from `GET /host/voices` (`builtin` voices plus user-consented cloned `voices`). Persisted per user in Host Settings (`voice_assistant.voice_id`, `voice_assistant.voice_is_builtin`, `voice_assistant.speed` clamped to `0.5–2.0`, default `1.0`).
+- **Voice selection & mandatory consent metadata (verified consent badge):**
+  - Populated from `GET /host/voices` (`builtin` Kokoro-82M voices plus cloned Pocket TTS `voices`). Persisted per user in Host Settings (`voice_assistant.voice_id`, `voice_assistant.voice_is_builtin`, `voice_assistant.speed` clamped to `0.5–2.0`, default `1.0`).
+  - **Cloned voices only run with consent metadata:** Every cloned voice (`vc_*`) MUST carry valid `Consent` metadata (`"own_voice"` or `"permission"` in `voice.json`, enforced on `POST /host/voices` via `VoiceConsent.IsValid`). In the UI voice picker, each cloned voice displays a **verified consent badge** (`Own voice` or `Permission recorded`). Any voice entry on disk or in a request lacking valid consent metadata is refused (`400 consent_required`) and is **never** eligible for synthesis or playback.
 - **Sentence chunker (`VoiceSentenceChunker`):**
   - Strips markdown formatting tokens (`**`, `` ` ``, `#`, link URLs) before synthesis so TTS reads natural prose.
   - Emits a chunk on sentence terminators (`.`, `!`, `?`, `。`, `！`, `？`, or paragraph break `\n\n`) once the buffer holds at least 20 characters (`ASSUMPTION`: avoids tiny 1-word fragments like "Yes." causing choppy audio unless the stream finishes).
@@ -180,6 +203,11 @@ These rules are **hard privacy invariants** (inbox lines 195–196):
    - **Never written to disk.** Even if the user saves a conversation transcript, only the UTF-8 text is exported to a new uniquely named file (never overwriting existing files).
 6. **Visible mic-active indicator:**
    - Whenever `State == Listening`, both the Try It voice bar and the app shell header display an active red/accent microphone indicator ("Listening") with live input level feedback.
+
+### 4.1 Home Hard Rules (Physical Security Guardrails)
+Aligning with `docs/specs/home.md` hard physical-security guardrails, voice commands are strictly blocked from controlling security-critical home actions:
+- **Voice can NEVER trigger lock, alarm, or unlock actions** (including locking/unlocking doors, opening/closing garages, or arming/disarming security alarms — even if the user explicitly asks by voice or a model emits a tool call).
+- Any Home intent/tool router invoked from a voice assistant turn MUST enforce a hard pre-dispatch blocklist on `lock`, `unlock`, `alarm`, `disarm`, `arm`, and `garage_open` domains/services, returning a clear refusal (`"Lock, unlock, and alarm actions cannot be triggered by voice. Use the Home tab directly."`) and logging no action.
 
 ---
 
@@ -333,7 +361,10 @@ Automated tests (xUnit, runnable offline without a physical microphone or GPU vi
 7. **Feedback & local vocabulary:**
    - "Correct this" saves custom vocabulary under Host's data root, passes it as the Whisper initial prompt on the next turn, and clears completely via Settings > Feedback & learning.
    - Feedback payload builder strips transcripts and audio unless explicitly opted in (and never includes audio).
-8. **Localization parity:**
+8. **Cloned-voice consent & Home hard rules:**
+   - Cloned voice without valid `consent` metadata (`"own_voice"` or `"permission"`) is excluded from selectable playback and rejected by `SpeechJobManager` / voice service with `consent_required`; UI renders the verified consent badge only when valid consent metadata is present.
+   - Voice-originated intents attempting `lock`, `unlock`, or `alarm` (arm/disarm) actions against the Home domain are unconditionally blocked prior to dispatch and return the security refusal message.
+9. **Localization parity:**
    - All 20 `Resources.resw` files parse as valid UTF-8 (no BOM) XML with 100% key and placeholder parity.
 
 ---

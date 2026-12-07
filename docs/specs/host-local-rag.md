@@ -25,6 +25,11 @@ Every unverified product, platform, or implementation assumption is explicitly m
 - Serving local folder RAG over LAN or Internet relay by default — loopback only in Wave A (`ASSUMPTION`: LAN opt-in with explicit per-device folder ACLs may be evaluated in a later wave).
 - Bundling a separate cloud/remote vector database — SQLite + FTS5 + int8 vectors in-process only.
 
+### 1.3 Store vs Personal Builds
+- **Ships in both Store and Personal builds:** Local Folder RAG (`Portal.AiHost.Core` RAG engine, `/host/rag/*` loopback endpoints, `FoldersPage`, and `TryItPage` folder grounding) is included identically in both the **Microsoft Store build** (`STORE_BUILD` / `-p:StoreBuild=true`) and **Personal builds**.
+- **Store-safe extractors only:** Every document parser and storage dependency used by the RAG pipeline carries a permissive, Store-compatible licence (Apache-2.0 or MIT — see §4.1), with zero GPL/AGPL or non-commercial dependencies.
+- **Model compatibility:** Both builds use the embedding and chat models available to that build (`commercial_ok == true` in Store; Personal builds may additionally index/query using user-installed custom models from `PORTAL_CUSTOM_MODELS`).
+
 ---
 
 ## 2. Strict Read-Only & Data Root Architecture
@@ -106,6 +111,8 @@ Grounded in `AIPortal.Documents` (`PdfExtractor`, `Chunker`, `Int8Quantizer`, `I
 | `.txt`, `.md`, `.csv`, `.json`, `.xml`, `.yaml`, `.log`, source code (`.cs`, `.py`, `.ts`, `.js`, etc.) | UTF-8 streaming line reader | `heading` (Markdown `#` headings) + `line_start` / `line_end` (1-based) | Binary-sniff guard skips files with NUL bytes in first 8 KiB. |
 | `.rtf`, `.html`, `.htm`, `.eml` | Plain-text strip / `MimeKit` read-only parser | `heading` / email `Subject` + `line_start` / `line_end` | `ASSUMPTION`: `.xlsx` and `.pptx` sheet/slide extractors follow in a minor follow-up if not in Wave A cut. |
 
+**Store-safe extractor licences:** All extractors used in Wave A carry Store-compatible permissive licences (`UglyToad.PdfPig`: **Apache-2.0**; `DocumentFormat.OpenXml`: **MIT**; `MimeKit`: **MIT**; UTF-8/plain-text/HTML readers: first-party code; optional OCR: Windows OS `Windows.Data.Pdf` + `Windows.Media.Ocr`; encrypted index: existing Store-shipped `SQLitePCLRaw.bundle_e_sqlcipher`). No GPL, AGPL, or non-commercial extractor dependencies are used.
+
 **Default safety limits (matching `AIPortal.Documents`):**
 - `MaxFileBytes`: 200 MiB per file (skip reason `too_large`).
 - `MaxTotalCharsPerSlice`: 8,000,000 characters per 200-page PDF slice (prevents OOM on malformed files).
@@ -175,7 +182,9 @@ Follows every convention in `PortalAIHost/docs/api-v1.md`:
 - **Additive versioning:** Clients ignore unknown fields and unknown enum values.
 
 ### 5.1 Authentication & Scoped Permissions
-Grounded in `src/Portal.AiHost.Core/Auth/AuthModels.cs` (`StoredClient`, `StoredAppControl`, `StoredToolToken.Scopes`) and `docs/api-v1.md` §3:
+Grounded in `src/Portal.AiHost.Core/Auth/AuthModels.cs` (`StoredClient`, `StoredAppControl`, `StoredToolToken.Scopes`), `ApiPipeline.cs`, and `docs/api-v1.md` §3:
+
+- **Per-paired-app bearer token (NOT `app_id` header auth):** Every `/host/rag/*` HTTP call on loopback MUST carry a **per-paired-app bearer token** (`Authorization: Bearer pah_...`) issued when the user explicitly approves that app via `POST /host/auth/requests` (`TokenCrypto` + `ClientRegistry`, bound to the calling process's `CallerIdentity` via `ICallerIdentityResolver`). Supplying an `app_id` header (or `X-Portal-App-Id`) without a valid paired bearer token is **never** accepted and always fails closed with `401 auth_required`. Each token is scoped to one paired app (`OwnerKey`), so one app cannot spoof another app's `app_id` or inherit its RAG permissions.
 
 - **New scopes:**
   - `rag.read` — allows `GET /host/rag/folders`, `GET /host/rag/folders/{id}`, `POST /host/rag/search`, `POST /host/rag/query`, and `POST /host/rag/feedback`.
@@ -514,6 +523,7 @@ Every implementation PR on `fleet/host-local-rag` must ship automated xUnit test
    - Call `DELETE /host/rag/folders/{id}` → verify all `folder`, `file`, `chunk`, and `chunk_fts` rows are gone, FTS5 search returns 0 hits (`secure-delete`), folder ID is not reused on next add, and the user's folder and files on disk remain completely untouched.
    - Switch active `embedding_model_id` → verify `409 rag_reindex_required` and clean recovery after `POST /host/rag/folders/{id}/reindex`.
 5. **Auth Scope & Loopback Security Enforcement (`RagAuthScopeTests`):**
+   - Request with an `app_id` header (e.g. `X-Portal-App-Id`) and no valid per-paired-app `Authorization: Bearer pah_...` token → `401 auth_required`.
    - Token without RAG scopes → `403 rag_scope_required` on all `/host/rag/*` routes.
    - Token with `rag.read` only → `200` on `GET /host/rag/folders`, `POST /host/rag/search`, `POST /host/rag/query`, `POST /host/rag/feedback`; `403 rag_scope_required` on `POST /host/rag/folders`, `DELETE /host/rag/folders/{id}`, `POST /host/rag/folders/{id}/reindex`.
    - Revoked token → `401 token_revoked`; paused app → `403 app_paused`; request with `Origin` header → `403 forbidden_origin`; paired LAN device token → `403 rag_scope_required` (`local_only`).
