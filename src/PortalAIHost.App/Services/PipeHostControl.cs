@@ -13,11 +13,22 @@ namespace PortalAIHost.App.Services;
 public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 {
     private readonly IControlChannelFactory _factory;
+    private readonly TimeProvider _time;
     private readonly SemaphoreSlim _connectGate = new(1, 1);
     private IControlChannel? _channel;
+    private IControlChannel? _succeededChannel;
+    private int _consecutiveImmediateDrops;
+    private long _backoffUntilUtcTicks;
     private bool _disposed;
 
-    public PipeHostControl(IControlChannelFactory factory) => _factory = factory;
+    private static readonly TimeSpan MinImmediateDropBackoff = TimeSpan.FromMilliseconds(200);
+    private static readonly TimeSpan MaxImmediateDropBackoff = TimeSpan.FromSeconds(5);
+
+    public PipeHostControl(IControlChannelFactory factory, TimeProvider? time = null)
+    {
+        _factory = factory;
+        _time = time ?? TimeProvider.System;
+    }
 
     public event Action<HostSnapshot>? StatusChanged;
     public event Action<PendingApproval>? ApprovalPending;
@@ -243,33 +254,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         // The exchange is not tied to ct: Stop asks the host to cancel, and the host answers with what ran.
         var call = CallAsync(ControlTypes.TryItStream, JsonSerializer.SerializeToElement(request, AiHostJsonContext.Default.TryItRequest),
             CancellationToken.None);
-        _ = call.ContinueWith(async t =>
-        {
-            if (t.IsCompletedSuccessfully)
-            {
-                TryItDone done;
-                try
-                {
-                    done = Read(t.Result, AiHostJsonContext.Default.TryItDone);
-                }
-                catch (Exception ex)
-                {
-                    pieces.Writer.TryComplete(ex);
-                    return;
-                }
-
-                // The answer can overtake the last chunk pushes; give them a moment to arrive.
-                for (var i = 0; i < 600 && Volatile.Read(ref received) < done.Chunks; i++)
-                    await Task.Delay(5).ConfigureAwait(false);
-                pieces.Writer.TryWrite(new TryItPiece("", false,
-                    new TryItStats(done.FirstTokenMs, done.TotalMs, done.Tokens, done.TokensPerSecond, done.Cancelled)));
-                pieces.Writer.TryComplete();
-            }
-            else
-            {
-                pieces.Writer.TryComplete(t.Exception?.GetBaseException());
-            }
-        }, CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default);
+        _ = PumpTryItAsync(call, pieces.Writer, () => Volatile.Read(ref received));
         try
         {
             while (await pieces.Reader.WaitToReadAsync(ct).ConfigureAwait(false))
@@ -290,6 +275,29 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     _tryItSink = null;
                 }
             }
+        }
+    }
+
+    private async Task PumpTryItAsync(Task<ControlEnvelope> call,
+        System.Threading.Channels.ChannelWriter<TryItPiece> writer, Func<int> getReceived)
+    {
+        try
+        {
+            var result = await call.ConfigureAwait(false);
+            var done = Read(result, AiHostJsonContext.Default.TryItDone);
+            // The answer can overtake the last chunk pushes; give them a moment to arrive.
+            for (var i = 0; i < 600 && getReceived() < done.Chunks; i++)
+            {
+                await Task.Delay(5).ConfigureAwait(false);
+            }
+
+            writer.TryWrite(new TryItPiece("", false,
+                new TryItStats(done.FirstTokenMs, done.TotalMs, done.Tokens, done.TokensPerSecond, done.Cancelled)));
+            writer.TryComplete();
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            writer.TryComplete(ex);
         }
     }
 
@@ -543,11 +551,22 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         var channel = await GetChannelAsync(ct).ConfigureAwait(false) ?? throw new HostUnavailableException();
         try
         {
-            return await channel.ExchangeAsync(type, payload, ct).ConfigureAwait(false);
+            var answer = await channel.ExchangeAsync(type, payload, ct).ConfigureAwait(false);
+            Volatile.Write(ref _succeededChannel, channel);
+            Volatile.Write(ref _consecutiveImmediateDrops, 0);
+            Interlocked.Exchange(ref _backoffUntilUtcTicks, 0);
+            return answer;
         }
         catch (HostUnavailableException)
         {
             Drop(channel);
+            throw;
+        }
+        catch (HostRequestException)
+        {
+            Volatile.Write(ref _succeededChannel, channel);
+            Volatile.Write(ref _consecutiveImmediateDrops, 0);
+            Interlocked.Exchange(ref _backoffUntilUtcTicks, 0);
             throw;
         }
     }
@@ -559,10 +578,15 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             return open;
         }
 
+        if (_time.GetUtcNow().UtcTicks < Volatile.Read(ref _backoffUntilUtcTicks))
+        {
+            return null;
+        }
+
         await _connectGate.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (_disposed)
+            if (_disposed || _time.GetUtcNow().UtcTicks < Volatile.Read(ref _backoffUntilUtcTicks))
             {
                 return null;
             }
@@ -590,6 +614,18 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             return;
         }
 
+        if (!ReferenceEquals(Volatile.Read(ref _succeededChannel), channel))
+        {
+            var drops = Interlocked.Increment(ref _consecutiveImmediateDrops);
+            var shift = Math.Min(drops - 1, 5);
+            var delayMs = Math.Min(MaxImmediateDropBackoff.TotalMilliseconds, MinImmediateDropBackoff.TotalMilliseconds * (1 << shift));
+            Interlocked.Exchange(ref _backoffUntilUtcTicks, _time.GetUtcNow().UtcTicks + TimeSpan.FromMilliseconds(delayMs).Ticks);
+            if (drops == 1)
+            {
+                System.Diagnostics.Trace.WriteLine("PortalAIHost.App: control pipe disconnected before completing a request; backing off reconnects.");
+            }
+        }
+
         channel.EventReceived -= OnEvent;
         _ = Task.Run(async () =>
         {
@@ -597,7 +633,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             {
                 await channel.DisposeAsync().ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException or OperationCanceledException)
             {
             }
         });

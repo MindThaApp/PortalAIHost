@@ -20,6 +20,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private string _downloadState = "none";
     private int _loadVersion;
     private bool _loaded;
+    private int _eventsFeedBusy;
 
     public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings,
         Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null)
@@ -119,6 +120,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             return;
         }
 
+        if (Interlocked.Exchange(ref _eventsFeedBusy, 1) == 1)
+        {
+            return;
+        }
+
         try
         {
             var feed = await _shell.Host.GetEventsFeedAsync(ct).ConfigureAwait(false);
@@ -127,6 +133,10 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         catch (Exception)
         {
             // Host offline or transient pipe error; keep current UI state.
+        }
+        finally
+        {
+            Volatile.Write(ref _eventsFeedBusy, 0);
         }
     }
 
@@ -169,7 +179,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             view = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
             apps = (await _shell.Host.ListClientsAsync().ConfigureAwait(false)).Count;
         }
-        catch (HostUnavailableException)
+        catch (Exception ex) when (ex is HostUnavailableException or IOException or OperationCanceledException)
         {
             return;
         }
@@ -304,8 +314,9 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Update()
     {
-        RefreshEventsFeed();
         var snap = _shell.Snapshot;
+        if (snap.Connected || _eventsFeedSource is not null) RefreshEventsFeed();
+        else PausedForGpu = false;
         NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
         StoreProblem = snap.Connected ? snap.StoreProblem ?? "" : "";

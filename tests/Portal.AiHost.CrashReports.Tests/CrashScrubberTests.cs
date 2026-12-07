@@ -149,4 +149,38 @@ public class CrashScrubberTests
         Assert.False(CrashReporting.IsEnabled);
         CrashReporting.Report(new InvalidOperationException("x"));
     }
+
+    [Fact]
+    public void Test_and_harness_flags_suppress_sentry_and_resolve_test_environment()
+    {
+        static string? NoEnv(string _) => null;
+        string[] prodArgs = ["PortalAIHost.App.exe"];
+
+        Assert.False(CrashReporting.IsSuppressed(NoEnv, prodArgs, "PortalAIHost.App"));
+        Assert.Equal(CrashBuildInfo.Environment, CrashReporting.ResolveEnvironment(NoEnv, prodArgs, "PortalAIHost.App"));
+
+        Assert.True(CrashReporting.IsSuppressed(n => n == CrashReporting.NoCrashReportsVariable ? "1" : null, prodArgs, "PortalAIHost.App"));
+        Assert.True(CrashReporting.IsSuppressed(n => n == CrashReporting.PortalNoCrashReportsVariable ? "true" : null, prodArgs, "PortalAIHost.App"));
+        Assert.True(CrashReporting.IsSuppressed(n => n == CrashReporting.TestRootVariable ? @"C:\temp\root" : null, prodArgs, "PortalAIHost.App"));
+        Assert.Equal("test", CrashReporting.ResolveEnvironment(n => n == CrashReporting.TestRootVariable ? @"C:\temp\root" : null, prodArgs, "PortalAIHost.App"));
+
+        foreach (var flag in new[] { "--data-root=C:\\temp", "--fake=loaded", "--skip-first-run", "--offscreen", "--no-activate", "--shot-dir=C:\\s", "--state-dir=C:\\d", "--no-crash-reports" })
+        {
+            Assert.True(CrashReporting.IsSuppressed(NoEnv, ["PortalAIHost.App.exe", flag], "PortalAIHost.App"));
+            Assert.Equal("test", CrashReporting.ResolveEnvironment(NoEnv, ["PortalAIHost.App.exe", flag], "PortalAIHost.App"));
+        }
+
+        Assert.True(CrashReporting.IsSuppressed(NoEnv, prodArgs, "PortalAIHost.App.Tests"));
+        Assert.True(CrashReporting.IsSuppressed(NoEnv, prodArgs, "PortalAIHost.Smoke"));
+        Assert.Equal("test", CrashReporting.ResolveEnvironment(
+            n => n == CrashReporting.EnvironmentOverrideVariable ? "test" : null, prodArgs, "PortalAIHost.App"));
+    }
+
+    [Fact]
+    public void Start_under_test_runner_never_enables_crash_reporting()
+    {
+        CrashReporting.Start("app", "1.0.11", enabled: true);
+        Assert.False(CrashReporting.IsAvailable);
+        Assert.False(CrashReporting.IsEnabled);
+    }
 }

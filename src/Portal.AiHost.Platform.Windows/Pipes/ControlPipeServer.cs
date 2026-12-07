@@ -433,8 +433,10 @@ public sealed class ControlPipeServer : IAsyncDisposable
         finally
         {
             _connections.TryRemove(c, out _);
-            await c.DisposeAsync().ConfigureAwait(false);
-            await pushes.ConfigureAwait(false);
+            try { await c.DisposeAsync().ConfigureAwait(false); }
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException or OperationCanceledException) { }
+            try { await pushes.ConfigureAwait(false); }
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException or OperationCanceledException) { }
             await pending.DisposeAsync().ConfigureAwait(false);
         }
     }

@@ -98,6 +98,8 @@ public static class AppOptions
         {
             if (a.StartsWith(Services.PageArgs.Switch, StringComparison.OrdinalIgnoreCase)) StartPage = a[Services.PageArgs.Switch.Length..];
             else if (Services.TrayPopupArgs.Find(a) is { } popupAt) TrayPopup = popupAt;
+            else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) OffScreen = true;
+            else if (a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)) NoActivate = true;
 #if DEBUG
             // Development and automated-check switches; Release builds ignore them.
             else if (a.StartsWith("--fake", StringComparison.OrdinalIgnoreCase))
@@ -106,9 +108,7 @@ public static class AppOptions
                 Fake = Enum.TryParse<Services.FakeScenario>(name, true, out var s) ? s : Services.FakeScenario.Loaded;
             }
             else if (a.Equals("--pseudo-loc", StringComparison.OrdinalIgnoreCase)) PseudoLoc = true;
-            else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) OffScreen = true;
             else if (a.Equals("--skip-first-run", StringComparison.OrdinalIgnoreCase)) SkipFirstRun = true;
-            else if (a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)) NoActivate = true;
             else if (a.StartsWith("--state-dir=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
             else if (a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)) ShotDir = a[11..];
             else if (a.StartsWith("--theme=", StringComparison.OrdinalIgnoreCase)) ThemeOverride = a[8..].ToLowerInvariant();

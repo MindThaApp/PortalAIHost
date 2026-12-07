@@ -192,6 +192,107 @@ public class PipeHostControlTests
         Assert.Equal([ControlTypes.RemoveModel, ControlTypes.ResumeDownload, ControlTypes.SetSettings], ch.Sent.Select(s => s.Type));
         Assert.Equal("a", ch.Sent[0].Payload!.Value.Deserialize(AiHostJsonContext.Default.RemoveModelCommand)!.CatalogueId);
     }
+
+    private sealed class ImmediateDropChannel : IControlChannel
+    {
+        public event Action<ControlEnvelope>? EventReceived { add { } remove { } }
+        public event Action? Disconnected;
+        public Task<ControlEnvelope> ExchangeAsync(string type, JsonElement? payload, CancellationToken ct)
+        {
+            Disconnected?.Invoke();
+            throw new HostUnavailableException();
+        }
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private sealed class ImmediateDropFactory : IControlChannelFactory
+    {
+        public int Attempts { get; private set; }
+        public Func<IControlChannel>? Next { get; set; }
+        public Task<IControlChannel?> TryConnectAsync(CancellationToken ct)
+        {
+            Attempts++;
+            return Task.FromResult<IControlChannel?>(Next?.Invoke() ?? new ImmediateDropChannel());
+        }
+    }
+
+    private sealed class MutableTimeProvider : TimeProvider
+    {
+        private DateTimeOffset _now = new(2026, 12, 7, 19, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => _now;
+        public void Advance(TimeSpan by) => _now += by;
+    }
+
+    [Fact]
+    public async Task Immediate_disconnects_back_off_and_home_viewmodel_does_not_storm_when_disconnected()
+    {
+        var time = new MutableTimeProvider();
+        var factory = new ImmediateDropFactory();
+        await using var host = new PipeHostControl(factory, time);
+        var ui = new InlineDispatcher();
+        var strings = new KeyStrings();
+        using var shell = new ShellViewModel(host, new FakeHostLauncher(new FakeHostControl(FakeScenario.NoHost), false), ui, strings, new MemoryState());
+        using var home = new HomeViewModel(shell, ui, strings);
+
+        var unobserved = new List<Exception>();
+        void OnUnobserved(object? sender, UnobservedTaskExceptionEventArgs e)
+        {
+            lock (unobserved) unobserved.Add(e.Exception);
+            e.SetObserved();
+        }
+
+        TaskScheduler.UnobservedTaskException += OnUnobserved;
+        try
+        {
+            // Repeated RefreshAsync calls after an immediate drop must hit the backoff window instead of storming TryConnectAsync.
+            for (var i = 0; i < 20; i++)
+            {
+                await shell.RefreshAsync();
+            }
+
+            Assert.Equal(1, factory.Attempts);
+
+            // Advancing past the initial 200 ms backoff allows one more attempt, then backs off longer (400 ms).
+            time.Advance(TimeSpan.FromMilliseconds(250));
+            await shell.RefreshAsync();
+            Assert.Equal(2, factory.Attempts);
+
+            time.Advance(TimeSpan.FromMilliseconds(250));
+            await shell.RefreshAsync();
+            Assert.Equal(2, factory.Attempts);
+
+            // Once a real channel succeeds, backoff resets and a subsequent Drop to NoHost does not cause HomeViewModel to reconnect-storm.
+            var good = new ScriptedChannel();
+            good.Answers[ControlTypes.GetStatus] = _ => ScriptedChannel.Ok(Status(), AiHostJsonContext.Default.ControlStatus);
+            good.Answers[ControlTypes.GetActivity] = _ => ScriptedChannel.Ok(new ActivityReport(), AiHostJsonContext.Default.ActivityReport);
+            good.Answers[ControlTypes.GetHealth] = _ => ScriptedChannel.Ok(new HealthReport(), AiHostJsonContext.Default.HealthReport);
+            good.Answers[ControlTypes.ListModels] = _ => ScriptedChannel.Ok(new ModelListing(), AiHostJsonContext.Default.ModelListing);
+            good.Answers[ControlTypes.ListClients] = _ => ScriptedChannel.Ok(new ClientList(), AiHostJsonContext.Default.ClientList);
+            factory.Next = () => good;
+            time.Advance(TimeSpan.FromSeconds(5));
+            await shell.RefreshAsync();
+            Assert.True(shell.Snapshot.Connected);
+            Assert.Equal(3, factory.Attempts);
+
+            // Drop back to an immediate-drop factory: Drop -> StatusChanged(NoHost) must not trigger a reconnect storm from HomeViewModel.
+            factory.Next = null;
+            good.Drop();
+            Assert.False(shell.Snapshot.Connected);
+            Assert.Equal(3, factory.Attempts);
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            lock (unobserved)
+            {
+                Assert.Empty(unobserved);
+            }
+        }
+        finally
+        {
+            TaskScheduler.UnobservedTaskException -= OnUnobserved;
+        }
+    }
 }
 
 public class ProcessHostLauncherTests

@@ -60,9 +60,19 @@ public static class AppServices
                 async ct => (await pipe.GetStatusAsync(ct).ConfigureAwait(false)).Connected,
                 protocolStart: StartByProtocolAsync);
             Startup = new WindowsStartupControl();
-            stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
-                ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
+            var testRootEnv = Environment.GetEnvironmentVariable(HostPipeName.TestRootVariable);
+            if (testRootEnv is not null)
+            {
+                stateFolder = HostPipeName.TryResolveMarkedTestRoot(testRootEnv) is { } testRoot
+                    ? Path.Combine(testRoot, "app")
+                    : Path.Combine(Path.GetTempPath(), "PortalAIHost.test-refused-" + Environment.ProcessId);
+            }
+            else
+            {
+                stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+                    ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
+            }
             if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
         }
         EngineTip = new EngineTipStore(stateFolder);
@@ -73,9 +83,16 @@ public static class AppServices
         {
             CrashReportsApplier = CrashReporting.SetEnabled,
         };
-        // Not for fake or check runs, which never send anything.
-        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun)
+        // Not for fake, check, off-screen, or test-root runs, which never send anything to Sentry.
+        if (AppOptions.Fake is null
+            && !AppOptions.SkipFirstRun
+            && !AppOptions.OffScreen
+            && AppOptions.ShotDir is null
+            && AppOptions.StateFolder is null
+            && Environment.GetEnvironmentVariable(HostPipeName.TestRootVariable) is null)
+        {
             CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+        }
     }
 
     private static bool IsPackaged()

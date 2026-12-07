@@ -78,8 +78,20 @@ public partial class App : Application
         WindowShow.Open(window);
         // A new install opens the welcome first, so the main window stays hidden until that is decided.
         if (!AppServices.Shell.State.FirstRunDone) window.HideForWelcome();
-        _ = window.StartAsync();
+        _ = StartWindowAsync(window);
         return window;
+    }
+
+    private static async Task StartWindowAsync(MainWindow window)
+    {
+        try
+        {
+            await window.StartAsync();
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            DebugLog.Write("StartWindowAsync: " + ex);
+        }
     }
 
     private void TogglePopup(int x, int y)
