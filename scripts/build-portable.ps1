@@ -21,6 +21,7 @@ $repo = Split-Path -Parent $PSScriptRoot
 if (-not $EngineRoot) { $EngineRoot = Join-Path $repo 'engine' }
 $appDir = Join-Path $repo 'src\PortalAIHost.App'
 $svcDir = Join-Path $repo 'src\PortalAIHost.Service'
+$mcpDir = Join-Path $repo 'src\PortalAIHost.Mcp'
 $vswhereDir = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
 if (Test-Path $vswhereDir) { $env:PATH = "$env:PATH;$vswhereDir" }
 $pathMap = "$repo=C:\src\PortalAIHost"
@@ -52,6 +53,9 @@ try {
     Invoke-Publish $appDir @('-r', 'win-x64', '-p:Platform=x64', '-o', (Join-Path $work 'app'))
     Copy-Item (Join-Path $work 'app\*') $layout -Recurse -Force
     Copy-Item (Join-Path $work 'svc\PortalAIHost.Service.exe') $layout
+    # MCP server for editors and chat apps (personal builds only; the Store package does not carry it).
+    Invoke-Publish $mcpDir @('-r', 'win-x64', '-p:SelfContained=true', '-p:PublishSingleFile=true', '-o', (Join-Path $work 'mcp'))
+    Copy-Item (Join-Path $work 'mcp\portal-ai-host-mcp.exe') $layout
     Get-ChildItem $layout -Recurse -Include *.pdb | Remove-Item -Force
     Get-ChildItem $layout -Filter 'aspnetcorev2_inprocess.dll' | Remove-Item -Force
     foreach ($exe in 'PortalAIHost.App.exe', 'PortalAIHost.Service.exe') {
