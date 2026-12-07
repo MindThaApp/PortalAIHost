@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Modellen använde hela sin tid till att tänka och gav inget svar. Prova en kortare fråga.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Modellen skickade ett tomt svar. Försök fråga igen.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>Värden kunde inte svara: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>Värden kunde inte svara. Försök igen.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Det gick inte att öppna mappen. Kontrollera att den fortfarande finns.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Kontrollerar din dator...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>kunde inte läsas</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Minne: {0}</value></data>

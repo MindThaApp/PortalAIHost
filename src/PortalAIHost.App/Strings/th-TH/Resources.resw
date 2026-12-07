@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>โมเดลใช้เวลาจำกัดไปกับการคิดทั้งหมดและไม่ได้ตอบ ลองถามให้สั้นลง</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>โมเดลส่งคำตอบว่างเปล่า ลองถามอีกครั้ง</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>โฮสต์ไม่สามารถตอบได้: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>โฮสต์ไม่สามารถตอบได้ โปรดลองอีกครั้ง</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>เปิดโฟลเดอร์ไม่ได้ ตรวจสอบว่าโฟลเดอร์ยังอยู่</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>กำลังตรวจสอบ PC ของคุณ...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>อ่านไม่ได้</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>หน่วยความจำ: {0}</value></data>

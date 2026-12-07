@@ -176,7 +176,7 @@ public sealed partial class TryItViewModel : ObservableObject
             _ui.Post(() =>
             {
                 Status = "";
-                Error = _s.Format("Vm_TryFailed", e.Message);
+                Error = e is HostRequestException ? _s.Format("Vm_TryFailed", e.Message) : FriendlyError.For(e, _s.Get("Vm_TryFailedGeneric"));
                 Messages.Remove(answer);
             });
         }

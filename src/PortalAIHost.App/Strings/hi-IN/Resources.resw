@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>मॉडल ने सोचने में अपनी पूरी समय-सीमा लगा दी और कोई उत्तर नहीं दिया। कोई छोटा प्रश्न आज़माएँ।</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>मॉडल ने खाली उत्तर भेजा। फिर से पूछकर देखें।</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>होस्ट उत्तर नहीं दे सका: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>होस्ट उत्तर नहीं दे सका। कृपया फिर से कोशिश करें।</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>फ़ोल्डर नहीं खुल सका। जाँचें कि वह अब भी मौजूद है।</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>आपका पीसी जाँचा जा रहा है...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>पढ़ा नहीं जा सका</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>मेमोरी: {0}</value></data>

@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Het model heeft zijn hele tijdslimiet besteed aan nadenken en gaf geen antwoord. Probeer een kortere vraag.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Het model stuurde een leeg antwoord. Probeer opnieuw te vragen.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>De host kon niet antwoorden: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>De host kon niet antwoorden. Probeer het opnieuw.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>De map kon niet worden geopend. Controleer of die nog bestaat.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Je pc wordt gecontroleerd...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>kon niet worden gelezen</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Geheugen: {0}</value></data>

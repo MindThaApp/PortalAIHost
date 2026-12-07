@@ -18,6 +18,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        PortalAIHost.App.ViewModels.FriendlyError.Log = ex => DebugLog.Write("Handled: " + ex);
 #if DEBUG
         UnhandledException += (_, e) => DebugLog.Write("UnhandledException: " + e.Message + Environment.NewLine + e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => DebugLog.Write("AppDomain.UnhandledException: " + e.ExceptionObject);

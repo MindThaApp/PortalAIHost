@@ -210,6 +210,8 @@
   <data name="Vm_TryOnlyThinking" xml:space="preserve"><value>Mô hình đã dùng hết thời gian cho phần suy nghĩ và không đưa ra câu trả lời. Hãy thử câu hỏi ngắn hơn.</value></data>
   <data name="Vm_TryEmpty" xml:space="preserve"><value>Mô hình gửi về câu trả lời trống. Hãy thử hỏi lại.</value></data>
   <data name="Vm_TryFailed" xml:space="preserve"><value>Máy chủ không thể trả lời: {0}</value></data>
+  <data name="Vm_TryFailedGeneric" xml:space="preserve"><value>Máy chủ không thể trả lời. Vui lòng thử lại.</value></data>
+  <data name="Vm_FolderOpenFailed" xml:space="preserve"><value>Không thể mở thư mục. Hãy kiểm tra xem thư mục còn tồn tại không.</value></data>
   <data name="Vm_HwChecking" xml:space="preserve"><value>Đang kiểm tra PC của bạn...</value></data>
   <data name="Vm_HwUnknown" xml:space="preserve"><value>không đọc được</value></data>
   <data name="Vm_HwMemory" xml:space="preserve"><value>Bộ nhớ: {0}</value></data>
