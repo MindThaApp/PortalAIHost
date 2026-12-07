@@ -53,6 +53,7 @@ All new DTOs live in `Portal.AiHost.Contracts` and are registered in `AiHostJson
   "kind": "chat",
   "min_context": 32000,
   "needs": ["vision", "tools", "json_schema"],
+  "require_kid_safe": false,
   "quality": "best",
   "max_wait_sec": 120,
   "priority": "interactive",
@@ -70,7 +71,8 @@ All new DTOs live in `Portal.AiHost.Contracts` and are registered in `AiHostJson
 | `task` | `string` | `"chat"` | Canonical workload hint (open string): `"chat"`, `"long-document-assembly"`, `"coding"`, `"reasoning"`, `"vision-qa"`, `"ocr"`, `"embedding"`, `"transcription"`, `"speech"`, `"image-generation"`, `"video-generation"`, `"upscale"`, `"music-generation"`, `"stems"`, `"symbol-detection"`. Matched against `CatalogueEntry.EffectiveCategory`, `CatalogueEntry.Advice.GoodFor`, and task-to-kind mapping. |
 | `kind` | `string?` | Derived from `task` | Optional explicit `ModelKinds` value (`chat`, `embedding`, `transcription`, `voice`, `image`, `video`, `lora`). |
 | `min_context` | `int?` | `null` | Minimum usable context window in tokens (for `chat` / `long-document-assembly`). Verified against `CatalogueEntry.ContextMax` and planned `Placement.ContextTokens`. |
-| `needs` | `List<string>?` | `[]` | Required capability flags (open set): `"vision"`, `"tools"`, `"json_schema"`, `"reasoning"`, `"streaming"`, `"embeddings"`, `"inpaint"`, `"i2v"`, `"t2v"`, `"stems_6"`, `"voice_cloning"`. Every listed capability is a hard filter. |
+| `needs` | `List<string>?` | `[]` | Required capability flags (open set): `"vision"`, `"tools"`, `"json_schema"`, `"reasoning"`, `"streaming"`, `"embeddings"`, `"inpaint"`, `"i2v"`, `"t2v"`, `"stems_6"`, `"voice_cloning"`, `"kid_safe"`. Every listed capability is a hard filter. |
+| `require_kid_safe` | `bool` | `false` | Hard child-safety constraint. When `true` (or when `"kid_safe"` is included in `needs`, or when enforced server-side for `KidsPortal` / a Household `Child` profile), Host filters candidates strictly to `kid_safe == true` across chat, image, TTS, and vision jobs with zero fallback. |
 | `quality` | `string` | `"balanced"` | Tier preference: `"best"` \| `"balanced"` \| `"fast"`. |
 | `max_wait_sec` | `int` | `60` | Maximum seconds the caller is willing to wait for load/queue (`0` = fail-fast / probe-only without blocking). Clamped to `[0, 3600]`. |
 | `priority` | `string?` | Header `X-Portal-Priority` or `"interactive"` | `"interactive"` (foreground user-facing app) or `"batch"` (background job). |
@@ -78,6 +80,16 @@ All new DTOs live in `Portal.AiHost.Contracts` and are registered in `AiHostJson
 | `lease_ttl_sec` | `int?` | `300` | Requested initial lease lifetime in seconds (`[30, 1800]`). |
 | `allow_external_backends` | `bool` | `false` | Whether "Works with" models (`ExternalBackendHub`, gated by `AppControl.UseExternalModels`) may satisfy the request. |
 | `allow_peer_hosts` | `bool` | `false` | Whether paired LAN peer hosts (`PeerHostHub`, local callers only) may satisfy the request. |
+
+#### Catalogue Metadata & `kid_safe` Schema
+
+- **Catalogue & metadata attribute (`CatalogueModels.cs`):**
+  - Add optional `public bool? KidSafe { get; init; }` (serialized as `"kid_safe": true` under `SnakeCaseLower`) on `ModelFeatures` (and projected via `CatalogueEntry.IsKidSafe` and `ModelNegotiateResponse.model.kid_safe` plus `GET /host/models` / `GET /host/image/models`).
+  - **Fail-closed default:** When `"kid_safe"` is omitted or `null` in catalogue JSON, external GGUF metadata, or user-added models, it evaluates strictly as `false` (unverified / not kid-safe).
+  - Signed `catalogue/catalogue-gen.json` and `.sig` are **never** modified by this spec or runtime; any catalogue curation of `"kid_safe": true` happens only through signed catalogue releases, or locally via an admin/parent PIN-protected allow-list override stored in Host Household/local settings (`docs/specs/host-household.md` §5).
+- **Negotiation request normalization:**
+  - `effective_kid_safe = request.RequireKidSafe || request.Needs.Contains("kid_safe") || callerPolicy.IsKidSafeSession`
+  - `callerPolicy.IsKidSafeSession` is `true` whenever the request arrives from `KidsPortal` (`com.mindthaapp.kidsportal`) or from any device/token bound to a Host Household `Child` profile (`docs/specs/host-household.md` §5). A client in a `Child` or `KidsPortal` session cannot clear `effective_kid_safe` by sending `"require_kid_safe": false`.
 
 ### 2.2 Capability Matching & Ranking Algorithm
 
@@ -93,14 +105,20 @@ Executed inside `ModelNegotiator` (`Portal.AiHost.Core.Runtime`), reading `IMode
 2. **Build-Flavour & Engine Filtering:**
    - Enforce `CatalogueLicenceFilter.IsAllowedInBuild(entry, isStoreBuild)` (`CatalogueModels.cs:185–199`). Any candidate that matches capability requirements but has `!entry.IsStoreAllowed` on a Store build is recorded as a filtered reason so that if **no** Store-allowed model matches, the host returns `refused` (`reason: "licence_disallowed_in_store"`).
    - Filter out entries whose required engine/flavour is missing (`!Available`, `!ImageVideoEnginePresent()`, `!MusicWorker`, or Smart App Control blocked).
-3. **Hard Capability Filtering:**
+3. **Hard Capability & Kid-Safe Filtering:**
    - Match `Kind` (or task-derived kind).
+   - **Kid-safe gate (`effective_kid_safe == true`):**
+     - Applies uniformly to **chat** (`kind: "chat"`), **image** (`kind: "image"` / `task: "image-generation"`), **TTS / speech** (`kind: "voice"` / `task: "speech"`), and **vision** (`"vision-qa"` / `needs: ["vision"]`) jobs.
+     - Candidate models (Resident, Installed, Catalogue, and any External/Peer models if otherwise permitted) MUST satisfy **`kid_safe == true`** (either via signed catalogue `features.kid_safe == true` or via a local admin/parent PIN-approved allow-list entry in Household settings) AND must not match uncensored/abliterated/adult blocklist rules (`docs/specs/host-household.md` §5.2).
+     - **Strict zero-fallback rule:** If no installed, resident, or allow-listed model has `kid_safe == true` (for chat, image, TTS, or vision), Host MUST return `state: "refused"` with `reason: "no-kid-safe-model"` and **`alternative_installed: null`**. Host MUST NEVER fall back to an untagged (`kid_safe` absent/`null`), `kid_safe: false`, or currently resident non-kid-safe model.
+     - **Parental / household lock tie-in:** Default catalogue curation is a strict allow-list (`kid_safe` defaults to `false`). Only an authenticated PC owner / Admin behind the local Parent/Household PIN (when configured, over the local admin control pipe `\\.\pipe\PortalAIHost.Control.<UserSID>`, never over HTTP) can designate local/external `kid_safe` overrides or edit Household `Child` `AllowedModels`. If a `Child` profile also disables image generation (`ChildSafetyPolicy.AllowImageGen == false`), image requests are blocked upstream with `403 household_policy_blocked` (`image_gen_blocked`); when image generation is enabled (or requested by a `require_kid_safe: true` caller), `kid_safe == true` remains mandatory on the selected image model.
    - If `min_context > 0`: require `entry.ContextMax >= min_context` (or for external/user-added GGUF models, read metadata context from `GgufReader` / `ActiveModel.ContextTokens`).
    - For each capability in `needs`:
      - `"vision"` → `entry.IsVision` (`Features.Vision && Files.Any(f => f.Role == FileRoles.Mmproj)`), or for vision helper tasks (`/host/vision/caption`, `/host/vision/ocr`), the corresponding vision model slot.
      - `"tools"` → `entry.Features.Tools`.
      - `"json_schema"` → `entry.Features.JsonSchema`.
      - `"reasoning"` → `entry.Features.Reasoning`.
+     - `"kid_safe"` → enforces `effective_kid_safe == true` per the Kid-safe gate above.
    - Check hardware fit via `PlacementPlanner.Plan` (including `min_context` KV-cache sizing!) against the pool's GPU and RAM budgets (Section 3). Models that cannot fit even on an empty pool (`!planWithEviction.Fits`) are disqualified (`insufficient_memory`).
 4. **Tiered Scoring (`best` | `balanced` | `fast`) + Locality Bonus:**
    - Partition surviving candidates into three availability buckets:
@@ -128,6 +146,7 @@ Executed inside `ModelNegotiator` (`Portal.AiHost.Core.Runtime`), reading `IMode
     "kind": "chat",
     "context_tokens": 32768,
     "capabilities": ["tools", "json_schema", "reasoning"],
+    "kid_safe": false,
     "estimated_tps": 28.4
   },
   "eta_sec": 0,
@@ -170,7 +189,7 @@ Executed inside `ModelNegotiator` (`Portal.AiHost.Core.Runtime`), reading `IMode
 | `ready` | Best matching model is already resident and warm (or finished loading within `max_wait_sec`). | `lease` is populated (`lease_id`, `expires_at`, `heartbeat_interval_sec`); `eta_sec: 0`; `would_unload: []`. Caller proceeds immediately to inference. |
 | `loading` | Best matching model is **installed** and Host automatically started loading it (evicting `would_unload` if needed). | `negotiation_id`, `load_progress` (`0.0–1.0`), `eta_sec`, `would_unload`, and `lease` (pending activation). Stream emits `: portal {"event":"loading","progress":0.42}` or client polls `GET /host/models/negotiate/{id}`. |
 | `queued` | Installed model cannot load immediately because active streams/leases hold memory (`ActiveRequests > 0` or `ActiveLeaseCount > 0`) or higher-priority work is ahead. | `negotiation_id`, `queue_position`, `eta_sec`. Emits `: portal {"event":"queued","position":1}`. |
-| `needs-download` | Best matching model is not installed, `AutoDownloadModels == false` (default), passes disk budget + size cap + build licence filter, and has no click-through requirement. | `download` object populated (`bytes_total`, `size_display`, `licence_spdx`, `licence_url`, `commercial_ok`, `click_through_required: false`, `suggested_prompt`). Also includes `alternative_installed` if an installed model can run as a degraded fallback. Host does **not** download until client sends explicit consent (Section 4). |
+| `needs-download` | Best matching model is not installed, `AutoDownloadModels == false` (default), passes disk budget + size cap + build licence filter, and has no click-through requirement. | `download` object populated (`bytes_total`, `size_display`, `licence_spdx`, `licence_url`, `commercial_ok`, `click_through_required: false`, `suggested_prompt`). Also includes `alternative_installed` if an installed model satisfies all hard constraints (never populated with a non-`kid_safe` model when `effective_kid_safe == true`). Host does **not** download until client sends explicit consent (Section 4). |
 | `needs-consent` | Best matching model requires a **click-through / custom EULA** (`click_through_required: true`), regardless of whether `AutoDownloadModels` is ON or OFF. | `consent` object populated (`model_id`, `display_name`, `bytes_total`, `licence_spdx`, `licence_url`, `consent_summary`). Host NEVER auto-accepts click-through licences; user must accept explicitly before download begins. |
 | `refused` | Request cannot be fulfilled under current policy, hardware, disk, or licence rules. | `refusal` object populated: `{ "reason": "<RefusalReason>", "message": "<plain-language>", "suggested_actions": [...] }`. |
 
@@ -182,6 +201,7 @@ Executed inside `ModelNegotiator` (`Portal.AiHost.Core.Runtime`), reading `IMode
 | `licence_disallowed_in_store` | All capable models in the catalogue have `!entry.IsStoreAllowed` and Host is running as a Store build. |
 | `exceeds_size_cap` | `AutoDownloadModels == true` and model size exceeds `HostSettings.MaxAutoDownloadBytes` (`ASSUMPTION`: when triggered in interactive chat, falls back to `needs-download` in-chat prompt rather than hard refusal so the user can still override manually, or returns `refused` for unattended batch). |
 | `no_matching_model` | No model in store or catalogue meets `kind` + `min_context` + `needs`. |
+| `no-kid-safe-model` | Caller requested a kid-safe session (`require_kid_safe: true`, `"kid_safe"` in `needs`, `KidsPortal`, or Household `Child` profile) and no installed or allow-listed model for the requested kind (`chat`, `image`, `voice`, `vision`) has `kid_safe == true`. Host refuses strictly and never falls back to an untagged/unverified model. |
 | `insufficient_memory` | Model exceeds total GPU + RAM budget even if all unpinned, unleased models were evicted. |
 | `pinned_conflict` | Model would fit, but user-pinned models (`ResidentModelEntry.Pinned == true`) hold required memory. Includes `pinned_models` list. |
 | `active_lease_conflict` | `max_wait_sec == 0` (or deadline expired) while another app holds an active lease/stream on required memory. |
@@ -327,6 +347,10 @@ Grounded in `ModelDownloader.CheckDisk` (`src/Portal.AiHost.Models/Download/Mode
    - If `entry.Licence.ClickThroughRequired == true`:
      - Negotiation returns `state: "needs-consent"` (even when `AutoDownloadModels == true`).
      - Host **NEVER** auto-accepts a click-through licence. The user must explicitly review `licence_url` and accept in UI / explicit consent flow (`licence_accepted: true` on `POST .../download` or in Host UI) before download begins.
+3. **Kid-safe strict allow-list (`Store` vs `Personal` & Parental PIN tie-in):**
+   - **Store build (`isStoreBuild == true`):** A model offered in a kid-safe session MUST pass **both** `CatalogueLicenceFilter.IsAllowedInBuild` (`IsStoreAllowed == true`) **and** `kid_safe == true`. Non-commercial, missing-SPDX, or uncensored models are excluded.
+   - **Personal build (`isStoreBuild == false`):** Non-commercial models may appear in adult sessions, **but** any kid-safe session (`require_kid_safe: true`, `KidsPortal`, or Household `Child` profile) still strictly requires `kid_safe == true` and excludes uncensored/abliterated/adult models.
+   - **Parental/Household lock:** Default catalogue safety curation is a strict allow-list (`kid_safe` absent/`null` evaluates to `false`). Only an authenticated PC owner / Admin behind the Parent/Household PIN (via the local admin control pipe, never via HTTP) may approve `kid_safe` local overrides or modify a `Child` member's `AllowedModels`. If no matching model qualifies, return `refused` (`reason: "no-kid-safe-model"`).
 
 ### 4.5 Windows Toast, Tray Progress, Cancel & Resumable Downloads
 
@@ -381,7 +405,7 @@ var reply = await aiHost.ChatAsync(new ChatCompletionRequest { Model = lease.Mod
 
 Key client API surface:
 
-- `NegotiateAsync(ModelCapabilityRequest request, CancellationToken ct)` → `Task<NegotiationResult>`
+- `NegotiateAsync(ModelCapabilityRequest request, CancellationToken ct)` → `Task<NegotiationResult>` (`ModelCapabilityRequest` exposes `RequireKidSafe` mapped to `require_kid_safe`)
 - `ConfirmDownloadAndWaitAsync(string negotiationId, string modelId, IProgress<NegotiationProgress>? progress = null, CancellationToken ct = default)` → `Task<NegotiationResult>` (sends `user_consented: true` for exact `modelId`, streams progress until `ready`, `refused`, or cancelled)
 - `AcquireNegotiatedLeaseAsync(NegotiationResult result, IProgress<NegotiationProgress>? progress = null, CancellationToken ct = default)` → `Task<ModelLease>` (waits if `loading`/`queued`, returns `ModelLease : IAsyncDisposable` with automatic `PeriodicTimer` heartbeat and guaranteed `DELETE /host/models/leases/{id}` on `DisposeAsync`)
 - `NegotiateAndEnsureAsync(...)` convenience wrapper for callers providing a `Func<DownloadPrompt, Task<bool>> onDownloadConsent` callback (2–4 lines in any app!).
@@ -399,6 +423,7 @@ Key client API surface:
 | **Studio Portal** (`StudioPortal`) | Planned generation/upscale client | `image-generation`, `video-generation`, `upscale` | `interactive` for preview, `batch` for batch render; job-scoped lease. |
 | **PDF Portal Takeoff / Plans / Editor** (`FilesPortal`) | Planned vision/OCR/schedule extraction | `vision-qa` / `symbol-detection` (`vision`), `ocr`, `embedding` | `interactive` on active sheet, `batch` on whole-drawing-set scan; scan-scoped lease. |
 | **Life Portal / Estimate Portal** | Planned Host consumers | `chat` (`json_schema`), `ocr`, `embedding` (with `host-local-rag`) | `interactive` / `batch`; operation-scoped lease. |
+| **KidsPortal** (`KidsPortal`) | Planned Host consumer (`KidsPortal/docs/SPEC.md` §2.4) | `chat` (`require_kid_safe: true`, `max_tokens` bounded), `speech` (`require_kid_safe: true`), and `image-generation` (`require_kid_safe: true` when enabled; note v1 cuts AI image generation while Host enforces the contract for both chat and image jobs) | `interactive` (Tier 2 Child Interactive); strict `no-kid-safe-model` refusal triggers bundled offline fallback with zero fallback to untagged models. |
 
 ---
 
@@ -485,9 +510,15 @@ Implementation PRs must add automated xUnit tests across `Portal.AiHost.Contract
 7. **Toast, Tray Progress, Cancel & Resume (`NegotiationDownloadUiTests`):**
    - App-initiated download emits `ToastRequest` with `"AI Portal asked for Qwen3 32B. Downloading 19 GB"`, updates `TrayPopupViewModel`, preserves `.part` + `.part.json` on interruption/resume, and cleans up partial files on user cancel.
 8. **Client Library, AOT Serialization & 20-Locale Parity:**
-   - `AiHostJsonContext` round-trips all negotiation/lease DTOs cleanly.
+   - `AiHostJsonContext` round-trips all negotiation/lease DTOs cleanly (including `require_kid_safe` and `kid_safe`).
    - `AiHostClient.NegotiateAsync` + `ConfirmDownloadAndWaitAsync` + `AcquireNegotiatedLeaseAsync` tested end-to-end against `TestServer` / `FakeEngineSupervisor`, including lease disposal on cancellation.
    - `SettingsPagesResourceTests` and `LocalizationTests` pass for all 20 `.resw` files (UTF-8 BOM, valid XML, key/placeholder parity).
+9. **Kid-Safe Filtering & Strict Refusal (`NegotiationKidSafeTests`):**
+   - **Chat job (`kind: "chat"`):** With `require_kid_safe: true` (or `needs: ["kid_safe"]`), selects only models where `kid_safe == true`. When only untagged (`kid_safe` omitted/`null`) or `kid_safe == false` models are installed or already resident in Slot 1, Host returns `state: "refused"`, `reason: "no-kid-safe-model"`, and `alternative_installed == null` (never falling back to an untagged/unverified model).
+   - **Image job (`kind: "image"` / `task: "image-generation"`):** With `require_kid_safe: true`, selects only image models where `kid_safe == true`; when installed/allow-listed image models have `kid_safe` absent or `false`, Host returns `state: "refused"` (`reason: "no-kid-safe-model"`) with zero fallback.
+   - **TTS & Vision jobs (`speech`, `vision-qa`):** Under `require_kid_safe: true`, enforces `kid_safe == true` and refuses with `no-kid-safe-model` when missing.
+   - **Household `Child` profile & parental lock tie-in:** Requests from `KidsPortal` or a Household `Child` device force `kid_safe == true` even if `require_kid_safe: false` is sent; unprivileged HTTP callers cannot register `kid_safe` local overrides (only the local admin control pipe with Parent/Household PIN when configured).
+   - **Store vs Personal:** Store builds require `IsStoreAllowed && kid_safe == true`; Personal builds still reject non-`kid_safe` models (`no-kid-safe-model`) when `effective_kid_safe == true`.
 
 ---
 
