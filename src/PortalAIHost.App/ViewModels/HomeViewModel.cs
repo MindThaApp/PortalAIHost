@@ -109,13 +109,29 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         HasRecentJobs = RecentJobs.Count > 0;
     }
 
-    /// <summary>Pulls the latest titles-only events and GPU pause state from the host events feed source.</summary>
-    public void RefreshEventsFeed()
+    /// <summary>Pulls the latest titles-only events and GPU pause state from the host control channel.</summary>
+    public async Task RefreshEventsFeedAsync(CancellationToken ct = default)
     {
-        if (_eventsFeedSource is null) return;
-        var (paused, titles) = _eventsFeedSource();
-        ApplyEventsFeed(paused, titles);
+        if (_eventsFeedSource is not null)
+        {
+            var (paused, titles) = _eventsFeedSource();
+            _ui.Post(() => ApplyEventsFeed(paused, titles));
+            return;
+        }
+
+        try
+        {
+            var feed = await _shell.Host.GetEventsFeedAsync(ct).ConfigureAwait(false);
+            _ui.Post(() => ApplyEventsFeed(feed.PausedForGpu, feed.Titles));
+        }
+        catch (Exception)
+        {
+            // Host offline or transient pipe error; keep current UI state.
+        }
     }
+
+    /// <summary>Synchronous wrapper for tests and snapshot updates.</summary>
+    public void RefreshEventsFeed() => _ = RefreshEventsFeedAsync();
 
     private IReadOnlyList<CatalogueModelSummary> _catalogModels = [];
 
@@ -144,6 +160,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         var version = Interlocked.Increment(ref _loadVersion);
         if (!_shell.Snapshot.Connected) return;
         _ = Health.RefreshAsync(force: true);
+        _ = RefreshEventsFeedAsync();
         ModelCatalogView? view = null;
         int? apps = null;
         var failed = false;

@@ -118,6 +118,33 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public async Task<string> GetStoreFolderAsync(CancellationToken ct = default) =>
         (await RequestAsync(ControlTypes.OpenStoreFolder, AiHostJsonContext.Default.StoreFolderInfo, ct).ConfigureAwait(false)).Path;
 
+    public async Task<EventsFeedSnapshot> GetEventsFeedAsync(CancellationToken ct = default)
+    {
+        bool pausedForGpu = false;
+        try
+        {
+            var status = await GetStatusAsync(ct).ConfigureAwait(false);
+            pausedForGpu = status.Status?.State == HostStates.Busy;
+        }
+        catch (Exception)
+        {
+            // Keep default false if status is unavailable.
+        }
+
+        IReadOnlyList<string> titles = [];
+        try
+        {
+            var activity = await GetActivityAsync(ct).ConfigureAwait(false);
+            titles = activity.Select(a => string.IsNullOrWhiteSpace(a.AppName) ? a.AppId : a.AppName).ToList();
+        }
+        catch (Exception)
+        {
+            // Keep empty list if activity is unavailable.
+        }
+
+        return new EventsFeedSnapshot(pausedForGpu, titles);
+    }
+
     public Task MoveStoreAsync(string parentFolder, CancellationToken ct = default) =>
         SendAsync(ControlTypes.MoveStore, new MoveStoreCommand { ParentFolder = parentFolder }, AiHostJsonContext.Default.MoveStoreCommand, ct);
 

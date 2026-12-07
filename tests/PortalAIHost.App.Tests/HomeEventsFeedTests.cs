@@ -1,3 +1,4 @@
+using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 using Xunit;
 
@@ -6,23 +7,23 @@ namespace PortalAIHost.App.Tests;
 public sealed class HomeEventsFeedTests
 {
     [Fact]
-    public void HomeViewModel_PullsRecentJobsAndPausedForGpuFromEventsFeedSource()
+    public async Task HomeViewModel_PullsRecentJobsAndPausedForGpuThroughIHostControl()
     {
         using var rig = new Rig(default);
-        bool paused = true;
-        var titles = new List<string> { "Summarise notes" };
+        rig.Host.EventsFeed = new EventsFeedSnapshot(true, ["Summarise notes"]);
 
-        using var vm = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings, () => (paused, titles));
+        // Uses the exact 3-arg production constructor (same as HomePage.xaml.cs)
+        using var vm = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings);
+        await vm.RefreshEventsFeedAsync();
 
         Assert.True(vm.PausedForGpu);
         Assert.True(vm.HasRecentJobs);
         Assert.False(vm.NoRecentJobs);
         Assert.Contains("Summarise notes", vm.RecentJobs);
 
-        // Updating feed source and refreshing reflects new state
-        paused = false;
-        titles.Add("Transcribe audio");
-        vm.RefreshEventsFeed();
+        // Updating IHostControl feed and refreshing updates the VM
+        rig.Host.EventsFeed = new EventsFeedSnapshot(false, ["Summarise notes", "Transcribe audio"]);
+        await vm.RefreshEventsFeedAsync();
 
         Assert.False(vm.PausedForGpu);
         Assert.Equal(2, vm.RecentJobs.Count);

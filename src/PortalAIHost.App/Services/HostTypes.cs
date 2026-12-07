@@ -47,6 +47,9 @@ public sealed class HostUnavailableException : Exception
     public HostUnavailableException() : base("The host is not running.") { }
 }
 
+/// <summary>Titles-only recent jobs feed and interactive GPU pause state from the running host.</summary>
+public sealed record EventsFeedSnapshot(bool PausedForGpu, IReadOnlyList<string> Titles);
+
 /// <summary>Everything the window asks of the host. Admin requests only: the window never touches model files itself.</summary>
 public interface IHostControl
 {
@@ -80,6 +83,9 @@ public interface IHostControl
 
     /// <summary>Today's per-app counts and which apps are generating now (counts and times only).</summary>
     Task<IReadOnlyList<AppActivity>> GetActivityAsync(CancellationToken ct = default);
+
+    /// <summary>Titles-only recent jobs and whether background jobs are paused for interactive GPU use.</summary>
+    Task<EventsFeedSnapshot> GetEventsFeedAsync(CancellationToken ct = default) => Task.FromResult(new EventsFeedSnapshot(false, []));
 
     /// <summary>Loads the active chat model now.</summary>
     Task LoadEngineAsync(CancellationToken ct = default);
