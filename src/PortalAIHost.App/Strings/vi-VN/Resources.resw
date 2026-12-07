@@ -1694,3 +1694,12 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
     <value>Chưa kiểm tra.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Ngoại tuyến</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Chuyển về máy tính này</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chuyển về máy tính này</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Khi máy chủ từ xa trong mạng cục bộ ngoại tuyến, hãy chạy tác vụ trên công cụ cục bộ của máy tính này thay vì trả về lỗi.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khi máy chủ từ xa trong mạng cục bộ ngoại tuyến, hãy chạy tác vụ trên công cụ cục bộ của máy tính này thay vì trả về lỗi.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Khi máy chủ từ xa trong mạng cục bộ ngoại tuyến, hãy chạy tác vụ trên công cụ cục bộ của máy tính này thay vì trả về lỗi.</value></data>
+</root>

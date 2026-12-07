@@ -1697,3 +1697,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <value>尚未测试。</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>离线</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>回退到此电脑</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>回退到此电脑</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>当本地网络上的远程后端离线时，在此电脑的本地引擎上运行任务，而不是返回错误。</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>当本地网络上的远程后端离线时，在此电脑的本地引擎上运行任务，而不是返回错误。</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>当本地网络上的远程后端离线时，在此电脑的本地引擎上运行任务，而不是返回错误。</value></data>
+</root>

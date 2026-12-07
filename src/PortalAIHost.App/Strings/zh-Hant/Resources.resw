@@ -1694,3 +1694,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <value>尚未測試。</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>離線</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>退回至此電腦</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>退回至此電腦</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當區域網路上的遠端後端離線時，在此電腦的本機引擎上執行工作，而不是傳回錯誤。</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>當區域網路上的遠端後端離線時，在此電腦的本機引擎上執行工作，而不是傳回錯誤。</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>開啟</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>關閉</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>當區域網路上的遠端後端離線時，在此電腦的本機引擎上執行工作，而不是傳回錯誤。</value></data>
+</root>

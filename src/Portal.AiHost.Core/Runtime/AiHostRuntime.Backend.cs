@@ -66,17 +66,31 @@ public sealed partial class AiHostRuntime
 
     /// <summary>
     /// Chat and embeddings: a request whose model is <c>&lt;saved backend&gt;/&lt;id&gt;</c> goes to that backend, every
-    /// other request is served exactly as before (the host's own model, or the paired PC in client mode).
+    /// other request is served exactly as before (the host's own model, or the paired PC in client mode). When a remote
+    /// LAN backend is offline, falls back to the local engine only if the user enabled "Fall back to this PC"; otherwise
+    /// fails fast.
     /// </summary>
-    private Task RouteModelAsync(InferenceRoute route, ApiContext ctx)
+    private async Task RouteModelAsync(InferenceRoute route, ApiContext ctx)
     {
         if (_external is not null && !UsesRemoteBackend && PeekModel(ctx.Request.Body.Span) is { } model &&
             _o.ExternalBackends!.Owns(model) && !_active.Values.Any(m => m.ModelId == model))
         {
-            return _external.HandleAsync(route, ctx);
+            try
+            {
+                await _external.HandleAsync(route, ctx).ConfigureAwait(false);
+                return;
+            }
+            catch (ApiException ex) when (
+                ex.Code == Portal.AiHost.Contracts.ErrorCodes.BackendUnavailable &&
+                !ctx.ResponseStarted &&
+                _o.ExternalBackends.FallbackToLocal &&
+                _o.ExternalBackends.IsRemoteModel(model))
+            {
+                // User opted into "Fall back to this PC": run on the local engine instead of failing.
+            }
         }
 
-        return Backend.HandleAsync(route, ctx);
+        await Backend.HandleAsync(route, ctx).ConfigureAwait(false);
     }
 
     /// <summary>The top-level "model" string of a JSON body, or null (the normal path then reports any error).</summary>

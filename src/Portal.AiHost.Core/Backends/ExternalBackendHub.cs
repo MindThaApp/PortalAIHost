@@ -39,6 +39,9 @@ public sealed class ExternalBackendHubOptions
     /// <summary>How long a request waits after an app said it is down before it is told to retry.</summary>
     public int RetryAfterMs { get; init; } = 5000;
 
+    /// <summary>Background health check interval for remote LAN backends (default 30s; TimeSpan.Zero disables the timer).</summary>
+    public TimeSpan HealthCheckInterval { get; init; } = TimeSpan.FromSeconds(30);
+
     public TimeProvider Time { get; init; } = TimeProvider.System;
 
     /// <summary>
@@ -64,6 +67,10 @@ public sealed class ExternalBackendHub : IDisposable
     private readonly BackendStore _store;
     private readonly ExternalBackendHubOptions _o;
     private readonly ConcurrentDictionary<string, BackendLive> _live = new(StringComparer.Ordinal);
+    private readonly CancellationTokenSource _healthCts = new();
+    private readonly PeriodicTimer? _healthTimer;
+    private readonly Task? _healthLoop;
+    private int _disposed;
     private string _signature = "";
 
     public ExternalBackendHub(BackendStore store, ExternalBackendHubOptions? options = null)
@@ -75,6 +82,11 @@ public sealed class ExternalBackendHub : IDisposable
             Timeout = Timeout.InfiniteTimeSpan,
             MaxResponseContentBufferSize = 64 * 1024 * 1024,
         };
+        if (_o.HealthCheckInterval > TimeSpan.Zero)
+        {
+            _healthTimer = new PeriodicTimer(_o.HealthCheckInterval, _o.Time);
+            _healthLoop = Task.Run(() => HealthCheckLoopAsync(_healthTimer, _healthCts.Token));
+        }
     }
 
     /// <summary>The guarded client every backend call goes through.</summary>
@@ -88,7 +100,91 @@ public sealed class ExternalBackendHub : IDisposable
     /// <summary>The "Use apps I already have" switch.</summary>
     public bool Enabled => _store.Snapshot().Enabled;
 
-    public void Dispose() => Http.Dispose();
+    /// <summary>When true, jobs targeting an offline remote backend fall back to this PC's local engine.</summary>
+    public bool FallbackToLocal => _store.Snapshot().FallbackToLocal;
+
+    public void Dispose()
+    {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
+        {
+            return;
+        }
+
+        _healthCts.Cancel();
+        _healthTimer?.Dispose();
+        _healthCts.Dispose();
+        Http.Dispose();
+    }
+
+    /// <summary>True when <paramref name="model"/> belongs to a saved remote (LAN) backend.</summary>
+    public bool IsRemoteModel(string? model)
+    {
+        if (!ExternalModelIds.TrySplit(model, out var backendId, out _))
+        {
+            return false;
+        }
+
+        var stored = _store.Snapshot().Backends.FirstOrDefault(b => b.Id == backendId);
+        return stored is not null && IsRemoteBackend(stored);
+    }
+
+    internal static bool IsRemoteBackend(StoredBackend b) =>
+        LoopbackGuard.Parse(b.Address, out _) is { IsRemote: true };
+
+    /// <summary>Toggles whether jobs targeting an offline remote backend fall back to this PC's local engine.</summary>
+    public BackendListing SetFallbackToLocal(bool enabled)
+    {
+        _store.Update(data => data.FallbackToLocal = enabled);
+        _o.Log?.Invoke($"external backends fallback_to_local: {(enabled ? "on" : "off")}");
+        RaiseIfChanged();
+        return GetListing();
+    }
+
+    /// <summary>Runs one health-check pass across all enabled remote LAN backends.</summary>
+    public async Task RunHealthCheckAsync(CancellationToken ct)
+    {
+        var data = _store.Snapshot();
+        if (!data.Enabled)
+        {
+            return;
+        }
+
+        var remotes = data.Backends.Where(b => b.Enabled && IsRemoteBackend(b)).ToList();
+        if (remotes.Count == 0)
+        {
+            return;
+        }
+
+        await Task.WhenAll(remotes.Select(b => RefreshOneAsync(b.Id, onlyIfStale: false, ct))).ConfigureAwait(false);
+    }
+
+    private async Task HealthCheckLoopAsync(PeriodicTimer timer, CancellationToken ct)
+    {
+        try
+        {
+            while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false))
+            {
+                try
+                {
+                    await RunHealthCheckAsync(ct).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch
+                {
+                    // Individual backend failures are handled inside RefreshOneAsync; never kill the timer loop.
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
 
     // ---- API side ------------------------------------------------------------------------------------------------
 
@@ -289,6 +385,7 @@ public sealed class ExternalBackendHub : IDisposable
         var listing = new BackendListing
         {
             Enabled = data.Enabled,
+            FallbackToLocal = data.FallbackToLocal,
             Profiles = BuiltInProfiles.All.Select(p => new BackendProfileSummary
             {
                 Id = p.Id, Name = p.Name, Ports = [.. p.ProbePorts], Auth = p.Auth, Embeddings = p.EmbeddingSupport, Notes = p.Notes, Gateway = p.Gateway,
@@ -304,6 +401,7 @@ public sealed class ExternalBackendHub : IDisposable
                 HasKey = b.KeyProtected is not null,
                 Status = !b.Enabled ? BackendStatuses.Disabled : live.Status,
                 CheckedAt = live.CheckedAt, Version = live.Version, Gateway = IsGateway(b.ProfileId),
+                IsRemote = IsRemoteBackend(b),
                 Models = live.Models.Select(m =>
                 {
                     var manual = b.Models.FirstOrDefault(s => s.Id == m.RawId);
@@ -680,7 +778,13 @@ public sealed class ExternalBackendHub : IDisposable
             }
 
             var key = _store.KeyFor(id);
+            var prev = Live(id);
             var next = await QueryAsync(id, profile, address, key, ct).ConfigureAwait(false);
+            if (next.Status != BackendStatuses.Running && address.IsRemote && prev.Models.Count > 0)
+            {
+                next = next with { Models = prev.Models };
+            }
+
             if (_store.Snapshot().Backends.Any(b => b.Id == id))
             {
                 _live[id] = next;

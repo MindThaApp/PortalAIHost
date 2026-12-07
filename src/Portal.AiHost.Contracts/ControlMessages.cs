@@ -227,6 +227,7 @@ public static class ControlTypes
     /// <see cref="BackendEnableCommand"/>; answers <see cref="BackendListing"/>.
     /// </summary>
     public const string BackendsSetEnabled = "backends.set_enabled";
+    public const string BackendsSetFallback = "backends.set_fallback";
 
     /// <summary>Asks one backend (or every enabled one, without an id) for its models now. Payload <see cref="BackendIdCommand"/> (optional); answers <see cref="BackendListing"/>.</summary>
     public const string BackendsRefresh = "backends.refresh";
@@ -474,6 +475,9 @@ public sealed class BackendListing
     /// <summary>The "Use apps I already have" switch. Off by default; while off no external model is listed or used.</summary>
     public bool Enabled { get; init; }
 
+    /// <summary>When true, jobs targeting an offline remote backend fall back to this PC's local engine.</summary>
+    public bool FallbackToLocal { get; init; }
+
     public List<BackendSummary> Backends { get; set; } = new();
 
     /// <summary>The apps the host knows how to recognise, plus the generic "OpenAI-compatible server".</summary>
@@ -504,6 +508,10 @@ public sealed class BackendSummary
 
     /// <summary>True for a gateway app that may forward requests to online services.</summary>
     public bool Gateway { get; init; }
+
+    /// <summary>True when the backend address points to another machine on the LAN rather than this PC.</summary>
+    public bool IsRemote { get; init; }
+
     public List<BackendModelSummary> Models { get; set; } = new();
 }
 
@@ -611,6 +619,12 @@ public sealed class BackendIdCommand
 public sealed class BackendEnableCommand
 {
     public string? Id { get; set; }
+    public bool Enabled { get; set; }
+}
+
+/// <summary>Payload of backends.set_fallback: whether jobs targeting an offline remote backend fall back to this PC.</summary>
+public sealed class BackendFallbackCommand
+{
     public bool Enabled { get; set; }
 }
 

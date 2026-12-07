@@ -1694,3 +1694,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <value>Ещё не проверено.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Не в сети</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Переключаться на этот ПК</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Переключаться на этот ПК</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Если удалённый сервер в локальной сети не в сети, выполнять задачу на локальном движке этого ПК вместо возврата ошибки.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Если удалённый сервер в локальной сети не в сети, выполнять задачу на локальном движке этого ПК вместо возврата ошибки.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Если удалённый сервер в локальной сети не в сети, выполнять задачу на локальном движке этого ПК вместо возврата ошибки.</value></data>
+</root>

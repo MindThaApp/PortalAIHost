@@ -1694,3 +1694,12 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
     <value>Inte testad ännu.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Fall tillbaka till den här datorn</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fall tillbaka till den här datorn</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>När en fjärrbackend i ditt lokala nätverk är offline körs jobbet på den här datorns lokala motor i stället för att returnera ett fel.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>När en fjärrbackend i ditt lokala nätverk är offline körs jobbet på den här datorns lokala motor i stället för att returnera ett fel.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>När en fjärrbackend i ditt lokala nätverk är offline körs jobbet på den här datorns lokala motor i stället för att returnera ett fel.</value></data>
+</root>

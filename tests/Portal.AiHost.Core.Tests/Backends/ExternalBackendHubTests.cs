@@ -235,7 +235,7 @@ public sealed class ExternalBackendHubTests
     {
         await using var server = FakeOpenAiServer.Start();
         using var fx = new HubFixture();
-        fx.Resolver.Map["remote.test"] = [IPAddress.Parse("192.168.1.5")];
+        fx.Resolver.Map["remote.test"] = [IPAddress.Parse("8.8.8.8")];
         var refused = await Assert.ThrowsAsync<ApiException>(() =>
             fx.AddAsync(BuiltInProfiles.GenericId, $"http://remote.test:{server.Port}", name: "remote"));
         Assert.Equal(ErrorCodes.InvalidRequest, refused.Code);
@@ -245,7 +245,7 @@ public sealed class ExternalBackendHubTests
         var added = await fx.AddAsync(BuiltInProfiles.GenericId, $"http://rebind.test:{server.Port}", name: "rebind");
         Assert.Equal(BackendStatuses.Running, added.Status);
 
-        fx.Resolver.Map["rebind.test"] = [IPAddress.Parse("10.0.0.5")];
+        fx.Resolver.Map["rebind.test"] = [IPAddress.Parse("1.1.1.1")];
         var requests = server.Requests.Count;
         var listing = await fx.Hub.RefreshAsync(added.Id, CancellationToken.None);
         Assert.Equal(BackendStatuses.Error, listing.Backends[0].Status);
@@ -255,7 +255,7 @@ public sealed class ExternalBackendHubTests
 
     [Theory]
     [InlineData("https://127.0.0.1:1234")]
-    [InlineData("http://10.0.0.5:1234")]
+    [InlineData("http://8.8.8.8:1234")]
     [InlineData("http://127.0.0.1:41890")]
     public async Task UnsafeAddressesAreRefusedOnAdd(string address)
     {

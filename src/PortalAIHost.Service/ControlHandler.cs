@@ -180,6 +180,10 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, await Backends(runtime).SetEnabledAsync(Payload(r, AiHostJsonContext.Default.BackendEnableCommand)!, ct)
                     .ConfigureAwait(false), AiHostJsonContext.Default.BackendListing);
 
+            case ControlTypes.BackendsSetFallback:
+                return Ok(id, Backends(runtime).SetFallbackToLocal(Payload(r, AiHostJsonContext.Default.BackendFallbackCommand)!.Enabled),
+                    AiHostJsonContext.Default.BackendListing);
+
             case ControlTypes.BackendsRefresh:
                 return Ok(id, await Backends(runtime).RefreshAsync(
                         Payload(r, AiHostJsonContext.Default.BackendIdCommand, optional: true)?.Id, ct).ConfigureAwait(false),

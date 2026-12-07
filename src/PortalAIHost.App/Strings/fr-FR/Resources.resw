@@ -1697,3 +1697,12 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
     <value>Pas encore testé.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Hors ligne</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Basculer sur ce PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Basculer sur ce PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lorsqu&apos;un backend distant sur votre réseau local est hors ligne, exécutez la tâche sur le moteur local de ce PC au lieu de renvoyer une erreur.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lorsqu&apos;un backend distant sur votre réseau local est hors ligne, exécutez la tâche sur le moteur local de ce PC au lieu de renvoyer une erreur.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Activé</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Lorsqu&apos;un backend distant sur votre réseau local est hors ligne, exécutez la tâche sur le moteur local de ce PC au lieu de renvoyer une erreur.</value></data>
+</root>

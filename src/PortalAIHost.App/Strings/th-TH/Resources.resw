@@ -1694,3 +1694,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     <value>ยังไม่ได้ทดสอบ</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>ออฟไลน์</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>สลับมาใช้พีซีเครื่องนี้</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สลับมาใช้พีซีเครื่องนี้</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เมื่อแบ็กเอนด์ระยะไกลบนเครือข่ายท้องถิ่นของคุณออฟไลน์ ให้รันงานบนเอ็นจินในเครื่องของพีซีนี้แทนการส่งคืนข้อผิดพลาด</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เมื่อแบ็กเอนด์ระยะไกลบนเครือข่ายท้องถิ่นของคุณออฟไลน์ ให้รันงานบนเอ็นจินในเครื่องของพีซีนี้แทนการส่งคืนข้อผิดพลาด</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>เมื่อแบ็กเอนด์ระยะไกลบนเครือข่ายท้องถิ่นของคุณออฟไลน์ ให้รันงานบนเอ็นจินในเครื่องของพีซีนี้แทนการส่งคืนข้อผิดพลาด</value></data>
+</root>

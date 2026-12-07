@@ -1679,3 +1679,12 @@
     <value>未テストです。</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>オフライン</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>この PC にフォールバック</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>この PC にフォールバック</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
+</root>

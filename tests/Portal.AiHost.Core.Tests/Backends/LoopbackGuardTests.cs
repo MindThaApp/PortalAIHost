@@ -14,6 +14,11 @@ public sealed class LoopbackGuardTests
     [InlineData("http://LOCALHOST:8080", "http://localhost:8080")]
     [InlineData("http://[::1]:8080/", "http://[::1]:8080")]
     [InlineData("http://[::ffff:127.0.0.1]:8080", "http://127.0.0.1:8080")]
+    [InlineData("http://192.168.1.5:11434", "http://192.168.1.5:11434")]
+    [InlineData("http://10.0.0.5:8080", "http://10.0.0.5:8080")]
+    [InlineData("http://172.16.0.10:11434", "http://172.16.0.10:11434")]
+    [InlineData("http://169.254.1.2:8080", "http://169.254.1.2:8080")]
+    [InlineData("http://[::ffff:10.0.0.1]:80", "http://10.0.0.1:80")]
     public void AcceptsAddressesOnThisPc(string typed, string origin)
     {
         var address = LoopbackGuard.Parse(typed, out var error);
@@ -23,10 +28,11 @@ public sealed class LoopbackGuardTests
 
     [Theory]
     [InlineData("https://127.0.0.1:1234", "https")]
-    [InlineData("http://192.168.1.5:1234", "this PC")]
-    [InlineData("http://10.0.0.5:80", "this PC")]
-    [InlineData("http://127.0.0.2:80", "this PC")]
-    [InlineData("http://[::ffff:10.0.0.1]:80", "this PC")]
+    [InlineData("http://8.8.8.8:1234", "local network")]
+    [InlineData("http://1.1.1.1:80", "local network")]
+    [InlineData("http://127.0.0.2:80", "local network")]
+    [InlineData("http://[::ffff:8.8.8.8]:80", "local network")]
+    [InlineData("http://[2001:4860:4860::8888]:80", "local network")]
     [InlineData("ftp://127.0.0.1:21", "http")]
     [InlineData("http://user:pw@127.0.0.1:1234", "user name")]
     [InlineData("http://127.0.0.1:1234/?q=1", "query")]
@@ -47,9 +53,17 @@ public sealed class LoopbackGuardTests
         Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Loopback));
         Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.IPv6Loopback));
         Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Loopback.MapToIPv6()));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("10.0.0.5")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("172.16.0.1")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("192.168.1.50")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("169.254.10.20")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("fe80::1")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("fd00::1")));
         Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("127.0.0.2")));
-        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("10.0.0.5")));
-        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("fe80::1")));
+        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("8.8.8.8")));
+        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("172.32.0.1")));
+        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("2001:4860:4860::8888")));
+        Assert.False(LoopbackGuard.IsAllowedAddress(IPAddress.Any));
     }
 
     [Fact]
@@ -69,11 +83,13 @@ public sealed class LoopbackGuardTests
     {
         var resolver = new MapResolver();
         resolver.Map["local.test"] = [IPAddress.Loopback];
-        resolver.Map["elsewhere.test"] = [IPAddress.Parse("10.0.0.5")];
-        resolver.Map["mixed.test"] = [IPAddress.Loopback, IPAddress.Parse("192.168.1.5")];
+        resolver.Map["lan.test"] = [IPAddress.Parse("192.168.1.5")];
+        resolver.Map["elsewhere.test"] = [IPAddress.Parse("8.8.8.8")];
+        resolver.Map["mixed.test"] = [IPAddress.Loopback, IPAddress.Parse("8.8.8.8")];
         resolver.Map["empty.test"] = [];
 
         Assert.Single(await LoopbackGuard.ResolveLoopbackAsync(resolver, "local.test", CancellationToken.None));
+        Assert.Single(await LoopbackGuard.ResolveLoopbackAsync(resolver, "lan.test", CancellationToken.None));
         await Assert.ThrowsAsync<LoopbackRefusedException>(() => LoopbackGuard.ResolveLoopbackAsync(resolver, "elsewhere.test", CancellationToken.None));
         await Assert.ThrowsAsync<LoopbackRefusedException>(() => LoopbackGuard.ResolveLoopbackAsync(resolver, "mixed.test", CancellationToken.None));
         await Assert.ThrowsAsync<LoopbackRefusedException>(() => LoopbackGuard.ResolveLoopbackAsync(resolver, "empty.test", CancellationToken.None));
@@ -93,8 +109,8 @@ public sealed class LoopbackGuardTests
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         Assert.All(connects.Attempts, a => Assert.Equal(IPAddress.Loopback, a.Address));
 
-        // The same name now resolves elsewhere (a rebinding attack): refused before any socket opens.
-        resolver.Map["app.test"] = [IPAddress.Parse("10.0.0.5")];
+        // The same name now resolves to a public address (a rebinding attack): refused before any socket opens.
+        resolver.Map["app.test"] = [IPAddress.Parse("8.8.8.8")];
         var before = connects.Attempts.Count;
         using var http2 = new HttpClient(LoopbackGuard.CreateHandler(resolver, TimeSpan.FromSeconds(1), connects.Record));
         var ex = await Assert.ThrowsAsync<HttpRequestException>(() => http2.GetAsync(new Uri($"http://app.test:{server.Port}/v1/models")));

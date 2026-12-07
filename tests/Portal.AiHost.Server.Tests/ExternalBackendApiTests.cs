@@ -291,6 +291,70 @@ public sealed class ExternalBackendApiTests
     }
 
     [Fact]
+    public async Task OfflineRemoteBackendFailsFastUnlessFallbackToLocalIsEnabled()
+    {
+        var remoteServer = FakeOpenAiServer.Start(s => { s.Models.Clear(); s.Models.Add("qwen2.5:14b"); });
+        var resolver = new StaticResolver("aimax.local", IPAddress.Loopback);
+        var root = Path.Combine(Path.GetTempPath(), "pah-remote-api-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            using var hub = new ExternalBackendHub(new BackendStore(root, new XorSecretProtector()), new ExternalBackendHubOptions
+            {
+                Resolver = resolver,
+                HealthCheckInterval = TimeSpan.Zero,
+                ConnectTimeout = TimeSpan.FromMilliseconds(200),
+                ListTimeout = TimeSpan.FromMilliseconds(500),
+                DetailTimeout = TimeSpan.FromMilliseconds(200),
+            });
+            await hub.SetEnabledAsync(new BackendEnableCommand { Enabled = true }, CancellationToken.None);
+            var added = await hub.AddAsync(new BackendAddCommand
+            {
+                ProfileId = BuiltInProfiles.Generic.Id,
+                Name = "AI Max",
+                Address = $"http://aimax.local:{remoteServer.Port}",
+            }, CancellationToken.None);
+            var backendId = added.Backends[0].Id;
+
+            await using var host = await TestHost.StartAsync(external: hub);
+            var token = await host.GetTokenAsync("com.portal.remote");
+            await host.Registry.SetUseExternalModelsAsync("com.portal.remote", true, CancellationToken.None);
+
+            // Take remote server down.
+            await remoteServer.DisposeAsync();
+
+            // 1. Default (FallbackToLocal = false): fails fast with 503 backend_unavailable.
+            using (var req1 = host.Authed(HttpMethod.Post, Routes.ChatCompletions, token, $$"""{ "model": "{{backendId}}/qwen2.5:14b", "messages": {{Hi}} }"""))
+            using (var res1 = await host.Http.SendAsync(req1))
+            {
+                var body1 = await res1.Content.ReadAsStringAsync();
+                Assert.Equal(HttpStatusCode.ServiceUnavailable, res1.StatusCode);
+                Assert.Equal(ErrorCodes.BackendUnavailable, Code(body1));
+            }
+
+            // 2. Enable "Fall back to this PC": falls back to the local engine and returns 200 OK.
+            hub.SetFallbackToLocal(true);
+            using (var req2 = host.Authed(HttpMethod.Post, Routes.ChatCompletions, token, $$"""{ "model": "{{backendId}}/qwen2.5:14b", "messages": {{Hi}} }"""))
+            using (var res2 = await host.Http.SendAsync(req2))
+            {
+                Assert.Equal(HttpStatusCode.OK, res2.StatusCode);
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private sealed class StaticResolver(string hostName, IPAddress address) : IHostResolver
+    {
+        public Task<IPAddress[]> ResolveAsync(string host, CancellationToken ct) =>
+            string.Equals(host, hostName, StringComparison.OrdinalIgnoreCase)
+                ? Task.FromResult(new[] { address })
+                : SystemHostResolver.Instance.ResolveAsync(host, ct);
+    }
+
+    [Fact]
     public async Task AppErrorsAreNeverEchoed()
     {
         await using var rig = await Rig.StartAsync();

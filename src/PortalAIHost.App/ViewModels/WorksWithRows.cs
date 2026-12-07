@@ -87,6 +87,12 @@ public sealed partial class BackendModelRowViewModel : ObservableObject
     [ObservableProperty] private string _kindText = "";
     [ObservableProperty] private bool _showToApps = true;
     [ObservableProperty] private string _showAutomation = "";
+    [ObservableProperty] private bool _isOffline;
+    [ObservableProperty] private string _offlineChipText = "";
+
+    public double ModelOpacity => IsOffline ? 0.5 : 1.0;
+
+    partial void OnIsOfflineChanged(bool value) => OnPropertyChanged(nameof(ModelOpacity));
 
     partial void OnShowToAppsChanged(bool value)
     {
@@ -108,13 +114,15 @@ public sealed partial class BackendModelRowViewModel : ObservableObject
         return _owner.SetModelFlagsAsync(command);
     }
 
-    internal void Apply(BackendModelSummary m)
+    internal void Apply(BackendModelSummary m, bool backendOffline = false)
     {
         _applying = true;
         DisplayId = m.DisplayId.Length > 0 ? m.DisplayId : m.RawId;
         KindText = _s.Get(m.Kind == ModelKinds.Embedding ? "Vm_WwKindEmbedding" : "Vm_WwKindChat");
         ShowToApps = !m.Hidden;
         ShowAutomation = _s.Format("Vm_WwAutoShow", DisplayId);
+        IsOffline = backendOffline;
+        OfflineChipText = _s.Get("Vm_WwStatusOffline");
         foreach (var row in Capabilities)
         {
             var (features, reported, manual) = row.Capability switch
@@ -156,6 +164,8 @@ public sealed partial class BackendRowViewModel : ObservableObject
     [ObservableProperty] private bool _statusIsGood;
     [ObservableProperty] private bool _statusNeedsAttention;
     [ObservableProperty] private bool _statusIsQuiet;
+    [ObservableProperty] private bool _isRemote;
+    [ObservableProperty] private bool _isOffline;
     /// <summary>"3 models", or "3 models, version 0.5.1" when the app reports its version.</summary>
     [ObservableProperty] private string _modelCountText = "";
     [ObservableProperty] private string _detailText = "";
@@ -199,15 +209,19 @@ public sealed partial class BackendRowViewModel : ObservableObject
         _applying = true;
         Name = b.Name;
         Address = b.Address;
-        (StatusText, StatusIsGood, StatusNeedsAttention, StatusIsQuiet) = b.Status switch
-        {
-            BackendStatuses.Running => (_s.Get("Vm_WwStatusRunning"), true, false, false),
-            BackendStatuses.NotRunning => (_s.Get("Vm_WwStatusNotRunning"), false, false, true),
-            BackendStatuses.Disabled => (_s.Get("Vm_WwStatusOff"), false, false, true),
-            BackendStatuses.NeedsKey => (_s.Get("Vm_WwStatusNeedsKey"), false, true, false),
-            BackendStatuses.Error => (_s.Get("Vm_WwStatusError"), false, true, false),
-            _ => (_s.Get("Vm_WwStatusUnknown"), false, false, true),
-        };
+        IsRemote = b.IsRemote;
+        IsOffline = b.IsRemote && b.Enabled && b.Status is BackendStatuses.NotRunning or BackendStatuses.Error;
+        (StatusText, StatusIsGood, StatusNeedsAttention, StatusIsQuiet) = IsOffline
+            ? (_s.Get("Vm_WwStatusOffline"), false, false, true)
+            : b.Status switch
+            {
+                BackendStatuses.Running => (_s.Get("Vm_WwStatusRunning"), true, false, false),
+                BackendStatuses.NotRunning => (_s.Get("Vm_WwStatusNotRunning"), false, false, true),
+                BackendStatuses.Disabled => (_s.Get("Vm_WwStatusOff"), false, false, true),
+                BackendStatuses.NeedsKey => (_s.Get("Vm_WwStatusNeedsKey"), false, true, false),
+                BackendStatuses.Error => (_s.Get("Vm_WwStatusError"), false, true, false),
+                _ => (_s.Get("Vm_WwStatusUnknown"), false, false, true),
+            };
         ModelCountText = WorksWithViewModel.CountText(_s, b.Models.Count);
         HasVersion = !string.IsNullOrWhiteSpace(b.Version);
         DetailText = HasVersion ? _s.Format("Vm_WwCountVersion", ModelCountText, b.Version!) : ModelCountText;
@@ -225,21 +239,26 @@ public sealed partial class BackendRowViewModel : ObservableObject
         AutoSaveKey = _s.Format("Vm_WwAutoSaveKey", b.Name);
         AutoRemoveKey = _s.Format("Vm_WwAutoRemoveKey", b.Name);
         AutoModels = _s.Format("Vm_WwAutoModels", b.Name);
-        ApplyModels(b.Models);
+        ApplyModels(b.Models, IsOffline);
         _applying = false;
     }
 
-    private void ApplyModels(List<BackendModelSummary> models)
+    private void ApplyModels(List<BackendModelSummary> models, bool backendOffline)
     {
         // Same models in the same order: update in place, so a ticked box keeps the keyboard focus.
         if (Models.Count == models.Count && Models.Select(m => m.RawId).SequenceEqual(models.Select(m => m.RawId)))
         {
-            for (var i = 0; i < models.Count; i++) Models[i].Apply(models[i]);
+            for (var i = 0; i < models.Count; i++) Models[i].Apply(models[i], backendOffline);
             return;
         }
 
         Models.Clear();
-        foreach (var m in models) Models.Add(new BackendModelRowViewModel(this, _s, m));
+        foreach (var m in models)
+        {
+            var row = new BackendModelRowViewModel(this, _s, m);
+            if (backendOffline) row.Apply(m, backendOffline: true);
+            Models.Add(row);
+        }
     }
 
     internal Task SetModelFlagsAsync(BackendModelFlagsCommand command)

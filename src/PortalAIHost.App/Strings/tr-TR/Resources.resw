@@ -1694,3 +1694,12 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
     <value>Henüz test edilmedi.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Çevrimdışı</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Bu bilgisayara geri dön</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu bilgisayara geri dön</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yerel ağınızdaki uzak bir arka uç çevrimdışı olduğunda, hata döndürmek yerine işi bu bilgisayarın yerel motorunda çalıştırın.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yerel ağınızdaki uzak bir arka uç çevrimdışı olduğunda, hata döndürmek yerine işi bu bilgisayarın yerel motorunda çalıştırın.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Yerel ağınızdaki uzak bir arka uç çevrimdışı olduğunda, hata döndürmek yerine işi bu bilgisayarın yerel motorunda çalıştırın.</value></data>
+</root>

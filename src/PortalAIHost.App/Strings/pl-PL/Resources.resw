@@ -1694,3 +1694,12 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
     <value>Jeszcze nie testowano.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Przełącz na ten komputer</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Przełącz na ten komputer</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gdy zdalny backend w sieci lokalnej jest offline, uruchom zadanie na lokalnym silniku tego komputera zamiast zwracać błąd.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gdy zdalny backend w sieci lokalnej jest offline, uruchom zadanie na lokalnym silniku tego komputera zamiast zwracać błąd.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Gdy zdalny backend w sieci lokalnej jest offline, uruchom zadanie na lokalnym silniku tego komputera zamiast zwracać błąd.</value></data>
+</root>

@@ -1693,3 +1693,12 @@ Your files, models and paired devices are not touched.</value></data>
     <value>Not tested yet.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Fall back to this PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fall back to this PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+</root>

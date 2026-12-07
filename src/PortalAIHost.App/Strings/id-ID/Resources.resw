@@ -1697,3 +1697,12 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
     <value>Belum diuji.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Luring</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Kembali ke PC ini</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke PC ini</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+</root>

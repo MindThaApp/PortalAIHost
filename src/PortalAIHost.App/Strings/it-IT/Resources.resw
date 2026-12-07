@@ -1694,3 +1694,12 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
     <value>Non ancora testato.</value>
   </data>
 </root>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Ripiega su questo PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ripiega su questo PC</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quando un backend remoto sulla rete locale è offline, esegui il processo sul motore locale di questo PC invece di restituire un errore.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quando un backend remoto sulla rete locale è offline, esegui il processo sul motore locale di questo PC invece di restituire un errore.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Attivo</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Quando un backend remoto sulla rete locale è offline, esegui il processo sul motore locale di questo PC invece di restituire un errore.</value></data>
+</root>

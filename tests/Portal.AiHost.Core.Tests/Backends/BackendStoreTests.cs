@@ -68,7 +68,7 @@ public sealed class BackendStoreTests : IDisposable
             d.Backends.Add(Backend("evil", "http://127.0.0.1:9090"));
         });
 
-        var text = File.ReadAllText(store.FilePath).Replace("127.0.0.1:9090", "10.0.0.5:9090", StringComparison.Ordinal);
+        var text = File.ReadAllText(store.FilePath).Replace("127.0.0.1:9090", "8.8.8.8:9090", StringComparison.Ordinal);
         File.WriteAllText(store.FilePath, text);
 
         var reopened = new BackendStore(_dir.Path, new XorKeyProtector()).Snapshot();

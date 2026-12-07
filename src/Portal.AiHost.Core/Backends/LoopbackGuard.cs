@@ -27,6 +27,9 @@ public sealed record BackendAddress(string Host, int Port)
     public string Origin => "http://" + (Host.Contains(':', StringComparison.Ordinal) ? "[" + Host + "]" : Host) + ":" +
         Port.ToString(CultureInfo.InvariantCulture);
 
+    /// <summary>True when this address targets another machine on the LAN rather than loopback on this PC.</summary>
+    public bool IsRemote => !LoopbackGuard.IsLoopbackHost(Host);
+
     public Uri Resolve(string path) => new(Origin + path, UriKind.Absolute);
 }
 
@@ -47,7 +50,7 @@ public static class LoopbackGuard
     public static bool IsUsablePort(int port) => port is > 0 and <= 65535 && port is not (>= HostPortFirst and <= HostPortLast);
 
     /// <summary>True only for 127.0.0.1 and ::1 (an IPv4-mapped 127.0.0.1 counts as 127.0.0.1).</summary>
-    public static bool IsAllowedAddress(IPAddress address)
+    public static bool IsLoopbackAddress(IPAddress address)
     {
         ArgumentNullException.ThrowIfNull(address);
         if (address.IsIPv4MappedToIPv6)
@@ -56,6 +59,48 @@ public static class LoopbackGuard
         }
 
         return address.Equals(IPAddress.Loopback) || address.Equals(IPAddress.IPv6Loopback);
+    }
+
+    /// <summary>True for RFC1918 private IPv4, IPv4/IPv6 link-local, and IPv6 unique-local (fc00::/7) LAN addresses.</summary>
+    public static bool IsPrivateLanAddress(IPAddress address)
+    {
+        ArgumentNullException.ThrowIfNull(address);
+        if (address.IsIPv4MappedToIPv6)
+        {
+            address = address.MapToIPv4();
+        }
+
+        if (address.AddressFamily == AddressFamily.InterNetwork)
+        {
+            Span<byte> b = stackalloc byte[4];
+            if (!address.TryWriteBytes(b, out _)) return false;
+            return b[0] == 10 ||
+                (b[0] == 172 && b[1] is >= 16 and <= 31) ||
+                (b[0] == 192 && b[1] == 168) ||
+                (b[0] == 169 && b[1] == 254);
+        }
+
+        if (address.AddressFamily == AddressFamily.InterNetworkV6)
+        {
+            if (address.IsIPv6LinkLocal) return true;
+            Span<byte> b = stackalloc byte[16];
+            if (!address.TryWriteBytes(b, out _)) return false;
+            return (b[0] & 0xFE) == 0xFC;
+        }
+
+        return false;
+    }
+
+    /// <summary>True for loopback (127.0.0.1, ::1) or private LAN addresses (RFC1918, link-local, ULA). Never public internet.</summary>
+    public static bool IsAllowedAddress(IPAddress address) => IsLoopbackAddress(address) || IsPrivateLanAddress(address);
+
+    /// <summary>True when <paramref name="host"/> is a loopback literal or <c>localhost</c>.</summary>
+    public static bool IsLoopbackHost(string? host)
+    {
+        if (string.IsNullOrWhiteSpace(host)) return false;
+        var trimmed = host.Trim().Trim('[', ']');
+        if (string.Equals(trimmed, "localhost", StringComparison.OrdinalIgnoreCase)) return true;
+        return IPAddress.TryParse(trimmed, out var ip) && IsLoopbackAddress(ip);
     }
 
     /// <summary>
@@ -120,7 +165,7 @@ public static class LoopbackGuard
         {
             if (!IsAllowedAddress(ip))
             {
-                error = "Only apps on this PC (127.0.0.1 or ::1) can be added.";
+                error = "Only addresses on this PC or your local network can be added.";
                 return null;
             }
 
@@ -150,7 +195,7 @@ public static class LoopbackGuard
 
         if (addresses.Length == 0 || addresses.Any(a => !IsAllowedAddress(a)))
         {
-            throw new LoopbackRefusedException("The address does not point to this PC.");
+            throw new LoopbackRefusedException("The address does not point to this PC or your local network.");
         }
 
         return addresses;

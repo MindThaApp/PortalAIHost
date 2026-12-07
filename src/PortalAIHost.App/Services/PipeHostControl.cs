@@ -457,6 +457,10 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         BackendCallAsync(ControlTypes.BackendsSetEnabled, new BackendEnableCommand { Id = id, Enabled = enabled },
             AiHostJsonContext.Default.BackendEnableCommand, ct);
 
+    public Task<BackendListing> SetBackendFallbackAsync(bool enabled, CancellationToken ct = default) =>
+        BackendCallAsync(ControlTypes.BackendsSetFallback, new BackendFallbackCommand { Enabled = enabled },
+            AiHostJsonContext.Default.BackendFallbackCommand, ct);
+
     public Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default) =>
         BackendCallAsync(ControlTypes.BackendsRefresh, new BackendIdCommand { Id = id }, AiHostJsonContext.Default.BackendIdCommand, ct);
 
