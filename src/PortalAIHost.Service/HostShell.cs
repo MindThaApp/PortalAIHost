@@ -965,6 +965,60 @@ public sealed class HostShell : IAsyncDisposable
 
     public Task OnResumeAsync() => Runtime.CheckEnginesAfterResumeAsync(CancellationToken.None);
 
+    // ---- tray menu: the chat model row --------------------------------------------------------
+
+    /// <summary>What the tray menu offers for the chat model: "load", "unload" or null (nothing to offer, or it is busy loading).</summary>
+    internal static string? TrayModelAction(HostStatus? status)
+    {
+        if (status is null || !status.Models.TryGetValue(ModelKinds.Chat, out var chat))
+        {
+            return null;
+        }
+
+        return chat.State switch
+        {
+            ModelStates.Loaded => "unload",
+            ModelStates.Unloaded or ModelStates.Failed => "load",
+            _ => null,
+        };
+    }
+
+    /// <summary>The action the tray menu offers right now (see <see cref="TrayModelAction"/>).</summary>
+    public string? TrayModelActionNow()
+    {
+        try
+        {
+            return TrayModelAction(BuildControlStatus().Status);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The tray menu's Load / Unload: the same calls as the window's buttons. Unload stops the engine process only; no model file is touched.</summary>
+    public async Task TrayLoadOrUnloadAsync(string action)
+    {
+        try
+        {
+            if (action == "load")
+            {
+                await Runtime.EnsureLoadedAsync(ModelKinds.Chat, CancellationToken.None).ConfigureAwait(false);
+            }
+            else if (action == "unload")
+            {
+                await Remote.ModelControl.OwnerChangedAsync(ModelKinds.Chat, CancellationToken.None).ConfigureAwait(false); // the owner's action wins
+                await Runtime.UnloadAsync(ModelKinds.Chat, CancellationToken.None).ConfigureAwait(false);
+            }
+
+            await PushStatusAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // A failed load shows in the window's status like any other; the menu has nowhere to say it.
+        }
+    }
+
     // ---- active models ------------------------------------------------------------------------
 
     private string ActiveModelsPath => Path.Combine(_o.Paths.DataRoot, "active-models.json");
