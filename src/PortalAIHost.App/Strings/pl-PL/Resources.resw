@@ -1695,7 +1695,7 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Jeszcze nie testowano.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Przełącz na ten komputer</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Przełącz na ten komputer</value></data>

@@ -1695,7 +1695,7 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Inte testad ännu.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Fall tillbaka till den här datorn</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fall tillbaka till den här datorn</value></data>

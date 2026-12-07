@@ -1698,7 +1698,7 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Belum diuji.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Luring</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Kembali ke PC ini</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke PC ini</value></data>

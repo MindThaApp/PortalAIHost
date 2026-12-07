@@ -1698,7 +1698,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>尚未测试。</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>离线</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>回退到此电脑</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>回退到此电脑</value></data>

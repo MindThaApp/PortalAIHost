@@ -1698,7 +1698,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Pas encore testé.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Hors ligne</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Basculer sur ce PC</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Basculer sur ce PC</value></data>

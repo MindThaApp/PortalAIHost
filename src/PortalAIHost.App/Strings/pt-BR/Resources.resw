@@ -1695,7 +1695,7 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Ainda não testado.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Usar este PC como reserva</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usar este PC como reserva</value></data>

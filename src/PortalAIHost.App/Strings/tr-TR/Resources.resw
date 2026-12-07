@@ -1695,7 +1695,7 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Henüz test edilmedi.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Çevrimdışı</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Bu bilgisayara geri dön</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu bilgisayara geri dön</value></data>

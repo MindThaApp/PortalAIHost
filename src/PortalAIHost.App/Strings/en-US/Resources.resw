@@ -1694,7 +1694,7 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>Not tested yet.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Fall back to this PC</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fall back to this PC</value></data>

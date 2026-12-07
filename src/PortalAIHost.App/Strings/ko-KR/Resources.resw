@@ -1698,7 +1698,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ComfyStatusIdle" xml:space="preserve">
     <value>아직 테스트하지 않았습니다.</value>
   </data>
-</root>
+
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>오프라인</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>이 PC로 대체</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>이 PC로 대체</value></data>
