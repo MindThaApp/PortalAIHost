@@ -1615,6 +1615,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+<<<<<<< HEAD
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>最近的任务</value>
   </data>
@@ -1629,5 +1630,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>因游戏已暂停</value>
+=======
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>例如 Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ComfyUI 已关闭。</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>测试连接</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI 无响应。</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>工作流 JSON（Save API Format）</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>引擎名称</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>已连接到 ComfyUI。</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>ComfyUI 地址</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>导入工作流</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>使用此电脑或局域网上运行的 ComfyUI 服务器作为生成后端。Portal AI Host 绝不会启动或安装 ComfyUI。</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>在此粘贴 ComfyUI API 格式 JSON</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>该工作流不是有效的 ComfyUI API 格式 JSON。请在 ComfyUI 中使用 Save (API Format) 导出。</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>导入工作流（API 格式 JSON）</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>尚未导入任何工作流。</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>已导入的工作流</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>尚未测试。</value>
+>>>>>>> origin/fleet/portalaihost-comfyui-backend
   </data>
 </root>

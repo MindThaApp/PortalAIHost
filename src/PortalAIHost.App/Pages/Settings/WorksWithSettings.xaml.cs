@@ -41,6 +41,23 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         DispatcherQueue.TryEnqueue(() => AddManualButton.Focus(FocusState.Programmatic));
     }
 
+    private async void OnComfySave(object sender, RoutedEventArgs e) =>
+        await WorksWith.ComfyUi.SaveCommand.ExecuteAsync(null);
+
+    private async void OnComfyTest(object sender, RoutedEventArgs e) =>
+        await WorksWith.ComfyUi.TestConnectionCommand.ExecuteAsync(null);
+
+    private async void OnComfyImport(object sender, RoutedEventArgs e) =>
+        await WorksWith.ComfyUi.ImportWorkflowCommand.ExecuteAsync(null);
+
+    private async void OnComfyRemoveWorkflow(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string id })
+        {
+            await WorksWith.ComfyUi.RemoveWorkflowCommand.ExecuteAsync(id);
+        }
+    }
+
     private async void OnAddDetected(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: string address }) return;

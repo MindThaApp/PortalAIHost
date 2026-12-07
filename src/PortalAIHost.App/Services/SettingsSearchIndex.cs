@@ -106,6 +106,7 @@ public static class SettingsSearchIndex
         new("SettingsWwEnable", SettingsSections.WorksWith, "enable"),
         new("SettingsWwDetectedHeader", SettingsSections.WorksWith, "detected"),
         new("SettingsWwListHeader", SettingsSections.WorksWith, "list"),
+        new("SettingsComfyWorkflowsHeader", SettingsSections.WorksWith, "comfyui"),
     ];
 
     /// <summary>The resource that names a page ("SettingsPageSpeedTitle").</summary>

@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Api;
+using Portal.AiHost.Core.Backends.ComfyUi;
 using Portal.AiHost.Core.Catalogue;
 using Portal.AiHost.Core.Planning;
 using Portal.AiHost.Core.Runtime;
@@ -88,6 +89,9 @@ public sealed class GenerationServiceOptions
 
     /// <summary>How long DELETE waits for a running job to end before it answers.</summary>
     public TimeSpan CancelWait { get; init; } = TimeSpan.FromSeconds(15);
+
+    /// <summary>Optional ComfyUI generation backend. Null: no ComfyUI workflows.</summary>
+    public ComfyUiBackend? ComfyUi { get; init; }
 
     /// <summary>Host log sink (never prompt text).</summary>
     public Action<string>? Log { get; init; }
@@ -175,10 +179,13 @@ public sealed partial class GenerationService : IAsyncDisposable
         try
         {
             var present = _o.Engine.Check().Present;
-            var image = present && await HasModelAsync(ModelKinds.Image).ConfigureAwait(false);
+            var comfyImage = _o.ComfyUi?.HasWorkflows(ModelKinds.Image) == true;
+            var comfyVideo = _o.ComfyUi?.HasWorkflows(ModelKinds.Video) == true;
+            var image = (present && await HasModelAsync(ModelKinds.Image).ConfigureAwait(false)) || comfyImage;
             var videoBits = present ? await VideoFeatureBitsAsync().ConfigureAwait(false) : -1;
-            var video = videoBits >= 0;
-            var next = (image ? 1 : 0) | (video ? 2 : 0) | (present ? 4 : 0) | (video ? videoBits << 3 : 0);
+            var video = videoBits >= 0 || comfyVideo;
+            var hasEngine = present || comfyImage || comfyVideo;
+            var next = (image ? 1 : 0) | (video ? 2 : 0) | (hasEngine ? 4 : 0) | (video && videoBits >= 0 ? videoBits << 3 : 0);
             if (Interlocked.Exchange(ref _availableBits, next) != next)
             {
                 _o.Runtime.NoteGenerationChanged();
@@ -343,28 +350,57 @@ public sealed partial class GenerationService : IAsyncDisposable
         ValidateEncode(request, video);
         CheckContainer(request);
 
+        var comfyWorkflow = ResolveComfyUiWorkflow(request.Model, kind);
         var check = _o.Engine.Check();
-        if (!check.Present)
+        GenerationModel? model;
+        string? family;
+        if (comfyWorkflow is not null)
         {
-            throw new ApiException(ErrorCodes.EngineMissing,
-                check.Reason ?? "The image and video engine is not installed on this PC.") { Details = KindDetails(kind) };
+            model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
+            family = "comfyui";
         }
-
-        var installed = await _o.Models.ListAsync(kind, ct).ConfigureAwait(false);
-        var model = request.Model is { Length: > 0 } wanted
-            ? installed.FirstOrDefault(m => string.Equals(m.Id, wanted, StringComparison.Ordinal))
-            : installed.FirstOrDefault();
-        if (model is null)
+        else
         {
-            throw new ApiException(ErrorCodes.ModelNotInstalled, request.Model is { Length: > 0 }
-                ? "That model is not installed on this PC."
-                : $"No {kind} model is installed on this PC.", request.Model is { Length: > 0 } ? "model" : null) { Details = KindDetails(kind) };
-        }
+            var installed = await _o.Models.ListAsync(kind, ct).ConfigureAwait(false);
+            if (!check.Present && request.Model is null && _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault() is { } fallbackComfy)
+            {
+                comfyWorkflow = fallbackComfy;
+                model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
+                family = "comfyui";
+            }
+            else
+            {
+                if (!check.Present)
+                {
+                    throw new ApiException(ErrorCodes.EngineMissing,
+                        check.Reason ?? "The image and video engine is not installed on this PC.") { Details = KindDetails(kind) };
+                }
 
-        var family = GenerationFamilies.Normalize(model.Entry?.Family ?? model.Family, model.Id + " " + model.DisplayName);
-        if (family is null || !_o.Engine.SupportsFamily(family, kind))
-        {
-            throw new ApiException(ErrorCodes.UnsupportedParameter, "The image and video engine cannot run this model.", "model");
+                model = request.Model is { Length: > 0 } wanted
+                    ? installed.FirstOrDefault(m => string.Equals(m.Id, wanted, StringComparison.Ordinal))
+                    : installed.FirstOrDefault();
+                if (model is null && request.Model is null && _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault() is { } defaultComfy)
+                {
+                    comfyWorkflow = defaultComfy;
+                    model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
+                    family = "comfyui";
+                }
+                else
+                {
+                    if (model is null)
+                    {
+                        throw new ApiException(ErrorCodes.ModelNotInstalled, request.Model is { Length: > 0 }
+                            ? "That model is not installed on this PC."
+                            : $"No {kind} model is installed on this PC.", request.Model is { Length: > 0 } ? "model" : null) { Details = KindDetails(kind) };
+                    }
+
+                    family = GenerationFamilies.Normalize(model.Entry?.Family ?? model.Family, model.Id + " " + model.DisplayName);
+                    if (family is null || !_o.Engine.SupportsFamily(family, kind))
+                    {
+                        throw new ApiException(ErrorCodes.UnsupportedParameter, "The image and video engine cannot run this model.", "model");
+                    }
+                }
+            }
         }
 
         if (owner.DeviceId != ClientPrincipal.LocalDevice)
@@ -410,19 +446,25 @@ public sealed partial class GenerationService : IAsyncDisposable
             : new JobInputs(init is null ? null : (init.Bytes, init.Extension), null, [], null, null, false);
         var settings = Resolve(request, model, family, video, init) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
 
-        // Refuse at once when the run cannot fit even with no other image or video job running.
-        var needs = Needs(model, family, video, settings);
-        // A video job may count the RAM of a processor-only director (chat.2) as free: the director yields while it runs.
-        var plan = await _o.Runtime.PlanGenerationAsync(needs, check.GpuBuild, (long)settings.Width * settings.Height, ct,
-            ignoreGenerationJobs: true, minVramBytes: MinVram(model),
-            ignoreSlot: video && _o.Runtime.DirectorCanYield ? ModelSlots.Second(ModelKinds.Chat) : null).ConfigureAwait(false);
-        if (!plan.Fits)
+        if (comfyWorkflow is null)
         {
-            throw InsufficientMemory(plan, needs);
+            // Refuse at once when the run cannot fit even with no other image or video job running.
+            var needs = Needs(model, family, video, settings);
+            // A video job may count the RAM of a processor-only director (chat.2) as free: the director yields while it runs.
+            var plan = await _o.Runtime.PlanGenerationAsync(needs, check.GpuBuild, (long)settings.Width * settings.Height, ct,
+                ignoreGenerationJobs: true, minVramBytes: MinVram(model),
+                ignoreSlot: video && _o.Runtime.DirectorCanYield ? ModelSlots.Second(ModelKinds.Chat) : null).ConfigureAwait(false);
+            if (!plan.Fits)
+            {
+                throw InsufficientMemory(plan, needs);
+            }
         }
 
         var now = _o.Time.GetUtcNow();
-        var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now);
+        var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now)
+        {
+            ComfyUiWorkflow = comfyWorkflow,
+        };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
         try
@@ -499,7 +541,39 @@ public sealed partial class GenerationService : IAsyncDisposable
             });
         }
 
+        if (_o.ComfyUi is { } comfy)
+        {
+            foreach (var w in comfy.ListWorkflows(kind))
+            {
+                list.Data.Add(new GenerationModelInfo
+                {
+                    Id = ComfyUiWorkflowHelper.ModelIdFor(w.Id),
+                    DisplayName = w.Name,
+                    Category = ModelCategories.FromKind(kind),
+                    Kind = kind,
+                    Family = "comfyui",
+                    SizeBytes = 0,
+                    FitsThisPc = true,
+                    FitsThisPcLevel = FitLevels.Yes,
+                    Runnable = true,
+                    Default = list.Data.Count == 0,
+                    Features = video ? [] : null,
+                });
+            }
+        }
+
         return list;
+    }
+
+    private StoredComfyUiWorkflow? ResolveComfyUiWorkflow(string? modelId, string kind)
+    {
+        if (string.IsNullOrEmpty(modelId) || !modelId.StartsWith(ComfyUiWorkflowHelper.ModelPrefix, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return _o.ComfyUi?.FindWorkflow(modelId, kind)
+            ?? throw new ApiException(ErrorCodes.ModelNotInstalled, "That ComfyUI workflow is not configured on this PC.", "model") { Details = KindDetails(kind) };
     }
 
     /// <summary>
@@ -721,6 +795,39 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
 
             await using var held = lease;
+
+            if (job.ComfyUiWorkflow is { } comfyWorkflow)
+            {
+                var comfy = _o.ComfyUi ?? throw new ApiException(ErrorCodes.BackendUnavailable, "ComfyUI is not configured.");
+                job.Update(j =>
+                {
+                    j.State = GenerationJobStates.Running;
+                    j.Stage = GenerationStages.Sampling;
+                    j.StartedAt = _o.Time.GetUtcNow();
+                    j.QueuePosition = null;
+                });
+                Raise(job);
+
+                _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
+                var sComfy = job.Settings;
+                var outputFile = await comfy.RunWorkflowAsync(
+                    comfyWorkflow, job.Id, sComfy.Prompt, sComfy.NegativePrompt, sComfy.Seed,
+                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct).ConfigureAwait(false);
+                partial = GenerationOutputFolder.PartialPath(job.WorkDir!, outputFile.Extension);
+                await File.WriteAllBytesAsync(partial, outputFile.Bytes, ct).ConfigureAwait(false);
+                _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
+                var finalComfy = _o.Output.Publish(partial, job.Kind, job.Id, job.CreatedAt);
+                partial = null;
+                publish = () => job.Update(j =>
+                {
+                    j.State = GenerationJobStates.Succeeded;
+                    j.Stage = null;
+                    j.Fraction = 1;
+                    j.ResultPath = finalComfy;
+                    j.FinishedAt = _o.Time.GetUtcNow();
+                });
+                return;
+            }
 
             var check = _o.Engine.Check();
             if (!check.Present)
@@ -1102,6 +1209,7 @@ public sealed partial class GenerationService : IAsyncDisposable
 
         public string? EndPath { get; set; }
         public List<string> ReferencePaths { get; } = [];
+        public StoredComfyUiWorkflow? ComfyUiWorkflow { get; init; }
 
         /// <summary>extend_from: the id given, and the file of that clip (read only; the new part is joined after it).</summary>
         public string? ExtendFromId { get; set; }

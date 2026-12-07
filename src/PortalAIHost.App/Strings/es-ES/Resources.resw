@@ -1612,6 +1612,7 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+<<<<<<< HEAD
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>Tareas recientes</value>
   </data>
@@ -1626,5 +1627,72 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Pausado por juego</value>
+=======
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>p. ej. Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ComfyUI está desactivado.</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>Probar conexión</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI no responde.</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>JSON del flujo (Save API Format)</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>Nombre del motor</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>Conectado a ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>URL de ComfyUI</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>Importar flujo</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>Usa un servidor ComfyUI en ejecución en este PC o red local como motor de generación. Portal AI Host nunca inicia ni instala ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>Pega aquí el JSON de formato API de ComfyUI</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>Ese flujo no es un JSON de formato API de ComfyUI válido. Expórtalo usando Save (API Format) en ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>Importar flujo (JSON formato API)</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>Aún no hay flujos importados.</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>Flujos importados</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>Aún no probado.</value>
+>>>>>>> origin/fleet/portalaihost-comfyui-backend
   </data>
 </root>

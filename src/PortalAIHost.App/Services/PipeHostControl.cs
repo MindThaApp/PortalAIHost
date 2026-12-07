@@ -425,6 +425,25 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.BackendsGet, AiHostJsonContext.Default.BackendListing, ct);
 
+    public Task<ComfyUiConfig> GetComfyUiAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.ComfyUiGet, AiHostJsonContext.Default.ComfyUiConfig, ct);
+
+    public async Task<ComfyUiConfig> SaveComfyUiAsync(ComfyUiSaveCommand command, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ComfyUiSave, JsonSerializer.SerializeToElement(command, AiHostJsonContext.Default.ComfyUiSaveCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiConfig);
+
+    public async Task<ComfyUiTestResult> TestComfyUiAsync(string? url = null, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ComfyUiTest, JsonSerializer.SerializeToElement(new ComfyUiTestCommand { Url = url }, AiHostJsonContext.Default.ComfyUiTestCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiTestResult);
+
+    public async Task<ComfyUiConfig> ImportComfyUiWorkflowAsync(ComfyUiImportCommand command, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ComfyUiImport, JsonSerializer.SerializeToElement(command, AiHostJsonContext.Default.ComfyUiImportCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiConfig);
+
+    public async Task<ComfyUiConfig> RemoveComfyUiWorkflowAsync(string id, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.ComfyUiRemove, JsonSerializer.SerializeToElement(new ComfyUiRemoveCommand { Id = id }, AiHostJsonContext.Default.ComfyUiRemoveCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiConfig);
+
     public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.BackendsProbe, AiHostJsonContext.Default.BackendProbeListing, ct);
 

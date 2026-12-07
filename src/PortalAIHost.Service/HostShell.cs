@@ -169,6 +169,7 @@ public sealed class HostShell : IAsyncDisposable
     private FairScheduler? _scheduler;
     private Portal.AiHost.Core.Voice.VoiceService? _voice;
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
+    public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
     private readonly Lock _showGate = new();
@@ -440,6 +441,12 @@ public sealed class HostShell : IAsyncDisposable
         _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
             new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
             _o.ExternalBackendOptions ?? new Portal.AiHost.Core.Backends.ExternalBackendHubOptions
+            {
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            });
+        ComfyUi = new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend(
+            new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore(root),
+            new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackendOptions
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
@@ -1334,6 +1341,7 @@ public sealed class HostShell : IAsyncDisposable
                     line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line))
                 : null,
             UpscaleJobsFolder = Path.Combine(root, "jobs", "upscale"),
+            ComfyUi = ComfyUi,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         service.MapRoutes(Runtime.Pipeline);

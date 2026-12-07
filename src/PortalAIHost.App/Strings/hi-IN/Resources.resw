@@ -1615,6 +1615,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+<<<<<<< HEAD
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>हाल के कार्य</value>
   </data>
@@ -1629,5 +1630,72 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>गेमिंग के लिए रोका गया</value>
+=======
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>उदा. Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ComfyUI बंद है।</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>कनेक्शन जांचें</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI उत्तर नहीं दे रहा है।</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>वर्कफ़्लो JSON (Save API Format)</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>इंजन का नाम</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>ComfyUI से कनेक्ट है।</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>ComfyUI URL</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>वर्कफ़्लो आयात करें</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>हटाएं</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>इस पीसी या आपके स्थानीय नेटवर्क पर चल रहे ComfyUI सर्वर को जनरेशन बैकएंड के रूप में उपयोग करें। Portal AI Host कभी भी ComfyUI को शुरू या इंस्टॉल नहीं करता है।</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>यहाँ ComfyUI API-फ़ॉर्मेट JSON पेस्ट करें</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>यह वर्कफ़्लो मान्य ComfyUI API-फ़ॉर्मेट JSON नहीं है। ComfyUI में Save (API Format) का उपयोग करके निर्यात करें।</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>वर्कफ़्लो आयात करें (API फ़ॉर्मेट JSON)</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>अभी तक कोई वर्कफ़्लो आयात नहीं किया गया है।</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>आयातित वर्कफ़्लो</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>अभी तक परीक्षण नहीं किया गया।</value>
+>>>>>>> origin/fleet/portalaihost-comfyui-backend
   </data>
 </root>

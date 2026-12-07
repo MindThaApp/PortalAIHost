@@ -1612,6 +1612,7 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+<<<<<<< HEAD
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>Tác vụ gần đây</value>
   </data>
@@ -1626,5 +1627,72 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   </data>
   <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Tạm dừng khi chơi game</value>
+=======
+  <data name="SettingsComfyWorkflowName.PlaceholderText" xml:space="preserve">
+    <value>vd. Flux Schnell</value>
+  </data>
+  <data name="Vm_ComfyStatusDisabled" xml:space="preserve">
+    <value>ComfyUI đang tắt.</value>
+  </data>
+  <data name="SettingsComfyTest.Content" xml:space="preserve">
+    <value>Kiểm tra kết nối</value>
+  </data>
+  <data name="Vm_ComfyStatusOffline" xml:space="preserve">
+    <value>ComfyUI không phản hồi.</value>
+  </data>
+  <data name="SettingsComfySave.Content" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="SettingsComfyEnable.OffContent" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.Header" xml:space="preserve">
+    <value>JSON quy trình (Save API Format)</value>
+  </data>
+  <data name="SettingsComfyWorkflowName.Header" xml:space="preserve">
+    <value>Tên công cụ</value>
+  </data>
+  <data name="SettingsComfyTitle.Text" xml:space="preserve">
+    <value>ComfyUI</value>
+  </data>
+  <data name="SettingsComfyEnable.OnContent" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Vm_ComfyStatusConnected" xml:space="preserve">
+    <value>Đã kết nối với ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyUrl.Header" xml:space="preserve">
+    <value>URL ComfyUI</value>
+  </data>
+  <data name="SettingsComfyUrl.PlaceholderText" xml:space="preserve">
+    <value>http://127.0.0.1:8188</value>
+  </data>
+  <data name="SettingsComfyImportButton.Content" xml:space="preserve">
+    <value>Nhập quy trình</value>
+  </data>
+  <data name="SettingsComfyRemoveWorkflow.Content" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="SettingsComfyDescription.Text" xml:space="preserve">
+    <value>Sử dụng máy chủ ComfyUI đang chạy trên PC này hoặc mạng cục bộ làm backend tạo ảnh. Portal AI Host không bao giờ khởi chạy hoặc cài đặt ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyWorkflowJson.PlaceholderText" xml:space="preserve">
+    <value>Dán JSON định dạng API của ComfyUI vào đây</value>
+  </data>
+  <data name="Vm_ComfyInvalidWorkflow" xml:space="preserve">
+    <value>Quy trình đó không phải JSON định dạng API hợp lệ của ComfyUI. Hãy xuất bằng Save (API Format) trong ComfyUI.</value>
+  </data>
+  <data name="SettingsComfyImportExpander.Header" xml:space="preserve">
+    <value>Nhập quy trình (JSON định dạng API)</value>
+  </data>
+  <data name="SettingsComfyNoWorkflows.Text" xml:space="preserve">
+    <value>Chưa có quy trình nào được nhập.</value>
+  </data>
+  <data name="SettingsComfyWorkflowsHeader.Text" xml:space="preserve">
+    <value>Quy trình đã nhập</value>
+  </data>
+  <data name="Vm_ComfyStatusIdle" xml:space="preserve">
+    <value>Chưa kiểm tra.</value>
+>>>>>>> origin/fleet/portalaihost-comfyui-backend
   </data>
 </root>

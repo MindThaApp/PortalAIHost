@@ -63,6 +63,13 @@ public static class ControlTypes
 
     /// <summary>Downloads one engine into the host's own engines folder. Payload <see cref="DownloadEngineCommand"/>; progress arrives as <see cref="EventEngineDownload"/>.</summary>
     public const string DownloadEngine = "engines.download";
+
+    /// <summary>ComfyUI generation backend: get config, save URL/switch, test connection, import or remove workflow.</summary>
+    public const string ComfyUiGet = "comfyui.get";
+    public const string ComfyUiSave = "comfyui.save";
+    public const string ComfyUiTest = "comfyui.test";
+    public const string ComfyUiImport = "comfyui.import";
+    public const string ComfyUiRemove = "comfyui.remove";
     public const string GetSettings = "settings.get";
 
     /// <summary>
@@ -1353,4 +1360,64 @@ public sealed class EngineDownloadEvent
     public long BytesDone { get; init; }
     public long BytesTotal { get; init; }
     public string? Message { get; init; }
+}
+
+// ---- ComfyUI generation backend -------------------------------------------------------------------------------
+
+public sealed class ComfyUiWorkflowMappingDto
+{
+    public string? PromptNodeId { get; set; }
+    public string? NegativeNodeId { get; set; }
+    public string? SeedNodeId { get; set; }
+    public string? SizeNodeId { get; set; }
+    public string? StepsNodeId { get; set; }
+    public string? InputImageNodeId { get; set; }
+}
+
+public sealed class ComfyUiWorkflowSummary
+{
+    public string Id { get; init; } = "";
+    public string ModelId { get; init; } = "";
+    public string Name { get; init; } = "";
+    public string Kind { get; init; } = "image";
+    public ComfyUiWorkflowMappingDto Mapping { get; init; } = new();
+}
+
+public sealed class ComfyUiConfig
+{
+    public bool Enabled { get; init; }
+    public string Url { get; init; } = "http://127.0.0.1:8188";
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public List<ComfyUiWorkflowSummary> Workflows { get; init; } = [];
+}
+
+public sealed class ComfyUiSaveCommand
+{
+    public bool Enabled { get; set; }
+    public string Url { get; set; } = "http://127.0.0.1:8188";
+}
+
+public sealed class ComfyUiTestCommand
+{
+    public string? Url { get; set; }
+}
+
+public sealed class ComfyUiTestResult
+{
+    public bool Reachable { get; init; }
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public string? Message { get; init; }
+}
+
+public sealed class ComfyUiImportCommand
+{
+    public string Name { get; set; } = "";
+    public string Kind { get; set; } = "image";
+    public string WorkflowJson { get; set; } = "";
+    public ComfyUiWorkflowMappingDto? Mapping { get; set; }
+}
+
+public sealed class ComfyUiRemoveCommand
+{
+    public string Id { get; set; } = "";
 }
