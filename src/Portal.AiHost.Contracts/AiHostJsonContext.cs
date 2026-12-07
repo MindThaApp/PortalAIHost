@@ -173,6 +173,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(DiscoveryFolderCommand))]
 [JsonSerializable(typeof(DiscoveryProgressEvent))]
 [JsonSerializable(typeof(WatchedFoldersResult))]
+[JsonSerializable(typeof(GenerationLoraRequest))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {
 }

@@ -178,7 +178,13 @@ public sealed record GenerationLaunch
     /// <summary>See <see cref="GenerationFamilies"/>.</summary>
     public string Family { get; init; } = GenerationFamilies.Sd15;
 
+    /// <summary>Specific base-model family for LoRA compatibility (see <see cref="LoraBaseFamilies"/>), e.g. wan2.2 vs wan2.1. Optional when <see cref="Family"/> is unambiguous.</summary>
+    public string? BaseModelFamily { get; init; }
+
     public IReadOnlyList<GenerationComponent> Components { get; init; } = Array.Empty<GenerationComponent>();
+
+    /// <summary>Optional LoRA adapters applied to this run. Each must match the base model family.</summary>
+    public IReadOnlyList<GenerationLora> Loras { get; init; } = [];
 
     public string Prompt { get; init; } = "";
     public string? NegativePrompt { get; init; }

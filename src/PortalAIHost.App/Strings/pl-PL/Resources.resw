@@ -962,6 +962,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>Wyszukiwanie &amp; osadzenia</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>Generowanie obrazów</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>Generowanie wideo</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>Ustawienie Szybkie (Lightning) dla {0}</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>Szybkie (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>Używa pasującej wagi Lightning LoRA ({0} kroków, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Znaleziono w lokalnym folderze LoRA (tylko do odczytu)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Dla modeli bazowych {0} (tylko do odczytu)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; jest przeznaczona dla {1} i nie może być używana z modelem bazowym {2}.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Tylko do odczytu</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Mowa</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Inne modele</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>Szukaj modeli</value></data>

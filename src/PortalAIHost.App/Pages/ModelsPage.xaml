@@ -141,6 +141,13 @@
                         </Expander>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <ToggleButton IsChecked="{x:Bind LightningPresetEnabled, Mode=TwoWay}" Visibility="{x:Bind SupportsLightningPreset}"
+                                      ToolTipService.ToolTip="{x:Bind LightningPresetTooltip}" AutomationProperties.Name="{x:Bind LightningPresetAutoName}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE945;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Text="{x:Bind LightningPresetLabel}" />
+                            </StackPanel>
+                        </ToggleButton>
                         <Button x:Uid="ModelDownloadBtn" AutomationProperties.Name="{x:Bind AutoDownload}" Command="{x:Bind DownloadCommand}" Visibility="{x:Bind CanDownload, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE896;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />

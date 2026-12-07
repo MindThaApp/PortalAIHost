@@ -196,6 +196,19 @@ Portal AI Host can also discover `.gguf` models you already have in other apps w
 - **Read-only and in place:** discovered files are never copied, moved, renamed, modified, or deleted. Unsupported formats
   (such as `.safetensors` or diffusion-only `.gguf` files) appear greyed out with the reason in a tooltip. If a file
   disappears on disk, it is marked **Missing**; choosing **Remove from list** only forgets the path.
+### LoRAs and Fast (Lightning) presets
+
+- **LoRAs filter:** On **Models**, choose the **LoRAs** filter chip to view LoRA adapters. Local LoRA files found in
+  your `loras` folders (including ComfyUI `models\loras`) are shown read-only in place without copying or modifying the
+  original files.
+- **Base-model matching:** Each LoRA records the base-model family it targets (for example `SDXL`, `Wan 2.1`, `Wan 2.2`,
+  or `Qwen-Image`). Generation jobs support one or more LoRAs with strength `0.0`–`2.0` and block mismatched base-model
+  pairs with an error before running.
+- **Fast (Lightning) preset:** Supported image and video models show a **Fast (Lightning)** toggle on **Models** (and
+  accept `speed_preset: "fast_lightning"` on image/video jobs). Enabling it applies the matching Lightning LoRA and sets
+  steps and CFG to that LoRA's documented values (4 steps, CFG 1.0 for SDXL, Wan 2.1, and Wan 2.2).
+- **Store vs Personal licences:** Non-commercial or unclear-licence LoRA entries (such as Qwen-Image Lightning under the
+  Qwen Research License) are available only in Personal builds and are excluded from the Store build catalogue and filter.
 
 ### Free up space
 

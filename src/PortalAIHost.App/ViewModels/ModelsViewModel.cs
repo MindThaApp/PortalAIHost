@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Abstractions;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -14,7 +16,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     private readonly IStrings _s;
     private readonly long _freeDiskBytes;
 
-    public ModelRowViewModel(ModelsViewModel owner, IStrings strings, CatalogueModelSummary m, bool existingCopy, long freeDiskBytes = -1)
+    public ModelRowViewModel(ModelsViewModel owner, IStrings strings, CatalogueModelSummary m, bool existingCopy, long freeDiskBytes = -1, bool isStoreBuild = false, bool lightningEnabled = false)
     {
         _owner = owner;
         _s = strings;
@@ -23,6 +25,21 @@ public sealed partial class ModelRowViewModel : ObservableObject
         Kind = m.Kind;
         Category = ModelCategories.Resolve(m.Category, m.Kind);
         ComingSoon = m.ComingSoon;
+        ReadOnlyDiscovery = m.ReadOnlyDiscovery;
+        BaseModelFamily = m.BaseModelFamily;
+        CommercialOk = m.CommercialOk;
+        var baseFamilyForPreset = m.Kind is ModelKinds.Image or ModelKinds.Video
+            ? LoraBaseFamilies.Normalize(m.BaseModelFamily, m.Id + " " + m.DisplayName)
+            : null;
+        if (baseFamilyForPreset is not null && LightningPresets.TryGet(baseFamilyForPreset, out var preset, isStoreBuild) && preset is not null)
+        {
+            SupportsLightningPreset = true;
+            LightningPreset = preset;
+            LightningPresetLabel = strings.Get("Vm_FastLightningLabel");
+            LightningPresetTooltip = strings.Format("Vm_FastLightningTip", preset.Steps, preset.CfgScale.ToString("0.#", CultureInfo.InvariantCulture));
+            LightningPresetAutoName = strings.Format("Vm_FastLightningAuto", m.DisplayName);
+            _lightningPresetEnabled = lightningEnabled;
+        }
         VramText = VramLine(strings, m);
         NeedsHighVram = m.MinVramGb is >= 12;
         VramHintText = NeedsHighVram ? strings.Get("Vm_VramNeeds12Plus") : "";
@@ -35,6 +52,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         QualityText = Fmt.Stars(stars);
         QualityName = strings.Format("Vm_QualityName", Math.Round(stars, 1));
         Reason = m.StoreFolder is { } oldFolder ? strings.Format("Vm_OldFolderRow", Fmt.PrivatePath(oldFolder))
+            : m.ReadOnlyDiscovery && m.BaseModelFamily is { Length: > 0 } fam ? strings.Format("Vm_LoraFamilyLine", LoraBaseFamilies.DisplayName(fam))
+            : m.ReadOnlyDiscovery ? strings.Get("Vm_LoraDiscoveredReason")
             : m.UserAdded ? strings.Get("Vm_UserAddedReason") : m.Reason ?? "";
         Recommended = m.Recommended;
         Installed = m.Installed;
@@ -82,6 +101,29 @@ public sealed partial class ModelRowViewModel : ObservableObject
 
     /// <summary>The host has no engine for this model yet: shown, never downloadable.</summary>
     public bool ComingSoon { get; }
+
+    /// <summary>True for read-only in-place discovered LoRA files that are never copied or deleted.</summary>
+    public bool ReadOnlyDiscovery { get; }
+
+    /// <summary>Target base-model family for LoRA entries (e.g. sdxl, wan2.2), or null.</summary>
+    public string? BaseModelFamily { get; }
+
+    /// <summary>True when the licence permits commercial use (required for Store builds).</summary>
+    public bool CommercialOk { get; }
+
+    /// <summary>True when this image/video model has a verified Fast (Lightning) speed preset.</summary>
+    public bool SupportsLightningPreset { get; }
+
+    /// <summary>The verified Lightning preset for this model, or null.</summary>
+    public LightningPreset? LightningPreset { get; }
+
+    public string LightningPresetLabel { get; } = "";
+    public string LightningPresetTooltip { get; } = "";
+    public string LightningPresetAutoName { get; } = "";
+
+    [ObservableProperty] private bool _lightningPresetEnabled;
+
+    partial void OnLightningPresetEnabledChanged(bool value) => _owner.SetLightningPreset(Id, value);
 
     /// <summary>"Needs 8 GB graphics memory with CPU offload; 12 GB recommended". Empty when the list gives none.</summary>
     public string VramText { get; }
@@ -321,6 +363,16 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
         HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanStopUsing || CanRemove;
+        if (ReadOnlyDiscovery)
+        {
+            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = ShowProgress = false;
+            CanShowInFolder = FilePath is { Length: > 0 } fp2 && File.Exists(fp2);
+            HasSecondaryActions = HasLocation;
+            TooBig = false;
+            Badge = _s.Get("Vm_LoraReadOnlyBadge");
+            return;
+        }
+
         if (InOldFolder)
         {
             CanPause = CanResume = CanCancel = ShowProgress = false;
@@ -383,12 +435,15 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     private readonly IFolderOpener? _folders;
     private readonly IModelFilePicker? _picker;
     private readonly Func<DateTimeOffset> _clock;
+    private readonly bool _isStoreBuild;
+    private readonly HashSet<string> _lightningPresetModels = new(StringComparer.Ordinal);
 
     /// <summary>Models that were in use when "Download again" removed them: chosen again when the download is done.</summary>
     private readonly HashSet<string> _reactivate = new(StringComparer.Ordinal);
 
     public ModelsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
-        IFolderOpener? folders = null, Func<DateTimeOffset>? clock = null, IModelFilePicker? picker = null)
+        IFolderOpener? folders = null, Func<DateTimeOffset>? clock = null, IModelFilePicker? picker = null,
+        bool? isStoreBuild = null)
     {
         _shell = shell;
         _ui = ui;
@@ -397,10 +452,55 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _folders = folders;
         _picker = picker;
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
+        _isStoreBuild = isStoreBuild ?? BuildFlavour.IsStoreBuild;
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.DiscoveryProgress += OnDiscoveryProgress;
         InitProfiles();
+    }
+
+    internal void SetLightningPreset(string modelId, bool enabled)
+    {
+        if (enabled) _lightningPresetModels.Add(modelId);
+        else _lightningPresetModels.Remove(modelId);
+    }
+
+    /// <summary>True when the user has enabled the Fast (Lightning) preset for the given model id.</summary>
+    public bool IsLightningPresetEnabled(string modelId) => _lightningPresetModels.Contains(modelId);
+
+    /// <summary>Returns a localized error when a LoRA's base-model family does not match the selected base model.</summary>
+    public string FormatLoraMismatchError(string loraName, string? loraBaseFamily, string? baseModelFamily) =>
+        _s.Format("Vm_LoraMismatchError",
+            loraName,
+            LoraBaseFamilies.DisplayName(LoraBaseFamilies.Normalize(loraBaseFamily) ?? loraBaseFamily),
+            LoraBaseFamilies.DisplayName(LoraBaseFamilies.Normalize(baseModelFamily) ?? baseModelFamily));
+
+    /// <summary>
+    /// Store builds exclude non-commercial or unclear-licence entries; Personal builds show all entries.
+    /// </summary>
+    public static bool IsAllowedInBuild(CatalogueModelSummary m, bool isStoreBuild)
+    {
+        if (!isStoreBuild)
+        {
+            return true;
+        }
+
+        if (m.ReadOnlyDiscovery)
+        {
+            return true;
+        }
+
+        if (!m.CommercialOk)
+        {
+            return false;
+        }
+
+        if (m.Kind == ModelKinds.Lora && string.IsNullOrWhiteSpace(m.LicenceName))
+        {
+            return false;
+        }
+
+        return true;
     }
 
     internal DateTimeOffset Now() => _clock();
@@ -466,7 +566,12 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Clear();
         foreach (var m in view.Models)
         {
-            var row = new ModelRowViewModel(this, _s, m, view.ExistingCopyIds.Contains(m.Id), view.FreeBytes);
+            if (!IsAllowedInBuild(m, _isStoreBuild))
+            {
+                continue;
+            }
+
+            var row = new ModelRowViewModel(this, _s, m, view.ExistingCopyIds.Contains(m.Id), view.FreeBytes, _isStoreBuild, _lightningPresetModels.Contains(m.Id));
             Models.Add(row);
             if (row.Installed && !row.InOldFolder) Downloaded.Add(row); else Catalogue.Add(row);
         }

@@ -205,6 +205,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 SourceApp = s?.SourceApp,
                 Missing = missing,
                 UnsupportedReason = s?.UnsupportedReason,
+                CommercialOk = e.Licence?.CommercialOk ?? false,
+                BaseModelFamily = e.BaseModelFamily,
             });
         }
 
@@ -259,6 +261,35 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                     StoreFolder = old.Location.Path, FilePath = s.IsComplete ? MainFile(s) : null,
                 });
             }
+        }
+
+        // Read-only in-place discovered LoRA files (e.g. ComfyUI loras / watched folders). Never copied or modified.
+        var knownPaths = models.Where(m => m.FilePath is { Length: > 0 }).Select(m => m.FilePath!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var lora in Portal.AiHost.Core.Generation.LoraFolderScanner.Scan(
+                     Portal.AiHost.Core.Generation.LoraFolderScanner.DefaultCandidateFolders(_store?.Location.Path)))
+        {
+            if (!knownPaths.Add(lora.FullPath))
+            {
+                continue;
+            }
+
+            models.Add(new CatalogueModelSummary
+            {
+                Id = lora.Id,
+                DisplayName = lora.DisplayName,
+                Kind = ModelKinds.Lora,
+                Engine = EngineKinds.StableDiffusionCpp,
+                Category = ModelCategories.Lora,
+                SizeBytes = lora.SizeBytes,
+                Installed = true,
+                FitsThisPc = true,
+                FitsThisPcLevel = FitLevels.Yes,
+                ExistingCopy = true,
+                ReadOnlyDiscovery = true,
+                FilePath = lora.FullPath,
+                BaseModelFamily = lora.BaseModelFamily,
+                CommercialOk = true,
+            });
         }
 
         return new ModelListing

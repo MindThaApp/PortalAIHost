@@ -962,6 +962,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>Zoeken &amp; embeddings</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>Beeldgeneratie</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>Videogeneratie</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA&apos;s</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA&apos;s</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>Snelle (Lightning) voorinstelling voor {0}</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>Snel (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>Gebruikt de bijbehorende Lightning-LoRA ({0} stappen, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Gevonden in uw lokale LoRA-map (alleen-lezen)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Voor {0}-basismodellen (alleen-lezen)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; is voor {1} en kan niet worden gebruikt met een {2}-basismodel.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Alleen-lezen</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Spraak</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Overige modellen</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>Modellen zoeken</value></data>

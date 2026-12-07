@@ -1447,6 +1447,7 @@ public sealed class HostShell : IAsyncDisposable
             Output = output,
             Media = _o.MediaTools,
             Upscaler = _o.Upscaler,
+            LoraFolders = LoraFolderScanner.DefaultCandidateFolders(_store?.Location.Path),
             UpscaleModelFolder = upscaleModelFolder,
             UpscaleBestInstalled = upscaleBestInstalled,
             UpscaleRate = _o.UpscaleRate ?? DefaultUpscaleRate,

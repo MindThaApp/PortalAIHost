@@ -965,6 +965,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>खोज और एम्बेडिंग</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>छवि निर्माण</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>वीडियो निर्माण</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRAs</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRAs</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>{0} के लिए तेज़ (Lightning) प्रीसेट</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>तेज़ (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>मिलान करने वाले Lightning LoRA का उपयोग करता है ({0} चरण, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>आपके स्थानीय LoRA फ़ोल्डर में मिला (केवल पढ़ने के लिए)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} बेस मॉडल के लिए (केवल पढ़ने के लिए)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; {1} के लिए है और इसे {2} बेस मॉडल के साथ उपयोग नहीं किया जा सकता।</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>केवल पढ़ने के लिए</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>वाणी</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>अन्य मॉडल</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>मॉडल खोजें</value></data>

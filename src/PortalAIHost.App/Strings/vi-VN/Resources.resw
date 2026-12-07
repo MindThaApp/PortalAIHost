@@ -962,6 +962,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>Tìm kiếm và embedding</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>Tạo hình ảnh</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>Tạo video</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA</value></data>
+  <data name="Vm_FastLightningAuto" xml:space="preserve"><value>Cài đặt sẵn Nhanh (Lightning) cho {0}</value></data>
+  <data name="Vm_FastLightningLabel" xml:space="preserve"><value>Nhanh (Lightning)</value></data>
+  <data name="Vm_FastLightningTip" xml:space="preserve"><value>Dùng Lightning LoRA tương ứng ({0} bước, CFG {1})</value></data>
+  <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Tìm thấy trong thư mục LoRA cục bộ của bạn (chỉ đọc)</value></data>
+  <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Cho mô hình gốc {0} (chỉ đọc)</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; dành cho {1} và không thể dùng với mô hình gốc {2}.</value></data>
+  <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Chỉ đọc</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Giọng nói</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Mô hình khác</value></data>
   <data name="ModelsSearch.PlaceholderText" xml:space="preserve"><value>Tìm mô hình</value></data>

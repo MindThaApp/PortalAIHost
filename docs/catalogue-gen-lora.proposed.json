@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "catalogue_version": 7,
+  "published": "2026-12-07",
+  "models": [
+    {
+      "id": "sdxl-lightning-4step-lora",
+      "display_name": "SDXL-Lightning 4-Step LoRA",
+      "family": "sdxl",
+      "base_model_family": "sdxl",
+      "maker": "ByteDance",
+      "engine": "stable-diffusion-cpp",
+      "kind": "lora",
+      "category": "lora",
+      "available": true,
+      "licence": {
+        "spdx": "OpenRAIL++-M",
+        "url": "https://huggingface.co/ByteDance/SDXL-Lightning/blob/main/LICENSE.md",
+        "commercial_ok": true
+      },
+      "quality": 70,
+      "params_total_b": 0.4,
+      "params_active_b": 0.4,
+      "quant": "fp16 LoRA",
+      "hf_repo": "ByteDance/SDXL-Lightning",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "sdxl_lightning_4step_lora.safetensors",
+          "role": "lora",
+          "size": 393855608,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/PLACEHOLDER-COMMIT/sdxl_lightning_4step_lora.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 393855608,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler"
+      },
+      "advice": {
+        "summary": "Official 4-step Lightning LoRA for SDXL base models. Cuts image generation to 4 steps with CFG disabled (1.0 in stable-diffusion.cpp).",
+        "good_for": [
+          "fast 4-step SDXL previews",
+          "rapid iteration on SDXL prompts"
+        ],
+        "caveats": [
+          "SDXL base models only"
+        ],
+        "hardware": "Any graphics card that runs SDXL"
+      },
+      "notes": "Proposed entry for owner merge and signing. Source: https://huggingface.co/ByteDance/SDXL-Lightning. Commit and SHA-256 carry placeholder markers until pinned from Hugging Face LFS metadata. Allowed in both Store and Personal builds (OpenRAIL++-M, commercial_ok: true)."
+    },
+    {
+      "id": "wan2.2-lightning-4step-lora",
+      "display_name": "Wan 2.2 Lightning 4-Step LoRA",
+      "family": "wan",
+      "base_model_family": "wan2.2",
+      "maker": "LightX2V",
+      "engine": "stable-diffusion-cpp",
+      "kind": "lora",
+      "category": "lora",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/lightx2v/Wan2.2-Lightning",
+        "commercial_ok": true
+      },
+      "quality": 74,
+      "params_total_b": 0.6,
+      "params_active_b": 0.6,
+      "quant": "fp16 LoRA",
+      "hf_repo": "lightx2v/Wan2.2-Lightning",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "Wan2.2-Lightning_I2V-A14B-4steps-lora_HIGH_fp16.safetensors",
+          "role": "lora",
+          "size": 614000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/lightx2v/Wan2.2-Lightning/resolve/PLACEHOLDER-COMMIT/Wan2.2-Lightning_I2V-A14B-4steps-lora_HIGH_fp16.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 614000000,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler"
+      },
+      "advice": {
+        "summary": "Official 4-step CFG-free Lightning LoRA for Wan 2.2 video models.",
+        "good_for": [
+          "fast 4-step Wan 2.2 video clips",
+          "drafting motion before full renders"
+        ],
+        "caveats": [
+          "Wan 2.2 base models only"
+        ],
+        "hardware": "Any graphics card that runs Wan 2.2"
+      },
+      "notes": "Proposed entry for owner merge and signing. Source: https://huggingface.co/lightx2v/Wan2.2-Lightning. Commit, size and SHA-256 carry placeholder markers until pinned from Hugging Face LFS metadata. Allowed in both Store and Personal builds (Apache-2.0, commercial_ok: true)."
+    },
+    {
+      "id": "wan2.1-lightning-4step-lora",
+      "display_name": "Wan 2.1 LightX2V 4-Step LoRA",
+      "family": "wan",
+      "base_model_family": "wan2.1",
+      "maker": "LightX2V",
+      "engine": "stable-diffusion-cpp",
+      "kind": "lora",
+      "category": "lora",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v",
+        "commercial_ok": true
+      },
+      "quality": 70,
+      "params_total_b": 0.6,
+      "params_active_b": 0.6,
+      "quant": "fp16 LoRA",
+      "hf_repo": "lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+          "role": "lora",
+          "size": 614000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v/resolve/PLACEHOLDER-COMMIT/Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 614000000,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler"
+      },
+      "advice": {
+        "summary": "Official 4-step CFG-distilled LightX2V LoRA for Wan 2.1 video models.",
+        "good_for": [
+          "fast 4-step Wan 2.1 video clips"
+        ],
+        "caveats": [
+          "Wan 2.1 base models only"
+        ],
+        "hardware": "Any graphics card that runs Wan 2.1"
+      },
+      "notes": "Proposed entry for owner merge and signing. Source: https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v. Commit, size and SHA-256 carry placeholder markers until pinned from Hugging Face LFS metadata. Allowed in both Store and Personal builds (Apache-2.0, commercial_ok: true)."
+    },
+    {
+      "id": "qwen-image-lightning-4step-lora",
+      "display_name": "Qwen-Image Lightning 4-Step LoRA",
+      "family": "qwen-image",
+      "base_model_family": "qwen-image",
+      "maker": "LightX2V",
+      "engine": "stable-diffusion-cpp",
+      "kind": "lora",
+      "category": "lora",
+      "available": true,
+      "licence": {
+        "spdx": "Qwen-Research",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-Lightning",
+        "commercial_ok": false
+      },
+      "quality": 72,
+      "params_total_b": 0.4,
+      "params_active_b": 0.4,
+      "quant": "fp16 LoRA",
+      "hf_repo": "lightx2v/Qwen-Image-Lightning",
+      "hf_commit": "PLACEHOLDER-COMMIT",
+      "files": [
+        {
+          "name": "Qwen-Image-Lightning-4steps-V1.0.safetensors",
+          "role": "lora",
+          "size": 410000000,
+          "sha256": "PLACEHOLDER-SHA256",
+          "placeholder": true,
+          "urls": [
+            "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/PLACEHOLDER-COMMIT/Qwen-Image-Lightning-4steps-V1.0.safetensors"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 410000000,
+        "n_layers": 1,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_steps": 4,
+        "default_cfg_scale": 1.0,
+        "sampler": "euler"
+      },
+      "advice": {
+        "summary": "Official 4-step LightX2V Lightning LoRA for Qwen-Image base models (non-commercial research licence; Personal build only).",
+        "good_for": [
+          "fast 4-step Qwen-Image generation in Personal builds"
+        ],
+        "caveats": [
+          "Qwen-Image base models only",
+          "non-commercial research licence — excluded from Store builds"
+        ],
+        "hardware": "Any graphics card that runs Qwen-Image"
+      },
+      "notes": "Proposed entry for owner merge and signing (Personal build ONLY; NEVER in the Store catalogue/filter because commercial_ok is false under the Qwen Research License). Source: https://huggingface.co/lightx2v/Qwen-Image-Lightning. Commit, size and SHA-256 carry placeholder markers until pinned from Hugging Face LFS metadata."
+    }
+  ]
+}

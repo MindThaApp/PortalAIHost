@@ -149,6 +149,7 @@ public sealed partial class ModelsViewModel
         ModelCategories.Search => "",
         ModelCategories.Image => "",
         ModelCategories.Video => "",
+        ModelCategories.Lora => "",
         ModelCategories.Speech => "",
         ModelCategories.Other => "",
         _ => "", // All
@@ -208,7 +209,7 @@ public sealed partial class ModelsViewModel
     {
         if (version != Volatile.Read(ref _regroupVersion)) return;
 
-        SyncChips(inputs);
+        SyncChips(inputs.Concat(downloadedInputs).ToList());
         var byId = catalogueRows.ToDictionary(r => r.Id, StringComparer.Ordinal);
         var groups = new List<ModelGroupViewModel>();
         var autoExpanded = !string.IsNullOrWhiteSpace(search) || !string.IsNullOrEmpty(filter);
