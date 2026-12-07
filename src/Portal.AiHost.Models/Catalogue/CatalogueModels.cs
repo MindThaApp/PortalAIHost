@@ -133,6 +133,10 @@ public sealed partial class CatalogueFile
     /// <summary>Lower-case hex SHA-256. Anything else (for example a placeholder) fails verification.</summary>
     public string Sha256 { get; set; } = "";
 
+    /// <summary>True when this file carries an unpinned placeholder hash and must not be treated as verified.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Placeholder { get; init; }
+
     /// <summary>HTTPS URLs; the first is the pinned Hugging Face resolve URL, the rest optional mirrors.</summary>
     public List<string> Urls { get; set; } = new();
 
@@ -141,7 +145,7 @@ public sealed partial class CatalogueFile
     public bool HasPinnedSource => HfRepo is null || (HfCommit is not null && CatalogueEntry.CommitPattern().IsMatch(HfCommit));
 
     [JsonIgnore]
-    public bool HasVerifiedHash => Sha256Pattern().IsMatch(Sha256);
+    public bool HasVerifiedHash => !Placeholder && Sha256Pattern().IsMatch(Sha256);
 
     [GeneratedRegex("^[0-9a-f]{64}$")]
     internal static partial Regex Sha256Pattern();
