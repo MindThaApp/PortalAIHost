@@ -3,7 +3,7 @@
 - **Status:** Draft — Spec First (awaiting coordinator review before implementation)
 - **Branch:** `fleet/host-spec-train-lora`
 - **Target Repo:** `PortalAIHost`
-- **Build Target:** Personal build first (`!BuildFlavour.IsStoreBuild`); Store build (`-p:StoreBuild=true` / `STORE_BUILD`) excluded until trainer licence and MSIX packaging review is signed off.
+- **Build Target (v1 is Personal-only):** **`v1` is strictly Personal-only** (`!BuildFlavour.IsStoreBuild`). Store builds (`-p:StoreBuild=true` / `STORE_BUILD`) completely exclude LoRA training UI, routes, and trainer downloads until a future wave clears all trainer licence and MSIX packaging gates.
 - **Related Features:** `fleet/host-lora` (`LoraBaseFamilies`, `LoraFolderScanner`, `Models > LoRAs`), `FairScheduler` + `BatchSchedulePolicy` (gaming/GPU ease-off & overnight batch window), `AiHostRuntime` memory budget, `VisionService` (optional local auto-captioning).
 
 ---
@@ -17,6 +17,10 @@ Let Portal AI Host users train a personal LoRA adapter (`.safetensors`) locally 
 - Full model fine-tuning (DreamBooth full weights) or LLM/audio LoRA training.
 - CPU-only or Vulkan training backends (see Section 5.3).
 - Automatic shipping of a Python/PyTorch trainer inside the Microsoft Store MSIX package (see Section 5.4).
+
+### Store vs Personal (`v1`)
+- **Personal builds (`!BuildFlavour.IsStoreBuild`):** **`v1` is Personal-only.** Enables the full LoRA training wizard, trainer download/verification, local auto-captioning, and `Models > LoRAs` export.
+- **Microsoft Store builds (`STORE_BUILD` / `BuildFlavour.IsStoreBuild == true`):** **Excluded in `v1`.** The entry button is hidden, routes are disabled, and the Host IPC/service layer rejects training requests with `store_build_unsupported`.
 
 ---
 
@@ -49,7 +53,7 @@ Three presets hide raw optimizer/scheduler complexity while staying predictable 
 |---|---|---|---|---|---|---|
 | **Style** | Artistic brushwork, lighting, palette, illustration style | Optional (recommended) | `0.80` | 800–1200 | Rank 16 / Alpha 16 | Higher caption diversity helps isolate style from subject. |
 | **Object** | Product, prop, vehicle, pet | Recommended | `0.80` | 800–1000 | Rank 16 / Alpha 16 | Benefits from varied backgrounds/angles in the 10–50 images. |
-| **Character** | Person, avatar, mascot | Required | `0.85` | 1000–1500 | Rank 16 / Alpha 16 | Conservative learning rate to reduce overfitting; reinforced consent wording. |
+| **Character** | Person, avatar, mascot | Required | `0.85` | 1000–1500 | Rank 16 / Alpha 16 | Conservative learning rate to reduce overfitting; enforces `"no minors, no real person without their consent, no explicit likeness"` consent gate. |
 
 > `ASSUMPTION`: Exact per-family default learning rates, resolutions (e.g., 1024 for SDXL/FLUX, 480p/720p keyframes for Wan 2.2), gradient accumulation, and `bf16`/`fp8` quantization profiles will be validated empirically against the chosen Wave C trainer adapter before enabling each base-model family in the UI.
 
@@ -116,11 +120,12 @@ Wave C outputs drop directly into the discovery pipeline introduced by `fleet/ho
 Before any source images are copied into the training workspace or any training process starts, the user **must** complete a dedicated, non-skippable Consent & Privacy confirmation step with two explicit unchecked-by-default checkboxes:
 
 1. **Rights & Consent:** *"These images are my own, or I have explicit permission from every person shown in them."*
+   - **Character preset mandatory addition (`preset == "character"`):** Must also explicitly confirm: **"no minors, no real person without their consent, no explicit likeness"** (enforced in both the UI copy and a dedicated `CharacterConsentConfirmed == true` flag on `ConsentConfirmation`).
 2. **100% Local Processing:** *"I understand training runs completely locally on this PC. My images, personal faces, and training datasets are never uploaded."*
 
-- The **"Start training"** / **"Queue for overnight"** button remains disabled until both boxes are checked.
+- The **"Start training"** / **"Queue for overnight"** button remains disabled until all required boxes are checked (2 boxes for `Style`/`Object`; including the Character-preset attestation for `Character`).
 - There is **no** "Don't ask again" option for the rights & consent checkbox; each new training job requires explicit confirmation.
-- The backend service (`TrainingService`) enforces the gate independently of the UI: starting a job without a signed-in-memory `ConsentConfirmation` record (`RightsConfirmed == true && LocalOnlyAcknowledged == true`) is rejected with error code `consent_required`.
+- The backend service (`TrainingService`) enforces the gate independently of the UI: starting a job without a signed-in-memory `ConsentConfirmation` record (`RightsConfirmed == true && LocalOnlyAcknowledged == true`, plus `CharacterRulesConfirmed == true` when `Preset == Character`) is rejected with error code `consent_required`.
 
 ### 4.2 100% Local & Offline Execution Guardrails
 - Trainer subprocess launches with offline & zero-telemetry environment variables forced by Host:
@@ -149,15 +154,16 @@ Before any source images are copied into the training workspace or any training 
 
 ---
 
-## 5. Personal Build First & Store Build Licence / Packaging Gate
+## 5. Personal-Only `v1` & Store Build Licence / Packaging Gate
 
-### 5.1 Build Gating (`BuildFlavour.IsStoreBuild`)
+### 5.1 Build Gating (`BuildFlavour.IsStoreBuild`) — `v1` is Personal-Only
+- **`v1` is Personal-only:** Wave C ships exclusively in Personal builds (`!BuildFlavour.IsStoreBuild`).
 - In `PortalAIHost.App.csproj`, Store builds define `STORE_BUILD` via `-p:StoreBuild=true`, exposed through `BuildFlavour.IsStoreBuild` (`src/PortalAIHost.App/Services/BuildFlavour.cs`).
 - When `BuildFlavour.IsStoreBuild == true`:
   - The **"Train your own style"** button in `Models > LoRAs` is hidden.
   - The training page/wizard route is disabled.
   - The Host service / IPC handler rejects training requests with `store_build_unsupported`.
-- Personal builds (`!BuildFlavour.IsStoreBuild`) enable the feature in Wave C.
+  - No trainer runtime or Python environment is downloaded or invoked.
 
 ### 5.2 Candidate Local LoRA Trainers — Verified Licence & Footprint Matrix
 
@@ -186,6 +192,17 @@ Before removing the `STORE_BUILD` guard in a future wave, all four gates must pa
 2. **Microsoft Store Policy Review:** Confirm compliance with Microsoft Store Policy 10.2 (no unreviewed runtime code downloads in MSIX, or approved optional add-on / signed companion package).
 3. **Base-Model Licence Guard:** Store builds allow training only against base models with `commercial_ok == true` (excluding non-commercial bases such as `Qwen-Image` / `FLUX.1-dev` in Store mode, mirroring `LightningPresets.ForBuild(isStoreBuild)`).
 4. **Footprint & Signing:** Verified signed runtime layout and reproducible offline wheel hash pinning.
+
+### 5.5 Trainer Download & Cryptographic Hash Pinning (SHA-256)
+Because `v1` downloads the optional trainer bundle on demand in Personal builds (never bundled in Store MSIX), every downloaded artifact MUST pass **cryptographic hash pinning** before extraction or execution:
+1. **Pinned manifest:** Host embeds a versioned trainer lock manifest specifying the exact release/commit archive URL, expected byte size, and **SHA-256 digest** for:
+   - The embedded Python runtime archive,
+   - The pinned trainer repository archive (`ostris/ai-toolkit` at an immutable commit/tag), and
+   - The pinned wheel lockfile / dependency wheels (`pip --require-hashes` against pinned wheel SHA-256 digests).
+2. **Verify before execute (fail closed):**
+   - Download into a staging `.part` path inside Host's own training runtime directory (`<DataRoot>\training\runtime\.staging\`).
+   - Compute `SHA256.HashDataAsync` over the downloaded archive and compare in constant time against the pinned manifest digest **before** extracting or launching any subprocess.
+   - Re-verify the installed trainer entrypoint hash/integrity prior to launching a training run; any hash mismatch, size mismatch, or missing pin **aborts immediately**, deletes the staged file, surfaces `trainer_hash_mismatch`, and **never** executes unverified code.
 
 ---
 
@@ -260,7 +277,7 @@ All automated tests run in `Portal.AiHost.Core.Tests` and `PortalAIHost.App.Test
 
 | # | Area | Test Case | Expected Result |
 |---|---|---|---|
-| 1 | **Consent Gate** | Attempt to start or queue a job with `RightsConfirmed=false` or `LocalOnlyAcknowledged=false` | Rejected with `consent_required`; workspace folder is NOT created; no files copied; no audit entry written. |
+| 1 | **Consent Gate** | Attempt to start or queue a job with `RightsConfirmed=false` or `LocalOnlyAcknowledged=false`, or a `Character` preset job with `CharacterRulesConfirmed=false` (`"no minors, no real person without their consent, no explicit likeness"`) | Rejected with `consent_required`; workspace folder is NOT created; no files copied; no audit entry written. |
 | 2 | **Consent Audit** | Start job with both consent flags accepted | Local `consent-audit.jsonl` appends 1 valid JSON line with `jobId`, `timestampUtc`, `consentVersion`, `preset`, `imageCount`, `accepted: true`; asserts zero occurrences of source folder path or image filenames. |
 | 3 | **Read-Only Source** | Snapshot file list, SHA-256 hashes, and `LastWriteTimeUtc` of a 12-image source folder; run prepare → auto-caption → train → delete workspace | Source folder snapshot is byte-for-byte identical before and after; zero `.txt` or temp files created in source folder. |
 | 4 | **Dataset Bounds & Safety** | Pass folder with 9 images, 51 images, and a symlink/reparse point to an outside file | `<10` and `>50` rejected with validation error; reparse point is ignored and never copied. |
@@ -270,4 +287,5 @@ All automated tests run in `Portal.AiHost.Core.Tests` and `PortalAIHost.App.Test
 | 8 | **Store Build Exclusion** | Instantiate `ModelsViewModel` and `LoraTrainingService` with `isStoreBuild: true` | UI entry visibility is `false`; service `StartAsync` returns `store_build_unsupported`. |
 | 9 | **Gaming / GPU Ease-Off & Overnight** | Simulate `BatchSchedulePolicy` with `OnBattery=true`, `GpuLoadPercent=85`, and `OvernightOnly=true` outside `22:00–07:00` | Job defers/pauses cleanly at checkpoint boundary and resumes when signals clear. |
 | 10 | **Offline Env & Crash Scrub** | Inspect process start env vars of `AiToolkitTrainerBackend` and run crash scrubber on sample training error | `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `WANDB_MODE=disabled`, `DO_NOT_TRACK=1` all set; dataset path/captions stripped from crash output. |
-| 11 | **Localization (20 Locales)** | Validate all 20 `Resources.resw` files | Valid XML, no UTF-8 BOM, every `TrainLora_*` key present and non-empty across all 20 locales. |
+| 11 | **Trainer SHA-256 Hash Pinning** | Supply a tampered trainer archive or mismatched SHA-256 digest to the trainer installer/launcher | Download/launch aborts fail-closed with `trainer_hash_mismatch`, staged bytes are deleted, and trainer process is never started. |
+| 12 | **Localization (20 Locales)** | Validate all 20 `Resources.resw` files | Valid XML, no UTF-8 BOM, every `TrainLora_*` key present and non-empty across all 20 locales. |
