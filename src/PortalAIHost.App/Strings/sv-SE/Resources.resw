@@ -889,6 +889,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning; {1} GB rekommenderas.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB grafikminne rekommenderas.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Kräver 12 GB+ VRAM</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Kräver {0} ledigt diskutrymme ({1} tillgängligt).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} modeller</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Visa alla {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Visa färre</value></data>

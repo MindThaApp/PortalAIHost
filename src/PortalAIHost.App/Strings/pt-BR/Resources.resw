@@ -889,6 +889,8 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_VramBoth" xml:space="preserve"><value>Precisa de {0} GB de memória de vídeo com descarregamento no processador; {1} GB recomendados.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Precisa de {0} GB de memória de vídeo com descarregamento no processador.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB de memória de vídeo recomendados.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Requer 12 GB+ de VRAM</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Requer {0} de espaço livre em disco ({1} disponíveis).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} modelos</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Mostrar todos os {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Mostrar menos</value></data>

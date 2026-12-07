@@ -94,6 +94,43 @@ public sealed class SdCppArgsTests
     }
 
     [Fact]
+    public void Wan22A14BTwoExpertPassesHighNoiseAndLowNoiseForT2vAndI2v()
+    {
+        GenerationComponent[] files =
+        [
+            new(GenerationFileRoles.HighNoise, @"C:\m\wan2.2_a14b_high_noise_Q4_K_M.gguf", 1),
+            new(GenerationFileRoles.Diffusion, @"C:\m\wan2.2_a14b_low_noise_Q4_K_M.gguf", 1),
+            new(GenerationFileRoles.Vae, @"C:\m\wan_2.1_vae.safetensors", 1),
+            new(GenerationFileRoles.T5xxl, @"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", 1),
+        ];
+
+        var t2v = Launch(GenerationFamilies.Wan, "video", new GenerationPlacement { OffloadToCpu = true, ClipOnCpu = true, VaeOnCpu = true }, files) with
+        {
+            Width = 832,
+            Height = 480,
+            Frames = 33,
+            Fps = 16,
+            FlowShift = 5.0,
+        };
+        var t2vArgs = SdCppArgs.Build(t2v);
+        Assert.Equal(["-M", "vid_gen"], t2vArgs.Take(2));
+        Assert.Equal(@"C:\m\wan2.2_a14b_low_noise_Q4_K_M.gguf", ValueOf(t2vArgs, "--diffusion-model"));
+        Assert.Equal(@"C:\m\wan2.2_a14b_high_noise_Q4_K_M.gguf", ValueOf(t2vArgs, "--high-noise-diffusion-model"));
+        Assert.Equal(@"C:\m\wan_2.1_vae.safetensors", ValueOf(t2vArgs, "--vae"));
+        Assert.Equal(@"C:\m\umt5-xxl-encoder-Q4_K_M.gguf", ValueOf(t2vArgs, "--t5xxl"));
+        Assert.Equal("33", ValueOf(t2vArgs, "--video-frames"));
+        Assert.Equal("16", ValueOf(t2vArgs, "--fps"));
+        Assert.Equal("5", ValueOf(t2vArgs, "--flow-shift"));
+        Assert.DoesNotContain("-i", t2vArgs);
+
+        var i2v = t2v with { InitImagePath = @"C:\work\gen_00000000000000000000000000000000\start.png" };
+        var i2vArgs = SdCppArgs.Build(i2v);
+        Assert.Equal(@"C:\m\wan2.2_a14b_low_noise_Q4_K_M.gguf", ValueOf(i2vArgs, "--diffusion-model"));
+        Assert.Equal(@"C:\m\wan2.2_a14b_high_noise_Q4_K_M.gguf", ValueOf(i2vArgs, "--high-noise-diffusion-model"));
+        Assert.Equal(@"C:\work\gen_00000000000000000000000000000000\start.png", ValueOf(i2vArgs, "-i"));
+    }
+
+    [Fact]
     public void SdxlTakesASeparateVae()
     {
         var args = SdCppArgs.Build(Launch(GenerationFamilies.Sdxl, files:

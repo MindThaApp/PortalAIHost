@@ -12,18 +12,23 @@ public sealed partial class ModelRowViewModel : ObservableObject
 {
     private readonly ModelsViewModel _owner;
     private readonly IStrings _s;
+    private readonly long _freeDiskBytes;
 
-    public ModelRowViewModel(ModelsViewModel owner, IStrings strings, CatalogueModelSummary m, bool existingCopy)
+    public ModelRowViewModel(ModelsViewModel owner, IStrings strings, CatalogueModelSummary m, bool existingCopy, long freeDiskBytes = -1)
     {
         _owner = owner;
         _s = strings;
+        _freeDiskBytes = freeDiskBytes;
         Id = m.Id;
         Kind = m.Kind;
         Category = ModelCategories.Resolve(m.Category, m.Kind);
         ComingSoon = m.ComingSoon;
         VramText = VramLine(strings, m);
+        NeedsHighVram = m.MinVramGb is >= 12;
+        VramHintText = NeedsHighVram ? strings.Get("Vm_VramNeeds12Plus") : "";
         Name = m.DisplayName;
         SizeBytes = m.SizeBytes;
+        RequiredDiskBytes = m.SizeBytes > 0 ? m.SizeBytes + (long)(m.SizeBytes * 0.02) + (2L << 30) : 0;
         SizeText = Fmt.Bytes(m.SizeBytes);
         var stars = Fmt.StarScale(m.Quality);
         QualityScore = m.Quality;
@@ -76,6 +81,21 @@ public sealed partial class ModelRowViewModel : ObservableObject
     /// <summary>"Needs 8 GB graphics memory with CPU offload; 12 GB recommended". Empty when the list gives none.</summary>
     public string VramText { get; }
     public bool HasVram => VramText.Length > 0;
+
+    /// <summary>True when the model requires 12 GB or more of graphics memory.</summary>
+    public bool NeedsHighVram { get; }
+
+    /// <summary>Localized "Needs 12 GB+ VRAM" hint for heavy video models. Empty otherwise.</summary>
+    public string VramHintText { get; }
+
+    /// <summary>Download size plus the downloader's headroom (2% + 2 GiB).</summary>
+    public long RequiredDiskBytes { get; }
+
+    /// <summary>True when the storage drive does not have enough free space for this download.</summary>
+    public bool NotEnoughDiskSpace => !InOldFolder && !Installed && !ComingSoon && RequiredDiskBytes > 0 && _freeDiskBytes > 0 && _freeDiskBytes < RequiredDiskBytes;
+
+    /// <summary>Localized disk space warning shown when <see cref="NotEnoughDiskSpace"/> is true.</summary>
+    public string DiskSpaceHint => NotEnoughDiskSpace ? _s.Format("Vm_NotEnoughDiskSpace", Fmt.Bytes(RequiredDiskBytes), Fmt.Bytes(_freeDiskBytes)) : "";
 
     private static string VramLine(IStrings s, CatalogueModelSummary m) =>
         m.MinVramGb is { } min && m.RecommendedVramGb is { } rec ? s.Format("Vm_VramBoth", min, rec)
@@ -251,7 +271,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanPause = State == "downloading";
         CanResume = State is "paused" or "failed";
         CanCancel = State is "downloading" or "paused" or "queued";
-        CanDownload = !InOldFolder && !Installed && !ComingSoon && State == "none";
+        CanDownload = !InOldFolder && !Installed && !ComingSoon && !NotEnoughDiskSpace && State == "none";
         CanActivate = !InOldFolder && Installed && !Active && !Removing && !Damaged;
         // The model in use can be removed too: the host unloads it first.
         CanRemove = InOldFolder || (Installed && !ExistingCopy && !busy && !Removing && !Checking);
@@ -403,7 +423,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Clear();
         foreach (var m in view.Models)
         {
-            var row = new ModelRowViewModel(this, _s, m, view.ExistingCopyIds.Contains(m.Id));
+            var row = new ModelRowViewModel(this, _s, m, view.ExistingCopyIds.Contains(m.Id), view.FreeBytes);
             Models.Add(row);
             if (row.Installed && !row.InOldFolder) Downloaded.Add(row); else Catalogue.Add(row);
         }
@@ -485,7 +505,16 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         if (!StoreBusy) _ = LoadAsync();
     });
 
-    public Task StartAsync(ModelRowViewModel row) => Run(() => _shell.Host.StartDownloadAsync(row.Id));
+    public Task StartAsync(ModelRowViewModel row)
+    {
+        if (row.NotEnoughDiskSpace)
+        {
+            ErrorLine = row.DiskSpaceHint;
+            return Task.CompletedTask;
+        }
+
+        return Run(() => _shell.Host.StartDownloadAsync(row.Id));
+    }
     public Task PauseAsync(ModelRowViewModel row) => Run(() => _shell.Host.PauseDownloadAsync(row.Id));
     public Task ResumeAsync(ModelRowViewModel row) => Run(() => _shell.Host.ResumeDownloadAsync(row.Id));
 

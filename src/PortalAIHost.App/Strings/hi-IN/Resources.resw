@@ -892,6 +892,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU ऑफ़लोड के साथ {0} GB ग्राफ़िक्स मेमोरी चाहिए; {1} GB सुझाई जाती है।</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU ऑफ़लोड के साथ {0} GB ग्राफ़िक्स मेमोरी चाहिए।</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB ग्राफ़िक्स मेमोरी सुझाई जाती है।</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>12 GB+ VRAM आवश्यक है</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>{0} खाली डिस्क स्थान आवश्यक है ({1} उपलब्ध)।</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} मॉडल</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>सभी {0} दिखाएँ</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>कम दिखाएँ</value></data>

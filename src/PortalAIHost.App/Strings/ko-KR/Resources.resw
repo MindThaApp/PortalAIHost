@@ -892,6 +892,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU 오프로드 시 그래픽 메모리 {0}GB가 필요하며, {1}GB를 권장해요.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU 오프로드 시 그래픽 메모리 {0}GB가 필요해요.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>그래픽 메모리 {0}GB를 권장해요.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>12 GB 이상 VRAM 필요</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>{0}의 여유 디스크 공간이 필요합니다({1} 사용 가능).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>모델 {0}개</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>{0}개 모두 표시</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>간단히 표시</value></data>

@@ -276,6 +276,217 @@
       "notes": "Quantised Wan 2.2 TI2V 5B (QuantStack GGUF, Q8_0), Wan 2.2 VAE and the shared UMT5-XXL Q4_K_M text encoder. Commit, sizes and SHA-256 pinned from the Hugging Face LFS metadata. VRAM figures are planner estimates, not yet measured. Layer and KV numbers are placeholders."
     },
     {
+      "id": "wan2.2-a14b-q4",
+      "display_name": "Wan 2.2 A14B Text/Picture-to-Video (Q4)",
+      "family": "wan",
+      "maker": "Alibaba Wan-AI",
+      "engine": "stable-diffusion-cpp",
+      "kind": "video",
+      "category": "video",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
+        "commercial_ok": true
+      },
+      "quality": 76,
+      "params_total_b": 27.0,
+      "params_active_b": 14.0,
+      "quant": "Q4_K_M two-expert diffusion + Q4_K_M text encoder",
+      "hf_repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+      "hf_commit": "0000000000000000000000000000000000000001",
+      "files": [
+        {
+          "name": "wan2.2_a14b_high_noise_Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 8950000000,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+          "urls": [
+            "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/0000000000000000000000000000000000000001/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "wan2.2_a14b_low_noise_Q4_K_M.gguf",
+          "role": "diffusion_model",
+          "size": 8950000000,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+          "urls": [
+            "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/0000000000000000000000000000000000000001/LowNoise/Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"
+          ]
+        },
+        {
+          "name": "wan_2.1_vae.safetensors",
+          "role": "vae",
+          "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "hf_commit": "d6258323e18f14c60d37899da97ca555f3118259",
+          "size": 253815318,
+          "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/d6258323e18f14c60d37899da97ca555f3118259/split_files/vae/wan_2.1_vae.safetensors"
+          ]
+        },
+        {
+          "name": "umt5-xxl-encoder-Q4_K_M.gguf",
+          "role": "text_encoder",
+          "hf_repo": "city96/umt5-xxl-encoder-gguf",
+          "hf_commit": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+          "size": 3655145312,
+          "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40",
+          "urls": [
+            "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7/umt5-xxl-encoder-Q4_K_M.gguf"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 21808960630,
+        "n_layers": 40,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 12,
+      "recommended_vram_gb": 24,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 832,
+        "default_height": 480,
+        "default_steps": 20,
+        "default_cfg_scale": 3.5,
+        "sampler": "euler",
+        "flow_shift": 5.0,
+        "default_frames": 33,
+        "max_frames": 81,
+        "fps": 16,
+        "image_to_video": true,
+        "max_side": 1280
+      },
+      "advice": {
+        "summary": "Two-expert Wan 2.2 A14B video model (high-noise and low-noise pair) for text-to-video and image-to-video. Needs 12 GB+ of graphics memory with CPU offload.",
+        "good_for": [
+          "higher-detail video clips from a text prompt",
+          "animating a still picture with stronger motion",
+          "12 GB+ graphics cards with CPU offload"
+        ],
+        "caveats": [
+          "large two-expert download (~22 GB)",
+          "needs 12 GB+ graphics memory and at least 32 GB of system memory with offload"
+        ],
+        "hardware": "Graphics card with 12 GB+ VRAM (24 GB recommended), 32 GB of system memory"
+      },
+      "notes": "Wan 2.2 A14B two-expert (high-noise + low-noise) Q4_K_M GGUF pair with Wan 2.1 VAE and UMT5-XXL Q4_K_M text encoder. Covers T2V and I2V via sd-cli --high-noise-diffusion-model and --diffusion-model. Pin exact Hugging Face LFS commit and SHA-256 hashes when signing catalogue-gen.json."
+    },
+    {
+      "id": "wan2.2-a14b-q8",
+      "display_name": "Wan 2.2 A14B Text/Picture-to-Video (Q8)",
+      "family": "wan",
+      "maker": "Alibaba Wan-AI",
+      "engine": "stable-diffusion-cpp",
+      "kind": "video",
+      "category": "video",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
+        "commercial_ok": true
+      },
+      "quality": 80,
+      "params_total_b": 27.0,
+      "params_active_b": 14.0,
+      "quant": "Q8_0 two-expert diffusion + Q4_K_M text encoder",
+      "hf_repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+      "hf_commit": "0000000000000000000000000000000000000001",
+      "files": [
+        {
+          "name": "wan2.2_a14b_high_noise_Q8_0.gguf",
+          "role": "diffusion_model",
+          "size": 15200000000,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+          "urls": [
+            "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/0000000000000000000000000000000000000001/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q8_0.gguf"
+          ]
+        },
+        {
+          "name": "wan2.2_a14b_low_noise_Q8_0.gguf",
+          "role": "diffusion_model",
+          "size": 15200000000,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+          "urls": [
+            "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/0000000000000000000000000000000000000001/LowNoise/Wan2.2-I2V-A14B-LowNoise-Q8_0.gguf"
+          ]
+        },
+        {
+          "name": "wan_2.1_vae.safetensors",
+          "role": "vae",
+          "hf_repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "hf_commit": "d6258323e18f14c60d37899da97ca555f3118259",
+          "size": 253815318,
+          "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
+          "urls": [
+            "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/d6258323e18f14c60d37899da97ca555f3118259/split_files/vae/wan_2.1_vae.safetensors"
+          ]
+        },
+        {
+          "name": "umt5-xxl-encoder-Q4_K_M.gguf",
+          "role": "text_encoder",
+          "hf_repo": "city96/umt5-xxl-encoder-gguf",
+          "hf_commit": "b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7",
+          "size": 3655145312,
+          "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40",
+          "urls": [
+            "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7/umt5-xxl-encoder-Q4_K_M.gguf"
+          ]
+        }
+      ],
+      "memory": {
+        "weights_bytes": 34308960630,
+        "n_layers": 40,
+        "kv_bytes_per_1k_ctx": 1048576,
+        "compute_overhead_bytes": 0
+      },
+      "context_max": 1,
+      "context_default": 1,
+      "features": {
+        "tools": false,
+        "json_schema": false,
+        "reasoning": false
+      },
+      "min_vram_gb": 16,
+      "recommended_vram_gb": 32,
+      "min_host_version": "1.0.0",
+      "generation": {
+        "default_width": 832,
+        "default_height": 480,
+        "default_steps": 20,
+        "default_cfg_scale": 3.5,
+        "sampler": "euler",
+        "flow_shift": 5.0,
+        "default_frames": 33,
+        "max_frames": 81,
+        "fps": 16,
+        "image_to_video": true,
+        "max_side": 1280
+      },
+      "advice": {
+        "summary": "Higher-precision Q8_0 two-expert Wan 2.2 A14B video model (high-noise and low-noise pair) for text-to-video and image-to-video. Needs 16 GB+ of graphics memory.",
+        "good_for": [
+          "highest-detail Wan 2.2 A14B clips from text or a still picture",
+          "high-VRAM or large unified-memory systems"
+        ],
+        "caveats": [
+          "very large two-expert download (~34 GB)",
+          "needs 16 GB+ graphics memory (32 GB recommended)"
+        ],
+        "hardware": "Graphics card with 16 GB+ VRAM (32 GB recommended), 48 GB of system memory"
+      },
+      "notes": "Wan 2.2 A14B two-expert (high-noise + low-noise) Q8_0 GGUF pair with Wan 2.1 VAE and UMT5-XXL Q4_K_M text encoder. Covers T2V and I2V via sd-cli --high-noise-diffusion-model and --diffusion-model. Pin exact Hugging Face LFS commit and SHA-256 hashes when signing catalogue-gen.json."
+    },
+    {
       "id": "wan2.1-flf2v-14b-q4",
       "display_name": "Wan 2.1 First/Last-Frame-to-Video 14B (720p)",
       "family": "wan",

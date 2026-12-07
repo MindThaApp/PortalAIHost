@@ -874,6 +874,8 @@
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。推奨は {1} GB です。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} GB のグラフィックス メモリを推奨します。</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>12 GB 以上の VRAM が必要</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>{0} の空きディスク容量が必要です（空き {1}）。</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} 個のモデル</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>{0} 個すべてを表示</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>表示を減らす</value></data>

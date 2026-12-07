@@ -889,6 +889,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_VramBoth" xml:space="preserve"><value>ต้องใช้หน่วยความจำกราฟิก {0} GB เมื่อออฟโหลดไปยัง CPU แนะนำ {1} GB</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>ต้องใช้หน่วยความจำกราฟิก {0} GB เมื่อออฟโหลดไปยัง CPU</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>แนะนำหน่วยความจำกราฟิก {0} GB</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>ต้องใช้ VRAM 12 GB ขึ้นไป</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>ต้องใช้พื้นที่ดิสก์ว่าง {0} (มีว่าง {1})</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} โมเดล</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>แสดงทั้งหมด {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>แสดงน้อยลง</value></data>

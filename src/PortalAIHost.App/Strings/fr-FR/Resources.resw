@@ -892,6 +892,8 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Nécessite {0} Go de mémoire graphique avec délestage sur le processeur ; {1} Go recommandés.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Nécessite {0} Go de mémoire graphique avec délestage sur le processeur.</value></data>
   <data name="Vm_VramRec" xml:space="preserve"><value>{0} Go de mémoire graphique recommandés.</value></data>
+  <data name="Vm_VramNeeds12Plus" xml:space="preserve"><value>Nécessite 12 Go+ de VRAM</value></data>
+  <data name="Vm_NotEnoughDiskSpace" xml:space="preserve"><value>Nécessite {0} d&apos;espace disque libre ({1} disponibles).</value></data>
   <data name="Vm_GroupCount" xml:space="preserve"><value>{0} modèles</value></data>
   <data name="Vm_ShowAll" xml:space="preserve"><value>Afficher les {0}</value></data>
   <data name="Vm_ShowFewer" xml:space="preserve"><value>Afficher moins</value></data>
