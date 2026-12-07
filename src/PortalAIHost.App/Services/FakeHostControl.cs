@@ -1378,6 +1378,18 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         }
     }
 
+    private bool _backendsFallbackToLocal;
+
+    public Task<BackendListing> SetBackendFallbackAsync(bool enabled, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            _backendsFallbackToLocal = enabled;
+            return Task.FromResult(BackendList());
+        }
+    }
+
     public Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default)
     {
         Require();
@@ -1452,7 +1464,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     private BackendSummary FindBackend(string? id) =>
         _backends.FirstOrDefault(b => b.Id == id) ?? throw new HostRequestException(ErrorCodes.NotFound, "Unknown app.");
 
-    private BackendListing BackendList() => new() { Enabled = _backendsEnabled, Backends = _backends.ToList(), Profiles = BackendProfiles() };
+    private BackendListing BackendList() => new() { Enabled = _backendsEnabled, FallbackToLocal = _backendsFallbackToLocal, Backends = _backends.ToList(), Profiles = BackendProfiles() };
 
     private static List<BackendProfileSummary> BackendProfiles() =>
     [

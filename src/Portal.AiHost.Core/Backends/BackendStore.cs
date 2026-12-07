@@ -54,9 +54,13 @@ public sealed class BackendStoreData
 {
     /// <summary>The "Use apps I already have" switch, off by default.</summary>
     public bool Enabled { get; set; }
+
+    /// <summary>When true, jobs targeting an offline remote backend fall back to this PC's local engine instead of failing fast.</summary>
+    public bool FallbackToLocal { get; set; }
+
     public List<StoredBackend> Backends { get; set; } = new();
 
-    public BackendStoreData Copy() => new() { Enabled = Enabled, Backends = Backends.Select(b => b.Copy()).ToList() };
+    public BackendStoreData Copy() => new() { Enabled = Enabled, FallbackToLocal = FallbackToLocal, Backends = Backends.Select(b => b.Copy()).ToList() };
 }
 
 [JsonSourceGenerationOptions(
@@ -197,7 +201,7 @@ public sealed class BackendStore
     /// <summary>Drops entries that do not pass today's rules (a hand-edited file cannot add a remote address).</summary>
     private static BackendStoreData Sanitize(BackendStoreData data)
     {
-        var clean = new BackendStoreData { Enabled = data.Enabled };
+        var clean = new BackendStoreData { Enabled = data.Enabled, FallbackToLocal = data.FallbackToLocal };
         foreach (var b in data.Backends ?? [])
         {
             if (b is null || !BackendIds.IsValid(b.Id) || clean.Backends.Any(x => x.Id == b.Id) ||

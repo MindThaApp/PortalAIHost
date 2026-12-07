@@ -49,6 +49,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
     public ObservableCollection<DetectedAppRow> Detected { get; } = [];
 
     [ObservableProperty] private bool _enabled;
+    [ObservableProperty] private bool _fallbackToLocal;
     [ObservableProperty] private bool _available = true;
     [ObservableProperty] private bool _isLoading = true;
     [ObservableProperty] private bool _probing;
@@ -79,6 +80,12 @@ public sealed partial class WorksWithViewModel : ObservableObject
         OnPropertyChanged(nameof(IsOff));
         if (_loading) return;
         _ = SetEnabledAsync(value);
+    }
+
+    partial void OnFallbackToLocalChanged(bool value)
+    {
+        if (_loading) return;
+        _ = SetFallbackToLocalAsync(value);
     }
 
     partial void OnIsLoadingChanged(bool value)
@@ -237,6 +244,11 @@ public sealed partial class WorksWithViewModel : ObservableObject
         if (!await CallAsync(() => _shell.Host.SetBackendEnabledAsync(null, on)).ConfigureAwait(false)) await LoadAsync().ConfigureAwait(false);
     }
 
+    private async Task SetFallbackToLocalAsync(bool on)
+    {
+        if (!await CallAsync(() => _shell.Host.SetBackendFallbackAsync(on)).ConfigureAwait(false)) await LoadAsync().ConfigureAwait(false);
+    }
+
     internal async Task SetBackendEnabledAsync(BackendRowViewModel row, bool on)
     {
         if (!await CallAsync(() => _shell.Host.SetBackendEnabledAsync(row.Id, on)).ConfigureAwait(false)) await LoadAsync().ConfigureAwait(false);
@@ -339,6 +351,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
         _loading = true;
         Available = true;
         Enabled = listing.Enabled;
+        FallbackToLocal = listing.FallbackToLocal;
         _loading = false;
         _profiles = listing.Profiles;
         var kept = Backends.ToDictionary(b => b.Id);

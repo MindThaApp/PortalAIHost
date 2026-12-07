@@ -258,6 +258,7 @@ public interface IHostControl
 
     /// <summary>One app on or off, or the main switch when <paramref name="id"/> is null.</summary>
     Task<BackendListing> SetBackendEnabledAsync(string? id, bool enabled, CancellationToken ct = default);
+    Task<BackendListing> SetBackendFallbackAsync(bool enabled, CancellationToken ct = default);
 
     /// <summary>Asks one app (or every enabled one when null) for its models now.</summary>
     Task<BackendListing> RefreshBackendsAsync(string? id, CancellationToken ct = default);

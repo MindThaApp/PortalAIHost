@@ -474,6 +474,37 @@ public class WorksWithViewModelTests
         Assert.False(row.UseExternalModels);
         Assert.NotEqual("", vm.ErrorLine);
     }
+
+    [Fact]
+    public async Task Remote_offline_backend_greys_out_models_with_offline_chip_and_toggles_fallback()
+    {
+        var (rig, _, vm) = await StartAsync(h => h.SeedBackend(new BackendSummary
+        {
+            Id = "aimax",
+            Name = "AI Max Linux",
+            ProfileId = "ollama",
+            Address = "http://192.168.1.50:11434",
+            Enabled = true,
+            IsRemote = true,
+            Status = BackendStatuses.NotRunning,
+            Models = [new BackendModelSummary { Id = "aimax/llama3", RawId = "llama3", DisplayId = "llama3" }],
+        }));
+
+        var row = Assert.Single(vm.Backends);
+        Assert.True(row.IsRemote);
+        Assert.True(row.IsOffline);
+        Assert.Equal(rig.Strings.Get("Vm_WwStatusOffline"), row.StatusText);
+
+        var model = Assert.Single(row.Models);
+        Assert.True(model.IsOffline);
+        Assert.Equal(0.5, model.ModelOpacity);
+        Assert.Equal(rig.Strings.Get("Vm_WwStatusOffline"), model.OfflineChipText);
+
+        Assert.False(vm.FallbackToLocal);
+        vm.FallbackToLocal = true;
+        await Task.Delay(20);
+        Assert.True((await rig.Host.GetBackendsAsync()).FallbackToLocal);
+    }
 }
 
 public class WorksWithResourceTests

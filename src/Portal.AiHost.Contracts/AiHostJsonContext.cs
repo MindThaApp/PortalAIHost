@@ -101,6 +101,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(BackendAddCommand))]
 [JsonSerializable(typeof(BackendIdCommand))]
 [JsonSerializable(typeof(BackendEnableCommand))]
+[JsonSerializable(typeof(BackendFallbackCommand))]
 [JsonSerializable(typeof(BackendKeyCommand))]
 [JsonSerializable(typeof(BackendModelFlagsCommand))]
 [JsonSerializable(typeof(AppControlCommand))]

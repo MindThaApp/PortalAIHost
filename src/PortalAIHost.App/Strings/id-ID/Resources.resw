@@ -1615,4 +1615,12 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Luring</value></data>
+  <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Kembali ke PC ini</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kembali ke PC ini</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
+  <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
 </root>
