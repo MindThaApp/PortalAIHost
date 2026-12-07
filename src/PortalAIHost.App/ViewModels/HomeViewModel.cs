@@ -15,16 +15,19 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private readonly ShellViewModel _shell;
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
+    private readonly Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? _eventsFeedSource;
     private CatalogueModelSummary? _rec;
     private string _downloadState = "none";
     private int _loadVersion;
     private bool _loaded;
 
-    public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
+    public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings,
+        Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
+        _eventsFeedSource = eventsFeedSource;
         Live = new LiveViewModel(shell.Host, ui, strings);
         Health = new HealthViewModel(shell.Host, ui, strings);
         _shell.SnapshotChanged += OnSnapshot;
@@ -104,6 +107,14 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         RecentJobs.Clear();
         foreach (var title in titles) RecentJobs.Add(title);
         HasRecentJobs = RecentJobs.Count > 0;
+    }
+
+    /// <summary>Pulls the latest titles-only events and GPU pause state from the host events feed source.</summary>
+    public void RefreshEventsFeed()
+    {
+        if (_eventsFeedSource is null) return;
+        var (paused, titles) = _eventsFeedSource();
+        ApplyEventsFeed(paused, titles);
     }
 
     private IReadOnlyList<CatalogueModelSummary> _catalogModels = [];
@@ -276,6 +287,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Update()
     {
+        RefreshEventsFeed();
         var snap = _shell.Snapshot;
         NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
