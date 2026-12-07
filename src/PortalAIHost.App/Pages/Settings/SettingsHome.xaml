@@ -15,7 +15,7 @@
             <InfoBar.ActionButton>
                 <Button x:Uid="SettingsHomeRetry" Command="{x:Bind Home.RetryCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                        <FontIcon Glyph="&#xE72C;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Uid="SettingsHomeRetryText" />
                     </StackPanel>
                 </Button>
@@ -26,25 +26,25 @@
         <ctl:ChipWrap Spacing="8">
             <Button x:Uid="SettingsChipFaster" Tag="speed/preset" Click="OnChip" CornerRadius="16" Padding="12,4">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE945;" FontSize="14" />
+                    <FontIcon Glyph="&#xE945;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsChipFasterText" />
                 </StackPanel>
             </Button>
             <Button x:Uid="SettingsChipPhone" Tag="devices/pair" Click="OnChip" CornerRadius="16" Padding="12,4">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE772;" FontSize="14" />
+                    <FontIcon Glyph="&#xE772;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsChipPhoneText" />
                 </StackPanel>
             </Button>
             <Button x:Uid="SettingsChipApps" Tag="works-with/enable" Click="OnChip" CornerRadius="16" Padding="12,4">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE71B;" FontSize="14" />
+                    <FontIcon Glyph="&#xE71B;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsChipAppsText" />
                 </StackPanel>
             </Button>
             <Button x:Uid="SettingsChipSpace" Tag="models/folder" Click="OnChip" CornerRadius="16" Padding="12,4">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                    <FontIcon Glyph="&#xE8B7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsChipSpaceText" />
                 </StackPanel>
             </Button>
@@ -71,7 +71,7 @@
                         <ToggleSwitch x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
                         <Button x:Uid="SettingsPairDevice" Click="OnPair" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="SettingsPairDeviceText" />
                             </StackPanel>
                         </Button>

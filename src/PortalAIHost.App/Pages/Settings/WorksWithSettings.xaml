@@ -55,7 +55,7 @@
                                           AutomationProperties.AccessibilityView="Raw" />
                             <Button x:Name="LookButton" x:Uid="SettingsWwLook" Click="OnLook" IsEnabled="{x:Bind WorksWith.CanProbe, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                                    <FontIcon Glyph="&#xE72C;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock x:Uid="SettingsWwLookText" />
                                 </StackPanel>
                             </Button>
@@ -83,7 +83,7 @@
                                         <Button Grid.Column="1" x:Uid="SettingsWwChipAdd" Tag="{x:Bind Address}" Click="OnAddDetected" Visibility="{x:Bind CanAdd}"
                                                 AutomationProperties.Name="{x:Bind AddAutomation}" VerticalAlignment="Center">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                                <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="SettingsWwChipAddText" />
                                             </StackPanel>
                                         </Button>
@@ -157,7 +157,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" />
+                                            <FontIcon Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="SettingsWwTestText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
@@ -168,7 +168,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon Glyph="&#xE72C;" FontSize="16" VerticalAlignment="Center" />
+                                            <FontIcon Glyph="&#xE72C;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="SettingsWwRefreshText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
@@ -179,7 +179,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <FontIcon Glyph="&#xE74D;" FontSize="16" VerticalAlignment="Center" />
+                                            <FontIcon Glyph="&#xE74D;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock x:Uid="SettingsWwRemoveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
@@ -202,7 +202,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon Glyph="&#xE74E;" FontSize="16" VerticalAlignment="Center" />
+                                                <FontIcon Glyph="&#xE74E;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="SettingsWwKeySaveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                             </Grid>
                                         </Button>
@@ -213,7 +213,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <FontIcon Glyph="&#xE894;" FontSize="16" VerticalAlignment="Center" />
+                                                <FontIcon Glyph="&#xE894;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="SettingsWwKeyRemoveText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                             </Grid>
                                         </Button>
@@ -290,7 +290,7 @@
 
             <Button x:Name="AddManualButton" x:Uid="SettingsWwAddManual" Click="OnAddManual" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE710;" FontSize="16" />
+                    <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsWwAddManualText" />
                 </StackPanel>
             </Button>

@@ -36,7 +36,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid Width="34" Height="34" VerticalAlignment="Top">
                             <Border CornerRadius="8" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.16" />
-                            <FontIcon Glyph="&#xE7F8;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <FontIcon Glyph="&#xE7F8;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="WelcomePoint1Title" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -47,7 +47,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid Width="34" Height="34" VerticalAlignment="Top">
                             <Border CornerRadius="8" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.16" />
-                            <FontIcon Glyph="&#xE72E;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <FontIcon Glyph="&#xE72E;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="WelcomePoint2Title" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -58,7 +58,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid Width="34" Height="34" VerticalAlignment="Top">
                             <Border CornerRadius="8" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.16" />
-                            <FontIcon Glyph="&#xE71D;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <FontIcon Glyph="&#xE71D;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="WelcomePoint3Title" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -89,7 +89,7 @@
                             </StackPanel>
                             <Button x:Name="HomePcButton" x:Uid="WelcomeHomePc" Command="{x:Bind ViewModel.UseHomePcCommand}" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon Glyph="&#xE839;" FontSize="16" />
+                                    <FontIcon Glyph="&#xE839;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock x:Uid="WelcomeHomePcText" />
                                 </StackPanel>
                             </Button>
@@ -124,7 +124,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid Width="34" Height="34" VerticalAlignment="Top">
                             <Border CornerRadius="8" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.16" />
-                            <FontIcon Glyph="&#xE9E9;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <FontIcon Glyph="&#xE9E9;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="WelcomeTrayTitle" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -135,7 +135,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid Width="34" Height="34" VerticalAlignment="Top">
                             <Border CornerRadius="8" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.16" />
-                            <FontIcon Glyph="&#xE73E;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <FontIcon Glyph="&#xE73E;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                         </Grid>
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="WelcomeAskTitle" FontWeight="SemiBold" TextWrapping="Wrap" />

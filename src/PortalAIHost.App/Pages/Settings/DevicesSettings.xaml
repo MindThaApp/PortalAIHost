@@ -24,7 +24,7 @@
                 <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE710;" FontSize="16" />
+                        <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Uid="SettingsPairDeviceText" />
                     </StackPanel>
                 </Button>
@@ -38,13 +38,13 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Uid="SettingsPairingCopyLink" Click="OnCopyPairingLink">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE8C8;" FontSize="16" />
+                                <FontIcon Glyph="&#xE8C8;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="SettingsPairingCopyLinkText" />
                             </StackPanel>
                         </Button>
                         <Button x:Uid="SettingsPairingCancel" Command="{x:Bind ViewModel.CancelPairingCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE711;" FontSize="16" />
+                                <FontIcon Glyph="&#xE711;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="SettingsPairingCancelText" />
                             </StackPanel>
                         </Button>
@@ -72,7 +72,7 @@
                     <Button x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
                             HorizontalAlignment="Center" Style="{StaticResource AccentButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE710;" FontSize="16" />
+                            <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="SettingsPairDeviceText" />
                         </StackPanel>
                     </Button>
@@ -90,7 +90,7 @@
                                         <TextBlock Text="{x:Bind LoadedByText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         <Button x:Uid="SettingsTakeBack" Tag="{x:Bind TakeBackKind}" Click="OnTakeBack" AutomationProperties.Name="{x:Bind TakeBackAutomation}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE7A7;" FontSize="14" />
+                                                <FontIcon Glyph="&#xE7A7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="SettingsTakeBackLabel" />
                                             </StackPanel>
                                         </Button>
@@ -99,7 +99,7 @@
                                 <Button x:Uid="SettingsRemoveDevice" Tag="{x:Bind DeviceId}" Click="OnRemoveDevice"
                                         AutomationProperties.Name="{x:Bind RemoveAutomation}" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                        <FontIcon Glyph="&#xE74D;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                         <TextBlock x:Uid="SettingsRemoveDeviceText" />
                                     </StackPanel>
                                 </Button>
@@ -128,7 +128,7 @@
                 </ctl:TipRow>
                 <Button x:Uid="SettingsRotateRelayKey" Command="{x:Bind ViewModel.RotateRelayKeyCommand}" IsEnabled="{x:Bind ViewModel.RelayAdmission, Mode=OneWay}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                        <FontIcon Glyph="&#xE72C;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Uid="SettingsRotateRelayKeyText" />
                     </StackPanel>
                 </Button>
@@ -144,7 +144,7 @@
 
         <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="devices" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon Glyph="&#xE777;" FontSize="16" />
+                <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Uid="SettingsRestoreDefaultsText" />
             </StackPanel>
         </Button>

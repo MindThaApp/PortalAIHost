@@ -27,7 +27,7 @@
                         <ctl:ChipWrap Spacing="8">
                             <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind Card.HasPill, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon Glyph="{x:Bind Card.PillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" />
+                                    <FontIcon Glyph="{x:Bind Card.PillGlyph, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock Text="{x:Bind Card.Pill, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
                                 </StackPanel>
                             </Border>
