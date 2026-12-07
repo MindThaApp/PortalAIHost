@@ -104,6 +104,9 @@ public sealed class HostStatus
 
     /// <summary>The label the user gave the paired PC. Only while <c>serves_from</c> is <c>paired_pc</c>; never an address, id or token.</summary>
     public string? PairedPcName { get; set; }
+
+    /// <summary>Counts of the apps connected under "Works with". Additive; absent on a host without that feature.</summary>
+    public StatusWorksWith? WorksWith { get; set; }
 }
 
 /// <summary>The paired PC as <c>/host/status</c> shows it in client mode.</summary>
@@ -361,6 +364,12 @@ public sealed class ModelEntry
     /// <summary><c>external</c> for a model served by another local app (Ollama, LM Studio, Jan...); absent for the host's own models.</summary>
     public string? Source { get; init; }
 
+    /// <summary>
+    /// For an external model: <see cref="ModelServesFrom"/>, where the model really runs (<c>this_pc</c> or <c>gateway</c>).
+    /// Absent for the host's own models. Not the same thing as <c>serves_from</c> in <c>/host/status</c>.
+    /// </summary>
+    public string? ServesFrom { get; init; }
+
     /// <summary>For an external model: the id of the backend that serves it (the part before the first <c>/</c> of <see cref="Id"/>).</summary>
     public string? Backend { get; init; }
 
@@ -437,6 +446,70 @@ public sealed class ExternalModelInfo
     public int? ContextTokens { get; init; }
 
     public ExternalModelFeatures Features { get; set; } = new();
+
+    /// <summary><see cref="ModelServesFrom"/>: <c>this_pc</c>, or <c>gateway</c> when the app may forward the request elsewhere.</summary>
+    public string ServesFrom { get; set; } = ModelServesFrom.ThisPc;
+}
+
+/// <summary>Values of <c>serves_from</c> on a model of another app (<c>/v1/models</c>, <c>chat.external_models</c>).</summary>
+public static class ModelServesFrom
+{
+    /// <summary>A local app that runs the model on this PC.</summary>
+    public const string ThisPc = "this_pc";
+
+    /// <summary>A gateway app (for example Open WebUI): it may send the request to an online service.</summary>
+    public const string Gateway = "gateway";
+}
+
+/// <summary>GET /host/backends: the apps the user connected under "Works with". Read-only; no addresses beyond the loopback port, never keys.</summary>
+public sealed class BackendsView
+{
+    /// <summary>The "Use apps I already have" switch.</summary>
+    public bool Enabled { get; set; }
+
+    public List<BackendInfo> Backends { get; set; } = new();
+}
+
+public sealed class BackendInfo
+{
+    /// <summary>The backend id (the prefix of its model ids).</summary>
+    public string Id { get; set; } = "";
+
+    /// <summary>Display name, already cleaned.</summary>
+    public string Name { get; set; } = "";
+
+    /// <summary>The built-in profile id (for example <c>ollama</c>).</summary>
+    public string Profile { get; set; } = "";
+
+    /// <summary>The loopback port the app answers on.</summary>
+    public int Port { get; set; }
+    public bool Enabled { get; set; }
+
+    /// <summary>A <c>BackendStatuses</c> value from the last check (<c>running</c>, <c>not_running</c>, ...).</summary>
+    public string Status { get; set; } = "unknown";
+    public int ModelCount { get; set; }
+
+    /// <summary>True for a gateway app that may forward requests to online services.</summary>
+    public bool Gateway { get; set; }
+}
+
+/// <summary>The <c>works_with</c> block of /host/status: counts only.</summary>
+public sealed class StatusWorksWith
+{
+    /// <summary>The "Use apps I already have" switch.</summary>
+    public bool Enabled { get; set; }
+
+    /// <summary>How many apps the user connected.</summary>
+    public int Configured { get; set; }
+
+    /// <summary>How many of them are switched on.</summary>
+    public int EnabledBackends { get; set; }
+
+    /// <summary>How many switched-on apps answered at the last check.</summary>
+    public int Running { get; set; }
+
+    /// <summary>True when a switched-on gateway app is connected.</summary>
+    public bool GatewayPresent { get; set; }
 }
 
 /// <summary>Per-feature support of an external model: <see cref="FeatureSupport"/> values. Unknown is never reported as yes.</summary>

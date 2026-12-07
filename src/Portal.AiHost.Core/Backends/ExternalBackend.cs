@@ -27,6 +27,9 @@ public sealed class ExternalBackendOptions
     public int MaxReplyBytes { get; init; } = 16 * 1024 * 1024;
     public int MaxEmbeddingBytes { get; init; } = 64 * 1024 * 1024;
     public int MaxEventBytes { get; init; } = 1024 * 1024;
+    /// <summary>Most tool calls one reply may carry, and the most argument text one call may carry (a cap, never a rewrite).</summary>
+    public int MaxToolCalls { get; init; } = 64;
+    public int MaxToolArgumentBytes { get; init; } = 64 * 1024;
     public long MaxStreamBytes { get; init; } = 64L * 1024 * 1024;
 
     public TimeSpan ProgressInterval { get; init; } = TimeSpan.FromSeconds(ApiLimits.ProgressCommentIntervalSeconds);
@@ -81,6 +84,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         RequestValidator.ValidateChat(body);
         RequireAllowed(context);
         var model = await hub.ResolveAsync(body.Model ?? "", context.Aborted).ConfigureAwait(false);
+        RefuseLocalOnlyForGateway(context, model);
         CheckChatFeatures(body, model);
         var payload = JsonSerializer.SerializeToUtf8Bytes(Forwarded(body, model.Model.RawId, options.MaxOutputTokens),
             AiHostJsonContext.Default.ChatCompletionRequest);
@@ -141,6 +145,17 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         }
     }
 
+    /// <summary>A gateway app may forward a request online, so a request that must stay on this PC is refused (409, like a paired-PC route).</summary>
+    private static void RefuseLocalOnlyForGateway(ApiContext context, ResolvedExternalModel model)
+    {
+        if (model.Profile.Gateway && context.Request.Headers.TryGetValue(HeaderNames.LocalOnly, out var value) &&
+            string.Equals(value.Trim(), "1", StringComparison.Ordinal))
+        {
+            throw new ApiException(ErrorCodes.RemoteRouteRefused,
+                $"This request may only run on this PC, and {model.BackendName} may pass requests on to online services.", "model");
+        }
+    }
+
     private static ApiException NotSupported(string message, string param) => new(ErrorCodes.FeatureNotSupported, message, param);
 
     /// <summary>Only the fields the host documents, with the app's raw model id; host-only switches are not sent.</summary>
@@ -196,6 +211,17 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         if (answer is null || answer.Choices.Count == 0)
         {
             throw AppFailed();
+        }
+
+        var guard = new ToolGuard(options);
+        foreach (var choice in answer.Choices)
+        {
+            if (choice?.Message is null)
+            {
+                throw AppFailed();
+            }
+
+            guard.Check(choice.Message.ToolCalls, positional: true);
         }
 
         answer.Id = responseId;
@@ -265,6 +291,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
                 await using var stream = await response.Content.ReadAsStreamAsync(deadline.Token).ConfigureAwait(false);
                 var reader = new SseEventReader(stream, options.MaxEventBytes, options.MaxStreamBytes);
                 long pieces = 0;
+                var toolGuard = new ToolGuard(options);
                 while (await reader.ReadEventAsync(deadline.Token).ConfigureAwait(false) is { } data)
                 {
                     if (data.Trim() == "[DONE]")
@@ -275,6 +302,11 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
                     if (ParseChunk(data, model.Id, responseId) is not { } chunk)
                     {
                         continue;
+                    }
+
+                    foreach (var choice in chunk.Choices)
+                    {
+                        toolGuard.Check(choice.Delta.ToolCalls, positional: false);
                     }
 
                     await context.WriteSseDataAsync(chunk, AiHostJsonContext.Default.ChatCompletionChunk).ConfigureAwait(false);
@@ -294,6 +326,65 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
             {
                 throw DeadlinePassed();
             }
+        }
+    }
+
+    /// <summary>
+    /// Holds a reply's tool calls to the caps: call count, a call's index, and the UTF-8 size of its id, type, name and
+    /// arguments (summed over a streamed call's fragments). Over a cap the reply is refused whole, never trimmed.
+    /// </summary>
+    private sealed class ToolGuard(ExternalBackendOptions options)
+    {
+        private const int MaxTextBytes = 256;
+        private readonly Dictionary<int, int[]> _sizes = new();
+
+        public void Check(List<ToolCall>? calls, bool positional)
+        {
+            if (calls is null)
+            {
+                return;
+            }
+
+            if (calls.Count > options.MaxToolCalls)
+            {
+                throw AppFailed();
+            }
+
+            for (var i = 0; i < calls.Count; i++)
+            {
+                var call = calls[i] ?? throw AppFailed();
+                var index = call.Index ?? (positional ? i : 0);
+                if (index < 0 || index >= options.MaxToolCalls)
+                {
+                    throw AppFailed();
+                }
+
+                if (!_sizes.TryGetValue(index, out var sizes))
+                {
+                    _sizes[index] = sizes = new int[4];
+                }
+
+                Add(sizes, 0, call.Id, MaxTextBytes);
+                Add(sizes, 1, call.Type, MaxTextBytes);
+                Add(sizes, 2, call.Function?.Name, MaxTextBytes);
+                Add(sizes, 3, call.Function?.Arguments, options.MaxToolArgumentBytes);
+            }
+        }
+
+        private static void Add(int[] sizes, int slot, string? text, int max)
+        {
+            if (text is null)
+            {
+                return;
+            }
+
+            var total = (long)sizes[slot] + System.Text.Encoding.UTF8.GetByteCount(text);
+            if (total > max)
+            {
+                throw AppFailed();
+            }
+
+            sizes[slot] = (int)total;
         }
     }
 
@@ -333,6 +424,11 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
             return null;
         }
 
+        if (chunk.Choices.Any(c => c?.Delta is null))
+        {
+            throw AppFailed();
+        }
+
         chunk.Id = responseId;
         chunk.Object = "chat.completion.chunk";
         chunk.Model = modelId;
@@ -364,6 +460,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
         RequestValidator.ValidateEmbeddings(body, options.MaxBatchInputs);
         RequireAllowed(context);
         var model = await hub.ResolveAsync(body.Model ?? "", context.Aborted).ConfigureAwait(false);
+        RefuseLocalOnlyForGateway(context, model);
         if (model.Kind != ModelKinds.Embedding || model.Features.Embeddings != FeatureSupport.Yes)
         {
             throw NotSupported($"{model.BackendName} does not report this model as an embedding model.", "model");

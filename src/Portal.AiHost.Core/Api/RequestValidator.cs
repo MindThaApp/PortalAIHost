@@ -9,6 +9,8 @@ namespace Portal.AiHost.Core.Api;
 public static class RequestValidator
 {
     public const int MaxStopSequences = 4;
+    public const int MaxTools = 64;
+    public const int MaxToolDefinitionBytes = 32 * 1024;
     public const int MaxRouteValueLength = 64;
 
     private static readonly string[] ReasoningEfforts = ["none", "low", "medium", "high"];
@@ -217,9 +219,66 @@ public static class RequestValidator
             }
         }
 
+        ValidateTools(request.Tools);
+
         if (request.ReasoningEffort is { } effort && Array.IndexOf(ReasoningEfforts, effort) < 0)
         {
             throw Invalid("reasoning_effort must be none, low, medium or high.", "reasoning_effort");
+        }
+    }
+
+    private static bool IsToolName(string? name)
+    {
+        if (string.IsNullOrEmpty(name) || name.Length > 64)
+        {
+            return false;
+        }
+
+        foreach (var c in name)
+        {
+            if (!(c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '_' or '-' or '.'))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Caps the number of tools and the size of each definition; the definitions themselves are never changed.</summary>
+    private static void ValidateTools(List<ToolDefinition>? tools)
+    {
+        if (tools is null)
+        {
+            return;
+        }
+
+        if (tools.Count > MaxTools)
+        {
+            throw Invalid($"tools allows at most {MaxTools} definitions.", "tools");
+        }
+
+        for (var i = 0; i < tools.Count; i++)
+        {
+            var tool = tools[i] ?? throw Invalid("A tool definition is null.", $"tools[{i}]");
+            var function = tool.Function ?? throw Invalid("A tool definition is null.", $"tools[{i}]");
+            if (!string.Equals(tool.Type, "function", StringComparison.Ordinal))
+            {
+                throw Invalid("A tool's type must be function.", $"tools[{i}].type");
+            }
+
+            if (!IsToolName(function.Name))
+            {
+                throw Invalid("A tool's function name must be 1 to 64 characters: letters, digits, _, - or .", $"tools[{i}].function.name");
+            }
+
+            var size = (long)System.Text.Encoding.UTF8.GetByteCount(function.Name) +
+                (function.Description is null ? 0 : System.Text.Encoding.UTF8.GetByteCount(function.Description)) +
+                (function.Parameters is { } p ? System.Text.Encoding.UTF8.GetByteCount(p.GetRawText()) : 0);
+            if (size > MaxToolDefinitionBytes)
+            {
+                throw Invalid($"A tool definition may be at most {MaxToolDefinitionBytes / 1024} KB.", $"tools[{i}]");
+            }
         }
     }
 

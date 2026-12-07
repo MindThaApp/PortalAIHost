@@ -34,6 +34,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(EaseOffRequest))]
 [JsonSerializable(typeof(PerformanceView))]
 [JsonSerializable(typeof(ModelList))]
+[JsonSerializable(typeof(BackendsView))]
 [JsonSerializable(typeof(WarmupRequest))]
 [JsonSerializable(typeof(WarmupResponse))]
 [JsonSerializable(typeof(TokenizeRequest))]

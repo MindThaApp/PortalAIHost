@@ -117,7 +117,11 @@ generic "OpenAI-compatible server" result when neither matches.
 
 ### Open WebUI
 
-- A chat front end that itself talks to Ollama or OpenAI servers. Skipped.
+- A chat front end that itself talks to Ollama or OpenAI servers. It is now a manual-add profile (`openwebui`, gateway):
+  no fingerprint was verified offline, so there is no port probe; its models are marked `serves_from: gateway` and
+  requests with `X-Portal-Local-Only` are refused, because it may forward requests to online services.
+- TabbyAPI (exllamav2, not TabbyML) shares port 5000 with text-generation-webui. No reliable fingerprint could be
+  verified offline, so there is no profile; it can still be added as an OpenAI-compatible server.
 
 ## Port clash handling (8080)
 

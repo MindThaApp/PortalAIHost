@@ -337,6 +337,7 @@ public static class Routes
     public const string Ping = "/host/ping";
     public const string Status = "/host/status";
     public const string Capabilities = "/host/capabilities";
+    public const string Backends = "/host/backends";
     public const string Performance = "/host/performance";
     public const string EaseOff = "/host/ease-off";
 

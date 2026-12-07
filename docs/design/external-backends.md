@@ -81,6 +81,13 @@ and otherwise reports "unknown", never "yes":
 3. **Tool calling and JSON schema** are inconsistent across backends. Without a reported flag the Host refuses
    `tools` / `response_format: json_schema` for that model with `400 feature_not_supported` instead of letting the
    backend ignore it and return plain text.
+   When the model is ticked for tools, `tools`, `tool_choice` and `parallel_tool_calls` are forwarded and the tool calls in
+   the reply (whole or streamed) are relayed in order and unchanged. The Host never executes tools: the calling app does,
+   and sends the result back as a `role: "tool"` message. Limits: 64 tools of 32 KB each in a request; at most 64 tool
+   calls and 64 KB of arguments per call in a reply (over the cap the reply is refused as `engine_error`, never trimmed).
+   A follow-up request whose history holds assistant `tool_calls` or `role: "tool"` messages is forwarded even when the
+   request has no `tools` and the model is not ticked for tools: only a request that sends `tools` is checked against
+   the model's tool flag.
 4. **Streaming differences** (usage chunks, `[DONE]`, reasoning field names such as `reasoning` vs
    `reasoning_content`). The Host normalises to its documented shape.
 5. **Memory fight.** Both apps may load a model onto the same GPU. The Host cannot see the other app's VRAM use. Its

@@ -151,6 +151,7 @@ public sealed class ExternalBackendHub : IDisposable
                 {
                     Id = m.Id, Backend = b.Id, BackendName = b.Name, Kind = KindOf(m, features),
                     ContextTokens = m.ContextTokens, Features = features.ToWire(),
+                    ServesFrom = IsGateway(b.ProfileId) ? ModelServesFrom.Gateway : ModelServesFrom.ThisPc,
                 });
             }
         }
@@ -167,9 +168,44 @@ public sealed class ExternalBackendHub : IDisposable
             yield return new ModelEntry
             {
                 Id = m.Id, OwnedBy = m.Backend, Kind = m.Kind, Active = true, Loaded = live?.Loaded ?? false,
-                ContextTokens = m.ContextTokens, Source = ModelSources.External, Backend = m.Backend,
+                ContextTokens = m.ContextTokens, Source = ModelSources.External, Backend = m.Backend, ServesFrom = m.ServesFrom,
             };
         }
+    }
+
+    private static bool IsGateway(string? profileId) => BuiltInProfiles.Find(profileId)?.Gateway == true;
+
+    /// <summary>GET /host/backends: what the user connected, without addresses (only the loopback port) and never keys.</summary>
+    public BackendsView GetPublicView()
+    {
+        var data = _store.Snapshot();
+        var view = new BackendsView { Enabled = data.Enabled };
+        foreach (var b in data.Backends)
+        {
+            var live = Live(b.Id);
+            view.Backends.Add(new BackendInfo
+            {
+                Id = b.Id, Name = BackendText.Clean(b.Name, BackendProfileValidator.MaxNameLength), Profile = b.ProfileId,
+                Port = Uri.TryCreate(b.Address, UriKind.Absolute, out var uri) ? uri.Port : 0,
+                Enabled = b.Enabled, Status = !b.Enabled ? BackendStatuses.Disabled : live.Status,
+                ModelCount = live.Models.Count, Gateway = IsGateway(b.ProfileId),
+            });
+        }
+
+        return view;
+    }
+
+    /// <summary>The counts shown in /host/status.</summary>
+    public StatusWorksWith GetWorksWith()
+    {
+        var data = _store.Snapshot();
+        var on = data.Backends.Where(b => b.Enabled).ToList();
+        return new StatusWorksWith
+        {
+            Enabled = data.Enabled, Configured = data.Backends.Count, EnabledBackends = on.Count,
+            Running = on.Count(b => Live(b.Id).Status == BackendStatuses.Running),
+            GatewayPresent = on.Any(b => IsGateway(b.ProfileId)),
+        };
     }
 
     /// <summary>
@@ -255,7 +291,7 @@ public sealed class ExternalBackendHub : IDisposable
             Enabled = data.Enabled,
             Profiles = BuiltInProfiles.All.Select(p => new BackendProfileSummary
             {
-                Id = p.Id, Name = p.Name, Ports = [.. p.ProbePorts], Auth = p.Auth, Embeddings = p.EmbeddingSupport, Notes = p.Notes,
+                Id = p.Id, Name = p.Name, Ports = [.. p.ProbePorts], Auth = p.Auth, Embeddings = p.EmbeddingSupport, Notes = p.Notes, Gateway = p.Gateway,
             }).ToList(),
         };
 
@@ -267,7 +303,7 @@ public sealed class ExternalBackendHub : IDisposable
                 Id = b.Id, Name = b.Name, ProfileId = b.ProfileId, Address = b.Address, Enabled = b.Enabled,
                 HasKey = b.KeyProtected is not null,
                 Status = !b.Enabled ? BackendStatuses.Disabled : live.Status,
-                CheckedAt = live.CheckedAt, Version = live.Version,
+                CheckedAt = live.CheckedAt, Version = live.Version, Gateway = IsGateway(b.ProfileId),
                 Models = live.Models.Select(m =>
                 {
                     var manual = b.Models.FirstOrDefault(s => s.Id == m.RawId);

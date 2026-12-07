@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PortalAIHost.Mcp\PortalAIHost.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
+    <ProjectReference Include="..\Portal.AiHost.FakeEngine\Portal.AiHost.FakeEngine.csproj" />
+  </ItemGroup>
+</Project>
