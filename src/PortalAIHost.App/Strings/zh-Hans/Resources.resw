@@ -1467,6 +1467,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>对应用显示 {0}</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{1} 的{0}，由你设置</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>使用你运行的应用中的模型，适用于 {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>尚未配对任何 Portal AI Host 电脑。</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>已配对的 Portal AI Host</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>使用局域网内另一台已配对的 Portal AI Host 电脑进行对话、图像、视频和语音任务。</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用配对链接或配对码在本地网络中配对另一台 Portal AI Host 电脑</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>配对主机</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在您的网络中配对另一台 Portal AI Host 电脑</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>配对主机</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>从此电脑移除此已配对的 Portal AI Host</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除此已配对的主机</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>开启或关闭此已配对的 Portal AI Host</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>开启或关闭此已配对的主机</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>关</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>开</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>检查此已配对的 Portal AI Host 是否可访问并查看其支持的功能</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>测试与此已配对主机的连接</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>测试</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>已配对“{0}”。</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>使用 {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>测试 {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>对话</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>图像</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>语音</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>视频</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>主机地址</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>配对码</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>另一台电脑上显示的 6 位字符代码</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>配对链接（可选）</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>粘贴配对链接，或在下方输入配对码和地址</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>名称（可选）</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>例如：工作室电脑</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>端口</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>请粘贴配对链接，或输入地址和配对码。</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>配对</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>配对 Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>这会将 {0} 与此电脑取消配对。不会从 {0} 删除任何内容，您可以随时重新配对。</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>移除</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>已移除“{0}”。</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>移除“{0}”？</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}”不可用：{1}。</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}”已连接（{1}）。</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}”正在等待另一台电脑批准。</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>开</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>关</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>开</value></data>

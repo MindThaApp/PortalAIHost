@@ -197,6 +197,28 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, Backends(runtime).SetModelFlags(Payload(r, AiHostJsonContext.Default.BackendModelFlagsCommand)!),
                     AiHostJsonContext.Default.BackendListing);
 
+            case ControlTypes.PeerHostsGet:
+                return Ok(id, PeerHosts(runtime).GetListing(), AiHostJsonContext.Default.PeerHostListing);
+
+            case ControlTypes.PeerHostsPair:
+                return Ok(id, await PeerHosts(runtime).PairAsync(Payload(r, AiHostJsonContext.Default.PeerPairCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.PeerHostListing);
+
+            case ControlTypes.PeerHostsRemove:
+                return Ok(id, PeerHosts(runtime).Remove(Payload(r, AiHostJsonContext.Default.PeerHostIdCommand)!.Id),
+                    AiHostJsonContext.Default.PeerHostListing);
+
+            case ControlTypes.PeerHostsSetEnabled:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.PeerHostEnableCommand)!;
+                return Ok(id, await PeerHosts(runtime).SetEnabledAsync(cmd.Id, cmd.Enabled, ct).ConfigureAwait(false),
+                    AiHostJsonContext.Default.PeerHostListing);
+            }
+
+            case ControlTypes.PeerHostsTest:
+                return Ok(id, await PeerHosts(runtime).TestAsync(Payload(r, AiHostJsonContext.Default.PeerHostIdCommand)!.Id, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.PeerHostListing);
+
             case ControlTypes.ComfyUiGet:
                 return Ok(id, ComfyUiBackend().GetConfig(), AiHostJsonContext.Default.ComfyUiConfig);
 
@@ -805,6 +827,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static Portal.AiHost.Core.Backends.ExternalBackendHub Backends(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.ExternalBackends ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Working with other apps is not available.");
+
+    private static Portal.AiHost.Core.Remote.Peers.PeerHostHub PeerHosts(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
+        runtime.PeerHosts ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Paired peer host backends are not available.");
 
     private Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend ComfyUiBackend() =>
         shell.ComfyUi ?? throw new ApiException(ErrorCodes.FeatureDisabled, "ComfyUI backend is not available.");

@@ -1463,6 +1463,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Show {0} to apps</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} for {1}, set by you</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Use models from apps you run, for {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>No Portal AI Host PCs are paired yet.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Paired Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Use another paired Portal AI Host PC on your network for chat, images, video and speech.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pair another Portal AI Host PC on your local network using its pairing link or code</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pair host</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pair another Portal AI Host PC on your network</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Pair host</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this paired Portal AI Host from this PC</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this paired host</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Turn this paired Portal AI Host on or off</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Turn this paired host on or off</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check that this paired Portal AI Host is reachable and see what it supports</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Test connection to this paired host</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Test</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” was paired.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Use {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Test {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Images</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Speech</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Host address</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Pairing code</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>6-character code shown on the other PC</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Pairing link (optional)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Paste a pairing link, or enter the code and address below</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>For example: Studio PC</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Paste a pairing link, or enter the address and pairing code.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Pair</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Pair a Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>This unpairs {0} from this PC. Nothing is deleted from {0}, and you can pair it again at any time.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Remove</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” was removed.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Remove “{0}”?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” is not available: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” is connected ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” is waiting for approval on the other PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>On</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Off</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>On</value></data>

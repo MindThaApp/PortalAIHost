@@ -283,6 +283,21 @@ public interface IHostControl
 
     /// <summary>Allows (or stops) one approved app's use of models from other apps. Off by default.</summary>
     Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct = default);
+
+    /// <summary>Paired Portal AI Host peer backends on the LAN.</summary>
+    Task<PeerHostListing> GetPeerHostsAsync(CancellationToken ct = default);
+
+    /// <summary>Pairs with another Portal AI Host on the LAN and saves it as a peer backend.</summary>
+    Task<PeerHostListing> PairPeerHostAsync(PeerPairCommand command, CancellationToken ct = default);
+
+    /// <summary>Forgets a paired peer host backend.</summary>
+    Task<PeerHostListing> RemovePeerHostAsync(string id, CancellationToken ct = default);
+
+    /// <summary>Enables or disables a paired peer host backend.</summary>
+    Task<PeerHostListing> SetPeerHostEnabledAsync(string id, bool enabled, CancellationToken ct = default);
+
+    /// <summary>Tests the connection and capabilities of a paired peer host backend.</summary>
+    Task<PeerHostListing> TestPeerHostAsync(string id, CancellationToken ct = default);
 }
 
 /// <summary>One piece of a "Try it" reply: the model's thinking text or its answer.</summary>

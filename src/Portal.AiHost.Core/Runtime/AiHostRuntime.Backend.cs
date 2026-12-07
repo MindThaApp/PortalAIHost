@@ -33,9 +33,92 @@ public sealed partial class AiHostRuntime
     private IInferenceBackend _local => _localBackend ??= new LocalBackend(this);
 
     private Portal.AiHost.Core.Backends.ExternalBackend? _external;
+    private Portal.AiHost.Core.Remote.Peers.PeerHostRouter? _peerRouter;
 
     /// <summary>"Works with": the saved backends of other local apps, or null when this host has none.</summary>
     public Portal.AiHost.Core.Backends.ExternalBackendHub? ExternalBackends => _o.ExternalBackends;
+
+    /// <summary>Paired Portal AI Host peer backends on the LAN, or null when none are configured.</summary>
+    public Portal.AiHost.Core.Remote.Peers.PeerHostHub? PeerHosts => _o.PeerHosts;
+
+    private void InitPeerHosts()
+    {
+        if (_o.PeerHosts is not { } peers)
+        {
+            return;
+        }
+
+        _peerRouter = new Portal.AiHost.Core.Remote.Peers.PeerHostRouter(peers, _o.Time);
+        peers.Changed += (_, _) => BumpRevision();
+        Pipeline.SetInterceptor(InterceptForPeerAsync);
+    }
+
+    private void MapPeerFallbackRoutes()
+    {
+        if (_o.PeerHosts is null)
+        {
+            return;
+        }
+
+        static Task DisabledAsync(ApiContext _) =>
+            throw new ApiException(Portal.AiHost.Contracts.ErrorCodes.FeatureDisabled, "This endpoint is not available on this host.");
+
+        void EnsureRoute(string method, string template, bool rawBody = false)
+        {
+            if (!Pipeline.HasRoute(method, template))
+            {
+                Pipeline.Map(method, template, DisabledAsync, rawBody: rawBody);
+            }
+        }
+
+        EnsureRoute("GET", Portal.AiHost.Contracts.Routes.Voices);
+        EnsureRoute("POST", Portal.AiHost.Contracts.Routes.Voices);
+        EnsureRoute("PATCH", Portal.AiHost.Contracts.Routes.VoiceById);
+        EnsureRoute("DELETE", Portal.AiHost.Contracts.Routes.VoiceById);
+        EnsureRoute("POST", Portal.AiHost.Contracts.Routes.SpeechJobs);
+        EnsureRoute("GET", Portal.AiHost.Contracts.Routes.SpeechJobById);
+        EnsureRoute("GET", Portal.AiHost.Contracts.Routes.SpeechJobAudio);
+        EnsureRoute("DELETE", Portal.AiHost.Contracts.Routes.SpeechJobById);
+        EnsureRoute("POST", Portal.AiHost.Contracts.Routes.AudioTranscriptions, rawBody: true);
+        foreach (var kind in new[] { Portal.AiHost.Contracts.ModelKinds.Image, Portal.AiHost.Contracts.ModelKinds.Video })
+        {
+            var root = Portal.AiHost.Contracts.Routes.JobsFor(kind)!;
+            EnsureRoute("POST", root);
+            EnsureRoute("GET", root);
+            EnsureRoute("GET", "/host/" + kind + "/models");
+            EnsureRoute("GET", root + "/{id}");
+            EnsureRoute("DELETE", root + "/{id}");
+            EnsureRoute("GET", root + "/{id}/result");
+            EnsureRoute("GET", root + "/{id}/preview");
+        }
+
+        EnsureRoute("GET", Portal.AiHost.Contracts.Routes.VideoJobs + "/{id}/last-frame");
+    }
+
+    private async Task<bool> InterceptForPeerAsync(ApiContext ctx)
+    {
+        if (_peerRouter is null || UsesRemoteBackend || ctx.Principal is { IsRemote: true })
+        {
+            return false;
+        }
+
+        var path = ctx.Request.Path;
+        if (!Portal.AiHost.Core.Remote.Peers.PeerHostRouter.IsPeerForwardable(ctx.Request.Method, path))
+        {
+            return false;
+        }
+
+        var model = PeekModel(ctx.Request.Body.Span);
+        if (path is Portal.AiHost.Contracts.Routes.ChatCompletions or Portal.AiHost.Contracts.Routes.Embeddings &&
+            !ctx.Request.Headers.ContainsKey(Portal.AiHost.Contracts.HeaderNames.PeerHost) &&
+            model is not null &&
+            _o.ExternalBackends?.Owns(model) == true)
+        {
+            return false;
+        }
+
+        return await _peerRouter.TryHandleAsync(ctx, model).ConfigureAwait(false);
+    }
 
     private void InitExternalBackends()
     {
@@ -148,6 +231,48 @@ public sealed partial class AiHostRuntime
             if (external.Count > 0)
             {
                 caps.Chat.ExternalModels = [.. external];
+            }
+        }
+
+        if (_o.PeerHosts is { } peers && ctx.Principal is not { IsRemote: true } && !UsesRemoteBackend)
+        {
+            var peerModels = peers.ListForApps();
+            if (peerModels.Count > 0)
+            {
+                caps.Chat.ExternalModels = caps.Chat.ExternalModels is { Count: > 0 } existing
+                    ? [.. existing, .. peerModels]
+                    : [.. peerModels];
+            }
+
+            if (peers.ActiveCapabilities() is { } peerCaps)
+            {
+                if (peerCaps.Generation is { } pg && (caps.Generation is null || (!caps.Generation.Image && !caps.Generation.Video)))
+                {
+                    caps.Generation = pg;
+                    if (pg.Image && !caps.Endpoints.Contains(Portal.AiHost.Contracts.EndpointNames.ImageJobs))
+                    {
+                        caps.Endpoints.Add(Portal.AiHost.Contracts.EndpointNames.ImageJobs);
+                    }
+
+                    if (pg.Video && !caps.Endpoints.Contains(Portal.AiHost.Contracts.EndpointNames.VideoJobs))
+                    {
+                        caps.Endpoints.Add(Portal.AiHost.Contracts.EndpointNames.VideoJobs);
+                    }
+                }
+
+                if (peerCaps.Voice is { Speech: true } pv && (caps.Voice is null || !caps.Voice.Speech))
+                {
+                    caps.Voice = pv;
+                    if (!caps.Endpoints.Contains(Portal.AiHost.Contracts.EndpointNames.Voices))
+                    {
+                        caps.Endpoints.Add(Portal.AiHost.Contracts.EndpointNames.Voices);
+                    }
+
+                    if (!caps.Endpoints.Contains(Portal.AiHost.Contracts.EndpointNames.Speech))
+                    {
+                        caps.Endpoints.Add(Portal.AiHost.Contracts.EndpointNames.Speech);
+                    }
+                }
             }
         }
 

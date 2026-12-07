@@ -11,6 +11,7 @@ internal sealed class ScriptedBackendDialogs : IBackendDialogs
 {
     /// <summary>Each shown dialog takes the next step: it fills the draft and says whether the user pressed Add.</summary>
     public Queue<Func<BackendDraft, bool>> Steps { get; } = new();
+    public Queue<Func<PeerHostDraft, bool>> PeerSteps { get; } = new();
 
     public List<string?> ErrorsSeen { get; } = new();
     public int Shown { get; private set; }
@@ -20,6 +21,13 @@ internal sealed class ScriptedBackendDialogs : IBackendDialogs
         Shown++;
         ErrorsSeen.Add(draft.Error);
         return Task.FromResult(Steps.Count > 0 && Steps.Dequeue()(draft));
+    }
+
+    public Task<bool> ShowPairPeerAsync(PeerHostDraft draft)
+    {
+        Shown++;
+        ErrorsSeen.Add(draft.Error);
+        return Task.FromResult(PeerSteps.Count > 0 && PeerSteps.Dequeue()(draft));
     }
 }
 
@@ -504,6 +512,78 @@ public class WorksWithViewModelTests
         vm.FallbackToLocal = true;
         await Task.Delay(20);
         Assert.True((await rig.Host.GetBackendsAsync()).FallbackToLocal);
+    }
+
+    [Fact]
+    public async Task Pairs_peer_host_shows_all_capabilities_and_tests_connection()
+    {
+        var (rig, dialogs, vm) = await StartAsync();
+        using var _ = rig;
+
+        Assert.True(vm.ShowNoPeers);
+        Assert.False(vm.HasPeerHosts);
+
+        dialogs.PeerSteps.Enqueue(d => { d.Address = "192.168.1.50"; d.Code = "ABCD12"; d.Name = "Studio PC"; return true; });
+        await vm.PairPeerHostCommand.ExecuteAsync(null);
+
+        Assert.False(vm.ShowNoPeers);
+        Assert.True(vm.HasPeerHosts);
+        var peer = Assert.Single(vm.PeerHosts);
+        Assert.Equal("Studio PC", peer.Name);
+        Assert.False(peer.IsOffline);
+        Assert.Equal(1.0, peer.CardOpacity);
+        Assert.Contains("Vm_WwPeerCapChat", peer.CapabilitiesText);
+        Assert.Contains("Vm_WwPeerCapImage", peer.CapabilitiesText);
+        Assert.Contains("Vm_WwPeerCapVideo", peer.CapabilitiesText);
+        Assert.Contains("Vm_WwPeerCapSpeech", peer.CapabilitiesText);
+
+        await vm.TestPeerHostAsync(peer);
+        Assert.StartsWith("Vm_WwPeerTestOk:", vm.Message);
+    }
+
+    [Fact]
+    public async Task Offline_peer_host_shows_offline_chip_greys_card_and_removes_cleanly()
+    {
+        var (rig, _, vm) = await StartAsync(h =>
+        {
+            h.PeerHostReachable = false;
+            h.SeedPeerHost(new PeerHostSummary
+            {
+                Id = "studio",
+                Name = "Studio PC",
+                Address = "192.168.1.60",
+                Port = RemoteApi.DefaultPort,
+                DeviceId = "dev_studio",
+                Enabled = true,
+                Paired = true,
+                HasToken = true,
+                Status = BackendStatuses.NotRunning,
+                SupportsChat = true,
+                SupportsImage = true,
+                SupportsVideo = true,
+                SupportsSpeech = true,
+                Models = [new BackendModelSummary { Id = "studio/llama3", DisplayId = "llama3", RawId = "llama3" }],
+            });
+        });
+        using var _ = rig;
+
+        var peer = Assert.Single(vm.PeerHosts);
+        Assert.True(peer.IsOffline);
+        Assert.Equal(0.5, peer.CardOpacity);
+        Assert.Equal(rig.Strings.Get("Vm_WwStatusOffline"), peer.StatusText);
+
+        await vm.TestPeerHostAsync(peer);
+        Assert.StartsWith("Vm_WwPeerTestNot:", vm.Message);
+
+        peer.IsOn = false;
+        await Task.Delay(20);
+        Assert.False((await rig.Host.GetPeerHostsAsync()).Peers[0].Enabled);
+
+        rig.Dialogs.Answer = true;
+        await vm.RemovePeerHostAsync(peer);
+        Assert.Empty(vm.PeerHosts);
+        Assert.True(vm.ShowNoPeers);
+        Assert.StartsWith("Vm_WwPeerRemoved:", vm.Message);
     }
 }
 

@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} uygulamalara göster</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} için {1}, sizin ayarınız</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Çalıştırdığınız uygulamaların modellerini kullanın, {0} için</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Henüz eşleştirilmiş Portal AI Host bilgisayarı yok.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Eşleştirilmiş Portal AI Host&apos;lar</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Sohbet, görseller, video ve konuşma için ağınızdaki başka bir eşleştirilmiş Portal AI Host bilgisayarını kullanın.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Eşleştirme bağlantısını veya kodunu kullanarak yerel ağınızdaki başka bir Portal AI Host bilgisayarını eşleştirin</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ana bilgisayar eşleştir</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ağınızdaki başka bir Portal AI Host bilgisayarını eşleştirin</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Ana bilgisayar eşleştir</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu eşleştirilmiş Portal AI Host&apos;u bu bilgisayardan kaldır</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu eşleştirilmiş ana bilgisayarı kaldır</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu eşleştirilmiş Portal AI Host&apos;u aç veya kapat</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu eşleştirilmiş ana bilgisayarı aç veya kapat</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu eşleştirilmiş Portal AI Host&apos;un erişilebilir olduğunu ve neleri desteklediğini kontrol edin</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu eşleştirilmiş ana bilgisayarla bağlantıyı test et</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Test et</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” eşleştirildi.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>{0} öğesini kaldır</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>{0} öğesini kullan</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>{0} öğesini test et</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Görseller</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Konuşma</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Ana bilgisayar adresi</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Eşleştirme kodu</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Diğer bilgisayarda gösterilen 6 karakterli kod</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Eşleştirme bağlantısı (isteğe bağlı)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Bir eşleştirme bağlantısı yapıştırın veya aşağıya kodu ve adresi girin</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Ad (isteğe bağlı)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Örneğin: Stüdyo PC</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Bağlantı noktası</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Bir eşleştirme bağlantısı yapıştırın veya adresi ve eşleştirme kodunu girin.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Eşleştir</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Bir Portal AI Host eşleştir</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Bu işlem {0} ile bu bilgisayarın eşleşmesini kaldırır. {0} üzerinden hiçbir şey silinmez ve istediğiniz zaman yeniden eşleştirebilirsiniz.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” kaldırıldı.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>“{0}” kaldırılsın mı?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” kullanılamıyor: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” bağlandı ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” diğer bilgisayarda onay bekliyor.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Açık</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Açık</value></data>

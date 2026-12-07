@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Visa {0} för appar</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} för {1}, angivet av dig</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Använd modeller från appar du kör, för {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Inga Portal AI Host-datorer är parkopplade ännu.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Parkopplade Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Använd en annan parkopplad Portal AI Host-dator i nätverket för chatt, bilder, video och tal.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Parkoppla en annan Portal AI Host-dator i ditt lokala nätverk med dess parkopplingslänk eller kod</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parkoppla värd</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Parkoppla en annan Portal AI Host-dator i ditt nätverk</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Parkoppla värd</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort denna parkopplade Portal AI Host från den här datorn</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort denna parkopplade värd</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Slå på eller av denna parkopplade Portal AI Host</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Slå på eller av denna parkopplade värd</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kontrollera att denna parkopplade Portal AI Host kan nås och se vad den stöder</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Testa anslutningen till denna parkopplade värd</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Testa</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” parkopplades.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Ta bort {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Använd {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Testa {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Tal</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Värdadress</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Parkopplingskod</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>6-teckenskod som visas på den andra datorn</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Parkopplingslänk (valfritt)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Klistra in en parkopplingslänk eller ange koden och adressen nedan</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Namn (valfritt)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Till exempel: Studiodator</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Klistra in en parkopplingslänk eller ange adress och parkopplingskod.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Parkoppla</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Parkoppla en Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Detta tar bort parkopplingen av {0} från den här datorn. Inget tas bort från {0}, och du kan parkoppla den igen när som helst.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” togs bort.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Ta bort “{0}”?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” är inte tillgänglig: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” är ansluten ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” väntar på godkännande på den andra datorn.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>På</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Av</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>På</value></data>

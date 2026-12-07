@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>إظهار {0} للتطبيقات</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} لـ {1}، حددتَه أنت</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>استخدام نماذج من التطبيقات التي تشغّلها، لـ {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>لا توجد أجهزة كمبيوتر Portal AI Host مقترنة بعد.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>أجهزة Portal AI Host المقترنة</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>استخدم جهاز Portal AI Host مقترنًا آخر على شبكتك للدردشة والصور والفيديو والكلام.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اقتران جهاز Portal AI Host آخر على شبكتك المحلية باستخدام رابط الاقتران أو رمزه</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>اقتران مضيف</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اقتران جهاز Portal AI Host آخر على شبكتك</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>اقتران مضيف</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة مضيف Portal AI Host المقترن هذا من هذا الكمبيوتر</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا المضيف المقترن</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تشغيل أو إيقاف مضيف Portal AI Host المقترن هذا</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تشغيل أو إيقاف هذا المضيف المقترن</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحقق من إمكانية الوصول إلى مضيف Portal AI Host المقترن هذا ومعرفة ما يدعمه</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختبار الاتصال بهذا المضيف المقترن</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>اختبار</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>تم اقتران «{0}».</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>إزالة {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>استخدام {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>اختبار {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>الصور</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>الكلام</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>الفيديو</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>عنوان المضيف</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>رمز الاقتران</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>رمز من 6 أحرف معروض على الكمبيوتر الآخر</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>رابط الاقتران (اختياري)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>الصق رابط الاقتران، أو أدخل الرمز والعنوان أدناه</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>الاسم (اختياري)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>مثال: كمبيوتر الاستوديو</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>المنفذ</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>الصق رابط الاقتران، أو أدخل العنوان ورمز الاقتران.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>اقتران</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>اقتران Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>سيؤدي هذا إلى إلغاء اقتران {0} من هذا الكمبيوتر. لن يتم حذف أي شيء من {0}، ويمكنك إعادة اقترانه في أي وقت.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>تمت إزالة «{0}».</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>إزالة «{0}»؟</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>«{0}» غير متوفر: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>«{0}» متصل ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>«{0}» بانتظار الموافقة على الكمبيوتر الآخر.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>تشغيل</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>إيقاف</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>تشغيل</value></data>

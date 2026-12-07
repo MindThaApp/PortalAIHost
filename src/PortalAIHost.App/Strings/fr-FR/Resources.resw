@@ -1467,6 +1467,50 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Rendre {0} visible pour les applications</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} pour {1}, défini par vous</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Utiliser les modèles des applications que vous lancez, pour {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Aucun PC Portal AI Host n&apos;est encore jumelé.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Portal AI Hosts jumelés</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Utilisez un autre PC Portal AI Host jumelé sur votre réseau pour le chat, les images, la vidéo et la parole.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jumeler un autre PC Portal AI Host sur votre réseau local à l&apos;aide de son lien ou code de jumelage</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Jumeler un hôte</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jumeler un autre PC Portal AI Host sur votre réseau</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Jumeler un hôte</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Supprimer cet hôte Portal AI Host jumelé de ce PC</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Supprimer cet hôte jumelé</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Activer ou désactiver cet hôte Portal AI Host jumelé</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Activer ou désactiver cet hôte jumelé</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Activé</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vérifier que cet hôte Portal AI Host jumelé est joignable et voir ce qu&apos;il prend en charge</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tester la connexion à cet hôte jumelé</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Tester</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>« {0} » a été jumelé.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Supprimer {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Utiliser {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Tester {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Images</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Parole</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Vidéo</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Adresse de l&apos;hôte</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Code de jumelage</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Code à 6 caractères affiché sur l&apos;autre PC</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Lien de jumelage (facultatif)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Collez un lien de jumelage ou saisissez le code et l&apos;adresse ci-dessous</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Nom (facultatif)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Par exemple : PC du studio</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Collez un lien de jumelage ou saisissez l&apos;adresse et le code de jumelage.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Jumeler</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Jumeler un Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Cela dissocie {0} de ce PC. Rien n&apos;est supprimé sur {0} et vous pouvez le jumeler à nouveau à tout moment.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>« {0} » a été supprimé.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Supprimer « {0} » ?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>« {0} » n&apos;est pas disponible : {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>« {0} » est connecté ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>« {0} » attend d&apos;être approuvé sur l&apos;autre PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Activé</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Désactivé</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Activé</value></data>

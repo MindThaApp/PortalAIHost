@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Показывать {0} приложениям</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} для {1}, указано вами</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Использовать модели из запущенных приложений, для {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Связанные ПК Portal AI Host пока отсутствуют.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Связанные Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Используйте другой связанный ПК Portal AI Host в локальной сети для чата, изображений, видео и речи.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Связать другой ПК Portal AI Host в локальной сети с помощью ссылки или кода привязки</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Связать узел</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Связать другой ПК Portal AI Host в вашей сети</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Связать узел</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удалить этот связанный Portal AI Host с данного ПК</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить этот связанный узел</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Удалить</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Включить или выключить этот связанный Portal AI Host</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Включить или выключить этот связанный узел</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Выкл</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Вкл</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Проверить доступность этого связанного Portal AI Host и поддерживаемые им возможности</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Проверить соединение с этим связанным узлом</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Проверить</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>Узел «{0}» связан.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Удалить {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Использовать {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Проверить {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Изображения</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Речь</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Видео</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Адрес узла</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Код привязки</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>6-значный код, показанный на другом ПК</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Ссылка привязки (необязательно)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Вставьте ссылку привязки или введите код и адрес ниже</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Имя (необязательно)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Например: Студийный ПК</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Порт</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Вставьте ссылку привязки или введите адрес и код привязки.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Связать</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Связать Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Связь {0} с этим ПК будет удалена. На {0} ничего не удаляется, и вы сможете связать его снова в любое время.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>Узел «{0}» удалён.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Удалить «{0}»?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>Узел «{0}» недоступен: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>Узел «{0}» подключён ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>Узел «{0}» ожидает подтверждения на другом ПК.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Вкл.</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Выкл.</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Вкл.</value></data>

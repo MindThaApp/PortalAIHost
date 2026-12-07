@@ -169,6 +169,7 @@ public sealed class HostShell : IAsyncDisposable
     private FairScheduler? _scheduler;
     private Portal.AiHost.Core.Voice.VoiceService? _voice;
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
+    private Portal.AiHost.Core.Remote.Peers.PeerHostHub? _peerHosts;
     public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
@@ -444,6 +445,15 @@ public sealed class HostShell : IAsyncDisposable
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
+        _peerHosts = new Portal.AiHost.Core.Remote.Peers.PeerHostHub(
+            new Portal.AiHost.Core.Remote.Peers.PeerHostStore(root, _o.SecretProtector, allowLoopback: _o.Paths.TestMode),
+            new Portal.AiHost.Core.Remote.Peers.PeerHostHubOptions
+            {
+                Connector = _o.ClientConnector,
+                AllowLoopback = _o.Paths.TestMode,
+                FallbackToLocal = () => _externalBackends.FallbackToLocal,
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            });
         ComfyUi = new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend(
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore(root),
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackendOptions
@@ -469,6 +479,7 @@ public sealed class HostShell : IAsyncDisposable
             EaseOffSensors = _o.EaseOffSensors,
             Voice = _voice,
             ExternalBackends = _externalBackends,
+            PeerHosts = _peerHosts,
             Health = new HealthSources
             {
                 EngineFiles = _o.EngineFiles,
@@ -793,6 +804,7 @@ public sealed class HostShell : IAsyncDisposable
         Guard(() => _registry?.Dispose());
         Guard(() => _scheduler?.Dispose());
         Guard(() => _externalBackends?.Dispose());
+        Guard(() => _peerHosts?.Dispose());
 
         // The store lock goes first and the control pipe last: a new host can only start once the pipe is free, so
         // it never meets a store that the old host still holds.

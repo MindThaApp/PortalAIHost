@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} für Apps anzeigen</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} für {1}, von Ihnen festgelegt</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Modelle von Apps nutzen, die Sie ausführen, für {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Es sind noch keine Portal AI Host-PCs gekoppelt.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Gekoppelte Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Nutze einen weiteren gekoppelten Portal AI Host-PC in deinem Netzwerk für Chat, Bilder, Video und Sprache.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Einen weiteren Portal AI Host-PC im lokalen Netzwerk über seinen Kopplungslink oder Code koppeln</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Host koppeln</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Einen weiteren Portal AI Host-PC im Netzwerk koppeln</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Host koppeln</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diesen gekoppelten Portal AI Host von diesem PC entfernen</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diesen gekoppelten Host entfernen</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diesen gekoppelten Portal AI Host ein- oder ausschalten</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diesen gekoppelten Host ein- oder ausschalten</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Aus</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Ein</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prüfen, ob dieser gekoppelte Portal AI Host erreichbar ist und was er unterstützt</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verbindung zu diesem gekoppelten Host testen</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Testen</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>„{0}“ wurde gekoppelt.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>{0} entfernen</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>{0} verwenden</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>{0} testen</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Hostadresse</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Kopplungscode</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>6-stelliger Code auf dem anderen PC</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Kopplungslink (optional)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Kopplungslink einfügen oder Code und Adresse unten eingeben</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Zum Beispiel: Studio-PC</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Füge einen Kopplungslink ein oder gib die Adresse und den Kopplungscode ein.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Koppeln</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Portal AI Host koppeln</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Dadurch wird die Kopplung von {0} mit diesem PC aufgehoben. Auf {0} wird nichts gelöscht und du kannst ihn jederzeit wieder koppeln.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>„{0}“ wurde entfernt.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>„{0}“ entfernen?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>„{0}“ ist nicht verfügbar: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>„{0}“ ist verbunden ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>„{0}“ wartet auf Genehmigung auf dem anderen PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Ein</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Aus</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Ein</value></data>

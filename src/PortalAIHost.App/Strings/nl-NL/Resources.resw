@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} tonen aan apps</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} voor {1}, door u ingesteld</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Modellen gebruiken van apps die u uitvoert, voor {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Er zijn nog geen Portal AI Host-pc&apos;s gekoppeld.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Gekoppelde Portal AI Hosts</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Gebruik een andere gekoppelde Portal AI Host-pc op je netwerk voor chat, afbeeldingen, video en spraak.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Koppel een andere Portal AI Host-pc in je lokale netwerk met de koppelingslink of -code</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Host koppelen</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Koppel een andere Portal AI Host-pc in je netwerk</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Host koppelen</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder deze gekoppelde Portal AI Host van deze pc</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deze gekoppelde host verwijderen</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schakel deze gekoppelde Portal AI Host in of uit</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deze gekoppelde host in- of uitschakelen</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Controleer of deze gekoppelde Portal AI Host bereikbaar is en wat hij ondersteunt</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verbinding met deze gekoppelde host testen</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Testen</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>“{0}” is gekoppeld.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>{0} verwijderen</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>{0} gebruiken</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>{0} testen</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Spraak</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Hostadres</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Koppelingscode</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Code van 6 tekens op de andere pc</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Koppelingslink (optioneel)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Plak een koppelingslink of vul hieronder de code en het adres in</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Naam (optioneel)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Bijvoorbeeld: Studio-pc</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Poort</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Plak een koppelingslink of vul het adres en de koppelingscode in.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Koppelen</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Een Portal AI Host koppelen</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Hiermee wordt {0} ontkoppeld van deze pc. Er wordt niets verwijderd van {0} en je kunt hem op elk moment opnieuw koppelen.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>“{0}” is verwijderd.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>“{0}” verwijderen?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” is niet beschikbaar: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” is verbonden ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” wacht op goedkeuring op de andere pc.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Aan</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Uit</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Aan</value></data>

@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>Hiện {0} cho ứng dụng</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} cho {1}, do bạn đặt</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Dùng mô hình từ các ứng dụng bạn chạy, cho {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Chưa có máy tính Portal AI Host nào được ghép nối.</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Các Portal AI Host đã ghép nối</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Sử dụng một máy tính Portal AI Host đã ghép nối khác trên mạng của bạn cho trò chuyện, hình ảnh, video và giọng nói.</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ghép nối một máy tính Portal AI Host khác trên mạng cục bộ bằng liên kết hoặc mã ghép nối</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ghép nối máy chủ</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ghép nối một máy tính Portal AI Host khác trên mạng của bạn</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>Ghép nối máy chủ</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa Portal AI Host đã ghép nối này khỏi máy tính này</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa máy chủ đã ghép nối này</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật hoặc tắt Portal AI Host đã ghép nối này</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật hoặc tắt máy chủ đã ghép nối này</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kiểm tra xem Portal AI Host đã ghép nối này có thể truy cập được không và hỗ trợ những gì</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra kết nối tới máy chủ đã ghép nối này</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>Kiểm tra</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>Đã ghép nối “{0}”.</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>Xóa {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>Dùng {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>Kiểm tra {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>Trò chuyện</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>Hình ảnh</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>Giọng nói</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Địa chỉ máy chủ</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Mã ghép nối</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Mã 6 ký tự hiển thị trên máy tính kia</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Liên kết ghép nối (tùy chọn)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Dán liên kết ghép nối hoặc nhập mã và địa chỉ bên dưới</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Tên (tùy chọn)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Ví dụ: Máy tính Studio</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Cổng</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Dán liên kết ghép nối hoặc nhập địa chỉ và mã ghép nối.</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Ghép nối</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Ghép nối Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Thao tác này sẽ hủy ghép nối {0} khỏi máy tính này. Không có gì bị xóa khỏi {0} và bạn có thể ghép nối lại bất cứ lúc nào.</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>Đã xóa “{0}”.</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Xóa “{0}”?</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” không khả dụng: {1}.</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>“{0}” đã kết nối ({1}).</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” đang chờ phê duyệt trên máy tính kia.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Bật</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Tắt</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Bật</value></data>

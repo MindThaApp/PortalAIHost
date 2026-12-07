@@ -1464,6 +1464,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>แสดง {0} ให้แอป</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} สำหรับ {1} คุณตั้งค่าไว้</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>ใช้โมเดลจากแอปที่คุณเรียกใช้ สำหรับ {0}</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>ยังไม่มีเครื่อง Portal AI Host ที่จับคู่ไว้</value></data>
+  <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Portal AI Host ที่จับคู่ไว้</value></data>
+  <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>ใช้เครื่อง Portal AI Host อื่นที่จับคู่ไว้บนเครือข่ายของคุณสำหรับแชท รูปภาพ วิดีโอ และเสียงพูด</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>จับคู่เครื่อง Portal AI Host อื่นบนเครือข่ายท้องถิ่นของคุณโดยใช้ลิงก์หรือรหัสจับคู่</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>จับคู่โฮสต์</value></data>
+  <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>จับคู่เครื่อง Portal AI Host อื่นบนเครือข่ายของคุณ</value></data>
+  <data name="SettingsPeerPairText.Text" xml:space="preserve"><value>จับคู่โฮสต์</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบ Portal AI Host ที่จับคู่นี้ออกจากพีซีเครื่องนี้</value></data>
+  <data name="SettingsPeerRemove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบโฮสต์ที่จับคู่นี้</value></data>
+  <data name="SettingsPeerRemoveText.Text" xml:space="preserve"><value>ลบ</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหรือปิด Portal AI Host ที่จับคู่นี้</value></data>
+  <data name="SettingsPeerSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหรือปิดโฮสต์ที่จับคู่นี้</value></data>
+  <data name="SettingsPeerSwitch.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsPeerSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบว่าสามารถติดต่อ Portal AI Host ที่จับคู่นี้ได้หรือไม่และดูสิ่งที่รองรับ</value></data>
+  <data name="SettingsPeerTest.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ทดสอบการเชื่อมต่อกับโฮสต์ที่จับคู่นี้</value></data>
+  <data name="SettingsPeerTestText.Text" xml:space="preserve"><value>ทดสอบ</value></data>
+  <data name="Vm_WwPeerAdded" xml:space="preserve"><value>จับคู่ “{0}” แล้ว</value></data>
+  <data name="Vm_WwPeerAutoRemove" xml:space="preserve"><value>ลบ {0}</value></data>
+  <data name="Vm_WwPeerAutoSwitch" xml:space="preserve"><value>ใช้ {0}</value></data>
+  <data name="Vm_WwPeerAutoTest" xml:space="preserve"><value>ทดสอบ {0}</value></data>
+  <data name="Vm_WwPeerCapChat" xml:space="preserve"><value>แชท</value></data>
+  <data name="Vm_WwPeerCapImage" xml:space="preserve"><value>รูปภาพ</value></data>
+  <data name="Vm_WwPeerCapSpeech" xml:space="preserve"><value>เสียงพูด</value></data>
+  <data name="Vm_WwPeerCapVideo" xml:space="preserve"><value>วิดีโอ</value></data>
+  <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>ที่อยู่โฮสต์</value></data>
+  <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
+  <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>รหัสจับคู่</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>รหัส 6 ตัวอักษรที่แสดงบนพีซีอีกเครื่อง</value></data>
+  <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>ลิงก์จับคู่ (ไม่บังคับ)</value></data>
+  <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>วางลิงก์จับคู่ หรือป้อนรหัสและที่อยู่ด้านล่าง</value></data>
+  <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>ชื่อ (ไม่บังคับ)</value></data>
+  <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>ตัวอย่างเช่น: พีซีสตูดิโอ</value></data>
+  <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>พอร์ต</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>วางลิงก์จับคู่ หรือป้อนที่อยู่และรหัสจับคู่</value></data>
+  <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>จับคู่</value></data>
+  <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>จับคู่ Portal AI Host</value></data>
+  <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>การดำเนินการนี้จะยกเลิกการจับคู่ {0} จากพีซีเครื่องนี้ ไม่มีสิ่งใดถูกลบจาก {0} และคุณสามารถจับคู่ใหม่ได้ตลอดเวลา</value></data>
+  <data name="Vm_WwPeerRemoveConfirm" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Vm_WwPeerRemoved" xml:space="preserve"><value>ลบ “{0}” แล้ว</value></data>
+  <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>ลบ “{0}” หรือไม่</value></data>
+  <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>“{0}” ไม่พร้อมใช้งาน: {1}</value></data>
+  <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>เชื่อมต่อ “{0}” แล้ว ({1})</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>“{0}” กำลังรอการอนุมัติบนพีซีอีกเครื่อง</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>เปิด</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>ปิด</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>

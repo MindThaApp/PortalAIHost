@@ -238,6 +238,13 @@ public static class ControlTypes
     /// <summary>Hides a model from apps or ticks capabilities its app does not report. Payload <see cref="BackendModelFlagsCommand"/>; answers <see cref="BackendListing"/>.</summary>
     public const string BackendsSetModelFlags = "backends.set_model_flags";
 
+    // Paired Peer Host backends (all job types over paired E2E channel).
+    public const string PeerHostsGet = "peers.get";
+    public const string PeerHostsPair = "peers.pair";
+    public const string PeerHostsRemove = "peers.remove";
+    public const string PeerHostsSetEnabled = "peers.set_enabled";
+    public const string PeerHostsTest = "peers.test";
+
     // Host -> UI answers.
     public const string Ok = "ok";
     public const string Error = "error";
@@ -1434,4 +1441,59 @@ public sealed class ComfyUiImportCommand
 public sealed class ComfyUiRemoveCommand
 {
     public string Id { get; set; } = "";
+}
+
+// ---- Paired Peer Host backends ---------------------------------------------------------------------------------
+
+/// <summary>Paired Portal AI Host backends configured on this host (admin pipe only).</summary>
+public sealed class PeerHostListing
+{
+    public bool FallbackToLocal { get; init; }
+    public List<PeerHostSummary> Peers { get; set; } = new();
+}
+
+/// <summary>One paired Portal AI Host backend summary (never carries private keys or tokens).</summary>
+public sealed class PeerHostSummary
+{
+    public string Id { get; init; } = "";
+    public string Name { get; init; } = "";
+    public string Address { get; init; } = "";
+    public int Port { get; init; }
+    public string DeviceId { get; init; } = "";
+    public bool Enabled { get; init; }
+    public bool Paired { get; init; }
+    public bool HasToken { get; init; }
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public int? RttMs { get; init; }
+    public DateTimeOffset? CheckedAt { get; init; }
+    public string? Problem { get; init; }
+    public bool SupportsChat { get; init; }
+    public bool SupportsImage { get; init; }
+    public bool SupportsVideo { get; init; }
+    public bool SupportsSpeech { get; init; }
+    public List<BackendModelSummary> Models { get; set; } = new();
+}
+
+/// <summary>Payload of peers.pair.</summary>
+public sealed class PeerPairCommand
+{
+    public string? Link { get; set; }
+    public string? Address { get; set; }
+    public int? Port { get; set; }
+    public string? Code { get; set; }
+    public string? Name { get; set; }
+    public string DeviceName { get; set; } = "Portal AI Host";
+}
+
+/// <summary>Payload of peers.remove and peers.test.</summary>
+public sealed class PeerHostIdCommand
+{
+    public string Id { get; set; } = "";
+}
+
+/// <summary>Payload of peers.set_enabled.</summary>
+public sealed class PeerHostEnableCommand
+{
+    public string Id { get; set; } = "";
+    public bool Enabled { get; set; }
 }

@@ -302,6 +302,122 @@
                 </StackPanel>
             </Button>
 
+            <!-- Paired Portal AI Host peer backends (all job types over paired E2E channel) -->
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12" RowSpacing="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Row="0" Grid.Column="0" Style="{StaticResource SettingsCardIcon}" Glyph="&#xE839;" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="Anchor_peerhosts" x:Uid="SettingsPeerHostsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                        <Button Grid.Row="0" Grid.Column="2" x:Name="PairPeerButton" x:Uid="SettingsPeerPair" Click="OnPairPeer" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="SettingsPeerPairText" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Uid="SettingsPeerHostsHelp" Style="{StaticResource SettingsCardDescription}" />
+                    </Grid>
+
+                    <TextBlock x:Uid="SettingsPeerEmpty" Visibility="{x:Bind WorksWith.ShowNoPeers, Mode=OneWay}" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                    <ItemsControl x:Name="PeerHostList" ItemsSource="{x:Bind WorksWith.PeerHosts}" IsTabStop="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PeerHostRowViewModel">
+                                <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="12,10" Opacity="{x:Bind CardOpacity, Mode=OneWay}">
+                                    <Grid RowSpacing="10">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="4">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
+                                                    <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind IsOffline, Mode=OneWay}">
+                                                        <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock Text="{x:Bind Address, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
+                                                <Grid ColumnSpacing="10">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                    </Border>
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                    </Border>
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
+                                                        <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                                                               Text="{x:Bind CapabilitiesText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                </Grid>
+                                            </StackPanel>
+                                            <ToggleSwitch Grid.Column="1" x:Uid="SettingsPeerSwitch" IsOn="{x:Bind IsOn, Mode=TwoWay}" AutomationProperties.Name="{x:Bind AutoSwitch, Mode=OneWay}"
+                                                          VerticalAlignment="Top" MinWidth="0" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" x:Uid="SettingsPeerTest" Command="{x:Bind TestCommand}" IsEnabled="{x:Bind NotBusy, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                                    AutomationProperties.Name="{x:Bind AutoTest, Mode=OneWay}">
+                                                <Grid ColumnSpacing="8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <FontIcon Grid.Column="0" Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                                    <TextBlock Grid.Column="1" x:Uid="SettingsPeerTestText" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Button>
+                                            <Button Grid.Column="1" x:Uid="SettingsPeerRemove" Tag="{x:Bind}" Click="OnRemovePeer" HorizontalAlignment="Stretch"
+                                                    AutomationProperties.Name="{x:Bind AutoRemove, Mode=OneWay}">
+                                                <Grid ColumnSpacing="8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <FontIcon Grid.Column="0" Glyph="&#xE74D;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                                                    <TextBlock Grid.Column="1" x:Uid="SettingsPeerRemoveText" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Button>
+                                        </Grid>
+                                        <ProgressBar Grid.Row="2" IsIndeterminate="True" Visibility="{x:Bind Busy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
             <!-- ComfyUI generation backend card -->
             <Border x:Name="Anchor_comfyui" Style="{StaticResource SettingsCard}">
                 <StackPanel Spacing="12">
