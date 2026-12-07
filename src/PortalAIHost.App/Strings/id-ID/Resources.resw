@@ -1615,4 +1615,19 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
+    <value>Tugas terbaru</value>
+  </data>
+  <data name="HomeRecentJobsEmpty.Text" xml:space="preserve">
+    <value>Belum ada tugas latar belakang terbaru.</value>
+  </data>
+  <data name="HomeGpuPausedChip.Text" xml:space="preserve">
+    <value>Dijeda untuk gim</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tugas latar belakang dijeda saat gim layar penuh atau aplikasi grafis berat berjalan.</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dijeda untuk gim</value>
+  </data>
 </root>

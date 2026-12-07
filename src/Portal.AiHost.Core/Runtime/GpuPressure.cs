@@ -92,10 +92,13 @@ public sealed class GpuPressureTracker
         }
     }
 
+    public event Action<string>? StateChanged;
+
     /// <summary>Feeds one sample; null when the source has nothing yet (counts as no data, not as quiet).</summary>
     public void Update(GpuPressureReading? reading)
     {
         var (raw, info) = Evaluate(reading);
+        string? transitioned = null;
         lock (_gate)
         {
             _info = info;
@@ -121,8 +124,10 @@ public sealed class GpuPressureTracker
             {
                 _state = raw;
                 _reason = info.Reason;
+                transitioned = raw;
             }
         }
+        if (transitioned is not null) StateChanged?.Invoke(transitioned);
     }
 
     private (string Raw, GpuPressureInfo Info) Evaluate(GpuPressureReading? r)

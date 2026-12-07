@@ -90,6 +90,22 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _profileRouteTip = "";
     [ObservableProperty] private bool _hasProfileRouteBadge;
 
+    // Recent jobs & interactive GPU pause chip.
+    public System.Collections.ObjectModel.ObservableCollection<string> RecentJobs { get; } = [];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NoRecentJobs))]
+    private bool _hasRecentJobs;
+    public bool NoRecentJobs => !HasRecentJobs;
+    [ObservableProperty] private bool _pausedForGpu;
+
+    public void ApplyEventsFeed(bool pausedForGpu, IReadOnlyList<string> titles)
+    {
+        PausedForGpu = pausedForGpu;
+        RecentJobs.Clear();
+        foreach (var title in titles) RecentJobs.Add(title);
+        HasRecentJobs = RecentJobs.Count > 0;
+    }
+
     private IReadOnlyList<CatalogueModelSummary> _catalogModels = [];
 
     // First-run panel.
