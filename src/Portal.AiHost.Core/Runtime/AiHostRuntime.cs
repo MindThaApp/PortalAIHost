@@ -121,6 +121,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private int _inFlight;
     private volatile bool _stopping;
 
+    /// <summary>Titles-only host job/engine event feed and interactive GPU pause state.</summary>
+    public Services.UnattendedBatchScheduler BatchScheduler { get; } = new();
+
     private AiHostRuntime(AiHostRuntimeOptions options)
     {
         _o = options;
@@ -150,12 +153,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 }
 
                 EngineStateChanged?.Invoke(this, change);
+                BatchScheduler.RecordJobEvent($"{kind}-{Interlocked.Read(ref _revision)}", $"{kind} engine", change.State.ToString());
             };
         }
 
         StartEaseOffTimer();
         InitExternalBackends();
         MapEndpoints();
+        Pipeline.MapEventsFeed(BatchScheduler);
     }
 
     public ApiPipeline Pipeline { get; }
