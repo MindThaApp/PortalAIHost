@@ -203,6 +203,10 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public Task<HostSnapshot> GetStatusAsync(CancellationToken ct = default) => Task.FromResult(Snapshot());
 
+    public EventsFeedSnapshot EventsFeed { get; set; } = new(false, []);
+
+    public Task<EventsFeedSnapshot> GetEventsFeedAsync(CancellationToken ct = default) => Task.FromResult(EventsFeed);
+
     public Task<IReadOnlyList<PendingApproval>> ListApprovalsAsync(CancellationToken ct = default)
     {
         Require();

@@ -121,6 +121,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private int _inFlight;
     private volatile bool _stopping;
 
+    /// <summary>Titles-only host job/engine event feed and interactive GPU pause state.</summary>
+    public Services.UnattendedBatchScheduler BatchScheduler { get; } = new();
+
     private AiHostRuntime(AiHostRuntimeOptions options)
     {
         _o = options;
@@ -137,6 +140,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         {
             // The engines' own graphics use is subtracted before deciding whether another program is the cause.
             pressure.EngineOwn = pid => options.Supervisors.Values.OfType<IEngineProcess>().Any(s => s.ProcessId == pid);
+            pressure.StateChanged += state => BatchScheduler.UpdateInteractiveGpuState(state == GpuPressureStates.Busy);
+            BatchScheduler.UpdateInteractiveGpuState(pressure.Current.State == GpuPressureStates.Busy);
         }
 
         foreach (var (kind, sup) in options.Supervisors)
@@ -150,12 +155,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 }
 
                 EngineStateChanged?.Invoke(this, change);
+                BatchScheduler.RecordJobEvent($"{kind}-{Interlocked.Read(ref _revision)}", $"{kind} engine", change.State.ToString());
             };
         }
 
         StartEaseOffTimer();
         InitExternalBackends();
         MapEndpoints();
+        Pipeline.MapEventsFeed(BatchScheduler);
     }
 
     public ApiPipeline Pipeline { get; }
@@ -1341,16 +1348,31 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private ActivityTracker.RequestScope? BeginActivity(ApiContext ctx) =>
         ctx.Principal is { } p ? Activity.Begin(p.AppId) : null;
 
-    private static async Task<T> Generate<T>(ApiContext ctx, DeadlineScope deadline, Func<Task<T>> call)
+    private async Task<T> Generate<T>(ApiContext ctx, DeadlineScope deadline, Func<Task<T>> call)
     {
-        _ = ctx;
+        var jobId = ctx.RequestId;
+        var title = string.IsNullOrWhiteSpace(ctx.Principal?.AppId) ? "AI job" : $"{ctx.Principal.AppId} job";
+        BatchScheduler.RecordJobEvent(jobId, title, "running");
         try
         {
-            return await call().ConfigureAwait(false);
+            var result = await call().ConfigureAwait(false);
+            BatchScheduler.RecordJobEvent(jobId, title, "done");
+            return result;
         }
         catch (OperationCanceledException) when (deadline.IsDeadline)
         {
+            BatchScheduler.RecordJobEvent(jobId, title, "cancelled");
             throw Deadline(DeadlinePhases.Generating);
+        }
+        catch (OperationCanceledException)
+        {
+            BatchScheduler.RecordJobEvent(jobId, title, "cancelled");
+            throw;
+        }
+        catch
+        {
+            BatchScheduler.RecordJobEvent(jobId, title, "failed");
+            throw;
         }
     }
 
@@ -1358,11 +1380,12 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     {
         try
         {
-            var progress = pump is null ? null : new SyncProgress<QueueEvent>(e =>
+            var progress = new SyncProgress<QueueEvent>(e =>
             {
                 if (e.Kind == QueueEventKind.Queued)
                 {
-                    pump.Report(new PortalProgressEvent { Event = ProgressEvents.Queued, Position = e.Position });
+                    BatchScheduler.RecordJobEvent(ctx.RequestId, $"{kind} job", "queued");
+                    pump?.Report(new PortalProgressEvent { Event = ProgressEvents.Queued, Position = e.Position });
                 }
             });
             return await _o.Scheduler.AcquireAsync(ctx.CreateSchedulingRequest(kind), progress, ct).ConfigureAwait(false);

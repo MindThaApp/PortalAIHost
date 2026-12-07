@@ -1612,4 +1612,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
+    <value>最近的工作</value>
+  </data>
+  <data name="HomeRecentJobsEmpty.Text" xml:space="preserve">
+    <value>目前沒有最近的背景工作。</value>
+  </data>
+  <data name="HomeGpuPausedChip.Text" xml:space="preserve">
+    <value>因遊戲已暫停</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>執行全螢幕遊戲或高負載圖形應用程式時，背景工作會暫停。</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>因遊戲已暫停</value>
+  </data>
 </root>

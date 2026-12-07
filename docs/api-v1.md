@@ -1748,3 +1748,17 @@ Use these messages to change them; generic `settings.set` preserves the host-own
 - Nothing is moved or deleted when the folder changes. The previous store folder is kept in
   `previous_store_folders`; its models stay listed (with `store_folder`) so their space can be freed with
   `models.remove`.
+
+## GET /v1/events/feed
+
+Authenticated loopback-only read-only feed of recent host engine/job events (titles and status only — never prompt or document content).
+
+Response (`200 OK`, `application/json`):
+```json
+{
+  "paused_for_gpu": false,
+  "events": [
+    { "job_id": "chat-2", "title": "chat engine", "status": "Ready", "timestamp": "2026-12-07T09:25:00Z" }
+  ]
+}
+```

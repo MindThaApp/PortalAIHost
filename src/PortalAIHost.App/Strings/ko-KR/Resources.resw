@@ -1615,4 +1615,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
+    <value>최근 작업</value>
+  </data>
+  <data name="HomeRecentJobsEmpty.Text" xml:space="preserve">
+    <value>최근 백그라운드 작업이 아직 없습니다.</value>
+  </data>
+  <data name="HomeGpuPausedChip.Text" xml:space="preserve">
+    <value>게임으로 인해 일시 중지됨</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>전체 화면 게임이나 고사양 그래픽 앱이 실행되는 동안 백그라운드 작업이 일시 중지됩니다.</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>게임으로 인해 일시 중지됨</value>
+  </data>
 </root>

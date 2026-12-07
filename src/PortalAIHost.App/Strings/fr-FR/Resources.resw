@@ -1615,4 +1615,19 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
   <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
+    <value>Tâches récentes</value>
+  </data>
+  <data name="HomeRecentJobsEmpty.Text" xml:space="preserve">
+    <value>Aucune tâche d'arrière-plan récente pour le moment.</value>
+  </data>
+  <data name="HomeGpuPausedChip.Text" xml:space="preserve">
+    <value>En pause pour le jeu</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Les tâches d'arrière-plan sont mises en pause lorsqu'un jeu en plein écran ou une application graphique lourde est en cours.</value>
+  </data>
+  <data name="HomeGpuPausedChipBorder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>En pause pour le jeu</value>
+  </data>
 </root>

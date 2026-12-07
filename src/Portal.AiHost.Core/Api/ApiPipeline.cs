@@ -75,6 +75,37 @@ public sealed class ApiPipeline
             RequiresAuth: false, Disabled: true, RawBody: false));
     }
 
+    /// <summary>Maps the authenticated, titles-only read-only host events feed at <c>GET /v1/events/feed</c>.</summary>
+    public void MapEventsFeed(Services.UnattendedBatchScheduler scheduler)
+    {
+        ArgumentNullException.ThrowIfNull(scheduler);
+        Map("GET", "/v1/events/feed", async ctx =>
+        {
+            var items = scheduler.GetReadOnlyFeed(50);
+            using var ms = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(ms))
+            {
+                writer.WriteStartObject();
+                writer.WriteBoolean("paused_for_gpu", scheduler.IsPausedForInteractiveGpu);
+                writer.WritePropertyName("events");
+                writer.WriteStartArray();
+                foreach (var e in items)
+                {
+                    writer.WriteStartObject();
+                    writer.WriteString("job_id", e.JobId);
+                    writer.WriteString("title", e.Title);
+                    writer.WriteString("status", e.Status);
+                    writer.WriteString("timestamp", e.Timestamp);
+                    writer.WriteEndObject();
+                }
+                writer.WriteEndArray();
+                writer.WriteEndObject();
+            }
+
+            await ctx.WriteBytesAsync(200, "application/json; charset=utf-8", ms.ToArray()).ConfigureAwait(false);
+        }, requiresAuth: true);
+    }
+
     public async Task HandleAsync(ApiRequest request, IResponseSink sink)
     {
         ArgumentNullException.ThrowIfNull(request);

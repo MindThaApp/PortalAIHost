@@ -15,16 +15,19 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private readonly ShellViewModel _shell;
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
+    private readonly Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? _eventsFeedSource;
     private CatalogueModelSummary? _rec;
     private string _downloadState = "none";
     private int _loadVersion;
     private bool _loaded;
 
-    public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
+    public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings,
+        Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
+        _eventsFeedSource = eventsFeedSource;
         Live = new LiveViewModel(shell.Host, ui, strings);
         Health = new HealthViewModel(shell.Host, ui, strings);
         _shell.SnapshotChanged += OnSnapshot;
@@ -90,6 +93,46 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _profileRouteTip = "";
     [ObservableProperty] private bool _hasProfileRouteBadge;
 
+    // Recent jobs & interactive GPU pause chip.
+    public System.Collections.ObjectModel.ObservableCollection<string> RecentJobs { get; } = [];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NoRecentJobs))]
+    private bool _hasRecentJobs;
+    public bool NoRecentJobs => !HasRecentJobs;
+    [ObservableProperty] private bool _pausedForGpu;
+
+    public void ApplyEventsFeed(bool pausedForGpu, IReadOnlyList<string> titles)
+    {
+        PausedForGpu = pausedForGpu;
+        RecentJobs.Clear();
+        foreach (var title in titles) RecentJobs.Add(title);
+        HasRecentJobs = RecentJobs.Count > 0;
+    }
+
+    /// <summary>Pulls the latest titles-only events and GPU pause state from the host control channel.</summary>
+    public async Task RefreshEventsFeedAsync(CancellationToken ct = default)
+    {
+        if (_eventsFeedSource is not null)
+        {
+            var (paused, titles) = _eventsFeedSource();
+            _ui.Post(() => ApplyEventsFeed(paused, titles));
+            return;
+        }
+
+        try
+        {
+            var feed = await _shell.Host.GetEventsFeedAsync(ct).ConfigureAwait(false);
+            _ui.Post(() => ApplyEventsFeed(feed.PausedForGpu, feed.Titles));
+        }
+        catch (Exception)
+        {
+            // Host offline or transient pipe error; keep current UI state.
+        }
+    }
+
+    /// <summary>Synchronous wrapper for tests and snapshot updates.</summary>
+    public void RefreshEventsFeed() => _ = RefreshEventsFeedAsync();
+
     private IReadOnlyList<CatalogueModelSummary> _catalogModels = [];
 
     // First-run panel.
@@ -117,6 +160,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         var version = Interlocked.Increment(ref _loadVersion);
         if (!_shell.Snapshot.Connected) return;
         _ = Health.RefreshAsync(force: true);
+        _ = RefreshEventsFeedAsync();
         ModelCatalogView? view = null;
         int? apps = null;
         var failed = false;
@@ -260,6 +304,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Update()
     {
+        RefreshEventsFeed();
         var snap = _shell.Snapshot;
         NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
