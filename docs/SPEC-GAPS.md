@@ -105,6 +105,160 @@ apps' models" switch on the Apps page. Not built: the music Settings action (see
 | Store text naming apps needs real-install tests (OWNER 7; stay generic) | Naming Ollama, LM Studio, Jan |
 | Caption and OCR model licence call (3b) | Real caption and OCR |
 
+## 8. Feature spec: HomeLab dashboard tab
+
+Status: **TODO** (spec only; no UI or control-pipe implementation yet). Scope: a dedicated **HomeLab** tab inside the existing `PortalAIHost.App` window — **not** a separate application. It provides a single local-first operational view of **this PC**, **paired Hosts**, and **LAN backends** across common home-network setups (for example, a main PC plus a dual-boot Windows/Linux workstation and a NAS holding model storage or lightweight services).
+
+### 8.1 Goals and topology patterns
+
+- **Single pane of glass inside Portal AI Host:** keep HomeLab in the Host window (`PortalAIHost.App`) alongside Home, Models, Apps, and Devices rather than shipping another app or web UI.
+- **This PC:** live CPU/GPU/memory telemetry, unified-memory vs dedicated-VRAM breakdown, gaming/busy ease-off state, and disk/model storage usage.
+- **Paired Hosts:** paired Portal AI Host instances reachable over LAN TLS (`RemoteHostLink` / `ClientStateStore`, `docs/remote-v1.md`) or relay (`RemoteRoutes.Relay`), plus paired client devices managed in `DeviceStore` (`devices.json`).
+- **LAN backends:** external servers configured on private LAN addresses (`LoopbackGuard.IsPrivateLanAddress`, `BackendAddress.IsRemote` in `ExternalBackendHub` / `BackendStore`), ComfyUI (`ComfyUiBackend`), and future external image servers (such as Automatic1111 / Forge).
+- **Dual-boot workstation + NAS pattern (generic):**
+  - A dual-boot workstation (e.g., Windows running Portal AI Host vs Linux running Ollama, llama.cpp, or ComfyUI) may share one LAN IP and MAC address with mutually exclusive services. The dashboard treats each configured host/backend independently: whichever OS is booted shows `Online`, while the inactive OS entry shows `Offline` calmly (no error banners or retry storms).
+  - A NAS or low-power home server may expose mounted model folders or lightweight CPU/iGPU backends. Mounted network paths are never probed on a tight background timer so sleeping drives stay spun down.
+
+### 8.2 Hardware telemetry: CPU, GPU, memory, and ease-off
+
+| Metric | Existing source in repo | Gap / proposed addition |
+|---|---|---|
+| CPU cores & architecture | `WindowsHardwareProbe.ProbeAsync` (`HardwareProfile.CpuCores`, `Arch`) | Existing |
+| Engine CPU % | `UsageSampler.Get` (`HostUsage.CpuPercent`, sampled at most every 1.5 s via `ProcessUsageProbe`) | Add optional whole-system CPU % for the dashboard card (`ASSUMPTION`: read-only PDH/GetSystemTimes counter on Windows; omitted if unavailable) |
+| System RAM (total, available, limit, planned) | `WindowsHardwareProbe.GetMemory`, `AiHostRuntime.Memory` (`memory` block in `GET /host/status`: `ram_limit_bytes`, `ram_planned_bytes`, `ram_free_bytes`, per-slot `engines`) | Existing |
+| Discrete GPU VRAM & budget | `WindowsHardwareProbe` / `Dxgi` (`GpuProfile.VramBytes`, `VramBudgetBytes`), `UsageSampler` (`vram_used_bytes`), `NvmlProbe` (`NvmlDevice.TotalBytes`) | Existing |
+| Unified-memory VGM + shared pool | `GpuProfile.IsUnifiedMemory`, `VramBytes` (Variable Graphics Memory / dedicated pool), `SharedMemoryBytes` (shared system RAM pool), `EffectiveVramBytes` (`VramBytes + SharedMemoryBytes` on unified APUs) | Display dedicated/VGM and shared system pools side-by-side on unified-memory PCs (e.g., high-RAM APUs) with a clear note that shared pool draws from system RAM (avoid double-counting) |
+| GPU utilization & pressure | `GpuPressureTracker` (`gpu_pressure` in `GET /host/performance` via `PdhGpuSampleSource` / `PdhGpuMemorySource`: `state`, `gpu_utilisation_percent`, `other_processes_vram_bytes`, `reason`) | Surface directly on the This PC card (closes the UI half of section 6 "Another app is using the GPU") |
+| GPU / CPU temperature | Not probed today (`NvmlProbe` reads name, total memory, and compute capability only) | Proposed optional read-only thermal probe (`ASSUMPTION`: NVML `nvmlDeviceGetTemperature` on NVIDIA; optional vendor/OS read-only sensors where no admin rights or kernel drivers are required). When unavailable, omit cleanly rather than guessing |
+| Gaming / busy ease-off state | `GET /host/performance` (`eased_off_now`: `app_busy`, `fullscreen`, `gpu_busy`, `battery`; `ease_off` rules), `GamingPause.IsPaused` (`Core/Generation/GamingPause.cs`) | Show active ease-off / gaming-pause chips (e.g., "Eased off: full-screen app", "Video paused while gaming", "GPU busy: another app") |
+
+### 8.3 Disks and model storage use
+
+- **Existing sources:**
+  - `WindowsHardwareProbe.ReadDrives()` returns `DriveProfile(Root, FileSystem, FreeBytes)` for ready `Fixed` and `Removable` drives.
+  - `IModelStore` / `ModelStore` tracks `StoreLocation(Path, StoreId, FreeBytes, FileSystem)` and `StoredModel` (`Kind`, `Origin` = `Catalogue` vs `External`, `TotalBytes`, `Files`).
+  - `HealthChecker` (`disk` check) warns below 2 GB free and fails below 256 MB free on the models drive.
+- **Proposed additions:**
+  - **Drive capacity bars:** extend `DriveProfile` (or HomeLab snapshot DTO) with `TotalBytes` alongside `FreeBytes` for fixed/removable drives so the card can render used/free bars without changing `GET /host/status` compatibility.
+  - **Portal AI Host store breakdown:** aggregate `StoredModel.TotalBytes` by `Kind` (`chat`, `embedding`, `image`, `video`, `speech`, `vision`, `music`) plus downloaded engine flavours (`EngineCenter`) and temp/output caches (`GenerationOutputFolder`, `MusicOutputFolder`).
+  - **External discovered model folder breakdown:**
+    - Group user-adopted `ModelOrigin.External` files by parent directory to show where external weights live and how much space they occupy.
+    - Optional, **on-demand** read-only scan (`homelab.storage_scan`) of user-approved third-party model folders (e.g., Ollama, LM Studio, ComfyUI directories on local drives or mounted NAS paths) reporting folder name, file count, and byte total.
+    - Strictly read-only: never follows symlinks or junctions (matching `ModelStoreAdopt.cs` `SourceIsLink` invariant), never modifies or deletes external files, and never scans unmounted or sleeping network shares automatically.
+
+### 8.4 Engine routing map
+
+A compact routing table/card grid answering "which machine is serving each engine right now, and what happens if it goes offline":
+
+| Engine kind | Local engine / service | External / remote targets | Status chips & fallback |
+|---|---|---|---|
+| **Chat** (`chat`, plus `chat.2` when Model control is active) | `AiHostRuntime` / local engine | Paired Host (`serves_from: paired_pc`, `route`: `lan` or `relay`), `ExternalBackendHub` (`ollama`, `lmstudio`, `jan`, `llamacpp`, `koboldcpp`, `gpt4all`, `text-generation-webui`, `localai`, `vllm`, generic profile (`BuiltInProfiles.GenericId`)) | `Online`, `Offline`, `Loading`, `Busy`, `Degraded`; fallback target from `client_fallback` (`local` / `none`) and `BackendStoreData.FallbackToLocal` |
+| **Embeddings** (`embedding`) | `AiHostRuntime` / local embedding engine | Paired Host (`RemoteHostLink`), `ExternalBackendHub` profiles with `EmbeddingSupport == true` (e.g., Ollama, LM Studio, llama.cpp, KoboldCpp) | Same status chips + fallback target (`this_pc` or `none`) |
+| **Image** (`image`) | `GenerationService` (local sd.cpp) | `ComfyUiBackend` (`Core/Backends/ComfyUi/ComfyUiBackend.cs`), proposed **A1111 / Forge** external backend (not yet implemented; marked `TODO`) | Status from local engine or `ComfyUiBackend.GetConfig().Status`; fallback to local when configured |
+| **Video** (`video`) | `GenerationService` + `VideoUpscaleRunner` | `ComfyUiBackend` video workflows | Status + `GamingPause.IsPaused` badge when paused for a full-screen game |
+| **Speech** (`speech`) | `VoiceService` (`ISpeechEngine`, Pocket TTS / Kokoro / Whisper) | Local only in v1 (`ASSUMPTION`: remote speech routing may be added in a future remote-v2 milestone) | `Ready`, `Not installed`, `Busy` |
+
+- **Status chip rules:**
+  - Local engines reflect live `GET /host/status` (`models.<kind>.state` and `state`).
+  - Paired Host reflects `RemoteHostLink` (`RemoteLinkState`: `Connected`, `Connecting`, `Unreachable`, `Revoked`, `FingerprintChanged`) plus RTT and transport (`LAN` vs `Relay`).
+  - LAN backends reflect `ExternalBackendHub` live health checks (`HealthCheckInterval` default 30 s) and `ComfyUiBackend` last test status.
+  - Note: section 6 notes that client mode does not yet route to external models; the routing map shows the actual effective target and never implies unsupported routing.
+
+### 8.5 Wake-on-LAN (WoL)
+
+- **Opt-in MAC address storage:**
+  - Off/unset by default. Per paired LAN Host (`ClientRemote` in `client\remote.json`) or remote LAN backend (`StoredBackend` in `backends.json`, where `BackendAddress.IsRemote` is true), the user may optionally enter a 6-byte MAC address (`AA:BB:CC:DD:EE:FF` or `AA-BB-CC-DD-EE-FF`, normalised to uppercase colon-separated form).
+  - `ASSUMPTION`: an optional user-clicked "Detect MAC on LAN" helper may read the OS ARP cache for that already-configured private LAN IP to pre-fill the field for user confirmation, but no MAC is ever saved silently or scanned across the subnet.
+- **Magic packet format & transport:**
+  - Standard 102-byte WoL payload: 6 bytes of `0xFF` followed by 16 repetitions of the target 6-byte MAC address.
+  - Sent via **UDP port 9** to the **local subnet directed broadcast address** of the active private-LAN network interface matching the target's subnet (falling back to `255.255.255.255` bound to that private-LAN NIC only if subnet mask lookup fails). Never routed over the internet or the relay.
+- **Explicit user action only:**
+  - Triggered strictly by an explicit **"Wake machine"** button click in the HomeLab tab (or command palette confirmation).
+  - Never triggered automatically on app launch, background health check, or incoming `/v1/*` or `/host/*` API request, so a sleeping workstation is never woken unexpectedly.
+- **Readiness polling:**
+  - After sending the magic packet, the host starts a bounded wake tracker (default timeout **90 s**, polling every **3 s**):
+    - For a paired Portal AI Host: probes LAN TLS `GET /host/ping` (signed via `RemoteHostLink`, LAN only).
+    - For a LAN backend: runs the backend's existing lightweight reachability/fingerprint probe (`ExternalBackendHub` / `ComfyUiBackend`).
+  - Pushes `event.homelab_wake` updates (`sent` -> `polling` with elapsed seconds -> `online` | `timed_out` | `failed`). User can cancel polling at any time.
+  - On timeout, displays plain guidance ("Machine did not answer after 90 s — check BIOS/UEFI Wake-on-LAN and network adapter power settings") with a manual Retry button.
+- **Security boundaries & assumptions:**
+  - **Control pipe only:** `homelab.wol_set_mac` and `homelab.wol_wake` exist exclusively on the per-user named pipe (`\\.\pipe\PortalAIHost.Control.<UserSID>`). No HTTP endpoint on loopback, LAN, or relay can trigger WoL or read stored MAC addresses.
+  - **Private LAN only:** refused when target address is loopback, non-RFC1918/non-link-local, or reachable only via relay (`RemoteRoutes.Relay`).
+  - **Rate limit:** at most one magic packet burst per target every **10 s** to prevent accidental spam.
+  - `ASSUMPTION`: target machine has BIOS/UEFI WoL enabled, Ethernet/WoL-capable NIC powered in S3/S5, and OS settings configured (Windows Fast Startup disabled or NIC wake enabled; Linux `ethtool -s <iface> wol g`).
+  - `ASSUMPTION`: on a dual-boot workstation, WoL boots the firmware's default OS entry; Portal AI Host does not select or switch boot targets.
+
+### 8.6 Control-pipe and remote-API extensions (existing vs proposed)
+
+**Existing control-pipe messages (`src/Portal.AiHost.Contracts/ControlMessages.cs`) reused as-is:**
+- `status.get`, `performance.get`, `health.get`, `hardware.get`, `hardware.reprobe`, `activity.get`, `engines.list`, `remote.get`, `client.status`, `backends.get`, `backends.refresh`, `backends.set_fallback`, `comfyui.get`, `comfyui.test`, `store.cleanup_scan`.
+
+**Proposed additive control-pipe messages (`ControlTypes`):**
+
+| Message type | Direction | Payload / Answer | Notes |
+|---|---|---|---|
+| `homelab.get` | UI -> Host | Request: none; Answer: `HomeLabSnapshot` | Returns this PC telemetry + ease-off, drive/store summary, engine routing map, paired Host status, and LAN backend statuses. Fast, non-blocking (uses cached probe data; no network scan). |
+| `homelab.refresh` | UI -> Host | Request: optional `{ "target_id": "..." }`; Answer: `HomeLabSnapshot` | Runs on-demand reachability checks for paired Host / LAN backends and refreshes local hardware/usage snapshot. |
+| `homelab.storage_scan` | UI -> Host | Request: optional `{ "include_external_folders": true }`; Answer: `HomeLabStorageReport` | Computes per-kind Portal store sizes and read-only external model folder totals on demand (never automatic on background timer). |
+| `homelab.wol_set_mac` | UI -> Host | Request: `{ "target_kind": "paired_host" \| "backend", "target_id": "...", "mac": "AA:BB:CC:DD:EE:FF" \| null }`; Answer: `HomeLabSnapshot` | Validates and atomically saves (or clears when `null`) the opt-in MAC address in `client\remote.json` or `backends.json`. |
+| `homelab.wol_wake` | UI -> Host | Request: `{ "target_kind": "paired_host" \| "backend", "target_id": "..." }`; Answer: `{ "wake_id": "...", "status": "sent", "timeout_seconds": 90 }` | Validates private-LAN target + rate limit, sends UDP port 9 magic packet on local subnet, starts bounded readiness polling. |
+| `homelab.wol_cancel` | UI -> Host | Request: `{ "wake_id": "..." }`; Answer: `ok` | Stops readiness polling early. |
+| `event.homelab_wake` | Host -> UI push | `{ "wake_id": "...", "target_id": "...", "state": "sent" \| "polling" \| "online" \| "timed_out" \| "failed", "elapsed_seconds": 12, "reason": null }` | Live wake-polling progress pushed over the control pipe. |
+
+**Existing remote HTTP API endpoints (`docs/api-v1.md`, `docs/remote-v1.md`) reused for paired Hosts:**
+- `GET /host/ping` (signed on LAN/relay), `GET /host/status` (`hardware`, `usage`, `memory`, `models`, `serves_from`, `route`), `GET /host/performance` (`gpu_pressure`, `eased_off_now`, `fit`), `GET /host/health` (`checks` including `disk`, `memory`, `ease_off`).
+
+**Proposed additive remote HTTP API extensions (optional, backward-compatible per `api-v1.md` §1):**
+- Optional `thermals` object on `GET /host/status` (or dedicated read-only `GET /host/telemetry` gated by paired-device signature + token): `{ "gpu_temp_c": 58, "cpu_temp_c": 52 }` — individual fields omitted when unreadable; older hosts omit the block completely.
+- Optional `storage` summary on `GET /host/status`: `{ "store_free_bytes": ..., "store_total_bytes": ..., "models_total_bytes": ... }` — byte counts only, never exposing local drive letters, file paths, or non-store drives over the network.
+- `ASSUMPTION`: no remote WoL route and no remote MAC-address field is ever added to the HTTP API.
+
+### 8.7 UI layout, localization, and accessibility
+
+- **Navigation entry (`src/PortalAIHost.App/MainWindow.xaml`):**
+  - Add `<NavigationViewItem x:Uid="NavHomeLab" Tag="homelab" ... />` in `NavigationView.MenuItems` (between `NavDevices` and `NavTryIt`), add `"homelab"` to `ShowRequest` page routing, and register a "Go to HomeLab" entry in the Command Palette (`Ctrl+K`).
+  - Page & ViewModel: `src/PortalAIHost.App/Pages/HomeLabPage.xaml` + `HomeLabViewModel.cs` (backed by `PipeHostControl` and `FakeHostControl` for design/UI tests).
+- **Card layout (responsive WinUI 3 grid, consistent with `HomePage.xaml` and `SettingsHome.xaml`):**
+  1. **Summary header bar:** online/offline node counts, current active route badge, ease-off/gaming badge if active, and a manual **Refresh** button.
+  2. **This PC card:** CPU %, RAM used/planned/limit bar, GPU card(s) with dedicated VRAM (or unified VGM + shared memory split), GPU utilization & pressure badge, optional temperature chip, and ease-off/gaming-pause banner with link to `Settings > Speed`.
+  3. **Disks & Model Storage card:** fixed-drive capacity bars, Portal store size breakdown by model kind, external/discovered model folder breakdown (with on-demand **Scan folders** button), and quick link to `Settings > Models` / Cleanup.
+  4. **Engine Routing Map card:** rows for Chat, Embeddings, Image, Video, Speech, and External backends showing active machine, transport chip (`Local`, `LAN`, `Relay`), status chip (`Online`, `Offline`, `Busy`, `Degraded`), and configured fallback target.
+  5. **Paired Hosts & LAN Backends section:** one card per paired Host (`ClientRemote`) and per remote LAN backend (`ExternalBackendHub` / `ComfyUiBackend` / future A1111) showing reachability, RTT / last-seen time, remote hardware summary (when paired Host is online), opt-in MAC configuration link, and **"Wake machine"** button with inline readiness-polling progress and Cancel action.
+- **Localization (20 locales):**
+  - Add all new `x:Uid` and code-behind strings across all 20 existing folders in `src/PortalAIHost.App/Strings/` (`ar-SA`, `de-DE`, `en-US`, `es-ES`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR`, `nl-NL`, `pl-PL`, `pt-BR`, `ru-RU`, `sv-SE`, `th-TH`, `tr-TR`, `vi-VN`, `zh-Hans`, `zh-Hant`), UTF-8 with BOM.
+  - Layout must wrap cleanly for long strings (`de-DE`) and mirror cleanly for right-to-left (`ar-SA`).
+- **Accessibility:**
+  - Full keyboard operability (`Tab` order across cards, `Enter`/`Space` on Refresh, Scan, Wake, and Cancel buttons).
+  - Screen-reader support: `AutomationProperties.Name` on every card action and progress bar; `AutomationProperties.LiveSetting="Polite"` for wake-polling state transitions and refresh results.
+  - Never rely on color alone for status chips (pair icon + text label: `Online`, `Offline`, `Busy`, `Degraded`).
+  - Support Light, Dark, and High Contrast themes, 100%/150%/200% DPI scaling, 200% text size, narrow windows, and Windows Reduced Motion (disable pulse/shimmer animations when reduced motion is enabled).
+
+### 8.8 Offline behaviour, privacy, and security rules
+
+- **100% offline capable:** zero internet requests; works on loopback and private LAN without any external service.
+- **Graceful offline states:** sleeping or powered-off paired Hosts and LAN backends show cached names, last-seen timestamps, `Offline` chips, and the Wake button (when MAC is configured) without blocking navigation or showing modal error dialogs.
+- **Relay-only awareness:** when a paired Host is reachable only via relay (`RemoteRoutes.Relay`) or this PC has no private-LAN interface, the **Wake machine** button is disabled with plain text ("Wake-on-LAN works on your local network only").
+- **Privacy & logging invariants:**
+  - Preserve `GpuPressureTracker` privacy: never report names, paths, or PIDs of other running programs.
+  - Preserve `ExternalBackendHubOptions.Log` discipline: logs contain fixed event words and internal ids only — never IP addresses, MAC addresses, hostnames, API keys, or file paths.
+  - Stored backend API keys remain DPAPI-protected (`BackendStore`) and are never included in `homelab.get`.
+  - No automatic subnet scanning (no ARP sweep, no port sweep); only user-paired hosts and user-added backends are queried.
+
+### 8.9 Test plan
+
+- **Core & server unit tests (`Portal.AiHost.Core.Tests`, `Portal.AiHost.Server.Tests`):**
+  - WoL magic packet builder: exact 102-byte payload (`6x 0xFF` + `16x MAC`), MAC parsing/normalisation, rejection of malformed/multicast/zero MACs, refusal for loopback/public/relay-only targets, 10 s per-target rate limit.
+  - Wake readiness state machine (with fake `TimeProvider` and stub probe): `sent` -> `polling` -> `online`, `sent` -> `polling` -> `timed_out` at 90 s, and early cancellation via `homelab.wol_cancel`.
+  - `HomeLabSnapshot` aggregation: discrete GPU vs unified-memory VGM + shared pool accounting, ease-off + `GpuPressure` + `GamingPause` badge precedence, engine routing map resolution across local / paired Host / LAN backends (including dual-boot mutually-exclusive online/offline entries) and fallback target display.
+  - Storage breakdown: per-kind `ModelStore` totals, external `ModelOrigin.External` folder grouping, symlink refusal (`SourceIsLink`), and graceful handling of unmounted/inaccessible drives.
+  - Control-pipe handler tests for `homelab.get`, `homelab.refresh`, `homelab.storage_scan`, `homelab.wol_set_mac`, `homelab.wol_wake`, `homelab.wol_cancel`, and `event.homelab_wake`, plus verification that no HTTP route exposes WoL or MAC addresses.
+- **ViewModel & UI tests (`PortalAIHost.App.Tests`):**
+  - `HomeLabViewModel` driven by `FakeHostControl`: initial load, offline paired Host + LAN backend rendering, Wake -> polling -> online UI state, Wake -> timeout guidance, relay-only Wake disabled state, and on-demand storage scan.
+- **On-screen & real-LAN verification (manual checklist, `UNVERIFIED` until run on hardware):**
+  - Light, Dark, and High Contrast themes; 100%, 150%, and 200% scale; 200% text size; narrow window wrapping; `ar-SA` RTL; `de-DE` long strings; keyboard-only + Narrator; Reduced Motion.
+  - Real unified-memory APU PC (verify VGM + shared pool display) and discrete NVIDIA/AMD PC (verify VRAM + `GpuPressure` + optional temperature).
+  - Real LAN Wake-on-LAN test against a sleeping paired workstation (verify UDP port 9 magic packet wakes target and polling flips to `Online`).
+
 ## Shipped, no action
 
 NVML probe and `hardware` block; flavour manifest, store and downloader; backend selector with bad marks; CUDA 12
