@@ -177,9 +177,25 @@ A model marked "This one may be too big for this PC" can still be downloaded, bu
 
 ### Add your own model
 
-**Add your own model...** lets you pick a `.gguf` file. The host makes its own copy in the models folder. Your original is
+**Add model** lets you pick a `.gguf` file. The host makes its own copy in the models folder. Your original is
 never changed or moved. The row is marked **Added by you**, and the host cannot estimate how much memory it needs, so try
 it and see. **Remove** on such a model deletes only the host's copy.
+
+### Using existing models on this PC (in place, read-only)
+
+Portal AI Host can also discover `.gguf` models you already have in other apps without copying them:
+
+- **Automatic check at startup:** a quick background check (up to 3 seconds) looks in known locations for Ollama, LM Studio,
+  Hugging Face cache, Jan, GPT4All, ComfyUI, and any folders you added. Found models show a source badge (for example
+  **From Ollama** or **From LM Studio**).
+- **Search for models:** on the **Models** page, scans your drives for `.gguf` and `.safetensors` files of at least
+  100 MB (up to 60 seconds, with a progress bar and **Cancel** button). Windows, Program Files, `$Recycle.Bin`, system
+  folders, and OneDrive cloud placeholders are skipped.
+- **Browse for models** and **Settings > Models > Other model folders:** pick a folder to watch for models, or view and
+  remove watched folders in Settings.
+- **Read-only and in place:** discovered files are never copied, moved, renamed, modified, or deleted. Unsupported formats
+  (such as `.safetensors` or diffusion-only `.gguf` files) appear greyed out with the reason in a tooltip. If a file
+  disappears on disk, it is marked **Missing**; choosing **Remove from list** only forgets the path.
 
 ### Free up space
 

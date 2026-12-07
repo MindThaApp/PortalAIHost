@@ -70,6 +70,7 @@ public static class SettingsSearchIndex
         // Models and storage
         new("SettingsModelsHeader", SettingsSections.Models, "storage"),
         new("SettingsFolder", SettingsSections.Models, "folder", "SettingsFolderHelp"),
+        new("SettingsOtherFoldersHeader", SettingsSections.Models, "watched", "SettingsOtherFoldersHelp"),
         new("SettingsMediaHeader", SettingsSections.Models, "media", "SettingsMediaHelp"),
         new("SettingsAppModelsHeader", SettingsSections.Models, "appmodels", "SettingsAppModelsHelp"),
         new("SettingsMusicHeader", SettingsSections.Models, "music", "SettingsMusicHelp"),

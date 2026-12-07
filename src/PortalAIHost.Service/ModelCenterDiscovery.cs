@@ -1,0 +1,407 @@
+using System.Text.Json;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Discovery;
+using Portal.AiHost.Core.Settings;
+using Portal.AiHost.Core.Store;
+using Portal.AiHost.Platform.Windows.Pipes;
+
+namespace PortalAIHost.Service;
+
+internal sealed partial class ModelCenter
+{
+    private readonly object _discoverySync = new();
+    private readonly CancellationTokenSource _discoveryLifetime = new();
+    private readonly HashSet<string> _dismissedPaths = new(StringComparer.OrdinalIgnoreCase);
+    private CancellationTokenSource? _userDiscoveryCts;
+    private Task _startupDiscoveryTask = Task.CompletedTask;
+    private Task _userDiscoveryTask = Task.CompletedTask;
+
+    /// <summary>Push sink for discovery progress events (set by <see cref="HostShell"/>).</summary>
+    public Func<DiscoveryProgressEvent, Task>? PushDiscovery { get; init; }
+
+    /// <summary>Optional path to persist dismissed external model paths so startup auto-detect does not re-add removed items.</summary>
+    public string? DismissedPathsFile { get; init; }
+
+    internal void LoadDismissedPaths()
+    {
+        if (string.IsNullOrEmpty(DismissedPathsFile) || !File.Exists(DismissedPathsFile))
+        {
+            return;
+        }
+
+        try
+        {
+            var list = JsonSerializer.Deserialize(File.ReadAllBytes(DismissedPathsFile), ServiceJsonContext.Default.ListString);
+            lock (_discoverySync)
+            {
+                _dismissedPaths.Clear();
+                foreach (var p in list ?? [])
+                {
+                    if (!string.IsNullOrWhiteSpace(p))
+                    {
+                        _dismissedPaths.Add(Path.GetFullPath(p));
+                    }
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+        }
+    }
+
+    private void RememberDismissedExternal(StoredModel model)
+    {
+        var paths = model.Files.Select(f => f.Path).Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+        if (paths.Count == 0)
+        {
+            return;
+        }
+
+        List<string> snapshot;
+        lock (_discoverySync)
+        {
+            foreach (var p in paths)
+            {
+                _dismissedPaths.Add(Path.GetFullPath(p));
+            }
+
+            snapshot = [.. _dismissedPaths];
+        }
+
+        SaveDismissedPaths(snapshot);
+    }
+
+    private void ClearDismissedUnder(string? folder)
+    {
+        List<string>? snapshot = null;
+        lock (_discoverySync)
+        {
+            if (string.IsNullOrWhiteSpace(folder))
+            {
+                if (_dismissedPaths.Count > 0)
+                {
+                    _dismissedPaths.Clear();
+                    snapshot = [];
+                }
+            }
+            else
+            {
+                var root = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar);
+                var removed = _dismissedPaths.RemoveWhere(p =>
+                    string.Equals(p, root, StringComparison.OrdinalIgnoreCase)
+                    || p.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase));
+                if (removed > 0)
+                {
+                    snapshot = [.. _dismissedPaths];
+                }
+            }
+        }
+
+        if (snapshot is not null)
+        {
+            SaveDismissedPaths(snapshot);
+        }
+    }
+
+    private void SaveDismissedPaths(List<string> snapshot)
+    {
+        if (string.IsNullOrEmpty(DismissedPathsFile))
+        {
+            return;
+        }
+
+        try
+        {
+            AtomicFile.WriteAllBytes(DismissedPathsFile,
+                JsonSerializer.SerializeToUtf8Bytes(snapshot, ServiceJsonContext.Default.ListString));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
+    private IReadOnlyList<DiscoveredModelEntry> FilterDismissed(IReadOnlyList<DiscoveredModelEntry> found)
+    {
+        lock (_discoverySync)
+        {
+            if (_dismissedPaths.Count == 0)
+            {
+                return found;
+            }
+
+            return found.Where(e => !_dismissedPaths.Contains(Path.GetFullPath(e.FilePath))).ToList();
+        }
+    }
+
+    /// <summary>
+    /// Runs the startup background auto-detect of known app locations (hard 3 s limit total).
+    /// Never blocks startup or the UI; cancels cleanly at the limit and surfaces what was found so far.
+    /// </summary>
+    public Task StartStartupDiscoveryAsync(DiscoveryOptions? options = null)
+    {
+        if (_disposed || _store is not IModelStoreDiscovery)
+        {
+            return Task.CompletedTask;
+        }
+
+        LoadDismissedPaths();
+        var effective = BuildOptions(options);
+        var token = _discoveryLifetime.Token;
+        var task = Task.Run(() => RunStartupDiscoveryAsync(effective, token), CancellationToken.None);
+        lock (_discoverySync)
+        {
+            _startupDiscoveryTask = task;
+        }
+
+        return task;
+    }
+
+    private async Task RunStartupDiscoveryAsync(DiscoveryOptions options, CancellationToken ct)
+    {
+        try
+        {
+            var result = await ModelDiscoveryScanner.ScanKnownLocationsAsync(options, progress: null, ct).ConfigureAwait(false);
+            if (_disposed || ct.IsCancellationRequested)
+            {
+                return;
+            }
+
+            var filtered = FilterDismissed(result.Models);
+            if (_store is IModelStoreDiscovery discovery && filtered.Count > 0)
+            {
+                var registered = await discovery.RegisterDiscoveredAsync(filtered, ct).ConfigureAwait(false);
+                if (registered.Count > 0)
+                {
+                    _lastStored = null;
+                    await PushDiscoveryAsync(new DiscoveryProgressEvent
+                    {
+                        State = StoreStates.Done,
+                        Fraction = 1,
+                        FoundCount = registered.Count,
+                    }).ConfigureAwait(false);
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+    }
+
+    /// <summary>
+    /// Starts a 60 s deep drive scan or a single-folder scan in the background.
+    /// Progress and completion arrive via <see cref="ControlTypes.EventDiscoveryProgress"/>.
+    /// </summary>
+    public async Task<Task> StartUserDiscoveryAsync(bool deepDriveScan, string? folder, DiscoveryOptions? options = null, IReadOnlyList<string>? rootsOverride = null)
+    {
+        if (_disposed)
+        {
+            throw new ControlPipeException(ErrorCodes.HostStopping, "The host is shutting down.");
+        }
+
+        if (_store is not IModelStoreDiscovery discovery)
+        {
+            throw new ControlPipeException(ErrorCodes.FeatureDisabled, "The models folder is not available.");
+        }
+
+        CancellationTokenSource cts;
+        lock (_discoverySync)
+        {
+            if (_userDiscoveryCts is not null)
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, "A model search is already running.");
+            }
+
+            cts = CancellationTokenSource.CreateLinkedTokenSource(_discoveryLifetime.Token);
+            _userDiscoveryCts = cts;
+        }
+
+        ClearDismissedUnder(deepDriveScan ? null : folder);
+        var effective = BuildOptions(options);
+        try
+        {
+            await PushDiscoveryAsync(new DiscoveryProgressEvent
+            {
+                State = StoreStates.Running,
+                Fraction = 0,
+                CurrentLocation = folder,
+            }).ConfigureAwait(false);
+        }
+        catch
+        {
+            EndUserDiscovery(cts);
+            throw;
+        }
+
+        var task = Task.Run(() => RunUserDiscoveryAsync(discovery, deepDriveScan, folder, effective, rootsOverride, cts), CancellationToken.None);
+        lock (_discoverySync)
+        {
+            _userDiscoveryTask = task;
+        }
+
+        return task;
+    }
+
+    private async Task RunUserDiscoveryAsync(
+        IModelStoreDiscovery discovery,
+        bool deepDriveScan,
+        string? folder,
+        DiscoveryOptions options,
+        IReadOnlyList<string>? rootsOverride,
+        CancellationTokenSource cts)
+    {
+        try
+        {
+            var progress = new SyncDiscoveryProgress(p => _ = PushDiscoveryAsync(new DiscoveryProgressEvent
+            {
+                State = StoreStates.Running,
+                Fraction = p.Fraction,
+                ScannedDirectories = p.ScannedDirectories,
+                FoundCount = p.FoundCount,
+                CurrentLocation = p.CurrentLocation,
+            }));
+
+            var result = deepDriveScan
+                ? await ModelDiscoveryScanner.ScanDrivesAsync(options, rootsOverride, progress, cts.Token).ConfigureAwait(false)
+                : await ModelDiscoveryScanner.ScanFolderAsync(folder ?? "", DiscoverySources.Watched, options.ExcludeStoreRoot, progress, cts.Token).ConfigureAwait(false);
+
+            if (result.Models.Count > 0 && !_disposed)
+            {
+                await discovery.RegisterDiscoveredAsync(result.Models, CancellationToken.None).ConfigureAwait(false);
+                _lastStored = null;
+            }
+
+            await PushDiscoveryAsync(new DiscoveryProgressEvent
+            {
+                State = result.Cancelled ? StoreStates.Cancelled : StoreStates.Done,
+                Fraction = 1,
+                FoundCount = result.Models.Count,
+            }).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            await PushDiscoveryAsync(new DiscoveryProgressEvent
+            {
+                State = StoreStates.Cancelled,
+                Fraction = 1,
+            }).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            await PushDiscoveryAsync(new DiscoveryProgressEvent
+            {
+                State = StoreStates.Failed,
+                Message = ex.Message,
+            }).ConfigureAwait(false);
+        }
+        finally
+        {
+            EndUserDiscovery(cts);
+        }
+    }
+
+    public void CancelDiscovery()
+    {
+        lock (_discoverySync)
+        {
+            try
+            {
+                _userDiscoveryCts?.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+        }
+    }
+
+    private void EndUserDiscovery(CancellationTokenSource cts)
+    {
+        lock (_discoverySync)
+        {
+            if (ReferenceEquals(_userDiscoveryCts, cts))
+            {
+                _userDiscoveryCts = null;
+            }
+        }
+
+        cts.Dispose();
+    }
+
+    private DiscoveryOptions BuildOptions(DiscoveryOptions? overrideOptions)
+    {
+        var watched = _settings().WatchedModelFolders ?? [];
+        if (overrideOptions is null)
+        {
+            return new DiscoveryOptions
+            {
+                ExcludeStoreRoot = _store?.Location.Path,
+                WatchedFolders = watched,
+            };
+        }
+
+        return new DiscoveryOptions
+        {
+            StartupTimeout = overrideOptions.StartupTimeout,
+            DeepScanTimeout = overrideOptions.DeepScanTimeout,
+            DeepScanMinBytes = overrideOptions.DeepScanMinBytes,
+            ExcludeStoreRoot = overrideOptions.ExcludeStoreRoot ?? _store?.Location.Path,
+            WatchedFolders = overrideOptions.WatchedFolders.Count > 0 ? overrideOptions.WatchedFolders : watched,
+            KnownLocationsOverride = overrideOptions.KnownLocationsOverride,
+        };
+    }
+
+    private Task PushDiscoveryAsync(DiscoveryProgressEvent e)
+    {
+        if (PushDiscovery is not { } sink)
+        {
+            return Task.CompletedTask;
+        }
+
+        try
+        {
+            return sink(e);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return Task.CompletedTask;
+        }
+    }
+
+    private async Task DisposeDiscoveryAsync()
+    {
+        try
+        {
+            _discoveryLifetime.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+
+        Task startup;
+        Task user;
+        lock (_discoverySync)
+        {
+            startup = _startupDiscoveryTask;
+            user = _userDiscoveryTask;
+        }
+
+        try
+        {
+            await Task.WhenAll(startup, user).WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+        }
+
+        _discoveryLifetime.Dispose();
+    }
+
+    private sealed class SyncDiscoveryProgress(Action<DiscoveryScanProgress> report) : IProgress<DiscoveryScanProgress>
+    {
+        public void Report(DiscoveryScanProgress value) => report(value);
+    }
+}

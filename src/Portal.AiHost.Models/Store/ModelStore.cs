@@ -117,6 +117,12 @@ internal sealed class ManifestModel
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UserAdded { get; set; }
 
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SourceApp { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? UnsupportedReason { get; set; }
+
     public List<ManifestFile> Files { get; init; } = new();
 }
 
@@ -1006,6 +1012,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 var copy = new ManifestModel
                 {
                     Id = m.Id, DisplayName = m.DisplayName, Kind = m.Kind, Engine = m.Engine, Origin = m.Origin, Folder = m.Folder, UserAdded = m.UserAdded,
+                    SourceApp = m.SourceApp, UnsupportedReason = m.UnsupportedReason,
                 };
                 newManifest.Models.Add(copy);
                 if (m.Origin == ModelOrigin.External)
@@ -1381,7 +1388,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
     private static bool Exists(string p) => File.Exists(p) || Directory.Exists(p);
 
     private StoredModel ToStored(ManifestModel m) =>
-        new(m.Id, m.DisplayName, m.Kind, m.Engine, m.Origin, m.Files.Select(f => ToStoredFile(f, m.Origin)).ToList(), m.UserAdded);
+        new(m.Id, m.DisplayName, m.Kind, m.Engine, m.Origin, m.Files.Select(f => ToStoredFile(f, m.Origin)).ToList(), m.UserAdded, m.SourceApp, m.UnsupportedReason);
 
     private StoredFile ToStoredFile(ManifestFile f, ModelOrigin origin)
     {

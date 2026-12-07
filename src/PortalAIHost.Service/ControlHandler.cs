@@ -304,6 +304,31 @@ internal sealed class ControlHandler(HostShell shell)
                 shell.Models.CancelOperation();
                 return ControlPipe.Ok(id);
 
+            case ControlTypes.DiscoverScan:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.DiscoveryScanCommand, optional: true);
+                await shell.StartDiscoveryScanAsync(cmd?.DeepDriveScan ?? true, cmd?.Folder).ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.DiscoverCancel:
+                shell.Models.CancelDiscovery();
+                return ControlPipe.Ok(id);
+
+            case ControlTypes.DiscoverAddFolder:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.DiscoveryFolderCommand)!;
+                var folders = await shell.AddWatchedFolderAsync(cmd.Path, ct).ConfigureAwait(false);
+                return Ok(id, new WatchedFoldersResult { Folders = folders }, AiHostJsonContext.Default.WatchedFoldersResult);
+            }
+
+            case ControlTypes.DiscoverRemoveFolder:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.DiscoveryFolderCommand)!;
+                var folders = shell.RemoveWatchedFolder(cmd.Path);
+                return Ok(id, new WatchedFoldersResult { Folders = folders }, AiHostJsonContext.Default.WatchedFoldersResult);
+            }
+
             case ControlTypes.ActivateModel:
                 await shell.ActivateAsync(Payload(r, AiHostJsonContext.Default.ActivateModelCommand)!.CatalogueId, ct)
                     .ConfigureAwait(false);
@@ -716,6 +741,7 @@ internal sealed class ControlHandler(HostShell shell)
         }
 
         next.PreviousStoreFolders = previous.Count == 0 ? null : previous.Take(MaxPreviousStoreFolders).ToList();
+        next.WatchedModelFolders = old.WatchedModelFolders;
         shell.Settings.Save(next);
         var restart = folderChanged;
         return new SettingsSaved

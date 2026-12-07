@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatico</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manuale</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Associa prima un PC.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Rimuovi dalla lista</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuove questo modello dalla lista senza eliminare o modificare il file su disco</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuove questo modello dalla lista senza eliminare o modificare il file su disco</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli una cartella da monitorare per i file modello. I modelli trovati vengono usati sul posto senza copiarli.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sfoglia cartelle modelli</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scegli una cartella da monitorare per i file modello. I modelli trovati vengono usati sul posto senza copiarli.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Scegli cartella</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Interrompi la ricerca dei modelli. I modelli trovati finora restano elencati.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annulla ricerca</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Interrompi la ricerca dei modelli. I modelli trovati finora restano elencati.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Annulla</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scansiona le unità alla ricerca di modelli .gguf e .safetensors esistenti (fino a 60 secondi). I file vengono usati sul posto e mai copiati o modificati.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerca modelli</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scansiona le unità alla ricerca di modelli .gguf e .safetensors esistenti (fino a 60 secondi). I file vengono usati sul posto e mai copiati o modificati.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Cerca modelli</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli una cartella su questo PC da monitorare sul posto per i modelli</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aggiungi cartella</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scegli una cartella su questo PC da monitorare sul posto per i modelli</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Aggiungi cartella</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Nessuna cartella aggiuntiva aggiunta.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Altre cartelle di modelli</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Cartelle aggiunte con Scegli cartella o qui. I modelli in queste cartelle vengono usati sul posto e non vengono mai copiati, spostati o eliminati.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Smetti di monitorare questa cartella. I file su disco non vengono mai eliminati.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Smetti di monitorare questa cartella. I file su disco non vengono mai eliminati.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Ricerca modelli annullata.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Ricerca annullata. {0} modello/i trovato/i finora.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>Trovati {0} modello/i su questo PC.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Nessun altro modello trovato su questo PC.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Ricerca modelli non riuscita: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Ricerca modelli... {0} trovato/i</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Ricerca modelli...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Mancante</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Questo file modello non è più nel percorso originale su disco. Scegli Rimuovi dalla lista per dimenticarlo.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Rimuovi cartella monitorata {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Da ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Trovato su questo PC</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>Da GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Da Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Da Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Da LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Da Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Cartella monitorata</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Non supportato</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Impossibile leggere questo file GGUF o utilizza una versione non supportata.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Questo modello GGUF è per la diffusione di immagini o video e non può essere eseguito nel motore chat.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Questo formato di modello non è supportato direttamente da Portal AI Host (è richiesto GGUF).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Il formato Safetensors non è supportato direttamente da Portal AI Host (è richiesto GGUF).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Dissociare questo PC?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Questo portatile dimenticherà {0} e smetterà di usarlo. Modelli e download non vengono toccati. Potrai associarlo di nuovo più tardi.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Dissocia</value></data>

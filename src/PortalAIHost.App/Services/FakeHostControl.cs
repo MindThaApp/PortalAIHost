@@ -92,6 +92,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 #pragma warning restore CS0067
     public event Action<StoreProgressEvent>? StoreProgress;
     public event Action<EngineDownloadEvent>? EngineDownload;
+    public event Action<DiscoveryProgressEvent>? DiscoveryProgress;
 
     /// <summary>Engines the fake lists, by id (the state changes when a download finishes).</summary>
     public List<EngineFlavourInfo> Engines { get; } =
@@ -274,7 +275,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Require();
         lock (_gate)
         {
-            IReadOnlySet<string> existing = Scenario == FakeScenario.Fresh ? new HashSet<string> { "chat-8b" } : new HashSet<string>();
+            var existing = _models.Where(m => m.ExistingCopy).Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+            if (Scenario == FakeScenario.Fresh) existing.Add("chat-8b");
             var upgrade = Scenario is FakeScenario.Loaded or FakeScenario.SafeMode ? "qwen3-30b" : null;
             if (!CatalogueAvailable)
                 return Task.FromResult(new ModelCatalogView(_models.Where(m => m.Installed).Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade) { CatalogueAvailable = false });
@@ -435,6 +437,59 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + Path.GetFileNameWithoutExtension(path) + "." });
         }
         return Task.CompletedTask;
+    }
+
+    public bool HoldDiscoveryScan { get; set; }
+    public List<string> DiscoveryScans { get; } = [];
+    public int CancelDiscoveryCalls { get; private set; }
+
+    public Task StartDiscoveryScanAsync(bool deepDriveScan = true, string? folder = null, CancellationToken ct = default)
+    {
+        Require();
+        DiscoveryScans.Add(folder ?? (deepDriveScan ? "<drives>" : "<known>"));
+        DiscoveryProgress?.Invoke(new DiscoveryProgressEvent { State = StoreStates.Running, Fraction = 0.5, FoundCount = 1, CurrentLocation = folder });
+        if (!HoldDiscoveryScan)
+        {
+            DiscoveryProgress?.Invoke(new DiscoveryProgressEvent { State = StoreStates.Done, Fraction = 1, FoundCount = 1 });
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task CancelDiscoveryScanAsync(CancellationToken ct = default)
+    {
+        CancelDiscoveryCalls++;
+        DiscoveryProgress?.Invoke(new DiscoveryProgressEvent { State = StoreStates.Cancelled, Fraction = 1 });
+        return Task.CompletedTask;
+    }
+
+    public Task<IReadOnlyList<string>> AddWatchedFolderAsync(string path, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var list = new List<string>(_settings.WatchedModelFolders ?? []);
+            if (!list.Contains(path, StringComparer.OrdinalIgnoreCase))
+            {
+                list.Add(path);
+            }
+
+            _settings.WatchedModelFolders = list;
+            return Task.FromResult<IReadOnlyList<string>>([.. list]);
+        }
+    }
+
+    public Task<IReadOnlyList<string>> RemoveWatchedFolderAsync(string path, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var list = (_settings.WatchedModelFolders ?? [])
+                .Where(p => !string.Equals(p, path, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            _settings.WatchedModelFolders = list.Count == 0 ? null : list;
+            return Task.FromResult<IReadOnlyList<string>>([.. list]);
+        }
     }
 
     public Task<string> GetStoreFolderAsync(CancellationToken ct = default) => Task.FromResult(_settings.ModelsFolder ?? "");
@@ -1742,6 +1797,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Id = m.Id, DisplayName = m.DisplayName, Kind = m.Kind, Engine = m.Engine, SizeBytes = m.SizeBytes,
         Quality = m.Quality, Recommended = m.Recommended, Installed = m.Installed, Active = m.Id == _activeId,
         FitsThisPc = m.FitsThisPc, Reason = m.Reason, UserAdded = m.UserAdded,
+        ExistingCopy = m.ExistingCopy, FilePath = m.FilePath,
+        SourceApp = m.SourceApp, Missing = m.Missing, UnsupportedReason = m.UnsupportedReason,
         Category = m.Category, ComingSoon = m.ComingSoon, MinVramGb = m.MinVramGb, RecommendedVramGb = m.RecommendedVramGb,
         Damaged = m.Installed && DamagedIds.Contains(m.Id),
         LastUsedAt = m.Installed ? DateTimeOffset.UtcNow.AddDays(-2) : null,

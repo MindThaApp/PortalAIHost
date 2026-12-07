@@ -412,3 +412,25 @@ public static class Routes
     public const string SpeechJobById = "/host/speech/jobs/{id}";
     public const string SpeechJobAudio = "/host/speech/jobs/{id}/audio";
 }
+
+/// <summary>Source app ids for models discovered in place on this PC.</summary>
+public static class DiscoverySources
+{
+    public const string Ollama = "ollama";
+    public const string LmStudio = "lm_studio";
+    public const string HuggingFace = "huggingface";
+    public const string Jan = "jan";
+    public const string Gpt4All = "gpt4all";
+    public const string ComfyUi = "comfyui";
+    public const string Watched = "watched";
+    public const string DriveScan = "drive_scan";
+}
+
+/// <summary>Reason codes when a discovered model file cannot be run directly by Portal AI Host.</summary>
+public static class DiscoveryUnsupportedReasons
+{
+    public const string Safetensors = "safetensors";
+    public const string CorruptGguf = "corrupt_gguf";
+    public const string DiffusionGguf = "diffusion_gguf";
+    public const string UnsupportedFormat = "unsupported_format";
+}

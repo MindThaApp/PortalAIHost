@@ -841,6 +841,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>स्वचालित</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>मैन्युअल</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>पहले एक पीसी पेयर करें।</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>सूची से हटाएँ</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिस्क पर फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिस्क पर फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ाइलों की निगरानी के लिए फ़ोल्डर चुनें। मिले मॉडल बिना कॉपी किए वहीं से उपयोग किए जाते हैं।</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मॉडल फ़ोल्डर चुनें</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल फ़ाइलों की निगरानी के लिए फ़ोल्डर चुनें। मिले मॉडल बिना कॉपी किए वहीं से उपयोग किए जाते हैं।</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>फ़ोल्डर चुनें</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल खोज रोकें। अब तक मिले मॉडल सूची में बने रहेंगे।</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>खोज रद्द करें</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल खोज रोकें। अब तक मिले मॉडल सूची में बने रहेंगे।</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मौजूदा .gguf और .safetensors मॉडल के लिए अपनी ड्राइव स्कैन करें (60 सेकंड तक)। फ़ाइलें वहीं से उपयोग होती हैं और कभी कॉपी या बदली नहीं जातीं।</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मॉडल खोजें</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मौजूदा .gguf और .safetensors मॉडल के लिए अपनी ड्राइव स्कैन करें (60 सेकंड तक)। फ़ाइलें वहीं से उपयोग होती हैं और कभी कॉपी या बदली नहीं जातीं।</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>मॉडल खोजें</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ाइलों को वहीं से देखने के लिए इस PC पर एक फ़ोल्डर चुनें</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>फ़ोल्डर जोड़ें</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>मॉडल फ़ाइलों को वहीं से देखने के लिए इस PC पर एक फ़ोल्डर चुनें</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>फ़ोल्डर जोड़ें</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>अभी तक कोई अतिरिक्त फ़ोल्डर नहीं जोड़ा गया है।</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>अन्य मॉडल फ़ोल्डर</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>फ़ोल्डर चुनें या यहाँ से जोड़े गए फ़ोल्डर। इनमें मौजूद मॉडल वहीं से उपयोग किए जाते हैं और कभी कॉपी, स्थानांतरित या हटाए नहीं जाते।</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस फ़ोल्डर की निगरानी बंद करें। डिस्क की फ़ाइलें कभी नहीं हटाई जातीं।</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस फ़ोल्डर की निगरानी बंद करें। डिस्क की फ़ाइलें कभी नहीं हटाई जातीं।</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>मॉडल खोज रद्द कर दी गई।</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>मॉडल खोज रद्द कर दी गई। अब तक {0} मॉडल मिले।</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>इस PC पर {0} मॉडल मिले।</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>इस PC पर कोई अतिरिक्त मॉडल नहीं मिला।</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>मॉडल खोज पूरी नहीं हो सकी: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>मॉडल खोजे जा रहे हैं... अब तक {0} मिले</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>मॉडल खोजे जा रहे हैं...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>लापता</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>यह मॉडल फ़ाइल अब डिस्क के मूल पथ पर नहीं है। इसे भूलने के लिए सूची से हटाएँ चुनें।</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>निगरानी वाला फ़ोल्डर {0} हटाएँ</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI से</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>इस PC पर मिला</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>GPT4All से</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Hugging Face से</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Jan से</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio से</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama से</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>निगरानी फ़ोल्डर</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>असमर्थित</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>यह GGUF फ़ाइल पढ़ी नहीं जा सकी या असमर्थित संस्करण का उपयोग करती है।</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>यह GGUF मॉडल छवि या वीडियो डिफ़्यूज़न के लिए है और चैट इंजन में नहीं चल सकता।</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>यह मॉडल फ़ाइल प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>इस पीसी को अनपेयर करें?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>यह लैपटॉप {0} को भूल जाएगा और उसका उपयोग बंद कर देगा। मॉडल और डाउनलोड को छुआ नहीं जाता। आप बाद में फिर से पेयर कर सकते हैं।</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>अनपेयर करें</value></data>

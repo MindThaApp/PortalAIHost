@@ -22,6 +22,7 @@ namespace PortalAIHost.Service;
 
 [JsonSourceGenerationOptions(WriteIndented = true)]
 [JsonSerializable(typeof(Dictionary<string, string>))]
+[JsonSerializable(typeof(List<string>))]
 [JsonSerializable(typeof(ModelNotesData))]
 internal sealed partial class ServiceJsonContext : JsonSerializerContext;
 
@@ -139,6 +140,12 @@ public sealed class HostShellOptions
 
     /// <summary>Overrides the estimated output megapixels per second for (tier, gpu); null uses the default baseline.</summary>
     public Func<string, bool, double>? UpscaleRate { get; init; }
+
+    /// <summary>Optional overrides for model discovery (used in tests).</summary>
+    public Portal.AiHost.Core.Discovery.DiscoveryOptions? DiscoveryOptions { get; init; }
+
+    /// <summary>Optional roots override for deep drive scans (used in tests).</summary>
+    public IReadOnlyList<string>? DiscoveryScanRoots { get; init; }
 }
 
 /// <summary>Test hooks for the LAN listener.</summary>
@@ -407,6 +414,8 @@ public sealed class HostShell : IAsyncDisposable
             isLoaded: IsLoaded, previousStores: previous)
         {
             ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
+            DismissedPathsFile = Path.Combine(root, "dismissed-models.json"),
+            PushDiscovery = PushDiscoveryAsync,
             Hooks = new ModelCenterHooks
             {
                 Notes = _notes = new ModelNotes(Path.Combine(root, "model-notes.json")),
@@ -566,6 +575,10 @@ public sealed class HostShell : IAsyncDisposable
 
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
         _ = Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None);
+        if (!_o.Paths.TestMode || _o.DiscoveryOptions is not null)
+        {
+            _ = Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions);
+        }
         _ = Task.Run(() => NotificationLoopAsync(_notifyStop.Token));
         if (_mediaPause is { } mediaPause)
         {
@@ -1049,7 +1062,10 @@ public sealed class HostShell : IAsyncDisposable
 
         foreach (var (kind, id) in map ?? [])
         {
-            if (await _store.GetAsync(id, ct).ConfigureAwait(false) is { IsComplete: true } stored && stored.Kind == kind)
+            if (await _store.GetAsync(id, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                && stored.Kind == kind
+                && stored.UnsupportedReason is null
+                && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path))))
             {
                 await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
             }
@@ -1063,6 +1079,16 @@ public sealed class HostShell : IAsyncDisposable
         if (stored is not { IsComplete: true })
         {
             throw new ControlPipeException(ErrorCodes.NotFound, "That model is not installed.");
+        }
+
+        if (stored.UnsupportedReason is not null)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "This model format is not supported.");
+        }
+
+        if (stored.Origin == ModelOrigin.External && stored.Files.Any(f => !File.Exists(f.Path)))
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, "This model file is missing from disk.");
         }
 
         // The owner's choice wins over a device's: the device's claim on this kind ends first.
@@ -1246,6 +1272,95 @@ public sealed class HostShell : IAsyncDisposable
         }
         catch (ObjectDisposedException)
         {
+        }
+    }
+
+    private async Task PushDiscoveryAsync(DiscoveryProgressEvent e)
+    {
+        try
+        {
+            await _pipe.BroadcastAsync(ControlTypes.EventDiscoveryProgress,
+                JsonSerializer.SerializeToElement(e, AiHostJsonContext.Default.DiscoveryProgressEvent)).ConfigureAwait(false);
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
+
+    internal Task StartDiscoveryScanAsync(bool deepDriveScan, string? folder) =>
+        Models.StartUserDiscoveryAsync(deepDriveScan, folder, _o.DiscoveryOptions, _o.DiscoveryScanRoots);
+
+    internal async Task<List<string>> AddWatchedFolderAsync(string folder, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(folder) || !Path.IsPathFullyQualified(folder))
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "Pick a full folder path.");
+        }
+
+        var full = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar);
+        if (!Directory.Exists(full))
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, "That folder was not found.");
+        }
+
+        if (_store is not null)
+        {
+            var storeRoot = Path.GetFullPath(_store.Location.Path).TrimEnd(Path.DirectorySeparatorChar);
+            if (string.Equals(full, storeRoot, StringComparison.OrdinalIgnoreCase)
+                || full.StartsWith(storeRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, "That folder is inside the host's own models folder.");
+            }
+        }
+
+        List<string> updated;
+        lock (_foldersLock)
+        {
+            var next = _settings.Current;
+            var list = new List<string>(next.WatchedModelFolders ?? []);
+            if (!list.Any(p => string.Equals(p.TrimEnd(Path.DirectorySeparatorChar), full, StringComparison.OrdinalIgnoreCase)))
+            {
+                list.Add(full);
+            }
+
+            next.WatchedModelFolders = list;
+            _settings.Save(next);
+            updated = [.. list];
+        }
+
+        if (_store is IModelStoreDiscovery discovery)
+        {
+            using var scanCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            scanCts.CancelAfter(_o.DiscoveryOptions?.DeepScanTimeout ?? TimeSpan.FromSeconds(30));
+            var result = await Portal.AiHost.Core.Discovery.ModelDiscoveryScanner
+                .ScanFolderAsync(full, DiscoverySources.Watched, _store?.Location.Path, ct: scanCts.Token)
+                .ConfigureAwait(false);
+            if (result.Models.Count > 0)
+            {
+                await discovery.RegisterDiscoveredAsync(result.Models, ct).ConfigureAwait(false);
+            }
+        }
+
+        return updated;
+    }
+
+    internal List<string> RemoveWatchedFolder(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder))
+        {
+            return [.. _settings.Current.WatchedModelFolders ?? []];
+        }
+
+        var full = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar);
+        lock (_foldersLock)
+        {
+            var next = _settings.Current;
+            var list = (next.WatchedModelFolders ?? [])
+                .Where(p => !string.Equals(p.TrimEnd(Path.DirectorySeparatorChar), full, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            next.WatchedModelFolders = list.Count == 0 ? null : list;
+            _settings.Save(next);
+            return list;
         }
     }
 

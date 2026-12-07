@@ -17,4 +17,14 @@ public sealed class WinUiModelFilePicker : IModelFilePicker
         var file = await picker.PickSingleFileAsync();
         return file?.Path;
     }
+
+    public async Task<string?> PickFolderAsync()
+    {
+        if (WindowHandle == IntPtr.Zero) return null;
+        var picker = new FolderPicker { SuggestedStartLocation = PickerLocationId.ComputerFolder, ViewMode = PickerViewMode.List };
+        picker.FileTypeFilter.Add("*");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, WindowHandle);
+        var folder = await picker.PickSingleFolderAsync();
+        return folder?.Path;
+    }
 }

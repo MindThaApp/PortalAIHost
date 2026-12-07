@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatisch</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Handmatig</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Koppel eerst een pc.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Uit lijst verwijderen</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een map om op modelbestanden te controleren. Gevonden modellen worden ter plekke gebruikt zonder te kopiëren.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Map kiezen</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies een map om op modelbestanden te controleren. Gevonden modellen worden ter plekke gebruikt zonder te kopiëren.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Map kiezen</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop het zoeken naar modellen. Modellen die tot nu toe zijn gevonden blijven staan.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken annuleren</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop het zoeken naar modellen. Modellen die tot nu toe zijn gevonden blijven staan.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan uw schijven op bestaande .gguf- en .safetensors-modellen (tot 60 seconden). Bestanden worden ter plekke gebruikt en nooit gekopieerd of gewijzigd.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken naar modellen</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan uw schijven op bestaande .gguf- en .safetensors-modellen (tot 60 seconden). Bestanden worden ter plekke gebruikt en nooit gekopieerd of gewijzigd.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Zoeken naar modellen</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een map op deze pc om modelbestanden ter plekke te volgen</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Map toevoegen</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies een map op deze pc om modelbestanden ter plekke te volgen</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Map toevoegen</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Nog geen extra mappen toegevoegd.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Andere modelmappen</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Mappen die u hebt toegevoegd via Map kiezen of hier. Modellen in deze mappen worden ter plekke gebruikt en nooit gekopieerd, verplaatst of verwijderd.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop met het volgen van deze map. Bestanden op schijf worden nooit verwijderd.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop met het volgen van deze map. Bestanden op schijf worden nooit verwijderd.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Zoeken naar modellen geannuleerd.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Zoeken geannuleerd. Tot nu toe {0} model(len) gevonden.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>{0} model(len) gevonden op deze pc.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Geen extra modellen gevonden op deze pc.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Zoeken naar modellen is niet voltooid: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Zoeken naar modellen... {0} gevonden</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Zoeken naar modellen...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Ontbreekt</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Dit modelbestand staat niet meer op het oorspronkelijke pad. Kies Uit lijst verwijderen om het te vergeten.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Gevolgde map {0} verwijderen</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Van ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Gevonden op deze pc</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>Van GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Van Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Van Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Van LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Van Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Gevolgde map</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Niet ondersteund</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Dit GGUF-bestand kon niet worden gelezen of gebruikt een niet-ondersteunde versie.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dit GGUF-model is voor beeld- of videodiffusie en werkt niet in de chat-engine.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Dit modelformaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Het Safetensors-formaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Deze pc ontkoppelen?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Deze laptop vergeet {0} en gebruikt hem niet meer. Modellen en downloads worden niet aangeraakt. Je kunt later opnieuw koppelen.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Ontkoppelen</value></data>

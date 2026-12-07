@@ -1,0 +1,628 @@
+using System.Text.RegularExpressions;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Store;
+
+namespace Portal.AiHost.Core.Discovery;
+
+/// <summary>One model file found in place on disk (read-only).</summary>
+public sealed record DiscoveredModelEntry(
+    string FilePath,
+    string DisplayName,
+    string Kind,
+    string Engine,
+    long SizeBytes,
+    string SourceApp,
+    string? UnsupportedReason = null);
+
+public sealed record DiscoveryKnownLocation(string Path, string SourceApp);
+
+public sealed record DiscoveryScanProgress(
+    int ScannedDirectories,
+    int FoundCount,
+    string? CurrentLocation,
+    double Fraction);
+
+public sealed record DiscoveryScanResult(
+    IReadOnlyList<DiscoveredModelEntry> Models,
+    bool TimedOut,
+    bool Cancelled);
+
+public sealed class DiscoveryOptions
+{
+    public static readonly TimeSpan DefaultStartupTimeout = TimeSpan.FromSeconds(3);
+    public static readonly TimeSpan DefaultDeepScanTimeout = TimeSpan.FromSeconds(60);
+    public const long DefaultDeepScanMinBytes = 100L * 1024 * 1024; // 100 MB
+
+    public TimeSpan StartupTimeout { get; init; } = DefaultStartupTimeout;
+    public TimeSpan DeepScanTimeout { get; init; } = DefaultDeepScanTimeout;
+    public long DeepScanMinBytes { get; init; } = DefaultDeepScanMinBytes;
+
+    /// <summary>Host's own store folder; files inside it are never registered as external discoveries.</summary>
+    public string? ExcludeStoreRoot { get; init; }
+
+    /// <summary>User-configured watched folders (Settings &gt; Models &gt; Other model folders).</summary>
+    public IReadOnlyList<string> WatchedFolders { get; init; } = [];
+
+    /// <summary>Optional override of known app locations (tests).</summary>
+    public IReadOnlyList<DiscoveryKnownLocation>? KnownLocationsOverride { get; init; }
+}
+
+/// <summary>
+/// Read-only scanner for local AI models across known apps, user-watched folders, and drives.
+/// Never copies, moves, renames, deletes, or writes to any scanned file, and never hydrates
+/// OneDrive/cloud placeholders (<see cref="FileAttributes.Offline"/>, <see cref="FileAttributes.ReparsePoint"/>,
+/// <c>RecallOnOpen</c>, <c>RecallOnDataAccess</c>).
+/// </summary>
+public static partial class ModelDiscoveryScanner
+{
+    private const FileAttributes RecallOnOpen = (FileAttributes)0x00040000;
+    private const FileAttributes RecallOnDataAccess = (FileAttributes)0x00400000;
+    private const FileAttributes CloudOrLinkMask =
+        FileAttributes.ReparsePoint | FileAttributes.Offline | RecallOnOpen | RecallOnDataAccess;
+
+    private static readonly StringComparison PathComparison =
+        OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
+    private static readonly StringComparer PathComparer =
+        OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+
+    private static readonly HashSet<string> EmbeddingArchitectures = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "bert", "nomic-bert", "nomic-bert-moe", "jina-bert-v2", "jina-bert-v3", "modern-bert", "neo-bert",
+    };
+
+    private static readonly HashSet<string> DiffusionArchitectures = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "flux", "sd", "sd15", "sd2", "sd3", "sdxl", "wan", "lumina", "chroma", "hidream",
+    };
+
+    private static readonly HashSet<string> SkippedDriveDirectories = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Windows",
+        "Program Files",
+        "Program Files (x86)",
+        "$Recycle.Bin",
+        "System Volume Information",
+        "Recovery",
+        "PerfLogs",
+        "$WinREAgent",
+        "Config.Msi",
+        "MSOCache",
+        "node_modules",
+        ".git",
+    };
+
+    internal static bool IsCloudOrLink(FileAttributes attrs) => (attrs & CloudOrLinkMask) != 0;
+
+    internal static bool ShouldSkipDirectory(DirectoryInfo dir, bool isDriveScan, string? excludeStoreRoot)
+    {
+        var attrs = dir.Attributes;
+        if (IsCloudOrLink(attrs))
+        {
+            return true;
+        }
+
+        if (isDriveScan)
+        {
+            if ((attrs & FileAttributes.System) != 0)
+            {
+                return true;
+            }
+
+            if (SkippedDriveDirectories.Contains(dir.Name))
+            {
+                return true;
+            }
+        }
+
+        if (!string.IsNullOrEmpty(excludeStoreRoot))
+        {
+            var full = Path.GetFullPath(dir.FullName).TrimEnd(Path.DirectorySeparatorChar);
+            var store = Path.GetFullPath(excludeStoreRoot).TrimEnd(Path.DirectorySeparatorChar);
+            if (string.Equals(full, store, PathComparison)
+                || full.StartsWith(store + Path.DirectorySeparatorChar, PathComparison))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Default well-known model folders on Windows for Ollama, LM Studio, Hugging Face, Jan, GPT4All, and ComfyUI.</summary>
+    public static IReadOnlyList<DiscoveryKnownLocation> DefaultKnownLocations(Func<string, string?>? getEnv = null)
+    {
+        getEnv ??= Environment.GetEnvironmentVariable;
+        var userProfile = getEnv("USERPROFILE");
+        if (string.IsNullOrWhiteSpace(userProfile))
+        {
+            userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        }
+
+        var localAppData = getEnv("LOCALAPPDATA");
+        if (string.IsNullOrWhiteSpace(localAppData))
+        {
+            localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        }
+
+        var appData = getEnv("APPDATA");
+        if (string.IsNullOrWhiteSpace(appData))
+        {
+            appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        }
+
+        var list = new List<DiscoveryKnownLocation>();
+        void Add(string? root, string source, params string[] parts)
+        {
+            if (string.IsNullOrWhiteSpace(root))
+            {
+                return;
+            }
+
+            var path = parts.Length == 0 ? root : Path.Combine([root, .. parts]);
+            list.Add(new DiscoveryKnownLocation(path, source));
+        }
+
+        Add(userProfile, DiscoverySources.Ollama, ".ollama", "models");
+        Add(userProfile, DiscoverySources.LmStudio, ".lmstudio", "models");
+        Add(userProfile, DiscoverySources.LmStudio, ".cache", "lm-studio", "models");
+        Add(userProfile, DiscoverySources.HuggingFace, ".cache", "huggingface", "hub");
+        Add(userProfile, DiscoverySources.Jan, "jan", "models");
+        Add(appData, DiscoverySources.Jan, "Jan", "data", "models");
+        Add(localAppData, DiscoverySources.Gpt4All, "nomic.ai", "GPT4All");
+        Add(userProfile, DiscoverySources.Gpt4All, ".cache", "gpt4all");
+        Add(userProfile, DiscoverySources.ComfyUi, "ComfyUI", "models");
+        Add(userProfile, DiscoverySources.ComfyUi, "Documents", "ComfyUI", "models");
+        Add(localAppData, DiscoverySources.ComfyUi, "ComfyUI", "models");
+        Add(appData, DiscoverySources.ComfyUi, "ComfyUI", "models");
+        return list;
+    }
+
+    /// <summary>
+    /// Scans known app locations and watched folders with a hard time limit (default 3 s).
+    /// Cancels cleanly at the limit and returns whatever was found so far.
+    /// </summary>
+    public static Task<DiscoveryScanResult> ScanKnownLocationsAsync(
+        DiscoveryOptions options,
+        IProgress<DiscoveryScanProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        return Task.Run(() => ScanKnownLocationsCore(options, progress, ct), CancellationToken.None);
+    }
+
+    private static DiscoveryScanResult ScanKnownLocationsCore(
+        DiscoveryOptions options,
+        IProgress<DiscoveryScanProgress>? progress,
+        CancellationToken ct)
+    {
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        if (options.StartupTimeout > TimeSpan.Zero && options.StartupTimeout != Timeout.InfiniteTimeSpan)
+        {
+            timeoutCts.CancelAfter(options.StartupTimeout);
+        }
+
+        var token = timeoutCts.Token;
+        var results = new List<DiscoveredModelEntry>();
+        var seen = new HashSet<string>(PathComparer);
+        var scannedDirs = 0;
+
+        var locations = new List<DiscoveryKnownLocation>(
+            options.KnownLocationsOverride ?? DefaultKnownLocations());
+        foreach (var watched in options.WatchedFolders)
+        {
+            if (!string.IsNullOrWhiteSpace(watched))
+            {
+                locations.Add(new DiscoveryKnownLocation(watched, DiscoverySources.Watched));
+            }
+        }
+
+        foreach (var loc in locations)
+        {
+            if (token.IsCancellationRequested)
+            {
+                break;
+            }
+
+            if (!Directory.Exists(loc.Path))
+            {
+                continue;
+            }
+
+            if (loc.SourceApp == DiscoverySources.Ollama || LooksLikeOllamaModelsFolder(loc.Path))
+            {
+                foreach (var entry in OllamaManifestParser.Scan(loc.Path, token))
+                {
+                    if (seen.Add(entry.FilePath))
+                    {
+                        results.Add(entry);
+                    }
+                }
+
+                scannedDirs++;
+                progress?.Report(new DiscoveryScanProgress(scannedDirs, results.Count, loc.Path, 0.5));
+                continue;
+            }
+
+            ScanDirectoryTree(
+                loc.Path,
+                loc.SourceApp,
+                minBytes: 0,
+                isDriveScan: false,
+                options.ExcludeStoreRoot,
+                results,
+                seen,
+                ref scannedDirs,
+                progress,
+                startTick: Environment.TickCount64,
+                totalBudget: options.StartupTimeout,
+                token);
+        }
+
+        var timedOut = timeoutCts.IsCancellationRequested && !ct.IsCancellationRequested;
+        return new DiscoveryScanResult(results, timedOut, ct.IsCancellationRequested);
+    }
+
+    /// <summary>
+    /// Scans a single user-picked folder (no minimum size filter, supports both Ollama roots and standard folders).
+    /// </summary>
+    public static Task<DiscoveryScanResult> ScanFolderAsync(
+        string folder,
+        string sourceApp = DiscoverySources.Watched,
+        string? excludeStoreRoot = null,
+        IProgress<DiscoveryScanProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        return Task.Run(() =>
+        {
+            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
+            {
+                return new DiscoveryScanResult([], TimedOut: false, Cancelled: ct.IsCancellationRequested);
+            }
+
+            var results = new List<DiscoveredModelEntry>();
+            var seen = new HashSet<string>(PathComparer);
+            var scannedDirs = 0;
+            if (LooksLikeOllamaModelsFolder(folder))
+            {
+                foreach (var entry in OllamaManifestParser.Scan(folder, ct))
+                {
+                    if (seen.Add(entry.FilePath))
+                    {
+                        results.Add(entry);
+                    }
+                }
+            }
+            else
+            {
+                ScanDirectoryTree(
+                    folder,
+                    sourceApp,
+                    minBytes: 0,
+                    isDriveScan: false,
+                    excludeStoreRoot,
+                    results,
+                    seen,
+                    ref scannedDirs,
+                    progress,
+                    startTick: Environment.TickCount64,
+                    totalBudget: DiscoveryOptions.DefaultDeepScanTimeout,
+                    ct);
+            }
+
+            return new DiscoveryScanResult(results, TimedOut: false, Cancelled: ct.IsCancellationRequested);
+        }, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Deep drive scan for <c>.gguf</c> and <c>.safetensors</c> files of at least 100 MB (default),
+    /// skipping Windows, Program Files, $Recycle.Bin, system folders, and cloud placeholders.
+    /// Enforces a hard 60 s limit and surfaces everything found so far on timeout or cancel.
+    /// </summary>
+    public static Task<DiscoveryScanResult> ScanDrivesAsync(
+        DiscoveryOptions options,
+        IReadOnlyList<string>? rootsOverride = null,
+        IProgress<DiscoveryScanProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        return Task.Run(() => ScanDrivesCore(options, rootsOverride, progress, ct), CancellationToken.None);
+    }
+
+    private static DiscoveryScanResult ScanDrivesCore(
+        DiscoveryOptions options,
+        IReadOnlyList<string>? rootsOverride,
+        IProgress<DiscoveryScanProgress>? progress,
+        CancellationToken ct)
+    {
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        if (options.DeepScanTimeout > TimeSpan.Zero && options.DeepScanTimeout != Timeout.InfiniteTimeSpan)
+        {
+            timeoutCts.CancelAfter(options.DeepScanTimeout);
+        }
+
+        var token = timeoutCts.Token;
+        var results = new List<DiscoveredModelEntry>();
+        var seen = new HashSet<string>(PathComparer);
+        var scannedDirs = 0;
+        var startTick = Environment.TickCount64;
+
+        var roots = rootsOverride ?? DefaultScanRoots();
+        foreach (var root in roots)
+        {
+            if (token.IsCancellationRequested)
+            {
+                break;
+            }
+
+            if (!Directory.Exists(root))
+            {
+                continue;
+            }
+
+            ScanDirectoryTree(
+                root,
+                DiscoverySources.DriveScan,
+                options.DeepScanMinBytes,
+                isDriveScan: true,
+                options.ExcludeStoreRoot,
+                results,
+                seen,
+                ref scannedDirs,
+                progress,
+                startTick,
+                options.DeepScanTimeout,
+                token);
+        }
+
+        var timedOut = timeoutCts.IsCancellationRequested && !ct.IsCancellationRequested;
+        return new DiscoveryScanResult(results, timedOut, ct.IsCancellationRequested);
+    }
+
+    private static IReadOnlyList<string> DefaultScanRoots()
+    {
+        try
+        {
+            return DriveInfo.GetDrives()
+                .Where(d => d.IsReady && d.DriveType is DriveType.Fixed or DriveType.Removable)
+                .Select(d => d.RootDirectory.FullName)
+                .ToList();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+    private static bool LooksLikeOllamaModelsFolder(string folder) =>
+        Directory.Exists(Path.Combine(folder, "manifests")) && Directory.Exists(Path.Combine(folder, "blobs"));
+
+    private static void ScanDirectoryTree(
+        string root,
+        string sourceApp,
+        long minBytes,
+        bool isDriveScan,
+        string? excludeStoreRoot,
+        List<DiscoveredModelEntry> results,
+        HashSet<string> seen,
+        ref int scannedDirs,
+        IProgress<DiscoveryScanProgress>? progress,
+        long startTick,
+        TimeSpan totalBudget,
+        CancellationToken ct)
+    {
+        var stack = new Stack<string>();
+        stack.Push(Path.GetFullPath(root));
+        var lastReportTick = Environment.TickCount64;
+
+        while (stack.Count > 0 && !ct.IsCancellationRequested)
+        {
+            var current = stack.Pop();
+            try
+            {
+                var currentInfo = new DirectoryInfo(current);
+                if (!currentInfo.Exists || ShouldSkipDirectory(currentInfo, isDriveScan, excludeStoreRoot))
+                {
+                    continue;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                continue;
+            }
+
+            scannedDirs++;
+            var now = Environment.TickCount64;
+            if (progress is not null && now - lastReportTick >= 150)
+            {
+                lastReportTick = now;
+                var budgetMs = Math.Max(1.0, totalBudget.TotalMilliseconds);
+                var fraction = Math.Clamp((now - startTick) / budgetMs, 0.02, 0.99);
+                progress.Report(new DiscoveryScanProgress(scannedDirs, results.Count, current, fraction));
+            }
+
+            IEnumerable<string> subDirs;
+            try
+            {
+                subDirs = Directory.EnumerateDirectories(current);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                subDirs = [];
+            }
+
+            foreach (var sub in subDirs)
+            {
+                if (ct.IsCancellationRequested)
+                {
+                    break;
+                }
+
+                try
+                {
+                    var di = new DirectoryInfo(sub);
+                    if (!ShouldSkipDirectory(di, isDriveScan, excludeStoreRoot))
+                    {
+                        stack.Push(sub);
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                }
+            }
+
+            IEnumerable<string> files;
+            try
+            {
+                files = Directory.EnumerateFiles(current);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
+            foreach (var file in files)
+            {
+                if (ct.IsCancellationRequested)
+                {
+                    break;
+                }
+
+                if (!IsCandidateModelExtension(file))
+                {
+                    continue;
+                }
+
+                if (IsSecondarySplitPart(file))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    var fi = new FileInfo(file);
+                    if (!fi.Exists || IsCloudOrLink(fi.Attributes))
+                    {
+                        continue;
+                    }
+
+                    if (fi.Length < minBytes)
+                    {
+                        continue;
+                    }
+
+                    var full = Path.GetFullPath(file);
+                    if (!seen.Add(full))
+                    {
+                        continue;
+                    }
+
+                    var inspected = InspectModelFile(full, fi.Length, sourceApp, displayNameOverride: null);
+                    if (inspected is not null)
+                    {
+                        results.Add(inspected);
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                }
+            }
+        }
+    }
+
+    internal static bool IsCandidateModelExtension(string filePath)
+    {
+        var ext = Path.GetExtension(filePath);
+        return string.Equals(ext, ".gguf", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(ext, ".safetensors", StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal static bool IsSecondarySplitPart(string filePath)
+    {
+        var match = SplitGgufRegex().Match(Path.GetFileName(filePath));
+        return match.Success
+            && int.TryParse(match.Groups[1].Value, out var part)
+            && part > 1;
+    }
+
+    /// <summary>
+    /// Inspects one model file strictly read-only. Returns a supported or unsupported entry.
+    /// </summary>
+    public static DiscoveredModelEntry? InspectModelFile(
+        string fullPath,
+        long sizeBytes,
+        string sourceApp,
+        string? displayNameOverride)
+    {
+        var ext = Path.GetExtension(fullPath);
+        if (string.Equals(ext, ".safetensors", StringComparison.OrdinalIgnoreCase))
+        {
+            var stem = displayNameOverride ?? Path.GetFileNameWithoutExtension(fullPath);
+            return new DiscoveredModelEntry(
+                fullPath,
+                stem,
+                ModelKinds.Chat,
+                "",
+                sizeBytes,
+                sourceApp,
+                DiscoveryUnsupportedReasons.Safetensors);
+        }
+
+        // GGUF file, or an Ollama sha256-* blob (which has no extension).
+        var isGgufExt = string.Equals(ext, ".gguf", StringComparison.OrdinalIgnoreCase);
+        var isOllamaBlob = sourceApp == DiscoverySources.Ollama && string.IsNullOrEmpty(ext);
+        if (!isGgufExt && !isOllamaBlob)
+        {
+            return null;
+        }
+
+        try
+        {
+            var info = GgufReader.Read(fullPath);
+            var arch = info.Architecture ?? "";
+            if (DiffusionArchitectures.Contains(arch))
+            {
+                var name = displayNameOverride ?? info.Name ?? Path.GetFileNameWithoutExtension(fullPath);
+                return new DiscoveredModelEntry(
+                    fullPath,
+                    name,
+                    ModelKinds.Image,
+                    "",
+                    sizeBytes,
+                    sourceApp,
+                    DiscoveryUnsupportedReasons.DiffusionGguf);
+            }
+
+            var kind = EmbeddingArchitectures.Contains(arch) ? ModelKinds.Embedding : ModelKinds.Chat;
+            var display = displayNameOverride
+                ?? (!string.IsNullOrWhiteSpace(info.Name) ? info.Name : Path.GetFileNameWithoutExtension(fullPath));
+            return new DiscoveredModelEntry(
+                fullPath,
+                display,
+                kind,
+                EngineKinds.LlamaServer,
+                sizeBytes,
+                sourceApp,
+                UnsupportedReason: null);
+        }
+        catch (GgufFormatException)
+        {
+            var name = displayNameOverride ?? Path.GetFileNameWithoutExtension(fullPath);
+            return new DiscoveredModelEntry(
+                fullPath,
+                name,
+                ModelKinds.Chat,
+                "",
+                sizeBytes,
+                sourceApp,
+                isGgufExt ? DiscoveryUnsupportedReasons.CorruptGguf : DiscoveryUnsupportedReasons.UnsupportedFormat);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    [GeneratedRegex("-(\\d{5})-of-(\\d{5})\\.gguf$", RegexOptions.IgnoreCase)]
+    private static partial Regex SplitGgufRegex();
+}

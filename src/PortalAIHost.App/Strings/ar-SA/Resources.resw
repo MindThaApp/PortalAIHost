@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>تلقائي</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>يدوي</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>اقرن كمبيوترًا أولًا.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>إزالة من القائمة</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف على القرص أو تعديله</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف على القرص أو تعديله</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر مجلدًا لمراقبة ملفات النماذج. تُستخدم النماذج المكتشفة في مكانها دون نسخ.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استعراض مجلدات النماذج</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر مجلدًا لمراقبة ملفات النماذج. تُستخدم النماذج المكتشفة في مكانها دون نسخ.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>اختيار مجلد</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إيقاف البحث عن النماذج. تبقى النماذج التي تم العثور عليها حتى الآن في القائمة.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إلغاء البحث</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إيقاف البحث عن النماذج. تبقى النماذج التي تم العثور عليها حتى الآن في القائمة.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فحص محركات الأقراص للبحث عن نماذج ‎.gguf و‎.safetensors الموجودة (حتى 60 ثانية). تُستخدم الملفات في مكانها ولا تُنسخ أو تُعدّل أبدًا.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث عن نماذج</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فحص محركات الأقراص للبحث عن نماذج ‎.gguf و‎.safetensors الموجودة (حتى 60 ثانية). تُستخدم الملفات في مكانها ولا تُنسخ أو تُعدّل أبدًا.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>البحث عن نماذج</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر مجلدًا على هذا الكمبيوتر لمراقبة ملفات النماذج في مكانها</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إضافة مجلد</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر مجلدًا على هذا الكمبيوتر لمراقبة ملفات النماذج في مكانها</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>إضافة مجلد</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>لم تتم إضافة مجلدات إضافية بعد.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>مجلدات النماذج الأخرى</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>المجلدات التي أضفتها عبر اختيار مجلد أو هنا. تُستخدم النماذج فيها في مكانها ولا تُنسخ أو تُنقل أو تُحذف أبدًا.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إيقاف مراقبة هذا المجلد. لا يتم حذف الملفات على القرص أبدًا.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إيقاف مراقبة هذا المجلد. لا يتم حذف الملفات على القرص أبدًا.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>تم إلغاء البحث عن النماذج.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>تم إلغاء البحث عن النماذج. تم العثور على {0} نموذجًا حتى الآن.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>تم العثور على {0} نموذجًا على هذا الكمبيوتر.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>لم يتم العثور على نماذج إضافية على هذا الكمبيوتر.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>لم يكتمل البحث عن النماذج: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>جارٍ البحث عن النماذج... تم العثور على {0}</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>جارٍ البحث عن النماذج...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>مفقود</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>ملف هذا النموذج لم يعد في مساره الأصلي على القرص. اختر إزالة من القائمة لنسيانه.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>إزالة المجلد المراقب {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>من ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>موجود على هذا الكمبيوتر</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>من GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>من Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>من Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>من LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>من Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>مجلد مراقب</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>غير مدعوم</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>تعذر قراءة ملف GGUF هذا أو أنه يستخدم إصدارًا غير مدعوم.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>نموذج GGUF هذا مخصص لتوليد الصور أو الفيديو ولا يمكن تشغيله في محرك المحادثة.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>تنسيق ملف النموذج هذا غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>تنسيق Safetensors غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>هل تريد إلغاء اقتران هذا الكمبيوتر؟</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>سينسى هذا الحاسوب المحمول {0} ويتوقف عن استخدامه. لا يتم المساس بالنماذج والتنزيلات. يمكنك الاقتران مجددًا لاحقًا.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>إلغاء الاقتران</value></data>

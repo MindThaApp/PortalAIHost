@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>自動</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>手動</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>請先配對電腦。</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>從清單移除</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>從清單中移除此模型，不會刪除或變更磁碟上的檔案</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>從清單中移除此模型，不會刪除或變更磁碟上的檔案</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇要監視模型檔案的資料夾。找到的模型會就地使用，不會複製。</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>瀏覽模型資料夾</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選擇要監視模型檔案的資料夾。找到的模型會就地使用，不會複製。</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>瀏覽模型</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>停止搜尋模型。目前已找到的模型會保留在清單中。</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消搜尋</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止搜尋模型。目前已找到的模型會保留在清單中。</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>取消</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>掃描您的磁碟機以尋找現有的 .gguf 與 .safetensors 模型（最多 60 秒）。檔案會就地使用，絕不複製或修改。</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>搜尋模型</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>掃描您的磁碟機以尋找現有的 .gguf 與 .safetensors 模型（最多 60 秒）。檔案會就地使用，絕不複製或修改。</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>搜尋模型</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在此電腦上選擇資料夾以就地監視模型檔案</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>新增資料夾</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在此電腦上選擇資料夾以就地監視模型檔案</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>新增資料夾</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>尚未新增額外資料夾。</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>其他模型資料夾</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>您透過「瀏覽模型」或在此處新增的資料夾。這些資料夾中的模型會就地使用，絕不複製、移動或刪除。</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>停止監視此資料夾。絕不會刪除磁碟上的檔案。</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止監視此資料夾。絕不會刪除磁碟上的檔案。</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>已取消模型搜尋。</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>已取消模型搜尋。目前已找到 {0} 個模型。</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>在此電腦上找到 {0} 個模型。</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>在此電腦上找不到其他模型。</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>模型搜尋未完成：{0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>正在搜尋模型... 已找到 {0} 個</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>正在搜尋模型...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>遺失</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>此模型檔案已不在磁碟上的原始路徑中。請選擇「從清單移除」以忘記該路徑。</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>移除監視的資料夾 {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>來自 ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>在此電腦上找到</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>來自 GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>來自 Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>來自 Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>來自 LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>來自 Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>監視的資料夾</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>不支援</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>無法讀取此 GGUF 檔案，或使用了不支援的版本。</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>此 GGUF 模型用於影像或視訊擴散，無法在聊天引擎中執行。</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host 不直接支援此模型檔案格式（需要 GGUF）。</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host 不直接支援 Safetensors 格式（需要 GGUF）。</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>要取消與此電腦的配對嗎?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>此筆記型電腦將忘記 {0} 並停止使用它。不會動到模型和下載內容。您之後可以再次配對。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>取消配對</value></data>
