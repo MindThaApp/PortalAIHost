@@ -50,11 +50,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _dialogs = dialogs;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.RemoteChanged += OnRemoteChanged;
+        DensityPreference.Changed += OnDensityPreferenceChanged;
         IdleChoices = new[] { _s.Get("Vm_Idle_Keep"), _s.Get("Vm_Idle_5"), _s.Get("Vm_Idle_10") };
         ThemeChoices = Names("Vm_Theme_", "System", "Light", "Dark");
         MaterialChoices = Names("Vm_Material_", "Mica", "Acrylic", "Solid");
         CornerChoices = Names("Vm_Corners_", "Rounded", "Square", "ExtraRound");
-        DensityChoices = Names("Vm_Density_", "Compact", "Standard", "Comfortable");
+        DensityChoices = Names("Vm_Density_", "Dense", "Compact", "Comfortable", "Spacious");
         TextChoices = Names("Vm_Text_", "Normal", "Larger", "Largest");
         MotionChoices = Names("Vm_Motion_", "Follow", "Reduced", "Off");
         ShowAppearance(shell.State.Appearance);
@@ -68,6 +69,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
+        DensityPreference.Changed -= OnDensityPreferenceChanged;
         DisposeHomePc();
         DisposeEngines();
     }
@@ -256,7 +258,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         Theme = (ThemeChoice)Math.Clamp(ThemeIndex, 0, 2),
         Material = (MaterialChoice)Math.Clamp(MaterialIndex, 0, 2),
         Corners = (CornerChoice)Math.Clamp(CornersIndex, 0, 2),
-        Density = (DensityChoice)Math.Clamp(DensityIndex, 0, 2),
+        Density = (DensityChoice)Math.Clamp(DensityIndex, 0, 3),
+        DensityVersion = AppearancePrefs.CurrentDensityVersion,
         TextStep = Math.Clamp(TextIndex, 0, 2),
         Motion = (MotionChoice)Math.Clamp(MotionIndex, 0, 2),
     };
@@ -266,7 +269,17 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         if (_appearanceLoading) return;
         var prefs = ReadAppearance();
         _shell.State.SaveAppearance(prefs);
+        DensityPreference.Set(prefs.Density);
         _applier?.Apply(prefs);
+    }
+
+    private void OnDensityPreferenceChanged(object? sender, EventArgs e)
+    {
+        var index = (int)DensityPreference.Current;
+        if (DensityIndex == index) return;
+        _appearanceLoading = true;
+        DensityIndex = index;
+        _appearanceLoading = false;
     }
 
     partial void OnThemeIndexChanged(int value) => AppearanceEdited();
@@ -282,6 +295,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         ShowAppearance(AppearancePrefs.Default);
         _shell.State.SaveAppearance(AppearancePrefs.Default);
+        DensityPreference.Set(AppearancePrefs.Default.Density);
         _applier?.Apply(AppearancePrefs.Default);
     }
 

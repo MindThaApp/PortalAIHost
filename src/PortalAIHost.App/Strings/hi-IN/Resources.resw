@@ -330,9 +330,17 @@ Esc: नया क्या है या डायलॉग बंद करे
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>गोल (डिफ़ॉल्ट)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>चौकोर</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>अधिक गोल</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>सघन</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>मानक (डिफ़ॉल्ट)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>सघन (डिफ़ॉल्ट)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>आरामदायक</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>बटन और टूलबार का घनत्व बदलें</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>बटन घनत्व</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>बटन घनत्व</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>आइटम के बीच कितनी जगह हो</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>अत्यंत सघन</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>विस्तृत</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>सघन</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>बटन घनत्व</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>बटन और टूलबार का घनत्व बदलें</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>सामान्य (डिफ़ॉल्ट)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>बड़ा</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>सबसे बड़ा</value></data>

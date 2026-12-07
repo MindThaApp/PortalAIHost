@@ -330,9 +330,17 @@ Esc: 새로운 기능 또는 대화 상자 닫기</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>둥글게(기본값)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>각지게</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>더 둥글게</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>좁게</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>표준(기본값)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>좁게(기본값)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>넓게</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>단추 및 도구 모음 밀도 전환</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>단추 밀도</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>단추 밀도</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>항목 사이의 간격 크기</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>조밀하게</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>여유롭게</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>좁게</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>단추 밀도</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>단추 및 도구 모음 밀도 전환</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>보통(기본값)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>크게</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>가장 크게</value></data>

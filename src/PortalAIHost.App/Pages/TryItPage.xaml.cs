@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -12,6 +13,7 @@ public sealed partial class TryItPage : Page
     {
         ViewModel = new TryItViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
         ViewModel.PropertyChanged += (_, e) =>
         {
             // Keep the newest words in view while an answer streams in.

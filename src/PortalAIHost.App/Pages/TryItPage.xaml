@@ -5,8 +5,8 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <ScrollViewer IsTabStop="False" x:Name="Scroller">
-        <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
-            <Grid ColumnSpacing="12">
+        <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+            <Grid x:Name="HeaderBar" ColumnSpacing="12" Background="Transparent">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -78,8 +78,8 @@
                     <KeyboardAccelerator Key="Enter" Modifiers="Control" Invoked="OnSendAccelerator" />
                 </TextBox.KeyboardAccelerators>
             </TextBox>
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}" Style="{StaticResource AccentButtonStyle}" />
+            <StackPanel Orientation="Horizontal" Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}">
+                <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}" Style="{StaticResource DensityAccentButtonStyle}" />
                 <Button x:Uid="TryItStop" Command="{x:Bind ViewModel.StopCommand}" />
             </StackPanel>
         </StackPanel>

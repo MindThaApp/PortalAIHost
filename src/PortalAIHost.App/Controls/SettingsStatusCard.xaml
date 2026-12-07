@@ -9,7 +9,7 @@
     <Border Style="{StaticResource SettingsCard}">
         <StackPanel Spacing="12">
             <Button x:Name="OpenButton" Click="OnOpen"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" BorderThickness="0" Background="Transparent"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" MinHeight="0" Padding="0" BorderThickness="0" Background="Transparent"
                     AutomationProperties.Name="{x:Bind Card.AutomationName, Mode=OneWay}"
                     AutomationProperties.HelpText="{x:Bind Card.AutomationHelp, Mode=OneWay}">
                 <Grid ColumnSpacing="12" Padding="0,4">

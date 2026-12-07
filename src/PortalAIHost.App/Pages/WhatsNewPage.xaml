@@ -4,8 +4,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <ScrollViewer IsTabStop="False">
-        <StackPanel Padding="32,24" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource TitleTextBlockStyle}" />
+        <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock x:Name="HeaderBar" Text="{x:Bind ViewModel.Heading}" Style="{StaticResource TitleTextBlockStyle}" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.Cards}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:WhatsNewCard">
@@ -19,7 +19,7 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Button x:Uid="WhatsNewDone" Style="{StaticResource AccentButtonStyle}" Click="OnDone" />
+            <Button x:Uid="WhatsNewDone" Style="{StaticResource DensityAccentButtonStyle}" Click="OnDone" />
         </StackPanel>
     </ScrollViewer>
 </Page>

@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Pages;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
@@ -35,8 +36,18 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
         Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); };
         Root.SizeChanged += (_, _) => UpdateCaptionRegions();
+        TitleBarArea.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
+        DensityMenu.Attach(TitleBarArea, AppServices.Strings);
+        DensityMenu.Attach(AppMenuButton, AppServices.Strings);
+        DensityMenu.Attach(PaletteButton, AppServices.Strings);
+        foreach (var navItem in Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<FrameworkElement>())
+        {
+            DensityMenu.Attach(navItem, AppServices.Strings);
+        }
+        DensityMenu.WireSubMenu(AppMenuFlyout, DensitySubMenu, AppServices.Strings);
+        DensityPreference.ChangeRequested += OnDensityRequested;
         AppServices.Appearance = this;
         VisibilityChanged += (_, e) =>
         {
@@ -51,6 +62,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AddShortcuts();
         Closed += (_, _) =>
         {
+            DensityPreference.ChangeRequested -= OnDensityRequested;
             // A removal of app access still waiting out its undo time is sent now, so it is never lost.
             try { Task.Run(_shell.FlushAsync).Wait(TimeSpan.FromSeconds(3)); }
             catch (AggregateException) { }
@@ -159,8 +171,21 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Root.Background = plain ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SolidBackgroundFillColorBaseBrush"] : null;
         PaletteCard.Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[plain ? "SolidBackgroundFillColorBaseBrush" : "AcrylicBackgroundFillColorDefaultBrush"];
         AppearanceMetrics.Instance.Set(prefs);
+        DensityPreference.Set(prefs.Density);
         ContentFrame.FontSize = AppearanceMath.BodyFontSize(prefs.TextStep);
         ApplyTitleBarColours();
+        DispatcherQueue?.TryEnqueue(UpdateCaptionRegions);
+    }
+
+    private void OnDensityRequested(object? sender, DensityChoice choice)
+    {
+        var updated = _shell.State.Appearance with
+        {
+            Density = choice,
+            DensityVersion = AppearancePrefs.CurrentDensityVersion,
+        };
+        _shell.State.SaveAppearance(updated);
+        Apply(AppOptions.WithOverrides(updated));
     }
 
     private bool ReducedMotion => AppearanceMath.ReducedMotion(_prefs.Motion, _uiSettings.AnimationsEnabled);

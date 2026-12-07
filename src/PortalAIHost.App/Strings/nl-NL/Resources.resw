@@ -330,9 +330,17 @@ Esc: Wat is er nieuw of een dialoog sluiten</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Afgerond (standaard)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Vierkant</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Extra rond</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compact</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Normaal (standaard)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compact (standaard)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Ruim</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dichtheid van knoppen en werkbalken wisselen</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Knopdichtheid</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Knopdichtheid</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hoeveel ruimte er tussen items zit</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Zeer compact</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Extra ruim</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Knopdichtheid</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Dichtheid van knoppen en werkbalken wisselen</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normaal (standaard)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Groter</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Grootst</value></data>

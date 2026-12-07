@@ -330,9 +330,17 @@ Esc: إغلاق «الجديد» أو مربع حوار</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>مستدير (افتراضي)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>مربع</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>شديد الاستدارة</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>مضغوط</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>قياسي (افتراضي)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>مضغوط (افتراضي)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>مريح</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تبديل كثافة الأزرار وشريط الأدوات</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>كثافة الأزرار</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>كثافة الأزرار</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>مقدار المسافة بين العناصر</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>كثيف</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>واسع</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>مضغوط</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>كثافة الأزرار</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>تبديل كثافة الأزرار وشريط الأدوات</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>عادي (افتراضي)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>أكبر</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>الأكبر</value></data>

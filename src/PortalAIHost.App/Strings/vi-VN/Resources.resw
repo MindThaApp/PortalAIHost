@@ -330,9 +330,17 @@ Esc: đóng Có gì mới hoặc hộp thoại</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Bo tròn (mặc định)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Vuông</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Bo tròn nhiều</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Gọn</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Tiêu chuẩn (mặc định)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Gọn (mặc định)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Thoải mái</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chuyển mật độ nút và thanh công cụ</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mật độ nút</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Mật độ nút</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Khoảng cách giữa các mục</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Dày đặc</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Rộng rãi</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Gọn</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Mật độ nút</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Chuyển mật độ nút và thanh công cụ</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Bình thường (mặc định)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Lớn hơn</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Lớn nhất</value></data>

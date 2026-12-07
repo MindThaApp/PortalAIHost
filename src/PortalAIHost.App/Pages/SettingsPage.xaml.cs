@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Pages.Settings;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
@@ -29,6 +30,7 @@ public sealed partial class SettingsPage : Page
         WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         Home = new SettingsHomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, ViewModel);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
         _homeControl = new SettingsHome(ViewModel, Home);
         _homeControl.OpenRequested += OpenLink;
         HomeHost.Content = _homeControl;

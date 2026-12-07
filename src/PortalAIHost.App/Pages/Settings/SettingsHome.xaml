@@ -23,28 +23,28 @@
         </InfoBar>
 
         <!-- Task chips: links into the right page and setting, never wizards. -->
-        <ctl:ChipWrap Spacing="8">
-            <Button x:Uid="SettingsChipFaster" Tag="speed/preset" Click="OnChip" CornerRadius="16" Padding="12,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE945;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+        <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}">
+            <Button x:Uid="SettingsChipFaster" Tag="speed/preset" Click="OnChip" Style="{StaticResource DensityChipButtonStyle}">
+                <StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE945;" Style="{StaticResource DensityButtonIcon}" />
                     <TextBlock x:Uid="SettingsChipFasterText" />
                 </StackPanel>
             </Button>
-            <Button x:Uid="SettingsChipPhone" Tag="devices/pair" Click="OnChip" CornerRadius="16" Padding="12,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE772;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+            <Button x:Uid="SettingsChipPhone" Tag="devices/pair" Click="OnChip" Style="{StaticResource DensityChipButtonStyle}">
+                <StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE772;" Style="{StaticResource DensityButtonIcon}" />
                     <TextBlock x:Uid="SettingsChipPhoneText" />
                 </StackPanel>
             </Button>
-            <Button x:Uid="SettingsChipApps" Tag="works-with/enable" Click="OnChip" CornerRadius="16" Padding="12,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE71B;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+            <Button x:Uid="SettingsChipApps" Tag="works-with/enable" Click="OnChip" Style="{StaticResource DensityChipButtonStyle}">
+                <StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE71B;" Style="{StaticResource DensityButtonIcon}" />
                     <TextBlock x:Uid="SettingsChipAppsText" />
                 </StackPanel>
             </Button>
-            <Button x:Uid="SettingsChipSpace" Tag="models/folder" Click="OnChip" CornerRadius="16" Padding="12,4">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE8B7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+            <Button x:Uid="SettingsChipSpace" Tag="models/folder" Click="OnChip" Style="{StaticResource DensityChipButtonStyle}">
+                <StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE8B7;" Style="{StaticResource DensityButtonIcon}" />
                     <TextBlock x:Uid="SettingsChipSpaceText" />
                 </StackPanel>
             </Button>

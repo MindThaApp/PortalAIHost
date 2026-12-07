@@ -330,9 +330,17 @@ Esc: Neuerungen oder einen Dialog schließen</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Abgerundet (Standard)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Eckig</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Stark abgerundet</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Kompakt</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standard (Standard)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Kompakt (Standard)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Großzügig</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dichte von Schaltflächen und Symbolleisten wechseln</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Schaltflächendichte</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Schaltflächendichte</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wie viel Platz zwischen den Elementen ist</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Sehr kompakt</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Sehr großzügig</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Schaltflächendichte</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Dichte von Schaltflächen und Symbolleisten wechseln</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normal (Standard)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Größer</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Am größten</value></data>

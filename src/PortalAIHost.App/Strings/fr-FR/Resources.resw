@@ -330,9 +330,17 @@ F1 : À propos
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Arrondis (par défaut)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Carrés</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Très arrondis</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compacte</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standard (par défaut)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compacte (par défaut)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Confortable</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Changer la densité des boutons et barres d'outils</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densité des boutons</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Densité des boutons</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Espacement entre les éléments</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Dense</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Spacieuse</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Compacte</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Densité des boutons</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Changer la densité des boutons et barres d'outils</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normale (par défaut)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Plus grande</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>La plus grande</value></data>

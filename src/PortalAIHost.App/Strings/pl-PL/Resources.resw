@@ -330,9 +330,17 @@ Esc: zamknij Co nowego lub okno dialogowe</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Zaokrąglone (domyślnie)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Kwadratowe</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Bardzo zaokrąglone</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Kompaktowa</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standardowa (domyślnie)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Kompaktowa (domyślnie)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Komfortowa</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Przełącz gęstość przycisków i pasków</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gęstość przycisków</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Gęstość przycisków</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ile miejsca jest między elementami</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Gęsta</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Przestronna</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Kompaktowa</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Gęstość przycisków</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Przełącz gęstość przycisków i pasków</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normalny (domyślnie)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Większy</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Największy</value></data>

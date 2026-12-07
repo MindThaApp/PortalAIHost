@@ -330,9 +330,17 @@ Esc: tutup Yang baru atau dialog</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Membulat (bawaan)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Persegi</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Sangat membulat</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Ringkas</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standar (bawaan)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Ringkas (bawaan)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Nyaman</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ubah kepadatan tombol dan bilah alat</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kepadatan tombol</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Kepadatan tombol</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Seberapa lebar ruang antar item</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Padat</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Lega</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Ringkas</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Kepadatan tombol</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Ubah kepadatan tombol dan bilah alat</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normal (bawaan)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Lebih besar</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Terbesar</value></data>

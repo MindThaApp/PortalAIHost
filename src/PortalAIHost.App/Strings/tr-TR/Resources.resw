@@ -330,9 +330,17 @@ Esc: Yenilikler'i veya bir iletişim kutusunu kapat</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Yuvarlak (varsayılan)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Kare</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Çok yuvarlak</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Sıkı</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standart (varsayılan)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Sıkı (varsayılan)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Rahat</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Düğme ve araç çubuğu yoğunluğunu değiştir</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Düğme yoğunluğu</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Düğme yoğunluğu</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öğeler arasında ne kadar boşluk olduğu</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Yoğun</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Geniş</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Sıkı</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Düğme yoğunluğu</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Düğme ve araç çubuğu yoğunluğunu değiştir</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normal (varsayılan)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Büyük</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>En büyük</value></data>

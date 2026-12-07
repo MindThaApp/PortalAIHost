@@ -330,9 +330,17 @@ Esc: закрыть «Что нового» или диалог</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Скруглённые (по умолчанию)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Квадратные</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Сильно скруглённые</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Компактная</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Обычная (по умолчанию)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Компактная (по умолчанию)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Просторная</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Переключить плотность кнопок и панелей</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Плотность кнопок</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Плотность кнопок</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сколько места между элементами</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Плотная</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Очень просторная</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Компактная</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Плотность кнопок</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Переключить плотность кнопок и панелей</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Обычный (по умолчанию)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Крупнее</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Самый крупный</value></data>

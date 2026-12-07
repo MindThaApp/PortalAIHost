@@ -330,9 +330,17 @@ Esc: cerrar Novedades o un cuadro de diálogo</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Redondeadas (predeterminado)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Cuadradas</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Muy redondeadas</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compacta</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Estándar (predeterminado)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compacta (predeterminado)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Cómoda</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cambiar la densidad de botones y barras</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densidad de botones</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Densidad de botones</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cuánto espacio hay entre los elementos</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Densa</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Espaciosa</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Compacta</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Densidad de botones</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Cambiar la densidad de botones y barras</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normal (predeterminado)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Más grande</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>La más grande</value></data>

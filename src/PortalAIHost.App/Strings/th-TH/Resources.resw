@@ -330,9 +330,17 @@ Esc: ปิดหน้ามีอะไรใหม่หรือกล่อ
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>มน (ค่าเริ่มต้น)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>เหลี่ยม</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>มนมาก</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>กะทัดรัด</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>มาตรฐาน (ค่าเริ่มต้น)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>กะทัดรัด (ค่าเริ่มต้น)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>สบาย</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สลับความหนาแน่นของปุ่มและแถบเครื่องมือ</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ความหนาแน่นของปุ่ม</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>ความหนาแน่นของปุ่ม</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ระยะห่างระหว่างรายการ</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>หนาแน่น</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>กว้างขวาง</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>กะทัดรัด</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>ความหนาแน่นของปุ่ม</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>สลับความหนาแน่นของปุ่มและแถบเครื่องมือ</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>ปกติ (ค่าเริ่มต้น)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>ใหญ่ขึ้น</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>ใหญ่ที่สุด</value></data>

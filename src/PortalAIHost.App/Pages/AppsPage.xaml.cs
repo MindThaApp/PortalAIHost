@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -11,6 +12,7 @@ public sealed partial class AppsPage : Page
     {
         ViewModel = new AppsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
         GuideLink.NavigateUri = new Uri(Links.UserGuideUrl);
     }
 

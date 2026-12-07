@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -13,6 +14,7 @@ public sealed partial class HomePage : Page
         ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         ViewModel.Health.Navigate = tag => Go(tag, typeof(SettingsPage));
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
     }
 
     public HomeViewModel ViewModel { get; }

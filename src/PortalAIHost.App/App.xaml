@@ -9,6 +9,44 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
             <svc:AppearanceMetrics x:Key="Metrics" />
+            <!-- Button and toolbar density styles: follow Settings > Appearance and toolbar context menus. -->
+            <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="MinHeight" Value="{Binding ButtonMinHeight, Source={StaticResource Metrics}}" />
+                <Setter Property="Padding" Value="{Binding ButtonPadding, Source={StaticResource Metrics}}" />
+                <Setter Property="FontSize" Value="{Binding ButtonFontSize, Source={StaticResource Metrics}}" />
+            </Style>
+            <Style TargetType="ToggleButton" BasedOn="{StaticResource DefaultToggleButtonStyle}">
+                <Setter Property="MinHeight" Value="{Binding ButtonMinHeight, Source={StaticResource Metrics}}" />
+                <Setter Property="Padding" Value="{Binding ButtonPadding, Source={StaticResource Metrics}}" />
+                <Setter Property="FontSize" Value="{Binding ButtonFontSize, Source={StaticResource Metrics}}" />
+            </Style>
+            <Style x:Key="DensityAccentButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="MinHeight" Value="{Binding ButtonMinHeight, Source={StaticResource Metrics}}" />
+                <Setter Property="Padding" Value="{Binding ButtonPadding, Source={StaticResource Metrics}}" />
+                <Setter Property="FontSize" Value="{Binding ButtonFontSize, Source={StaticResource Metrics}}" />
+            </Style>
+            <Style x:Key="DensityIconButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="MinHeight" Value="{Binding ButtonMinHeight, Source={StaticResource Metrics}}" />
+                <Setter Property="MinWidth" Value="{Binding IconButtonMinWidth, Source={StaticResource Metrics}}" />
+                <Setter Property="Padding" Value="{Binding ButtonPadding, Source={StaticResource Metrics}}" />
+                <Setter Property="FontSize" Value="{Binding ButtonFontSize, Source={StaticResource Metrics}}" />
+            </Style>
+            <Style x:Key="DensityChipButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="MinHeight" Value="{Binding ButtonMinHeight, Source={StaticResource Metrics}}" />
+                <Setter Property="Padding" Value="{Binding ChipPadding, Source={StaticResource Metrics}}" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="FontSize" Value="{Binding ButtonFontSize, Source={StaticResource Metrics}}" />
+            </Style>
+            <Style x:Key="DensityButtonIcon" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="{Binding ButtonIconSize, Source={StaticResource Metrics}}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+            </Style>
+            <Style x:Key="DensityButtonStack" TargetType="StackPanel">
+                <Setter Property="Orientation" Value="Horizontal" />
+                <Setter Property="Spacing" Value="{Binding ButtonSpacing, Source={StaticResource Metrics}}" />
+            </Style>
+
             <!-- Cards use theme brushes only, so the Fluent high-contrast branches apply. Radius and padding follow Settings. -->
             <Style x:Key="CardBorder" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
@@ -59,12 +97,12 @@
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
             <!-- The (i) button: quiet until hovered; the hover and press colours come from the button template. -->
-            <Style x:Key="InfoTipButtonStyle" TargetType="Button">
+            <Style x:Key="InfoTipButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Padding" Value="4" />
-                <Setter Property="MinWidth" Value="28" />
-                <Setter Property="MinHeight" Value="28" />
+                <Setter Property="Padding" Value="3" />
+                <Setter Property="MinWidth" Value="{Binding InfoTipButtonSize, Source={StaticResource Metrics}}" />
+                <Setter Property="MinHeight" Value="{Binding InfoTipButtonSize, Source={StaticResource Metrics}}" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
             </Style>
             <!-- Fine-tune: the expander that holds a page's advanced settings. Collapsed until the person opens it. -->

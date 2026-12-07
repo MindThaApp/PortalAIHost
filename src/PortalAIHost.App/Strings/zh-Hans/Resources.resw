@@ -330,9 +330,17 @@ Esc：关闭“新增功能”或对话框</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>圆角（默认）</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>方角</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>大圆角</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>紧凑</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>标准（默认）</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>紧凑（默认）</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>舒适</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>切换按钮和工具栏密度</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>按钮密度</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>按钮密度</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>项目之间的间距大小</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>高密度</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>宽松</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>紧凑</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>按钮密度</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>切换按钮和工具栏密度</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>普通（默认）</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>较大</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>最大</value></data>

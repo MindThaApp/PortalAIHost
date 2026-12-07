@@ -24,7 +24,7 @@ public sealed class AppStateStore : IAppState
         _path = Path.Combine(folder, FileName);
         var d = Read();
         FirstRunDone = d.FirstRunDone;
-        Appearance = d.Appearance ?? AppearancePrefs.Default;
+        Appearance = (d.Appearance ?? AppearancePrefs.Default).Normalized();
         LastSeenVersion = d.LastSeenVersion;
         SendCrashReports = d.SendCrashReports ?? true;
         Language = LanguageCatalog.Normalize(d.Language);
@@ -79,7 +79,7 @@ public sealed class AppStateStore : IAppState
 
     public void SaveAppearance(AppearancePrefs prefs)
     {
-        Appearance = prefs;
+        Appearance = prefs.Normalized();
         Write();
     }
 

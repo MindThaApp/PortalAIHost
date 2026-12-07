@@ -12,14 +12,14 @@
         <KeyboardAccelerator Key="E" Modifiers="Control" Invoked="OnFindAccelerator" />
     </Page.KeyboardAccelerators>
     <ScrollViewer IsTabStop="False" x:Name="Scroller">
-        <StackPanel Padding="32,24" Spacing="16" MaxWidth="960" HorizontalAlignment="Left">
-            <Grid ColumnSpacing="8">
+        <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="960" HorizontalAlignment="Left">
+            <Grid x:Name="HeaderBar" ColumnSpacing="8" Background="Transparent">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button x:Name="BackButton" x:Uid="SettingsBack" Click="OnBack" Visibility="Collapsed" VerticalAlignment="Center">
-                    <FontIcon Glyph="&#xE72B;" FontSize="14" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
+                <Button x:Name="BackButton" x:Uid="SettingsBack" Style="{StaticResource DensityIconButtonStyle}" Click="OnBack" Visibility="Collapsed" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xE72B;" Style="{StaticResource DensityButtonIcon}" MirroredWhenRightToLeft="True" />
                 </Button>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                     <TextBlock x:Name="HomeTitle" x:Uid="SettingsTitle" Style="{StaticResource TitleTextBlockStyle}" />

@@ -656,13 +656,14 @@ public class SettingsTests
         var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs, null, applier);
         vm.ThemeIndex = (int)ThemeChoice.Light;
         vm.MaterialIndex = (int)MaterialChoice.Solid;
-        vm.DensityIndex = (int)DensityChoice.Compact;
+        vm.DensityIndex = (int)DensityChoice.Spacious;
         vm.TextIndex = 2;
         vm.MotionIndex = (int)MotionChoice.Off;
         vm.ResetAppearanceCommand.Execute(null);
         Assert.Equal(AppearancePrefs.Default, applier.Applied[^1]);
         Assert.Equal(AppearancePrefs.Default, rig.State.Appearance);
         Assert.Equal(0, vm.ThemeIndex);
+        Assert.Equal((int)DensityChoice.Compact, vm.DensityIndex);
         Assert.Equal(0, vm.TextIndex);
     }
 
@@ -684,8 +685,12 @@ public class AppearanceMathTests
     [Fact]
     public void Defaults_match_the_design_tokens()
     {
+        Assert.Equal(DensityChoice.Compact, AppearancePrefs.Default.Density);
         Assert.Equal(8, AppearanceMath.CardRadius(CornerChoice.Rounded));
-        Assert.Equal(16, AppearanceMath.CardPadding(DensityChoice.Standard));
+        Assert.Equal(10, AppearanceMath.CardPadding(DensityChoice.Dense));
+        Assert.Equal(12, AppearanceMath.CardPadding(DensityChoice.Compact));
+        Assert.Equal(16, AppearanceMath.CardPadding(DensityChoice.Comfortable));
+        Assert.Equal(24, AppearanceMath.CardPadding(DensityChoice.Spacious));
         Assert.Equal(14, AppearanceMath.BodyFontSize(0));
     }
 

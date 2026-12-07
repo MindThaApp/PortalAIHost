@@ -6,27 +6,36 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <Grid x:Name="Root">
         <Grid.RowDefinitions>
-            <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid x:Name="TitleBarArea" Grid.Row="0" Background="Transparent">
+        <Grid x:Name="TitleBarArea" Grid.Row="0" Height="{Binding HeaderHeight, Source={StaticResource Metrics}}" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="8,0,0,0" Spacing="8" VerticalAlignment="Center">
-                <Button x:Name="AppMenuButton" x:Uid="AppMenuButton" Width="32" Height="32" Padding="0"
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="8,0,0,0" Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" VerticalAlignment="Center">
+                <Button x:Name="AppMenuButton" x:Uid="AppMenuButton"
+                        Width="{Binding AppMenuButtonSize, Source={StaticResource Metrics}}"
+                        Height="{Binding AppMenuButtonSize, Source={StaticResource Metrics}}"
+                        MinWidth="0" MinHeight="0" Padding="0"
                         Background="Transparent" BorderThickness="0" CornerRadius="4">
-                    <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-24.png" Width="24" Height="24" />
+                    <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-24.png"
+                           Width="{Binding AppMenuIconSize, Source={StaticResource Metrics}}"
+                           Height="{Binding AppMenuIconSize, Source={StaticResource Metrics}}" />
                     <Button.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                        <MenuFlyout x:Name="AppMenuFlyout" Placement="BottomEdgeAlignedLeft">
                             <MenuFlyoutItem x:Uid="MenuCommandPalette" Click="OnMenuPalette" KeyboardAcceleratorTextOverride="Ctrl+K">
                                 <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE721;" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuSettings" Tag="settings" Click="OnMenuPage" KeyboardAcceleratorTextOverride="Ctrl+,">
                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="Setting" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
+                            <MenuFlyoutSubItem x:Name="DensitySubMenu" x:Uid="MenuDensity">
+                                <MenuFlyoutSubItem.Icon><FontIcon Glyph="&#xE790;" /></MenuFlyoutSubItem.Icon>
+                            </MenuFlyoutSubItem>
+                            <MenuFlyoutSeparator />
                             <MenuFlyoutItem x:Uid="MenuShortcuts" Click="OnMenuShortcuts">
                                 <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE765;" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
@@ -46,10 +55,15 @@
                            Style="{StaticResource CaptionTextBlockStyle}" IsHitTestVisible="False" />
             </StackPanel>
             <Button x:Name="PaletteButton" x:Uid="PaletteTriggerButton" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Height="28" Padding="10,0" CornerRadius="14" Click="OnMenuPalette"
+                    Height="{Binding PaletteButtonHeight, Source={StaticResource Metrics}}"
+                    MinHeight="0"
+                    Padding="{Binding PaletteButtonPadding, Source={StaticResource Metrics}}"
+                    CornerRadius="{Binding PaletteButtonRadius, Source={StaticResource Metrics}}"
+                    FontSize="{Binding ButtonFontSize, Source={StaticResource Metrics}}"
+                    Click="OnMenuPalette"
                     Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                     BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}">
                     <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="PaletteTriggerLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                     <Border CornerRadius="4" Padding="5,1" Background="{ThemeResource ControlFillColorDefaultBrush}"
@@ -114,7 +128,7 @@
                               MaxHeight="320" SelectionMode="Single">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:CommandPaletteItem">
-                                <Grid ColumnSpacing="10" MinHeight="36" Padding="4,2">
+                                <Grid ColumnSpacing="10" MinHeight="{Binding ListRowMinHeight, Source={StaticResource Metrics}}" Padding="4,2">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />

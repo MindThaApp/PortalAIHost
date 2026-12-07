@@ -184,7 +184,7 @@
             <StackPanel x:Name="FooterRight" Grid.Column="1" Orientation="Horizontal" Spacing="8">
                 <Button x:Name="BackButton" x:Uid="WelcomeBack" Command="{x:Bind ViewModel.BackCommand}" Visibility="{x:Bind ViewModel.CanGoBack, Mode=OneWay}" />
                 <Button x:Name="NextButton" Command="{x:Bind ViewModel.NextCommand}" Content="{x:Bind ViewModel.NextText, Mode=OneWay}" MinWidth="96"
-                        Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="{x:Bind ViewModel.NextText, Mode=OneWay}" />
+                        Style="{StaticResource DensityAccentButtonStyle}" AutomationProperties.Name="{x:Bind ViewModel.NextText, Mode=OneWay}" />
             </StackPanel>
         </Grid>
     </Grid>

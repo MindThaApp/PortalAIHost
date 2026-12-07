@@ -3,13 +3,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ScrollViewer IsTabStop="False">
-        <StackPanel Padding="32,24" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock x:Uid="AboutTitle" Style="{StaticResource TitleTextBlockStyle}" />
+        <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock x:Name="HeaderBar" x:Uid="AboutTitle" Style="{StaticResource TitleTextBlockStyle}" />
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.VersionLine}" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                     <TextBlock Text="{x:Bind ViewModel.LicenceState}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" Margin="0,8,0,0">
                         <Button x:Uid="AboutCopyVersion" Command="{x:Bind ViewModel.CopyVersionCommand}" />
                         <Button x:Uid="AboutWhatsNew" Click="OnWhatsNew" />
                     </StackPanel>

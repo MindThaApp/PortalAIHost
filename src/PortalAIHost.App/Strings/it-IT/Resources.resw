@@ -330,9 +330,17 @@ Esc: chiude Novità o una finestra di dialogo</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Arrotondati (predefinito)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Squadrati</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Molto arrotondati</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compatta</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standard (predefinita)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compatta (predefinita)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Confortevole</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cambia la densità di pulsanti e barre</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densità pulsanti</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Densità pulsanti</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quanto spazio c'è tra gli elementi</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Densa</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Spaziosa</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Compatta</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Densità pulsanti</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Cambia la densità di pulsanti e barre</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normale (predefinito)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Più grande</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Molto grande</value></data>
