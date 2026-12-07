@@ -105,7 +105,7 @@ public sealed partial class ClientLinkViewModel : ObservableObject, IDisposable
         {
             status = await _host.GetClientStatusAsync(ct).ConfigureAwait(false);
         }
-        catch (Exception ex) when (ex is OperationCanceledException or HostUnavailableException or HostRequestException)
+        catch (Exception ex) when (ex is OperationCanceledException or HostUnavailableException or HostRequestException or IOException)
         {
             return; // The shell shows that the host is away; the last known state stays.
         }
@@ -197,7 +197,7 @@ public sealed partial class ClientLinkViewModel : ObservableObject, IDisposable
             var status = await _host.MarkFallbackPromptShownAsync(ct).ConfigureAwait(false);
             _ui.Post(() => Apply(status));
         }
-        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException)
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
         {
         }
     }
@@ -211,7 +211,7 @@ public sealed partial class ClientLinkViewModel : ObservableObject, IDisposable
             var status = await _host.SetClientModeAsync(HostModes.Server, _cts.Token).ConfigureAwait(false);
             _ui.Post(() => Apply(status));
         }
-        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException)
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
         {
         }
     }
