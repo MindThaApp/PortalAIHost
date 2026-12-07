@@ -1,0 +1,15 @@
+<Project>
+  <!-- The Sentry package writes the project's folder into the assembly as metadata (Sentry.ProjectDirectory). PathMap does not
+       reach it, so show a neutral folder while that attribute is written, then restore the real one. -->
+  <Target Name="NeutralSentryProjectDir" BeforeTargets="WriteSentryAttributes">
+    <PropertyGroup>
+      <_RealProjectDir>$(ProjectDir)</_RealProjectDir>
+      <ProjectDir>/_/</ProjectDir>
+    </PropertyGroup>
+  </Target>
+  <Target Name="RestoreProjectDirAfterSentry" AfterTargets="WriteSentryAttributes" Condition="'$(_RealProjectDir)' != ''">
+    <PropertyGroup>
+      <ProjectDir>$(_RealProjectDir)</ProjectDir>
+    </PropertyGroup>
+  </Target>
+</Project>
