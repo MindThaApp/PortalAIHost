@@ -823,6 +823,54 @@
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>自動</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>手動</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>先に PC をペアリングしてください。</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>一覧から削除</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ディスク上のファイルを削除・変更せずにこのモデルを一覧から外します</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ディスク上のファイルを削除・変更せずにこのモデルを一覧から外します</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルファイルを監視するフォルダーを選択します。見つかったモデルはコピーせずにそのまま使用されます。</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>フォルダーを参照</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルファイルを監視するフォルダーを選択します。見つかったモデルはコピーせずにそのまま使用されます。</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>フォルダーを参照</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル検索を停止します。これまでに見つかったモデルは一覧に残ります。</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>検索をキャンセル</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデル検索を停止します。これまでに見つかったモデルは一覧に残ります。</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ドライブ内の既存の .gguf および .safetensors モデルを検索します（最大 60 秒）。ファイルはコピーや変更をせずそのまま使用されます。</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデルを検索</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ドライブ内の既存の .gguf および .safetensors モデルを検索します（最大 60 秒）。ファイルはコピーや変更をせずそのまま使用されます。</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>モデルを検索</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルファイルをそのまま監視するこの PC 上のフォルダーを選択します</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>フォルダーを追加</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルファイルをそのまま監視するこの PC 上のフォルダーを選択します</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>フォルダーを追加</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>追加されたフォルダーはまだありません。</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>その他のモデルフォルダー</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>「フォルダーを参照」やここで追加したフォルダーです。中のモデルはコピー・移動・削除されることなくそのまま使用されます。</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このフォルダーの監視を停止します。ディスク上のファイルは削除されません。</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このフォルダーの監視を停止します。ディスク上のファイルは削除されません。</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>モデルの検索をキャンセルしました。</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>モデルの検索をキャンセルしました。これまでに {0} 件見つかりました。</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>この PC で {0} 件のモデルが見つかりました。</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>この PC で追加のモデルは見つかりませんでした。</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>モデルの検索を完了できませんでした: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>モデルを検索中... {0} 件見つかりました</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>モデルを検索中...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>見つかりません</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>このモデルファイルは元のパスに存在しません。一覧から外すには「一覧から削除」を選択してください。</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>監視フォルダー {0} を削除</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI から</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>この PC で検出</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>GPT4All から</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Hugging Face から</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Jan から</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio から</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama から</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>監視フォルダー</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>非対応</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>この GGUF ファイルを読み取れないか、非対応のバージョンです。</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>この GGUF モデルは画像・動画生成用であり、チャットエンジンでは実行できません。</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>このモデル形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors 形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>この PC のペアリングを解除しますか?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>このノート PC は {0} を削除し、使用を停止します。モデルとダウンロードには影響しません。後で再びペアリングできます。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>ペアリング解除</value></data>

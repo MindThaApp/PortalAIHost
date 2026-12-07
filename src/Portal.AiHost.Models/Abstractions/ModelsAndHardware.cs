@@ -30,7 +30,9 @@ public sealed record StoredModel(
     string Engine,
     ModelOrigin Origin,
     IReadOnlyList<StoredFile> Files,
-    bool UserAdded = false)
+    bool UserAdded = false,
+    string? SourceApp = null,
+    string? UnsupportedReason = null)
 {
     public long TotalBytes => Files.Sum(f => f.SizeBytes);
     public bool IsComplete => Files.Count > 0 && Files.All(f => f.State != StoredFileState.Partial);

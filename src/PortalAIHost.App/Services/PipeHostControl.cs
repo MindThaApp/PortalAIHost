@@ -28,6 +28,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public event Action<EngineDownloadEvent>? EngineDownload;
     public event Action? RemoteChanged;
     public event Action<DeviceAlert>? DeviceAlerted;
+    public event Action<DiscoveryProgressEvent>? DiscoveryProgress;
 
     /// <summary>True while a connection is open.</summary>
     public bool IsConnected => Volatile.Read(ref _channel) is not null;
@@ -475,6 +476,23 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         SendAsync(ControlTypes.SetAppControl, new AppControlCommand { AppId = appId, UseExternalModels = allowed },
             AiHostJsonContext.Default.AppControlCommand, ct);
 
+    public Task StartDiscoveryScanAsync(bool deepDriveScan = true, string? folder = null, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.DiscoverScan, new DiscoveryScanCommand { DeepDriveScan = deepDriveScan, Folder = folder },
+            AiHostJsonContext.Default.DiscoveryScanCommand, ct);
+
+    public Task CancelDiscoveryScanAsync(CancellationToken ct = default) =>
+        CallAsync(ControlTypes.DiscoverCancel, null, ct);
+
+    public async Task<IReadOnlyList<string>> AddWatchedFolderAsync(string path, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.DiscoverAddFolder,
+                JsonSerializer.SerializeToElement(new DiscoveryFolderCommand { Path = path }, AiHostJsonContext.Default.DiscoveryFolderCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.WatchedFoldersResult).Folders;
+
+    public async Task<IReadOnlyList<string>> RemoveWatchedFolderAsync(string path, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.DiscoverRemoveFolder,
+                JsonSerializer.SerializeToElement(new DiscoveryFolderCommand { Path = path }, AiHostJsonContext.Default.DiscoveryFolderCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.WatchedFoldersResult).Folders;
+
     private async Task<BackendListing> BackendCallAsync<T>(string type, T payload, JsonTypeInfo<T> info, CancellationToken ct) =>
         Read(await CallAsync(type, JsonSerializer.SerializeToElement(payload, info), ct).ConfigureAwait(false),
             AiHostJsonContext.Default.BackendListing);
@@ -604,6 +622,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     break;
                 case ControlTypes.EventDeviceAlert when p.Deserialize(AiHostJsonContext.Default.DeviceAlert) is { } alert:
                     DeviceAlerted?.Invoke(alert);
+                    break;
+                case ControlTypes.EventDiscoveryProgress when p.Deserialize(AiHostJsonContext.Default.DiscoveryProgressEvent) is { } dp:
+                    DiscoveryProgress?.Invoke(dp);
                     break;
                 case ControlTypes.EventTryItChunk when p.Deserialize(AiHostJsonContext.Default.TryItChunkEvent) is { } chunk:
                     Action<TryItChunkEvent>? sink;

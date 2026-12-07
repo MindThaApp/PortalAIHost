@@ -6,6 +6,14 @@ using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
 
+/// <summary>One watched folder row under Settings &gt; Models &gt; Other model folders.</summary>
+public sealed class WatchedFolderRowViewModel(string path, IRelayCommand removeCommand, IStrings strings)
+{
+    public string Path { get; } = path;
+    public IRelayCommand RemoveCommand { get; } = removeCommand;
+    public string RemoveAutoName { get; } = strings.Format("Vm_RemoveWatchedFolderAuto", path);
+}
+
 /// <summary>Settings page. Every change applies straight away: it is checked, then saved. There is no Apply button.</summary>
 public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 {
@@ -25,13 +33,15 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly IDialogService _dialogs;
     private string _moveTarget = "";
     private readonly IAppearanceApplier? _applier;
+    private readonly IModelFilePicker? _picker;
     private HostSettings _current = new();
     private bool _loading;
     private bool _appearanceLoading;
 
-    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null)
+    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null, IModelFilePicker? picker = null)
     {
         _engineTip = engineTip;
+        _picker = picker;
         _startup = startup ?? new UnavailableStartupControl();
         _applier = applier;
         _shell = shell;
@@ -174,6 +184,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private int _idleIndex = TenMinutesIndex;
     [ObservableProperty] private string _modelsFolder = "";
     [ObservableProperty] private string _folderPlaceholder = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NoWatchedFolders))]
+    private bool _hasWatchedFolders;
+    public bool NoWatchedFolders => !HasWatchedFolders;
+    public System.Collections.ObjectModel.ObservableCollection<WatchedFolderRowViewModel> WatchedFolders { get; } = new();
     [ObservableProperty] private string _message = "";
     [ObservableProperty] private int _messageKind;
     [ObservableProperty] private bool _hasMessage;
@@ -328,6 +343,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 NotifyDevices = IsOn(s, NotificationKinds.Devices);
                 ModelsFolder = s.ModelsFolder ?? "";
                 FolderPlaceholder = Fmt.PrivatePath(shownFolder);
+                ApplyWatchedFolders(s.WatchedModelFolders);
                 RemoteEnabled = s.Remote.Enabled;
                 RemoteRelay = s.Remote.Relay;
                 AllowReplaceModels = s.Remote.AllowReplaceModels;
@@ -448,6 +464,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 AllowReplaceModels = AllowReplaceModels, RelayAdmission = RelayAdmission,
             },
             Kinds = kinds,
+            WatchedModelFolders = _current.WatchedModelFolders,
         };
         WritePerformance(next);
         WriteHardwareAndMedia(next);
@@ -510,5 +527,72 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             return;
         }
         await SaveAsync(folder);
+    }
+
+    private void ApplyWatchedFolders(IReadOnlyList<string>? folders)
+    {
+        WatchedFolders.Clear();
+        foreach (var f in folders ?? [])
+        {
+            if (!string.IsNullOrWhiteSpace(f))
+            {
+                WatchedFolders.Add(new WatchedFolderRowViewModel(f, new RelayCommand(() => _ = RemoveWatchedFolderAsync(f)), _s));
+            }
+        }
+
+        HasWatchedFolders = WatchedFolders.Count > 0;
+    }
+
+    [RelayCommand]
+    private async Task AddWatchedFolderAsync()
+    {
+        if (_picker is null) return;
+        var folder = await _picker.PickFolderAsync();
+        if (string.IsNullOrEmpty(folder)) return;
+        await AddWatchedFolderPathAsync(folder);
+    }
+
+    public async Task AddWatchedFolderPathAsync(string folder)
+    {
+        try
+        {
+            var updated = await _shell.Host.AddWatchedFolderAsync(folder).ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                _current.WatchedModelFolders = [.. updated];
+                ApplyWatchedFolders(updated);
+                Message = "";
+            });
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => Say(_s.Get("Vm_SaveFailed"), MessageError));
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() => Say(ex.Message, MessageError));
+        }
+    }
+
+    public async Task RemoveWatchedFolderAsync(string folder)
+    {
+        try
+        {
+            var updated = await _shell.Host.RemoveWatchedFolderAsync(folder).ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                _current.WatchedModelFolders = updated.Count == 0 ? null : [.. updated];
+                ApplyWatchedFolders(updated);
+                Message = "";
+            });
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => Say(_s.Get("Vm_SaveFailed"), MessageError));
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() => Say(ex.Message, MessageError));
+        }
     }
 }

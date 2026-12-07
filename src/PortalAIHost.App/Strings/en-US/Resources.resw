@@ -848,6 +848,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manual</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Pair a PC first.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Remove from list</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Forget this model from the list without deleting or changing the file on disk</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Forget this model from the list without deleting or changing the file on disk</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pick a folder to watch for model files. Found models are used in place without copying.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Browse for models</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pick a folder to watch for model files. Found models are used in place without copying.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Browse for models</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop searching for models. Models found so far stay listed.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancel search</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop searching for models. Models found so far stay listed.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan your drives for existing .gguf and .safetensors models (up to 60 seconds). Files are used in place and never copied or modified.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Search for models</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan your drives for existing .gguf and .safetensors models (up to 60 seconds). Files are used in place and never copied or modified.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Search for models</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose a folder on this PC to watch for model files in place</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Add folder</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose a folder on this PC to watch for model files in place</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Add folder</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>No extra folders added yet.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Other model folders</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Folders you added with Browse for models or here. Models in these folders are used in place and never copied, moved, or deleted.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop watching this folder. Files on disk are never deleted.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop watching this folder. Files on disk are never deleted.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Model search was cancelled.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Model search was cancelled. {0} model(s) found so far.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>Found {0} model(s) on this PC.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>No additional models found on this PC.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Model search did not finish: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Searching for models... {0} found so far</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Searching for models...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Missing</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>This model file is no longer at its original path on disk. Choose Remove from list to forget it.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Remove watched folder {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>From ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Found on this PC</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>From GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>From Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>From Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>From LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>From Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Watched folder</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Unsupported</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>This GGUF file could not be read or uses an unsupported version.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>This GGUF model is for image or video diffusion and cannot run in the chat engine.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>This model file format is not supported directly by Portal AI Host (GGUF is required).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors format is not supported directly by Portal AI Host (GGUF is required).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Unpair this PC?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>This laptop will forget {0} and stop using it. Models and downloads are not touched. You can pair again later.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Unpair</value></data>

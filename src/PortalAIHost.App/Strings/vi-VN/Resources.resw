@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Tự động</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Thủ công</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Hãy ghép một PC trước.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Xóa khỏi danh sách</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa hay thay đổi tệp trên đĩa</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa hay thay đổi tệp trên đĩa</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn một thư mục để theo dõi tệp mô hình. Các mô hình tìm thấy được dùng tại chỗ mà không sao chép.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chọn thư mục mô hình</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn một thư mục để theo dõi tệp mô hình. Các mô hình tìm thấy được dùng tại chỗ mà không sao chép.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Chọn thư mục</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dừng tìm kiếm mô hình. Các mô hình đã tìm thấy vẫn được giữ trong danh sách.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hủy tìm kiếm</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dừng tìm kiếm mô hình. Các mô hình đã tìm thấy vẫn được giữ trong danh sách.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Hủy</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quét các ổ đĩa để tìm mô hình .gguf và .safetensors hiện có (tối đa 60 giây). Tệp được dùng tại chỗ và không bao giờ bị sao chép hoặc chỉnh sửa.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm kiếm mô hình</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quét các ổ đĩa để tìm mô hình .gguf và .safetensors hiện có (tối đa 60 giây). Tệp được dùng tại chỗ và không bao giờ bị sao chép hoặc chỉnh sửa.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Tìm kiếm mô hình</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn một thư mục trên PC này để theo dõi tệp mô hình tại chỗ</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Thêm thư mục</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn một thư mục trên PC này để theo dõi tệp mô hình tại chỗ</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Thêm thư mục</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Chưa thêm thư mục bổ sung nào.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Các thư mục mô hình khác</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Các thư mục bạn đã thêm bằng Chọn thư mục hoặc tại đây. Mô hình trong đó được dùng tại chỗ và không bao giờ bị sao chép, di chuyển hoặc xóa.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ngừng theo dõi thư mục này. Tệp trên đĩa không bao giờ bị xóa.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ngừng theo dõi thư mục này. Tệp trên đĩa không bao giờ bị xóa.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Gỡ bỏ</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Đã hủy tìm kiếm mô hình.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Đã hủy tìm kiếm mô hình. Đã tìm thấy {0} mô hình.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>Đã tìm thấy {0} mô hình trên PC này.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Không tìm thấy thêm mô hình nào trên PC này.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Tìm kiếm mô hình chưa hoàn tất: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Đang tìm mô hình... đã thấy {0}</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Đang tìm mô hình...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Bị thiếu</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Tệp mô hình này không còn ở đường dẫn ban đầu trên đĩa. Chọn Xóa khỏi danh sách để bỏ qua.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Gỡ thư mục theo dõi {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Từ ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Tìm thấy trên PC này</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>Từ GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Từ Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Từ Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Từ LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Từ Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Thư mục theo dõi</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Không hỗ trợ</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Không thể đọc tệp GGUF này hoặc tệp dùng phiên bản không được hỗ trợ.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Mô hình GGUF này dùng cho khuếch tán ảnh hoặc video và không thể chạy trong công cụ trò chuyện.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Định dạng tệp mô hình này không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Định dạng Safetensors không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Hủy ghép PC này?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Laptop này sẽ quên {0} và ngừng dùng PC đó. Mô hình và các lần tải không bị động đến. Bạn có thể ghép lại sau.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Hủy ghép</value></data>

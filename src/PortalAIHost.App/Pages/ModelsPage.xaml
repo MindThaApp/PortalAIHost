@@ -93,17 +93,28 @@
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="ModelRowTemplate" x:DataType="vm:ModelRowViewModel">
-            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10"
+                    Opacity="{x:Bind RowOpacity, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind UnsupportedTooltip, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind UnsupportedTooltip, Mode=OneWay}">
                 <Grid ColumnSpacing="16">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Spacing="4">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                        </StackPanel>
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                            <Border Grid.Column="2" Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind SourceBadge}" Style="{StaticResource StatusPillText}" />
+                            </Border>
+                        </Grid>
                         <TextBlock Text="{x:Bind Reason}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -180,7 +191,7 @@
                                     <MenuFlyoutItem x:Uid="ModelShowInFolderMenuItem" AutomationProperties.Name="{x:Bind AutoShowInFolder, Mode=OneWay}" Command="{x:Bind ShowInFolderCommand}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsEnabled="{x:Bind CanShowInFolder, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B7;" /></MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
-                                    <MenuFlyoutItem x:Uid="ModelStopUsingMenuItem" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanStopUsing, Mode=OneWay}">
+                                    <MenuFlyoutItem x:Uid="ModelRemoveFromListMenuItem" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanStopUsing, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE711;" /></MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
                                     <MenuFlyoutItem x:Uid="ModelRemoveMenuItem" AutomationProperties.Name="{x:Bind AutoRemove}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanRemove, Mode=OneWay}">
@@ -275,26 +286,66 @@
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.StorageLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Uid="ModelsOpenFolderBtn" Command="{x:Bind ViewModel.OpenFolderCommand}" IsEnabled="{x:Bind ViewModel.CanOpenFolder, Mode=OneWay}">
+                    <Grid ColumnSpacing="8" RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Row="0" Grid.Column="0" x:Uid="ModelsOpenFolderBtn" Command="{x:Bind ViewModel.OpenFolderCommand}" IsEnabled="{x:Bind ViewModel.CanOpenFolder, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE8B7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="ModelsOpenFolderLabel" />
                             </StackPanel>
                         </Button>
-                        <Button x:Uid="ModelsFreeUpBtn" Command="{x:Bind ViewModel.FreeUpSpaceCommand}">
+                        <Button Grid.Row="0" Grid.Column="1" x:Uid="ModelsFreeUpBtn" Command="{x:Bind ViewModel.FreeUpSpaceCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xEA99;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="ModelsFreeUpLabel" />
                             </StackPanel>
                         </Button>
-                        <Button x:Uid="ModelsAddOwnBtn" Command="{x:Bind ViewModel.AddOwnModelCommand}">
+                        <Button Grid.Row="0" Grid.Column="2" x:Uid="ModelsAddOwnBtn" Command="{x:Bind ViewModel.AddOwnModelCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="ModelsAddOwnLabel" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                        <Button Grid.Row="1" Grid.Column="0" x:Uid="ModelsSearchForModelsBtn" Command="{x:Bind ViewModel.SearchForModelsCommand}" IsEnabled="{x:Bind ViewModel.CanStartDiscovery, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE721;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelsSearchForModelsLabel" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Row="1" Grid.Column="1" x:Uid="ModelsBrowseForModelsBtn" Command="{x:Bind ViewModel.BrowseForModelsCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xED25;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelsBrowseForModelsLabel" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <Grid Visibility="{x:Bind ViewModel.DiscoveryBusy, Mode=OneWay}" ColumnSpacing="8" RowSpacing="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ProgressBar Grid.Row="0" Grid.Column="0" Value="{x:Bind ViewModel.DiscoveryPercent, Mode=OneWay}" Maximum="100" VerticalAlignment="Center" />
+                        <Button Grid.Row="0" Grid.Column="1" x:Uid="ModelsDiscoveryCancelBtn" Command="{x:Bind ViewModel.CancelDiscoveryCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelsDiscoveryCancelLabel" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.DiscoveryLine, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.DiscoveryResultLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasDiscoveryResult, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <ProgressBar Value="{x:Bind ViewModel.StoreBusyPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" />
                     <TextBlock Text="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" TextWrapping="Wrap" />
                     <Button x:Uid="ModelsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" />

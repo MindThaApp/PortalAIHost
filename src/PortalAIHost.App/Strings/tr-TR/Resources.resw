@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Otomatik</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Elle</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Önce bir PC eşleştirin.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Listeden kaldır</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diskteki dosyayı silmeden veya değiştirmeden bu modeli listeden unut</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diskteki dosyayı silmeden veya değiştirmeden bu modeli listeden unut</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model dosyaları için izlenecek bir klasör seçin. Bulunan modeller kopyalanmadan yerinde kullanılır.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model klasörü seç</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model dosyaları için izlenecek bir klasör seçin. Bulunan modeller kopyalanmadan yerinde kullanılır.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Klasör seç</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model aramasını durdur. Şimdiye kadar bulunan modeller listede kalır.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aramayı iptal et</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Model aramasını durdur. Şimdiye kadar bulunan modeller listede kalır.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>İptal</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mevcut .gguf ve .safetensors modelleri için sürücülerinizi tarayın (en fazla 60 saniye). Dosyalar yerinde kullanılır, asla kopyalanmaz veya değiştirilmez.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model ara</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mevcut .gguf ve .safetensors modelleri için sürücülerinizi tarayın (en fazla 60 saniye). Dosyalar yerinde kullanılır, asla kopyalanmaz veya değiştirilmez.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Model ara</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayarda model dosyalarını yerinde izlemek için bir klasör seçin</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Klasör ekle</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayarda model dosyalarını yerinde izlemek için bir klasör seçin</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Klasör ekle</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Henüz ek klasör eklenmedi.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Diğer model klasörleri</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Klasör seç veya buradan eklediğiniz klasörler. Bu klasörlerdeki modeller yerinde kullanılır ve asla kopyalanmaz, taşınmaz veya silinmez.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu klasörü izlemeyi durdur. Diskteki dosyalar asla silinmez.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu klasörü izlemeyi durdur. Diskteki dosyalar asla silinmez.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Model araması iptal edildi.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Model araması iptal edildi. Şimdiye kadar {0} model bulundu.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>Bu bilgisayarda {0} model bulundu.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Bu bilgisayarda ek model bulunamadı.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Model araması tamamlanamadı: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Modeller aranıyor... {0} bulundu</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Modeller aranıyor...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Eksik</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Bu model dosyası artık diskteki özgün konumunda değil. Unutmak için Listeden kaldır seçeneğini seçin.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>İzlenen klasörü kaldır {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI'dan</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Bu bilgisayarda bulundu</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>GPT4All'dan</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Hugging Face'ten</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Jan'dan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio'dan</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama'dan</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>İzlenen klasör</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Desteklenmiyor</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Bu GGUF dosyası okunamadı veya desteklenmeyen bir sürüm kullanıyor.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Bu GGUF modeli görüntü veya video difüzyonu içindir ve sohbet motorunda çalışamaz.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Bu model dosya biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Bu PC'nin eşleştirmesi kaldırılsın mı?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Bu dizüstü bilgisayar {0} PC'sini unutacak ve kullanmayı bırakacak. Modeller ve indirmelere dokunulmaz. Daha sonra yeniden eşleşebilirsiniz.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Eşleştirmeyi kaldır</value></data>

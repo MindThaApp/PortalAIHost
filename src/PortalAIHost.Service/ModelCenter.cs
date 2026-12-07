@@ -172,11 +172,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         var plans = await RecommendAsync(stored, ct).ConfigureAwait(false);
 
         var imageVideoEngine = ImageVideoEnginePresent?.Invoke() ?? true;
+        // Catalogue entries, and any installed external copy matching the id.
         foreach (var e in _catalogue ?? [])
         {
             byId.TryGetValue(e.Id, out var s);
             plans.TryGetValue(e.Id, out var c);
             var installed = s is { IsComplete: true };
+            var mainFile = MainFile(s);
+            var missing = s is { Origin: ModelOrigin.External } && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
             var fit = FitOf(e.Kind, e.TotalBytes, e, e.MinVramGb);
             models.Add(new CatalogueModelSummary
             {
@@ -190,7 +193,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },
                 DownloadState = installed ? null : DownloadStateFor(e.Id, s),
                 BytesDone = installed || s is null ? 0 : s.Files.Sum(f => f.SizeBytes),
-                LastUsedAt = Hooks.Notes?.LastUsed(e.Id), FilePath = installed ? MainFile(s) : null,
+                LastUsedAt = Hooks.Notes?.LastUsed(e.Id), FilePath = installed ? mainFile : null,
                 Damaged = installed && Hooks.Notes?.DamagedReason(e.Id) is not null,
                 DamagedReason = installed ? Hooks.Notes?.DamagedReason(e.Id) : null,
                 AdviceSummary = e.Advice?.Summary,
@@ -199,22 +202,30 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 MemoryNeededBytes = c.Candidate is { } cand ? cand.Plan.GpuBytes + cand.Plan.CpuBytes : 0,
                 LicenceName = string.IsNullOrEmpty(e.Licence?.Spdx) ? null : e.Licence.Spdx,
                 LicenceUrl = string.IsNullOrEmpty(e.Licence?.Url) ? null : e.Licence.Url,
+                SourceApp = s?.SourceApp,
+                Missing = missing,
+                UnsupportedReason = s?.UnsupportedReason,
             });
         }
 
         // Installed models that are not (or no longer) in the catalogue, for example files the user added in place.
         foreach (var s in stored.Where(s => _catalogue?.Any(e => e.Id == s.Id) != true))
         {
+            var mainFile = MainFile(s);
+            var missing = s.Origin == ModelOrigin.External && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
             var fit = FitOf(s.Kind, s.TotalBytes);
             models.Add(new CatalogueModelSummary
             {
                 FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
                 Id = s.Id, DisplayName = s.DisplayName, Kind = s.Kind, Engine = s.Engine, SizeBytes = s.TotalBytes, Category = ModelCategories.FromKind(s.Kind),
-                Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = true,
+                Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = !missing && s.UnsupportedReason is null,
                 ExistingCopy = s.Origin == ModelOrigin.External, UserAdded = s.UserAdded,
                 DownloadState = s.IsComplete ? null : DownloadStateFor(s.Id, s),
                 BytesDone = s.IsComplete ? 0 : s.Files.Sum(f => f.SizeBytes),
-                LastUsedAt = Hooks.Notes?.LastUsed(s.Id), FilePath = s.IsComplete ? MainFile(s) : null,
+                LastUsedAt = Hooks.Notes?.LastUsed(s.Id), FilePath = s.IsComplete ? mainFile : null,
+                SourceApp = s.SourceApp,
+                Missing = missing,
+                UnsupportedReason = s.UnsupportedReason,
             });
         }
 
@@ -625,6 +636,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
 
         _lastState.TryRemove(id, out _);
         Hooks.Notes?.ClearDamaged(id, forgetUsage: true);
+        if (model.Origin == ModelOrigin.External)
+        {
+            RememberDismissedExternal(model);
+        }
         await _push(new DownloadProgressEvent { CatalogueId = id, State = "removed" }).ConfigureAwait(false);
     }
 
@@ -1203,6 +1218,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         _disposed = true;
+        await DisposeDiscoveryAsync().ConfigureAwait(false);
         foreach (var id in _running.Keys.ToList())
         {
             await PauseAsync(id).ConfigureAwait(false);

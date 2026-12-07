@@ -841,6 +841,54 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatique</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manuel</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Associez d’abord un PC.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Retirer de la liste</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Oublier ce modèle de la liste sans supprimer ni modifier le fichier sur le disque</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Oublier ce modèle de la liste sans supprimer ni modifier le fichier sur le disque</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisir un dossier à surveiller pour les modèles. Les modèles trouvés sont utilisés sur place sans copie.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parcourir les modèles</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choisir un dossier à surveiller pour les modèles. Les modèles trouvés sont utilisés sur place sans copie.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Parcourir les modèles</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Arrêter la recherche de modèles. Les modèles trouvés jusqu'ici restent affichés.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annuler la recherche</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Arrêter la recherche de modèles. Les modèles trouvés jusqu'ici restent affichés.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Annuler</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Analyser vos disques pour trouver des modèles .gguf et .safetensors (jusqu'à 60 secondes). Les fichiers sont utilisés sur place sans être copiés ni modifiés.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rechercher des modèles</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Analyser vos disques pour trouver des modèles .gguf et .safetensors (jusqu'à 60 secondes). Les fichiers sont utilisés sur place sans être copiés ni modifiés.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Rechercher des modèles</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisir un dossier sur ce PC à surveiller sur place pour les modèles</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ajouter un dossier</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choisir un dossier sur ce PC à surveiller sur place pour les modèles</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Ajouter un dossier</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Aucun dossier supplémentaire ajouté.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Autres dossiers de modèles</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Dossiers ajoutés via Parcourir les modèles ou ici. Les modèles qu'ils contiennent sont utilisés sur place et ne sont jamais copiés, déplacés ou supprimés.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cesser de surveiller ce dossier. Les fichiers sur le disque ne sont jamais supprimés.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cesser de surveiller ce dossier. Les fichiers sur le disque ne sont jamais supprimés.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Retirer</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Recherche de modèles annulée.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Recherche annulée. {0} modèle(s) trouvé(s) jusqu'ici.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>{0} modèle(s) trouvé(s) sur ce PC.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Aucun autre modèle trouvé sur ce PC.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>La recherche n'a pas pu aboutir : {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Recherche de modèles... {0} trouvé(s)</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Recherche de modèles...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Manquant</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Ce fichier modèle n'existe plus à son emplacement d'origine. Choisissez Retirer de la liste pour l'oublier.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Retirer le dossier surveillé {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Depuis ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Trouvé sur ce PC</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>Depuis GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Depuis Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Depuis Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Depuis LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Depuis Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Dossier surveillé</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Non pris en charge</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Ce fichier GGUF est illisible ou utilise une version non prise en charge.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Ce modèle GGUF est destiné à la diffusion d'images ou de vidéos et ne peut pas tourner dans le moteur de discussion.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Ce format de fichier modèle n'est pas pris en charge directement par Portal AI Host (GGUF requis).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Le format Safetensors n'est pas pris en charge directement par Portal AI Host (GGUF requis).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Dissocier ce PC ?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Ce portable oubliera {0} et cessera de l’utiliser. Les modèles et les téléchargements ne sont pas touchés. Vous pourrez l’associer de nouveau plus tard.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Dissocier</value></data>

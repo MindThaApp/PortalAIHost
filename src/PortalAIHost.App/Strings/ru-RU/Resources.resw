@@ -838,6 +838,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Автоматически</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Вручную</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Сначала свяжите ПК.</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Удалить из списка</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удалить эту модель из списка без удаления или изменения файла на диске</value></data>
+  <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить эту модель из списка без удаления или изменения файла на диске</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите папку для отслеживания моделей. Найденные модели используются на месте без копирования.</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Выберите папку для отслеживания моделей. Найденные модели используются на месте без копирования.</value></data>
+  <data name="ModelsBrowseForModelsLabel.Text" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Остановить поиск моделей. Найденные модели останутся в списке.</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Отменить поиск</value></data>
+  <data name="ModelsDiscoveryCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Остановить поиск моделей. Найденные модели останутся в списке.</value></data>
+  <data name="ModelsDiscoveryCancelLabel.Text" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Сканировать диски на наличие моделей .gguf и .safetensors (до 60 секунд). Файлы используются на месте и никогда не копируются и не изменяются.</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Поиск моделей</value></data>
+  <data name="ModelsSearchForModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сканировать диски на наличие моделей .gguf и .safetensors (до 60 секунд). Файлы используются на месте и никогда не копируются и не изменяются.</value></data>
+  <data name="ModelsSearchForModelsLabel.Text" xml:space="preserve"><value>Поиск моделей</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите папку на этом ПК для отслеживания файлов моделей на месте</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Добавить папку</value></data>
+  <data name="SettingsAddWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Выберите папку на этом ПК для отслеживания файлов моделей на месте</value></data>
+  <data name="SettingsAddWatchedFolderLabel.Text" xml:space="preserve"><value>Добавить папку</value></data>
+  <data name="SettingsOtherFoldersEmpty.Text" xml:space="preserve"><value>Дополнительные папки еще не добавлены.</value></data>
+  <data name="SettingsOtherFoldersHeader.Text" xml:space="preserve"><value>Другие папки моделей</value></data>
+  <data name="SettingsOtherFoldersHelp.Text" xml:space="preserve"><value>Папки, добавленные через Выбрать папку или здесь. Модели в них используются на месте и никогда не копируются, не перемещаются и не удаляются.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Прекратить отслеживание этой папки. Файлы на диске никогда не удаляются.</value></data>
+  <data name="SettingsRemoveWatchedFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Прекратить отслеживание этой папки. Файлы на диске никогда не удаляются.</value></data>
+  <data name="SettingsRemoveWatchedFolderLabel.Text" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Vm_DiscoveryCancelled" xml:space="preserve"><value>Поиск моделей отменен.</value></data>
+  <data name="Vm_DiscoveryCancelledFound" xml:space="preserve"><value>Поиск отменен. Пока найдено моделей: {0}.</value></data>
+  <data name="Vm_DiscoveryDoneFound" xml:space="preserve"><value>На этом ПК найдено моделей: {0}.</value></data>
+  <data name="Vm_DiscoveryDoneNone" xml:space="preserve"><value>Дополнительные модели на этом ПК не найдены.</value></data>
+  <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Не удалось завершить поиск моделей: {0}</value></data>
+  <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Поиск моделей... найдено: {0}</value></data>
+  <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Поиск моделей...</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Отсутствует</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Файл этой модели больше не найден по исходному пути. Выберите Удалить из списка, чтобы забыть его.</value></data>
+  <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Удалить отслеживаемую папку {0}</value></data>
+  <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Из ComfyUI</value></data>
+  <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Найдено на этом ПК</value></data>
+  <data name="Vm_Source_Gpt4All" xml:space="preserve"><value>Из GPT4All</value></data>
+  <data name="Vm_Source_HuggingFace" xml:space="preserve"><value>Из Hugging Face</value></data>
+  <data name="Vm_Source_Jan" xml:space="preserve"><value>Из Jan</value></data>
+  <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Из LM Studio</value></data>
+  <data name="Vm_Source_Ollama" xml:space="preserve"><value>Из Ollama</value></data>
+  <data name="Vm_Source_Watched" xml:space="preserve"><value>Отслеживаемая папка</value></data>
+  <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Не поддерживается</value></data>
+  <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Не удалось прочитать файл GGUF или его версия не поддерживается.</value></data>
+  <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Эта модель GGUF предназначена для диффузии изображений или видео и не может работать в чате.</value></data>
+  <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Этот формат модели не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
+  <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Формат Safetensors не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Разорвать связь с этим ПК?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Этот ноутбук забудет {0} и перестанет его использовать. Модели и загрузки не затрагиваются. Связать можно позже.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Разорвать связь</value></data>

@@ -73,6 +73,9 @@ public interface IHostControl
     /// <summary>A new device paired, or a device connected from away (the host also shows a Windows notification unless that kind is muted).</summary>
     event Action<DeviceAlert>? DeviceAlerted;
 
+    /// <summary>Progress or completion of a model discovery scan on this PC.</summary>
+    event Action<DiscoveryProgressEvent>? DiscoveryProgress;
+
     /// <summary>The Engine downloads list: installed, available, blocked by Windows or not published yet.</summary>
     Task<EngineListing> ListEnginesAsync(CancellationToken ct = default);
 
@@ -283,6 +286,18 @@ public interface IHostControl
 
     /// <summary>Allows (or stops) one approved app's use of models from other apps. Off by default.</summary>
     Task SetUseExternalModelsAsync(string appId, bool allowed, CancellationToken ct = default);
+
+    /// <summary>Starts a deep drive scan or single-folder scan for existing model files in place.</summary>
+    Task StartDiscoveryScanAsync(bool deepDriveScan = true, string? folder = null, CancellationToken ct = default) => Task.CompletedTask;
+
+    /// <summary>Cancels a running model discovery scan; models found so far stay registered.</summary>
+    Task CancelDiscoveryScanAsync(CancellationToken ct = default) => Task.CompletedTask;
+
+    /// <summary>Adds a watched model folder (Settings &gt; Models &gt; Other model folders) and scans it in place.</summary>
+    Task<IReadOnlyList<string>> AddWatchedFolderAsync(string path, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<string>>([]);
+
+    /// <summary>Removes a watched model folder from Settings without touching any files on disk.</summary>
+    Task<IReadOnlyList<string>> RemoveWatchedFolderAsync(string path, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<string>>([]);
 }
 
 /// <summary>One piece of a "Try it" reply: the model's thinking text or its answer.</summary>
@@ -298,6 +313,7 @@ public sealed record TryItStats(long? FirstTokenMs, long TotalMs, long Tokens, d
 public interface IModelFilePicker
 {
     Task<string?> PickModelFileAsync();
+    Task<string?> PickFolderAsync() => Task.FromResult<string?>(null);
 }
 
 /// <summary>Shows a folder in Explorer. Opening only: nothing is changed.</summary>

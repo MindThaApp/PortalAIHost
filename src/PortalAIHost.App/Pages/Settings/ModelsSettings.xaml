@@ -47,6 +47,52 @@
         </Border>
 
         <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="12">
+                <ctl:SettingRow>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xED25;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBlock x:Name="Anchor_watched" x:Uid="SettingsOtherFoldersHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <ctl:InfoTip HelpKey="SettingsOtherFoldersHelp" SubjectKey="SettingsOtherFoldersHeader" />
+                        </StackPanel>
+                    </Grid>
+                </ctl:SettingRow>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" x:Uid="SettingsAddWatchedFolderBtn" Command="{x:Bind ViewModel.AddWatchedFolderCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Uid="SettingsAddWatchedFolderLabel" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock x:Uid="SettingsOtherFoldersEmpty" Visibility="{x:Bind ViewModel.NoWatchedFolders, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.WatchedFolders}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:WatchedFolderRowViewModel">
+                            <Grid ColumnSpacing="8" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{x:Bind Path}" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Path}" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
+                                <Button Grid.Column="1" x:Uid="SettingsRemoveWatchedFolderBtn" Command="{x:Bind RemoveCommand}" AutomationProperties.Name="{x:Bind RemoveAutoName}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        <TextBlock x:Uid="SettingsRemoveWatchedFolderLabel" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource SettingsCard}">
             <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>

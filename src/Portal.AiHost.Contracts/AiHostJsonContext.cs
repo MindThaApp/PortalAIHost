@@ -169,6 +169,10 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ComfyUiTestResult))]
 [JsonSerializable(typeof(ComfyUiImportCommand))]
 [JsonSerializable(typeof(ComfyUiRemoveCommand))]
+[JsonSerializable(typeof(DiscoveryScanCommand))]
+[JsonSerializable(typeof(DiscoveryFolderCommand))]
+[JsonSerializable(typeof(DiscoveryProgressEvent))]
+[JsonSerializable(typeof(WatchedFoldersResult))]
 public sealed partial class AiHostJsonContext : JsonSerializerContext
 {
 }

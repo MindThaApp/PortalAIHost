@@ -21,7 +21,12 @@ internal sealed class ShellGenerationModels(HostShell shell, Func<string, string
         var list = new List<GenerationModel>();
         foreach (var m in await store.ListAsync(ct).ConfigureAwait(false))
         {
-            if (m.Kind != kind || !m.IsComplete || damagedReason(m.Id) is not null)
+            if (m.Kind != kind || !m.IsComplete || m.UnsupportedReason is not null || damagedReason(m.Id) is not null)
+            {
+                continue;
+            }
+
+            if (m.Origin == ModelOrigin.External && m.Files.Any(f => !File.Exists(f.Path)))
             {
                 continue;
             }

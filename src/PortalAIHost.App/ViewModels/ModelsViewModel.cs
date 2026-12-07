@@ -61,6 +61,11 @@ public sealed partial class ModelRowViewModel : ObservableObject
         MemoryText = m.MemoryNeededBytes > 0 ? _s.Format("Vm_MemoryNeeded", Fmt.Bytes(m.MemoryNeededBytes)) : "";
         LicenceName = m.LicenceName ?? "";
         LicenceUri = Uri.TryCreate(m.LicenceUrl, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps ? u : null;
+        SourceApp = m.SourceApp;
+        SourceBadge = FormatSourceBadge(strings, m.SourceApp);
+        Missing = m.Missing;
+        UnsupportedReason = m.UnsupportedReason;
+        UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
         Refresh();
     }
 
@@ -99,6 +104,41 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string LicenceName { get; }
     public Uri? LicenceUri { get; }
     public bool HasLicence => LicenceName.Length > 0;
+    public string? SourceApp { get; }
+    public string SourceBadge { get; }
+    public bool HasSourceBadge => SourceBadge.Length > 0;
+    public bool Missing { get; }
+    public string? UnsupportedReason { get; }
+    public bool IsUnsupported => !string.IsNullOrEmpty(UnsupportedReason);
+    public double RowOpacity => IsUnsupported || Missing ? 0.55 : 1.0;
+    public string? UnsupportedTooltip { get; }
+
+    private static string FormatSourceBadge(IStrings s, string? sourceApp) => sourceApp switch
+    {
+        DiscoverySources.Ollama => s.Get("Vm_Source_Ollama"),
+        DiscoverySources.LmStudio => s.Get("Vm_Source_LmStudio"),
+        DiscoverySources.HuggingFace => s.Get("Vm_Source_HuggingFace"),
+        DiscoverySources.Jan => s.Get("Vm_Source_Jan"),
+        DiscoverySources.Gpt4All => s.Get("Vm_Source_Gpt4All"),
+        DiscoverySources.ComfyUi => s.Get("Vm_Source_ComfyUi"),
+        DiscoverySources.Watched => s.Get("Vm_Source_Watched"),
+        DiscoverySources.DriveScan => s.Get("Vm_Source_DriveScan"),
+        _ => "",
+    };
+
+    private static string? FormatUnsupportedTooltip(IStrings s, bool missing, string? reason)
+    {
+        if (missing) return s.Get("Vm_MissingTooltip");
+        return reason switch
+        {
+            null or "" => null,
+            DiscoveryUnsupportedReasons.Safetensors => s.Get("Vm_Unsupported_Safetensors"),
+            DiscoveryUnsupportedReasons.CorruptGguf => s.Get("Vm_Unsupported_CorruptGguf"),
+            DiscoveryUnsupportedReasons.DiffusionGguf => s.Get("Vm_Unsupported_DiffusionGguf"),
+            DiscoveryUnsupportedReasons.UnsupportedFormat => s.Get("Vm_Unsupported_Format"),
+            _ => reason,
+        };
+    }
 
     /// <summary>The licence name shown as the link text.</summary>
     public string LicenceText => _s.Format("Vm_Licence", LicenceName);
@@ -252,15 +292,15 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanResume = State is "paused" or "failed";
         CanCancel = State is "downloading" or "paused" or "queued";
         CanDownload = !InOldFolder && !Installed && !ComingSoon && State == "none";
-        CanActivate = !InOldFolder && Installed && !Active && !Removing && !Damaged;
+        CanActivate = !InOldFolder && Installed && !Active && !Removing && !Damaged && !Missing && !IsUnsupported;
         // The model in use can be removed too: the host unloads it first.
         CanRemove = InOldFolder || (Installed && !ExistingCopy && !busy && !Removing && !Checking);
         // A copy the host found in another place is never deleted: the host only stops using it.
         CanStopUsing = !InOldFolder && Installed && ExistingCopy && !busy && !Removing && !Checking;
-        CanShowInFolder = FilePath is { Length: > 0 } fp && File.Exists(fp);
+        CanShowInFolder = FilePath is { Length: > 0 } fp && !Missing && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
-        HasSecondaryActions = CanCheck || HasLocation || CanStopUsing || CanRemove;
+        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanStopUsing || CanRemove;
         if (InOldFolder)
         {
             CanPause = CanResume = CanCancel = ShowProgress = false;
@@ -276,6 +316,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         TooBig = !FitsThisPc && !Installed && !ComingSoon;
         Badge = InOldFolder ? _s.Get("Vm_OldFolderBadge")
             : Removing ? _s.Get("Vm_RemovingBadge")
+            : Missing ? _s.Get("Vm_MissingBadge")
+            : IsUnsupported ? _s.Get("Vm_UnsupportedBadge")
             : Damaged ? _s.Get("Vm_DamagedBadge")
             : Active ? _s.Get("Vm_InUse") : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
     }
@@ -337,6 +379,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
+        shell.Host.DiscoveryProgress += OnDiscoveryProgress;
         InitProfiles();
     }
 
@@ -675,6 +718,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     {
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.Host.StoreProgress -= OnStoreProgress;
+        _shell.Host.DiscoveryProgress -= OnDiscoveryProgress;
         DisposeProfiles();
     }
 }

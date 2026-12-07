@@ -238,6 +238,12 @@ public static class ControlTypes
     /// <summary>Hides a model from apps or ticks capabilities its app does not report. Payload <see cref="BackendModelFlagsCommand"/>; answers <see cref="BackendListing"/>.</summary>
     public const string BackendsSetModelFlags = "backends.set_model_flags";
 
+    // Discovered models on this PC (read-only, used in place).
+    public const string DiscoverScan = "models.discover_scan";
+    public const string DiscoverCancel = "models.discover_cancel";
+    public const string DiscoverAddFolder = "models.discover_add_folder";
+    public const string DiscoverRemoveFolder = "models.discover_remove_folder";
+
     // Host -> UI answers.
     public const string Ok = "ok";
     public const string Error = "error";
@@ -265,6 +271,9 @@ public static class ControlTypes
 
     /// <summary>A new pairing, or a device connecting through the relay from away: the tray shows a notification. Payload <see cref="DeviceAlert"/>.</summary>
     public const string EventDeviceAlert = "event.device_alert";
+
+    /// <summary>Progress or completion of a model discovery scan. Payload <see cref="DiscoveryProgressEvent"/>.</summary>
+    public const string EventDiscoveryProgress = "event.discovery_progress";
 }
 
 /// <summary>Wire envelope. Payload is a JSON object whose type depends on Type.</summary>
@@ -736,6 +745,16 @@ public sealed class CatalogueModelSummary
 
     public string? LicenceName { get; init; }
     public string? LicenceUrl { get; init; }
+
+    /// <summary>Source app id (<see cref="DiscoverySources"/>) for models found in place on this PC.</summary>
+    public string? SourceApp { get; init; }
+
+    /// <summary>True when a registered external model file is no longer present on disk.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Missing { get; init; }
+
+    /// <summary>Reason code (<see cref="DiscoveryUnsupportedReasons"/>) when a discovered model format is not supported.</summary>
+    public string? UnsupportedReason { get; init; }
 }
 
 public sealed class ModelListing
@@ -1103,6 +1122,9 @@ public sealed class HostSettings
 
     /// <summary>Per model kind: keep loaded and idle timeout.</summary>
     public Dictionary<string, KindSettings> Kinds { get; set; } = new();
+
+    /// <summary>Extra user-chosen folders watched for in-place model discovery (Settings &gt; Models &gt; Other model folders).</summary>
+    public List<string>? WatchedModelFolders { get; set; }
 }
 
 /// <summary>Kinds of Windows notification the host can raise while its window is closed (<see cref="HostSettings.MutedNotifications"/>).</summary>
@@ -1434,4 +1456,33 @@ public sealed class ComfyUiImportCommand
 public sealed class ComfyUiRemoveCommand
 {
     public string Id { get; set; } = "";
+}
+
+// ---- Model discovery -----------------------------------------------------------------------------------------
+
+public sealed class DiscoveryScanCommand
+{
+    public bool DeepDriveScan { get; set; } = true;
+    public string? Folder { get; set; }
+}
+
+public sealed class DiscoveryFolderCommand
+{
+    public string Path { get; set; } = "";
+}
+
+public sealed class DiscoveryProgressEvent
+{
+    /// <summary><see cref="StoreStates"/> value: running, done, cancelled, failed.</summary>
+    public string State { get; set; } = StoreStates.Running;
+    public double Fraction { get; init; }
+    public int ScannedDirectories { get; init; }
+    public int FoundCount { get; init; }
+    public string? CurrentLocation { get; init; }
+    public string? Message { get; init; }
+}
+
+public sealed class WatchedFoldersResult
+{
+    public List<string> Folders { get; init; } = [];
 }
