@@ -135,6 +135,11 @@ Local object detection, phone alerts, and face recognition carry different licen
 | **Opt-in Face Recognition** | **Excluded in v1.** Future `v2+` Store support strictly gated by commercial licence check: MUST NOT bundle or auto-download InsightFace / ArcFace pretrained packages (`buffalo_l`, `antelopev2`), whose weights are **non-commercial research only** (even though the InsightFace inference code is MIT; see [InsightFace Licensing](https://github.com/deepinsight/insightface#license)). Store `v2+` may ship **only** verified commercially permissive models (e.g., OpenCV YuNet + SFace under Apache 2.0 / MIT, or a purchased commercial weight licence) and remains **off by default**. | **Personal-only in v1 (OFF by default).** Allows user-supplied local ONNX face models in a user-managed folder with an explicit licence and biometric privacy notice shown before enabling. | Face recognition is **OFF by default AND Personal-only in v1**, strictly local-only, and subject to regional biometric privacy laws (GDPR/UK GDPR/BIPA). |
 | **Animal Re-ID & Humane Cat Deterrent** | Deferred to **v1.5** (Apache 2.0 / MIT embedding backbone `ASSUMPTION`) | Deferred to **v1.5** | Trained locally on user-labelled clips only; gated by 8-fixture safety suite (Section 6.6). |
 | **Evidence Pack (`SHA-256`) & Encrypted Cloud Backup** | Deferred to **v1.5** | Deferred to **v1.5** | Zero-knowledge AES-256-GCM client-side encryption for cloud targets. |
+| **Generalised Deterrent (`"Unwanted visitor"` profiles)** | Excluded (Store `v1.5` stays cat-deterrent scoped) | **`PersonalBuild` only** (`!BuildFlavour.IsStoreBuild`) | Any user-labelled animal (neighbour's cat, specific dogs, foxes, etc.) with per-profile actions/schedule; household pets & people never trigger; humane-only (Section 11.1). |
+| **Intruder / Burglar Mode** (`Away` / `Night` siren, strobe, warning, Evidence-Pack auto-protect) | Excluded | **`PersonalBuild` only** (`!BuildFlavour.IsStoreBuild`) | Unknown person triggers full alert chain (never water spray or physical contact); opt-in face recognition (OFF by default) reduces household false alarms (Section 11.2). |
+| **Per-Person Presence Automations** | **Tiers 1–2 only** (Phone geofence / LAN Wi-Fi; Bluetooth beacon / tag) | **Tiers 1–3** (adds Tier 3 opt-in door-camera face recognition, OFF by default) | Ordered signal hierarchy, per-person schedules/conditions, confirm-once setup; lock/unlock/disarm NEVER automatic (Section 11.3). |
+
+> **Build-Flavour Gate:** Everything in **Section 11 (`Personal build`)** is strictly compiled/gated behind the **`PersonalBuild` flavour ONLY** (`!BuildFlavour.IsStoreBuild`) and is **never shipped in the Microsoft Store build** (`-p:StoreBuild=true` / `STORE_BUILD`).
 
 ---
 
@@ -169,8 +174,9 @@ Local object detection, phone alerts, and face recognition carry different licen
 
 1. **Explicit User Confirmation for Physical Security Actions:**
    - **Locks, security alarms, garage doors, gates, and any `open`, `unlock`, or `disarm` action ALWAYS require an explicit interactive confirmation from the user each time.**
+   - **Presence & Face-Recognition Lockout:** **Door lock / unlock and alarm disarm NEVER happen automatically from presence signals (geofence, LAN Wi-Fi, Bluetooth tag) or face recognition alone** (Section 11.3).
    - The AI **never** unlocks a door, opens a garage, or disarms an alarm autonomously.
-   - **Automation Linter Gate:** Any AI-drafted automation containing a restricted domain/service (`lock.unlock`, `alarm_control_panel.alarm_disarm`, `cover.open_cover` on a garage/gate entity) is **hard-blocked** from saving through PortalAIHost with an explanation; the user must configure security-sensitive routines directly in Home Assistant if they choose.
+   - **Automation Linter Gate:** Any AI-drafted or presence-triggered automation containing a restricted domain/service (`lock.lock`, `lock.unlock`, `alarm_control_panel.alarm_disarm`, `cover.open_cover` on a garage/gate entity) is **hard-blocked** from saving through PortalAIHost with an explanation; the user must configure security-sensitive routines directly in Home Assistant if they choose.
 2. **Local Audit Log:**
    - Every device command, security confirmation (approved or denied), deterrent trigger, clip view, clip export, and clip deletion is written to an append-only local SQLite audit log viewable in `Home > Audit Log`.
 3. **Local-Only Data & Configurable Retention:**
@@ -239,6 +245,8 @@ Local object detection, phone alerts, and face recognition carry different licen
    - **Low confidence / ambiguous** (e.g., poor night IR contrast, partial occlusion) -> **notify only, never trigger deterrent**.
 
 ### 6.5 Humane-Only Deterrent Actions & Hard Guardrails `[v1.5]`
+
+*(In the **`PersonalBuild` flavour** only, Section 11.1 generalises this engine to user-configured `"Unwanted visitor"` profiles for any labelled animal while keeping every humane-only prohibition, household-pet exclusion, and 0% human/child trigger invariant identical.)*
 
 - **Allowed Deterrent Actions (via Home Assistant or Direct):**
   1. **Sound:** Play a brief loud sound, hiss, or spoken warning on a local speaker (e.g., Sonos, smart speaker, or camera siren).
@@ -379,8 +387,8 @@ Before the deterrent engine ships in `v1.5`, automated unit/integration tests MU
 ### 8.7 Modes, Schedules & Geofencing
 
 - **Modes:** `Home`, `Away`, `Night`, `Holiday`.
-- **Geofencing:** Optional phone presence from household members (via Home Assistant Companion app `person.*` / `device_tracker.*` entities in v1; native app in v2) to suggest or switch `Home`/`Away` modes.
-  - *Hard Safety Note:* Geofencing may switch camera recording/notification/deterrent profiles automatically, but **never** auto-unlocks doors or auto-disarms a security alarm without explicit user confirmation.
+- **Geofencing & Presence:** Optional phone presence from household members (via Home Assistant Companion app `person.*` / `device_tracker.*` entities in v1; native app in v2) to suggest or switch `Home`/`Away` modes, plus per-person comfort automations following the ordered presence signal hierarchy in Section 11.3 (Tiers 1–2 `Store`-safe; Tier 3 face recognition `PersonalBuild`-only).
+  - *Hard Safety Note:* Presence signals and face recognition may switch camera recording/notification/deterrent profiles or non-security room comfort actions (with confirm-once setup), but **door lock, door unlock, and alarm disarm NEVER happen automatically from presence or face recognition alone**.
 - **Per-Mode Schedules:** Matrix controlling, per camera and per mode, whether recording, notifications, and deterrents are active.
 
 ### 8.8 Privacy, Permissions & System Health
@@ -454,7 +462,7 @@ In line with the fleet-wide self-improvement standard:
   4. **Automations:** plain-English drafter with mandatory review preview and hard safety linter.
   5. **Storage & Health:** NAS/Cloud/Buffer storage dashboard, `"Test write"`, days-remaining forecast, camera/NAS/cloud health status.
   6. **Audit Log:** filterable local log of all actions, confirmations, deterrent triggers, views, and deletions.
-  7. **Settings > Home** & **Settings > Feedback & learning**.
+  7. **Settings > Home**, **Settings > Home > Personal Build** (loaded only when `!BuildFlavour.IsStoreBuild`; never present in Store builds), & **Settings > Feedback & learning**.
 - All controls follow Portal apps' WinUI 3 design language, include `AutomationProperties.Name` / tooltips, and ship strings in all **20 locales** (following the `.resw` middle-block rule).
 
 ### 10.2 Phased Rollout (v1 Scope Cut)
@@ -466,3 +474,84 @@ In line with the fleet-wide self-improvement standard:
 | **Phase 1 (`v1` Core)** | Home Assistant REST + WebSocket connector (Credential Manager), direct ONVIF/RTSP camera ingest + local object detection, NAS SMB recording with `"Test write"` + offline PC buffer + ownership-safe age/size auto-eviction (recorder files only, protected/pinned clips never deleted), 24 h timeline + clip management + 30-day recycle bin + MP4 export, explicit opt-in HA Companion phone alerts (APNs/FCM privacy copy), hard safety rules + audit log, Feedback & learning UI (20 locales). Face recognition is OFF by default and Personal-only in v1. |
 | **Phase 2 (`v1.5`)** | Individual animal re-ID & humane cat deterrent (gated by the 8-fixture test suite covering household cats, dogs, children/people, wildlife, ambiguous small animals, cooldown/caps, and combined person+cat), Evidence Pack (`SHA-256` + audit log) export, client-side encrypted cloud backup (OneDrive, Google Drive, Dropbox, S3, WebDAV) with one-time recovery key, Frigate NVR connector, E2E expiring share links, outward bridge setup assistant (HomeKit / Google / Alexa / Matter), energy/tariff suggestions. |
 | **Phase 3 (`v2`)** | Direct Matter controller (no HA required), dedicated Portal mobile companion app with native E2E relay live player, Store-evaluated opt-in face recognition (subject to commercial weight licence & consent review). |
+
+---
+
+## 11. Personal Build (`PersonalBuild` Flavour Only)
+
+> **Build-Flavour Gate (Never in Store Build):** Everything in this section ships **exclusively in the `PersonalBuild` flavour** (`!BuildFlavour.IsStoreBuild`). Store builds (`-p:StoreBuild=true` / `BuildFlavour.IsStoreBuild == true`) **never** compile, expose, or execute `PersonalBuild`-only deterrent generalisation, intruder siren/strobe orchestration, or door-camera face recognition (UI cards gated out via `x:Load` and service handlers gated behind `!BuildFlavour.IsStoreBuild`).
+>
+> **Hard Safety Rule Unchanged:** **Door lock, door unlock, and alarm disarm NEVER happen automatically from presence signals or face recognition alone** (Section 5.2).
+
+### 11.1 Deterrent Generalised — `"Unwanted Visitor"` Profiles (`PersonalBuild` Only)
+
+1. **User-Configured `"Unwanted visitor"` Profiles (Any Animal):**
+   - Extends the Section 6.4–6.5 re-identification engine beyond cats so the user can create and label `"Unwanted visitor"` profiles for **any animal** (for example: neighbour's cat, specific dogs, foxes, badgers, etc.).
+   - Enrolment uses local reference clips labelled by the user on-device; embeddings and profile prototypes remain strictly local.
+2. **Per-Profile Actions & Schedules:**
+   - Each `"Unwanted visitor"` profile stores its own:
+     - **Target animal label / visual prototype set**,
+     - **Assigned cameras / detection zones**,
+     - **Active schedule** (e.g., foxes deterred `21:00–06:00`; neighbour's cat deterred all day in garden bed zone),
+     - **Humane action chain** (e.g., spoken speaker warning for a specific dog vs floodlight + brief water-spray pulse for a fox),
+     - **Cooldown & hourly cap** (defaults from Section 6.5 apply as floors).
+3. **Strict Household Pet & People Exclusion:**
+   - **Household / own pets** (enrolled as `"Our pet"` profiles) **NEVER** trigger any `"Unwanted visitor"` deterrent.
+   - **People (adults and children) NEVER trigger any deterrent** under any circumstance (0% false-positive tolerance + person-in-frame lockout from Section 6.5–6.6).
+4. **Humane-Only Rules Unchanged:**
+   - Allowed actuators remain strictly **sound**, **light**, **water spray (animals only)**, and non-contact visual decoys.
+   - **NEVER** physically touch, shock, trap, or strike an animal.
+
+### 11.2 Intruder / Burglar Mode (`PersonalBuild` Only)
+
+1. **Arm-State Gating:**
+   - Intruder / Burglar Mode operates **only** when Home is armed in **`Away`** or **`Night`** mode.
+2. **Trigger Condition & Escalation Chain:**
+   - When an **unknown person** is detected in a protected zone/camera during `Away` or `Night` mode, PortalAIHost executes the configured intruder response:
+     1. **Siren:** Activates local siren hardware / smart-speaker alarm tone (via Home Assistant or camera siren).
+     2. **Lights On / Strobe:** Turns on designated interior/exterior lights and/or strobe pattern.
+     3. **Speaker Warning Message:** Plays a user-configured spoken warning message over local speakers or camera two-way audio.
+     4. **Recording Flag:** Tags the active recording stream/segment with `intruder_alert` priority.
+     5. **Evidence-Pack Auto-Protect:** Automatically **protects/pins** the event clips (strictly immune from age/size auto-eviction per Section 8.1) and pre-stages an **Evidence Pack** (`MP4` + keyframe snapshots + JSON/CSV audit log + `SHA-256` manifest, Section 8.3).
+     6. **Alerts to All Household Phones:** Dispatches high-priority / critical-override notifications to **all enrolled household members' phones** (respecting Section 6.1 opt-in rules for snapshot/clip attachments vs text-only).
+3. **Strict Physical-Safety Rule (People):**
+   - **NEVER spray water or physically touch people.** Any smart water-spray valve or animal-deterrent actuator is **hard-blocked** whenever a person is detected (`suppressed: human_no_spray`).
+4. **Opt-In Face Recognition for False-Alarm Reduction (`PersonalBuild` Only, OFF by Default):**
+   - Face recognition is **`PersonalBuild`-only and OFF by default** (requires explicit opt-in and acknowledgement of the local biometric notice in Section 4.2 & 5.1).
+   - When opted in, if a detected person matches an enrolled household member (e.g., `"Person A"` or `"Person B"`), PortalAIHost can **suppress false intruder sirens/strobes** (for example, downgrading to a silent informational entry alert `"Person A arrived at front door while Away"`).
+   - Unrecognised or low-confidence faces continue to be treated as `unknown person`.
+   - **Hard Safety Rule Unchanged:** Recognising `"Person A"` or `"Person B"` by face **NEVER** automatically unlocks a door, opens a garage/gate, or disarms the security alarm.
+
+### 11.3 Per-Person Presence Automations
+
+*(Placeholder names `"Person A"` and `"Person B"` are used throughout specs, UI examples, and test fixtures — **never** real people's names.)*
+
+1. **Ordered Presence Signal Hierarchy:**
+   Presence detection evaluates signals in explicit priority order:
+   1. **Phone geofence / LAN Wi-Fi (`Store`-safe):** Home Assistant Companion geofence (`person.*` / `device_tracker.*`) and/or local router LAN Wi-Fi association.
+   2. **Bluetooth beacon / tag (`Store`-safe):** Local BLE beacon or key-fob tag detected by Home Assistant ESPHome Bluetooth proxies or a local BLE adapter.
+   3. **Face recognition at door camera (`PersonalBuild`-only, opt-in):** Local face match against an enrolled profile (`"Person A"`, `"Person B"`) on entry/door cameras (**OFF by default**; never shipped in Store builds).
+2. **Per-Person Rules, Schedules & Conditions:**
+   - Each enrolled household member configures independent non-security comfort automations, for example:
+     - `"When Person A arrives home -> Person A's room light on"`
+     - `"When Person B arrives -> Person B's light + radiator on"`
+   - Each rule supports:
+     - **Per-person schedules** (days of week and active time windows),
+     - **Environmental & state conditions** (e.g., *after dark / sun below horizon*, *indoor room temperature below threshold `X`*, *away-debounce timer* so brief Wi-Fi drops do not re-trigger),
+     - **Signal-tier selection** (selecting from `Store`-safe Tiers 1–2, plus opt-in Tier 3 in `PersonalBuild`).
+3. **Confirm-Once Setup Gate:**
+   - Before any per-person automatic room action is activated, the UI displays a **confirm-once setup prompt** listing the person (`"Person A"` / `"Person B"`), selected presence signal tiers, schedule, conditions, and target comfort devices, plus a clear notice that physical security actions are excluded.
+   - Automatic actions remain **disabled** until the user explicitly confirms this setup once (adding a new trigger tier or editing target devices re-displays the confirmation summary).
+4. **Hard Safety Rule Unchanged (Non-Negotiable):**
+   - **Door lock, door unlock, and alarm disarm NEVER happen automatically from presence signals (geofence, LAN Wi-Fi, Bluetooth tag) or face recognition alone.**
+   - The Automation Linter Gate (Section 5.2) hard-blocks any presence or face-recognition rule targeting `lock.*`, `alarm_control_panel.alarm_disarm`, or garage/gate `cover.open_cover`.
+
+### 11.4 Personal-Build Test & Verification Plan
+
+| # | Test Scenario | Expected Outcome |
+|---|---|---|
+| 1 | **Store-Build Exclusion Check** (`BuildFlavour.IsStoreBuild == true`) | Generalised `"Unwanted visitor"` animal profiles, Intruder / Burglar Mode siren/strobe orchestration, and Tier 3 door-camera face recognition are excluded from UI (`x:Load`) and blocked by service guards. |
+| 2 | **Generalised `"Unwanted visitor"` Profiles (`PersonalBuild`)** | Configured profiles (e.g., neighbour's cat, specific dog, fox) trigger only their profile-assigned humane actions within their schedule; enrolled `"Our pet"` clips, children, and adults produce **0 triggers**. |
+| 3 | **Intruder / Burglar Mode (`Away` / `Night`)** | Unknown person triggers siren, lights/strobe, speaker warning, `intruder_alert` recording flag, Evidence-Pack auto-protect, and alerts to all household phones; water spray is **strictly suppressed** (`human_no_spray`). |
+| 4 | **Opt-In Face Recognition False-Alarm Reduction (`PersonalBuild`)** | OFF by default; when explicitly opted in and enrolled (`"Person A"`), matching `"Person A"` suppresses the intruder siren without auto-unlocking any door or disarming the alarm. |
+| 5 | **Presence Hierarchy, Conditions & Confirm-Once Gate** | Evaluates Tier 1 (geofence/LAN Wi-Fi) -> Tier 2 (Bluetooth tag) -> Tier 3 (`PersonalBuild` opt-in face recognition); enforces schedule + conditions (after dark, temp `< X`); blocks execution until confirm-once prompt is accepted; linter rejects any lock/unlock/disarm target. |
