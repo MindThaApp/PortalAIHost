@@ -78,6 +78,7 @@ public sealed partial class LanguagePicker : UserControl
         if (_loading || Picker.SelectedItem is not LanguageOption option) return;
         ApplyStored(option.Tag);
         Persist?.Invoke(option.Tag);
+        AppServices.TrayLabelsChanged?.Invoke();
         RestartRow.Visibility = string.Equals(option.Tag, _startTag, StringComparison.OrdinalIgnoreCase) ? Visibility.Collapsed : Visibility.Visible;
     }
 

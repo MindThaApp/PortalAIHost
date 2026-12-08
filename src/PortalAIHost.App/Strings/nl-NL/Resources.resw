@@ -1944,4 +1944,9 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Openen</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Model laden</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Model uitladen</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Host stoppen (venster openhouden)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Afsluiten</value></data>
 </root>

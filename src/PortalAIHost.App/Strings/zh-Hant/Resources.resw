@@ -1944,4 +1944,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>複製詳細資料</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>開啟</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>載入模型</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>卸載模型</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>停止主機（保持視窗開啟）</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>結束</value></data>
 </root>

@@ -16,6 +16,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     private readonly SemaphoreSlim _connectGate = new(1, 1);
     private IControlChannel? _channel;
     private bool _disposed;
+    private volatile bool _hostStoppingExit;
 
     public PipeHostControl(IControlChannelFactory factory) => _factory = factory;
 
@@ -24,6 +25,8 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public event Action<DownloadProgressEvent>? DownloadProgress;
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
+    public event Action<bool>? HostStopping;
+    public event Action<string?>? ShowWindowRequested;
     public event Action<StoreProgressEvent>? StoreProgress;
     public event Action<EngineDownloadEvent>? EngineDownload;
     public event Action? RemoteChanged;
@@ -32,6 +35,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     /// <summary>True while a connection is open.</summary>
     public bool IsConnected => Volatile.Read(ref _channel) is not null;
+
+    public Task SetTrayLabelsAsync(TrayLabelsCommand labels, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.SetTrayLabels, labels, AiHostJsonContext.Default.TrayLabelsCommand, ct);
 
     public async Task<HostSnapshot> GetStatusAsync(CancellationToken ct = default)
     {
@@ -605,7 +611,10 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             {
             }
         });
-        StatusChanged?.Invoke(HostSnapshot.NoHost);
+        if (!_hostStoppingExit)
+        {
+            StatusChanged?.Invoke(HostSnapshot.NoHost);
+        }
     }
 
     private void OnEvent(ControlEnvelope e)
@@ -642,6 +651,13 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     break;
                 case ControlTypes.EventTrayPopup when p.Deserialize(AiHostJsonContext.Default.TrayPopupEvent) is { } tp:
                     TrayPopup?.Invoke(tp);
+                    break;
+                case ControlTypes.EventShowWindow when p.Deserialize(AiHostJsonContext.Default.ShowRequest) is { } sw:
+                    ShowWindowRequested?.Invoke(sw.Page);
+                    break;
+                case ControlTypes.EventHostStopping when p.Deserialize(AiHostJsonContext.Default.HostStoppingEvent) is { } hs:
+                    if (hs.CloseApp) _hostStoppingExit = true;
+                    HostStopping?.Invoke(hs.CloseApp);
                     break;
                 case ControlTypes.EventDeviceAlert when p.Deserialize(AiHostJsonContext.Default.DeviceAlert) is { } alert:
                     DeviceAlerted?.Invoke(alert);

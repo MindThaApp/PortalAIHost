@@ -1944,4 +1944,9 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Aç</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Modeli yükle</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Modeli boşalt</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Ana bilgisayarı durdur (pencereyi açık tut)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Çıkış</value></data>
 </root>

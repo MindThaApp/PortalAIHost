@@ -219,6 +219,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 #pragma warning disable CS0067 // the fake never reports engine state changes
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
+    public event Action<bool>? HostStopping;
+    public event Action<string?>? ShowWindowRequested;
 #pragma warning restore CS0067
     public event Action<StoreProgressEvent>? StoreProgress;
     public event Action<EngineDownloadEvent>? EngineDownload;

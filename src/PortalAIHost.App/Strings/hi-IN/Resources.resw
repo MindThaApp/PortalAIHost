@@ -1947,4 +1947,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>खोलें</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>मॉडल लोड करें</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>मॉडल अनलोड करें</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>होस्ट रोकें (विंडो खुली रखें)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>बाहर निकलें</value></data>
 </root>

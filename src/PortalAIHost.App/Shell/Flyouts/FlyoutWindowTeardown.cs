@@ -29,6 +29,10 @@ internal static class FlyoutWindowTeardown
     private const long WsExNoActivate = 0x08000000;
 
     private const int SwHide = 0;
+    private const int SwShowNoActivate = 4;
+    private const int SwShow = 5;
+    private const int SwRestore = 9;
+    private const uint WmClose = 0x0010;
     private const uint SwpNosize = 0x0001;
     private const uint SwpNomove = 0x0002;
     private const uint SwpNozorder = 0x0004;
@@ -378,6 +382,26 @@ internal static class FlyoutWindowTeardown
 
     public static bool IsWindowVisibleNative(IntPtr hwnd) => hwnd != IntPtr.Zero && IsWindowVisible(hwnd);
 
+    public static void RestoreAndShow(IntPtr hwnd, bool activate)
+    {
+        if (hwnd == IntPtr.Zero)
+        {
+            return;
+        }
+
+        if (IsIconic(hwnd))
+        {
+            _ = ShowWindow(hwnd, SwRestore);
+        }
+        else if (!IsWindowVisible(hwnd))
+        {
+            _ = ShowWindow(hwnd, activate ? SwShow : SwShowNoActivate);
+        }
+    }
+
+    public static bool PostCloseNative(IntPtr hwnd) =>
+        hwnd != IntPtr.Zero && PostMessageW(hwnd, WmClose, IntPtr.Zero, IntPtr.Zero);
+
     public static IntPtr GetForegroundNative() => GetForegroundWindow();
 
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
@@ -435,4 +459,12 @@ internal static class FlyoutWindowTeardown
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsIconic(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool PostMessageW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 }

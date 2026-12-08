@@ -772,6 +772,10 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.AppModelList);
             }
 
+            case ControlTypes.SetTrayLabels:
+                shell.UpdateTrayLabels(Payload(r, AiHostJsonContext.Default.TrayLabelsCommand)!);
+                return ControlPipe.Ok(id);
+
             case ControlTypes.Quit:
                 // Answer first, then quit, so the window sees the acknowledgement.
                 _ = Task.Run(async () =>

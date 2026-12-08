@@ -1947,4 +1947,9 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Buka</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Muat model</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Bongkar model</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Hentikan host (biarkan jendela terbuka)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Keluar</value></data>
 </root>

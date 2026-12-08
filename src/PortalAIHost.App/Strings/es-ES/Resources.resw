@@ -1944,4 +1944,9 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copiar detalles</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copiar detalles de diagnóstico al portapapeles</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copiar detalles de diagnóstico al portapapeles</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Abrir</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Cargar modelo</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Descargar modelo</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Detener host (mantener ventana abierta)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Salir</value></data>
 </root>

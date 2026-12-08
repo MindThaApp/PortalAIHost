@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
@@ -8,6 +9,11 @@ namespace PortalAIHost.App;
 public static class Program
 {
     public const string InstanceKey = "main";
+    private const uint AsfwAny = unchecked((uint)-1);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool AllowSetForegroundWindow(uint dwProcessId);
 
     [STAThread]
     private static int Main(string[] args)
@@ -30,20 +36,23 @@ public static class Program
         return 0;
     }
 
+    internal static string ComputeInstanceKey(string? testDataRoot = null, string? stateFolder = null)
+    {
+#if DEBUG
+        return Services.SingleInstanceKey.Compute(testDataRoot, stateFolder ?? AppOptions.StateFolder);
+#else
+        return Services.SingleInstanceKey.Compute(testDataRoot, null);
+#endif
+    }
+
     private static bool RedirectToRunningInstance()
     {
-        var instanceKey = InstanceKey;
-#if DEBUG
-        if (AppOptions.StateFolder is { Length: > 0 } stateDir)
-        {
-            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(stateDir))));
-            instanceKey = $"{InstanceKey}-{hash[..12]}";
-        }
-#endif
+        var instanceKey = ComputeInstanceKey();
         var keyInstance = AppInstance.FindOrRegisterForKey(instanceKey);
         if (keyInstance.IsCurrent)
             return false;
 
+        _ = AllowSetForegroundWindow(AsfwAny);
         var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         // Redirect off the STA thread; the wait keeps pumping COM so the call can complete.
         try

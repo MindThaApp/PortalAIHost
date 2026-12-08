@@ -36,6 +36,10 @@ public static class AppServices
 
     /// <summary>Raised when the main window is shown or hidden (minimized). Live pages stop reading while hidden.</summary>
     public static Action<bool>? MainVisibilityChanged { get; set; }
+    /// <summary>Notifies the app that a welcome window was created so Exit and activation can track it.</summary>
+    public static Action<WelcomeWindow>? WelcomeWindowOpened { get; set; }
+    /// <summary>Refreshes localized tray menu labels on the running host.</summary>
+    public static Action? TrayLabelsChanged { get; set; }
     public static IStartupControl Startup { get; private set; } = new UnavailableStartupControl();
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
@@ -48,6 +52,7 @@ public static class AppServices
         Dialogs = new WinUiDialogService(Strings);
         IHostLauncher launcher;
         string stateFolder;
+        var testRoot = TestDataRootIfMarked();
         if (AppOptions.Fake is { } scenario)
         {
             var fake = new FakeHostControl(scenario);
@@ -66,9 +71,11 @@ public static class AppServices
                 async ct => (await pipe.GetStatusAsync(ct).ConfigureAwait(false)).Connected,
                 protocolStart: StartByProtocolAsync);
             Startup = new WindowsStartupControl();
-            stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
-                ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
+            stateFolder = testRoot is not null
+                ? Path.Combine(testRoot, "app")
+                : Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+                    ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
             if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
         }
         EngineTip = new EngineTipStore(stateFolder);
@@ -95,14 +102,22 @@ public static class AppServices
             useRealSuitePlatform ? new AppDirectoryRefreshService() : null,
             enableBackgroundRefresh: useRealSuitePlatform);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
-            UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 }, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
+            UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 } || testRoot is not null, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
         Shell = new ShellViewModel(Host, launcher, Ui, Strings, state)
         {
             CrashReportsApplier = CrashReporting.SetEnabled,
         };
-        // Not for fake or check runs, which never send anything.
-        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun)
+        // Not for fake, test-root, or check runs, which never send anything.
+        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun && testRoot is null)
             CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+    }
+
+    private static string? TestDataRootIfMarked()
+    {
+        var root = Environment.GetEnvironmentVariable(HostPipeName.TestRootVariable);
+        if (string.IsNullOrWhiteSpace(root) || !Path.IsPathFullyQualified(root)) return null;
+        var full = Path.GetFullPath(root);
+        return Directory.Exists(full) && File.Exists(Path.Combine(full, HostPipeName.TestRootMarker)) ? full : null;
     }
 
     private static bool IsPackaged()

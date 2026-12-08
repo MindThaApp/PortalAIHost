@@ -11,8 +11,11 @@ public partial class App : Application
     private static readonly TimeSpan PopupLinger = TimeSpan.FromSeconds(60);
 
     private MainWindow? _window;
+    private WelcomeWindow? _welcomeWindow;
     private TrayPopupWindow? _popup;
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? _lingerTimer;
+    private int _trayLabelsSynced;
+    private bool _exiting;
 
     public App()
     {
@@ -37,7 +40,41 @@ public partial class App : Application
             Controls.LanguagePicker.ApplyStored(store.Language);
             Controls.LanguagePicker.Persist = store.SaveLanguage;
         }
+
+        AppServices.WelcomeWindowOpened = w =>
+        {
+            _welcomeWindow = w;
+            w.Closed += (_, _) =>
+            {
+                if (ReferenceEquals(_welcomeWindow, w)) _welcomeWindow = null;
+            };
+        };
+        AppServices.TrayLabelsChanged = () =>
+        {
+            Interlocked.Exchange(ref _trayLabelsSynced, 0);
+            if (AppServices.Shell.Connected) SyncTrayLabels();
+        };
+
         AppServices.Host.TrayPopup += p => AppServices.Ui.Post(() => TogglePopup(p.X, p.Y));
+        AppServices.Host.ShowWindowRequested += page => AppServices.Ui.Post(() =>
+            ShowMainFromActivation(page, activate: !AppOptions.NoActivate));
+        AppServices.Host.HostStopping += closeApp => AppServices.Ui.Post(() =>
+        {
+            if (closeApp) QuitAllFromHost();
+            else KeepWindowOpenOnHostStop();
+        });
+        AppServices.Host.StatusChanged += s =>
+        {
+            if (!s.Connected) Interlocked.Exchange(ref _trayLabelsSynced, 0);
+        };
+        AppServices.Shell.SnapshotChanged += () =>
+        {
+            if (AppServices.Shell.Connected && Interlocked.CompareExchange(ref _trayLabelsSynced, 1, 0) == 0)
+            {
+                SyncTrayLabels();
+            }
+        };
+
         // A second launch is redirected here: a tray click shows the pop-up, anything else brings the window forward.
         AppInstance.GetCurrent().Activated += (_, e) => AppServices.Ui.Post(() => OnRedirected(e));
         if (AppOptions.TrayPopup is { } at)
@@ -51,20 +88,101 @@ public partial class App : Application
         EnsureMainWindow();
     }
 
+    private void SyncTrayLabels()
+    {
+        if (AppOptions.Fake is not null) return;
+        var strings = AppServices.Strings;
+        var labels = new Portal.AiHost.Contracts.Control.TrayLabelsCommand
+        {
+            Open = strings.Get("TrayMenuOpen"),
+            LoadModel = strings.Get("TrayMenuLoadModel"),
+            UnloadModel = strings.Get("TrayMenuUnloadModel"),
+            StopHost = strings.Get("TrayMenuStopHost"),
+            Exit = strings.Get("TrayMenuExit"),
+        };
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await AppServices.Host.SetTrayLabelsAsync(labels).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or IOException or OperationCanceledException)
+            {
+                Interlocked.Exchange(ref _trayLabelsSynced, 0);
+            }
+        });
+    }
+
     private void OnRedirected(AppActivationArguments e)
     {
         var text = e.Data is Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs launch ? launch.Arguments : null;
-        if (TrayPopupArgs.Find(text) is { } at) TogglePopup(at.X, at.Y);
-        else if (PageArgs.Find(text) is { } page)
+        var activate = !AppOptions.NoActivate;
+#if DEBUG
+        if (!string.IsNullOrEmpty(text) && text.Contains("--no-activate", StringComparison.OrdinalIgnoreCase))
         {
-            // A link such as portal-ai-host:settings/performance: open that page, in the running window or a new one.
-            var open = _window is not null;
-            AppOptions.SetStartPage(page);
-            var window = EnsureMainWindow();
-            if (!AppOptions.NoActivate) window.Activate();
-            if (open) AppServices.NavigateTo?.Invoke(page);
+            activate = false;
         }
-        else EnsureMainWindow().Activate();
+#endif
+        if (TrayPopupArgs.Find(text) is { } at) TogglePopup(at.X, at.Y);
+        else if (PageArgs.Find(text) is { } page) ShowMainFromActivation(page, activate);
+        else ShowMainFromActivation(null, activate);
+    }
+
+    private void ShowMainFromActivation(string? page, bool activate)
+    {
+        if (_exiting) return;
+        _lingerTimer?.Stop();
+        _popup?.Hide();
+
+        if (AppServices.Shell.ShowFirstRun && _welcomeWindow is { } welcome)
+        {
+            if (activate)
+            {
+                welcome.Activate();
+                _ = FlyoutWindowTeardown.TryForceForeground(WinRT.Interop.WindowNative.GetWindowHandle(welcome));
+            }
+            return;
+        }
+
+        var open = _window is not null;
+        if (page is not null) AppOptions.SetStartPage(page);
+        var window = EnsureMainWindow();
+        window.ShowFromTray(activate);
+        if (open && page is not null) AppServices.NavigateTo?.Invoke(page);
+    }
+
+    private void KeepWindowOpenOnHostStop()
+    {
+        if (_exiting) return;
+        _lingerTimer?.Stop();
+        _popup?.Hide();
+        if (AppServices.Shell.ShowFirstRun && _welcomeWindow is { } welcome)
+        {
+            welcome.Activate();
+            return;
+        }
+
+        var window = EnsureMainWindow();
+        window.ShowFromTray(activate: true);
+    }
+
+    private void QuitAllFromHost()
+    {
+        if (_exiting) return;
+        _exiting = true;
+        _lingerTimer?.Stop();
+        _popup?.QuitFlyout();
+        _popup = null;
+        _welcomeWindow?.Close();
+        _welcomeWindow = null;
+        if (_window is { } window)
+        {
+            window.AllowCloseAndClose();
+        }
+        else
+        {
+            Exit();
+        }
     }
 
     private MainWindow EnsureMainWindow()
@@ -77,6 +195,8 @@ public partial class App : Application
             _window = null;
             _popup?.QuitFlyout(); // the process ends with its last window
             _popup = null;
+            _welcomeWindow?.Close();
+            _welcomeWindow = null;
         };
         WindowShow.Open(window);
         // A new install opens the welcome first, so the main window stays hidden until that is decided.
@@ -108,8 +228,15 @@ public partial class App : Application
         if (_popup is null)
         {
             _popup = new TrayPopupWindow();
-            _popup.OpenAppRequested += () => EnsureMainWindow().Activate();
+            _popup.OpenAppRequested += () => ShowMainFromActivation(null, activate: !AppOptions.NoActivate);
             _popup.Hidden += OnPopupHidden;
+            _popup.ViewModel.Live.Updated += () =>
+            {
+                if (_popup is { ViewModel.Live.Status: not null } && Interlocked.CompareExchange(ref _trayLabelsSynced, 1, 0) == 0)
+                {
+                    SyncTrayLabels();
+                }
+            };
         }
 
         _popup.ShowAt(x, y);

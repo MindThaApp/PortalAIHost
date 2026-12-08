@@ -1944,4 +1944,9 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Öppna</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Ladda modell</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Avlasta modell</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Stoppa värd (behåll fönstret öppet)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Avsluta</value></data>
 </root>

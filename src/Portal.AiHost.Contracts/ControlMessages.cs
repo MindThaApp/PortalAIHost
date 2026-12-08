@@ -291,6 +291,15 @@ public static class ControlTypes
     /// <summary>The tray icon was clicked: show the small pop-up. Payload <see cref="TrayPopupEvent"/>.</summary>
     public const string EventTrayPopup = "event.tray_popup";
 
+    /// <summary>Updates the tray menu labels from the window's active language. Payload <see cref="TrayLabelsCommand"/>.</summary>
+    public const string SetTrayLabels = "tray.labels";
+
+    /// <summary>Asks a connected window to show and bring itself forward. Payload <see cref="ShowRequest"/>.</summary>
+    public const string EventShowWindow = "event.show_window";
+
+    /// <summary>The host is stopping from the tray menu. Payload <see cref="HostStoppingEvent"/>.</summary>
+    public const string EventHostStopping = "event.host_stopping";
+
     /// <summary>Paired devices, the pairing code or the listener changed: ask <see cref="RemoteGet"/> again. No payload.</summary>
     public const string EventRemoteChanged = "event.remote_changed";
 
@@ -1639,4 +1648,21 @@ public sealed class PeerHostEnableCommand
 {
     public string Id { get; set; } = "";
     public bool Enabled { get; set; }
+}
+
+/// <summary>Localized labels for the tray right-click menu, sent by the window.</summary>
+public sealed class TrayLabelsCommand
+{
+    public string? Open { get; init; }
+    public string? LoadModel { get; init; }
+    public string? UnloadModel { get; init; }
+    public string? StopHost { get; init; }
+    public string? Exit { get; init; }
+}
+
+/// <summary>Broadcast to connected windows when the host is stopping from the tray menu.</summary>
+public sealed class HostStoppingEvent
+{
+    [JsonPropertyName("close_app")]
+    public bool CloseApp { get; init; }
 }

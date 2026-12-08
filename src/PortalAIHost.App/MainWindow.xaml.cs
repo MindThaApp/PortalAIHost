@@ -21,6 +21,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private bool _updateStarted;
     private string? _updateVersion;
     private bool _closed;
+    private bool _allowClose;
+    private bool _initializing = true;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
 
     public CommandPaletteViewModel Palette { get; }
@@ -72,6 +74,14 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
                 DismissMainTransientPopups(dismissTrayFlyouts: true, reason);
             }
         });
+        AppWindow.Closing += (_, e) =>
+        {
+            if (ShouldHideOnClose())
+            {
+                e.Cancel = true;
+                AppServices.Ui.Post(HideToTray);
+            }
+        };
         AddShortcuts();
         Closed += (_, _) =>
         {
@@ -426,7 +436,14 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
         Nav.SelectedItem = Nav.MenuItems[0];
         AppServices.NavigateTo = SelectPage;
-        await _shell.InitializeAsync();
+        try
+        {
+            await _shell.InitializeAsync();
+        }
+        finally
+        {
+            _initializing = false;
+        }
         AppServices.Ui.Post(ApplyFirstRun);
         AppServices.Ui.Post(() => OpenStartPage());
         AppServices.Ui.Post(() =>
@@ -478,12 +495,15 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private void ApplyFirstRun()
     {
+        if (_closed || _allowClose) return;
         if (_shell.ShowFirstRun && !_firstRunShown)
         {
             // The welcome is its own window; the main window stays out of sight until it closes.
             _firstRunShown = true;
             HideForWelcome();
-            WindowShow.Open(new WelcomeWindow());
+            var welcome = new WelcomeWindow();
+            AppServices.WelcomeWindowOpened?.Invoke(welcome);
+            WindowShow.Open(welcome);
         }
         else if (!_shell.ShowFirstRun && _firstRunShown)
         {
@@ -501,26 +521,81 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private bool _hidden;
 
+    /// <summary>True while the main window is hidden in the tray (or hidden for welcome).</summary>
+    public bool IsHiddenToTray => _hidden && !_closed;
+
+    private bool ShouldHideOnClose() => !_allowClose && !_closed && (_shell.Connected || _shell.Starting || _initializing);
+
+    /// <summary>Hides the main window to the tray while keeping the host and tray icon alive.</summary>
+    public void HideToTray()
+    {
+        if (_closed || _hidden) return;
+        AppServices.Dialogs.Current?.Hide();
+        HideWindowCore(clearBackdrop: false);
+    }
+
     /// <summary>Hides the main window while the welcome is open (also used at launch on a new install, so it never flashes).</summary>
-    public void HideForWelcome()
+    public void HideForWelcome() => HideWindowCore(clearBackdrop: true);
+
+    private void HideWindowCore(bool clearBackdrop)
     {
         _hidden = true;
         DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.ProgrammaticHide);
-        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: true);
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: clearBackdrop);
+    }
+
+    /// <summary>Shows and restores the main window from the tray or minimized state.</summary>
+    public void ShowFromTray(bool activate = true)
+    {
+        if (_closed) return;
+        if (_hidden)
+        {
+            _hidden = false;
+            FlyoutWindowTeardown.PrepareShow(this, _hwnd);
+            Apply(_prefs);
+        }
+
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+        {
+            presenter.Restore();
+        }
+
+        var shouldActivate = activate && !AppOptions.NoActivate;
+        FlyoutWindowTeardown.RestoreAndShow(_hwnd, shouldActivate);
+        if (!shouldActivate)
+        {
+            AppWindow.Show(false);
+        }
+        else
+        {
+            AppWindow.Show();
+            Activate();
+            _ = FlyoutWindowTeardown.TryForceForeground(_hwnd);
+        }
+    }
+
+    /// <summary>Permits closing (bypasses close-to-tray) and closes the window cleanly for full app exit.</summary>
+    public void AllowCloseAndClose()
+    {
+        if (_closed) return;
+        _allowClose = true;
+        AppServices.Dialogs.Current?.Hide();
+        if (_hidden)
+        {
+            FlyoutWindowTeardown.PrepareShow(this, _hwnd);
+        }
+        try { SystemBackdrop = null; }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException) { }
+        if (!FlyoutWindowTeardown.PostCloseNative(_hwnd))
+        {
+            Close();
+        }
     }
 
     private void ShowAgain()
     {
         if (!_hidden) return;
-        _hidden = false;
-        FlyoutWindowTeardown.PrepareShow(this, _hwnd);
-        Apply(_prefs);
-        if (AppOptions.NoActivate) AppWindow.Show(false);
-        else
-        {
-            AppWindow.Show();
-            Activate();
-        }
+        ShowFromTray(activate: !AppOptions.NoActivate);
     }
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

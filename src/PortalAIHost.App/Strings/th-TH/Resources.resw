@@ -1944,4 +1944,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คัดลอกรายละเอียดการวินิจฉัยไปยังคลิปบอร์ด</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คัดลอกรายละเอียดการวินิจฉัยไปยังคลิปบอร์ด</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>เปิด</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>โหลดโมเดล</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>ยกเลิกการโหลดโมเดล</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>หยุดโฮสต์ (เปิดหน้าต่างค้างไว้)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>ออก</value></data>
 </root>
