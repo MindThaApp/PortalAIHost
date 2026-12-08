@@ -53,6 +53,8 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
     [ObservableProperty] private bool _showVariableGraphicsMemory;
     [ObservableProperty] private string _variableGraphicsMemoryText = "";
     [ObservableProperty] private string _variableGraphicsMemoryHint = "";
+    [ObservableProperty] private bool _showSharedMemoryWarning;
+    [ObservableProperty] private string _sharedMemoryWarningText = "";
 
     public double BarOpacity => HasData ? 1 : 0;
 
@@ -74,6 +76,8 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
             ShowVariableGraphicsMemory = false;
             VariableGraphicsMemoryText = "";
             VariableGraphicsMemoryHint = "";
+            ShowSharedMemoryWarning = false;
+            SharedMemoryWarningText = "";
             return;
         }
 
@@ -87,7 +91,15 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
         var vramUsed = Math.Max(0, m.VramPlannedBytes - vramReserved);
         Vram.Set(_s.Format("Vm_MemLine", _s.Get("Vm_MemVram"), Fmt.Bytes(vramUsed), Fmt.Bytes(vramReserved),
             Fmt.Bytes(m.VramFreeBytes), Fmt.Bytes(m.VramTotalBytes)), m.VramTotalBytes, vramUsed, vramReserved);
-        if (m.IsUnifiedMemory && m.VariableGraphicsMemoryBytes > 0)
+        if (m.IsUnifiedMemory && m.DedicatedVramBytes > 0 && m.SharedVramBytes > 0)
+        {
+            ShowVariableGraphicsMemory = true;
+            var usable = m.DedicatedVramBytes + m.SharedVramBytes;
+            VariableGraphicsMemoryText = _s.Format("Vm_MemGraphicsBreakdown",
+                Fmt.Bytes(m.DedicatedVramBytes), Fmt.Bytes(m.SharedVramBytes), Fmt.Bytes(usable));
+            VariableGraphicsMemoryHint = _s.Get("Vm_MemVgmHint");
+        }
+        else if (m.IsUnifiedMemory && m.VariableGraphicsMemoryBytes > 0)
         {
             ShowVariableGraphicsMemory = true;
             VariableGraphicsMemoryText = _s.Format("Vm_MemVgm", Fmt.Bytes(m.VariableGraphicsMemoryBytes));
@@ -99,6 +111,9 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
             VariableGraphicsMemoryText = "";
             VariableGraphicsMemoryHint = "";
         }
+
+        ShowSharedMemoryWarning = m.UsesSharedMemory;
+        SharedMemoryWarningText = m.UsesSharedMemory ? _s.Get("Vm_UsesSharedMemoryWarning") : "";
 
         HasData = true;
     }

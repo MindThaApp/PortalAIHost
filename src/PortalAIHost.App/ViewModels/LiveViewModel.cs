@@ -223,9 +223,7 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
             CanLoad = hasModel && chat!.State is ModelStates.Unloaded or ModelStates.Failed;
             if (chat?.State == ModelStates.Failed)
             {
-                ActionError = !string.IsNullOrWhiteSpace(chat.Error)
-                    ? _s.Format("Vm_HomeFailed", chat.Error)
-                    : _s.Get("Vm_StateError");
+                ActionError = HostErrorLocalizer.FormatLoadFailure(_s, chat.Error);
                 ErrorDetails = !string.IsNullOrWhiteSpace(chat.ErrorDetails)
                     ? chat.ErrorDetails
                     : ActionError;
@@ -414,7 +412,8 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
                 // Roll back to what was shown before, and say why.
                 CanUnload = wasUnload;
                 CanLoad = wasLoad;
-                ActionError = _s.Format(load ? "Vm_LiveLoadFailed" : "Vm_LiveUnloadFailed", failure);
+                var localized = HostErrorLocalizer.FormatEngineReason(_s, failure);
+                ActionError = _s.Format(load ? "Vm_LiveLoadFailed" : "Vm_LiveUnloadFailed", localized);
                 ErrorDetails = !string.IsNullOrWhiteSpace(details) ? details : ActionError;
                 HasActionError = true;
             }

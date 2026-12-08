@@ -715,6 +715,10 @@ public sealed class CatalogueModelSummary
     /// <summary><see cref="FitReasons"/> code for <see cref="FitsThisPcLevel"/>; null when it fits.</summary>
     public string? FitsThisPcReason { get; init; }
 
+    /// <summary>True when fitting this model on a unified-memory GPU spills into shared system memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UsesSharedMemory { get; init; }
+
     /// <summary>Use-case category id (see ModelCategories). Null from an older host: the window derives it from the kind.</summary>
     public string? Category { get; init; }
 

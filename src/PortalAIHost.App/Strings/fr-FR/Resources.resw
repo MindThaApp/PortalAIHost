@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1952,4 +1952,10 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Décharger le modèle</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Arrêter l’hôte (garder la fenêtre ouverte)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Mémoire graphique : {0} dédiée + {1} partagée ({2} utilisable)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dédiée + {1} partagée ({2} utilisable)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Utilise la mémoire partagée ; laisse moins de RAM pour Windows et les applications</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Le moteur d&apos;IA a rejeté un argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Le moteur d&apos;IA s&apos;est arrêté avec une erreur : {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Le moteur d&apos;IA s&apos;est arrêté de façon inattendue (code {0}).</value></data>
 </root>

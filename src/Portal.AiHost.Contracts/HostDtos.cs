@@ -170,6 +170,18 @@ public sealed class GpuInfo
     public string Vendor { get; set; } = "";
     public long VramBytes { get; init; }
     public string Backend { get; set; } = "";
+
+    /// <summary>Dedicated GPU memory (DXGI DedicatedVideoMemory / Variable Graphics Memory) in bytes. 0 on older hosts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; init; }
+
+    /// <summary>Shared system memory usable by a unified/integrated GPU (DXGI SharedSystemMemory) in bytes. 0 on discrete GPUs or older hosts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramBytes { get; init; }
+
+    /// <summary>True when this adapter is an integrated / unified-memory GPU.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsUnifiedMemory { get; init; }
 }
 
 public sealed class SharingStatus
@@ -629,6 +641,18 @@ public sealed class MemoryBudgetStatus
     /// 0 on discrete GPUs or when unknown.
     /// </summary>
     public long VariableGraphicsMemoryBytes { get; set; }
+
+    /// <summary>Real dedicated GPU memory in bytes (DXGI DedicatedVideoMemory).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; set; }
+
+    /// <summary>Real shared GPU memory in bytes (DXGI SharedSystemMemory) on unified-memory GPUs.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramBytes { get; set; }
+
+    /// <summary>True when any running or loading engine spills into shared GPU memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UsesSharedMemory { get; set; }
 
     /// <summary>Per engine split. Engines of other kinds and apps' own reservations use their own names.</summary>
     public List<EngineMemoryStatus> Engines { get; set; } = [];

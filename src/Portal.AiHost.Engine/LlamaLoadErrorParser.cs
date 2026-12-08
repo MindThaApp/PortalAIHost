@@ -21,6 +21,26 @@ public static partial class LlamaLoadErrorParser
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex SplitPartRegex();
 
+    [GeneratedRegex(
+        @"(?:invalid\s+argument|unknown\s+argument|unrecognized\s+(?:option|argument)|unknown\s+option)\s*:\s*([^\r\n]+)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex InvalidArgumentRegex();
+
+    [GeneratedRegex(
+        @"^\s*(?:error|fatal)\s*:\s*(.+)$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex ErrorPrefixRegex();
+
+    [GeneratedRegex(
+        @"\x1B\[[0-9;]*[A-Za-z]",
+        RegexOptions.CultureInvariant)]
+    private static partial Regex AnsiEscapeRegex();
+
+    [GeneratedRegex(
+        @"[A-Za-z]:\\(?:[^\\/:*?""<>|\r\n]+\\)+([^\\/:*?""<>|\r\n]+)",
+        RegexOptions.CultureInvariant)]
+    private static partial Regex WindowsPathRegex();
+
     /// <summary>Classifies an engine exit into an API error code and a clear human message.</summary>
     public static ClassifiedError Classify(IReadOnlyList<string> lines, int exitCode)
     {
@@ -61,7 +81,110 @@ public static partial class LlamaLoadErrorParser
             }
         }
 
+        var invalidArg = FindInvalidArgument(lines);
+        if (!string.IsNullOrWhiteSpace(invalidArg))
+        {
+            return new ClassifiedError(ErrorCodes.EngineError, $"Invalid engine argument: {invalidArg}");
+        }
+
+        var reason = FindActionableErrorLine(lines);
+        if (!string.IsNullOrWhiteSpace(reason))
+        {
+            return new ClassifiedError(ErrorCodes.EngineError, $"Engine error: {reason}");
+        }
+
         return new ClassifiedError(ErrorCodes.EngineError, $"Engine exited during load (code {exitCode}).");
+    }
+
+    private static string? FindInvalidArgument(IReadOnlyList<string> lines)
+    {
+        for (var i = lines.Count - 1; i >= 0; i--)
+        {
+            var clean = SanitizeLine(lines[i]);
+            if (string.IsNullOrEmpty(clean))
+            {
+                continue;
+            }
+
+            var match = InvalidArgumentRegex().Match(clean);
+            if (match.Success)
+            {
+                return TrimDiagnostic(match.Groups[1].Value);
+            }
+        }
+
+        return null;
+    }
+
+    private static string? FindActionableErrorLine(IReadOnlyList<string> lines)
+    {
+        // Pass 1: explicit "error: ..." or "fatal: ..." lines (most specific, e.g. llama-server CLI/init failures).
+        for (var i = lines.Count - 1; i >= 0; i--)
+        {
+            var clean = SanitizeLine(lines[i]);
+            if (string.IsNullOrEmpty(clean))
+            {
+                continue;
+            }
+
+            var m = ErrorPrefixRegex().Match(clean);
+            if (m.Success)
+            {
+                var detail = TrimDiagnostic(m.Groups[1].Value);
+                if (!string.IsNullOrEmpty(detail))
+                {
+                    return detail;
+                }
+            }
+        }
+
+        // Pass 2: llama.cpp / ggml / vulkan / cuda failure lines.
+        for (var i = lines.Count - 1; i >= 0; i--)
+        {
+            var clean = SanitizeLine(lines[i]);
+            if (string.IsNullOrEmpty(clean))
+            {
+                continue;
+            }
+
+            if (clean.Contains("llama_model_load", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains("gguf_init_from_file", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains("failed to load model", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains("failed to initialize", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains("ggml_vulkan", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains("cuda error", StringComparison.OrdinalIgnoreCase)
+                || clean.Contains(" error", StringComparison.OrdinalIgnoreCase))
+            {
+                if (clean.Contains("error", StringComparison.OrdinalIgnoreCase)
+                    || clean.Contains("failed", StringComparison.OrdinalIgnoreCase)
+                    || clean.Contains("invalid", StringComparison.OrdinalIgnoreCase)
+                    || clean.Contains("cannot", StringComparison.OrdinalIgnoreCase)
+                    || clean.Contains("unsupported", StringComparison.OrdinalIgnoreCase))
+                {
+                    return TrimDiagnostic(clean);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static string SanitizeLine(string line)
+    {
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            return "";
+        }
+
+        var noAnsi = AnsiEscapeRegex().Replace(line, "");
+        var noPaths = WindowsPathRegex().Replace(noAnsi, m => m.Groups[1].Value);
+        return noPaths.Trim();
+    }
+
+    private static string TrimDiagnostic(string text)
+    {
+        var collapsed = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        return collapsed.Length <= 180 ? collapsed : collapsed[..177] + "...";
     }
 
     public static bool IsOutOfMemoryLine(string line) =>

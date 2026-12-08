@@ -41,6 +41,7 @@ public sealed record PlannerSettings
     public long CpuBufferBytes { get; init; } = 512L << 20;
 
     public int MaxContextTokens { get; init; } = 262_144;
+    public int MaxTotalContextTokens { get; init; } = 524_288;
     public int MinContextTokens { get; init; } = 2048;
 
     /// <summary>Above this, the KV cache uses q8_0.</summary>
@@ -70,7 +71,8 @@ public sealed record PlanResult(
     string Reason,
     long GpuBytes,
     long CpuBytes,
-    double TokensPerSecond)
+    double TokensPerSecond,
+    bool UsesSharedMemory = false)
 {
     /// <summary>Context each parallel slot gets (advertised to clients).</summary>
     public int PerSlotContext => Placement is null ? 0 : Placement.ContextTokens / Math.Max(1, Placement.ParallelSlots);
@@ -165,10 +167,10 @@ public sealed record MemoryBudget(
             else
             {
                 // Windows integrated/unified-memory GPU (e.g. Strix Halo 96 GB VRAM / 31.6 GB RAM):
-                // DedicatedVideoMemory (BIOS VGM carve-out) and Vulkan device-local heap are SEPARATE from
-                // Windows TotalPhys (hw.RamBytes), so they must NEVER be capped by system RAM.
-                // SharedSystemMemory draws from Windows system RAM and is bounded by the RAM budget.
-                var dedicatedPhysical = Math.Max(unifiedGpu.VramBytes, unifiedGpu.VulkanVramBytes);
+                // DedicatedVideoMemory (BIOS VGM carve-out) is SEPARATE from Windows TotalPhys (hw.RamBytes),
+                // and SharedSystemMemory is the OS-reported shared pool (never hard-coded 50% and never all RAM).
+                // Total planned GPU load is always clamped to (dedicated + shared) minus 10% headroom.
+                var dedicatedPhysical = unifiedGpu.DedicatedVramBytes;
                 var liveFree = bestUnified < mem.FreeVramBytesPerGpu.Length && mem.FreeVramBytesPerGpu[bestUnified] > 0
                     ? mem.FreeVramBytesPerGpu[bestUnified]
                     : (unifiedGpu.VramBudgetBytes > 0 ? unifiedGpu.VramBudgetBytes
@@ -179,11 +181,13 @@ public sealed record MemoryBudget(
                 var committedVram = committed.VramFor(bestUnified);
                 dedicatedBudget = Math.Max(0, dedicatedBase - reserve - committedVram);
 
-                var sharedUsable = Math.Min(Math.Max(0, unifiedGpu.SharedMemoryBytes), ram);
-                var sharedReserve = (long)(sharedUsable * s.VramReserveFraction);
-                var sharedBudget = Math.Max(0, sharedUsable - sharedReserve);
+                var sharedPhysical = unifiedGpu.EffectiveSharedMemoryBytes;
+                var sharedUsable = Math.Min(sharedPhysical, ram);
+                var sharedReserve = (long)(sharedPhysical * s.VramReserveFraction);
+                var sharedBudget = Math.Max(0, Math.Min(sharedUsable, sharedPhysical - sharedReserve));
+                var totalPoolCap = Math.Max(0, (long)((dedicatedPhysical + sharedPhysical) * (1.0 - s.VramReserveFraction)) - committedVram);
                 var spillCommitted = Math.Max(0, committedVram - Math.Max(0, dedicatedBase - reserve));
-                unifiedVram = Math.Max(0, dedicatedBudget + Math.Max(0, sharedBudget - spillCommitted));
+                unifiedVram = Math.Min(totalPoolCap, Math.Max(0, dedicatedBudget + Math.Max(0, sharedBudget - spillCommitted)));
             }
 
             var bw = isApple
@@ -252,7 +256,8 @@ public static class PlacementPlanner
     {
         var effectiveMax = model.ContextMax > 0 ? model.ContextMax : 4096;
         var effectiveDefault = model.ContextDefault > 0 ? model.ContextDefault : effectiveMax;
-        var ctxMax = Math.Min(effectiveMax, settings.MaxContextTokens);
+        var maxTotalCtx = settings.MaxTotalContextTokens > 0 ? settings.MaxTotalContextTokens : int.MaxValue;
+        var ctxMax = Math.Min(Math.Min(effectiveMax, settings.MaxContextTokens), maxTotalCtx);
         var ctx = Math.Min(effectiveDefault, ctxMax);
         var first = Place(model, budget, settings, ctx, 1);
         while (first is null && ctx / 2 >= Math.Min(settings.MinContextTokens, effectiveDefault) && ctx / 2 > 0)
@@ -281,7 +286,13 @@ public static class PlacementPlanner
 
         for (var slots = 2; slots <= settings.MaxParallelSlots; slots *= 2)
         {
-            var next = Place(model, budget, settings, ctx * slots, slots);
+            var totalCtx = (long)ctx * slots;
+            if (totalCtx > maxTotalCtx)
+            {
+                break;
+            }
+
+            var next = Place(model, budget, settings, (int)totalCtx, slots);
             if (next is null || !KeepsGpuShare(next, first))
             {
                 break;
@@ -330,7 +341,7 @@ public static class PlacementPlanner
 
             var dedicatedCap = b.DedicatedVramBudgetBytes > 0
                 ? b.DedicatedVramBudgetBytes
-                : Math.Min(b.VramBudgetBytes, Math.Max(b.Gpu.VramBytes, b.Gpu.VulkanVramBytes));
+                : Math.Min(b.VramBudgetBytes, b.Gpu.DedicatedVramBytes);
             var spill = Math.Max(0, need - dedicatedCap);
             var hostBuffer = spill > 0 ? s.CpuBufferBytes : Math.Min(s.CpuBufferBytes, b.RamBudgetBytes);
             var cpuNeeded = spill + hostBuffer;
@@ -339,7 +350,7 @@ public static class PlacementPlanner
                 // When weights + KV fit in dedicated UMA VRAM, disable mmap so Windows does not map
                 // a 76+ GB model into a smaller system RAM pool (e.g. 96 GB VRAM / 31.6 GB RAM).
                 return Result(model, "vulkan", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, cpuNeeded,
-                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: spill == 0);
+                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: spill == 0, usesSharedMemory: spill > 0);
             }
 
             if (model.IsMoe && b.VramBudgetBytes > 0)
@@ -356,7 +367,8 @@ public static class PlacementPlanner
                         var gpuBytes = gpuBase + (long)(onGpu * perLayer);
                         var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
                             + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
-                        return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds);
+                        return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds,
+                            usesSharedMemory: gpuBytes > dedicatedCap);
                     }
                 }
             }
@@ -426,7 +438,7 @@ public static class PlacementPlanner
 
     private static PlanResult Result(
         CatalogueEntry model, string backend, GpuProfile? gpu, int gpuLayers, int n, int? cpuMoe, int ctx, int slots,
-        string kvType, long gpuBytes, long cpuBytes, double secondsPerToken, bool noMmap = false)
+        string kvType, long gpuBytes, long cpuBytes, double secondsPerToken, bool noMmap = false, bool usesSharedMemory = false)
     {
         var placement = new Placement
         {
@@ -437,6 +449,7 @@ public static class PlacementPlanner
             CpuMoeLayers = cpuMoe,
             ContextTokens = ctx,
             ParallelSlots = slots,
+            ContextIsTotal = true,
             KvType = kvType,
             NoMmap = noMmap,
         };
@@ -449,8 +462,10 @@ public static class PlacementPlanner
             _ when cpuMoe is > 0 || gpuLayers < n => "Runs well on your graphics card and memory",
             _ => "Runs well on your graphics card",
         };
-        var reason = $"{where}, about {tps:0} words a second";
-        return new PlanResult(true, placement, reason, gpuBytes, cpuBytes, tps);
+        var reason = usesSharedMemory
+            ? $"{where}, about {tps:0} words a second — uses shared memory; leaves less RAM for Windows/apps"
+            : $"{where}, about {tps:0} words a second";
+        return new PlanResult(true, placement, reason, gpuBytes, cpuBytes, tps, usesSharedMemory);
     }
 
     /// <summary>

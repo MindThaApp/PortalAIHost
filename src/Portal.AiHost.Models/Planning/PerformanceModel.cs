@@ -112,15 +112,14 @@ public static class PerformanceModel
 
     private static long BestUnifiedGpuBytes(GpuProfile best, long ramBytes)
     {
-        var dedicated = Math.Max(best.VramBytes, best.VulkanVramBytes);
-        var shared = Math.Max(0, best.SharedMemoryBytes);
+        var dedicated = best.DedicatedVramBytes;
+        var shared = best.EffectiveSharedMemoryBytes;
         if (ramBytes > 0)
         {
             shared = Math.Min(shared, ramBytes);
         }
 
-        // Dedicated carve-out VRAM on UMA (e.g. Strix Halo 96 GB) is not capped by Windows TotalPhys.
-        return Math.Max(dedicated + shared, best.EffectiveVramBytes);
+        return dedicated + shared;
     }
 
     /// <summary>The best GPU profile on this PC, preferring discrete GPUs unless a unified-memory GPU is larger (>= 32 GB) or no discrete GPU exists.</summary>

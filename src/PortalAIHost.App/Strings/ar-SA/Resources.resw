@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>إلغاء تحميل النموذج</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>إيقاف المضيف (إبقاء النافذة مفتوحة)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>خروج</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>ذاكرة الرسومات: {0} مخصصة + {1} مشتركة ({2} قابلة للاستخدام)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} مخصصة + {1} مشتركة ({2} قابلة للاستخدام)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>يستخدم الذاكرة المشتركة؛ مما يترك مساحة أقل من RAM لنظام Windows والتطبيقات</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>رفض محرك الذكاء الاصطناعي أحد الوسائط ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>توقف محرك الذكاء الاصطناعي بسبب خطأ: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>توقف محرك الذكاء الاصطناعي بشكل غير متوقع (الرمز {0}).</value></data>
 </root>

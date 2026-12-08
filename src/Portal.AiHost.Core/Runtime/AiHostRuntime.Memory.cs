@@ -55,6 +55,7 @@ public sealed partial class AiHostRuntime
         var engines = new List<EngineMemoryStatus>();
         long ram = 0;
         long vram = 0;
+        var anyUsesShared = false;
         foreach (var (kind, ks) in _kinds)
         {
             var sup = Supervisor(kind);
@@ -67,6 +68,7 @@ public sealed partial class AiHostRuntime
 
             ram += plan.CpuBytes;
             vram += plan.GpuBytes;
+            anyUsesShared |= plan.UsesSharedMemory;
             engines.Add(new EngineMemoryStatus
             {
                 Slot = kind,
@@ -100,7 +102,12 @@ public sealed partial class AiHostRuntime
         var bestGpu = PerformanceModel.BestGpuProfile(hw);
         var (_, vramTotal) = PerformanceModel.BestGpu(hw);
         var isUnified = bestGpu is { IsUnifiedMemory: true };
-        var vgmBytes = isUnified && bestGpu is not null ? bestGpu.VramBytes : 0;
+        var dedicatedVram = bestGpu?.DedicatedVramBytes ?? 0;
+        var sharedVram = isUnified && bestGpu is not null
+            ? (hw.RamBytes > 0 ? Math.Min(bestGpu.EffectiveSharedMemoryBytes, hw.RamBytes) : bestGpu.EffectiveSharedMemoryBytes)
+            : 0;
+        var vgmBytes = isUnified ? dedicatedVram : 0;
+        var usesShared = isUnified && (anyUsesShared || (dedicatedVram > 0 && vram > dedicatedVram));
         return new MemoryBudgetStatus
         {
             RamLimitBytes = limit,
@@ -111,6 +118,9 @@ public sealed partial class AiHostRuntime
             VramFreeBytes = Math.Max(0, vramTotal - vram),
             IsUnifiedMemory = isUnified,
             VariableGraphicsMemoryBytes = vgmBytes,
+            DedicatedVramBytes = dedicatedVram,
+            SharedVramBytes = sharedVram,
+            UsesSharedMemory = usesShared,
             Engines = engines,
         };
     }

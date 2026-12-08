@@ -32,10 +32,13 @@ public sealed record Placement
     public int ContextTokens { get; init; }
     public int ParallelSlots { get; init; } = 1;
 
+    /// <summary>True when <see cref="ContextTokens"/> already holds the total context across all <see cref="ParallelSlots"/>.</summary>
+    public bool ContextIsTotal { get; init; }
+
     /// <summary>KV cache type, for example f16 or q8_0.</summary>
     public string KvType { get; init; } = "f16";
 
-    /// <summary>True when llama-server should pass <c>--no-mmap</c> (for example UMA GPU placement where weights fit in VRAM).</summary>
+    /// <summary>True when llama-server should disable mmap (emit <c>--load-mode none</c> or legacy <c>--no-mmap</c>, for example UMA GPU placement where weights fit in dedicated VRAM).</summary>
     public bool NoMmap { get; init; }
 }
 

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Modell entladen</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Host beenden (Fenster geöffnet lassen)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafikspeicher: {0} dediziert + {1} gemeinsam ({2} nutzbar)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dediziert + {1} gemeinsam ({2} nutzbar)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Nutzt gemeinsamen Speicher; lässt weniger RAM für Windows und Apps</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Die KI-Engine hat ein Argument abgelehnt ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Die KI-Engine wurde mit einem Fehler beendet: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Die KI-Engine wurde unerwartet beendet (Code {0}).</value></data>
 </root>

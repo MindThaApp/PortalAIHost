@@ -29,8 +29,16 @@ public interface IEngineAdapter
     string TokenizePath { get; }
     string ApplyTemplatePath { get; }
 
+    /// <summary>Resolves CLI capabilities for the chosen engine executable (for example via cached <c>--help</c>).</summary>
+    Task<LlamaEngineCapabilities?> ResolveCapabilitiesAsync(string exePath, CancellationToken ct) =>
+        Task.FromResult<LlamaEngineCapabilities?>(null);
+
     /// <summary>Argument list for one launch. Must bind loopback only and never carry secrets on argv.</summary>
     IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint endpoint);
+
+    /// <summary>Argument list guarded by discovered <paramref name="capabilities"/> when available.</summary>
+    IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint endpoint, LlamaEngineCapabilities? capabilities) =>
+        BuildArgs(spec, endpoint);
 
     /// <summary>Optional child-process environment variables (for example per-launch API keys kept off argv).</summary>
     IReadOnlyDictionary<string, string>? BuildEnvironment(EngineLaunchSpec spec, EngineEndpoint endpoint) => null;

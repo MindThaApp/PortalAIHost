@@ -44,6 +44,13 @@ var crashMs = int.Parse(Arg("--crash-ms", "0"));
 var exitMs = int.Parse(Arg("--exit-ms", "0"));
 var crashFile = Arg("--crash-file", "");
 var pidFile = Arg("--pid-file", "");
+var failStderr = Arg("--fail-stderr", "");
+if (failStderr.Length > 0)
+{
+    Console.Error.WriteLine(failStderr);
+    Console.Error.Flush();
+    return 1;
+}
 var started = Stopwatch.StartNew();
 if (pidFile.Length > 0)
 {

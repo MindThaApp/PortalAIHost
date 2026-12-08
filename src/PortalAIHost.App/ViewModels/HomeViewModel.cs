@@ -355,9 +355,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             {
                 ModelStates.Loaded => _s.Get("Vm_HomeLoaded"),
                 ModelStates.Loading => _s.Get("Vm_HomeLoading"),
-                ModelStates.Failed => !string.IsNullOrWhiteSpace(chat.Error)
-                    ? _s.Format("Vm_HomeFailed", chat.Error)
-                    : _s.Get("Vm_StateError"),
+                ModelStates.Failed => HostErrorLocalizer.FormatLoadFailure(_s, chat.Error),
                 _ => _s.Get("Vm_HomeUnloaded"),
             };
             IdleLine = chat.KeepLoaded

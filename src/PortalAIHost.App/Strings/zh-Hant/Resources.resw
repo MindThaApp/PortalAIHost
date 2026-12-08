@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>卸載模型</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>停止主機（保持視窗開啟）</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>結束</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>圖形記憶體：{0} 專用 + {1} 共用（{2} 可用）</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} 專用 + {1} 共用（{2} 可用）</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>使用共用記憶體；留給 Windows 與應用程式的 RAM 會減少</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI 引擎拒絕了引數（{0}）。</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI 引擎因錯誤而停止：{0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI 引擎未預期停止（代碼 {0}）。</value></data>
 </root>

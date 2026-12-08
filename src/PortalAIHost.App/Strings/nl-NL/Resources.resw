@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Model uitladen</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Host stoppen (venster openhouden)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafisch geheugen: {0} toegewezen + {1} gedeeld ({2} bruikbaar)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} toegewezen + {1} gedeeld ({2} bruikbaar)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Gebruikt gedeeld geheugen; laat minder RAM over voor Windows en apps</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>De AI-engine heeft een argument geweigerd ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>De AI-engine is gestopt met een fout: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>De AI-engine is onverwacht gestopt (code {0}).</value></data>
 </root>

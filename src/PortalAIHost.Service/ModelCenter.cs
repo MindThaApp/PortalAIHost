@@ -189,6 +189,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             models.Add(new CatalogueModelSummary
             {
                 FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
+                UsesSharedMemory = fit.UsesSharedMemory || (c.Candidate?.Plan.UsesSharedMemory ?? false),
                 Id = e.Id, DisplayName = e.DisplayName, Kind = e.Kind, Engine = e.Engine, SizeBytes = e.TotalBytes,
                 Quality = e.Quality, Installed = installed, Active = _activeId(e.Kind) == e.Id,
                 Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e))
@@ -228,6 +229,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             models.Add(new CatalogueModelSummary
             {
                 FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
+                UsesSharedMemory = fit.UsesSharedMemory,
                 Id = s.Id, DisplayName = s.DisplayName, Kind = s.Kind, Engine = s.Engine, SizeBytes = s.TotalBytes, Category = ModelCategories.FromKind(s.Kind),
                 Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = !missing && s.UnsupportedReason is null,
                 ExistingCopy = s.Origin == ModelOrigin.External, UserAdded = s.UserAdded,

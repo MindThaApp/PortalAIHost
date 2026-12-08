@@ -197,6 +197,7 @@
                         <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <TextBlock Text="{x:Bind SharedMemoryWarningText}" Visibility="{x:Bind UsesSharedMemory}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                         <TextBlock Text="{x:Bind DiskSpaceHint, Mode=OneWay}" Visibility="{x:Bind NotEnoughDiskSpace, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                         <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ShowProgress, Mode=OneWay}" IsIndeterminate="{x:Bind Removing, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind ProgressText, Mode=OneWay}" Visibility="{x:Bind ShowProgress, Mode=OneWay}" TextWrapping="Wrap" />
@@ -427,6 +428,7 @@
                             <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryHint, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
+                        <TextBlock Text="{x:Bind Budget.SharedMemoryWarningText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowSharedMemoryWarning, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCautionBrush}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
             </Border>

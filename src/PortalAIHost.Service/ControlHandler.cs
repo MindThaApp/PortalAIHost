@@ -440,12 +440,17 @@ internal sealed class ControlHandler(HostShell shell)
                 var encoders = shell.Generation is { } gen
                     ? await gen.ListEncodersAsync(ct).ConfigureAwait(false)
                     : new MediaEncoderList();
-                var gpus = hwCaps?.Gpus ?? status.Hardware.Gpus.Select(g => new HardwareGpu
-                {
-                    Name = g.Name,
-                    Vendor = g.Vendor,
-                    VramBytes = g.VramBytes,
-                }).ToList();
+                var gpus = hwCaps?.Gpus is { Count: > 0 } capsGpus
+                    ? capsGpus
+                    : status.Hardware.Gpus.Select(g => new HardwareGpu
+                    {
+                        Name = g.Name,
+                        Vendor = g.Vendor,
+                        VramBytes = g.VramBytes,
+                        DedicatedVramBytes = g.DedicatedVramBytes,
+                        SharedVramBytes = g.SharedVramBytes,
+                        IsUnifiedMemory = g.IsUnifiedMemory,
+                    }).ToList();
                 var hasNvidia = gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));
                 var hasCudaInstalled = hwCaps?.AvailableFlavours.Any(f => f.Contains("cuda", StringComparison.OrdinalIgnoreCase)) == true;
                 var sacEnforced = sacState == SmartAppControlState.Enforced;

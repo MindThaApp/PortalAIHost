@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1952,4 +1952,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>모델 언로드</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>호스트 중지(창 열어 두기)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>종료</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>그래픽 메모리: 전용 {0} + 공유 {1} ({2} 사용 가능)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>전용 {0} + 공유 {1} ({2} 사용 가능)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>공유 메모리를 사용하므로 Windows와 앱에 남는 RAM이 줄어듭니다</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI 엔진이 인수를 거부했습니다({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI 엔진이 오류로 중지되었습니다: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI 엔진이 예기치 않게 중지되었습니다(코드 {0}).</value></data>
 </root>

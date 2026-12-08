@@ -92,4 +92,35 @@ public class HardwareProbeTests
         Assert.Equal(94 * giB, gpu.VulkanFreeBytes);
         Assert.True(gpu.EffectiveVramBytes >= 96 * giB);
     }
+
+    [Fact]
+    public void BuildGpuProfiles_uses_real_dxgi_dedicated_and_shared_without_hardcoding_50_percent()
+    {
+        const long giB = 1L << 30;
+        var dedicated = (long)(95.8 * giB);
+        var shared = (long)(12.4 * giB); // deliberately not 50% of RAM
+        var adapters = new[]
+        {
+            new DxgiAdapter(
+                Name: "AMD Radeon(TM) 8060S Graphics",
+                VendorId: 0x1002,
+                Luid: 999,
+                DedicatedVideoMemory: dedicated,
+                SharedSystemMemory: shared,
+                BudgetBytes: dedicated,
+                CurrentUsageBytes: 0,
+                Driver: "25.3.1",
+                SharedBudgetBytes: shared),
+        };
+        var vulkan = new[]
+        {
+            new VulkanDeviceProbe("AMD Radeon(TM) 8060S Graphics", (long)(127.4 * giB), (long)(125.0 * giB)),
+        };
+
+        var gpu = Assert.Single(WindowsHardwareProbe.BuildGpuProfiles(adapters, vulkan));
+        Assert.True(gpu.IsUnifiedMemory);
+        Assert.Equal(dedicated, gpu.DedicatedVramBytes);
+        Assert.Equal(shared, gpu.EffectiveSharedMemoryBytes);
+        Assert.Equal(dedicated + shared, gpu.EffectiveVramBytes);
+    }
 }
