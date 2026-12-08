@@ -2,6 +2,7 @@
     x:Class="PortalAIHost.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:ui="using:Microsoft.UI.Xaml.Automation"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <Grid x:Name="Root">
@@ -88,18 +89,134 @@
             </NavigationView.FooterMenuItems>
             <Frame x:Name="ContentFrame" />
         </NavigationView>
-            <InfoBar x:Name="UpdateBar" x:Uid="UpdateBar" Severity="Informational" IsOpen="False" IsClosable="True"
-                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16" MaxWidth="460"
-                     Closed="OnUpdateBarClosed">
-                <InfoBar.ActionButton>
-                    <Button x:Uid="UpdateButton" Click="OnUpdateClick">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE896;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock x:Uid="UpdateButtonText" TextWrapping="Wrap" />
+            <StackPanel x:Name="InlineBannerStack" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Margin="16" Spacing="8" MaxWidth="520">
+                <InfoBar x:Name="FallbackPromptBar" AutomationProperties.AutomationId="FallbackPromptBar"
+                         Severity="Warning" IsOpen="False" IsClosable="True"
+                         AutomationProperties.LiveSetting="Polite" Closed="OnFallbackBarClosed">
+                    <InfoBar.Content>
+                        <StackPanel Spacing="10" Margin="0,0,0,8">
+                            <TextBlock x:Name="FallbackPromptBody" TextWrapping="Wrap" />
+                            <ctl:ChipWrap Spacing="8">
+                                <Button x:Name="FallbackPromptLocalBtn" AutomationProperties.AutomationId="FallbackPromptLocalBtn"
+                                        Style="{StaticResource AccentButtonStyle}" Click="OnFallbackLocalClick" />
+                                <Button x:Name="FallbackPromptNoneBtn" AutomationProperties.AutomationId="FallbackPromptNoneBtn"
+                                        Click="OnFallbackNoneClick" />
+                            </ctl:ChipWrap>
                         </StackPanel>
-                    </Button>
-                </InfoBar.ActionButton>
-            </InfoBar>
+                    </InfoBar.Content>
+                </InfoBar>
+                <InfoBar x:Name="UpdateBar" x:Uid="UpdateBar" Severity="Informational" IsOpen="False" IsClosable="True"
+                         Closed="OnUpdateBarClosed">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="UpdateButton" Click="OnUpdateClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE896;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="UpdateButtonText" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Button>
+                    </InfoBar.ActionButton>
+                </InfoBar>
+            </StackPanel>
+
+            <!-- Non-modal Side Pane Host (no backdrop dim, never blocks navigation) -->
+            <Border x:Name="SidePaneHost" AutomationProperties.AutomationId="SidePaneHost"
+                    Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Stretch"
+                    Margin="12,8,12,12" Width="400" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{ThemeResource AppCardStrokeBrush}"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    Translation="0,0,16" KeyDown="OnSidePaneKeyDown">
+                <Border.Shadow>
+                    <ThemeShadow />
+                </Border.Shadow>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Padding="16,14,12,10" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SidePaneTitle" AutomationProperties.AutomationId="SidePaneTitle"
+                                   Grid.Column="0" Style="{StaticResource SubtitleTextBlockStyle}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"
+                                   AutomationProperties.HeadingLevel="Level2" />
+                        <Button x:Name="SidePaneCloseButton" AutomationProperties.AutomationId="SidePaneCloseButton"
+                                Grid.Column="1" Click="OnSidePaneCloseClick"
+                                Background="Transparent" BorderThickness="0" Padding="6" MinWidth="32" MinHeight="32"
+                                VerticalAlignment="Top">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
+                        </Button>
+                    </Grid>
+                    <Border Grid.Row="0" VerticalAlignment="Bottom" Height="1"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                    <ScrollViewer Grid.Row="1" IsTabStop="False" VerticalScrollBarVisibility="Auto" Padding="16,12">
+                        <ContentPresenter x:Name="SidePaneBody" HorizontalContentAlignment="Stretch" />
+                    </ScrollViewer>
+                    <Border Grid.Row="2" VerticalAlignment="Top" Height="1"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                    <Grid x:Name="SidePaneFooter" Grid.Row="2" Padding="16,12,16,14" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="SidePanePrimaryCol" Width="*" />
+                            <ColumnDefinition x:Name="SidePaneSecondaryCol" Width="0" />
+                            <ColumnDefinition x:Name="SidePaneCancelCol" Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SidePanePrimaryButton" AutomationProperties.AutomationId="SidePanePrimaryButton"
+                                Grid.Column="0" HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}" Click="OnSidePanePrimaryClick" />
+                        <Button x:Name="SidePaneSecondaryButton" AutomationProperties.AutomationId="SidePaneSecondaryButton"
+                                Grid.Column="1" HorizontalAlignment="Stretch"
+                                Visibility="Collapsed" Click="OnSidePaneSecondaryClick" />
+                        <Button x:Name="SidePaneCancelButton" AutomationProperties.AutomationId="SidePaneCancelButton"
+                                Grid.Column="2" HorizontalAlignment="Stretch"
+                                Click="OnSidePaneCancelClick" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Non-modal light-dismiss selectable-text info flyout -->
+            <Border x:Name="InfoFlyoutHost" AutomationProperties.AutomationId="InfoFlyoutHost"
+                    Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="12,8,12,12" MaxWidth="440" MaxHeight="520" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{ThemeResource AppCardStrokeBrush}"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    Translation="0,0,16" KeyDown="OnInfoFlyoutKeyDown">
+                <Border.Shadow>
+                    <ThemeShadow />
+                </Border.Shadow>
+                <Grid Padding="16,14,16,14" RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="InfoFlyoutTitle" AutomationProperties.AutomationId="InfoFlyoutTitle"
+                                   Grid.Column="0" Style="{StaticResource SubtitleTextBlockStyle}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"
+                                   AutomationProperties.HeadingLevel="Level2" />
+                        <Button x:Name="InfoFlyoutHeaderCloseButton" AutomationProperties.AutomationId="InfoFlyoutHeaderCloseButton"
+                                Grid.Column="1" Click="OnInfoFlyoutCloseClick"
+                                Background="Transparent" BorderThickness="0" Padding="6" MinWidth="32" MinHeight="32"
+                                VerticalAlignment="Top">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" AutomationProperties.AccessibilityView="Raw" />
+                        </Button>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" IsTabStop="False" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="InfoFlyoutBody" AutomationProperties.AutomationId="InfoFlyoutBody"
+                                   TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    </ScrollViewer>
+                    <Button x:Name="InfoFlyoutCloseButton" AutomationProperties.AutomationId="InfoFlyoutCloseButton"
+                            Grid.Row="2" HorizontalAlignment="Right" Click="OnInfoFlyoutCloseClick" />
+                </Grid>
+            </Border>
         </Grid>
 
         <!-- Command Palette (Ctrl+K / Ctrl+Shift+P) -->

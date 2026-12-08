@@ -38,13 +38,25 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
     private async void OnAddManual(object sender, RoutedEventArgs e)
     {
         await WorksWith.AddManualCommand.ExecuteAsync(null);
-        DispatcherQueue.TryEnqueue(() => AddManualButton.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (AddManualButton.IsLoaded && AddManualButton.XamlRoot is not null)
+            {
+                AddManualButton.Focus(FocusState.Programmatic);
+            }
+        });
     }
 
     private async void OnPairPeer(object sender, RoutedEventArgs e)
     {
         await WorksWith.PairPeerHostCommand.ExecuteAsync(null);
-        DispatcherQueue.TryEnqueue(() => PairPeerButton.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (PairPeerButton.IsLoaded && PairPeerButton.XamlRoot is not null)
+            {
+                PairPeerButton.Focus(FocusState.Programmatic);
+            }
+        });
     }
 
     private async void OnRemovePeer(object sender, RoutedEventArgs e)
@@ -80,7 +92,13 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         if (sender is not FrameworkElement { Tag: string address }) return;
         await WorksWith.AddDetectedCommand.ExecuteAsync(address);
         // The chip changes to "Added" and its button goes away, so the focus moves to Look again.
-        DispatcherQueue.TryEnqueue(() => LookButton.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (LookButton.IsLoaded && LookButton.XamlRoot is not null)
+            {
+                LookButton.Focus(FocusState.Programmatic);
+            }
+        });
     }
 
     private async void OnRemove(object sender, RoutedEventArgs e)

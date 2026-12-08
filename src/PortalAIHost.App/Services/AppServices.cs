@@ -284,135 +284,175 @@ public static class ClientFlows
     }
 }
 
-/// <summary>Shows confirmation and approval dialogs one at a time (WinUI allows only one open dialog).</summary>
+/// <summary>Shows KEEP confirmation and approval modal dialogs one at a time, and hosts non-modal panes/flyouts/InfoBars.</summary>
 public sealed partial class WinUiDialogService : IDialogService
 {
     private readonly IStrings _s;
-    private readonly SemaphoreSlim _one = new(1, 1);
+    private readonly DispatcherQueue? _uiQueue;
+    private readonly SerializedDialogGate _modalGate = new();
 
-    public WinUiDialogService(IStrings strings) => _s = strings;
+    public WinUiDialogService(IStrings strings)
+    {
+        _s = strings;
+        _uiQueue = DispatcherQueue.GetForCurrentThread();
+    }
 
-    /// <summary>The dialog on screen right now, if any (lets automated checks capture it).</summary>
+    /// <summary>The modal ContentDialog on screen right now, if any (lets automated checks capture it).</summary>
     public ContentDialog? Current { get; private set; }
 
     /// <summary>Set by the window once it has content.</summary>
     public XamlRoot? Root { get; set; }
 
+    private bool TryGetLiveRoot(out XamlRoot liveRoot)
+    {
+        var candidate = Root;
+        if (candidate is not null && candidate.Content is not null)
+        {
+            liveRoot = candidate;
+            return true;
+        }
+
+        liveRoot = null!;
+        return false;
+    }
+
     /// <summary>
     /// Dialogs live in their own popup layer and do not inherit the window's chosen theme, so they would follow
     /// Windows instead of the app. Reading the theme from the root element keeps them in step with Settings.
     /// </summary>
-    private ElementTheme ThemeOf() => Root?.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
+    private static ElementTheme ThemeOf(XamlRoot root) =>
+        root.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
+
+    private Task<T> RunOnUiAsync<T>(Func<Task<T>> action)
+    {
+        var queue = _uiQueue;
+        if (queue is null || queue.HasThreadAccess)
+        {
+            return action();
+        }
+
+        var tcs = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (!queue.TryEnqueue(async () =>
+        {
+            try
+            {
+                tcs.TrySetResult(await action());
+            }
+            catch (Exception ex)
+            {
+                tcs.TrySetException(ex);
+            }
+        }))
+        {
+            tcs.TrySetCanceled();
+        }
+
+        return tcs.Task;
+    }
+
+    private Task<T> ShowModalQueuedAsync<T>(
+        Func<XamlRoot, ContentDialog> buildDialog,
+        Func<ContentDialogResult, T> mapResult,
+        T fallback) =>
+        RunOnUiAsync(() => _modalGate.RunAsync(
+            () => TryGetLiveRoot(out _),
+            async () =>
+            {
+                if (!TryGetLiveRoot(out var liveRoot)) return fallback;
+                var dialog = buildDialog(liveRoot);
+                dialog.XamlRoot = liveRoot;
+                dialog.FlowDirection = UiDirection.Current;
+                dialog.RequestedTheme = ThemeOf(liveRoot);
+                Current = dialog;
+                try
+                {
+                    var result = await dialog.ShowAsync();
+                    return mapResult(result);
+                }
+                finally
+                {
+                    Current = null;
+                }
+            },
+            fallback));
 
     public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText) =>
         ConfirmAsync(title, body, confirmText, cancelText, defaultConfirm: false);
 
-    public async Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm)
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm)
     {
-        if (Root is null) return false;
-        await _one.WaitAsync();
-        try
-        {
-            var dialog = new ContentDialog
+        var safeTitle = string.IsNullOrWhiteSpace(title) ? _s.Get("Vm_AppTitle") : title;
+        var safeConfirm = string.IsNullOrWhiteSpace(confirmText) ? _s.Get("Vm_Close") : confirmText;
+        var safeCancel = string.IsNullOrWhiteSpace(cancelText) ? _s.Get("Vm_Cancel") : cancelText;
+        return ShowModalQueuedAsync(
+            _ =>
             {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = title,
-                Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
-                PrimaryButtonText = confirmText,
-                CloseButtonText = cancelText,
-                DefaultButton = defaultConfirm ? ContentDialogButton.Primary : ContentDialogButton.Close,
-            };
-            Current = dialog;
-            return await dialog.ShowAsync() == ContentDialogResult.Primary;
-        }
-        finally
-        {
-            Current = null;
-            _one.Release();
-        }
+                var dialog = new ContentDialog
+                {
+                    Title = safeTitle,
+                    Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
+                    PrimaryButtonText = safeConfirm,
+                    CloseButtonText = safeCancel,
+                    DefaultButton = defaultConfirm ? ContentDialogButton.Primary : ContentDialogButton.Close,
+                };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, safeTitle);
+                if (!string.IsNullOrWhiteSpace(body))
+                {
+                    Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(dialog, body);
+                }
+                return dialog;
+            },
+            result => result == ContentDialogResult.Primary,
+            fallback: false);
     }
 
-    /// <summary>A short information dialog with one Close button.</summary>
-    public async Task ShowInfoAsync(string title, string body, string closeText)
-    {
-        if (Root is null) return;
-        await _one.WaitAsync();
-        try
-        {
-            var dialog = new ContentDialog
-            {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = title,
-                Content = new ScrollViewer { Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true } },
-                CloseButtonText = closeText,
-                DefaultButton = ContentDialogButton.Close,
-            };
-            Current = dialog;
-            await dialog.ShowAsync();
-        }
-        finally
-        {
-            Current = null;
-            _one.Release();
-        }
-    }
+    /// <summary>Non-modal light-dismiss selectable-text information flyout with one Close button.</summary>
+    public Task ShowInfoAsync(string title, string body, string closeText) =>
+        ShowNonModalInfoAsync(title, body, closeText);
 
     /// <summary>The access prompt: app name, verified state, Allow or Deny. Closing it without a choice leaves the request waiting.</summary>
-    public async Task<bool?> ShowApprovalAsync(PendingApproval a)
-    {
-        if (Root is null) return null;
-        await _one.WaitAsync();
-        try
-        {
-            var panel = new StackPanel { Spacing = 10 };
-            panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap });
-            if (!string.IsNullOrWhiteSpace(a.Reason))
-                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap });
-            if (ApprovalText.PublisherLine(_s, a) is { Length: > 0 } publisher)
-                panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap });
-            panel.Children.Add(new TextBlock
+    public Task<bool?> ShowApprovalAsync(PendingApproval a) =>
+        ShowModalQueuedAsync(
+            _ =>
             {
-                Text = ApprovalText.IdentityShort(_s, a),
-                TextWrapping = TextWrapping.Wrap,
-                FontWeight = a.CallerVerified ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold,
-            });
-            if (ApprovalText.IsPortalApp(a) && !string.IsNullOrWhiteSpace(a.CallerIdentity))
-                panel.Children.Add(new Expander
+                var panel = new StackPanel { Spacing = 10 };
+                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap });
+                if (!string.IsNullOrWhiteSpace(a.Reason))
+                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap });
+                if (ApprovalText.PublisherLine(_s, a) is { Length: > 0 } publisher)
+                    panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap });
+                panel.Children.Add(new TextBlock
                 {
-                    Header = _s.Get("Vm_ApprovalDetails"),
-                    Content = new TextBlock { Text = a.CallerIdentity, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Text = ApprovalText.IdentityShort(_s, a),
+                    TextWrapping = TextWrapping.Wrap,
+                    FontWeight = a.CallerVerified ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold,
                 });
-            var dialog = new ContentDialog
+                if (ApprovalText.IsPortalApp(a) && !string.IsNullOrWhiteSpace(a.CallerIdentity))
+                    panel.Children.Add(new Expander
+                    {
+                        Header = _s.Get("Vm_ApprovalDetails"),
+                        Content = new TextBlock { Text = a.CallerIdentity, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                    });
+                var title = _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a));
+                var dialog = new ContentDialog
+                {
+                    Title = title,
+                    Content = panel,
+                    PrimaryButtonText = _s.Get("Vm_Allow"),
+                    SecondaryButtonText = _s.Get("Vm_Deny"),
+                    CloseButtonText = _s.Get("Vm_Later"),
+                    DefaultButton = ContentDialogButton.Secondary,
+                };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, title);
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(dialog, _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)));
+                return dialog;
+            },
+            result => result switch
             {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a)),
-                Content = panel,
-                PrimaryButtonText = _s.Get("Vm_Allow"),
-                SecondaryButtonText = _s.Get("Vm_Deny"),
-                CloseButtonText = _s.Get("Vm_Later"),
-                DefaultButton = ContentDialogButton.Secondary,
-            };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a)));
-            Current = dialog;
-            var result = await dialog.ShowAsync();
-            return result switch
-            {
-                ContentDialogResult.Primary => true,
+                ContentDialogResult.Primary => (bool?)true,
                 ContentDialogResult.Secondary => false,
                 _ => null,
-            };
-        }
-        finally
-        {
-            Current = null;
-            _one.Release();
-        }
-    }
+            },
+            fallback: (bool?)null);
 }

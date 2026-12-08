@@ -84,9 +84,13 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             }
         };
         AddShortcuts();
+        Root.AddHandler(UIElement.PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(OnRootPointerPressedForNonModal), handledEventsToo: true);
         Closed += (_, _) =>
         {
             _closed = true;
+            DismissAll();
+            AppServices.Dialogs.NonModalHost = null;
+            AppServices.Dialogs.Root = null;
             DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.WindowClosing);
             FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd);
             _lifecycle?.Dispose();
@@ -195,6 +199,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             Palette.Close();
         }
 
+        DismissTransientFlyouts();
         FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
     }
 
@@ -225,6 +230,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         var width = Root.ActualWidth;
         if (width <= 0) return;
+        UpdateNonModalLayout(width);
 
         // Compact the title bar search pill at narrow widths so it never collides with TitleText or caption buttons.
         PaletteShortcutBadge.Visibility = width >= 580 ? Visibility.Visible : Visibility.Collapsed;
@@ -432,14 +438,30 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         while (Root.XamlRoot is null) await Task.Delay(20);
         AppServices.Dialogs.Root = Root.XamlRoot;
+        AppServices.Dialogs.NonModalHost = this;
         AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
         _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
+#if DEBUG
+        if (AppOptions.FallbackPrompt && AppServices.Host is FakeHostControl fake)
+        {
+            fake.ClientMode = true;
+            fake.SavedPairing = true;
+            fake.ClientLinkState = "unreachable";
+            fake.FallbackPromptPending = true;
+        }
+#endif
         Nav.SelectedItem = Nav.MenuItems[0];
         AppServices.NavigateTo = SelectPage;
         try
         {
             await _shell.InitializeAsync();
+#if DEBUG
+            if (AppOptions.FallbackPrompt)
+            {
+                await _shell.ClientLink.RefreshAsync();
+            }
+#endif
         }
         finally
         {
@@ -581,6 +603,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         if (_closed) return;
         _allowClose = true;
         AppServices.Dialogs.Current?.Hide();
+        DismissAll();
         if (_hidden)
         {
             FlyoutWindowTeardown.PrepareShow(this, _hwnd);
@@ -622,6 +645,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             _ => typeof(HomePage),
         };
         if (ContentFrame.CurrentSourcePageType == page) return;
+        DismissTransientFlyouts();
         FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
         // Slides are skipped when Windows animations are off or the user chose reduced motion.
         Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo info = ReducedMotion

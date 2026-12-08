@@ -57,11 +57,17 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
 
     private void ShowSeverity() => ToolsResultBar.Severity = Tools.MessageIsError ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
 
-    // A dialog hands the focus back to the control that opened it, so a keyboard user carries on where they were.
+    // A panel hands the focus back to the control that opened it when still on this page, so a keyboard user carries on where they were.
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
         await Tools.CreateCommand.ExecuteAsync(null);
-        DispatcherQueue.TryEnqueue(() => Anchor_create.Focus(FocusState.Programmatic));
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (Anchor_create.IsLoaded && Anchor_create.XamlRoot is not null)
+            {
+                Anchor_create.Focus(FocusState.Programmatic);
+            }
+        });
     }
 
     private async void OnRevoke(object sender, RoutedEventArgs e)
