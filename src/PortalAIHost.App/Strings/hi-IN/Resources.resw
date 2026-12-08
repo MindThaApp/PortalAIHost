@@ -841,7 +841,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>स्वचालित</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>मैन्युअल</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>पहले एक पीसी पेयर करें।</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>सूची से हटाएँ</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस आंशिक रूप से डाउनलोड की गई फ़ाइल को हटाएं</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>आंशिक फ़ाइल हटाएं</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डाउनलोड को कतार में नीचे ले जाएं</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>नीचे ले जाएं</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डाउनलोड को कतार में ऊपर ले जाएं</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ऊपर ले जाएं</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस विफल डाउनलोड को पुनः प्रयास करें</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>मॉडल ब्राउज़ करें</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मॉडल ब्राउज़ करें</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल पृष्ठ पर सक्रिय डाउनलोड खोलें</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डाउनलोड खोलें</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>सभी मॉडल देखें</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इंस्टॉल किए गए और उपलब्ध मॉडल ब्राउज़ करें</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मॉडल</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>मॉडल</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>डाउनलोड कतार</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>इस समय कोई सक्रिय, कतारबद्ध या रुका हुआ डाउनलोड नहीं है।</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सक्रिय, कतारबद्ध, रुके हुए और विफल डाउनलोड प्रबंधित करें</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>डाउनलोड</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>डाउनलोड</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>आंशिक फ़ाइलें</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सभी सक्रिय और कतारबद्ध डाउनलोड रोकें</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सभी रोकें</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>सभी रोकें</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सभी रुके हुए और विफल डाउनलोड फिर से शुरू करें</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सभी फिर से शुरू करें</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>सभी फिर से शुरू करें</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>{0} की आंशिक फ़ाइल हटाएं</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>{0} को कतार में नीचे ले जाएं</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>{0} को कतार में ऊपर ले जाएं</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>{0} डाउनलोड करने का पुनः प्रयास करें</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>आंशिक रूप से डाउनलोड की गई फ़ाइल ({0}) हटाएं?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>हटाएं</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>रखें</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>आंशिक फ़ाइल हटाएं?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} घंटे {1} मिनट शेष</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} मिनट शेष</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} सेकंड शेष</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>रद्द</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>डाउनलोड हो रहा है</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>विफल</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>रुका हुआ</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>कतार में</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>सत्यापन हो रहा है</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>कोई सक्रिय या रुका हुआ डाउनलोड नहीं।</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} सक्रिय · {1} रुके · {2} विफल</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} डाउनलोड हो रहे हैं · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{1} में से {0} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>उपयोग बंद करें</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिस्क पर फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिस्क पर फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल फ़ाइलों की निगरानी के लिए फ़ोल्डर चुनें। मिले मॉडल बिना कॉपी किए वहीं से उपयोग किए जाते हैं।</value></data>
@@ -1178,7 +1231,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>मॉडल हटाएं</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

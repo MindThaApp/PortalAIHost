@@ -99,6 +99,20 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default) => Download(ControlTypes.CancelDownload, catalogueId, ct);
 
+    public Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelDownload, new DownloadCommand { CatalogueId = catalogueId, DeletePartial = deletePartial },
+            AiHostJsonContext.Default.DownloadCommand, ct);
+
+    public Task PauseAllDownloadsAsync(CancellationToken ct = default) =>
+        CallAsync(ControlTypes.PauseAllDownloads, null, ct);
+
+    public Task ResumeAllDownloadsAsync(CancellationToken ct = default) =>
+        CallAsync(ControlTypes.ResumeAllDownloads, null, ct);
+
+    public Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ReorderDownload, new ReorderDownloadCommand { CatalogueId = catalogueId, TargetIndex = targetIndex },
+            AiHostJsonContext.Default.ReorderDownloadCommand, ct);
+
     public Task RemoveModelAsync(string catalogueId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.RemoveModel, new RemoveModelCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.RemoveModelCommand, ct);
 

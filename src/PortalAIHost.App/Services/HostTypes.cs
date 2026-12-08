@@ -110,6 +110,14 @@ public interface IHostControl
     Task ResumeDownloadAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>Stops a download and has the host remove the partial files it made.</summary>
     Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default);
+    /// <summary>Stops a download and optionally deletes or keeps the partial files it made.</summary>
+    Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default) => CancelDownloadAsync(catalogueId, ct);
+    /// <summary>Pauses all active and queued downloads, keeping partial files.</summary>
+    Task PauseAllDownloadsAsync(CancellationToken ct = default) => Task.CompletedTask;
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    Task ResumeAllDownloadsAsync(CancellationToken ct = default) => Task.CompletedTask;
+    /// <summary>Moves an active or queued download to <paramref name="targetIndex"/> (0-based).</summary>
+    Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default) => Task.CompletedTask;
     /// <summary>Has the host remove a model (its own files only; a file added in place is only forgotten).</summary>
     Task RemoveModelAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>
@@ -394,6 +402,8 @@ public interface IStrings
 public interface IDialogService
 {
     Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText);
+    Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm) =>
+        ConfirmAsync(title, body, confirmText, cancelText);
 }
 
 /// <summary>Small values the window remembers between runs (for example that first-run setup is done).</summary>

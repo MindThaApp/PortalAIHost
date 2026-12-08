@@ -16,8 +16,8 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private readonly Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? _eventsFeedSource;
+    private readonly Dictionary<string, (string State, long Done, long Total)> _activeDownloads = new(StringComparer.Ordinal);
     private CatalogueModelSummary? _rec;
-    private string _downloadState = "none";
     private int _loadVersion;
     private bool _loaded;
 
@@ -142,17 +142,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _recName = "";
     [ObservableProperty] private string _recSize = "";
     [ObservableProperty] private string _recReason = "";
-    [ObservableProperty] private string _recAutoDownload = "";
-    [ObservableProperty] private bool _notEnoughSpace;
-    [ObservableProperty] private string _spaceLine = "";
-    [ObservableProperty] private bool _canDownload;
-    [ObservableProperty] private bool _isDownloading;
-    [ObservableProperty] private bool _downloadFailed;
-    [ObservableProperty] private double _percent;
-    [ObservableProperty] private string _progressText = "";
-    [ObservableProperty] private string _errorLine = "";
-    [ObservableProperty] private string _noteText = "";
-    [ObservableProperty] private bool _hasNote;
+
+    // Live downloads summary chip (navigates to Models > Downloads).
+    [ObservableProperty] private int _activeDownloadCount;
+    [ObservableProperty] private bool _hasActiveDownloads;
+    [ObservableProperty] private string _downloadsChipText = "";
 
     /// <summary>Reads the model list and the connected apps from the host. Call when the page opens.</summary>
     public async Task LoadAsync()
@@ -187,7 +181,6 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             {
                 CatalogueUnavailable = true;
                 HasRecommendation = false;
-                CanDownload = false;
                 return;
             }
             Fill(view);
@@ -209,58 +202,44 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             RecName = r.DisplayName;
             RecSize = Fmt.Bytes(r.SizeBytes);
             RecReason = r.Reason ?? "";
-            RecAutoDownload = _s.Format("Vm_AutoDownload", r.DisplayName);
-            NotEnoughSpace = r.SizeBytes > view.FreeBytes;
-            SpaceLine = _s.Format("Vm_HomeNoSpace", Fmt.Bytes(r.SizeBytes), Fmt.Bytes(view.FreeBytes));
-            if (r.DownloadState is { } ds && !r.Installed && r.SizeBytes > 0 && _downloadState == "none")
+        }
+
+        _activeDownloads.Clear();
+        foreach (var m in view.Models)
+        {
+            if (!m.Installed && m.DownloadState is "downloading" or "queued" or "verifying")
             {
-                _downloadState = ds;
-                Percent = 100.0 * r.BytesDone / r.SizeBytes;
-                ProgressText = ds == "paused" ? _s.Format("Vm_Paused", (int)Percent) : "";
+                _activeDownloads[m.Id] = (m.DownloadState, m.BytesDone, m.SizeBytes);
             }
         }
-        RefreshDownload();
+
+        UpdateDownloadsChip();
     }
 
-    partial void OnErrorLineChanged(string value) => UpdateNote();
-
-    private void UpdateNote()
+    private void UpdateDownloadsChip()
     {
-        NoteText = ErrorLine.Length > 0 ? ErrorLine : IsDownloading ? "" : ProgressText;
-        HasNote = NoteText.Length > 0;
-    }
+        ActiveDownloadCount = _activeDownloads.Count;
+        HasActiveDownloads = ActiveDownloadCount > 0;
+        if (!HasActiveDownloads)
+        {
+            DownloadsChipText = "";
+            return;
+        }
 
-    private void RefreshDownload()
-    {
-        IsDownloading = _downloadState is "downloading" or "queued" or "verifying";
-        DownloadFailed = _downloadState == "failed";
-        CanDownload = _rec is not null && !NotEnoughSpace && (_downloadState is "none" or "paused" or "failed");
-        UpdateNote();
+        long done = 0;
+        long total = 0;
+        foreach (var entry in _activeDownloads.Values)
+        {
+            done += Math.Max(0, entry.Done);
+            total += Math.Max(0, entry.Total);
+        }
+
+        var pct = total > 0 ? (int)Math.Clamp(Math.Round(100.0 * done / total), 0, 100) : 0;
+        DownloadsChipText = _s.Format("Vm_HomeDownloadsChip", ActiveDownloadCount, pct);
     }
 
     [RelayCommand]
     private Task StartHostAsync() => _shell.StartHostAsync();
-
-    [RelayCommand]
-    private async Task DownloadAsync()
-    {
-        if (_rec is not { } r || !CanDownload) return;
-        var resume = _downloadState is "paused" or "failed";
-        try
-        {
-            if (resume) await _shell.Host.ResumeDownloadAsync(r.Id).ConfigureAwait(false);
-            else await _shell.Host.StartDownloadAsync(r.Id).ConfigureAwait(false);
-            _ui.Post(() => ErrorLine = "");
-        }
-        catch (HostUnavailableException)
-        {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_NoHostTitle"));
-        }
-        catch (HostRequestException ex)
-        {
-            _ui.Post(() => ErrorLine = ex.Message);
-        }
-    }
 
     [RelayCommand]
     private Task TryAgainAsync()
@@ -272,21 +251,16 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void OnProgress(DownloadProgressEvent e) => _ui.Post(() =>
     {
-        if (_rec is null || e.CatalogueId != _rec.Id) return;
-        _downloadState = e.State is "done" or "removed" ? "none" : e.State;
-        Percent = e.BytesTotal > 0 ? 100.0 * e.BytesDone / e.BytesTotal : 0;
-        ProgressText = e.State switch
+        if (e.State is "downloading" or "queued" or "verifying")
         {
-            "downloading" => e.EtaSeconds is { } eta
-                ? _s.Format("Vm_DownloadEta", Fmt.Bytes(e.BytesDone), Fmt.Bytes(e.BytesTotal), Math.Max(1, (int)Math.Ceiling(eta / 60)))
-                : _s.Format("Vm_DownloadProgress", Fmt.Bytes(e.BytesDone), Fmt.Bytes(e.BytesTotal)),
-            "paused" => _s.Format("Vm_Paused", (int)Percent),
-            "verifying" => _s.Get("Vm_Verifying"),
-            "queued" => _s.Get("Vm_Queued"),
-            "failed" => _s.Format("Vm_DownloadFailed", e.Message ?? ""),
-            _ => "",
-        };
-        RefreshDownload();
+            _activeDownloads[e.CatalogueId] = (e.State, e.BytesDone, e.BytesTotal);
+        }
+        else
+        {
+            _activeDownloads.Remove(e.CatalogueId);
+        }
+
+        UpdateDownloadsChip();
     });
 
     /// <summary>An app was allowed or denied: read the connected apps again so the count is right straight away.</summary>

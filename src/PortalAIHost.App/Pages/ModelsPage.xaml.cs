@@ -1,3 +1,5 @@
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using PortalAIHost.App.Services;
@@ -13,6 +15,21 @@ public sealed partial class ModelsPage : Page
         Remote = new RemoteModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Budget = new MemoryBudgetViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
+        ViewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(ModelsViewModel.IsBrowseTab) or nameof(ModelsViewModel.IsDownloadsTab))
+            {
+                UpdateTabStyles();
+            }
+        };
+        UpdateTabStyles();
+    }
+
+    private void UpdateTabStyles()
+    {
+        var accent = Application.Current?.Resources["AccentButtonStyle"] as Microsoft.UI.Xaml.Style;
+        ModelsBrowseTab.Style = ViewModel.IsBrowseTab ? accent : null;
+        ModelsDownloadsTab.Style = ViewModel.IsDownloadsTab ? accent : null;
     }
 
     public ModelsViewModel ViewModel { get; }
@@ -22,6 +39,28 @@ public sealed partial class ModelsPage : Page
     public MemoryBudgetViewModel Budget { get; }
 
     public ClientLinkViewModel Link => AppServices.Shell.ClientLink;
+
+    private void OnDownloadQueueDragCompleted(ListViewBase sender, DragItemsCompletedEventArgs args)
+    {
+        if (args.DropResult == Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move
+            && args.Items.Count > 0
+            && args.Items[0] is DownloadQueueItemViewModel moved)
+        {
+            var idx = ViewModel.DownloadQueue.IndexOf(moved);
+            if (idx >= 0)
+            {
+                _ = ViewModel.ReorderDownloadAsync(moved, idx);
+            }
+        }
+    }
+
+    private void OnDownloadQueueContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        if (args.Item is DownloadQueueItemViewModel item && args.ItemContainer is not null)
+        {
+            AutomationProperties.SetName(args.ItemContainer, item.Name);
+        }
+    }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {

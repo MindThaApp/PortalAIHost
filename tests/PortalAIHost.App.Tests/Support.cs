@@ -24,11 +24,18 @@ internal sealed class ScriptedDialogs : IDialogService
     public Queue<bool> Script { get; } = new();
 
     public List<string> ConfirmTexts { get; } = new();
+    public List<string> Bodies { get; } = new();
+    public List<bool> DefaultConfirms { get; } = new();
 
-    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText)
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText) =>
+        ConfirmAsync(title, body, confirmText, cancelText, defaultConfirm: false);
+
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm)
     {
         Asked++;
         ConfirmTexts.Add(confirmText);
+        Bodies.Add(body);
+        DefaultConfirms.Add(defaultConfirm);
         return Task.FromResult(Script.Count > 0 ? Script.Dequeue() : Answer);
     }
 }

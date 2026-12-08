@@ -29,6 +29,15 @@ public static class ControlTypes
     /// <summary>Continues a paused or failed download from the partial file. downloads.start does the same for a paused model.</summary>
     public const string ResumeDownload = "downloads.resume";
 
+    /// <summary>Pauses all active and queued downloads, keeping partial files for resume.</summary>
+    public const string PauseAllDownloads = "downloads.pause_all";
+
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    public const string ResumeAllDownloads = "downloads.resume_all";
+
+    /// <summary>Moves a download to a new 0-based position in the queue. Payload <see cref="ReorderDownloadCommand"/>.</summary>
+    public const string ReorderDownload = "downloads.reorder";
+
     /// <summary>Removes an installed or unfinished model through the model store rules (host-created files only; external models are only forgotten).</summary>
     public const string RemoveModel = "models.remove";
     public const string ActivateModel = "models.activate";
@@ -707,8 +716,24 @@ public sealed class CatalogueModelSummary
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UserAdded { get; init; }
 
-    /// <summary>Download state when not finished: "downloading", "paused", "failed", or null when there is no partial download.</summary>
+    /// <summary>Download state when not finished: "downloading", "queued", "paused", "cancelled", "failed", or null when there is no partial download.</summary>
     public string? DownloadState { get; init; }
+
+    /// <summary>0-based queue position for active/queued downloads, or null when not in the active queue.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? QueuePosition { get; init; }
+
+    /// <summary>Last error message for a failed download, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DownloadError { get; init; }
+
+    /// <summary>Current transfer speed in bytes/sec while downloading, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? SpeedBytesPerSecond { get; init; }
+
+    /// <summary>Estimated remaining time in seconds while downloading, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? EtaSeconds { get; init; }
 
     /// <summary>Bytes already on disk for an unfinished download (resume continues from here).</summary>
     public long BytesDone { get; init; }
@@ -799,6 +824,16 @@ public sealed class ModelListing
 public sealed class DownloadCommand
 {
     public string CatalogueId { get; set; } = "";
+
+    /// <summary>For downloads.cancel: true (or null) deletes the partial file; false stops the download and keeps the partial file.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? DeletePartial { get; set; }
+}
+
+public sealed class ReorderDownloadCommand
+{
+    public string CatalogueId { get; set; } = "";
+    public int TargetIndex { get; set; }
 }
 
 public sealed class RemoveModelCommand
@@ -1006,12 +1041,16 @@ public sealed class DownloadProgressEvent
 {
     public string CatalogueId { get; set; } = "";
 
-    /// <summary>queued, downloading, paused, verifying, done, failed.</summary>
+    /// <summary>queued, downloading, paused, verifying, done, failed, cancelled.</summary>
     public string State { get; set; } = "queued";
 
     public long BytesDone { get; init; }
     public long BytesTotal { get; init; }
     public double? EtaSeconds { get; init; }
+    public double? SpeedBytesPerSecond { get; init; }
+    public int? QueuePosition { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PartialKept { get; init; }
     public string? Message { get; init; }
 }
 

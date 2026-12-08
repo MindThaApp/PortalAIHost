@@ -112,6 +112,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(AppControlCommand))]
 [JsonSerializable(typeof(ModelListing))]
 [JsonSerializable(typeof(DownloadCommand))]
+[JsonSerializable(typeof(ReorderDownloadCommand))]
 [JsonSerializable(typeof(RemoveModelCommand))]
 [JsonSerializable(typeof(SettingsSaved))]
 [JsonSerializable(typeof(PerformanceReloadInfo))]

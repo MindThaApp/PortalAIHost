@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatisch</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Handmatig</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Koppel eerst een pc.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Uit lijst verwijderen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dit gedeeltelijk gedownloade bestand verwijderen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deelbestand verwijderen</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download omlaag verplaatsen in wachtrij</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download omhoog verplaatsen in wachtrij</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mislukte download opnieuw proberen</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opnieuw</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Opnieuw</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Modellen bekijken</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellen bekijken</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Actieve downloads openen op de pagina Modellen</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Downloads openen</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Alle modellen bekijken</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geïnstalleerde en beschikbare modellen bekijken</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellen</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modellen</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Downloadwachtrij</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Momenteel geen actieve, wachtende of gepauzeerde downloads.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Actieve, wachtende, gepauzeerde en mislukte downloads beheren</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Onvolledige bestanden</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alle actieve en wachtende downloads pauzeren</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alles pauzeren</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Alles pauzeren</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alle gepauzeerde en mislukte downloads hervatten</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alles hervatten</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Alles hervatten</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Deelbestand voor {0} verwijderen</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>{0} omlaag verplaatsen in wachtrij</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>{0} omhoog verplaatsen in wachtrij</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Downloaden van {0} opnieuw proberen</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Het gedeeltelijk gedownloade bestand ({0}) verwijderen?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Bewaren</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Deelbestand verwijderen?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>nog {0} u {1} min</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>nog {0} min</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>nog {0} s</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Geannuleerd</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Downloaden</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Mislukt</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Gepauzeerd</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>In wachtrij</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Controleren</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Geen actieve of gepauzeerde downloads.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} actief · {1} gepauzeerd · {2} mislukt</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} aan het downloaden · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} van {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Niet meer gebruiken</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een map om op modelbestanden te controleren. Gevonden modellen worden ter plekke gebruikt zonder te kopiëren.</value></data>
@@ -1175,7 +1228,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Model verwijderen</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

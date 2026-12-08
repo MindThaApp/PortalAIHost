@@ -36,6 +36,16 @@ public static class Fmt
         return bytes >= gb ? $"{bytes / gb:0.#} GB" : $"{Math.Max(0, bytes) / mb:0} MB";
     }
 
+    public static string Speed(double bytesPerSecond)
+    {
+        const double gb = 1024.0 * 1024 * 1024;
+        const double mb = 1024.0 * 1024;
+        const double kb = 1024.0;
+        if (bytesPerSecond >= gb) return $"{bytesPerSecond / gb:0.0} GB/s";
+        if (bytesPerSecond >= mb) return $"{bytesPerSecond / mb:0.0} MB/s";
+        return $"{Math.Max(0, bytesPerSecond) / kb:0} KB/s";
+    }
+
     /// <summary>A gigabyte count without a pointless decimal: 16 or 7.5.</summary>
     public static string Gb(double gb) => gb.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture);
 

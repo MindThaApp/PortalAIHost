@@ -371,9 +371,9 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         if (ContentFrame.Content is SettingsPage settings) settings.ShowPendingSection();
 
         // Already on Models: the page does not reload, so filter it now.
-        if (tag == "models" && ContentFrame.Content is ModelsPage models)
+        if (tag == "models" && AppServices.PendingModelsCategory is { } pendingCat && ContentFrame.Content is ModelsPage models)
         {
-            models.ViewModel.ApplyCategoryLink(AppServices.PendingModelsCategory);
+            models.ViewModel.ApplyCategoryLink(pendingCat);
             AppServices.PendingModelsCategory = null;
         }
     }

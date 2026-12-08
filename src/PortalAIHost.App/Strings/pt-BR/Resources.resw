@@ -838,7 +838,60 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automático</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manual</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Pareie um PC primeiro.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Remover da lista</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Excluir este arquivo baixado parcialmente</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Excluir arquivo parcial</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Excluir</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mover download para baixo na fila</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mover download para cima na fila</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mover para cima</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tentar baixar novamente</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tentar novamente</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Tentar novamente</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Explorar modelos</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Explorar modelos</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Abrir downloads ativos na página Modelos</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir downloads</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Ver todos os modelos</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Explorar modelos instalados e disponíveis</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modelos</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modelos</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Fila de downloads</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Nenhum download ativo, na fila ou pausado no momento.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gerenciar downloads ativos, na fila, pausados e com falha</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Arquivos parciais</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pausar todos os downloads ativos e na fila</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausar tudo</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Pausar tudo</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Retomar todos os downloads pausados e com falha</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Retomar tudo</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Retomar tudo</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Excluir arquivo parcial de {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Mover {0} para baixo na fila</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Mover {0} para cima na fila</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Tentar baixar {0} novamente</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Excluir o arquivo baixado parcialmente ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Excluir</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Manter</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Excluir arquivo parcial?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} h {1} min restantes</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} min restantes</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} s restantes</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Cancelado</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Baixando</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Falhou</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Pausado</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>Na fila</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Verificando</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Nenhum download ativo ou pausado.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} ativos · {1} pausados · {2} com falha</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} baixando · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} de {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Parar de usar</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remover este modelo da lista sem excluir ou alterar o arquivo no disco</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remover este modelo da lista sem excluir ou alterar o arquivo no disco</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Escolha uma pasta para monitorar arquivos de modelo. Os modelos encontrados são usados no local sem cópia.</value></data>
@@ -1175,7 +1228,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Excluir modelo</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

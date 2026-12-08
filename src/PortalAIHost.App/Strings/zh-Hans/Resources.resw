@@ -841,7 +841,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>自动</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>手动</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>请先配对一台电脑。</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>从列表中移除</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>删除此已部分下载的文件</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>删除部分文件</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>删除</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在队列中下移下载</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>下移</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在队列中上移下载</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>上移</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>重试此失败的下载</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重试</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>重试</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>浏览模型</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>浏览模型</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在“模型”页面打开当前下载</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开下载</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>查看所有模型</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>浏览已安装和可用的模型</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>模型</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>模型</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>下载队列</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>当前没有正在进行、排队或已暂停的下载。</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>管理正在进行、排队、已暂停和失败的下载</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>下载</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>下载</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>部分文件</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>暂停所有正在进行和排队的下载</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全部暂停</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>全部暂停</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>继续所有已暂停和失败的下载</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全部继续</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>全部继续</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>删除 {0} 的部分文件</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>在队列中下移 {0}</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>在队列中上移 {0}</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>重试下载 {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>删除已部分下载的文件（{0}）？</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>删除</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>保留</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>删除部分文件？</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>剩余 {0} 小时 {1} 分钟</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>剩余 {0} 分钟</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>剩余 {0} 秒</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>正在下载</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>失败</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>排队中</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>正在验证</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>没有正在进行或已暂停的下载。</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} 个活动 · {1} 个已暂停 · {2} 个失败</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} 项下载中 · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>停止使用</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>从列表中移除此模型，不会删除或修改磁盘上的文件</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>从列表中移除此模型，不会删除或修改磁盘上的文件</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择一个文件夹以监视模型文件。找到的模型将原地使用，不会复制。</value></data>
@@ -1178,7 +1231,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>删除模型</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

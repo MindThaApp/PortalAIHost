@@ -67,10 +67,18 @@ public sealed partial class ModelRowViewModel : ObservableObject
         FilePath = m.FilePath;
         LocationText = m.FilePath is { Length: > 0 } fp ? Fmt.PrivatePath(Path.GetDirectoryName(fp) ?? fp) : "";
         State = m.Installed ? "done" : m.DownloadState ?? "none";
+        QueuePosition = m.QueuePosition;
+        DownloadError = m.DownloadError;
+        SpeedBytesPerSecond = m.SpeedBytesPerSecond;
+        EtaSeconds = m.EtaSeconds;
+        BytesDone = m.Installed ? 0 : m.BytesDone;
         if (!m.Installed && m.DownloadState is not null && m.SizeBytes > 0)
         {
             Percent = 100.0 * m.BytesDone / m.SizeBytes;
-            ProgressText = m.DownloadState == "paused" ? _s.Format("Vm_Paused", (int)Percent) : "";
+            ProgressText = m.DownloadState == "paused" ? _s.Format("Vm_Paused", (int)Percent)
+                : m.DownloadState == "failed" ? _s.Format("Vm_DownloadFailed", m.DownloadError ?? "")
+                : m.DownloadState == "queued" ? _s.Get("Vm_Queued")
+                : "";
         }
 
         LastUsedText = !m.Installed || m.StoreFolder is not null ? ""
@@ -264,9 +272,14 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _installed;
     [ObservableProperty] private bool _active;
     [ObservableProperty] private string _state = "none";
+    [ObservableProperty] private long _bytesDone;
     [ObservableProperty] private double _percent;
     [ObservableProperty] private string _progressText = "";
     [ObservableProperty] private string _badge = "";
+    public int? QueuePosition { get; set; }
+    public string? DownloadError { get; set; }
+    public double? SpeedBytesPerSecond { get; set; }
+    public double? EtaSeconds { get; set; }
     [ObservableProperty] private bool _canDownload;
     [ObservableProperty] private bool _canPause;
     [ObservableProperty] private bool _canResume;
@@ -294,10 +307,30 @@ public sealed partial class ModelRowViewModel : ObservableObject
     {
         if (e.State == "removing") { Removing = true; Refresh(); return; }
         if (e.State == "remove_failed") { Removing = false; Refresh(); return; }
+        if (e.State == "cancelled")
+        {
+            State = e.PartialKept ? "cancelled" : "none";
+            BytesDone = e.PartialKept ? e.BytesDone : 0;
+            Percent = e.PartialKept && e.BytesTotal > 0 ? 100.0 * e.BytesDone / e.BytesTotal : 0;
+            SpeedBytesPerSecond = null;
+            EtaSeconds = null;
+            QueuePosition = null;
+            DownloadError = null;
+            ProgressText = "";
+            Refresh();
+            return;
+        }
+
         State = e.State;
+        BytesDone = e.BytesDone;
+        SpeedBytesPerSecond = e.SpeedBytesPerSecond;
+        EtaSeconds = e.EtaSeconds;
+        QueuePosition = e.QueuePosition;
+        if (e.State == "failed") DownloadError = e.Message;
+        else if (e.State is "downloading" or "done") DownloadError = null;
         Percent = e.BytesTotal > 0 ? 100.0 * e.BytesDone / e.BytesTotal : 0;
-        if (e.State == "done") Installed = true;
-        if (e.State == "removed") { Installed = false; State = "none"; Percent = 0; Removing = false; }
+        if (e.State == "done") { Installed = true; QueuePosition = null; SpeedBytesPerSecond = null; EtaSeconds = null; }
+        if (e.State == "removed") { Installed = false; State = "none"; BytesDone = 0; Percent = 0; Removing = false; }
         ProgressText = e.State switch
         {
             "downloading" => e.EtaSeconds is { } eta
@@ -350,10 +383,10 @@ public sealed partial class ModelRowViewModel : ObservableObject
     {
         var busy = State is "downloading" or "queued" or "verifying";
         ShowProgress = busy || State == "paused";
-        CanPause = State == "downloading";
-        CanResume = State is "paused" or "failed";
-        CanCancel = State is "downloading" or "paused" or "queued";
-        CanDownload = !InOldFolder && !Installed && !ComingSoon && !NotEnoughDiskSpace && State == "none";
+        CanPause = State is "downloading" or "queued";
+        CanResume = State is "paused" or "failed" or "cancelled";
+        CanCancel = State is "downloading" or "paused" or "queued" or "failed";
+        CanDownload = !InOldFolder && !Installed && !ComingSoon && !NotEnoughDiskSpace && State is "none" or "cancelled";
         CanActivate = !InOldFolder && Installed && !Active && !Removing && !Damaged && !Missing && !IsUnsupported;
         // The model in use can be removed too: the host unloads it first.
         CanRemove = InOldFolder || (Installed && !ExistingCopy && !busy && !Removing && !Checking);
@@ -556,6 +589,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Models.Clear();
         Downloaded.Clear();
         Catalogue.Clear();
+        RefreshDownloadsTab();
         _ = RegroupAsync();
     }
 
@@ -578,6 +612,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
         HasDownloaded = Downloaded.Count > 0;
         RefreshProfiles(view.Models);
+        RefreshDownloadsTab();
         _ = RegroupAsync();
         CanOpenFolder = view.StorageFolder.Length > 0;
         Recommended = Models.FirstOrDefault(m => m.Recommended && !m.InOldFolder);
@@ -594,6 +629,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     {
         var row = Models.FirstOrDefault(m => m.Id == e.CatalogueId && !m.InOldFolder);
         row?.Apply(e);
+        RefreshDownloadsTab();
         // A finished download or a removal moves the row between the two lists.
         if (e.State == "done" && _reactivate.Remove(e.CatalogueId))
         {
@@ -717,14 +753,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Models.Where(m => m.Installed && !m.InOldFolder && m.Id != row.Id && m.Kind == row.Kind && !m.Damaged)
             .OrderByDescending(m => m.Recommended).ThenByDescending(m => m.QualityScore).FirstOrDefault();
 
-    public async Task CancelAsync(ModelRowViewModel row)
-    {
-        // The host removes the partial download it made; the window only asks, after a confirmation.
-        var ok = await _dialogs.ConfirmAsync(_s.Get("Vm_CancelDlTitle"), _s.Get("Vm_CancelDlBody"), _s.Get("Vm_CancelDlYes"), _s.Get("Vm_CancelDlKeep"));
-        if (!ok) return;
-        await Run(() => _shell.Host.CancelDownloadAsync(row.Id));
-        _ui.Post(() => { row.State = "none"; row.Percent = 0; row.ProgressText = ""; row.Refresh(); });
-    }
+    public Task CancelAsync(ModelRowViewModel row) =>
+        CancelDownloadByIdAsync(row.Id, row.Name, row.BytesDone);
 
     public async Task ActivateAsync(ModelRowViewModel row)
     {
