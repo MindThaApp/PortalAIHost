@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App;
@@ -8,8 +9,6 @@ public partial class App : Application
 {
     /// <summary>How long a pop-up-only process stays hidden before it exits, so a second tray click is instant.</summary>
     private static readonly TimeSpan PopupLinger = TimeSpan.FromSeconds(60);
-    /// <summary>A click that just closed the pop-up (by taking its focus) must not reopen it.</summary>
-    private static readonly TimeSpan ToggleWindow = TimeSpan.FromMilliseconds(300);
 
     private MainWindow? _window;
     private TrayPopupWindow? _popup;
@@ -72,7 +71,7 @@ public partial class App : Application
         window.Closed += (_, _) =>
         {
             _window = null;
-            _popup?.Close(); // the process ends with its last window
+            _popup?.QuitFlyout(); // the process ends with its last window
             _popup = null;
         };
         WindowShow.Open(window);
@@ -84,13 +83,18 @@ public partial class App : Application
 
     private void TogglePopup(int x, int y)
     {
-        if (_popup is { IsShown: true } open)
+        if (_popup is not null)
         {
-            open.Hide();
-            return;
+            switch (_popup.HandleTrayClick())
+            {
+                case TrayClickAction.Hide:
+                    _popup.HideFlyout(FlyoutDismissReason.SecondTrayClick);
+                    return;
+                case TrayClickAction.SuppressReopen:
+                    return;
+            }
         }
 
-        if (_popup is not null && DateTime.UtcNow - _popup.LastHiddenUtc < ToggleWindow) return;
         ShowPopup(x, y);
     }
 
@@ -121,6 +125,11 @@ public partial class App : Application
 
     private void OnLingerElapsed(Microsoft.UI.Dispatching.DispatcherQueueTimer sender, object args)
     {
-        if (_window is null && _popup is { IsShown: false }) Exit();
+        if (_window is null && _popup is { IsFlyoutOpen: false })
+        {
+            _popup.QuitFlyout();
+            _popup = null;
+            Exit();
+        }
     }
 }
