@@ -1972,4 +1972,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0}이(가) 목록에서 제거됩니다. 디스크에 파일이 없으므로 파일은 삭제되지 않습니다.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0}을(를) 목록에서 제거했습니다(삭제된 파일 없음).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>목록에서 제거됨</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU 메모리 {0} ({1} 사용 가능) + 공유 {2} (느림)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU 메모리 {0} ({1} 사용 가능)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} 사용 가능) + 공유 {2} (느림)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} 사용 가능)</value></data>
 </root>

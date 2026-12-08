@@ -137,9 +137,7 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
                     var gpu = hw.Gpus.FirstOrDefault();
                     var gpuSummary = gpu is null
                         ? _s.Get("Vm_NoGpu")
-                        : gpu.IsUnifiedMemory && gpu.DedicatedVramBytes > 0 && gpu.SharedVramBytes > 0
-                            ? $"{gpu.Name} ({_s.Format("Vm_Hw_GpuMemBreakdown", Fmt.Bytes(gpu.DedicatedVramBytes), Fmt.Bytes(gpu.SharedVramBytes), Fmt.Bytes(gpu.DedicatedVramBytes + gpu.SharedVramBytes))})"
-                            : $"{gpu.Name} ({Fmt.Bytes(gpu.VramBytes)})";
+                        : $"{gpu.Name} ({GpuMemorySummaryFormatter.FormatDetail(_s, gpu.IsUnifiedMemory, gpu.VramBytes, gpu.DedicatedVramBytes, gpu.DedicatedVramFreeBytes, gpu.SharedVramBytes)})";
                     GraphicsLine = _s.Format("Vm_HwGraphics", gpuSummary);
                     CoresLine = _s.Format("Vm_HwCores", hw.CpuCores);
                 }

@@ -103,9 +103,18 @@ public sealed partial class AiHostRuntime
         var (_, vramTotal) = PerformanceModel.BestGpu(hw);
         var isUnified = bestGpu is { IsUnifiedMemory: true };
         var dedicatedVram = bestGpu?.DedicatedVramBytes ?? 0;
+        var dedicatedBudgetBase = bestGpu?.DedicatedBudgetBytes ?? 0;
         var sharedVram = isUnified && bestGpu is not null
             ? (hw.RamBytes > 0 ? Math.Min(bestGpu.EffectiveSharedMemoryBytes, hw.RamBytes) : bestGpu.EffectiveSharedMemoryBytes)
             : 0;
+        var sharedBudgetBase = isUnified && bestGpu is not null
+            ? Math.Min(sharedVram > 0 ? sharedVram : long.MaxValue, bestGpu.EffectiveSharedBudgetBytes)
+            : 0;
+        var displayVramTotal = dedicatedVram > 0 ? dedicatedVram : vramTotal;
+        var displayVramFreeBase = dedicatedBudgetBase > 0 ? dedicatedBudgetBase : displayVramTotal;
+        var dedicatedFree = Math.Max(0, displayVramFreeBase - Math.Min(vram, displayVramFreeBase));
+        var sharedSpill = Math.Max(0, vram - displayVramFreeBase);
+        var sharedFree = isUnified ? Math.Max(0, sharedBudgetBase - sharedSpill) : 0;
         var vgmBytes = isUnified ? dedicatedVram : 0;
         var usesShared = isUnified && (anyUsesShared || (dedicatedVram > 0 && vram > dedicatedVram));
         return new MemoryBudgetStatus
@@ -113,13 +122,15 @@ public sealed partial class AiHostRuntime
             RamLimitBytes = limit,
             RamPlannedBytes = ram,
             RamFreeBytes = Math.Max(0, limit - ram),
-            VramTotalBytes = vramTotal,
+            VramTotalBytes = displayVramTotal,
             VramPlannedBytes = vram,
-            VramFreeBytes = Math.Max(0, vramTotal - vram),
+            VramFreeBytes = dedicatedFree,
             IsUnifiedMemory = isUnified,
             VariableGraphicsMemoryBytes = vgmBytes,
             DedicatedVramBytes = dedicatedVram,
+            DedicatedVramFreeBytes = dedicatedFree,
             SharedVramBytes = sharedVram,
+            SharedVramFreeBytes = sharedFree,
             UsesSharedMemory = usesShared,
             Engines = engines,
         };
@@ -140,7 +151,9 @@ public sealed partial class AiHostRuntime
         }
 
         var ram = budget.RamFreeBytes;
-        var vram = budget.VramFreeBytes;
+        var vram = budget.IsUnifiedMemory && budget.SharedVramFreeBytes > 0
+            ? budget.VramFreeBytes + budget.SharedVramFreeBytes
+            : budget.VramFreeBytes;
         if (ignoreSecondSlot && budget.Engines.FirstOrDefault(e => ModelSlots.IsSecond(e.Slot)) is { } second)
         {
             ram += second.RamBytes;

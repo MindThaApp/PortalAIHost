@@ -81,6 +81,8 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _vramLine = "";
     [ObservableProperty] private string _ramName = "";
     [ObservableProperty] private string _vramName = "";
+    [ObservableProperty] private bool _hasGpuMemorySummary;
+    [ObservableProperty] private string _gpuMemorySummary = "";
 
     // Unload and Load.
     [ObservableProperty] private bool _canUnload;
@@ -208,13 +210,19 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
             ? _s.Format("Vm_LiveMemory", Fmt.Bytes(ramUsed), Fmt.Bytes(ramTotal))
             : _s.Format("Vm_LiveMemoryNoTotal", Fmt.Bytes(ramUsed));
 
-        var vramTotal = status?.Hardware.Gpus.Sum(g => g.VramBytes) ?? 0;
+        var vramTotal = status?.Memory?.VramTotalBytes is > 0 and var memVram
+            ? memVram
+            : status?.Hardware.Gpus.Sum(g => g.VramBytes) ?? 0;
         var vramUsed = status?.Usage?.VramUsedBytes ?? 0;
         HasVram = HasMemory && vramTotal > 0;
         VramPercent = Share(vramUsed, vramTotal);
         VramLine = _s.Format("Vm_LiveMemory", Fmt.Bytes(vramUsed), Fmt.Bytes(vramTotal));
         RamName = _s.Format("Vm_LiveRamName", RamLine);
         VramName = _s.Format("Vm_LiveVramName", VramLine);
+        GpuMemorySummary = status?.Memory is { } memStatus && (memStatus.DedicatedVramBytes > 0 || memStatus.VramTotalBytes > 0)
+            ? GpuMemorySummaryFormatter.Format(_s, memStatus)
+            : GpuMemorySummaryFormatter.Format(_s, status?.Hardware.Gpus.FirstOrDefault());
+        HasGpuMemorySummary = GpuMemorySummary.Length > 0;
 
         var hasModel = chat is not null && chat.State != ModelStates.NotInstalled;
         if (!ActionPending)

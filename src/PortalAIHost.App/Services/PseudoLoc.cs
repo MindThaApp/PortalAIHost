@@ -36,6 +36,22 @@ public static class Fmt
         return bytes >= gb ? $"{bytes / gb:0.#} GB" : $"{Math.Max(0, bytes) / mb:0} MB";
     }
 
+    public static string GpuTotal(long bytes)
+    {
+        const double gb = 1024.0 * 1024 * 1024;
+        const double mb = 1024.0 * 1024;
+        return bytes >= gb ? $"{Math.Round(bytes / gb):0} GB" : $"{Math.Max(0, bytes) / mb:0} MB";
+    }
+
+    public static string GpuFreeValue(long bytes)
+    {
+        const double gb = 1024.0 * 1024 * 1024;
+        const double mb = 1024.0 * 1024;
+        if (bytes >= gb) return $"{Math.Round(bytes / gb):0}";
+        if (bytes <= 0) return "0";
+        return $"{Math.Max(0, bytes) / mb:0} MB";
+    }
+
     public static string Speed(double bytesPerSecond)
     {
         const double gb = 1024.0 * 1024 * 1024;

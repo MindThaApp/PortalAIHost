@@ -175,9 +175,17 @@ public sealed class GpuInfo
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long DedicatedVramBytes { get; init; }
 
+    /// <summary>Live free/budget bytes for dedicated GPU memory (<c>DEVICE_LOCAL</c> heap or DXGI budget). 0 when unknown.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramFreeBytes { get; init; }
+
     /// <summary>Shared system memory usable by a unified/integrated GPU (DXGI SharedSystemMemory) in bytes. 0 on discrete GPUs or older hosts.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long SharedVramBytes { get; init; }
+
+    /// <summary>Live free/budget bytes for shared GPU memory on unified-memory GPUs. 0 on discrete GPUs or when unknown.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramFreeBytes { get; init; }
 
     /// <summary>True when this adapter is an integrated / unified-memory GPU.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -633,7 +641,7 @@ public sealed class MemoryBudgetStatus
 
     public long VramFreeBytes { get; set; }
 
-    /// <summary>True when the active GPU uses unified/shared system memory (e.g. AMD Ryzen AI Max / iGPU).</summary>
+    /// <summary>True when the active GPU uses unified/shared system memory (integrated GPU / APU).</summary>
     public bool IsUnifiedMemory { get; set; }
 
     /// <summary>
@@ -642,13 +650,21 @@ public sealed class MemoryBudgetStatus
     /// </summary>
     public long VariableGraphicsMemoryBytes { get; set; }
 
-    /// <summary>Real dedicated GPU memory in bytes (DXGI DedicatedVideoMemory).</summary>
+    /// <summary>Real dedicated GPU memory in bytes (<c>DEVICE_LOCAL</c> heap / DXGI DedicatedVideoMemory).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long DedicatedVramBytes { get; set; }
 
-    /// <summary>Real shared GPU memory in bytes (DXGI SharedSystemMemory) on unified-memory GPUs.</summary>
+    /// <summary>Live free/budget bytes for dedicated GPU memory (<c>DEVICE_LOCAL</c> heap / DXGI QueryVideoMemoryInfo).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramFreeBytes { get; set; }
+
+    /// <summary>Real shared GPU memory in bytes (non-<c>DEVICE_LOCAL</c> heap / DXGI SharedSystemMemory) on unified-memory GPUs.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long SharedVramBytes { get; set; }
+
+    /// <summary>Live free/budget bytes for shared GPU memory on unified-memory GPUs.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramFreeBytes { get; set; }
 
     /// <summary>True when any running or loading engine spills into shared GPU memory.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

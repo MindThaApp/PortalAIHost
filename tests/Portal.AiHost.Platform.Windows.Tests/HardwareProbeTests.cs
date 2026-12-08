@@ -123,4 +123,112 @@ public class HardwareProbeTests
         Assert.Equal(shared, gpu.EffectiveSharedMemoryBytes);
         Assert.Equal(dedicated + shared, gpu.EffectiveVramBytes);
     }
+
+    [Fact]
+    public void BuildGpuProfiles_two_heap_uma_reads_per_heap_vulkan_and_ignores_list_devices_combined_sum()
+    {
+        const long giB = 1L << 30;
+        const long miB = 1L << 20;
+        var heap0Size = (long)(15.82 * giB);
+        var heap0Budget = (long)(15.03 * giB);
+        var heap1Size = 96 * giB;
+        var heap1Budget = (long)(91.20 * giB);
+
+        var adapters = new[]
+        {
+            new DxgiAdapter(
+                Name: "AMD Radeon(TM) Graphics",
+                VendorId: 0x1002,
+                Luid: 0x12345678,
+                DedicatedVideoMemory: 4 * giB, // simulated legacy DXGI cap
+                SharedSystemMemory: heap0Size,
+                BudgetBytes: 4 * giB,
+                CurrentUsageBytes: 0,
+                Driver: "25.3.1",
+                SharedBudgetBytes: heap0Budget),
+        };
+        // Simulated llama-server --list-devices combined sum (must NOT be used as fit or free number).
+        var combinedListDevices = new[]
+        {
+            new VulkanDeviceProbe("AMD Radeon(TM) Graphics", 114_507 * miB, 108_782 * miB),
+        };
+        var vulkanHeaps = new[]
+        {
+            new VulkanPhysicalDeviceMemory(
+                Name: "AMD Radeon(TM) Graphics",
+                VendorId: 0x1002,
+                DeviceId: 0x1586,
+                Luid: 0x12345678,
+                IsIntegrated: true,
+                HasMemoryBudgetExtension: true,
+                Heaps:
+                [
+                    new VulkanHeapInfo(0, heap0Size, IsDeviceLocal: false, BudgetBytes: heap0Budget, UsageBytes: 0),
+                    new VulkanHeapInfo(1, heap1Size, IsDeviceLocal: true, BudgetBytes: heap1Budget, UsageBytes: 0),
+                ]),
+        };
+
+        var gpu = Assert.Single(WindowsHardwareProbe.BuildGpuProfiles(adapters, combinedListDevices, vulkanHeaps));
+        Assert.True(gpu.IsUnifiedMemory);
+        Assert.Equal(heap1Size, gpu.DedicatedVramBytes);
+        Assert.Equal(heap1Budget, gpu.DedicatedBudgetBytes);
+        Assert.Equal(heap0Size, gpu.EffectiveSharedMemoryBytes);
+        Assert.Equal(heap0Budget, gpu.EffectiveSharedBudgetBytes);
+        Assert.NotEqual(114_507 * miB, gpu.DedicatedVramBytes);
+        Assert.NotEqual(108_782 * miB, gpu.VramBudgetBytes);
+    }
+
+    [Fact]
+    public void BuildGpuProfiles_one_heap_discrete_uses_device_local_only_with_zero_shared()
+    {
+        const long giB = 1L << 30;
+        var vramSize = 8 * giB;
+        var vramBudget = (long)(7.20 * giB);
+
+        var adapters = new[]
+        {
+            new DxgiAdapter(
+                Name: "NVIDIA GeForce RTX 4060",
+                VendorId: 0x10DE,
+                Luid: 0x99887766,
+                DedicatedVideoMemory: vramSize,
+                SharedSystemMemory: 16 * giB,
+                BudgetBytes: vramBudget,
+                CurrentUsageBytes: 0,
+                Driver: "560.94"),
+        };
+        var vulkanHeaps = new[]
+        {
+            new VulkanPhysicalDeviceMemory(
+                Name: "NVIDIA GeForce RTX 4060",
+                VendorId: 0x10DE,
+                DeviceId: 0x2882,
+                Luid: 0x99887766,
+                IsIntegrated: false,
+                HasMemoryBudgetExtension: true,
+                Heaps:
+                [
+                    new VulkanHeapInfo(0, vramSize, IsDeviceLocal: true, BudgetBytes: vramBudget, UsageBytes: 0),
+                ]),
+        };
+
+        var gpu = Assert.Single(WindowsHardwareProbe.BuildGpuProfiles(adapters, [], vulkanHeaps));
+        Assert.False(gpu.IsUnifiedMemory);
+        Assert.Equal(vramSize, gpu.DedicatedVramBytes);
+        Assert.Equal(vramBudget, gpu.DedicatedBudgetBytes);
+        Assert.Equal(0, gpu.EffectiveSharedMemoryBytes);
+        Assert.Equal(0, gpu.EffectiveSharedBudgetBytes);
+    }
+
+    [Fact]
+    public void VulkanMemoryReader_probe_does_not_throw_and_heaps_preserve_device_local_split()
+    {
+        var devices = VulkanMemoryReader.Probe();
+        foreach (var d in devices)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(d.Name));
+            Assert.True(d.DeviceLocalTotalBytes >= 0);
+            Assert.True(d.SharedTotalBytes >= 0);
+        }
+    }
 }

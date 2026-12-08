@@ -1969,4 +1969,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>ระบบจะนำ {0} ออกจากรายการ ไฟล์ไม่อยู่บนดิสก์ จึงไม่มีการลบไฟล์ใดๆ</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>นำ {0} ออกจากรายการแล้ว (ไม่มีการลบไฟล์)</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>นำออกจากรายการแล้ว</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>หน่วยความจำ GPU {0} (ว่าง {1}) + แชร์ {2} (ช้ากว่า)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>หน่วยความจำ GPU {0} (ว่าง {1})</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} (ว่าง {1}) + แชร์ {2} (ช้ากว่า)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} (ว่าง {1})</value></data>
 </root>

@@ -10,17 +10,23 @@ namespace Portal.AiHost.Platform.Windows.Hardware;
 public sealed record VulkanDeviceProbe(string Name, long TotalBytes, long FreeBytes);
 
 /// <summary>
-/// Windows hardware check: RAM (GlobalMemoryStatusEx), GPUs with VRAM and live budget (DXGI + optional Vulkan probe),
-/// CPU cores, fixed drives with free space and file system, and battery/AC. Read-only. Never uses WMI AdapterRAM.
+/// Windows hardware check: RAM (GlobalMemoryStatusEx), GPUs with per-heap VRAM and live budget (Vulkan
+/// <c>VK_EXT_memory_budget</c> + DXGI), CPU cores, fixed drives with free space and file system, and battery/AC.
+/// Read-only. Never uses WMI AdapterRAM.
 /// </summary>
 public sealed partial class WindowsHardwareProbe : IHardwareProbe
 {
     private readonly Func<CancellationToken, Task<IReadOnlyList<VulkanDeviceProbe>>>? _probeVulkan;
+    private readonly Func<CancellationToken, Task<IReadOnlyList<VulkanPhysicalDeviceMemory>>>? _probeVulkanHeaps;
     private volatile IReadOnlyList<VulkanDeviceProbe> _lastVulkan = [];
+    private volatile IReadOnlyList<VulkanPhysicalDeviceMemory> _lastVulkanHeaps = [];
 
-    public WindowsHardwareProbe(Func<CancellationToken, Task<IReadOnlyList<VulkanDeviceProbe>>>? probeVulkan = null)
+    public WindowsHardwareProbe(
+        Func<CancellationToken, Task<IReadOnlyList<VulkanDeviceProbe>>>? probeVulkan = null,
+        Func<CancellationToken, Task<IReadOnlyList<VulkanPhysicalDeviceMemory>>>? probeVulkanHeaps = null)
     {
         _probeVulkan = probeVulkan;
+        _probeVulkanHeaps = probeVulkanHeaps;
     }
     [StructLayout(LayoutKind.Sequential)]
     private struct MemoryStatusEx
@@ -45,6 +51,19 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
     public async Task<HardwareProfile> ProbeAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
+        IReadOnlyList<VulkanPhysicalDeviceMemory> vulkanHeaps = [];
+        try
+        {
+            vulkanHeaps = _probeVulkanHeaps is not null
+                ? await _probeVulkanHeaps(ct).ConfigureAwait(false)
+                : await Task.Run(VulkanMemoryReader.Probe, ct).ConfigureAwait(false);
+            _lastVulkanHeaps = vulkanHeaps;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+        {
+            vulkanHeaps = _lastVulkanHeaps;
+        }
+
         IReadOnlyList<VulkanDeviceProbe> vulkan = [];
         if (_probeVulkan is not null)
         {
@@ -64,7 +83,7 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
             ct.ThrowIfCancellationRequested();
             var (total, _) = ReadRam();
             var adapters = ReadGpus();
-            var gpus = BuildGpuProfiles(adapters, vulkan);
+            var gpus = BuildGpuProfiles(adapters, vulkan, vulkanHeaps);
             var drives = ReadDrives();
             var cores = Environment.ProcessorCount;
             var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
@@ -72,37 +91,115 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
         }, ct).ConfigureAwait(false);
     }
 
-    internal static List<GpuProfile> BuildGpuProfiles(IReadOnlyList<DxgiAdapter> adapters, IReadOnlyList<VulkanDeviceProbe> vulkan)
+    internal static List<GpuProfile> BuildGpuProfiles(
+        IReadOnlyList<DxgiAdapter> adapters,
+        IReadOnlyList<VulkanDeviceProbe> vulkan) =>
+        BuildGpuProfiles(adapters, vulkan, []);
+
+    internal static List<GpuProfile> BuildGpuProfiles(
+        IReadOnlyList<DxgiAdapter> adapters,
+        IReadOnlyList<VulkanDeviceProbe> legacyListDevices,
+        IReadOnlyList<VulkanPhysicalDeviceMemory> vulkanHeaps)
     {
         var gpus = new List<GpuProfile>(adapters.Count);
         foreach (var a in adapters)
         {
             var vendor = Dxgi.VendorName(a.VendorId);
-            var integrated = IsIntegratedAdapter(a.Name, vendor, a.DedicatedVideoMemory, a.SharedSystemMemory);
-            var match = MatchVulkanDevice(a.Name, adapters.Count, vulkan);
-            var vulkanTotal = match?.TotalBytes ?? 0;
-            var vulkanFree = match?.FreeBytes ?? 0;
-            var dedicated = a.DedicatedVideoMemory;
-            // If DXGI reported an unusually small dedicated size (<= 4 GiB) while Vulkan reports a much larger
-            // device-local/UMA heap, keep the real DXGI dedicated figure in VramBytes unless DXGI was 0, and
-            // surface the Vulkan heap in VulkanVramBytes / VulkanFreeBytes and VramBudgetBytes.
-            if (dedicated <= 0 && vulkanTotal > 0)
-            {
-                dedicated = vulkanTotal;
-            }
+            var vkHeap = MatchVulkanHeap(a, adapters.Count, vulkanHeaps);
+            var integrated = IsIntegratedAdapter(a.Name, vendor, a.DedicatedVideoMemory, a.SharedSystemMemory)
+                || vkHeap?.IsIntegrated == true;
 
-            var budget = a.BudgetBytes > 0 ? a.BudgetBytes : vulkanFree;
-            if (integrated && vulkanFree > budget)
+            var dxgiDedicated = a.DedicatedVideoMemory;
+            var dxgiDedicatedFree = a.BudgetBytes > 0 ? Math.Max(0, a.BudgetBytes - a.CurrentUsageBytes) : 0;
+            var dxgiShared = a.SharedSystemMemory;
+            var dxgiSharedFree = a.SharedBudgetBytes > 0 ? Math.Max(0, a.SharedBudgetBytes - a.SharedCurrentUsageBytes) : 0;
+
+            long dedicated;
+            long budget;
+            long shared;
+            long sharedBudget;
+            long vulkanTotal;
+            long vulkanFree;
+
+            if (vkHeap is not null)
             {
-                budget = vulkanFree;
+                var vkLocalTotal = vkHeap.DeviceLocalTotalBytes;
+                var vkLocalFree = vkHeap.HasMemoryBudgetExtension ? vkHeap.DeviceLocalFreeBytes : 0;
+                var vkSharedTotal = integrated ? vkHeap.SharedTotalBytes : 0;
+                var vkSharedFree = integrated && vkHeap.HasMemoryBudgetExtension ? vkHeap.SharedFreeBytes : 0;
+
+                dedicated = vkLocalTotal > 0 ? vkLocalTotal : dxgiDedicated;
+                budget = vkLocalFree > 0
+                    ? vkLocalFree
+                    : (dxgiDedicatedFree > 0 ? dxgiDedicatedFree : dedicated);
+                shared = integrated ? (vkSharedTotal > 0 ? vkSharedTotal : dxgiShared) : 0;
+                sharedBudget = integrated
+                    ? (vkSharedFree > 0 ? vkSharedFree : (dxgiSharedFree > 0 ? dxgiSharedFree : shared))
+                    : 0;
+                vulkanTotal = vkLocalTotal;
+                vulkanFree = vkLocalFree > 0 ? vkLocalFree : budget;
+            }
+            else
+            {
+                var match = MatchVulkanDevice(a.Name, adapters.Count, legacyListDevices);
+                var legacyTotal = match?.TotalBytes ?? 0;
+                var legacyFree = match?.FreeBytes ?? 0;
+                // llama-server --list-devices returns a combined sum (DEVICE_LOCAL + shared). Never allow it to
+                // override real DXGI dedicated/budget values (> 4 GiB); only bypass legacy 4 GiB DXGI caps.
+                var allowLegacyCapBypass = dxgiDedicated <= (4L << 30) && integrated && legacyTotal > (4L << 30);
+
+                dedicated = dxgiDedicated > 0 ? dxgiDedicated : (allowLegacyCapBypass ? legacyTotal : 0);
+                budget = allowLegacyCapBypass
+                    ? (legacyFree > 0 ? legacyFree : legacyTotal)
+                    : (dxgiDedicatedFree > 0 ? dxgiDedicatedFree : (dxgiDedicated > 0 ? dxgiDedicated : legacyFree));
+                shared = integrated ? dxgiShared : 0;
+                sharedBudget = integrated ? (dxgiSharedFree > 0 ? dxgiSharedFree : shared) : 0;
+                vulkanTotal = dxgiDedicated > (4L << 30) ? 0 : legacyTotal;
+                vulkanFree = dxgiDedicated > (4L << 30) ? 0 : legacyFree;
             }
 
             gpus.Add(new GpuProfile(
-                a.Name, vendor, $"0x{a.Luid:x16}", a.Driver, dedicated, budget, a.SharedSystemMemory, integrated,
-                vulkanTotal, vulkanFree));
+                a.Name, vendor, $"0x{a.Luid:x16}", a.Driver, dedicated, budget, shared, integrated,
+                vulkanTotal, vulkanFree, sharedBudget));
         }
 
         return gpus;
+    }
+
+    private static VulkanPhysicalDeviceMemory? MatchVulkanHeap(
+        DxgiAdapter adapter,
+        int adapterCount,
+        IReadOnlyList<VulkanPhysicalDeviceMemory> vulkanHeaps)
+    {
+        if (vulkanHeaps.Count == 0)
+        {
+            return null;
+        }
+
+        if (adapter.Luid != 0)
+        {
+            var byLuid = vulkanHeaps.FirstOrDefault(v => v.Luid == adapter.Luid);
+            if (byLuid is not null)
+            {
+                return byLuid;
+            }
+        }
+
+        var exact = vulkanHeaps.FirstOrDefault(v => string.Equals(v.Name.Trim(), adapter.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (exact is not null)
+        {
+            return exact;
+        }
+
+        var contains = vulkanHeaps.FirstOrDefault(v =>
+            v.Name.Contains(adapter.Name, StringComparison.OrdinalIgnoreCase)
+            || adapter.Name.Contains(v.Name, StringComparison.OrdinalIgnoreCase));
+        if (contains is not null)
+        {
+            return contains;
+        }
+
+        return adapterCount == 1 && vulkanHeaps.Count == 1 ? vulkanHeaps[0] : null;
     }
 
     private static VulkanDeviceProbe? MatchVulkanDevice(string dxgiName, int adapterCount, IReadOnlyList<VulkanDeviceProbe> vulkan)
@@ -133,12 +230,29 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
     {
         var (total, available) = ReadRam();
         var adapters = ReadGpus();
+        var vulkanHeaps = _probeVulkanHeaps is null ? VulkanMemoryReader.Probe() : _lastVulkanHeaps;
+        if (vulkanHeaps.Count > 0)
+        {
+            _lastVulkanHeaps = vulkanHeaps;
+        }
+
         var vulkan = _lastVulkan;
-        // 0 means unknown (the planner then assumes a conservative share). DXGI CurrentUsage only covers this
-        // process, so the planner also subtracts what the host's own engines hold (CommittedMemory).
+        // 0 means unknown (the planner then assumes a conservative share). Per-heap Vulkan (DEVICE_LOCAL) budget
+        // takes precedence over DXGI; legacy --list-devices combined MiB sums never override real DXGI budgets.
         var free = adapters.Select(a =>
         {
+            var vkHeap = MatchVulkanHeap(a, adapters.Count, vulkanHeaps);
+            if (vkHeap is { HasMemoryBudgetExtension: true, DeviceLocalFreeBytes: > 0 })
+            {
+                return vkHeap.DeviceLocalFreeBytes;
+            }
+
             var dxgiFree = a.BudgetBytes > 0 ? Math.Max(1, a.BudgetBytes - a.CurrentUsageBytes) : 0;
+            if (a.DedicatedVideoMemory > (4L << 30) || dxgiFree > 0)
+            {
+                return dxgiFree;
+            }
+
             var vk = MatchVulkanDevice(a.Name, adapters.Count, vulkan);
             var vkFree = vk is { FreeBytes: > 0 } ? vk.FreeBytes : 0;
             return Math.Max(dxgiFree, vkFree);

@@ -1969,4 +1969,8 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>Model {0} zostanie usunięty z listy. Jego plików nie ma na dysku, więc żadne pliki nie zostaną usunięte.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>Usunięto {0} z listy (nie usunięto żadnych plików).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Usunięto z listy</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>Pamięć GPU {0} ({1} wolnej) + współdzielona {2} (wolniejsza)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Pamięć GPU {0} ({1} wolnej)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} wolnej) + współdzielona {2} (wolniejsza)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} wolnej)</value></data>
 </root>

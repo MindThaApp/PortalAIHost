@@ -162,4 +162,25 @@ public class CrashScrubberTests
         Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb("opened", "ui", category: "ui.lifecycle")));
         Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb(@"C:\Users\Jane\model.gguf", "default", category: "host.op")));
     }
+
+    [Fact]
+    public void Configure_enables_stacktrace_without_pii_and_preserves_clean_frames()
+    {
+        var opts = new SentryOptions();
+        CrashReporting.Configure(opts);
+
+        Assert.True(opts.AttachStacktrace);
+        Assert.False(opts.SendDefaultPii);
+        Assert.Equal(StackTraceMode.Original, opts.StackTraceMode);
+
+        var ev = Event("failed at C:\\Users\\owner\\secret.gguf");
+        ev.SentryExceptions!.Single().Module = "Portal.AiHost.Core";
+        var scrubbed = CrashScrubber.Scrub(ev)!;
+        var ex = Assert.Single(scrubbed.SentryExceptions!);
+        Assert.Equal("Portal.AiHost.Core", ex.Module);
+        var frame = Assert.Single(ex.Stacktrace!.Frames);
+        Assert.Equal("Run", frame.Function);
+        Assert.Null(frame.AbsolutePath);
+        Assert.Null(frame.FileName);
+    }
 }

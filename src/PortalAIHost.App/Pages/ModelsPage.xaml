@@ -434,6 +434,7 @@
                                 <ProgressBar Value="{x:Bind Budget.Vram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" AutomationProperties.Name="{x:Bind Budget.Vram.Text, Mode=OneWay}" />
                             </Grid>
                         </StackPanel>
+                        <TextBlock Text="{x:Bind Budget.GpuSummaryText, Mode=OneWay}" Visibility="{x:Bind Budget.ShowDiscreteGpuSummary, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                         <StackPanel Spacing="2" Visibility="{x:Bind Budget.ShowVariableGraphicsMemory, Mode=OneWay}">
                             <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                             <TextBlock Text="{x:Bind Budget.VariableGraphicsMemoryHint, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />

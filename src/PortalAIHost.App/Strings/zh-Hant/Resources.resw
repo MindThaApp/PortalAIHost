@@ -1969,4 +1969,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>將從清單中移除 {0}。磁碟上已找不到其檔案，因此不會刪除任何檔案。</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>已從清單中移除 {0}（未刪除任何檔案）。</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>已從清單中移除</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU 記憶體 {0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU 記憶體 {0}（可用 {1}）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
 </root>

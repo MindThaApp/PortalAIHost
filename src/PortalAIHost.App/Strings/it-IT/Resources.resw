@@ -1969,4 +1969,8 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} verrà rimosso dall'elenco. I file mancano sul disco, quindi nessun file verrà eliminato.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} rimosso dall'elenco (nessun file eliminato).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Rimosso dall'elenco</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>Memoria GPU {0} ({1} libera) + condivisa {2} (più lenta)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Memoria GPU {0} ({1} libera)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} libera) + condivisa {2} (più lenta)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} libera)</value></data>
 </root>
