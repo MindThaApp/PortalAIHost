@@ -76,9 +76,9 @@ Os modelos são baixados das páginas dos seus editores no Hugging Face. Cada mo
 
 Nenhum nome de produto de terceiros nas palavras-chave (política da Store 10.1.3).
 
-## Novidades desta versão (1.0.11)
+## Novidades desta versão (1.0.12)
 
-O Host agora também pode usar modelos de outros aplicativos de IA que já estão em execução neste PC. Vem desativado por padrão, só alcança aplicativos deste PC e você o permite para cada aplicativo. As Configurações agora abrem em uma página inicial com cartões de status em tempo real e uma caixa de pesquisa, e cada página pode ser redefinida com Restaurar padrões.
+Agora você pode vincular arquivos de modelos existentes neste PC sem copiá-los, carregar juntos modelos GGUF divididos em várias partes e organizar os downloads em uma aba dedicada na página Modelos. GPUs AMD com memória compartilhada leem o orçamento real de memória Vulkan para carregamento na GPU com registros claros do motor, e uma nova página Aplicativos ajuda a encontrar apps Portal compatíveis.
 
 As ferramentas de voz, criação de imagem e vídeo exigem um PC Intel ou AMD. Elas ainda não estão disponíveis em PCs Arm.
 

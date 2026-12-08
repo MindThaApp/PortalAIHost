@@ -1945,4 +1945,10 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Pakai model di tempat dan file terpecah</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Tautkan file model yang sudah ada tanpa menyalinnya, temukan model yang berbagi antara versi Store dan portabel, serta muat model GGUF multi-bagian secara bersamaan.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Penempatan GPU lebih baik dan log mesin</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Pada GPU AMD dengan memori bersama, Host membaca anggaran memori grafis yang sebenarnya sehingga model besar dimuat di Vulkan bukan prosesor, dan menyimpan log mesin yang jelas.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Tab Unduhan dan aplikasi Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Unduhan kini berada di tab tersendiri pada halaman Model sementara Beranda tetap ringkas, dan halaman aplikasi Portal baru membantu Anda menemukan aplikasi pendamping yang kompatibel.</value></data>
 </root>

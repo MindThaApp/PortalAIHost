@@ -1942,4 +1942,10 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Sao chép chi tiết</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sao chép chi tiết chẩn đoán vào bảng nhớ tạm</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sao chép chi tiết chẩn đoán vào bảng nhớ tạm</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Dùng mô hình tại chỗ và tệp chia nhỏ</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Liên kết các tệp mô hình hiện có mà không cần sao chép, phát hiện mô hình giữa bản Store và bản di động, và nạp cùng lúc các mô hình GGUF chia nhiều phần.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Phân bổ GPU tốt hơn và nhật ký động cơ</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Trên GPU AMD dùng bộ nhớ chia sẻ, Máy chủ đọc đúng hạn mức bộ nhớ đồ họa để nạp mô hình lớn qua Vulkan thay vì bộ xử lý, đồng thời lưu nhật ký rõ ràng.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Thẻ Tải xuống và ứng dụng Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Mục tải xuống nay nằm trong thẻ riêng trên trang Mô hình để Trang chủ gọn gàng, và trang ứng dụng Portal mới giúp bạn tìm các ứng dụng tương thích.</value></data>
 </root>

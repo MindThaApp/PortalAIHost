@@ -89,9 +89,9 @@ offers models whose licences allow commercial use (Apache 2.0 or MIT).
 
 No other products' names in keywords (Store policy 10.1.3; "llama" and "OpenAI" were rejected in certification).
 
-## What's new in this version (1.0.11)
+## What's new in this version (1.0.12)
 
-The Host can now also use models from other AI apps already running on this PC. It is off by default, only reaches apps on this PC, and you allow it for each app. Settings now opens on a home page with live status cards and a search box, and each page can be reset with Restore defaults.
+You can now link existing model files on this PC without copying them, load multi-part split GGUF models together, and keep downloads organized in a dedicated tab on the Models page. Shared-memory AMD GPUs now read their real Vulkan memory budget for faster GPU loading with clear engine logs, and a new Apps page helps you find compatible Portal apps.
 
 Voices, image creation and video tools need an Intel or AMD PC. They are not available on Arm PCs yet.
 

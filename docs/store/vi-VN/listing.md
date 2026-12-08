@@ -85,9 +85,9 @@ có giấy phép cho phép sử dụng thương mại (Apache 2.0 hoặc MIT).
 
 Không dùng tên sản phẩm của bên thứ ba trong từ khóa (chính sách Store 10.1.3).
 
-## Có gì mới trong phiên bản này (1.0.11)
+## Có gì mới trong phiên bản này (1.0.12)
 
-Máy chủ giờ cũng có thể dùng mô hình của các ứng dụng AI khác đang chạy sẵn trên PC này. Tính năng này tắt theo mặc định, chỉ kết nối tới các ứng dụng trên PC này, và bạn cho phép theo từng ứng dụng. Cài đặt giờ mở ra một trang chủ với các thẻ trạng thái trực tiếp và hộp tìm kiếm, và mỗi trang có thể được đặt lại bằng Khôi phục mặc định.
+Giờ đây bạn có thể liên kết các tệp mô hình có sẵn trên PC này mà không cần sao chép, nạp cùng lúc mô hình GGUF chia nhiều phần và quản lý tải xuống trong thẻ riêng của trang Mô hình. GPU AMD dùng bộ nhớ chia sẻ đọc đúng hạn mức bộ nhớ Vulkan để nạp trên GPU kèm nhật ký rõ ràng, và trang Ứng dụng mới giúp bạn tìm các ứng dụng Portal tương thích.
 
 Các công cụ giọng nói, tạo hình ảnh và video cần có PC dùng chip Intel hoặc AMD. Chúng chưa hỗ trợ trên PC dùng chip Arm.
 

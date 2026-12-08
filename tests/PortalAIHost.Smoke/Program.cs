@@ -28,11 +28,11 @@ internal static class Program
         var outFile = Get("--out");
         if (service is null || data is null || outFile is null)
         {
-            Console.Error.WriteLine("usage: PortalAIHost.Smoke --service <PortalAIHost.Service.exe> --data <new data root folder under %TEMP%> --out <result file> [--version-prefix 1.0.11]");
+            Console.Error.WriteLine("usage: PortalAIHost.Smoke --service <PortalAIHost.Service.exe> --data <new data root folder under %TEMP%> --out <result file> [--version-prefix 1.0.12]");
             return 2;
         }
 
-        var smoke = new Smoke(Path.GetFullPath(service), Path.GetFullPath(data), Get("--version-prefix") ?? "1.0.11");
+        var smoke = new Smoke(Path.GetFullPath(service), Path.GetFullPath(data), Get("--version-prefix") ?? "1.0.12");
         var failures = smoke.RunAsync().GetAwaiter().GetResult();
         var last = failures == 0 ? "SMOKE PASS" : "SMOKE FAIL " + failures.ToString(CultureInfo.InvariantCulture);
         smoke.Line(last);

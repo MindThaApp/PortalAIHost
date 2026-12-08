@@ -1942,4 +1942,10 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Modellen ter plekke en gesplitste bestanden</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Koppel bestaande modelbestanden zonder ze te kopiëren, vind modellen die tussen de Store- en draagbare versie worden gedeeld en laad meerdelige GGUF-modellen samen.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Betere GPU-plaatsing en engine-logboeken</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Op AMD-GPU's met gedeeld geheugen leest de host het echte grafische geheugenbudget uit zodat grote modellen via Vulkan laden in plaats van op de processor, met duidelijke engine-logboeken.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Tabblad Downloads en Portal-apps</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads staan nu op een eigen tabblad op de pagina Modellen terwijl Start overzichtelijk blijft, en een nieuwe pagina voor Portal-apps helpt u compatibele apps te vinden.</value></data>
 </root>

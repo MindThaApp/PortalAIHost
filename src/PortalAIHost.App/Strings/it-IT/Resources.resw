@@ -1942,4 +1942,10 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copia dettagli</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copia i dettagli diagnostici negli appunti</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copia i dettagli diagnostici negli appunti</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Usa modelli sul posto e file divisi</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Collega file di modelli esistenti senza copiarli, rileva i modelli condivisi tra la versione Store e quella portatile e carica insieme i modelli GGUF divisi in più parti.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Migliore uso della GPU e log del motore</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Sulle GPU AMD con memoria condivisa, l'host legge il budget reale di memoria grafica per caricare i modelli grandi su Vulkan anziché sul processore, e mantiene log chiari del motore.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Scheda Download e app Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>I download ora si trovano in una propria scheda nella pagina Modelli mentre la Home resta essenziale, e una nuova pagina delle app Portal aiuta a trovare le app compatibili.</value></data>
 </root>

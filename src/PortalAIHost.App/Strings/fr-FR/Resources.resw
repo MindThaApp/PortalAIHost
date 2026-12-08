@@ -1945,4 +1945,10 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copier les détails</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Modèles sur place et fichiers découpés</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Liez des fichiers de modèles existants sans les copier, découvrez les modèles partagés entre les versions Store et portable, et chargez ensemble les modèles GGUF en plusieurs parties.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Meilleur placement GPU et journaux du moteur</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Sur les GPU AMD à mémoire partagée, l'hôte lit le budget réel de mémoire graphique pour charger les grands modèles sur Vulkan plutôt que sur le processeur, et garde des journaux moteur clairs.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Onglet Téléchargements et applications Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Les téléchargements disposent désormais de leur propre onglet dans Modèles tandis que l'Accueil reste épuré, et une nouvelle page d'applications Portal vous aide à trouver les applications compatibles.</value></data>
 </root>

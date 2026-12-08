@@ -52,8 +52,9 @@ public sealed class WhatsNewViewModel
         var cards = new List<WhatsNewCard>
         {
             Card(s, "Vm_Wn1", ""),
-            Card(s, "Vm_Wn22", "settings"),
-            Card(s, "Vm_Wn23", "settings"),
+            Card(s, "Vm_Wn27", "models"),
+            Card(s, "Vm_Wn28", "settings/speed"),
+            Card(s, "Vm_Wn29", "suiteapps"),
             Card(s, "Vm_Wn24", "settings/works-with"),
             Card(s, "Vm_Wn25", "settings/works-with"),
         };

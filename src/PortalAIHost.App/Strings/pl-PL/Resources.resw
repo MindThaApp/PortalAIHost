@@ -1942,4 +1942,10 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiuj szczegóły diagnostyczne do schowka</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiuj szczegóły diagnostyczne do schowka</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Używanie modeli na miejscu i pliki dzielone</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Łącz istniejące pliki modeli bez ich kopiowania, wykrywaj modele współdzielone między wersją ze Sklepu i przenośną oraz ładuj wieloczęściowe modele GGUF razem.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Lepsze użycie GPU i dzienniki silnika</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Na układach AMD ze współdzieloną pamięcią host odczytuje rzeczywisty budżet pamięci graficznej, aby duże modele ładowały się w Vulkan zamiast na procesorze, i zapisuje przejrzyste dzienniki.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Karta Pobieranie i aplikacje Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Pobieranie ma teraz własną kartę na stronie Modele, a Strona główna pozostaje przejrzysta. Nowa strona aplikacji Portal pomaga znaleźć zgodne aplikacje.</value></data>
 </root>

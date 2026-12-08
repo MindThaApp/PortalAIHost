@@ -1942,4 +1942,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>複製詳細資料</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>原地使用模型與分割檔案</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>無須複製即可連結現有模型檔案，在市集版與可攜版之間探索共用的模型，並將多部分分割的 GGUF 模型一併載入。</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>更準確的 GPU 配置與引擎日誌</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>在共用記憶體的 AMD GPU 上，主機會讀取真實的圖形記憶體預算，讓大型模型透過 Vulkan 載入而非退回處理器，並保留清楚的引擎日誌。</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>「下載」分頁與 Portal 應用程式</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>下載項目現在位於「模型」頁面的獨立分頁中，首頁維持簡潔；全新的 Portal 應用程式頁面可協助您尋找相容的搭配應用。</value></data>
 </root>

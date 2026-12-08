@@ -1945,4 +1945,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>मॉडल को बिना कॉपी किए जोड़ें और विभाजित फ़ाइलें</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>मौजूदा मॉडल फ़ाइलों को कॉपी किए बिना लिंक करें, Store और पोर्टेबल होस्ट के बीच मॉडल खोजें, और कई भागों वाली विभाजित GGUF फ़ाइलों को एक साथ लोड करें।</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>बेहतर GPU उपयोग और इंजन लॉग</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>शेयर की गई मेमोरी वाले AMD GPU पर, होस्ट वास्तविक ग्राफ़िक्स मेमोरी बजट पढ़ता है ताकि बड़े मॉडल प्रोसेसर के बजाय Vulkan पर लोड हों, और स्पष्ट इंजन लॉग रखता है।</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>डाउनलोड टैब और Portal ऐप</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>डाउनलोड अब मॉडल पेज के अपने टैब में रहते हैं जबकि होम पेज सरल रहता है, और नया Portal ऐप पेज आपको संगत ऐप खोजने में मदद करता है।</value></data>
 </root>
