@@ -40,7 +40,7 @@
                 </Button>
             </StackPanel>
 
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Cards}">
+            <ItemsControl x:Name="DevicesCardsList" ItemsSource="{x:Bind ViewModel.Cards}" ctl:ListWrapNavigation.IsEnabled="True">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:DeviceCardViewModel">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">

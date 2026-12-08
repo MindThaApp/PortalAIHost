@@ -327,7 +327,7 @@
                     <TextBlock Text="{x:Bind Title}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
                     <TextBlock Text="{x:Bind CountText, Mode=OneWay}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </ctl:ChipWrap>
-                <ItemsControl ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource ModelRowTemplate}" />
+                <ItemsControl ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource ModelRowTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
                 <Button Command="{x:Bind ToggleAllCommand}" Visibility="{x:Bind CanToggle, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ToggleText, Mode=OneWay}" AutomationProperties.Name="{x:Bind ToggleText, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE70D;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
@@ -397,7 +397,8 @@
                               DragItemsCompleted="OnDownloadQueueDragCompleted"
                               ContainerContentChanging="OnDownloadQueueContainerContentChanging"
                               ScrollViewer.VerticalScrollMode="Disabled"
-                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                              ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                              ctl:ListWrapNavigation.IsEnabled="True">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -409,7 +410,7 @@
                 </StackPanel>
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasPartialFiles, Mode=OneWay}">
                     <TextBlock x:Uid="ModelsPartialFilesHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-                    <ItemsControl ItemsSource="{x:Bind ViewModel.PartialFiles}" ItemTemplate="{StaticResource PartialFileItemTemplate}" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.PartialFiles}" ItemTemplate="{StaticResource PartialFileItemTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
                 </StackPanel>
             </StackPanel>
 
@@ -628,7 +629,7 @@
                         </ctl:ChipWrap>
                     </Grid>
                 </Expander.Header>
-                <ItemsControl ItemsSource="{x:Bind ViewModel.ProfileRows}" ItemTemplate="{StaticResource ProfileRowTemplate}" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.ProfileRows}" ItemTemplate="{StaticResource ProfileRowTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
             </Expander>
 
             <StackPanel Spacing="8" Visibility="{x:Bind Remote.IsClientMode, Mode=OneWay}">
@@ -640,7 +641,7 @@
                 <InfoBar IsOpen="{x:Bind Remote.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind Remote.Message, Mode=OneWay}" IsClosable="False" />
                 <ProgressRing IsActive="{x:Bind Remote.IsLoading, Mode=OneWay}" Visibility="{x:Bind Remote.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock Text="{x:Bind Remote.EmptyText, Mode=OneWay}" Visibility="{x:Bind Remote.ShowEmpty, Mode=OneWay}" TextWrapping="Wrap" />
-                <ItemsControl ItemsSource="{x:Bind Remote.Rows}" ItemTemplate="{StaticResource RemoteModelRowTemplate}" Opacity="{x:Bind Remote.ListOpacity, Mode=OneWay}">
+                <ItemsControl ItemsSource="{x:Bind Remote.Rows}" ItemTemplate="{StaticResource RemoteModelRowTemplate}" Opacity="{x:Bind Remote.ListOpacity, Mode=OneWay}" ctl:ListWrapNavigation.IsEnabled="True">
                     <ItemsControl.OpacityTransition>
                         <ScalarTransition />
                     </ItemsControl.OpacityTransition>
@@ -648,7 +649,7 @@
             </StackPanel>
 
             <TextBox x:Uid="ModelsSearch" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Chips}" ItemTemplate="{StaticResource ModelChipTemplate}">
+            <ItemsRepeater x:Name="ModelCategoryChips" ItemsSource="{x:Bind ViewModel.Chips}" ItemTemplate="{StaticResource ModelChipTemplate}" ctl:ListWrapNavigation.IsEnabled="True">
                 <ItemsRepeater.Layout>
                     <UniformGridLayout MinItemWidth="104" MinRowSpacing="6" MinColumnSpacing="6" ItemsStretch="None" />
                 </ItemsRepeater.Layout>
@@ -656,7 +657,7 @@
             <TextBlock x:Uid="ModelsNoMatches" Visibility="{x:Bind ViewModel.NoMatches, Mode=OneWay}" TextWrapping="Wrap" />
 
             <TextBlock x:Uid="ModelsDownloadedHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasDownloadedShown, Mode=OneWay}" AutomationProperties.HeadingLevel="Level2" />
-            <ItemsControl ItemsSource="{x:Bind ViewModel.DownloadedShown}" ItemTemplate="{StaticResource ModelRowTemplate}" />
+            <ItemsControl x:Name="DownloadedModelsList" ItemsSource="{x:Bind ViewModel.DownloadedShown}" ItemTemplate="{StaticResource ModelRowTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
 
             <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}" ItemTemplate="{StaticResource ModelGroupTemplate}" />
