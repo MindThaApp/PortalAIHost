@@ -271,15 +271,32 @@
                                      AutomationProperties.Name="{x:Bind ViewModel.Live.VramName, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind ViewModel.Live.VramLine, Mode=OneWay}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <ctl:ChipWrap Spacing="12">
-                        <Button x:Uid="HomeUnloadButton" Command="{x:Bind ViewModel.Live.UnloadCommand}" Visibility="{x:Bind ViewModel.Live.CanUnload, Mode=OneWay}" />
-                        <Button x:Uid="HomeLoadButton" Command="{x:Bind ViewModel.Live.LoadCommand}" Visibility="{x:Bind ViewModel.Live.CanLoad, Mode=OneWay}" />
-                        <ProgressRing IsActive="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" Width="20" Height="20"
-                                      Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}"
-                                      AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
-                                   Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" />
-                    </ctl:ChipWrap>
+                    <StackPanel Spacing="6">
+                        <ctl:ChipWrap Spacing="12">
+                            <Button x:Uid="HomeUnloadButton" Command="{x:Bind ViewModel.Live.UnloadCommand}" Visibility="{x:Bind ViewModel.Live.CanUnload, Mode=OneWay}" />
+                            <Button x:Uid="HomeLoadButton" Command="{x:Bind ViewModel.Live.LoadCommand}" Visibility="{x:Bind ViewModel.Live.CanLoad, Mode=OneWay}" />
+                            <Button x:Name="HomeCancelLoadButton" x:Uid="HomeCancelLoadButton" Command="{x:Bind ViewModel.Live.CancelLoadCommand}" Visibility="{x:Bind ViewModel.Live.CanCancelLoad, Mode=OneWay}" />
+                            <ProgressRing IsActive="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}" Width="20" Height="20"
+                                          Visibility="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}"
+                                          AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       Visibility="{x:Bind ViewModel.Live.ShowPendingText, Mode=OneWay}" />
+                        </ctl:ChipWrap>
+                        <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.IsLoadingModel, Mode=OneWay}">
+                            <ProgressBar Value="{x:Bind ViewModel.Live.LoadProgressPercent, Mode=OneWay}"
+                                         IsIndeterminate="{x:Bind ViewModel.Live.IsLoadIndeterminate, Mode=OneWay}"
+                                         Maximum="100"
+                                         AutomationProperties.Name="{x:Bind ViewModel.Live.LoadProgressText, Mode=OneWay}" />
+                            <TextBlock Text="{x:Bind ViewModel.Live.LoadProgressText, Mode=OneWay}"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </StackPanel>
+                    <InfoBar x:Name="HomeTeardownStalledBar" x:Uid="TeardownStalledBar" Severity="Warning"
+                             Message="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}" />
                     <InfoBar x:Name="HomeDesktopReserveBar" x:Uid="DesktopReserveBar" Severity="Warning"
                              Message="{x:Bind ViewModel.Live.DesktopReserveWarningMessage, Mode=OneWay}"
                              IsOpen="{x:Bind ViewModel.Live.HasDesktopReserveWarning, Mode=TwoWay}">

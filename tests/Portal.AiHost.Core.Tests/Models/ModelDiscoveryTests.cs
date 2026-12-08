@@ -310,8 +310,9 @@ public class ModelDiscoveryTests
 
         var locations = ModelDiscoveryScanner.DefaultKnownLocations(FakeEnv);
 
-        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalStore
-            && string.Equals(l.Path, Path.Combine(storeLocalState, "models"), StringComparison.OrdinalIgnoreCase));
+        // Store package private LocalState\models must NEVER be added as a discovery location,
+        // while user-configured folders outside Packages\*\LocalState (custom store / old store / watched) ARE discovered.
+        Assert.DoesNotContain(locations, l => string.Equals(l.Path, Path.Combine(storeLocalState, "models"), StringComparison.OrdinalIgnoreCase));
         Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalStore
             && string.Equals(l.Path, Path.Combine(storeCustomParent, HostFolders.ModelsSubfolder), StringComparison.OrdinalIgnoreCase));
         Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalStore
@@ -374,7 +375,8 @@ public class ModelDiscoveryTests
             KnownLocationsOverride = locs,
         }, ct: Ct);
 
-        Assert.Contains(portableScan.Models, m => string.Equals(m.FilePath, storeModelFile, StringComparison.OrdinalIgnoreCase) && m.SourceApp == DiscoverySources.PortalStore);
+        // Portable scanning: Store package private LocalState\models MUST be ignored, while custom outside folder IS discovered.
+        Assert.DoesNotContain(portableScan.Models, m => string.Equals(m.FilePath, storeModelFile, StringComparison.OrdinalIgnoreCase));
         Assert.Contains(portableScan.Models, m => string.Equals(m.FilePath, storeCustomFile, StringComparison.OrdinalIgnoreCase) && m.SourceApp == DiscoverySources.PortalStore);
         Assert.DoesNotContain(portableScan.Models, m => string.Equals(m.FilePath, portableModelFile, StringComparison.OrdinalIgnoreCase));
 

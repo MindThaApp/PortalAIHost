@@ -131,6 +131,9 @@ public static class ControlTypes
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
 
+    /// <summary>Cancels an in-progress model load and terminates the loading engine process cleanly. Payload <see cref="EngineCommand"/>.</summary>
+    public const string CancelLoadEngine = "engine.cancel_load";
+
     /// <summary>Unloads the engine of a kind now (stops the engine process; model files are never touched).</summary>
     public const string UnloadEngine = "engine.unload";
 
@@ -846,6 +849,10 @@ public sealed class ModelListing
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long ModelsBytes { get; init; }
 
+    /// <summary>Disk space used by linked (external/in-place) models outside the host's downloaded store.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long LinkedModelsBytes { get; init; }
+
     /// <summary>Catalogue id of the recommended upgrade over the active chat model, or null.</summary>
     public string? UpgradeModelId { get; init; }
 
@@ -1135,6 +1142,15 @@ public sealed class EngineStateEvent
 
     public double? Progress { get; init; }
     public string? Message { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? BytesRead { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? BytesTotal { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TeardownStalled { get; init; }
 }
 
 public sealed class HostSettings

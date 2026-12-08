@@ -140,6 +140,16 @@ public sealed class ModelStatus
     public string State { get; set; } = ModelStates.NotInstalled;
     public DateTimeOffset? LoadedSince { get; init; }
     public double LoadProgress { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LoadBytesRead { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LoadBytesTotal { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TeardownStalled { get; init; }
+
     public bool KeepLoaded { get; init; }
     public int IdleUnloadSeconds { get; init; }
     public string? Error { get; init; }
@@ -881,6 +891,18 @@ public sealed class PerformanceView
     /// <summary>Estimated GPU memory (bytes) for the active chat model under candidate settings.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long EstimatedPlanGpuBytes { get; set; }
+
+    /// <summary>Weights + compute overhead bytes of the active chat model for live client-side context cost preview.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long EstimatedWeightsAndOverheadBytes { get; set; }
+
+    /// <summary>KV cache bytes per 1k context tokens of the active chat model for live client-side context cost preview.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double EstimatedKvBytesPer1kCtx { get; set; }
+
+    /// <summary>Per-slot token threshold above which KV cache switches from f16 to q8_0.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int Q8KvAboveTokens { get; set; } = 16_384;
 
     /// <summary>True when candidate settings would leave less than <see cref="DesktopReserveBytes"/> free on GPU.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

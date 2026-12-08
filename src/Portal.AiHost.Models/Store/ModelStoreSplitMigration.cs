@@ -7,7 +7,11 @@ namespace Portal.AiHost.Core.Store;
 public sealed record SplitMigrationResult(
     int GroupedModelsCount,
     int RemovedDuplicateRecordsCount,
-    IReadOnlyList<StoredModel> UpdatedModels);
+    IReadOnlyList<StoredModel> UpdatedModels)
+{
+    public IReadOnlyDictionary<string, string> IdRedirects { get; init; } =
+        new Dictionary<string, string>(StringComparer.Ordinal);
+}
 
 /// <summary>Detects and repairs broken separate split-GGUF registrations without touching any files on disk.</summary>
 public interface IModelStoreSplitMigration : IModelStore
@@ -32,6 +36,7 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
             }
 
             var updated = new List<StoredModel>(plans.Count);
+            var idRedirects = new Dictionary<string, string>(StringComparer.Ordinal);
             var removedRecords = 0;
 
             foreach (var plan in plans)
@@ -61,6 +66,7 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
                     // Metadata-only cleanup: never call RemoveAsync or touch files on disk.
                     if (_manifest.Models.Remove(orphan))
                     {
+                        idRedirects[orphan.Id] = survivor.Id;
                         removedRecords++;
                     }
                 }
@@ -161,7 +167,10 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
             }
 
             SaveManifest();
-            return new SplitMigrationResult(plans.Count, removedRecords, updated);
+            return new SplitMigrationResult(plans.Count, removedRecords, updated)
+            {
+                IdRedirects = idRedirects,
+            };
         });
 
     private sealed record OrphanSplitPlan(
@@ -277,6 +286,7 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
                             }
 
                             if (!registeredPaths.Contains(normShard) &&
+                                !Discovery.ModelDiscoveryScanner.IsCrossPackagePrivatePath(shardPath, _folder.Root) &&
                                 !_folder.IsStrictlyInside(shardPath) &&
                                 !string.Equals(normShard, _folder.Root, PathComparison) &&
                                 _manifest.Models.All(other => !other.Files.Any(f => string.Equals(OwnedFolder.Normalize(f.Path), normShard, PathComparison))))

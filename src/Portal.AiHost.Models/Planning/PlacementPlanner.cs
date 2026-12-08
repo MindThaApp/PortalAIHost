@@ -618,11 +618,12 @@ public static class PlacementPlanner
             var cpuNeeded = spill + hostBuffer;
             if ((spill == 0 || s.AllowSharedMemorySpill) && need <= b.VramBudgetBytes && cpuNeeded <= b.RamBudgetBytes)
             {
-                // When weights + KV fit in dedicated UMA VRAM, disable mmap so Windows does not map
-                // a large model into a smaller system RAM pool.
+                // Prefer --load-mode mmap by default on UMA: llama.cpp maps GGUF weights virtually and streams tensors
+                // directly into Vulkan DEVICE_LOCAL allocations without allocating a synchronous 70+ GB host-heap copy
+                // (which caused >180s cold read stalls and paging thrash under --load-mode none).
                 return Result(model, "vulkan", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, cpuNeeded,
-                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: spill == 0, usesSharedMemory: spill > 0,
-                    sharedSpillBytes: spill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
+                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: false, loadMode: "mmap",
+                    usesSharedMemory: spill > 0, sharedSpillBytes: spill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
             }
 
             if (model.IsMoe && b.VramBudgetBytes > 0)
@@ -643,7 +644,7 @@ public static class PlacementPlanner
                             var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
                                 + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
                             return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds,
-                                usesSharedMemory: moeSpill > 0, sharedSpillBytes: moeSpill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
+                                loadMode: "mmap", usesSharedMemory: moeSpill > 0, sharedSpillBytes: moeSpill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
                         }
                     }
                 }
@@ -671,7 +672,7 @@ public static class PlacementPlanner
                     var gpuBytes = gpuBase + (long)(onGpu * perLayer);
                     var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
                         + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
-                    return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds);
+                    return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "mmap");
                 }
             }
 
@@ -691,7 +692,7 @@ public static class PlacementPlanner
                 var gpuBytes = embedOut + m.ComputeOverheadBytes + (long)(g * (layerBytes + kvPerLayer));
                 var seconds = perToken.Total * ((double)g / n) / (b.GpuBandwidth * s.GpuEfficiency)
                     + perToken.Total * ((double)(n - g) / n) / s.CpuBandwidthBytesPerSecond;
-                return Result(model, "vulkan", b.Gpu, g, n, null, ctxTotal, slots, kvType, gpuBytes, cpu, seconds);
+                return Result(model, "vulkan", b.Gpu, g, n, null, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "mmap");
             }
         }
 
@@ -715,7 +716,7 @@ public static class PlacementPlanner
     private static PlanResult Result(
         CatalogueEntry model, string backend, GpuProfile? gpu, int gpuLayers, int n, int? cpuMoe, int ctx, int slots,
         string kvType, long gpuBytes, long cpuBytes, double secondsPerToken, bool noMmap = false,
-        bool usesSharedMemory = false, long sharedSpillBytes = 0, double? umaMeasuredFactor = null)
+        string? loadMode = null, bool usesSharedMemory = false, long sharedSpillBytes = 0, double? umaMeasuredFactor = null)
     {
         var placement = new Placement
         {
@@ -729,6 +730,7 @@ public static class PlacementPlanner
             ContextIsTotal = true,
             KvType = kvType,
             NoMmap = noMmap,
+            LoadMode = loadMode,
         };
         var tps = secondsPerToken > 0 ? 1 / secondsPerToken : 0;
         // Plain words for people, no layer or expert talk: where it runs and roughly how fast.

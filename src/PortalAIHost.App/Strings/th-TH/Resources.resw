@@ -1974,8 +1974,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} (ว่าง {1}) + แชร์ {2} (ช้ากว่า)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} (ว่าง {1})</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>เปิดการตั้งค่าเครือข่าย</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>ขนาดบริบท</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>ความยาวบริบท</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>แชทพร้อมกัน</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>หน่วยความจำสำรองของเดสก์ท็อป</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>ใช้การตั้งค่าที่ปลอดภัย</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>โหลดต่อไป</value></data>
@@ -1999,9 +1999,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>โมเดลนี้ไม่พอดีกับหน่วยความจำ GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>ประมาณ {0} GB จะทำงานจากหน่วยความจำร่วม ดังนั้นการตอบกลับ{1} เลือกโมเดลที่เล็กลงหรือบริบทที่สั้นลงเพื่อให้เร็วขึ้น</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เปิดการตั้งค่าเครือข่าย</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ขนาดบริบท</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ความยาวบริบท</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>แชทพร้อมกัน</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ใช้การตั้งค่าที่ปลอดภัย</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โหลดต่อไป</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เลือกตัวเลือกที่เล็กกว่า</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ยกเลิกการโหลดโมเดล</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>หยุดการโหลดโมเดลนี้</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>จำนวนโทเค็นการสนทนาสูงสุดที่เก็บไว้ในหน่วยความจำต่อช่องแชท ค่าที่สูงขึ้นจะใช้หน่วยความจำกราฟิกมากขึ้น</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>จำนวนแชทที่ทำงานพร้อมกันได้ ช่องเพิ่มเติมแต่ละช่องจะคูณหน่วยความจำบริบทที่ต้องใช้</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>ไดรเวอร์กราฟิกกำลังคืนหน่วยความจำ</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>การโหลดโมเดลหมดเวลาหลังจาก {0} วินาทีก่อนที่เอนจินจะพร้อมใช้งาน</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>การโหลดโมเดลหมดเวลาก่อนที่เอนจินจะพร้อมใช้งาน</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>กำลังโหลดโมเดล... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>กำลังโหลดโมเดล... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>โมเดลใช้พื้นที่ {2} แบบเชื่อมโยง ({0}) ไดรฟ์นั้นว่าง {1}</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>โมเดลใช้พื้นที่ {2} ใน {0} (เชื่อมโยง {3}) ไดรฟ์นั้นว่าง {1}</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>ไดรเวอร์กราฟิกยังคงคืนหน่วยความจำอยู่ โปรดรีสตาร์ท Windows หากไม่หาย</value></data>
 </root>

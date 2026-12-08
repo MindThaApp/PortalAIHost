@@ -117,8 +117,9 @@ public sealed class UmaPlacementAndRetryTests
         Assert.Equal(1, sup.StartAttempts);
         Assert.False(sup.Specs[0].AllowCpuFallback);
         Assert.Equal("vulkan", sup.Specs[0].PreferredBackend);
-        Assert.True(sup.Specs[0].Placement.NoMmap);
-        Assert.Contains(logs, l => l.Cat == "pre-check" && l.Line.Contains("noMmap=True", StringComparison.Ordinal));
+        Assert.False(sup.Specs[0].Placement.NoMmap);
+        Assert.Equal("mmap", sup.Specs[0].Placement.LoadMode);
+        Assert.Contains(logs, l => l.Cat == "pre-check" && l.Line.Contains("loadMode=mmap", StringComparison.Ordinal));
 
         await runtime.AutoLoadAsync([ModelKinds.Chat], CancellationToken.None);
         await runtime.CheckEnginesAfterResumeAsync(CancellationToken.None);

@@ -197,6 +197,26 @@ public sealed partial class SettingsViewModel
         RefreshContextCostLabel(_perf);
     }
 
+    /// <summary>
+    /// Computes the live estimated GPU memory cost (bytes) for the given <paramref name="ctxOverride"/> and
+    /// <paramref name="parallelOverride"/> using the active model's weights and per-1k KV cache rate.
+    /// </summary>
+    public static long EstimateGpuBytesFor(PerformanceView view, int? ctxOverride, int? parallelOverride)
+    {
+        if (view.EstimatedWeightsAndOverheadBytes <= 0 || view.EstimatedKvBytesPer1kCtx <= 0)
+        {
+            return view.EstimatedPlanGpuBytes;
+        }
+
+        var perSlotCtx = ctxOverride ?? 32_768;
+        var slots = parallelOverride ?? 1;
+        var totalTokens = perSlotCtx * slots;
+        var q8Threshold = view.Q8KvAboveTokens > 0 ? view.Q8KvAboveTokens : 16_384;
+        var q8 = perSlotCtx > q8Threshold;
+        var kvBytes = (long)(view.EstimatedKvBytesPer1kCtx * (totalTokens / 1024.0) * (q8 ? 8.5 / 16 : 1));
+        return view.EstimatedWeightsAndOverheadBytes + kvBytes;
+    }
+
     private void RefreshContextCostLabel(PerformanceView? view)
     {
         var ctx = ContextOverrideValues[Math.Clamp(ContextChoiceIndex, 0, ContextOverrideValues.Length - 1)];
@@ -208,19 +228,36 @@ public sealed partial class SettingsViewModel
         }
 
         var reserveText = view.DesktopReserveBytes > 0 ? Fmt.Bytes(view.DesktopReserveBytes) : Fmt.Bytes(0);
+        var estimatedGpu = EstimateGpuBytesFor(view, ctx, slots);
+        var serverMatchesCurrent = ctx == view.Info.ContextTokensOverride && slots == view.Info.ParallelSlotsOverride;
+        if (serverMatchesCurrent && view.EstimatedPlanGpuBytes > 0)
+        {
+            estimatedGpu = view.EstimatedPlanGpuBytes;
+        }
+
+        if (!serverMatchesCurrent && view.DedicatedVramBytes > 0 && view.DesktopReserveBytes > 0)
+        {
+            var safeLimit = Math.Max(0, view.DedicatedVramBytes - view.DesktopReserveBytes);
+            var wouldExceed = estimatedGpu > safeLimit;
+            HasDesktopReserveWarning = wouldExceed;
+            DesktopReserveWarningText = wouldExceed
+                ? _s.Format("Vm_DesktopReserveWarning", reserveText)
+                : "";
+        }
+
         if (ctx is null && slots is null)
         {
-            ContextMemoryCostText = view.EstimatedPlanGpuBytes > 0
-                ? _s.Format("Vm_Perf_CtxCostEstimate", Fmt.Bytes(view.EstimatedPlanGpuBytes), reserveText)
+            ContextMemoryCostText = estimatedGpu > 0
+                ? _s.Format("Vm_Perf_CtxCostEstimate", Fmt.Bytes(estimatedGpu), reserveText)
                 : _s.Format("Vm_Perf_CtxCostReserveOnly", reserveText);
         }
         else
         {
-            var effectiveCtx = ctx ?? 32768;
+            var effectiveCtx = ctx ?? 32_768;
             var effectiveSlots = slots ?? 1;
             var totalTokens = effectiveCtx * effectiveSlots;
-            ContextMemoryCostText = view.EstimatedPlanGpuBytes > 0
-                ? _s.Format("Vm_Perf_CtxCostExplicit", totalTokens.ToString("N0"), Fmt.Bytes(view.EstimatedPlanGpuBytes), reserveText)
+            ContextMemoryCostText = estimatedGpu > 0
+                ? _s.Format("Vm_Perf_CtxCostExplicit", totalTokens.ToString("N0"), Fmt.Bytes(estimatedGpu), reserveText)
                 : _s.Format("Vm_Perf_CtxCostExplicitNoEst", totalTokens.ToString("N0"), reserveText);
         }
     }

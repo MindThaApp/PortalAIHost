@@ -52,8 +52,7 @@ internal sealed partial class ModelCenter
             }
         }
 
-        Add(_store?.Location.Path);
-        Add(effective?.ExcludeStoreRoot);
+        // Prefer user-watched folders first, then our own models folder, then other known locations.
         foreach (var w in _settings().WatchedModelFolders ?? [])
         {
             Add(w);
@@ -65,17 +64,19 @@ internal sealed partial class ModelCenter
             {
                 Add(w);
             }
-
-            if (effective.KnownLocationsOverride is { } overrides)
-            {
-                foreach (var loc in overrides)
-                {
-                    Add(loc.Path);
-                }
-            }
         }
 
-        if (effective?.KnownLocationsOverride is null)
+        Add(_store?.Location.Path);
+        Add(effective?.ExcludeStoreRoot);
+
+        if (effective?.KnownLocationsOverride is { } overrides)
+        {
+            foreach (var loc in overrides)
+            {
+                Add(loc.Path);
+            }
+        }
+        else
         {
             foreach (var loc in ModelDiscoveryScanner.DefaultKnownLocations())
             {
@@ -245,13 +246,22 @@ internal sealed partial class ModelCenter
         try
         {
             var searchRoots = SearchRootsForSplitDiscovery(options);
+            var watchedFolders = (_settings().WatchedModelFolders ?? [])
+                .Concat(options.WatchedFolders)
+                .Where(w => !string.IsNullOrWhiteSpace(w))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
             if (_store is IModelStoreDiscovery reconcile)
             {
-                var reconciled = await reconcile.ReconcileAndMigrateOnStartupAsync(searchRoots, ct).ConfigureAwait(false);
-                if (reconciled.Count > 0)
+                var reconciled = await reconcile.ReconcileStartupAsync(searchRoots, watchedFolders, ct).ConfigureAwait(false);
+                if (reconciled.ChangedModels.Count > 0 || reconciled.IdRedirects.Count > 0)
                 {
                     _lastStored = null;
-                    if (Hooks?.RefreshActive is { } refreshActive)
+                    if (Hooks?.ReconcileActive is { } reconcileActive)
+                    {
+                        await reconcileActive(reconciled.IdRedirects, ct).ConfigureAwait(false);
+                    }
+                    else if (Hooks?.RefreshActive is { } refreshActive)
                     {
                         await refreshActive(ct).ConfigureAwait(false);
                     }
@@ -260,7 +270,7 @@ internal sealed partial class ModelCenter
                     {
                         State = StoreStates.Done,
                         Fraction = 1,
-                        FoundCount = reconciled.Count,
+                        FoundCount = reconciled.ChangedModels.Count,
                     }).ConfigureAwait(false);
                 }
             }
@@ -294,7 +304,19 @@ internal sealed partial class ModelCenter
                 if (registered.Count > 0)
                 {
                     // Run reconciliation once more in case a freshly discovered entry can complete/merge an existing set.
-                    _ = await discovery.ReconcileAndMigrateOnStartupAsync(searchRoots, ct).ConfigureAwait(false);
+                    var postReconcile = await discovery.ReconcileStartupAsync(searchRoots, watchedFolders, ct).ConfigureAwait(false);
+                    if (postReconcile.IdRedirects.Count > 0 || postReconcile.ChangedModels.Count > 0)
+                    {
+                        if (Hooks?.ReconcileActive is { } reconcileActive)
+                        {
+                            await reconcileActive(postReconcile.IdRedirects, ct).ConfigureAwait(false);
+                        }
+                        else if (Hooks?.RefreshActive is { } refreshActive)
+                        {
+                            await refreshActive(ct).ConfigureAwait(false);
+                        }
+                    }
+
                     _lastStored = null;
                     await PushDiscoveryAsync(new DiscoveryProgressEvent
                     {

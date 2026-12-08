@@ -553,6 +553,21 @@ internal sealed class ControlHandler(HostShell shell)
                 return ControlPipe.Ok(id);
             }
 
+            case ControlTypes.CancelLoadEngine:
+            {
+                var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
+                try
+                {
+                    await runtime.CancelLoadAsync(kind, ct).ConfigureAwait(false);
+                }
+                finally
+                {
+                    await shell.PushStatusAsync().ConfigureAwait(false);
+                }
+
+                return ControlPipe.Ok(id);
+            }
+
             case ControlTypes.UnloadEngine:
             {
                 // Stops the engine process only. Model files are never touched.

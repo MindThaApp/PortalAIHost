@@ -1977,8 +1977,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} 사용 가능) + 공유 {2} (느림)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} 사용 가능)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>네트워크 설정 열기</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>컨텍스트 크기</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>병렬 요청</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>컨텍스트 길이</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>병렬 채팅</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>데스크톱 메모리 예약</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>안전한 설정 사용</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>그래도 불러오기</value></data>
@@ -2002,9 +2002,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>이 모델은 GPU 메모리에 들어가지 않습니다</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>약 {0} GB가 공유 메모리에서 실행되므로 응답이 {1}. 빠른 속도를 유지하려면 더 작은 모델이나 더 짧은 컨텍스트를 선택하세요.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>네트워크 설정 열기</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>컨텍스트 크기</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>병렬 요청</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>컨텍스트 길이</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>병렬 채팅</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>안전한 설정 사용</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>그래도 불러오기</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>더 작은 옵션 선택</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모델 로드 취소</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 모델 로드 중지</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>취소</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>채팅 슬롯당 메모리에 유지되는 최대 대화 토큰 수입니다. 값이 클수록 그래픽 메모리를 더 많이 사용합니다.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>동시에 실행할 수 있는 채팅 수입니다. 슬롯이 늘어나면 필요한 컨텍스트 메모리가 배로 증가합니다.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>그래픽 드라이버가 메모리를 해제하는 중</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>엔진이 준비되기 전에 모델 로드가 {0}초 후 시간 초과되었습니다.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>엔진이 준비되기 전에 모델 로드가 시간 초과되었습니다.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>모델 로드 중... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>모델 로드 중... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>모델은 연결된 {2}을(를) 사용해요({0}). 해당 드라이브의 여유 공간은 {1}이에요.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>모델은 {0}에서 {2}을(를) 사용해요(연결됨 {3}). 해당 드라이브의 여유 공간은 {1}이에요.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>그래픽 드라이버가 아직 메모리를 해제하고 있어요. 해결되지 않으면 Windows를 다시 시작하세요</value></data>
 </root>

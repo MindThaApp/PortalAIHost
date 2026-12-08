@@ -38,8 +38,14 @@ public sealed record Placement
     /// <summary>KV cache type, for example f16 or q8_0.</summary>
     public string KvType { get; init; } = "f16";
 
-    /// <summary>True when llama-server should disable mmap (emit <c>--load-mode none</c> or legacy <c>--no-mmap</c>, for example UMA GPU placement where weights fit in dedicated VRAM).</summary>
+    /// <summary>True when llama-server should disable mmap (emit <c>--load-mode none</c> or legacy <c>--no-mmap</c>).</summary>
     public bool NoMmap { get; init; }
+
+    /// <summary>
+    /// Explicit <c>llama-server --load-mode</c> selection (for example <c>"mmap"</c>, <c>"auto"</c>, <c>"dio"</c>, or <c>"none"</c>).
+    /// When null and <see cref="NoMmap"/> is false, the engine adapter picks <c>mmap</c>/<c>auto</c> when supported.
+    /// </summary>
+    public string? LoadMode { get; init; }
 }
 
 public sealed record PlacementDevice(string Name, string Vendor, int Layers);
@@ -83,7 +89,13 @@ public sealed record EngineLaunchSpec
 }
 
 public sealed record EngineStateChange(
-    string Kind, EngineState State, double Progress = 0, string? Message = null);
+    string Kind,
+    EngineState State,
+    double Progress = 0,
+    string? Message = null,
+    long BytesRead = 0,
+    long BytesTotal = 0,
+    bool TeardownStalled = false);
 
 /// <summary>Raised when the engine dies while serving. In-flight requests see engine_restarting.</summary>
 public sealed class EngineCrashedException : Exception
@@ -165,10 +177,23 @@ public interface IEngineSupervisor : IAsyncDisposable
 
     /// <summary>Sanitized multi-line diagnostic details for the last engine failure, if any.</summary>
     string? LastErrorDetails => null;
+
+    /// <summary>True when a terminated engine process stalled in driver teardown (e.g. Threads.Count &lt;= 1 or exceeded 30s).</summary>
+    bool TeardownStalled => false;
+
+    /// <summary>PID of the engine process still stuck in kernel/driver teardown, if any.</summary>
+    int? StalledTeardownPid => null;
 }
 
 /// <summary>An engine supervisor that can say which process it runs.</summary>
 public interface IEngineProcess
 {
     int? ProcessId { get; }
+}
+
+/// <summary>Shared user-visible messages surfaced across supervisor, core runtime, and error localization.</summary>
+public static class EngineMessages
+{
+    public const string StalledTeardown =
+        "The graphics driver is still freeing memory; restart Windows if it doesn't clear";
 }

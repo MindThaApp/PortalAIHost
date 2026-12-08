@@ -37,6 +37,9 @@ public sealed record ModelCatalogView(
     /// <summary>Disk space the models in the current folder use.</summary>
     public long ModelsBytes { get; init; }
 
+    /// <summary>Disk space used by linked (external/in-place) models outside the host's downloaded store.</summary>
+    public long LinkedModelsBytes { get; init; }
+
     /// <summary>False when the host has no trusted model list: only installed models are shown.</summary>
     public bool CatalogueAvailable { get; init; } = true;
 
@@ -104,6 +107,9 @@ public interface IHostControl
 
     /// <summary>Loads the active chat model now.</summary>
     Task LoadEngineAsync(CancellationToken ct = default);
+
+    /// <summary>Cancels an in-progress chat model load and terminates the loading engine process cleanly.</summary>
+    Task CancelLoadEngineAsync(CancellationToken ct = default) => UnloadEngineAsync(ct);
 
     /// <summary>Unloads the chat model now (stops the engine; model files are never touched).</summary>
     Task UnloadEngineAsync(CancellationToken ct = default);

@@ -1974,8 +1974,8 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} ledigt) + delat {2} (långsammare)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} ledigt)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kontextstorlek</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallella förfrågningar</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kontextlängd</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallella chattar</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Minnesreserv för skrivbordet</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Använd säkra inställningar</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Läs in ändå</value></data>
@@ -1999,9 +1999,22 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Modellen får inte plats i GPU-minnet</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ungefär {0} GB körs från delat minne, så svar {1}. Välj en mindre modell eller kortare kontext för att hålla den snabb.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kontextstorlek</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallella förfrågningar</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kontextlängd</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallella chattar</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Använd säkra inställningar</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Läs in ändå</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Välj ett mindre alternativ</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Avbryt modellinläsning</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sluta läsa in den här modellen</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximalt antal konversationstoken i minnet per chattslot. Större värden kräver mer grafikminne.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Hur många chattar som kan köras samtidigt. Varje extra slot multiplicerar det kontextminne som behövs.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafikdrivrutinen frigör minne</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Modellinläsningen överskred tidsgränsen efter {0} s innan motorn blev redo.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Modellinläsningen överskred tidsgränsen innan motorn blev redo.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Läser in modell... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Läser in modell... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller använder {2} länkat ({0}). {1} är ledigt på den enheten.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller använder {2} i {0} ({3} länkade). {1} är ledigt på den enheten.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafikdrivrutinen frigör fortfarande minne; starta om Windows om det inte släpper</value></data>
 </root>

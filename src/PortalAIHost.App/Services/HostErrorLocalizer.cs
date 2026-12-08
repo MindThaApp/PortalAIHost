@@ -14,9 +14,28 @@ public static partial class HostErrorLocalizer
     [GeneratedRegex(@"^Engine exited during load \(code (?<code>-?\d+)\)\.?$", RegexOptions.CultureInvariant)]
     private static partial Regex ExitedDuringLoadRegex();
 
+    [GeneratedRegex(@"^Model load timed out after (?<secs>\d+)s before the engine became ready\.?$", RegexOptions.CultureInvariant)]
+    private static partial Regex LoadTimedOutRegex();
+
     public static string FormatEngineReason(IStrings s, string rawError)
     {
         var trimmed = rawError.Trim();
+        if (trimmed.Contains("graphics driver is still freeing memory", StringComparison.OrdinalIgnoreCase))
+        {
+            return s.Get("Vm_TeardownStalled");
+        }
+
+        var timeoutMatch = LoadTimedOutRegex().Match(trimmed);
+        if (timeoutMatch.Success)
+        {
+            return s.Format("Vm_EngineLoadTimedOut", timeoutMatch.Groups["secs"].Value);
+        }
+
+        if (string.Equals(trimmed, "Engine did not become ready in time.", StringComparison.OrdinalIgnoreCase))
+        {
+            return s.Get("Vm_EngineLoadTimedOutGeneric");
+        }
+
         if (trimmed.StartsWith(InvalidArgPrefix, StringComparison.OrdinalIgnoreCase))
         {
             var arg = trimmed[InvalidArgPrefix.Length..].Trim();

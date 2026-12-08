@@ -1974,8 +1974,8 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} trống) + chia sẻ {2} (chậm hơn)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} trống)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Mở cài đặt mạng</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kích thước ngữ cảnh</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Yêu cầu song song</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Độ dài ngữ cảnh</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Trò chuyện song song</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Bộ nhớ dự phòng màn hình</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Dùng cài đặt an toàn</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Vẫn tải</value></data>
@@ -1999,9 +1999,22 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Mô hình này không vừa trong bộ nhớ GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Khoảng {0} GB sẽ chạy từ bộ nhớ dùng chung, nên phản hồi {1}. Hãy chọn mô hình nhỏ hơn hoặc ngữ cảnh ngắn hơn để giữ tốc độ.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mở cài đặt mạng</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kích thước ngữ cảnh</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yêu cầu song song</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Độ dài ngữ cảnh</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Trò chuyện song song</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dùng cài đặt an toàn</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vẫn tải</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chọn tùy chọn nhỏ hơn</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hủy tải mô hình</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dừng tải mô hình này</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Hủy</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Số token hội thoại tối đa giữ trong bộ nhớ cho mỗi khe trò chuyện. Giá trị lớn hơn dùng nhiều bộ nhớ đồ họa hơn.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Số cuộc trò chuyện có thể chạy cùng lúc. Mỗi khe thêm sẽ nhân đôi lượng bộ nhớ ngữ cảnh cần thiết.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Trình điều khiển đồ họa đang giải phóng bộ nhớ</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Hết thời gian chờ tải mô hình sau {0} giây trước khi công cụ sẵn sàng.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Hết thời gian chờ tải mô hình trước khi công cụ sẵn sàng.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Đang tải mô hình... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Đang tải mô hình... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Mô hình dùng {2} đã liên kết ({0}). Còn trống {1} trên ổ đĩa đó.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Mô hình dùng {2} trong {0} ({3} đã liên kết). Còn trống {1} trên ổ đĩa đó.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Trình điều khiển đồ họa vẫn đang giải phóng bộ nhớ; hãy khởi động lại Windows nếu không hết</value></data>
 </root>

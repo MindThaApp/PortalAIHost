@@ -430,6 +430,7 @@ public sealed class HostShell : IAsyncDisposable
                 Activate = ActivateAsync,
                 StopEngines = StopEnginesAsync,
                 RefreshActive = RefreshActiveAsync,
+                ReconcileActive = ReconcileActiveModelsAsync,
                 ApplyMovedFolder = ApplyMovedFolder,
                 PushStore = PushStoreAsync,
                 SetMaintenance = msg => { if (Runtime is { } r) r.MaintenanceMessage = msg; },
@@ -1270,24 +1271,83 @@ public sealed class HostShell : IAsyncDisposable
     }
 
     /// <summary>After a move the active models live in the new store: point them there (engines are stopped).</summary>
-    private async Task RefreshActiveAsync(CancellationToken ct)
+    private Task RefreshActiveAsync(CancellationToken ct) =>
+        ReconcileActiveModelsAsync(new Dictionary<string, string>(StringComparer.Ordinal), ct);
+
+    /// <summary>
+    /// Re-points active models in memory and in <c>active-models.json</c> after startup reconciliation or split
+    /// grouping merges or renames entry IDs (chat, embedding, etc.).
+    /// </summary>
+    internal async Task ReconcileActiveModelsAsync(IReadOnlyDictionary<string, string> idRedirects, CancellationToken ct)
     {
         if (_store is null)
         {
             return;
         }
 
-        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding })
+        // 1. Re-point persisted active-models.json atomically when any role points at a merged/renamed ID.
+        if (idRedirects.Count > 0)
         {
-            if (Remote is { } remote)
+            Dictionary<string, string>? updatedMap = null;
+            lock (_activeWriteLock)
             {
-                await remote.ModelControl.OwnerChangedAsync(kind, ct).ConfigureAwait(false); // the owner's action wins
+                if (ActiveModelsReconciler.TryReconcileFile(ActiveModelsPath, idRedirects, out var map))
+                {
+                    updatedMap = map;
+                }
             }
 
-            if (Runtime.GetActive(kind) is { } m && await _store.GetAsync(m.ModelId, ct).ConfigureAwait(false) is { IsComplete: true } stored)
+            if (updatedMap is not null)
+            {
+                foreach (var (kind, targetId) in updatedMap)
+                {
+                    if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                        && stored.Kind == kind
+                        && stored.UnsupportedReason is null
+                        && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path))))
+                    {
+                        if (Remote is { } remote)
+                        {
+                            await remote.ModelControl.OwnerChangedAsync(kind, ct, stored.Id).ConfigureAwait(false);
+                        }
+
+                        await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
+                    }
+                }
+            }
+        }
+
+        // 2. Also refresh any currently active runtime model against the store (redirecting if needed).
+        var runtimeChanged = false;
+        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding })
+        {
+            if (Runtime.GetActive(kind) is not { } m)
+            {
+                continue;
+            }
+
+            var targetId = ActiveModelsReconciler.ResolveRedirect(m.ModelId, idRedirects);
+            if (!string.Equals(targetId, m.ModelId, StringComparison.Ordinal))
+            {
+                runtimeChanged = true;
+            }
+
+            if (Remote is { } remote)
+            {
+                await remote.ModelControl.OwnerChangedAsync(kind, ct, targetId).ConfigureAwait(false); // the owner's action wins
+            }
+
+            if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                && stored.Kind == kind
+                && stored.UnsupportedReason is null)
             {
                 await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
             }
+        }
+
+        if (runtimeChanged)
+        {
+            WriteActiveModels();
         }
 
         await PushStatusAsync().ConfigureAwait(false);
@@ -1622,6 +1682,10 @@ public sealed class HostShell : IAsyncDisposable
                 Kind = change.Kind,
                 State = change.State.ToString().ToLowerInvariant(),
                 Progress = change.Progress,
+                Message = change.Message,
+                BytesRead = change.BytesTotal > 0 ? change.BytesRead : null,
+                BytesTotal = change.BytesTotal > 0 ? change.BytesTotal : null,
+                TeardownStalled = change.TeardownStalled,
             }, AiHostJsonContext.Default.EngineStateEvent)).ConfigureAwait(false);
             await PushStatusAsync().ConfigureAwait(false);
         }

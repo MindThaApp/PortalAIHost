@@ -292,16 +292,20 @@
                     <Border Style="{StaticResource SettingsDivider}" />
 
                     <StackPanel Spacing="8">
-                        <ComboBox
-                            x:Name="Anchor_context" x:Uid="SettingsContextLength"
-                            ItemsSource="{x:Bind ViewModel.ContextChoices}"
-                            SelectedIndex="{x:Bind ViewModel.ContextChoiceIndex, Mode=TwoWay}"
-                            MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
-                        <ComboBox
-                            x:Name="Anchor_parallel" x:Uid="SettingsParallelRequests"
-                            ItemsSource="{x:Bind ViewModel.ParallelChoices}"
-                            SelectedIndex="{x:Bind ViewModel.ParallelChoiceIndex, Mode=TwoWay}"
-                            MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                        <ctl:TipRow HelpKey="SettingsContextLengthHelp" SubjectKey="SettingsContextLength">
+                            <ComboBox
+                                x:Name="Anchor_context" x:Uid="SettingsContextLength"
+                                ItemsSource="{x:Bind ViewModel.ContextChoices}"
+                                SelectedIndex="{x:Bind ViewModel.ContextChoiceIndex, Mode=TwoWay}"
+                                MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                        </ctl:TipRow>
+                        <ctl:TipRow HelpKey="SettingsParallelRequestsHelp" SubjectKey="SettingsParallelRequests">
+                            <ComboBox
+                                x:Name="Anchor_parallel" x:Uid="SettingsParallelRequests"
+                                ItemsSource="{x:Bind ViewModel.ParallelChoices}"
+                                SelectedIndex="{x:Bind ViewModel.ParallelChoiceIndex, Mode=TwoWay}"
+                                MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                        </ctl:TipRow>
                         <TextBlock Text="{x:Bind ViewModel.ContextMemoryCostText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
                         <InfoBar x:Name="SpeedDesktopReserveBar"
                                  x:Uid="DesktopReserveBar"

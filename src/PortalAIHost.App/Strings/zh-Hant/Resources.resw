@@ -1974,8 +1974,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>開啟網路設定</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文大小</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>平行請求數</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文長度</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>平行對話</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>桌面記憶體保留</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>使用安全設定</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>仍然載入</value></data>
@@ -1999,9 +1999,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>此模型無法放入 GPU 記憶體</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB 將從共用記憶體執行，因此回覆{1}。請選擇較小的模型或較短的上下文以維持速度。</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>開啟網路設定</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文大小</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>平行請求數</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文長度</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>平行對話</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用安全設定</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>仍然載入</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>選擇較小選項</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消載入模型</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止載入此模型</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>每個對話槽位在記憶體中保留的最大對話權杖數。數值越大，使用的圖形記憶體越多。</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>可同時執行的對話數量。每增加一個槽位都會倍增所需的上下文記憶體。</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>圖形驅動程式正在釋放記憶體</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>模型載入在 {0} 秒後逾時，引擎尚未就緒。</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>模型載入逾時，引擎尚未就緒。</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>正在載入模型... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>正在載入模型... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>模型已連結使用 {2}（{0}）。該磁碟機尚有 {1} 可用。</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>模型在 {0} 中使用 {2}（已連結 {3}）。該磁碟機尚有 {1} 可用。</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>圖形驅動程式仍在釋放記憶體；若未清除，請重新啟動 Windows</value></data>
 </root>

@@ -1974,8 +1974,8 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} boş)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Bağlam boyutu</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Paralel istekler</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Bağlam uzunluğu</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Paralel sohbetler</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Masaüstü bellek rezervi</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Yine de yükle</value></data>
@@ -1999,9 +1999,22 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Bu model GPU belleğine sığmıyor</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Yaklaşık {0} GB paylaşımlı bellekten çalışacaktır, bu yüzden yanıtlar {1}. Hızlı kalması için daha küçük bir model veya daha kısa bir bağlam seçin.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bağlam boyutu</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paralel istekler</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bağlam uzunluğu</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paralel sohbetler</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yine de yükle</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Daha küçük bir seçenek seç</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model yüklemeyi iptal et</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin yüklenmesini durdur</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>İptal</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Sohbet yuvası başına bellekte tutulan en fazla konuşma belirteci. Daha büyük değerler daha fazla grafik belleği kullanır.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Aynı anda kaç sohbetin çalışabileceği. Her ek yuva gereken bağlam belleğini katlar.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafik sürücüsü belleği boşaltıyor</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Motor hazır olmadan önce model yükleme {0} sn sonra zaman aşımına uğradı.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Motor hazır olmadan önce model yükleme zaman aşımına uğradı.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Model yükleniyor... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Model yükleniyor... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller {2} bağlantılı kullanır ({0}). Bu sürücüde {1} boş alan var.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller {0} sürücüsünde {2} yer kaplar ({3} bağlantılı). Bu sürücüde {1} boş alan var.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafik sürücüsü hâlâ belleği boşaltıyor; düzelmezse Windows'u yeniden başlatın</value></data>
 </root>

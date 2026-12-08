@@ -53,6 +53,11 @@ public sealed partial class ModelStore
             {
                 throw new StoreSafetyException("Links cannot be added. Pick the model file itself.");
             }
+
+            if (ModelDiscoveryScanner.IsCrossPackagePrivatePath(p, _folder.Root))
+            {
+                throw new StoreSafetyException("Files inside another app's private package folder cannot be linked.");
+            }
         }
 
         var first = clean[0];
@@ -86,7 +91,8 @@ public sealed partial class ModelStore
         {
             foreach (var kv in shardSet.ShardsByIndex)
             {
-                if (!await IsCatalogueManagedAsync(kv.Value, ct).ConfigureAwait(false))
+                if (!await IsCatalogueManagedAsync(kv.Value, ct).ConfigureAwait(false)
+                    && !ModelDiscoveryScanner.IsCrossPackagePrivatePath(kv.Value, _folder.Root))
                 {
                     shardsByIndex[kv.Key] = kv.Value;
                 }
@@ -101,7 +107,8 @@ public sealed partial class ModelStore
             {
                 if (SplitGguf.TryParse(f.Path, out var fp)
                     && string.Equals(fp.SequenceKey, anchorPart.SequenceKey, StringComparison.OrdinalIgnoreCase)
-                    && File.Exists(f.Path))
+                    && File.Exists(f.Path)
+                    && !ModelDiscoveryScanner.IsCrossPackagePrivatePath(f.Path, _folder.Root))
                 {
                     shardsByIndex.TryAdd(fp.PartIndex, Path.GetFullPath(f.Path));
                 }
@@ -242,15 +249,55 @@ public sealed partial class ModelStore
         }).ConfigureAwait(false);
     }
 
+    private static int GetPathPriority(string path, IReadOnlyList<string> watchedRoots, string ownStoreRoot)
+    {
+        if (ModelDiscoveryScanner.IsCrossPackagePrivatePath(path, ownStoreRoot))
+        {
+            return 999;
+        }
+
+        var norm = OwnedFolder.Normalize(Path.GetFullPath(path));
+        foreach (var w in watchedRoots)
+        {
+            if (string.Equals(norm, w, PathComparison)
+                || norm.StartsWith(w + Path.DirectorySeparatorChar, PathComparison))
+            {
+                return 0;
+            }
+        }
+
+        if (string.Equals(norm, ownStoreRoot, PathComparison)
+            || norm.StartsWith(ownStoreRoot + Path.DirectorySeparatorChar, PathComparison))
+        {
+            return 1;
+        }
+
+        return 2;
+    }
+
     public async Task<IReadOnlyList<StoredModel>> ReconcileAndMigrateOnStartupAsync(
         IReadOnlyList<string> searchRoots,
+        CancellationToken ct) =>
+        (await ReconcileStartupAsync(searchRoots, watchedFolders: null, ct).ConfigureAwait(false)).ChangedModels;
+
+    public async Task<ReconcileResult> ReconcileStartupAsync(
+        IReadOnlyList<string> searchRoots,
+        IReadOnlyList<string>? watchedFolders,
         CancellationToken ct)
     {
+        var normalizedWatched = (watchedFolders ?? [])
+            .Where(w => !string.IsNullOrWhiteSpace(w))
+            .Select(w => OwnedFolder.Normalize(Path.GetFullPath(w)))
+            .Where(w => !ModelDiscoveryScanner.IsCrossPackagePrivatePath(w, _folder.Root))
+            .Distinct(StringComparer.FromComparison(PathComparison))
+            .ToList();
+
         // Phase 1: Snapshot manifest state under gate so disk I/O & hashing never block the store gate.
         var snapshot = await Locked(ct, () =>
         {
             var catDirs = new HashSet<string>(StringComparer.FromComparison(PathComparison));
             var missing = new List<MissingFileQuery>();
+            var crossPackage = new List<MissingFileQuery>();
             foreach (var m in _manifest.Models)
             {
                 if (m.Origin == ModelOrigin.Catalogue && !string.IsNullOrWhiteSpace(m.Folder))
@@ -274,27 +321,36 @@ public sealed partial class ModelStore
                     {
                         missing.Add(new MissingFileQuery(m.Id, m.Origin, m.Folder, i, f.Name, resolved, f.Size, f.Sha256, f.FileId));
                     }
+                    else if (m.Origin == ModelOrigin.External && ModelDiscoveryScanner.IsCrossPackagePrivatePath(resolved, _folder.Root))
+                    {
+                        crossPackage.Add(new MissingFileQuery(m.Id, m.Origin, m.Folder, i, f.Name, resolved, f.Size, f.Sha256, f.FileId));
+                    }
                 }
             }
 
-            return (CatalogueDirs: catDirs, Missing: missing);
+            return (CatalogueDirs: catDirs, Missing: missing, CrossPackage: crossPackage);
         }).ConfigureAwait(false);
 
-        // Scan searchRoots (watched folders, known/Store-layout locations) + loose folders inside own models\.
-        var externalRoots = searchRoots
-            .Where(r => !string.IsNullOrWhiteSpace(r))
-            .Select(Path.GetFullPath)
+        // Scan watched folders first, then other searchRoots (excluding cross-package private paths), plus loose folders inside own models\.
+        var externalRoots = normalizedWatched
+            .Concat(searchRoots
+                .Where(r => !string.IsNullOrWhiteSpace(r))
+                .Select(Path.GetFullPath))
+            .Where(r => !ModelDiscoveryScanner.IsCrossPackagePrivatePath(r, _folder.Root))
             .Where(r => !string.Equals(OwnedFolder.Normalize(r), _folder.Root, PathComparison)
                         && !OwnedFolder.Normalize(r).StartsWith(_folder.Root + Path.DirectorySeparatorChar, PathComparison))
             .Distinct(StringComparer.FromComparison(PathComparison))
             .ToList();
 
-        var externalCandidates = CollectCandidateFiles(externalRoots, maxDepth: 5, excludeCatalogueDirs: null, ct);
-        var looseStoreCandidates = CollectCandidateFiles([_folder.Root], maxDepth: 5, excludeCatalogueDirs: snapshot.CatalogueDirs, ct);
+        var externalCandidates = CollectCandidateFiles(externalRoots, maxDepth: 5, excludeCatalogueDirs: null, ownAllowedRoot: _folder.Root, ct);
+        var looseStoreCandidates = CollectCandidateFiles([_folder.Root], maxDepth: 5, excludeCatalogueDirs: snapshot.CatalogueDirs, ownAllowedRoot: _folder.Root, ct);
 
         var allCandidates = new List<DiskCandidate>(externalCandidates.Count + looseStoreCandidates.Count);
         var seenCandidatePaths = new HashSet<string>(StringComparer.FromComparison(PathComparison));
-        foreach (var c in looseStoreCandidates.Concat(externalCandidates))
+        foreach (var c in externalCandidates
+            .Concat(looseStoreCandidates)
+            .Where(c => !ModelDiscoveryScanner.IsCrossPackagePrivatePath(c.FullPath, _folder.Root))
+            .OrderBy(c => GetPathPriority(c.FullPath, normalizedWatched, _folder.Root)))
         {
             if (seenCandidatePaths.Add(OwnedFolder.Normalize(c.FullPath)))
             {
@@ -302,9 +358,9 @@ public sealed partial class ModelStore
             }
         }
 
-        // Resolve moved-file matches outside the gate (SHA-256 verification when needed).
+        // Resolve moved-file matches and cross-package replacements outside the gate (SHA-256 verification when needed).
         var healedMatches = new Dictionary<(string ModelId, int FileIndex), DiskCandidate>();
-        foreach (var query in snapshot.Missing)
+        foreach (var query in snapshot.Missing.Concat(snapshot.CrossPackage))
         {
             ct.ThrowIfCancellationRequested();
             var match = await FindBestCandidateMatchAsync(
@@ -321,9 +377,11 @@ public sealed partial class ModelStore
         return await Locked(ct, () =>
         {
             var changedModels = new HashSet<ManifestModel>();
+            var idRedirects = new Dictionary<string, string>(StringComparer.Ordinal);
+            var healedFromCrossPackage = new HashSet<string>(StringComparer.Ordinal);
             var dirty = false;
 
-            // 2a. Heal moved files in store.json.
+            // 2a. Heal moved files and replace cross-package private paths in store.json.
             foreach (var (key, match) in healedMatches)
             {
                 var model = Find(key.ModelId);
@@ -336,9 +394,16 @@ public sealed partial class ModelStore
                 var currentPath = model.Origin == ModelOrigin.External
                     ? f.Path
                     : Path.Combine(_folder.Root, f.State == StoredFileState.Partial && f.PartPath is not null ? f.PartPath : f.Path);
-                if (File.Exists(currentPath) || !File.Exists(match.FullPath))
+                var isCrossPackage = model.Origin == ModelOrigin.External
+                    && ModelDiscoveryScanner.IsCrossPackagePrivatePath(currentPath, _folder.Root);
+                if ((!isCrossPackage && File.Exists(currentPath)) || !File.Exists(match.FullPath))
                 {
                     continue;
+                }
+
+                if (isCrossPackage)
+                {
+                    healedFromCrossPackage.Add(model.Id);
                 }
 
                 if (model.Origin == ModelOrigin.Catalogue)
@@ -359,8 +424,46 @@ public sealed partial class ModelStore
                 f.Name = match.Name;
                 f.Size = match.Size;
                 f.FileId = match.FileId ?? TryExternalFileId(match.FullPath);
+                if (GetPathPriority(match.FullPath, normalizedWatched, _folder.Root) == 0)
+                {
+                    model.SourceApp = DiscoverySources.Watched;
+                }
+
                 dirty = true;
                 changedModels.Add(model);
+            }
+
+            // 2a-bis. Deduplicate external single-file entries that refer to the exact same model file (name + size),
+            // preferring user watched folders > own models folder > other valid locations (never cross-package private paths).
+            var singleFileGroups = _manifest.Models
+                .Where(m => m.Origin == ModelOrigin.External
+                    && m.Files.Count == 1
+                    && m.Files[0].State != StoredFileState.Partial
+                    && !SplitGguf.IsSplitPart(m.Files[0].Name))
+                .GroupBy(m => (Name: m.Files[0].Name.ToUpperInvariant(), m.Files[0].Size))
+                .Where(g => g.Count() > 1)
+                .ToList();
+            foreach (var dupGroup in singleFileGroups)
+            {
+                var ordered = dupGroup
+                    .OrderBy(m => GetPathPriority(m.Files[0].Path, normalizedWatched, _folder.Root))
+                    .ThenBy(m => healedFromCrossPackage.Contains(m.Id) ? 1 : 0)
+                    .ThenBy(m => m.Id, StringComparer.Ordinal)
+                    .ToList();
+                var survivor = ordered[0];
+                foreach (var orphan in ordered.Skip(1))
+                {
+                    if (orphan.UserAdded)
+                    {
+                        survivor.UserAdded = true;
+                    }
+
+                    // Metadata-only merge: NEVER touch or delete files on disk.
+                    _manifest.Models.Remove(orphan);
+                    idRedirects[orphan.Id] = survivor.Id;
+                    dirty = true;
+                    changedModels.Add(survivor);
+                }
             }
 
             // 2b. Self-arrange & migrate legacy per-part split entries across any valid folders (legacy layouts).
@@ -422,16 +525,42 @@ public sealed partial class ModelStore
             foreach (var (seqKey, group) in splitModelGroups)
             {
                 var totalParts = group[0].Anchor.TotalParts;
+                int ModelPriority(ManifestModel m) =>
+                    m.Files.Count == 0
+                        ? int.MaxValue
+                        : m.Files.Min(f =>
+                        {
+                            var full = m.Origin == ModelOrigin.External ? f.Path : Path.Combine(_folder.Root, f.Path);
+                            return GetPathPriority(full, normalizedWatched, _folder.Root);
+                        });
+
                 var orderedGroup = group
-                    .OrderBy(g => g.Model.Files.Min(f => SplitGguf.TryParse(f.Name, out var p) ? p.PartIndex : int.MaxValue))
+                    .OrderBy(g => ModelPriority(g.Model))
+                    .ThenBy(g => healedFromCrossPackage.Contains(g.Model.Id) ? 1 : 0)
+                    .ThenBy(g => g.Model.Files.Min(f => SplitGguf.TryParse(f.Name, out var p) ? p.PartIndex : int.MaxValue))
                     .ThenBy(g => g.Model.Id, StringComparer.Ordinal)
                     .ToList();
 
                 var survivor = orderedGroup[0].Model;
                 var orphans = orderedGroup.Skip(1).Select(g => g.Model).ToList();
 
-                // Gather all present shards by 1-based index from group models first, then from disk candidates.
-                var byIndex = new Dictionary<int, (string Path, string Name, long Size, string? Sha256, string? FileId)>();
+                // Gather all present shards by 1-based index, preferring user watched folders > own models folder > other valid paths,
+                // and NEVER preferring or keeping a cross-package private path when a valid copy exists.
+                var byIndex = new Dictionary<int, (string Path, string Name, long Size, string? Sha256, string? FileId, int Priority)>();
+                void ConsiderShard(int partIndex, string path, string name, long size, string? sha256, string? fileId, bool allowCrossPackageFallback)
+                {
+                    var prio = GetPathPriority(path, normalizedWatched, _folder.Root);
+                    if (!allowCrossPackageFallback && prio >= 999)
+                    {
+                        return;
+                    }
+
+                    if (!byIndex.TryGetValue(partIndex, out var existing) || prio < existing.Priority)
+                    {
+                        byIndex[partIndex] = (path, name, size, sha256 ?? existing.Sha256, fileId, prio);
+                    }
+                }
+
                 foreach (var g in orderedGroup)
                 {
                     foreach (var f in g.Model.Files)
@@ -439,7 +568,7 @@ public sealed partial class ModelStore
                         var full = g.Model.Origin == ModelOrigin.External ? f.Path : Path.Combine(_folder.Root, f.Path);
                         if (SplitGguf.TryParse(f.Name, out var p) && File.Exists(full))
                         {
-                            byIndex.TryAdd(p.PartIndex, (Path.GetFullPath(full), f.Name, new FileInfo(full).Length, f.Sha256, f.FileId ?? TryExternalFileId(full)));
+                            ConsiderShard(p.PartIndex, Path.GetFullPath(full), f.Name, new FileInfo(full).Length, f.Sha256, f.FileId ?? TryExternalFileId(full), allowCrossPackageFallback: true);
                         }
                     }
                 }
@@ -448,7 +577,7 @@ public sealed partial class ModelStore
                 {
                     foreach (var (part, cand) in diskMatches)
                     {
-                        byIndex.TryAdd(part.PartIndex, (cand.FullPath, cand.Name, cand.Size, null, cand.FileId));
+                        ConsiderShard(part.PartIndex, cand.FullPath, cand.Name, cand.Size, null, cand.FileId, allowCrossPackageFallback: false);
                     }
                 }
 
@@ -463,13 +592,20 @@ public sealed partial class ModelStore
                             var fi = new FileInfo(kv.Value);
                             if (fi.Exists && fi.LinkTarget is null)
                             {
-                                byIndex.TryAdd(kv.Key, (Path.GetFullPath(kv.Value), fi.Name, fi.Length, null, TryExternalFileId(kv.Value)));
+                                ConsiderShard(kv.Key, Path.GetFullPath(kv.Value), fi.Name, fi.Length, null, TryExternalFileId(kv.Value), allowCrossPackageFallback: false);
                             }
                         }
                     }
                 }
 
-                var needsMerge = orphans.Count > 0 || byIndex.Count > survivor.Files.Count;
+                var survivorCurrentPaths = survivor.Files
+                    .Select(f => OwnedFolder.Normalize(survivor.Origin == ModelOrigin.External ? f.Path : Path.Combine(_folder.Root, f.Path)))
+                    .ToList();
+                var targetPaths = byIndex.OrderBy(kv => kv.Key).Select(kv => kv.Value.Path).ToList();
+                var pathsChanged = targetPaths.Count > 0
+                    && !survivorCurrentPaths.SequenceEqual(targetPaths.Select(OwnedFolder.Normalize), StringComparer.FromComparison(PathComparison));
+
+                var needsMerge = orphans.Count > 0 || byIndex.Count > survivor.Files.Count || pathsChanged;
                 var isLegacyShardName = SplitGguf.TryParse(survivor.DisplayName + ".gguf", out _) || SplitGguf.TryParse(survivor.DisplayName, out _);
                 var hadMissing = byIndex.Count < totalParts;
 
@@ -479,7 +615,6 @@ public sealed partial class ModelStore
                 }
 
                 // Only convert Catalogue -> External if shards span multiple folders or outside survivor.Folder.
-                var targetPaths = byIndex.OrderBy(kv => kv.Key).Select(kv => kv.Value.Path).ToList();
                 var spansOutsideOwn = survivor.Origin == ModelOrigin.Catalogue && (
                     string.IsNullOrWhiteSpace(survivor.Folder)
                     || targetPaths.Any(p => !OwnedFolder.Normalize(p).StartsWith(OwnedFolder.Normalize(_folder.Resolve(survivor.Folder!)) + Path.DirectorySeparatorChar, PathComparison)));
@@ -509,6 +644,12 @@ public sealed partial class ModelStore
                             State = StoredFileState.Verified,
                         });
                     }
+
+                    if (survivor.Origin == ModelOrigin.External
+                        && byIndex.Values.Any(v => v.Priority == 0))
+                    {
+                        survivor.SourceApp = DiscoverySources.Watched;
+                    }
                 }
 
                 foreach (var orphan in orphans)
@@ -520,6 +661,7 @@ public sealed partial class ModelStore
 
                     // Metadata-only removal: NEVER touch or delete any files on disk.
                     _manifest.Models.Remove(orphan);
+                    idRedirects[orphan.Id] = survivor.Id;
                 }
 
                 if (isLegacyShardName)
@@ -562,14 +704,20 @@ public sealed partial class ModelStore
                 changedModels.Add(survivor);
             }
 
-            // 2c. Bug 5: Index loose complete split sets sitting inside Host's own models\ folder.
+            // 2c. Bug 5: Index loose complete split sets sitting inside Host's own models\ folder
+            // (skipping any split sequence already registered from a watched/external location).
             var registeredPaths = new HashSet<string>(StringComparer.FromComparison(PathComparison));
+            var registeredSplitSequences = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var m in _manifest.Models)
             {
                 foreach (var f in m.Files)
                 {
                     var resolved = m.Origin == ModelOrigin.External ? f.Path : Path.Combine(_folder.Root, f.Path);
                     registeredPaths.Add(OwnedFolder.Normalize(resolved));
+                    if (SplitGguf.TryParse(f.Name, out var regPart))
+                    {
+                        registeredSplitSequences.Add(regPart.SequenceKey);
+                    }
                 }
             }
 
@@ -577,6 +725,11 @@ public sealed partial class ModelStore
             foreach (var c in looseStoreCandidates)
             {
                 if (registeredPaths.Contains(OwnedFolder.Normalize(c.FullPath)) || !SplitGguf.TryParse(c.FullPath, out var part))
+                {
+                    continue;
+                }
+
+                if (registeredSplitSequences.Contains(part.SequenceKey))
                 {
                     continue;
                 }
@@ -655,7 +808,24 @@ public sealed partial class ModelStore
                 SaveManifest();
             }
 
-            return changedModels.Select(ToStored).ToList();
+            // Resolve transitive redirect chains cleanly.
+            var resolvedRedirects = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var (fromId, initialTarget) in idRedirects)
+            {
+                var target = initialTarget;
+                var seen = new HashSet<string>(StringComparer.Ordinal) { fromId };
+                while (idRedirects.TryGetValue(target, out var next) && seen.Add(next))
+                {
+                    target = next;
+                }
+
+                if (!string.Equals(fromId, target, StringComparison.Ordinal))
+                {
+                    resolvedRedirects[fromId] = target;
+                }
+            }
+
+            return new ReconcileResult(changedModels.Select(ToStored).ToList(), resolvedRedirects);
         }).ConfigureAwait(false);
     }
 
@@ -669,7 +839,7 @@ public sealed partial class ModelStore
         string? expectedFileId,
         CancellationToken ct)
     {
-        var candidates = CollectCandidateFiles([folder], maxDepth: 4, excludeCatalogueDirs: null, ct);
+        var candidates = CollectCandidateFiles([folder], maxDepth: 4, excludeCatalogueDirs: null, ownAllowedRoot: null, ct);
         var match = await FindBestCandidateMatchAsync(("", "", expectedSize, expectedSha256, expectedFileId), candidates, ct).ConfigureAwait(false);
         return match?.FullPath;
     }
@@ -748,6 +918,7 @@ public sealed partial class ModelStore
         IReadOnlyList<string> roots,
         int maxDepth,
         HashSet<string>? excludeCatalogueDirs,
+        string? ownAllowedRoot,
         CancellationToken ct)
     {
         var results = new List<DiskCandidate>();
@@ -760,6 +931,11 @@ public sealed partial class ModelStore
                 continue;
             }
 
+            if (ModelDiscoveryScanner.IsCrossPackagePrivatePath(root, ownAllowedRoot))
+            {
+                continue;
+            }
+
             var queue = new Queue<(string Dir, int Depth)>();
             queue.Enqueue((Path.GetFullPath(root), 0));
 
@@ -768,6 +944,11 @@ public sealed partial class ModelStore
                 var (dir, depth) = queue.Dequeue();
                 var normDir = OwnedFolder.Normalize(dir);
                 if (!seenDirs.Add(normDir))
+                {
+                    continue;
+                }
+
+                if (ModelDiscoveryScanner.IsCrossPackagePrivatePath(normDir, ownAllowedRoot))
                 {
                     continue;
                 }

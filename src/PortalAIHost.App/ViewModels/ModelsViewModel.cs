@@ -810,7 +810,11 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _ = RegroupAsync();
         CanOpenFolder = view.StorageFolder.Length > 0;
         Recommended = Models.FirstOrDefault(m => m.Recommended && !m.InOldFolder);
-        StorageLine = _s.Format("Vm_StorageLine", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes));
+        StorageLine = view.LinkedModelsBytes > 0
+            ? (view.ModelsBytes > 0
+                ? _s.Format("Vm_StorageLineWithLinked", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes), Fmt.Bytes(view.LinkedModelsBytes))
+                : _s.Format("Vm_StorageLineLinkedOnly", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.LinkedModelsBytes)))
+            : _s.Format("Vm_StorageLine", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes));
         var existing = Models.FirstOrDefault(m => m.ExistingCopy);
         ExistingCopyLine = existing is null ? "" : _s.Format("Vm_ExistingCopy", existing.Name);
         var upgrade = view.UpgradeModelId is null ? null : Models.FirstOrDefault(m => m.Id == view.UpgradeModelId);

@@ -112,6 +112,20 @@
                     </Border>
                 </Grid>
 
+                <InfoBar x:Name="TrayTeardownStalledBar" x:Uid="TeardownStalledBar" Severity="Warning" IsClosable="True"
+                         Message="{x:Bind ViewModel.Live.TeardownStalledMessage, Mode=OneWay}"
+                         IsOpen="{x:Bind ViewModel.Live.HasTeardownStalledWarning, Mode=TwoWay}" />
+                <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.Live.IsLoadingModel, Mode=OneWay}">
+                    <ProgressBar Value="{x:Bind ViewModel.Live.LoadProgressPercent, Mode=OneWay}"
+                                 IsIndeterminate="{x:Bind ViewModel.Live.IsLoadIndeterminate, Mode=OneWay}"
+                                 Maximum="100"
+                                 AutomationProperties.Name="{x:Bind ViewModel.Live.LoadProgressText, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.Live.LoadProgressText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
                 <InfoBar x:Uid="TrayActionErrorBar" Severity="Error" IsClosable="True" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
                          IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
                     <InfoBar.ActionButton>
@@ -144,11 +158,13 @@
                     <TextBlock x:Name="TrayLoadLabel" x:Uid="TrayLoadLabel" TextWrapping="Wrap" />
                 </StackPanel>
             </Button>
-            <ProgressRing IsActive="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" Width="18" Height="18"
-                          Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}"
+            <Button x:Name="TrayCancelLoadBtn" x:Uid="HomeCancelLoadButton" Command="{x:Bind ViewModel.Live.CancelLoadCommand}"
+                    Visibility="{x:Bind ViewModel.Live.CanCancelLoad, Mode=OneWay}" />
+            <ProgressRing IsActive="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}" Width="18" Height="18"
+                          Visibility="{x:Bind ViewModel.Live.ShowPendingRing, Mode=OneWay}"
                           AutomationProperties.AccessibilityView="Raw" />
             <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
-                       Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" />
+                       Visibility="{x:Bind ViewModel.Live.ShowPendingText, Mode=OneWay}" />
         </ctl:ChipWrap>
     </Grid>
 </flyouts:LightDismissWindow>

@@ -748,6 +748,11 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 throw new StoreSafetyException("Files inside the host's own store cannot be added as external models.");
             }
 
+            if (Discovery.ModelDiscoveryScanner.IsCrossPackagePrivatePath(full, _folder.Root))
+            {
+                throw new StoreSafetyException("Files inside another app's private package folder cannot be linked.");
+            }
+
             var resolvedPaths = new List<string>();
             var displayName = Path.GetFileNameWithoutExtension(full);
             if (SplitGguf.TryParse(full, out var splitPart))
@@ -758,7 +763,8 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 {
                     foreach (var p in shardSet.OrderedPresentPaths)
                     {
-                        if (!(_folder.IsStrictlyInside(p) || string.Equals(OwnedFolder.Normalize(p), _folder.Root, PathComparison)))
+                        if (!(_folder.IsStrictlyInside(p) || string.Equals(OwnedFolder.Normalize(p), _folder.Root, PathComparison))
+                            && !Discovery.ModelDiscoveryScanner.IsCrossPackagePrivatePath(p, _folder.Root))
                         {
                             resolvedPaths.Add(Path.GetFullPath(p));
                         }

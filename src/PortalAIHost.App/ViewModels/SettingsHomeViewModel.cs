@@ -189,7 +189,7 @@ public sealed partial class SettingsHomeViewModel : ObservableObject, IDisposabl
             read = read with
             {
                 ModelCount = models?.Models.Count(m => m.Installed),
-                ModelBytes = models?.ModelsBytes ?? 0,
+                ModelBytes = (models?.ModelsBytes ?? 0) + (models?.LinkedModelsBytes ?? 0),
                 ModelFolder = models?.StorageFolder,
                 RemoteEnabled = remote?.Enabled,
                 DeviceCount = remote?.Devices.Count ?? 0,
