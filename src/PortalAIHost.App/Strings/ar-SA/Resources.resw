@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>نموذج GGUF هذا مخصص لتوليد الصور أو الفيديو ولا يمكن تشغيله في محرك المحادثة.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>تنسيق ملف النموذج هذا غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>تنسيق Safetensors غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>يوجد جزء مفقود من هذا النموذج المقسّم. احتفظ بجميع ملفاته في المجلد نفسه.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>أجزاء هذا النموذج المقسّم لا تتطابق مع بعضها أو لا تحتوي على بيانات النموذج.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>محرك ذكاء اصطناعي محلي ومدير نماذج مشترك لجهازك.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>مساعد خاص للدردشة والمستندات يعمل على جهازك.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>مستكشف ملفات حديث مع معاينة فورية وأدوات ذكاء اصطناعي محلية.</value></data>

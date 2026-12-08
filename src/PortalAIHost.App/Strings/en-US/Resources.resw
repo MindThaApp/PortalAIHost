@@ -966,6 +966,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>This GGUF model is for image or video diffusion and cannot run in the chat engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>This model file format is not supported directly by Portal AI Host (GGUF is required).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors format is not supported directly by Portal AI Host (GGUF is required).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>A part of this split model is missing. Keep all of its files in the same folder.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>The parts of this split model do not match each other or contain no model data.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Local AI engine and shared model manager for your PC.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Private chat and document assistant powered by your PC.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern file explorer with instant preview and local AI tools.</value></data>

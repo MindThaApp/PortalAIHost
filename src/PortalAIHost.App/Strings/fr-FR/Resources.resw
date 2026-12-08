@@ -959,6 +959,8 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Ce modèle GGUF est destiné à la diffusion d'images ou de vidéos et ne peut pas tourner dans le moteur de discussion.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Ce format de fichier modèle n'est pas pris en charge directement par Portal AI Host (GGUF requis).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Le format Safetensors n'est pas pris en charge directement par Portal AI Host (GGUF requis).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Une partie de ce modèle fragmenté est manquante. Gardez tous ses fichiers dans le même dossier.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Les parties de ce modèle fragmenté ne correspondent pas entre elles ou ne contiennent aucune donnée de modèle.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Moteur d&apos;IA local et gestionnaire de modèles partagés pour votre PC.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Assistant de discussion et de documents privé alimenté par votre PC.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Explorateur de fichiers moderne avec aperçu instantané et outils d&apos;IA locaux.</value></data>

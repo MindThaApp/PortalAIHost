@@ -12,6 +12,17 @@
   Folder with the fetched engine folders (the gitignored engine\ of the main checkout).
 .PARAMETER OutputDir
   Optional output folder (defaults to builds\portable).
+.PARAMETER Tidy
+  Produce a tidy zip: the root holds only PortalAIHost.exe (a small launcher), the notes and an app\ folder with everything else.
+  Needs -TidyHelper (path to New-TidyPortableLayout.ps1) and -Version (for example 1.0.13).
+.PARAMETER TidyHelper
+  Path to New-TidyPortableLayout.ps1 (used with -Tidy).
+.PARAMETER Version
+  Numeric product version for the launcher (used with -Tidy).
+.PARAMETER ReadmePath
+  Optional README.txt for the tidy root.
+.PARAMETER WhatToCheckPath
+  Optional what-to-check note for the tidy root.
 .PARAMETER DryRun
   Validate build hardening, project paths, lock/catalogue JSON and engine root without publishing or creating builds\ files.
 #>
@@ -20,7 +31,12 @@ param(
     [string]$Name = '',
     [string]$EngineRoot,
     [string]$OutputDir,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$Tidy,
+    [string]$TidyHelper = '',
+    [string]$Version = '',
+    [string]$ReadmePath = '',
+    [string]$WhatToCheckPath = ''
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -37,6 +53,8 @@ $jsonCount = Assert-LockAndCatalogueJson -Repo $repo
 foreach ($d in $appDir, $svcDir, $mcpDir) {
     if (-not (Test-Path -LiteralPath $d)) { throw "Required project folder missing: $d" }
 }
+
+if ($Tidy -and (-not $TidyHelper -or -not (Test-Path -LiteralPath $TidyHelper) -or -not $Version)) { throw '-Tidy needs -TidyHelper (existing script) and -Version.' }
 
 if ($DryRun) {
     $presentEngines = @()
@@ -129,7 +147,23 @@ try {
 
     $zip = Join-Path $out "$Name.zip"
     if (Test-Path $zip) { throw "$zip already exists." }
-    Compress-Archive -Path (Join-Path $layout '*') -DestinationPath $zip -CompressionLevel Optimal
+    if ($Tidy) {
+        # The launcher keeps the name of the app it starts, so the window exe gets the product name inside app\.
+        Rename-Item (Join-Path $layout 'PortalAIHost.App.exe') 'PortalAIHost.exe'
+        $appPri = Join-Path $layout 'PortalAIHost.App.pri'
+        if (Test-Path $appPri) { Rename-Item $appPri 'PortalAIHost.pri' }
+        $tidyArgs = @{
+            SourceDir = $layout; OutputDir = (Join-Path $out ($Name + '-tidy')); AppExeName = 'PortalAIHost.exe'
+            IconPath = (Join-Path $appDir 'Assets\portalaihost.ico'); Version = $Version; ProductName = 'Portal AI Host'
+            ZipPath = $zip
+        }
+        if ($ReadmePath) { $tidyArgs.ReadmePath = $ReadmePath }
+        if ($WhatToCheckPath) { $tidyArgs.WhatToCheckPath = $WhatToCheckPath }
+        & $TidyHelper @tidyArgs
+    }
+    else {
+        Compress-Archive -Path (Join-Path $layout '*') -DestinationPath $zip -CompressionLevel Optimal
+    }
     Write-Host ("Cleanliness: {0} files scanned, 0 PDBs, 0 leaks." -f $scanned)
     Write-Host ("Engines: {0}. CUDA entries: {1} listed, {2} real (not placeholder)." -f ($have -join ', '), @($list).Count, $real)
     Write-Host ("Zip: {0} ({1:N0} MB)" -f $zip, ((Get-Item $zip).Length / 1MB))

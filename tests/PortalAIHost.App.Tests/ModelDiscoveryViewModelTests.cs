@@ -48,6 +48,34 @@ public class ModelDiscoveryViewModelTests
         Assert.Contains(@"D:\MyModels", settings.WatchedModelFolders ?? []);
     }
 
+    [Theory]
+    [InlineData(DiscoveryUnsupportedReasons.CorruptGguf, "Vm_Unsupported_CorruptGguf")]
+    [InlineData(DiscoveryUnsupportedReasons.SplitIncomplete, "Vm_Unsupported_SplitIncomplete")]
+    [InlineData(DiscoveryUnsupportedReasons.SplitInvalid, "Vm_Unsupported_SplitInvalid")]
+    public async Task UnsupportedRowShowsItsReasonInDetails(string reason, string expectedKey)
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        rig.Host.AddModel(new CatalogueModelSummary
+        {
+            Id = "ext-split",
+            DisplayName = "Qwen3.5-122B",
+            Kind = ModelKinds.Chat,
+            SizeBytes = 70_000_000_000,
+            Installed = true,
+            ExistingCopy = true,
+            SourceApp = DiscoverySources.Watched,
+            UnsupportedReason = reason,
+            FilePath = @"D:\Models\Qwen3.5-122B-00001-of-00003.gguf",
+        });
+
+        using var vm = new ModelsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs);
+        await vm.LoadAsync();
+
+        var row = vm.Models.Single(m => m.Id == "ext-split");
+        Assert.True(row.HasAdvice);
+        Assert.Contains(expectedKey, row.AdviceText);
+    }
+
     [Fact]
     public async Task DiscoveredRowsShowSourceBadgeUnsupportedGreyedOutAndMissingState()
     {

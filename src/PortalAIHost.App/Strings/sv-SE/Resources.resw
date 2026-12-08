@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Den här GGUF-modellen är för bild- eller videodiffusion och kan inte köras i chattmotorn.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Det här modellformatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors-formatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>En del av den här delade modellen saknas. Behåll alla filer i samma mapp.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Delarna av den här delade modellen matchar inte varandra eller innehåller inga modelldata.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokal AI-motor och delad modellhanterare för din dator.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privat chatt- och dokumentassistent som drivs av din dator.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern filutforskare med direkt förhandsvisning och lokala AI-verktyg.</value></data>

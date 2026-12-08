@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Discovery;
 
@@ -13,6 +14,13 @@ public interface IModelStoreDiscovery : IModelStore
     /// <summary>Updates the file path of an existing external (linked) model in place without touching files on disk.</summary>
     Task<StoredModel> RelinkExternalAsync(string modelId, string newPath, string? displayName, string kind, string engine, CancellationToken ct) =>
         throw new NotSupportedException();
+
+    /// <summary>
+    /// Looks again at linked models marked unsupported because their GGUF could not be read (including split sets) and
+    /// clears the mark for any that now pass. Read-only on the files; returns the models that changed.
+    /// </summary>
+    Task<IReadOnlyList<StoredModel>> RevalidateUnsupportedAsync(CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<StoredModel>>([]);
 }
 
 public sealed partial class ModelStore : IModelStoreDiscovery
@@ -210,6 +218,64 @@ public sealed partial class ModelStore : IModelStoreDiscovery
             return addedOrUpdated;
         });
     }
+
+    public Task<IReadOnlyList<StoredModel>> RevalidateUnsupportedAsync(CancellationToken ct) =>
+        Locked<IReadOnlyList<StoredModel>>(ct, () =>
+        {
+            var changed = new List<StoredModel>();
+            foreach (var m in _manifest.Models)
+            {
+                if (m.Origin != ModelOrigin.External
+                    || m.UnsupportedReason is not (DiscoveryUnsupportedReasons.CorruptGguf
+                        or DiscoveryUnsupportedReasons.SplitIncomplete
+                        or DiscoveryUnsupportedReasons.SplitInvalid)
+                    || m.Files.Count == 0)
+                {
+                    continue;
+                }
+
+                var ordered = SplitGguf.OrderFiles(m.Files.Select(f => f.Path).ToList(), p => p);
+                var primary = SplitGguf.SelectPrimaryModelFile(ordered);
+                try
+                {
+                    if (!ordered.All(File.Exists))
+                    {
+                        continue;
+                    }
+
+                    var total = ordered.Sum(p => new FileInfo(p).Length);
+                    var entry = ModelDiscoveryScanner.InspectModelFile(
+                        primary, total, m.SourceApp ?? DiscoverySources.Watched, displayNameOverride: m.DisplayName,
+                        shardPaths: ordered.Count > 1 ? ordered : null);
+                    if (entry is null || entry.UnsupportedReason is not null)
+                    {
+                        if (entry?.UnsupportedReason is { } reason && reason != m.UnsupportedReason)
+                        {
+                            m.UnsupportedReason = reason;
+                            changed.Add(ToStored(m));
+                        }
+
+                        continue;
+                    }
+
+                    m.UnsupportedReason = null;
+                    m.Kind = entry.Kind;
+                    m.Engine = entry.Engine;
+                    changed.Add(ToStored(m));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                    continue;
+                }
+            }
+
+            if (changed.Count > 0)
+            {
+                SaveManifest();
+            }
+
+            return changed;
+        });
 
     public Task<StoredModel> RelinkExternalAsync(string modelId, string newPath, string? displayName, string kind, string engine, CancellationToken ct)
     {

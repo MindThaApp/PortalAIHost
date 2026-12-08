@@ -959,6 +959,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>此 GGUF 模型用于图像或视频扩散，无法在聊天引擎中运行。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host 不直接支持此模型文件格式（需要 GGUF）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host 不直接支持 Safetensors 格式（需要 GGUF）。</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>此拆分模型缺少一个部分。请将其所有文件放在同一文件夹中。</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>此拆分模型的各部分互不匹配，或不包含模型数据。</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>适用于您电脑的本地 AI 引擎与共享模型管理器。</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>由您的电脑本地驱动的私密聊天与文档助手。</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>具备即时预览和本地 AI 工具的现代文件管理器。</value></data>

@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Ten model GGUF służy do dyfuzji obrazu lub wideo i nie może działać w silniku czatu.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Ten format pliku modelu nie jest bezpośrednio obsługiwany przez Portal AI Host (wymagany GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Format Safetensors nie jest bezpośrednio obsługiwany przez Portal AI Host (wymagany GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Brakuje części tego podzielonego modelu. Trzymaj wszystkie jego pliki w tym samym folderze.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Części tego podzielonego modelu nie pasują do siebie lub nie zawierają danych modelu.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokalny silnik AI i wspólny menedżer modeli dla Twojego komputera.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Prywatny asystent czatu i dokumentów działający na Twoim komputerze.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Nowoczesny eksplorator plików z błyskawicznym podglądem i lokalnymi narzędziami AI.</value></data>

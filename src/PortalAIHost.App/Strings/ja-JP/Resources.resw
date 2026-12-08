@@ -941,6 +941,8 @@
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>この GGUF モデルは画像・動画生成用であり、チャットエンジンでは実行できません。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>このモデル形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors 形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>この分割モデルのパートが見つかりません。すべてのファイルを同じフォルダーに置いてください。</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>この分割モデルのパートが互いに一致しないか、モデルデータが含まれていません。</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>PC 向けのローカル AI エンジンおよび共有モデルマネージャー。</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>PC 上でプライベートに動作するチャットとドキュメントのアシスタント。</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>即時プレビューとローカル AI ツールを備えたモダンなファイルエクスプローラー。</value></data>

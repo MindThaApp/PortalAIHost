@@ -180,6 +180,22 @@ internal sealed partial class ModelCenter
     {
         try
         {
+            if (_store is IModelStoreDiscovery revalidate)
+            {
+                // Entries marked unsupported by an older, stricter check may be usable now; no user action needed.
+                var fixedModels = await revalidate.RevalidateUnsupportedAsync(ct).ConfigureAwait(false);
+                if (fixedModels.Count > 0)
+                {
+                    _lastStored = null;
+                    await PushDiscoveryAsync(new DiscoveryProgressEvent
+                    {
+                        State = StoreStates.Done,
+                        Fraction = 1,
+                        FoundCount = fixedModels.Count,
+                    }).ConfigureAwait(false);
+                }
+            }
+
             var result = await ModelDiscoveryScanner.ScanKnownLocationsAsync(options, progress: null, ct).ConfigureAwait(false);
             if (_disposed || ct.IsCancellationRequested)
             {
