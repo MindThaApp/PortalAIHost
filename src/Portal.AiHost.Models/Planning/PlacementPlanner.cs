@@ -21,7 +21,7 @@ public sealed record PlannerSettings
     /// <summary>When set, the most graphics memory the models may use.</summary>
     public long? GpuMemoryLimitBytes { get; init; }
 
-    /// <summary>auto, gpu or cpu.</summary>
+    /// <summary>auto, gpu, vulkan, cuda or cpu.</summary>
     public string Backend { get; init; } = "auto";
 
     /// <summary>RAM left free after loading: max(min(4 GB, 25 % of RAM), 15 % of RAM).</summary>
@@ -88,7 +88,15 @@ public sealed record CommittedMemory(long RamBytes, IReadOnlyList<long> VramByte
 }
 
 /// <summary>Memory budgets for one machine at one moment.</summary>
-public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long VramBudgetBytes, bool Unified, double GpuBandwidth)
+public sealed record MemoryBudget(
+    long RamBudgetBytes,
+    GpuProfile? Gpu,
+    long VramBudgetBytes,
+    bool Unified,
+    double GpuBandwidth,
+    long DedicatedVramBudgetBytes = 0,
+    long TotalRamBytes = 0,
+    long GpuTotalBytes = 0)
 {
     /// <summary>Share of VRAM assumed free when the live figure is unknown (the desktop uses some).</summary>
     public const double UnknownVramFreeFraction = 0.8;
@@ -105,9 +113,9 @@ public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long Vra
         var cap = s.MemoryLimitBytes ?? total * s.MaxMemoryPercent / 100;
         var ram = Math.Max(0, Math.Min(available - headroom, cap - committed.RamBytes));
 
-        if (s.Backend == "cpu")
+        if (string.Equals(s.Backend, "cpu", StringComparison.OrdinalIgnoreCase))
         {
-            return new MemoryBudget(ram, null, 0, false, 0);
+            return new MemoryBudget(ram, null, 0, false, 0, TotalRamBytes: total);
         }
 
         // Prefer a discrete GPU with real dedicated VRAM, unless an integrated/unified-memory GPU has a larger
@@ -125,10 +133,14 @@ public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long Vra
                     bestUnified = i;
                 }
             }
-            else if (g.VramBytes >= s.MinUsableVramBytes
-                && (bestDiscrete < 0 || g.VramBytes > hw.Gpus[bestDiscrete].VramBytes))
+            else
             {
-                bestDiscrete = i;
+                var discreteVram = g.VramBytes > 0 ? g.VramBytes : g.VulkanVramBytes;
+                if (discreteVram >= s.MinUsableVramBytes
+                    && (bestDiscrete < 0 || discreteVram > (hw.Gpus[bestDiscrete].VramBytes > 0 ? hw.Gpus[bestDiscrete].VramBytes : hw.Gpus[bestDiscrete].VulkanVramBytes)))
+                {
+                    bestDiscrete = i;
+                }
             }
         }
 
@@ -136,25 +148,42 @@ public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long Vra
             hw.Gpus[bestUnified].Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase)
             || bestDiscrete < 0
             || (hw.Gpus[bestUnified].EffectiveVramBytes >= 32L << 30
-                && hw.Gpus[bestUnified].EffectiveVramBytes > hw.Gpus[bestDiscrete].VramBytes));
+                && hw.Gpus[bestUnified].EffectiveVramBytes > (hw.Gpus[bestDiscrete].VramBytes > 0 ? hw.Gpus[bestDiscrete].VramBytes : hw.Gpus[bestDiscrete].VulkanVramBytes)));
 
         if (useUnified)
         {
             var unifiedGpu = hw.Gpus[bestUnified];
             var isApple = unifiedGpu.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
             long unifiedVram;
+            long dedicatedBudget;
             if (isApple)
             {
                 var gpuShare = (long)(total * s.UnifiedGpuFraction) - (total - available) - committed.VramFor(bestUnified);
                 unifiedVram = Math.Max(0, Math.Min(ram, gpuShare));
+                dedicatedBudget = unifiedVram;
             }
             else
             {
-                // Windows integrated/unified-memory GPU: DedicatedVideoMemory (VGM) + SharedSystemMemory,
-                // capped by system RAM budget and reserving a small fraction for desktop/driver overhead.
-                var effective = total > 0 ? Math.Min(unifiedGpu.EffectiveVramBytes, total) : unifiedGpu.EffectiveVramBytes;
-                var usable = effective - (long)(effective * s.VramReserveFraction) - committed.VramFor(bestUnified);
-                unifiedVram = Math.Max(0, Math.Min(ram, usable));
+                // Windows integrated/unified-memory GPU (e.g. Strix Halo 96 GB VRAM / 31.6 GB RAM):
+                // DedicatedVideoMemory (BIOS VGM carve-out) and Vulkan device-local heap are SEPARATE from
+                // Windows TotalPhys (hw.RamBytes), so they must NEVER be capped by system RAM.
+                // SharedSystemMemory draws from Windows system RAM and is bounded by the RAM budget.
+                var dedicatedPhysical = Math.Max(unifiedGpu.VramBytes, unifiedGpu.VulkanVramBytes);
+                var liveFree = bestUnified < mem.FreeVramBytesPerGpu.Length && mem.FreeVramBytesPerGpu[bestUnified] > 0
+                    ? mem.FreeVramBytesPerGpu[bestUnified]
+                    : (unifiedGpu.VramBudgetBytes > 0 ? unifiedGpu.VramBudgetBytes
+                        : unifiedGpu.VulkanFreeBytes > 0 ? unifiedGpu.VulkanFreeBytes
+                        : dedicatedPhysical);
+                var dedicatedBase = dedicatedPhysical > 0 ? Math.Min(liveFree, dedicatedPhysical) : liveFree;
+                var reserve = (long)(dedicatedPhysical * s.VramReserveFraction);
+                var committedVram = committed.VramFor(bestUnified);
+                dedicatedBudget = Math.Max(0, dedicatedBase - reserve - committedVram);
+
+                var sharedUsable = Math.Min(Math.Max(0, unifiedGpu.SharedMemoryBytes), ram);
+                var sharedReserve = (long)(sharedUsable * s.VramReserveFraction);
+                var sharedBudget = Math.Max(0, sharedUsable - sharedReserve);
+                var spillCommitted = Math.Max(0, committedVram - Math.Max(0, dedicatedBase - reserve));
+                unifiedVram = Math.Max(0, dedicatedBudget + Math.Max(0, sharedBudget - spillCommitted));
             }
 
             var bw = isApple
@@ -162,29 +191,35 @@ public sealed record MemoryBudget(long RamBudgetBytes, GpuProfile? Gpu, long Vra
                 : (unifiedGpu.EffectiveVramBytes >= 64L << 30 ? 256e9 : 128e9);
             if (s.GpuMemoryLimitBytes is { } unifiedCap)
             {
-                unifiedVram = Math.Min(unifiedVram, Math.Max(0, unifiedCap - committed.VramFor(bestUnified)));
+                var capAfterCommit = Math.Max(0, unifiedCap - committed.VramFor(bestUnified));
+                unifiedVram = Math.Min(unifiedVram, capAfterCommit);
+                dedicatedBudget = Math.Min(dedicatedBudget, unifiedVram);
             }
 
-            return new MemoryBudget(ram, unifiedGpu, unifiedVram, true, bw);
+            return new MemoryBudget(ram, unifiedGpu, unifiedVram, true, bw, dedicatedBudget, total,
+                isApple ? total : Math.Max(unifiedGpu.VramBytes, unifiedGpu.VulkanVramBytes) > 0 ? unifiedGpu.EffectiveVramBytes : unifiedGpu.EffectiveVramBytes);
         }
 
         var best = bestDiscrete;
         if (best < 0)
         {
-            return new MemoryBudget(ram, null, 0, false, 0);
+            return new MemoryBudget(ram, null, 0, false, 0, TotalRamBytes: total);
         }
 
         var gpu = hw.Gpus[best];
-        var unknownFree = (long)(gpu.VramBytes * UnknownVramFreeFraction);
+        var physicalVram = gpu.VramBytes > 0 ? gpu.VramBytes : gpu.VulkanVramBytes;
+        var unknownFree = (long)(physicalVram * UnknownVramFreeFraction);
         var free = best < mem.FreeVramBytesPerGpu.Length && mem.FreeVramBytesPerGpu[best] > 0
             ? mem.FreeVramBytesPerGpu[best]
-            : gpu.VramBudgetBytes > 0 ? Math.Min(gpu.VramBudgetBytes, unknownFree) : unknownFree;
-        var vram = Math.Max(0, Math.Min(free, gpu.VramBytes) - (long)(gpu.VramBytes * s.VramReserveFraction) - committed.VramFor(best));
+            : gpu.VramBudgetBytes > 0 ? Math.Min(gpu.VramBudgetBytes, unknownFree)
+            : gpu.VulkanFreeBytes > 0 ? Math.Min(gpu.VulkanFreeBytes, unknownFree)
+            : unknownFree;
+        var vram = Math.Max(0, Math.Min(free, physicalVram) - (long)(physicalVram * s.VramReserveFraction) - committed.VramFor(best));
         if (s.GpuMemoryLimitBytes is { } gpuCap)
         {
             vram = Math.Min(vram, Math.Max(0, gpuCap - committed.VramFor(best)));
         }
-        return new MemoryBudget(ram, gpu, vram, false, GuessGpuBandwidth(gpu.VramBytes));
+        return new MemoryBudget(ram, gpu, vram, false, GuessGpuBandwidth(physicalVram), vram, total, physicalVram);
     }
 
     /// <summary>Rough nominal bandwidth by VRAM class (DXGI does not report bandwidth).</summary>
@@ -215,10 +250,12 @@ public static class PlacementPlanner
 
     public static PlanResult Plan(CatalogueEntry model, MemoryBudget budget, PlannerSettings settings)
     {
-        var ctxMax = Math.Min(model.ContextMax, settings.MaxContextTokens);
-        var ctx = Math.Min(model.ContextDefault, ctxMax);
+        var effectiveMax = model.ContextMax > 0 ? model.ContextMax : 4096;
+        var effectiveDefault = model.ContextDefault > 0 ? model.ContextDefault : effectiveMax;
+        var ctxMax = Math.Min(effectiveMax, settings.MaxContextTokens);
+        var ctx = Math.Min(effectiveDefault, ctxMax);
         var first = Place(model, budget, settings, ctx, 1);
-        while (first is null && ctx / 2 >= Math.Min(settings.MinContextTokens, model.ContextDefault))
+        while (first is null && ctx / 2 >= Math.Min(settings.MinContextTokens, effectiveDefault) && ctx / 2 > 0)
         {
             ctx /= 2;
             first = Place(model, budget, settings, ctx, 1);
@@ -230,7 +267,7 @@ public static class PlacementPlanner
         }
 
         var best = first;
-        while (ctx * 2 <= ctxMax)
+        while (ctx > 0 && ctx * 2 <= ctxMax)
         {
             var next = Place(model, budget, settings, ctx * 2, 1);
             if (next is null || !KeepsGpuShare(next, first))
@@ -259,7 +296,13 @@ public static class PlacementPlanner
     private static bool KeepsGpuShare(PlanResult next, PlanResult first) =>
         next.Placement!.GpuLayers >= first.Placement!.GpuLayers
         && (next.Placement.CpuMoeLayers ?? 0) <= (first.Placement.CpuMoeLayers ?? 0)
-        && next.Placement.Backend == first.Placement.Backend;
+        && next.Placement.Backend == first.Placement.Backend
+        && (!first.Placement.NoMmap || next.Placement.NoMmap);
+
+    private static bool AllowsCpuFallback(PlannerSettings s) =>
+        !string.Equals(s.Backend, "gpu", StringComparison.OrdinalIgnoreCase)
+        && !string.Equals(s.Backend, "vulkan", StringComparison.OrdinalIgnoreCase)
+        && !string.Equals(s.Backend, "cuda", StringComparison.OrdinalIgnoreCase);
 
     private static PlanResult? Place(CatalogueEntry model, MemoryBudget b, PlannerSettings s, int ctxTotal, int slots)
     {
@@ -273,14 +316,52 @@ public static class PlacementPlanner
         if (b.Gpu is not null && b.Unified)
         {
             var need = m.WeightsBytes + kv + m.ComputeOverheadBytes;
-            if (need > b.VramBudgetBytes || need > b.RamBudgetBytes)
+            var isApple = b.Gpu.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
+            if (isApple)
             {
-                return CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken);
+                if (need <= b.VramBudgetBytes && need <= b.RamBudgetBytes)
+                {
+                    return Result(model, "metal", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, 0,
+                        perToken.Total / (b.GpuBandwidth * s.GpuEfficiency));
+                }
+
+                return AllowsCpuFallback(s) ? CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken) : null;
             }
 
-            var unifiedBackend = b.Gpu.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase) ? "metal" : "vulkan";
-            return Result(model, unifiedBackend, b.Gpu, n, n, null, ctxTotal, slots, kvType, need, 0,
-                perToken.Total / (b.GpuBandwidth * s.GpuEfficiency));
+            var dedicatedCap = b.DedicatedVramBudgetBytes > 0
+                ? b.DedicatedVramBudgetBytes
+                : Math.Min(b.VramBudgetBytes, Math.Max(b.Gpu.VramBytes, b.Gpu.VulkanVramBytes));
+            var spill = Math.Max(0, need - dedicatedCap);
+            var hostBuffer = spill > 0 ? s.CpuBufferBytes : Math.Min(s.CpuBufferBytes, b.RamBudgetBytes);
+            var cpuNeeded = spill + hostBuffer;
+            if (need <= b.VramBudgetBytes && cpuNeeded <= b.RamBudgetBytes)
+            {
+                // When weights + KV fit in dedicated UMA VRAM, disable mmap so Windows does not map
+                // a 76+ GB model into a smaller system RAM pool (e.g. 96 GB VRAM / 31.6 GB RAM).
+                return Result(model, "vulkan", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, cpuNeeded,
+                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: spill == 0);
+            }
+
+            if (model.IsMoe && b.VramBudgetBytes > 0)
+            {
+                var gpuBase = m.NonExpertBytes + kv + m.ComputeOverheadBytes;
+                if (gpuBase <= b.VramBudgetBytes)
+                {
+                    var perLayer = (double)m.ExpertBytes / n;
+                    var onGpu = (int)Math.Clamp(Math.Floor((b.VramBudgetBytes - gpuBase) / perLayer), 0, n);
+                    var k = n - onGpu;
+                    var cpu = (long)(k * perLayer) + (k > 0 ? s.CpuBufferBytes : 0);
+                    if (onGpu > 0 && cpu <= b.RamBudgetBytes)
+                    {
+                        var gpuBytes = gpuBase + (long)(onGpu * perLayer);
+                        var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
+                            + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
+                        return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds);
+                    }
+                }
+            }
+
+            return AllowsCpuFallback(s) ? CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken) : null;
         }
 
         if (b.Gpu is not null && b.VramBudgetBytes > 0)
@@ -326,7 +407,7 @@ public static class PlacementPlanner
             }
         }
 
-        return CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken);
+        return AllowsCpuFallback(s) ? CpuOnly(model, b, s, ctxTotal, slots, kv, kvType, perToken) : null;
     }
 
     private static PlanResult? CpuOnly(
@@ -345,7 +426,7 @@ public static class PlacementPlanner
 
     private static PlanResult Result(
         CatalogueEntry model, string backend, GpuProfile? gpu, int gpuLayers, int n, int? cpuMoe, int ctx, int slots,
-        string kvType, long gpuBytes, long cpuBytes, double secondsPerToken)
+        string kvType, long gpuBytes, long cpuBytes, double secondsPerToken, bool noMmap = false)
     {
         var placement = new Placement
         {
@@ -357,6 +438,7 @@ public static class PlacementPlanner
             ContextTokens = ctx,
             ParallelSlots = slots,
             KvType = kvType,
+            NoMmap = noMmap,
         };
         var tps = secondsPerToken > 0 ? 1 / secondsPerToken : 0;
         // Plain words for people, no layer or expert talk: where it runs and roughly how fast.
@@ -380,16 +462,32 @@ public static class PlacementPlanner
         var m = model.Memory;
         var minCtx = Math.Min(s.MinContextTokens, model.ContextDefault);
         var need = m.WeightsBytes + (long)(m.KvBytesPer1kCtx * (minCtx / 1024.0)) + m.ComputeOverheadBytes + s.CpuBufferBytes;
-        var give = b.RamBudgetBytes + (b.Unified ? 0 : b.VramBudgetBytes);
+        long give;
+        if (!AllowsCpuFallback(s))
+        {
+            give = b.VramBudgetBytes;
+        }
+        else if (b.Unified)
+        {
+            var isApple = b.Gpu?.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase) == true;
+            give = isApple ? b.RamBudgetBytes : Math.Max(b.VramBudgetBytes, b.DedicatedVramBudgetBytes + b.RamBudgetBytes);
+        }
+        else
+        {
+            give = b.RamBudgetBytes + b.VramBudgetBytes;
+        }
+
         return (need, give);
     }
 
     private static string NoFitReason(CatalogueEntry model, MemoryBudget b, PlannerSettings s)
     {
         var (need, give) = MinimumMemory(model, b, s);
+        var gpuAvail = b.Gpu is null ? 0 : (b.GpuTotalBytes > 0 ? b.GpuTotalBytes : b.VramBudgetBytes);
+        var ramAvail = b.TotalRamBytes > 0 ? b.TotalRamBytes : b.RamBudgetBytes;
         return need > give
-            ? $"{model.DisplayName} needs about {need / 1e9:0.#} GB; this PC can give it about {give / 1e9:0.#} GB"
-            : $"{model.DisplayName} is too big to split well between the graphics card and memory on this PC (about {give / 1e9:0.#} GB available)";
+            ? $"{model.DisplayName} needs about {need / 1e9:0.#} GB; this PC can give it about {give / 1e9:0.#} GB (GPU {gpuAvail / 1e9:0.#} GB, RAM {ramAvail / 1e9:0.#} GB)"
+            : $"{model.DisplayName} is too big to split well between the graphics card and memory on this PC (GPU {gpuAvail / 1e9:0.#} GB, RAM {ramAvail / 1e9:0.#} GB, about {give / 1e9:0.#} GB available)";
     }
 
     private readonly record struct PerToken(double NonExpert, double Expert)

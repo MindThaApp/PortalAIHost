@@ -12,6 +12,7 @@ public sealed partial class ModelsPage : Page
     public ModelsPage()
     {
         ViewModel = new ModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Folders, picker: AppServices.FilePicker, suiteApps: AppServices.SuiteApps);
+        ViewModel.CopyToClipboard = CopyText;
         Remote = new RemoteModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Budget = new MemoryBudgetViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
@@ -30,6 +31,19 @@ public sealed partial class ModelsPage : Page
         var accent = Application.Current?.Resources["AccentButtonStyle"] as Microsoft.UI.Xaml.Style;
         ModelsBrowseTab.Style = ViewModel.IsBrowseTab ? accent : null;
         ModelsDownloadsTab.Style = ViewModel.IsDownloadsTab ? accent : null;
+    }
+
+    private static void CopyText(string text)
+    {
+        try
+        {
+            var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            package.SetText(text);
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+        }
     }
 
     public ModelsViewModel ViewModel { get; }

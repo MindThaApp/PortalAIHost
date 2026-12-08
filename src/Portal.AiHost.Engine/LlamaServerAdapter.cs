@@ -65,6 +65,11 @@ public static class LlamaServerArgs
         var p = spec.Placement;
         var cpu = string.Equals(p.Backend, "cpu", StringComparison.OrdinalIgnoreCase);
         var slots = Math.Max(1, p.ParallelSlots);
+        var ngl = cpu
+            ? 0
+            : p.TotalLayers > 0 && p.GpuLayers >= p.TotalLayers
+                ? Math.Max(99, p.GpuLayers)
+                : Math.Max(0, p.GpuLayers);
         var args = new List<string>
         {
             "--host", EngineEndpoint.Host,
@@ -75,8 +80,12 @@ public static class LlamaServerArgs
             // llama-server divides --ctx-size across the parallel slots, so ask for the total.
             "--ctx-size", (Math.Max(0, p.ContextTokens) * slots).ToString(CultureInfo.InvariantCulture),
             "--parallel", slots.ToString(CultureInfo.InvariantCulture),
-            "--n-gpu-layers", (cpu ? 0 : Math.Max(0, p.GpuLayers)).ToString(CultureInfo.InvariantCulture),
+            "--n-gpu-layers", ngl.ToString(CultureInfo.InvariantCulture),
         };
+        if (!cpu && p.NoMmap)
+        {
+            args.Add("--no-mmap");
+        }
 
         if (spec.Threads is int threads && threads > 0)
         {

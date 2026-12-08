@@ -102,8 +102,22 @@ public sealed partial class AiHostRuntime
             || old.MemoryLimitBytes != limits.MemoryLimitBytes
             || old.KeepFreeBytes != limits.KeepFreeBytes
             || old.Compute != limits.Compute
+            || old.ChatBackend != limits.ChatBackend
+            || old.GenerationBackend != limits.GenerationBackend
             || old.GpuMemoryLimitBytes != limits.GpuMemoryLimitBytes
             || old.CpuThreads != limits.CpuThreads;
+        if (placementChanged)
+        {
+            foreach (var ks in _kinds.Values)
+            {
+                ks.AutoLoadPaused = false;
+                ks.ResumeRetryUsed = false;
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
+            }
+        }
+
         if (old is null || !placementChanged)
         {
             return PerformanceApplied.None;

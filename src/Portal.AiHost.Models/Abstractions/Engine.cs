@@ -34,6 +34,9 @@ public sealed record Placement
 
     /// <summary>KV cache type, for example f16 or q8_0.</summary>
     public string KvType { get; init; } = "f16";
+
+    /// <summary>True when llama-server should pass <c>--no-mmap</c> (for example UMA GPU placement where weights fit in VRAM).</summary>
+    public bool NoMmap { get; init; }
 }
 
 public sealed record PlacementDevice(string Name, string Vendor, int Layers);
@@ -65,6 +68,15 @@ public sealed record EngineLaunchSpec
 
     /// <summary>Cap on the memory the engine process may commit (Windows job object), or null for none.</summary>
     public long? MemoryLimitBytes { get; init; }
+
+    /// <summary>Preferred backend override from Settings (auto, cuda, vulkan, cpu).</summary>
+    public string PreferredBackend { get; init; } = "auto";
+
+    /// <summary>
+    /// False when the model is larger than available system RAM or when the user explicitly chose GPU/Vulkan,
+    /// so the supervisor never falls back to <c>engine\cpu</c> into a CPU-OOM crash loop.
+    /// </summary>
+    public bool AllowCpuFallback { get; init; } = true;
 }
 
 public sealed record EngineStateChange(
@@ -79,12 +91,17 @@ public sealed class EngineCrashedException : Exception
 /// <summary>An engine-side failure that maps to a stable API error code.</summary>
 public sealed class EngineException : Exception
 {
-    public EngineException(string errorCode, string message, Exception? inner = null) : base(message, inner)
+    public EngineException(string errorCode, string message, Exception? inner = null, string? details = null)
+        : base(message, inner)
     {
         ErrorCode = errorCode;
+        Details = details;
     }
 
     public string ErrorCode { get; }
+
+    /// <summary>Sanitized multi-line diagnostic details (command line, placement summary, stderr tail, log path).</summary>
+    public string? Details { get; }
 }
 
 /// <summary>
@@ -142,6 +159,9 @@ public interface IEngineSupervisor : IAsyncDisposable
 
     /// <summary>The priority last requested, or null when none was.</summary>
     System.Diagnostics.ProcessPriorityClass? RequestedPriority => null;
+
+    /// <summary>Sanitized multi-line diagnostic details for the last engine failure, if any.</summary>
+    string? LastErrorDetails => null;
 }
 
 /// <summary>An engine supervisor that can say which process it runs.</summary>

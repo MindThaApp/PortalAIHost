@@ -193,22 +193,30 @@ public sealed partial class AiHostRuntime
     private ApiException InsufficientMemory(ActiveModel model, PlanResult plan)
     {
         var budget = BuildMemoryBudget(_hardwareProfile);
-        if (budget is null)
+        var need = plan.GpuBytes + plan.CpuBytes > 0
+            ? plan.GpuBytes + plan.CpuBytes
+            : model.Entry?.TotalBytes ?? 0;
+        var (_, bestGpuVram) = _hardwareProfile is not null ? PerformanceModel.BestGpu(_hardwareProfile) : (null, 0L);
+        var ramTotal = _hardwareProfile?.RamBytes ?? budget?.RamLimitBytes ?? 0;
+        var ramLimitNote = budget is not null ? $" (RAM limit {Gb(budget.RamLimitBytes)} GB)" : "";
+        var reason = need > 0 && (_hardwareProfile is not null || budget is not null)
+            ? $"Not enough memory for {model.DisplayName}: needs {Gb(need)} GB, GPU has {Gb(bestGpuVram)} GB, RAM {Gb(ramTotal)} GB{ramLimitNote}. Unload a model or raise the memory limit."
+            : "The model cannot load in the memory available now.";
+        var details = new Dictionary<string, JsonElement>
         {
-            return new ApiException(ErrorCodes.InsufficientMemory, "The model cannot load in the memory available now.");
+            ["need_bytes"] = Num(need),
+            ["gpu_bytes"] = Num(bestGpuVram),
+            ["ram_bytes"] = Num(ramTotal),
+        };
+        if (budget is not null)
+        {
+            details["ram_limit_bytes"] = Num(budget.RamLimitBytes);
+            details["ram_planned_bytes"] = Num(budget.RamPlannedBytes);
         }
 
-        var need = plan.CpuBytes > 0 ? plan.CpuBytes : model.Entry?.TotalBytes ?? 0;
-        var reason = $"{model.DisplayName} does not fit: other models already use about {Gb(budget.RamPlannedBytes)} GB " +
-            $"of the {Gb(budget.RamLimitBytes)} GB RAM limit" + (need > 0 ? $" and this one needs about {Gb(need)} GB more." : ".") +
-            " Unload a model or raise the memory limit.";
         return new ApiException(ErrorCodes.InsufficientMemory, reason)
         {
-            Details = new()
-            {
-                ["ram_limit_bytes"] = Num(budget.RamLimitBytes),
-                ["ram_planned_bytes"] = Num(budget.RamPlannedBytes),
-            },
+            Details = details,
         };
     }
 

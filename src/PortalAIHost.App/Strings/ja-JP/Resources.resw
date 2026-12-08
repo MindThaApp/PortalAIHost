@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>接続済みのアプリ</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>デバイスとアプリを見る</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>リクエスト</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>読み込み済みで使用可能</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>準備中...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>読み込まれていません。アプリが要求すると読み込まれます。</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>読み込み済み</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>選択済み — 必要なときに読み込まれます</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>応答がすばやく始まるように、読み込んだままにします。</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>リクエストがない状態が {0} 分続くと、メモリを解放します。</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} 個のアプリがこのモデルを使用できます</value></data>
@@ -430,11 +430,11 @@
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>今すぐ読み込む</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>失敗しました</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>今日</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>準備完了 · {0} を読み込み済み</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>読み込み済み · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>ビジー · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>ビジー</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>読み込み中 · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>準備完了 · {0} は要求時に読み込まれます</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>読み込み中… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>選択済み · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>モデルがまだありません</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>オフ</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>今日のリクエストはありません</value></data>
@@ -1176,7 +1176,7 @@
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU を使用 (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1887,4 +1887,21 @@
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>可変グラフィックスメモリ: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>AMD Adrenalin または PC の BIOS で可変グラフィックスメモリを増やすと、より大きなモデルを GPU で実行できます。</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>失敗 · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>選択済み</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>読み込み済み</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>うまくいきませんでした</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>モデルの読み込みに失敗しました</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
 </root>

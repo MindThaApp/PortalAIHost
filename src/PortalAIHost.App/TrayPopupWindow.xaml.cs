@@ -33,6 +33,7 @@ public sealed partial class TrayPopupWindow : Window
     {
         ViewModel = new TrayPopupViewModel(AppServices.Host, AppServices.Ui, AppServices.Strings, link: AppServices.Shell.ClientLink);
         ViewModel.OpenApp = () => { Hide(); OpenAppRequested?.Invoke(); };
+        ViewModel.Live.CopyToClipboard = CopyText;
         InitializeComponent();
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
         Title = AppServices.Strings.Get("TrayWindowTitle");
@@ -84,6 +85,19 @@ public sealed partial class TrayPopupWindow : Window
         try { _ui.ColorValuesChanged -= OnColorValuesChanged; }
         catch (COMException) { }
         ViewModel.Dispose();
+    }
+
+    private static void CopyText(string text)
+    {
+        try
+        {
+            var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            package.SetText(text);
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+        }
+        catch (COMException)
+        {
+        }
     }
 
     /// <summary>Syncs requested theme, backdrop material, and High Contrast with the user's Appearance settings.</summary>

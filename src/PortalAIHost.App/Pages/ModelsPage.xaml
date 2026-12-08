@@ -441,6 +441,17 @@
                 IsOpen="{x:Bind ViewModel.HasRemoveFailure, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.RemoveFailure, Mode=OneWay}" />
             <InfoBar
+                x:Uid="ModelsLoadFailedBar"
+                Severity="Error"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasLoadFailure, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.LoadFailureMessage, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button x:Uid="ModelsCopyDetailsButton" Command="{x:Bind ViewModel.CopyLoadDetailsCommand}"
+                            Visibility="{x:Bind ViewModel.HasLoadFailureDetails, Mode=OneWay}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <InfoBar
                 x:Uid="ModelsCatalogueBar"
                 Severity="Warning"
                 IsClosable="False"

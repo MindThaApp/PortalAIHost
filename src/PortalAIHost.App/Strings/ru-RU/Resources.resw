@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>ПОДКЛЮЧЁННЫЕ ПРИЛОЖЕНИЯ</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Устройства и приложения</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>ЗАПРОСЫ</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Загружена и готова</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Подготовка...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Не загружена. Загрузится, когда приложение обратится к ней.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Загружено</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Выбрано — загружается при необходимости</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Остаётся загруженной, чтобы ответы начинались быстро.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Освобождает память после {0} мин без запросов.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>Приложений, которые могут использовать эту модель: {0}</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Загрузить</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Не получилось</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>СЕГОДНЯ</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Готово · загружено: {0}</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Загружено · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Занят · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Занят</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Загрузка · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Готово · {0} загрузится по запросу</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Загрузка… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Выбрано · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Модель ещё не установлена</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Выкл.</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Сегодня запросов нет</value></data>
@@ -1191,7 +1191,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Использовать GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1902,4 +1902,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Если удалённый сервер в локальной сети не в сети, выполнять задачу на локальном движке этого ПК вместо возврата ошибки.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Переменная видеопамять: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Вы можете увеличить переменную видеопамять в AMD Adrenalin или BIOS ПК, чтобы запускать более крупные модели на ГП.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Ошибка: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Ошибка · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Выбрано</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Загружено</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Ошибка: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Копировать подробности</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Копировать подробности</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Не удалось выполнить</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Не удалось загрузить модель</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Копировать подробности</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
 </root>

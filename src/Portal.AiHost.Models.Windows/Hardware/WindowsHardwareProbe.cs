@@ -6,12 +6,22 @@ using Portal.AiHost.Platform.Windows.Power;
 
 namespace Portal.AiHost.Platform.Windows.Hardware;
 
+/// <summary>One Vulkan device heap entry from <c>llama-server --list-devices</c> (<c>VK_EXT_memory_budget</c>).</summary>
+public sealed record VulkanDeviceProbe(string Name, long TotalBytes, long FreeBytes);
+
 /// <summary>
-/// Windows hardware check: RAM (GlobalMemoryStatusEx), GPUs with VRAM and live budget (DXGI), CPU cores,
-/// fixed drives with free space and file system, and battery/AC. Read-only.
+/// Windows hardware check: RAM (GlobalMemoryStatusEx), GPUs with VRAM and live budget (DXGI + optional Vulkan probe),
+/// CPU cores, fixed drives with free space and file system, and battery/AC. Read-only. Never uses WMI AdapterRAM.
 /// </summary>
 public sealed partial class WindowsHardwareProbe : IHardwareProbe
 {
+    private readonly Func<CancellationToken, Task<IReadOnlyList<VulkanDeviceProbe>>>? _probeVulkan;
+    private volatile IReadOnlyList<VulkanDeviceProbe> _lastVulkan = [];
+
+    public WindowsHardwareProbe(Func<CancellationToken, Task<IReadOnlyList<VulkanDeviceProbe>>>? probeVulkan = null)
+    {
+        _probeVulkan = probeVulkan;
+    }
     [StructLayout(LayoutKind.Sequential)]
     private struct MemoryStatusEx
     {
@@ -32,29 +42,107 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
 
     public bool IsOnBattery => PowerStatus.IsOnBattery();
 
-    public Task<HardwareProfile> ProbeAsync(CancellationToken ct) => Task.Run(() =>
+    public async Task<HardwareProfile> ProbeAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        var (total, _) = ReadRam();
-        var gpus = ReadGpus().Select(a =>
+        IReadOnlyList<VulkanDeviceProbe> vulkan = [];
+        if (_probeVulkan is not null)
+        {
+            try
+            {
+                vulkan = await _probeVulkan(ct).ConfigureAwait(false);
+                _lastVulkan = vulkan;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+            {
+                vulkan = _lastVulkan;
+            }
+        }
+
+        return await Task.Run(() =>
+        {
+            ct.ThrowIfCancellationRequested();
+            var (total, _) = ReadRam();
+            var adapters = ReadGpus();
+            var gpus = BuildGpuProfiles(adapters, vulkan);
+            var drives = ReadDrives();
+            var cores = Environment.ProcessorCount;
+            var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
+            return new HardwareProfile("windows", arch, cores, total, gpus, drives, Fingerprint(total, cores, arch, gpus));
+        }, ct).ConfigureAwait(false);
+    }
+
+    internal static List<GpuProfile> BuildGpuProfiles(IReadOnlyList<DxgiAdapter> adapters, IReadOnlyList<VulkanDeviceProbe> vulkan)
+    {
+        var gpus = new List<GpuProfile>(adapters.Count);
+        foreach (var a in adapters)
         {
             var vendor = Dxgi.VendorName(a.VendorId);
             var integrated = IsIntegratedAdapter(a.Name, vendor, a.DedicatedVideoMemory, a.SharedSystemMemory);
-            return new GpuProfile(
-                a.Name, vendor, $"0x{a.Luid:x16}", a.Driver, a.DedicatedVideoMemory, a.BudgetBytes, a.SharedSystemMemory, integrated);
-        }).ToList();
-        var drives = ReadDrives();
-        var cores = Environment.ProcessorCount;
-        var arch = RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant();
-        return new HardwareProfile("windows", arch, cores, total, gpus, drives, Fingerprint(total, cores, arch, gpus));
-    }, ct);
+            var match = MatchVulkanDevice(a.Name, adapters.Count, vulkan);
+            var vulkanTotal = match?.TotalBytes ?? 0;
+            var vulkanFree = match?.FreeBytes ?? 0;
+            var dedicated = a.DedicatedVideoMemory;
+            // If DXGI reported an unusually small dedicated size (<= 4 GiB) while Vulkan reports a much larger
+            // device-local/UMA heap, keep the real DXGI dedicated figure in VramBytes unless DXGI was 0, and
+            // surface the Vulkan heap in VulkanVramBytes / VulkanFreeBytes and VramBudgetBytes.
+            if (dedicated <= 0 && vulkanTotal > 0)
+            {
+                dedicated = vulkanTotal;
+            }
+
+            var budget = a.BudgetBytes > 0 ? a.BudgetBytes : vulkanFree;
+            if (integrated && vulkanFree > budget)
+            {
+                budget = vulkanFree;
+            }
+
+            gpus.Add(new GpuProfile(
+                a.Name, vendor, $"0x{a.Luid:x16}", a.Driver, dedicated, budget, a.SharedSystemMemory, integrated,
+                vulkanTotal, vulkanFree));
+        }
+
+        return gpus;
+    }
+
+    private static VulkanDeviceProbe? MatchVulkanDevice(string dxgiName, int adapterCount, IReadOnlyList<VulkanDeviceProbe> vulkan)
+    {
+        if (vulkan.Count == 0)
+        {
+            return null;
+        }
+
+        var exact = vulkan.FirstOrDefault(v => string.Equals(v.Name.Trim(), dxgiName.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (exact is not null)
+        {
+            return exact;
+        }
+
+        var contains = vulkan.FirstOrDefault(v =>
+            v.Name.Contains(dxgiName, StringComparison.OrdinalIgnoreCase)
+            || dxgiName.Contains(v.Name, StringComparison.OrdinalIgnoreCase));
+        if (contains is not null)
+        {
+            return contains;
+        }
+
+        return adapterCount == 1 && vulkan.Count == 1 ? vulkan[0] : null;
+    }
 
     public MemorySnapshot GetMemory()
     {
         var (total, available) = ReadRam();
+        var adapters = ReadGpus();
+        var vulkan = _lastVulkan;
         // 0 means unknown (the planner then assumes a conservative share). DXGI CurrentUsage only covers this
         // process, so the planner also subtracts what the host's own engines hold (CommittedMemory).
-        var free = ReadGpus().Select(a => a.BudgetBytes > 0 ? Math.Max(1, a.BudgetBytes - a.CurrentUsageBytes) : 0).ToArray();
+        var free = adapters.Select(a =>
+        {
+            var dxgiFree = a.BudgetBytes > 0 ? Math.Max(1, a.BudgetBytes - a.CurrentUsageBytes) : 0;
+            var vk = MatchVulkanDevice(a.Name, adapters.Count, vulkan);
+            var vkFree = vk is { FreeBytes: > 0 } ? vk.FreeBytes : 0;
+            return Math.Max(dxgiFree, vkFree);
+        }).ToArray();
         return new MemorySnapshot(total, available, free);
     }
 

@@ -60,6 +60,9 @@ public sealed class AiHostRuntimeOptions
     /// <summary>Host log line sink (never any prompt or reply text).</summary>
     public Action<string>? Log { get; init; }
 
+    /// <summary>Structured rotating engine log sink (category, line).</summary>
+    public Action<string, string>? EngineLog { get; init; }
+
     public string HostVersion { get; init; } = "1.0.0";
 
     public string InstanceId { get; init; } = Guid.NewGuid().ToString("N");
@@ -149,9 +152,32 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
         foreach (var (kind, sup) in options.Supervisors)
         {
-            _kinds[kind] = new KindState();
+            var ks = new KindState();
+            _kinds[kind] = ks;
             sup.StateChanged += (_, change) =>
             {
+                if (change.State == EngineState.Ready)
+                {
+                    ks.AutoLoadPaused = false;
+                    ks.ResumeRetryUsed = false;
+                    ks.LastFailureCode = null;
+                    ks.LastFailureReason = null;
+                    ks.LastFailureDetails = null;
+                }
+                else if (change.State == EngineState.Failed)
+                {
+                    ks.AutoLoadPaused = true;
+                    if (!string.IsNullOrWhiteSpace(change.Message))
+                    {
+                        ks.LastFailureReason = change.Message;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(sup.LastErrorDetails))
+                    {
+                        ks.LastFailureDetails = sup.LastErrorDetails;
+                    }
+                }
+
                 if (change.State is EngineState.Ready or EngineState.Failed or EngineState.Stopped)
                 {
                     Interlocked.Increment(ref _revision);
@@ -200,6 +226,11 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             }
         }
 
+        ks.AutoLoadPaused = false;
+        ks.ResumeRetryUsed = false;
+        ks.LastFailureCode = null;
+        ks.LastFailureReason = null;
+        ks.LastFailureDetails = null;
         await sup.StopAsync(ct).ConfigureAwait(false);
         Interlocked.Increment(ref _revision);
     }
@@ -247,6 +278,15 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             _active[kind] = model with { Kind = kind };
         }
 
+        if (_kinds.TryGetValue(kind, out var ks) && (old is null || old.ModelId != model?.ModelId))
+        {
+            ks.AutoLoadPaused = false;
+            ks.ResumeRetryUsed = false;
+            ks.LastFailureCode = null;
+            ks.LastFailureReason = null;
+            ks.LastFailureDetails = null;
+        }
+
         Interlocked.Increment(ref _revision);
         if (old is not null && old.ModelId != model?.ModelId && _o.Supervisors.TryGetValue(kind, out var sup) &&
             sup.State is not EngineState.Stopped)
@@ -271,16 +311,23 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
         foreach (var kind in keepLoadedKinds)
         {
-            if (GetActive(kind) is not null)
+            if (GetActive(kind) is null)
             {
-                try
-                {
-                    await EnsureLoadedAsync(kind, ct).ConfigureAwait(false);
-                }
-                catch (Exception ex) when (ex is ApiException or EngineException or EngineCrashedException)
-                {
-                    // Reported through engine state; requests retry the load.
-                }
+                continue;
+            }
+
+            if (_kinds.TryGetValue(kind, out var ks) && ks.AutoLoadPaused)
+            {
+                continue;
+            }
+
+            try
+            {
+                await EnsureLoadedAsync(kind, ct, userInitiated: false).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is ApiException or EngineException or EngineCrashedException)
+            {
+                // Auto-load pauses after failure until the user retries or changes model/settings.
             }
         }
     }
@@ -301,6 +348,18 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 if (GetActive(kind) is null)
                 {
                     continue;
+                }
+
+                if (_kinds.TryGetValue(kind, out var ks) && ks.AutoLoadPaused)
+                {
+                    var nonTransient = ks.LastFailureCode is ErrorCodes.InsufficientMemory or ErrorCodes.ModelNotInstalled
+                        || (ks.LastFailureReason?.Contains("doesn't support", StringComparison.OrdinalIgnoreCase) ?? false);
+                    if (nonTransient || ks.ResumeRetryUsed)
+                    {
+                        continue;
+                    }
+
+                    ks.ResumeRetryUsed = true;
                 }
 
                 var reload = false;
@@ -411,6 +470,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 EngineState.Ready => ModelStates.Loaded,
                 EngineState.Starting or EngineState.Loading => ModelStates.Loading,
                 EngineState.Failed => ModelStates.Failed,
+                EngineState.Stopped when ks.LastFailureReason is not null => ModelStates.Failed,
                 _ => ModelStates.Unloaded,
             };
             anyLoading |= state == ModelStates.Loading;
@@ -425,6 +485,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 LoadProgress = state == ModelStates.Loaded ? 1.0 : state == ModelStates.Loading ? ks.Progress : 0.0,
                 KeepLoaded = idle.KeepLoaded,
                 IdleUnloadSeconds = idle.KeepLoaded ? 0 : idle.IdleUnloadSeconds,
+                Error = state == ModelStates.Failed ? ks.LastFailureReason : null,
+                ErrorDetails = state == ModelStates.Failed ? (ks.LastFailureDetails ?? sup.LastErrorDetails) : null,
             };
         }
 
@@ -464,7 +526,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 RamBytes = hardware.RamBytes,
                 Gpus = hardware.Gpus.Select(g => new GpuInfo
                 {
-                    Name = g.Name, Vendor = g.Vendor, VramBytes = g.VramBytes, Backend = "vulkan",
+                    Name = g.Name, Vendor = g.Vendor, VramBytes = g.EffectiveVramBytes, Backend = "vulkan",
                 }).ToList(),
             },
         };
@@ -793,14 +855,37 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
     private async Task<(Placement Placement, PlanResult? Plan)> DecidePlacementAsync(ActiveModel model, string? ignoreKind, CancellationToken ct)
     {
-        if (_o.Hardware is null || model.Entry is null)
+        if (_o.Hardware is null)
         {
             return (new Placement { ContextTokens = model.ContextTokens, ParallelSlots = model.ParallelSlots }, null);
         }
 
+        var entry = model.Entry ?? BuildInferredEntry(model);
+        var planner = PlannerFor(model);
+        if (entry is null)
+        {
+            var fallbackPlacement = new Placement
+            {
+                Backend = string.Equals(planner.Backend, "cpu", StringComparison.OrdinalIgnoreCase) ? "cpu" : "auto",
+                ContextTokens = model.ContextTokens,
+                ParallelSlots = model.ParallelSlots,
+            };
+            _o.EngineLog?.Invoke("pre-check",
+                $"model={model.ModelId} entry=none backend={fallbackPlacement.Backend} files={model.Files.Count}");
+            return (fallbackPlacement, null);
+        }
+
         var hw = _hardwareProfile = await _o.Hardware.ProbeAsync(ct).ConfigureAwait(false);
-        var plan = PlacementPlanner.Plan(model.Entry, hw, _o.Hardware.GetMemory(), PlannerFor(model),
-            CommittedExcept(model.Kind, ignoreKind));
+        var mem = _o.Hardware.GetMemory();
+        var plan = PlacementPlanner.Plan(entry, hw, mem, planner, CommittedExcept(model.Kind, ignoreKind));
+        var (_, bestGpuVram) = PerformanceModel.BestGpu(hw);
+        _o.EngineLog?.Invoke("pre-check",
+            $"model={model.ModelId} files={model.Files.Count} sizeGb={Gb(entry.TotalBytes)} " +
+            $"ramGb={Gb(hw.RamBytes)} freeRamGb={Gb(mem.AvailableRamBytes)} gpuVramGb={Gb(bestGpuVram)} " +
+            $"requestedBackend={planner.Backend} fits={plan.Fits} " +
+            (plan.Placement is { } pl
+                ? $"chosen={pl.Backend} ngl={pl.GpuLayers}/{pl.TotalLayers} noMmap={pl.NoMmap} ctx={pl.ContextTokens} gpuNeedGb={Gb(plan.GpuBytes)} cpuNeedGb={Gb(plan.CpuBytes)}"
+                : $"refused={plan.Reason}"));
         if (!plan.Fits || plan.Placement is null)
         {
             throw InsufficientMemory(model, plan);
@@ -809,7 +894,10 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return (plan.Placement, plan);
     }
 
-    public Task EnsureLoadedAsync(string kind, CancellationToken ct)
+    public Task EnsureLoadedAsync(string kind, CancellationToken ct) =>
+        EnsureLoadedAsync(kind, ct, userInitiated: false);
+
+    public Task EnsureLoadedAsync(string kind, CancellationToken ct, bool userInitiated)
     {
         var (model, sup) = Require(kind);
         if (IsLoaded(sup, model))
@@ -821,8 +909,21 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         Task load;
         lock (ks)
         {
+            if (userInitiated)
+            {
+                ks.AutoLoadPaused = false;
+                ks.ResumeRetryUsed = false;
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
+            }
+
             if (ks.Load is null || ks.Load.IsCompleted || ks.LoadModelId != model.ModelId)
             {
+                ks.AutoLoadPaused = false;
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
                 ks.LoadModelId = model.ModelId;
                 ks.Load = LoadCoreAsync(kind, model, sup, ks);
             }
@@ -836,77 +937,272 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private async Task LoadCoreAsync(string kind, ActiveModel model, IEngineSupervisor sup, KindState ks)
     {
         await Task.Yield();
-        (Placement Placement, PlanResult? Plan) decided;
+        (Placement Placement, PlanResult? Plan) decided = default;
 
-        // One placement decision at a time across slots, and the planned memory is reserved before the gate opens, so a PC
-        // load and a device load that start together cannot both plan against the same free memory.
-        await _placeGate.WaitAsync(_lifetime.Token).ConfigureAwait(false);
         try
+        {
+            ValidateSplitFilesOnDisk(model);
+
+            // One placement decision at a time across slots, and the planned memory is reserved before the gate opens, so a PC
+            // load and a device load that start together cannot both plan against the same free memory.
+            await _placeGate.WaitAsync(_lifetime.Token).ConfigureAwait(false);
+            try
+            {
+                try
+                {
+                    decided = await DecidePlacementAsync(model, _lifetime.Token).ConfigureAwait(false);
+                }
+                catch (ApiException ex) when (ex.Code == ErrorCodes.InsufficientMemory && !ModelSlots.IsSecond(kind) &&
+                    HasDeviceClaim is { } claimed && !claimed(kind) && claimed(ModelSlots.Second(kind)) &&
+                    Supervisor(ModelSlots.Second(kind)) is { State: not EngineState.Stopped } secondSup)
+                {
+                    // The PC's own model does not fit next to a device's second model. Only when it would fit without it does
+                    // the PC's limit win: the device's engine stops (memory only, files untouched) and the load is planned again.
+                    var alone = await DecidePlacementAsync(model, ModelSlots.Second(kind), _lifetime.Token).ConfigureAwait(false);
+                    await secondSup.StopAsync(_lifetime.Token).ConfigureAwait(false); // engine stop: slot 2 only
+                    decided = alone;
+                }
+
+                ks.Reserved = decided.Plan;
+            }
+            finally
+            {
+                _placeGate.Release();
+            }
+
+            var (placement, plan) = decided;
+            var vision = VisionOf(model);
+            var plannerBackend = PlannerFor(model).Backend;
+            var modelBytes = EffectiveModelBytes(model);
+            var ramBudgetBytes = _limits?.MemoryLimitBytes ?? _hardwareProfile?.RamBytes ?? 0;
+            var allowCpuFallback = !string.Equals(plannerBackend, "vulkan", StringComparison.OrdinalIgnoreCase)
+                && (ramBudgetBytes <= 0 || modelBytes <= 0 || modelBytes <= ramBudgetBytes);
+
+            void OnState(object? s, EngineStateChange c)
+            {
+                if (c.State == EngineState.Loading)
+                {
+                    ks.Progress = c.Progress;
+                }
+            }
+
+            sup.StateChanged += OnState;
+            try
+            {
+                ks.Progress = 0;
+                await StartWithCapFallbackAsync(sup, new EngineLaunchSpec
+                {
+                    Kind = kind,
+                    ModelId = model.ModelId,
+                    DisplayName = model.DisplayName,
+                    ModelFiles = vision.Weights,
+                    MmprojFile = vision.Mmproj,
+                    Placement = placement,
+                    SupportsTools = model.SupportsTools,
+                    SupportsReasoning = model.SupportsReasoning,
+                    Threads = ThreadsFor(model),
+                    MemoryLimitBytes = _limits is { } lim ? PerformanceModel.CapFor(lim.MemoryLimitBytes) : null,
+                    PreferredBackend = plannerBackend,
+                    AllowCpuFallback = allowCpuFallback,
+                }, kind).ConfigureAwait(false);
+                ks.LastPlan = plan;
+                ks.Reserved = null;
+                ks.LoadedSince = _o.Time.GetUtcNow();
+                ks.AutoLoadPaused = false;
+                ks.ResumeRetryUsed = false;
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
+                if (ModelSlots.KindOf(kind) == ModelKinds.Chat)
+                {
+                    _o.Scheduler.SetSlots(kind, Math.Max(1, placement.ParallelSlots));
+                }
+
+                Interlocked.Increment(ref _revision);
+            }
+            finally
+            {
+                ks.Reserved = null; // a failed load gives its reservation back
+                sup.StateChanged -= OnState;
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            ks.AutoLoadPaused = true;
+            ks.LastFailureCode = ex switch
+            {
+                EngineException ee => ee.ErrorCode,
+                ApiException ae => ae.Code,
+                _ => ErrorCodes.EngineError,
+            };
+            ks.LastFailureReason = ex.Message;
+            ks.LastFailureDetails = (ex as EngineException)?.Details
+                ?? sup.LastErrorDetails
+                ?? BuildFailureDetails(model, ex.Message, decided.Plan, _hardwareProfile);
+            _o.EngineLog?.Invoke("error", $"kind={kind} model={model.ModelId} failed={ex.Message}");
+            Interlocked.Increment(ref _revision);
+            EngineStateChanged?.Invoke(this, new EngineStateChange(kind, EngineState.Failed, 0, ex.Message));
+            throw;
+        }
+    }
+
+    private static long EffectiveModelBytes(ActiveModel model)
+    {
+        if (model.Entry is { TotalBytes: > 0 } e)
+        {
+            return e.TotalBytes;
+        }
+
+        long sum = 0;
+        foreach (var path in model.Files)
         {
             try
             {
-                decided = await DecidePlacementAsync(model, _lifetime.Token).ConfigureAwait(false);
+                if (File.Exists(path))
+                {
+                    sum += new FileInfo(path).Length;
+                }
             }
-            catch (ApiException ex) when (ex.Code == ErrorCodes.InsufficientMemory && !ModelSlots.IsSecond(kind) &&
-                HasDeviceClaim is { } claimed && !claimed(kind) && claimed(ModelSlots.Second(kind)) &&
-                Supervisor(ModelSlots.Second(kind)) is { State: not EngineState.Stopped } secondSup)
+            catch (IOException)
             {
-                // The PC's own model does not fit next to a device's second model. Only when it would fit without it does
-                // the PC's limit win: the device's engine stops (memory only, files untouched) and the load is planned again.
-                var alone = await DecidePlacementAsync(model, ModelSlots.Second(kind), _lifetime.Token).ConfigureAwait(false);
-                await secondSup.StopAsync(_lifetime.Token).ConfigureAwait(false); // engine stop: slot 2 only
-                decided = alone;
-            }
-
-            ks.Reserved = decided.Plan;
-        }
-        finally
-        {
-            _placeGate.Release();
-        }
-
-        var (placement, plan) = decided;
-        var vision = VisionOf(model);
-        void OnState(object? s, EngineStateChange c)
-        {
-            if (c.State == EngineState.Loading)
-            {
-                ks.Progress = c.Progress;
             }
         }
 
-        sup.StateChanged += OnState;
-        try
+        return sum;
+    }
+
+    private static CatalogueEntry? BuildInferredEntry(ActiveModel model)
+    {
+        var files = new List<CatalogueFile>();
+        foreach (var path in model.Files)
         {
-            ks.Progress = 0;
-            await StartWithCapFallbackAsync(sup, new EngineLaunchSpec
+            try
             {
-                Kind = kind,
-                ModelId = model.ModelId,
-                DisplayName = model.DisplayName,
-                ModelFiles = vision.Weights,
-                MmprojFile = vision.Mmproj,
-                Placement = placement,
-                SupportsTools = model.SupportsTools,
-                SupportsReasoning = model.SupportsReasoning,
-                Threads = ThreadsFor(model),
-                MemoryLimitBytes = _limits is { } lim ? PerformanceModel.CapFor(lim.MemoryLimitBytes) : null,
-            }, kind).ConfigureAwait(false);
-            ks.LastPlan = plan;
-            ks.Reserved = null;
-            ks.LoadedSince = _o.Time.GetUtcNow();
-            if (ModelSlots.KindOf(kind) == ModelKinds.Chat)
+                if (!File.Exists(path))
+                {
+                    continue;
+                }
+
+                var len = new FileInfo(path).Length;
+                var role = Path.GetFileName(path).Contains("mmproj", StringComparison.OrdinalIgnoreCase)
+                    ? FileRoles.Mmproj
+                    : null;
+                files.Add(new CatalogueFile
+                {
+                    Name = Path.GetFileName(path),
+                    Role = role,
+                    Size = len,
+                });
+            }
+            catch (IOException)
             {
-                _o.Scheduler.SetSlots(kind, Math.Max(1, placement.ParallelSlots));
+            }
+        }
+
+        if (files.Count == 0)
+        {
+            return null;
+        }
+
+        var weightBytes = files.Where(f => f.Role != FileRoles.Mmproj).Sum(f => f.Size);
+        if (weightBytes <= 0)
+        {
+            return null;
+        }
+
+        return new CatalogueEntry
+        {
+            Id = model.ModelId,
+            Kind = ModelSlots.KindOf(model.Kind),
+            DisplayName = model.DisplayName,
+            ContextDefault = model.ContextTokens > 0 ? model.ContextTokens : 4096,
+            ContextMax = Math.Max(32768, model.ContextTokens),
+            Files = files,
+            Memory = new ModelMemory
+            {
+                WeightsBytes = weightBytes,
+                NLayers = 99,
+            },
+        };
+    }
+
+    private static void ValidateSplitFilesOnDisk(ActiveModel model)
+    {
+        if (model.Files.Count == 0)
+        {
+            return;
+        }
+
+        var anyExists = model.Files.Any(f => !string.IsNullOrWhiteSpace(f) && File.Exists(f));
+        if (!anyExists)
+        {
+            return;
+        }
+
+        foreach (var path in model.Files)
+        {
+            if (File.Exists(path))
+            {
+                continue;
             }
 
-            Interlocked.Increment(ref _revision);
+            var name = Path.GetFileName(path);
+            throw new ApiException(ErrorCodes.ModelNotInstalled, $"Missing model file: {name}");
         }
-        finally
+
+        var weights = model.Files
+            .Where(f => !Path.GetFileName(f).Contains("mmproj", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        if (weights.Count > 0)
         {
-            ks.Reserved = null; // a failed load gives its reservation back
-            sup.StateChanged -= OnState;
+            var match = System.Text.RegularExpressions.Regex.Match(
+                Path.GetFileName(weights[0]),
+                @"-(\d{5})-of-(\d{5})\.gguf$",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if (match.Success && int.TryParse(match.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var expectedParts)
+                && expectedParts > 1 && weights.Count < expectedParts)
+            {
+                var dir = Path.GetDirectoryName(weights[0]) ?? "";
+                var prefix = Path.GetFileName(weights[0])[..match.Index];
+                for (var i = 1; i <= expectedParts; i++)
+                {
+                    var partName = $"{prefix}-{i:D5}-of-{expectedParts:D5}.gguf";
+                    var partPath = Path.Combine(dir, partName);
+                    if (!File.Exists(partPath))
+                    {
+                        throw new ApiException(ErrorCodes.ModelNotInstalled, $"Split model file is missing (part {i} of {expectedParts}): {partName}");
+                    }
+                }
+            }
         }
+    }
+
+    private static string BuildFailureDetails(ActiveModel model, string message, PlanResult? plan, HardwareProfile? hw)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"Error: {message}");
+        sb.AppendLine($"Model: {model.DisplayName} ({model.ModelId})");
+        if (model.Entry is { } entry)
+        {
+            sb.AppendLine($"Model size: {Gb(entry.TotalBytes)} GB ({model.Files.Count} file(s))");
+        }
+        else if (model.Files.Count > 0)
+        {
+            sb.AppendLine($"Files: {model.Files.Count}");
+        }
+
+        if (hw is not null)
+        {
+            var (_, gpuVram) = PerformanceModel.BestGpu(hw);
+            sb.AppendLine($"Hardware: RAM {Gb(hw.RamBytes)} GB, GPU {Gb(gpuVram)} GB");
+        }
+
+        if (plan is not null)
+        {
+            sb.AppendLine($"Planner: fits={plan.Fits}, gpu={Gb(plan.GpuBytes)} GB, cpu={Gb(plan.CpuBytes)} GB, reason={plan.Reason}");
+        }
+
+        return sb.ToString().TrimEnd();
     }
 
     private readonly SemaphoreSlim _placeGate = new(1, 1);
@@ -1483,6 +1779,11 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         public volatile PlanResult? Reserved;
         public double Progress;
         public DateTimeOffset? LoadedSince;
+        public volatile bool AutoLoadPaused;
+        public volatile bool ResumeRetryUsed;
+        public string? LastFailureCode;
+        public string? LastFailureReason;
+        public string? LastFailureDetails;
     }
 
     private sealed class SyncProgress<T>(Action<T> report) : IProgress<T>

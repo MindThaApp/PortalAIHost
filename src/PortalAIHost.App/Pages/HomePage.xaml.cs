@@ -12,7 +12,21 @@ public sealed partial class HomePage : Page
     {
         ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, suiteApps: AppServices.SuiteApps);
         ViewModel.Health.Navigate = tag => Go(tag, typeof(SettingsPage));
+        ViewModel.Live.CopyToClipboard = CopyText;
         InitializeComponent();
+    }
+
+    private static void CopyText(string text)
+    {
+        try
+        {
+            var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            package.SetText(text);
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+        }
     }
 
     public HomeViewModel ViewModel { get; }

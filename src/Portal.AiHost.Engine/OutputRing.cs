@@ -21,14 +21,18 @@ public sealed partial class OutputRing
     [GeneratedRegex("prompt|\"content\"|\"messages\"|user:|assistant:", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Sensitive();
 
+    /// <summary>True when a console line may carry prompt or reply text and must never be kept or logged.</summary>
+    public static bool IsSensitive(string? line) =>
+        string.IsNullOrWhiteSpace(line) || Sensitive().IsMatch(line);
+
     public void Add(string? line)
     {
-        if (string.IsNullOrWhiteSpace(line) || Sensitive().IsMatch(line))
+        if (IsSensitive(line))
         {
             return;
         }
 
-        if (line.Length > MaxLineLength)
+        if (line!.Length > MaxLineLength)
         {
             line = line[..MaxLineLength];
         }

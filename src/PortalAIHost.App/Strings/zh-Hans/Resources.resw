@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>已连接的应用</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>查看设备和应用</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>请求</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>已加载并就绪</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>正在准备...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>未加载。应用请求时会加载。</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>已加载</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>已选择 — 需要时自动加载</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>保持加载，使回答快速开始。</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>{0} 分钟没有请求后释放内存。</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} 个应用可以使用此模型</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>立即加载</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>操作未成功</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>今天</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>就绪 · 已加载 {0}</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>已加载 · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>忙碌 · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>忙碌</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>正在加载 · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>就绪 · 请求时加载 {0}</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>正在加载… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>已选择 · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>尚无模型</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>关</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>今天没有请求</value></data>
@@ -1194,7 +1194,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>使用 GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1905,4 +1905,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>当本地网络上的远程后端离线时，在此电脑的本地引擎上运行任务，而不是返回错误。</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>可变显存：{0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>您可以在 AMD Adrenalin 或电脑的 BIOS 中提高可变显存，以便在 GPU 上运行更大的模型。</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>失败: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>失败 · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>已选择</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>已加载</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>失败: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>操作未成功</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>模型加载失败</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>将诊断详细信息复制到剪贴板</value></data>
 </root>

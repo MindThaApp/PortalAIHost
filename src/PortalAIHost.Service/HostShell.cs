@@ -36,6 +36,9 @@ public sealed class HostShellOptions
     /// <summary>Reports which engine program files are present, for the health checks. Null: not checked.</summary>
     public Func<IReadOnlyList<EngineFileStatus>>? EngineFiles { get; init; }
 
+    /// <summary>Optional rotating log writer for engine pre-checks and diagnostics.</summary>
+    public Action<string, string>? EngineLog { get; init; }
+
     public required IHostKeyProtector KeyProtector { get; init; }
 
     /// <summary>Protects the client-mode device key and token (docs/client-mode-v1.md section 3). Null: client mode is not available.</summary>
@@ -480,6 +483,7 @@ public sealed class HostShell : IAsyncDisposable
             Settings = () => _settings.Current,
             Catalogue = _o.Catalogue,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            EngineLog = _o.EngineLog,
             HostVersion = _o.HostVersion,
             SafeMode = _marker.SafeMode,
             IdlePolicy = IdlePolicyFor,
@@ -1376,8 +1380,13 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    private static ActiveModel ToActive(StoredModel m) =>
-        new(m.Kind, m.Id, m.DisplayName, m.Files.Select(f => f.Path).ToList());
+    private ActiveModel ToActive(StoredModel m) =>
+        new(
+            m.Kind,
+            m.Id,
+            m.DisplayName,
+            m.Files.Select(f => f.Path).OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList(),
+            CatalogueEntry(m.Id));
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 

@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>APLIKASI TERHUBUNG</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Lihat perangkat dan aplikasi</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>PERMINTAAN</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Dimuat dan siap</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Sedang bersiap...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Belum dimuat. Model dimuat saat aplikasi memintanya.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Dimuat</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Dipilih — dimuat saat diperlukan</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Tetap dimuat agar jawaban cepat dimulai.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Membebaskan memori setelah {0} menit tanpa permintaan.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} aplikasi dapat menggunakan model ini</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Muat sekarang</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Itu tidak berhasil</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>HARI INI</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Siap · {0} dimuat</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Dimuat · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Sibuk · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Sibuk</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Memuat · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Siap · {0} dimuat saat diminta</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Memuat… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Dipilih · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Belum ada model</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Belum ada permintaan hari ini</value></data>
@@ -1194,7 +1194,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Gunakan GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1905,4 +1905,21 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Memori Grafis Variabel: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Anda dapat menaikkan Memori Grafis Variabel di AMD Adrenalin atau BIOS PC agar model yang lebih besar dapat berjalan di GPU.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Gagal: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Gagal · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Dipilih</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Dimuat</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Gagal: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Tidak berhasil</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model gagal dimuat</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
 </root>

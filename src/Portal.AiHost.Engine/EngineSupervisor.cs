@@ -62,6 +62,9 @@ public sealed class EngineSupervisorOptions
 
     /// <summary>Host log line sink (plain status lines only: never prompts, paths or keys).</summary>
     public Action<string>? Log { get; init; }
+
+    /// <summary>Optional rotating file log for engine pre-checks, commands, and stdout/stderr.</summary>
+    public EngineLogWriter? EngineLog { get; init; }
 }
 
 /// <summary>
@@ -90,6 +93,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     private CancellationTokenSource? _restartCts;
     private bool _restarting;
     private bool _forceCpu;
+    private string? _lastErrorDetails;
     private int _active;
     private long _lastActivityTicks = Stopwatch.GetTimestamp();
     private int _disposed;
@@ -136,6 +140,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     public IReadOnlyList<string> RecentOutput
     {
         get { lock (_sync) { return _run?.Ring.Snapshot() ?? Array.Empty<string>(); } }
+    }
+
+    /// <summary>Sanitized diagnostic details for the last failure (for Copy details).</summary>
+    public string? LastErrorDetails
+    {
+        get { lock (_sync) { return _lastErrorDetails; } }
     }
 
     public int ActiveRequests => Volatile.Read(ref _active);
@@ -220,6 +230,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 _requested = spec;
                 _crashes.Clear();
                 _restarting = false;
+                _lastErrorDetails = null;
             }
 
             await LaunchWithFallbackAsync(spec, ct).ConfigureAwait(false);
@@ -288,20 +299,24 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         try
         {
             Run run;
+            var allowCpuFallback = CanFallbackToCpu(spec);
+            var useCpu = VulkanMarkedBad && allowCpuFallback;
             try
             {
                 try
                 {
-                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                    run = await LaunchCoreAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
-                catch (EngineException) when (IsCudaAttempt(spec))
+                catch (EngineException ex) when (IsCudaAttempt(spec) && ex.ErrorCode != ErrorCodes.InsufficientMemory)
                 {
                     // The CUDA build died while loading: mark it bad and retry on the next build (Vulkan, then CPU).
                     MarkCudaBad("CUDA engine failed to load; using the Vulkan engine.");
-                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                    run = await LaunchCoreAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
             }
-            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
+            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec) && allowCpuFallback
+                && ex.ErrorCode is not (ErrorCodes.InsufficientMemory or ErrorCodes.ModelNotInstalled)
+                && !ex.Message.Contains("doesn't support", StringComparison.OrdinalIgnoreCase))
             {
                 // The Vulkan build died while loading (or was blocked by Windows): mark it bad and retry once on the CPU build.
                 var reason = ex.ErrorCode == ErrorCodes.EngineBlockedByWindows
@@ -320,11 +335,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
         catch (EngineException e)
         {
+            _o.EngineLog?.WriteLine("error", e.Message);
+            lock (_sync)
+            {
+                _lastErrorDetails = e.Details ?? e.Message;
+            }
+
             await CleanupFailedAsync().ConfigureAwait(false);
             SetState(EngineState.Failed, 0, e.Message);
             throw;
         }
     }
+
+    private static bool CanFallbackToCpu(EngineLaunchSpec spec) =>
+        spec.AllowCpuFallback
+        && !string.Equals(spec.PreferredBackend, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase);
 
     private bool IsVulkanAttempt(EngineLaunchSpec spec) =>
         _o.ResolveBinary(spec, false).Flavour == RuntimeProbe.Vulkan;
@@ -396,10 +421,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
 
         SetState(EngineState.Starting, 0, null, spec);
+        _o.EngineLog?.WriteCommand("launch", binary.ExePath, args);
         var ring = new OutputRing();
         var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
-        proc.OutputDataReceived += (_, e) => ring.Add(e.Data);
-        proc.ErrorDataReceived += (_, e) => ring.Add(e.Data);
+        proc.OutputDataReceived += (_, e) => { ring.Add(e.Data); _o.EngineLog?.WriteLine("stdout", e.Data); };
+        proc.ErrorDataReceived += (_, e) => { ring.Add(e.Data); _o.EngineLog?.WriteLine("stderr", e.Data); };
         try
         {
             if (!proc.Start())
@@ -451,7 +477,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Timeout = Timeout.InfiniteTimeSpan,
         };
         http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", endpoint.ApiKey);
-        var run = new Run(proc, http, ring, binary, spec, requested);
+        var run = new Run(proc, http, ring, binary, spec, requested, args);
         var wantedPriority = RequestedPriority;
         if (wantedPriority is { } wanted)
         {
@@ -522,16 +548,25 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             if (run.Proc.HasExited)
             {
                 var exitCode = run.Proc.ExitCode;
+                _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode})");
+                var snapshot = run.Ring.Snapshot();
                 var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
                 if (SmartAppControlPolicy.IsBlockedByWindows(null, exitCode, sacState))
                 {
                     var hasFallback = run.Binary.Flavour != RuntimeProbe.Cpu;
+                    var blockedMsg = SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback);
+                    var blockedDetails = LlamaLoadErrorParser.BuildDetails(
+                        run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
+                        snapshot, exitCode, blockedMsg, _o.EngineLog?.CurrentLogPath);
                     _o.Marks?.Mark(run.Binary.Flavour, _o.EngineTag, _o.DriverVersion?.Invoke(), SmartAppControlPolicy.ShortBlockedReason);
-                    throw new EngineException(ErrorCodes.EngineBlockedByWindows,
-                        SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback));
+                    throw new EngineException(ErrorCodes.EngineBlockedByWindows, blockedMsg, details: blockedDetails);
                 }
 
-                throw new EngineException(ClassifyExit(run), $"Engine exited during load (code {exitCode}).");
+                var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+                var details = LlamaLoadErrorParser.BuildDetails(
+                    run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
+                    snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
+                throw new EngineException(classified.ErrorCode, classified.UserMessage, details: details);
             }
 
             if (sw.Elapsed > timeout)
@@ -560,21 +595,8 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
     }
 
-    private static string ClassifyExit(Run run)
-    {
-        foreach (var line in run.Ring.Snapshot())
-        {
-            if (line.Contains("out of memory", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("failed to allocate", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("ErrorOutOfDeviceMemory", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("unable to allocate", StringComparison.OrdinalIgnoreCase))
-            {
-                return ErrorCodes.InsufficientMemory;
-            }
-        }
-
-        return ErrorCodes.EngineError;
-    }
+    private static string ClassifyExit(Run run) =>
+        LlamaLoadErrorParser.Classify(run.Ring.Snapshot(), run.Proc.HasExited ? run.Proc.ExitCode : -1).ErrorCode;
 
     private static int GetFreeLoopbackPort()
     {
@@ -811,6 +833,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             }
 
             var spec = _requested!;
+            var allowCpuFallback = CanFallbackToCpu(spec);
+            var exitCode = crashed.Proc.HasExited ? crashed.Proc.ExitCode : -1;
+            var snapshot = crashed.Ring.Snapshot();
+            var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+            _o.EngineLog?.WriteLine("exit", $"{crashed.Binary.Flavour} crashed (code {exitCode}): {classified.UserMessage}");
+
             if (crashed.Binary.Flavour == RuntimeProbe.Cuda)
             {
                 MarkCudaBad("CUDA engine crashed; restarting on the Vulkan engine.");
@@ -819,6 +847,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             var wasVulkan = crashed.Binary.Flavour == RuntimeProbe.Vulkan;
             if (wasVulkan)
             {
+                if (!allowCpuFallback || classified.ErrorCode == ErrorCodes.InsufficientMemory)
+                {
+                    var details = LlamaLoadErrorParser.BuildDetails(
+                        spec.ModelId, crashed.Binary.Flavour, crashed.Binary.ExePath, crashed.Args,
+                        snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
+                    lock (_sync)
+                    {
+                        _lastErrorDetails = details;
+                    }
+
+                    await CleanupFailedAsync().ConfigureAwait(false);
+                    SetState(EngineState.Failed, 0, classified.UserMessage);
+                    return;
+                }
+
                 MarkVulkanBad("Vulkan engine crashed; restarting on the CPU engine.");
             }
 
@@ -846,7 +889,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 {
                     await Task.Delay(backoff, token).ConfigureAwait(false);
                     await TearDownRunAsync(crashed).ConfigureAwait(false);
-                    await LaunchCoreAsync(spec, VulkanMarkedBad, token, keepIdleClock: true).ConfigureAwait(false);
+                    await LaunchCoreAsync(spec, VulkanMarkedBad && allowCpuFallback, token, keepIdleClock: true).ConfigureAwait(false);
                     return;
                 }
                 catch (OperationCanceledException)
@@ -1302,7 +1345,14 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 
     private sealed class Run
     {
-        public Run(Process proc, HttpClient http, OutputRing ring, EngineBinary binary, EngineLaunchSpec spec, EngineLaunchSpec requested)
+        public Run(
+            Process proc,
+            HttpClient http,
+            OutputRing ring,
+            EngineBinary binary,
+            EngineLaunchSpec spec,
+            EngineLaunchSpec requested,
+            IReadOnlyList<string> args)
         {
             Proc = proc;
             Http = http;
@@ -1310,6 +1360,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Binary = binary;
             Spec = spec;
             Requested = requested;
+            Args = args;
         }
 
         public Process Proc { get; }
@@ -1318,6 +1369,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         public EngineBinary Binary { get; }
         public EngineLaunchSpec Spec { get; }
         public EngineLaunchSpec Requested { get; }
+        public IReadOnlyList<string> Args { get; }
         public CancellationTokenSource Dead { get; } = new();
         public volatile bool StopRequested;
     }

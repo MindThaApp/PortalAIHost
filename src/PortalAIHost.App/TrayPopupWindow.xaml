@@ -109,8 +109,13 @@
                     </Border>
                 </Grid>
 
-                <InfoBar Severity="Error" IsClosable="True" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
-                         IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}" />
+                <InfoBar x:Uid="TrayActionErrorBar" Severity="Error" IsClosable="True" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
+                         IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="TrayCopyDetailsButton" Command="{x:Bind ViewModel.Live.CopyErrorDetailsCommand}"
+                                Visibility="{x:Bind ViewModel.Live.HasCopyDetails, Mode=OneWay}" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
             </StackPanel>
         </ScrollViewer>
 
