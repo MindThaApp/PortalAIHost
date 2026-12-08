@@ -299,9 +299,10 @@ public sealed class PackagingContractTests : IDisposable
         var noPdbGroup = doc.Descendants("PropertyGroup")
             .FirstOrDefault(g => g.Attribute("Condition")?.Value == "'$(NoPdb)' == 'true'");
         Assert.NotNull(noPdbGroup);
-        Assert.Equal("none", noPdbGroup!.Element("DebugType")?.Value);
-        Assert.Equal("false", noPdbGroup.Element("DebugSymbols")?.Value);
+        Assert.Equal("embedded", noPdbGroup!.Element("DebugType")?.Value);
+        Assert.Equal("true", noPdbGroup.Element("DebugSymbols")?.Value);
         Assert.Equal("false", noPdbGroup.Element("CopyOutputSymbolsToPublishDirectory")?.Value);
+        Assert.Equal("false", noPdbGroup.Element("CopyOutputSymbolsToOutputDirectory")?.Value);
 
         foreach (var token in new[]
         {

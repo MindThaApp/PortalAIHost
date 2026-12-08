@@ -16,9 +16,10 @@ function Assert-HardenedBuildConfiguration {
     $requiredProps = @(
         '<Deterministic>true</Deterministic>',
         '<NoPdb',
-        '<DebugType>none</DebugType>',
-        '<DebugSymbols>false</DebugSymbols>',
+        '<DebugType>embedded</DebugType>',
+        '<DebugSymbols>true</DebugSymbols>',
         '<CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>',
+        '<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>',
         '<EnableSourceLink>false</EnableSourceLink>',
         '<PathMap>',
         '_RepoRootDir',
