@@ -17,6 +17,7 @@ public sealed record CommandPaletteItem(
     Func<Task> Execute)
 {
     public bool HasShortcut => !string.IsNullOrEmpty(Shortcut);
+    public override string ToString() => Title;
 }
 
 /// <summary>

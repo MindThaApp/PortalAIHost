@@ -73,6 +73,15 @@ public static class AppServices
         }
         EngineTip = new EngineTipStore(stateFolder);
         IAppState state = AppOptions.SkipFirstRun ? new FixedAppState(true) : new AppStateStore(stateFolder);
+        if (AppOptions.LanguageOverride is { Length: > 0 } langOverride)
+        {
+            Controls.LanguagePicker.ApplyStored(langOverride);
+        }
+        else if (state is AppStateStore appStore)
+        {
+            Controls.LanguagePicker.ApplyStored(appStore.Language);
+            Controls.LanguagePicker.Persist = appStore.SaveLanguage;
+        }
         var embeddedCatalog = AppDirectoryCatalog.LoadEmbedded();
         var useRealSuitePlatform = AppOptions.Fake is null && !AppOptions.OffScreen && AppOptions.ShotDir is null;
         ISuiteAppPlatform suitePlatform = useRealSuitePlatform
@@ -175,19 +184,48 @@ public sealed class WinUiDispatcher : IUiDispatcher
     }
 }
 
-/// <summary>Reads text from Strings\en-US\Resources.resw. With --pseudo-loc every value is made longer and accented.</summary>
+/// <summary>Reads text from Strings resources via MRT Core (honoring unpackaged language overrides). With --pseudo-loc every value is made longer and accented.</summary>
 public sealed class ResourceStrings : IStrings
 {
     private readonly ResourceLoader _loader = new();
+    private readonly ResourceManager? _manager;
     private readonly bool _pseudo;
 
-    public ResourceStrings(bool pseudo) => _pseudo = pseudo;
+    public ResourceStrings(bool pseudo)
+    {
+        _pseudo = pseudo;
+        try { _manager = new ResourceManager(); }
+        catch (Exception) { }
+    }
 
     public string Get(string key)
     {
-        var text = _loader.GetString(key);
+        var text = ReadString(key);
         if (string.IsNullOrEmpty(text)) return key;
         return _pseudo ? PseudoLoc.Convert(text) : text;
+    }
+
+    private string? ReadString(string key)
+    {
+        if (_manager is not null && UiDirection.LanguageOverride is { Length: > 0 } lang)
+        {
+            try
+            {
+                var ctx = _manager.CreateResourceContext();
+                ctx.QualifierValues["Language"] = lang;
+                var candidate = _manager.MainResourceMap.TryGetValue("Resources/" + key.Replace('.', '/'), ctx);
+                if (candidate is not null && !string.IsNullOrEmpty(candidate.ValueAsString))
+                {
+                    return candidate.ValueAsString;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        try { return _loader.GetString(key); }
+        catch (Exception) { return null; }
     }
 
     public string Format(string key, params object[] args)

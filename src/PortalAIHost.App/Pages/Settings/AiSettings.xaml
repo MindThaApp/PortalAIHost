@@ -37,10 +37,10 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE8BD;" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                        <ctl:ChipWrap Grid.Column="1" Spacing="4">
                             <TextBlock x:Name="Anchor_notifications" x:Uid="SettingsNotificationsHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsNotificationsHelp" SubjectKey="SettingsNotificationsHeader" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
                     </Grid>
                 </ctl:SettingRow>
                 <ToggleSwitch x:Uid="SettingsNotifyDownloads" IsOn="{x:Bind ViewModel.NotifyDownloads, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
@@ -56,10 +56,10 @@
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE80F;" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                        <ctl:ChipWrap Grid.Column="1" Spacing="4">
                             <TextBlock x:Name="Anchor_homepc" x:Uid="SettingsHomePcHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsHomePcHelp" SubjectKey="SettingsHomePcHeader" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
                     </Grid>
                 </ctl:SettingRow>
                 <ComboBox x:Uid="SettingsHomeMode" ItemsSource="{x:Bind ViewModel.ModeChoices}" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}"
@@ -75,7 +75,7 @@
                           IsEnabled="{x:Bind ViewModel.HomePaired, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
                 <ToggleSwitch x:Uid="SettingsHomeUseRelay" IsOn="{x:Bind ViewModel.UseRelay, Mode=TwoWay}" Visibility="{x:Bind ViewModel.ShowUseRelay, Mode=OneWay}" />
                 <InfoBar IsOpen="{x:Bind ViewModel.HasHomeMessage, Mode=OneWay}" Message="{x:Bind ViewModel.HomeMessage, Mode=OneWay}" Severity="Warning" IsClosable="False" />
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <ctl:ChipWrap Spacing="8">
                     <Button x:Uid="SettingsHomePair" Command="{x:Bind ViewModel.PairHomePcCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE71B;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
@@ -88,8 +88,8 @@
                             <TextBlock x:Uid="SettingsHomeUnpairText" />
                         </StackPanel>
                     </Button>
-                    <ProgressRing IsActive="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" Width="18" Height="18" Visibility="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" />
-                </StackPanel>
+                    <ProgressRing IsActive="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" Width="18" Height="18" Visibility="{x:Bind ViewModel.HomeBusy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+                </ctl:ChipWrap>
             </StackPanel>
         </Border>
 

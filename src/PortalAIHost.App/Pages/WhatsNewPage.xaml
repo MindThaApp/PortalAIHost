@@ -5,13 +5,13 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <ScrollViewer IsTabStop="False">
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{x:Bind ViewModel.Heading}" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.Cards}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:WhatsNewCard">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
                             <StackPanel Spacing="4">
-                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
                                 <TextBlock Text="{x:Bind Body}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 <HyperlinkButton Visibility="{x:Bind HasLink}" Content="{x:Bind ShowMeText}" Tag="{x:Bind Page}" Click="OnShowMe" Padding="0,4" AutomationProperties.Name="{x:Bind ShowMeName}" />
                             </StackPanel>

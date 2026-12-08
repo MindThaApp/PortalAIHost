@@ -9,32 +9,34 @@
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid x:Name="TitleBarArea" Grid.Row="0" Background="Transparent">
+        <Grid x:Name="TitleBarArea" Grid.Row="0" Background="Transparent" ColumnSpacing="8">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="TitleLeadingInset" Width="0" />
+                <ColumnDefinition Width="Auto" MaxWidth="220" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="TitleTrailingInset" Width="138" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="8,0,0,0" Spacing="8" VerticalAlignment="Center">
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0" Spacing="8" VerticalAlignment="Center">
                 <Button x:Name="AppMenuButton" x:Uid="AppMenuButton" Width="32" Height="32" Padding="0"
                         Background="Transparent" BorderThickness="0" CornerRadius="4">
-                    <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-24.png" Width="24" Height="24" />
+                    <Image Source="ms-appx:///Assets/Square44x44Logo.targetsize-24.png" Width="24" Height="24"
+                           AutomationProperties.AccessibilityView="Raw" />
                     <Button.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                        <MenuFlyout x:Name="AppMenuFlyout" Placement="BottomEdgeAlignedLeft" Opening="OnAppMenuFlyoutOpening">
                             <MenuFlyoutItem x:Uid="MenuCommandPalette" Click="OnMenuPalette" KeyboardAcceleratorTextOverride="Ctrl+K">
-                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE721;" /></MenuFlyoutItem.Icon>
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE721;" AutomationProperties.AccessibilityView="Raw" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuSettings" Tag="settings" Click="OnMenuPage" KeyboardAcceleratorTextOverride="Ctrl+,">
                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="Setting" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuShortcuts" Click="OnMenuShortcuts">
-                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE765;" /></MenuFlyoutItem.Icon>
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE765;" AutomationProperties.AccessibilityView="Raw" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuWhatsNew" Tag="whatsnew" Click="OnMenuPage">
-                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE789;" /></MenuFlyoutItem.Icon>
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE789;" AutomationProperties.AccessibilityView="Raw" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuFeedback" Tag="about" Click="OnMenuPage">
-                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xED15;" /></MenuFlyoutItem.Icon>
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xED15;" AutomationProperties.AccessibilityView="Raw" /></MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem x:Uid="MenuAbout" Tag="about" Click="OnMenuPage" KeyboardAcceleratorTextOverride="F1">
                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="Help" /></MenuFlyoutItem.Icon>
@@ -42,18 +44,19 @@
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
-                <TextBlock x:Name="TitleText" VerticalAlignment="Center"
+                <TextBlock x:Name="TitleText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                            Style="{StaticResource CaptionTextBlockStyle}" IsHitTestVisible="False" />
             </StackPanel>
-            <Button x:Name="PaletteButton" x:Uid="PaletteTriggerButton" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+            <Button x:Name="PaletteButton" x:Uid="PaletteTriggerButton" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Height="28" Padding="10,0" CornerRadius="14" Click="OnMenuPalette"
                     Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                     BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
-                    <TextBlock x:Uid="PaletteTriggerLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                    <Border CornerRadius="4" Padding="5,1" Background="{ThemeResource ControlFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                    <TextBlock x:Name="PaletteTriggerLabel" x:Uid="PaletteTriggerLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="160" />
+                    <Border x:Name="PaletteShortcutBadge" CornerRadius="4" Padding="5,1" Background="{ThemeResource ControlFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" FlowDirection="LeftToRight">
                         <TextBlock Text="Ctrl+K" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </Border>
                 </StackPanel>
@@ -92,7 +95,7 @@
                     <Button x:Uid="UpdateButton" Click="OnUpdateClick">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE896;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock x:Uid="UpdateButtonText" />
+                            <TextBlock x:Uid="UpdateButtonText" TextWrapping="Wrap" />
                         </StackPanel>
                     </Button>
                 </InfoBar.ActionButton>
@@ -101,11 +104,11 @@
 
         <!-- Command Palette (Ctrl+K / Ctrl+Shift+P) -->
         <Grid x:Name="PaletteScrim" Grid.RowSpan="2" Visibility="{x:Bind Palette.IsOpen, Mode=OneWay}"
-              Background="{ThemeResource SmokeFillColorDefaultBrush}" PointerPressed="OnPaletteScrimPressed">
+              Background="{ThemeResource PaletteScrimBrush}" PointerPressed="OnPaletteScrimPressed">
             <Border x:Name="PaletteCard" MaxWidth="640" HorizontalAlignment="Stretch" VerticalAlignment="Top"
                     Margin="24,72,24,24" CornerRadius="8" Padding="12"
                     Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1"
+                    BorderBrush="{ThemeResource AppCardStrokeBrush}" BorderThickness="1"
                     PointerPressed="OnPaletteCardPressed">
                 <StackPanel Spacing="8">
                     <TextBox x:Name="PaletteInput" x:Uid="PaletteSearchInput" Height="40"
@@ -114,6 +117,7 @@
                     <ListView x:Name="PaletteList" ItemsSource="{x:Bind Palette.FilteredItems}"
                               SelectedIndex="{x:Bind Palette.SelectedIndex, Mode=TwoWay}"
                               IsItemClickEnabled="True" ItemClick="OnPaletteItemClick"
+                              ContainerContentChanging="OnPaletteContainerContentChanging"
                               MaxHeight="320" SelectionMode="Single">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:CommandPaletteItem">
@@ -131,7 +135,7 @@
                                     <Border Grid.Column="3" Visibility="{x:Bind HasShortcut}" CornerRadius="4" Padding="6,2"
                                             Background="{ThemeResource ControlFillColorDefaultBrush}"
                                             BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1"
-                                            VerticalAlignment="Center">
+                                            VerticalAlignment="Center" FlowDirection="LeftToRight">
                                         <TextBlock Text="{x:Bind Shortcut}" Style="{StaticResource CaptionTextBlockStyle}"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </Border>
@@ -143,7 +147,7 @@
                                Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Margin="8,4" TextWrapping="Wrap" />
                     <TextBlock Text="{x:Bind Palette.FooterTip, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="4,0" />
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="4,0" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
         </Grid>

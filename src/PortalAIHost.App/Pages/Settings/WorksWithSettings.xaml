@@ -128,13 +128,13 @@
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
                                                 <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                             </Border>
-                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
                                                 <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                             </Border>
-                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
+                                            <Border Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
                                                 <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                             </Border>
                                             <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
@@ -244,7 +244,7 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate x:DataType="vm:BackendModelRowViewModel">
-                                            <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="8" Padding="12,10" Opacity="{x:Bind ModelOpacity, Mode=OneWay}">
+                                            <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Opacity="{x:Bind ModelOpacity, Mode=OneWay}">
                                                 <StackPanel Spacing="8">
                                                     <Grid ColumnSpacing="12">
                                                         <Grid.ColumnDefinitions>
@@ -252,12 +252,12 @@
                                                             <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel Spacing="2">
-                                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <ctl:ChipWrap Spacing="8">
                                                                 <TextBlock Text="{x:Bind DisplayId, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" FlowDirection="LeftToRight" />
-                                                                <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind IsOffline, Mode=OneWay}">
+                                                                <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind IsOffline, Mode=OneWay}">
                                                                     <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
                                                                 </Border>
-                                                            </StackPanel>
+                                                            </ctl:ChipWrap>
                                                             <TextBlock Text="{x:Bind KindText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                         </StackPanel>
                                                         <CheckBox Grid.Column="1" x:Uid="SettingsWwShow" IsChecked="{x:Bind ShowToApps, Mode=TwoWay}" MinWidth="0" VerticalAlignment="Top"
@@ -351,26 +351,26 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0" Spacing="4">
-                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <ctl:ChipWrap Spacing="8">
                                                     <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
-                                                    <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind IsOffline, Mode=OneWay}">
+                                                    <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind IsOffline, Mode=OneWay}">
                                                         <TextBlock Text="{x:Bind OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
                                                     </Border>
-                                                </StackPanel>
-                                                <TextBlock Text="{x:Bind Address, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                                                </ctl:ChipWrap>
+                                                <TextBlock Text="{x:Bind Address, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                                                 <Grid ColumnSpacing="10">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto" />
                                                         <ColumnDefinition Width="*" />
                                                     </Grid.ColumnDefinitions>
-                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsGood, Mode=OneWay}">
                                                         <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                                     </Border>
-                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusNeedsAttention, Mode=OneWay}">
                                                         <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                                     </Border>
-                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
+                                                    <Border Grid.Column="0" Padding="10,3" CornerRadius="10" VerticalAlignment="Top" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{x:Bind StatusIsQuiet, Mode=OneWay}">
                                                         <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                                     </Border>
                                                     <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
@@ -428,39 +428,33 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE91B;" />
-                        <TextBlock Grid.Column="1" x:Uid="SettingsComfyTitle" Style="{StaticResource SettingsCardTitle}" />
-                        <ToggleSwitch Grid.Column="2" x:Uid="SettingsComfyEnable" IsOn="{x:Bind WorksWith.ComfyUi.Enabled, Mode=TwoWay}" />
+                        <TextBlock x:Name="ComfyTitleText" Grid.Column="1" x:Uid="SettingsComfyTitle" Style="{StaticResource SettingsCardTitle}" />
+                        <ToggleSwitch Grid.Column="2" x:Uid="SettingsComfyEnable" IsOn="{x:Bind WorksWith.ComfyUi.Enabled, Mode=TwoWay}"
+                                      AutomationProperties.LabeledBy="{x:Bind ComfyTitleText}" MinWidth="0" />
                     </Grid>
                     <TextBlock x:Uid="SettingsComfyDescription" Style="{StaticResource SettingsCardDescription}" />
-                    <Grid ColumnSpacing="8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBox x:Uid="SettingsComfyUrl" Text="{x:Bind WorksWith.ComfyUi.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                        <Button Grid.Column="1" x:Uid="SettingsComfySave" Click="OnComfySave" VerticalAlignment="Bottom" />
-                        <Button Grid.Column="2" x:Uid="SettingsComfyTest" Click="OnComfyTest" IsEnabled="{x:Bind WorksWith.ComfyUi.CanTest, Mode=OneWay}" VerticalAlignment="Bottom" />
-                    </Grid>
-                    <TextBlock Text="{x:Bind WorksWith.ComfyUi.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <ctl:SettingRow TextMinWidth="180" Spacing="8">
+                        <TextBox x:Uid="SettingsComfyUrl" Text="{x:Bind WorksWith.ComfyUi.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                        <ctl:ChipWrap Spacing="8" VerticalAlignment="Bottom">
+                            <Button x:Uid="SettingsComfySave" Click="OnComfySave" />
+                            <Button x:Uid="SettingsComfyTest" Click="OnComfyTest" IsEnabled="{x:Bind WorksWith.ComfyUi.CanTest, Mode=OneWay}" />
+                        </ctl:ChipWrap>
+                    </ctl:SettingRow>
+                    <TextBlock Text="{x:Bind WorksWith.ComfyUi.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <InfoBar IsOpen="{x:Bind WorksWith.ComfyUi.HasError, Mode=OneWay}" Message="{x:Bind WorksWith.ComfyUi.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False" />
 
                     <TextBlock x:Uid="SettingsComfyWorkflowsHeader" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level3" />
-                    <TextBlock x:Uid="SettingsComfyNoWorkflows" Visibility="{x:Bind WorksWith.ComfyUi.ShowNoWorkflows, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsComfyNoWorkflows" Visibility="{x:Bind WorksWith.ComfyUi.ShowNoWorkflows, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                     <ItemsControl ItemsSource="{x:Bind WorksWith.ComfyUi.Workflows}" Visibility="{x:Bind WorksWith.ComfyUi.HasWorkflows, Mode=OneWay}" IsTabStop="False">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:ComfyUiWorkflowRow">
-                                <Grid ColumnSpacing="12" Padding="0,4">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                <ctl:SettingRow TextMinWidth="160" Spacing="12" Margin="0,4">
                                     <StackPanel Spacing="2">
-                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                        <TextBlock Text="{x:Bind ModelId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind ModelId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" HorizontalAlignment="Left" TextWrapping="Wrap" />
                                     </StackPanel>
-                                    <Button Grid.Column="1" x:Uid="SettingsComfyRemoveWorkflow" Tag="{x:Bind Id}" Click="OnComfyRemoveWorkflow" VerticalAlignment="Center" />
-                                </Grid>
+                                    <Button x:Uid="SettingsComfyRemoveWorkflow" Tag="{x:Bind Id}" Click="OnComfyRemoveWorkflow" VerticalAlignment="Center" />
+                                </ctl:SettingRow>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -468,7 +462,7 @@
                     <Expander x:Uid="SettingsComfyImportExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                         <StackPanel Spacing="8">
                             <TextBox x:Uid="SettingsComfyWorkflowName" Text="{x:Bind WorksWith.ComfyUi.ImportName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBox x:Uid="SettingsComfyWorkflowJson" Text="{x:Bind WorksWith.ComfyUi.ImportJson, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="160" />
+                            <TextBox x:Uid="SettingsComfyWorkflowJson" Text="{x:Bind WorksWith.ComfyUi.ImportJson, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" FlowDirection="LeftToRight" MinHeight="80" MaxHeight="160" />
                             <Button x:Uid="SettingsComfyImportButton" Click="OnComfyImport" HorizontalAlignment="Left" />
                         </StackPanel>
                     </Expander>

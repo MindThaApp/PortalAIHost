@@ -51,11 +51,13 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
                 Padding = new Thickness(12),
                 CornerRadius = new CornerRadius(6),
                 Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
+                BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
+                BorderThickness = new Thickness(1),
                 Child = summary,
             };
             var problem = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"] };
 
-            var panel = new StackPanel { Spacing = 12, MinWidth = 400 };
+            var panel = new StackPanel { Spacing = 12, MinWidth = 280 };
             foreach (var child in new UIElement[] { name, scopes, rate, concurrent, days, never, summaryCard, problem })
                 panel.Children.Add(child);
 
@@ -65,7 +67,7 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
                 FlowDirection = UiDirection.Current,
                 RequestedTheme = ThemeOf(),
                 Title = _s.Get("Vm_ToolCreateTitle"),
-                Content = new ScrollViewer { Content = panel },
+                Content = new ScrollViewer { Content = panel, IsTabStop = false },
                 PrimaryButtonText = _s.Get("Vm_ToolCreateConfirm"),
                 CloseButtonText = _s.Get("Vm_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
@@ -144,11 +146,12 @@ public sealed partial class WinUiDialogService : IToolTokenDialogs
                 IsSpellCheckEnabled = false,
                 FontFamily = new FontFamily("Consolas"),
                 TextWrapping = TextWrapping.Wrap,
+                FlowDirection = FlowDirection.LeftToRight,
             };
             AutomationProperties.SetName(box, _s.Get("Vm_ToolTokenBoxName"));
             var copied = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = (Brush)Application.Current.Resources["SystemFillColorSuccessBrush"] };
             AutomationProperties.SetLiveSetting(copied, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
-            var panel = new StackPanel { Spacing = 12, MinWidth = 400 };
+            var panel = new StackPanel { Spacing = 12, MinWidth = 280 };
             foreach (var child in new UIElement[] { new TextBlock { Text = _s.Format("Vm_ToolTokenFor", name), TextWrapping = TextWrapping.Wrap }, box, note, copied })
                 panel.Children.Add(child);
 

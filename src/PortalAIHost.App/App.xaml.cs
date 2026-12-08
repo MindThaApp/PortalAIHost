@@ -28,7 +28,11 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         AppServices.Build();
-        if (AppServices.Shell.State is AppStateStore store)
+        if (AppOptions.LanguageOverride is { Length: > 0 } langOverride)
+        {
+            Controls.LanguagePicker.ApplyStored(langOverride);
+        }
+        else if (AppServices.Shell.State is AppStateStore store)
         {
             Controls.LanguagePicker.ApplyStored(store.Language);
             Controls.LanguagePicker.Persist = store.SaveLanguage;
@@ -57,7 +61,7 @@ public partial class App : Application
             var open = _window is not null;
             AppOptions.SetStartPage(page);
             var window = EnsureMainWindow();
-            window.Activate();
+            if (!AppOptions.NoActivate) window.Activate();
             if (open) AppServices.NavigateTo?.Invoke(page);
         }
         else EnsureMainWindow().Activate();

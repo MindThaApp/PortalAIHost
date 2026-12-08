@@ -32,10 +32,10 @@
                 <StackPanel x:Name="PairingPanel" Spacing="8" Visibility="{x:Bind ViewModel.PairingOpen, Mode=OneWay}">
                     <Border Style="{StaticResource SettingsDivider}" Margin="0,0,0,8" />
                     <TextBlock x:Uid="SettingsPairingSteps" TextWrapping="Wrap" />
-                    <TextBlock Text="{x:Bind ViewModel.PairingCode, Mode=OneWay}" FontSize="36" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+                    <TextBlock Text="{x:Bind ViewModel.PairingCode, Mode=OneWay}" FontSize="36" FontFamily="Consolas" IsTextSelectionEnabled="True" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
                     <Image x:Name="PairingQr" x:Uid="SettingsPairingQr" Width="220" Height="220" HorizontalAlignment="Left" />
                     <TextBlock Text="{x:Bind ViewModel.PairingAddressText, Mode=OneWay}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ctl:ChipWrap Spacing="8">
                         <Button x:Uid="SettingsPairingCopyLink" Click="OnCopyPairingLink">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE8C8;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
@@ -48,7 +48,7 @@
                                 <TextBlock x:Uid="SettingsPairingCancelText" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                    </ctl:ChipWrap>
                     <TextBlock Text="{x:Bind ViewModel.PairingExpiryText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                     <TextBlock Text="{x:Bind ViewModel.PairingFingerprintText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" IsTextSelectionEnabled="True" />
                 </StackPanel>
@@ -86,15 +86,15 @@
                                     <TextBlock Text="{x:Bind LastSeenText}" Style="{StaticResource SettingsCardDescription}" />
                                     <ToggleSwitch x:Uid="SettingsDeviceModelControl" IsOn="{x:Bind ModelControl}" Tag="{x:Bind DeviceId}" Toggled="OnModelControlToggled"
                                                   AutomationProperties.Name="{x:Bind ModelControlAutomation}" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind HasLoaded}">
+                                    <ctl:ChipWrap Spacing="8" Visibility="{x:Bind HasLoaded}">
                                         <TextBlock Text="{x:Bind LoadedByText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         <Button x:Uid="SettingsTakeBack" Tag="{x:Bind TakeBackKind}" Click="OnTakeBack" AutomationProperties.Name="{x:Bind TakeBackAutomation}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <FontIcon Glyph="&#xE7A7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                                <FontIcon Glyph="&#xE7A7;" FontSize="14" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock x:Uid="SettingsTakeBackLabel" />
                                             </StackPanel>
                                         </Button>
-                                    </StackPanel>
+                                    </ctl:ChipWrap>
                                 </StackPanel>
                                 <Button x:Uid="SettingsRemoveDevice" Tag="{x:Bind DeviceId}" Click="OnRemoveDevice"
                                         AutomationProperties.Name="{x:Bind RemoveAutomation}" VerticalAlignment="Center">

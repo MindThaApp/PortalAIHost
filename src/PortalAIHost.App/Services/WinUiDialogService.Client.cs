@@ -49,7 +49,12 @@ public sealed partial class WinUiDialogService
         {
             var paired = false;
             var intro = new TextBlock { Text = _s.Get("Vm_PairIntro"), TextWrapping = TextWrapping.Wrap };
-            var linkBox = new TextBox { PlaceholderText = _s.Get("Vm_PairLinkPlaceholder"), AcceptsReturn = false };
+            var linkBox = new TextBox
+            {
+                PlaceholderText = _s.Get("Vm_PairLinkPlaceholder"),
+                AcceptsReturn = false,
+                FlowDirection = FlowDirection.LeftToRight,
+            };
             AutomationProperties.SetName(linkBox, _s.Get("Vm_PairLinkName"));
             var paste = PasteButton(vm);
             var pcText = new TextBlock { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
@@ -57,8 +62,10 @@ public sealed partial class WinUiDialogService
             var nameBox = new TextBox { Header = _s.Get("Vm_PairDeviceName"), MaxLength = 64 };
             AutomationProperties.SetName(nameBox, _s.Get("Vm_PairDeviceName"));
             var progress = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
-            progress.Children.Add(new ProgressRing { IsActive = true, Width = 20, Height = 20 });
-            progress.Children.Add(new TextBlock { Text = _s.Get("Vm_PairWorking"), VerticalAlignment = VerticalAlignment.Center });
+            var ring = new ProgressRing { IsActive = true, Width = 20, Height = 20 };
+            AutomationProperties.SetAccessibilityView(ring, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+            progress.Children.Add(ring);
+            progress.Children.Add(new TextBlock { Text = _s.Get("Vm_PairWorking"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
             var error = new TextBlock
             {
                 TextWrapping = TextWrapping.Wrap,
@@ -66,7 +73,7 @@ public sealed partial class WinUiDialogService
             };
             AutomationProperties.SetLiveSetting(error, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
 
-            var panel = new StackPanel { Spacing = 12, MinWidth = 380 };
+            var panel = new StackPanel { Spacing = 12, MinWidth = 280 };
             foreach (var child in new UIElement[] { intro, linkBox, paste, pcText, fingerprint, nameBox, progress, error })
                 panel.Children.Add(child);
 
@@ -134,7 +141,9 @@ public sealed partial class WinUiDialogService
     {
         var button = new Button { HorizontalAlignment = HorizontalAlignment.Left };
         var content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        content.Children.Add(new FontIcon { Glyph = "", FontSize = 16 });
+        var icon = new FontIcon { Glyph = "", FontSize = 16 };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        content.Children.Add(icon);
         content.Children.Add(new TextBlock { Text = _s.Get("Vm_PairPaste") });
         button.Content = content;
         AutomationProperties.SetName(button, _s.Get("Vm_PairPaste"));

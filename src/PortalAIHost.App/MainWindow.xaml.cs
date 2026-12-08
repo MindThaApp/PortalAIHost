@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Palette = new CommandPaletteViewModel(AppServices.Strings, BuildPaletteItems);
         Palette.Closed += () => ContentFrame.Focus(FocusState.Programmatic);
         InitializeComponent();
+        Bindings?.Initialize();
         _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
@@ -39,8 +40,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
-        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); };
-        Root.SizeChanged += (_, _) => UpdateCaptionRegions();
+        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateTitleBarLayout(); UpdateCaptionRegions(); };
+        Root.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppServices.Appearance = this;
@@ -85,7 +86,9 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             _updateCts.Cancel();
             _shell.Dispose();
         };
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(
+            AppOptions.WindowWidth ?? 1100,
+            AppOptions.WindowHeight ?? 760));
         if (AppOptions.OffScreen)
             AppWindow.Move(new Windows.Graphics.PointInt32(-3000, 100));
         if (AppOptions.ShotDir is { Length: > 0 } shotDir) StartShotWatcher(shotDir);
@@ -205,6 +208,42 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AppearanceMetrics.Instance.Set(prefs);
         ContentFrame.FontSize = AppearanceMath.BodyFontSize(prefs.TextStep);
         ApplyTitleBarColours();
+    }
+
+    private void UpdateTitleBarLayout()
+    {
+        var width = Root.ActualWidth;
+        if (width <= 0) return;
+
+        // Compact the title bar search pill at narrow widths so it never collides with TitleText or caption buttons.
+        PaletteShortcutBadge.Visibility = width >= 580 ? Visibility.Visible : Visibility.Collapsed;
+        PaletteTriggerLabel.Visibility = width >= 440 ? Visibility.Visible : Visibility.Collapsed;
+        PaletteTriggerLabel.MaxWidth = width < 580 ? 110 : 180;
+        TitleText.Visibility = width >= 400 ? Visibility.Visible : Visibility.Collapsed;
+
+        if (AppWindowTitleBar.IsCustomizationSupported() && Root.XamlRoot is { } xr)
+        {
+            var scale = Math.Max(1.0, xr.RasterizationScale);
+            var leftDip = AppWindow.TitleBar.LeftInset / scale;
+            var rightDip = AppWindow.TitleBar.RightInset / scale;
+            var rtl = Root.FlowDirection == FlowDirection.RightToLeft;
+            TitleLeadingInset.Width = new GridLength(rtl ? rightDip : leftDip);
+            TitleTrailingInset.Width = new GridLength(rtl ? leftDip : rightDip);
+        }
+    }
+
+    private void OnAppMenuFlyoutOpening(object? sender, object e)
+    {
+        UiDirection.ApplyToFlyout(sender as Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase);
+    }
+
+    private void OnPaletteContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        if (args.Item is CommandPaletteItem item && args.ItemContainer is not null)
+        {
+            var label = item.HasShortcut ? $"{item.Title}, {item.Group}, {item.Shortcut}" : $"{item.Title}, {item.Group}";
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(args.ItemContainer, label);
+        }
     }
 
     private bool ReducedMotion => AppearanceMath.ReducedMotion(_prefs.Motion, _uiSettings.AnimationsEnabled);
