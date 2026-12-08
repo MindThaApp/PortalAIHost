@@ -1395,7 +1395,8 @@ public sealed class HostShell : IAsyncDisposable
             m.Id,
             m.DisplayName,
             SplitGguf.OrderFiles(m.Files, f => f.Path).Select(f => f.Path).ToList(),
-            CatalogueEntry(m.Id));
+            CatalogueEntry(m.Id),
+            CheckFilesExist: m.Origin == ModelOrigin.External);
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 

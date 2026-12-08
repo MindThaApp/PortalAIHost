@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>详细信息</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>打开文件夹</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>添加你自己的模型...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>选择你已有的 .gguf 文件。主机会在模型文件夹中创建自己的副本。仅复制；你的原始文件不会被更改或移动。</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>选择您已有的 .gguf 文件。主机将就地链接而不复制；您的原文件不会被修改、移动或删除。</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>由你添加</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>适配性未知：主机无法判断此模型在你的电脑上需要多少内存。请试试看。</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} 将从主机的模型文件夹中移除。那是主机自己的副本：你选择的原始文件不会被触及。</value></data>
@@ -926,8 +926,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>模型搜索未完成：{0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>正在搜索模型... 已找到 {0} 个</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>正在搜索模型...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>已缺失</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>此模型文件已不在磁盘上的原始路径中。请选择“从列表中移除”以忘记该路径。</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>已缺失，请重新链接或移除</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>此模型文件已不在磁盘上的原路径。请选择“重新链接...”以指定新位置，或选择“从列表中移除”以忘记它。</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>移除监视的文件夹 {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>来自 ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>在此电脑上找到</value></data>
@@ -937,6 +937,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>来自 LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>来自 Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>监视的文件夹</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>从列表中移除此模型，不删除或更改磁盘上的任何文件</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>从列表中移除此模型，不删除或更改磁盘上的任何文件</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在磁盘上选择此已链接模型文件的新位置</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在磁盘上选择此已链接模型文件的新位置</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>重新链接...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>重新链接 {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>复制到 Host 文件夹</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>是否将 {0} ({1}) 复制到 Portal AI Host 的模型文件夹中？原文件将保留在原位。</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>复制到 Host 文件夹 ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>在 Portal AI Host 自己的模型文件夹中创建单独副本。原文件保持不变。</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>复制到 Host 文件夹？</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>已就地链接 {0}，未进行复制。</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>正在就地链接您的模型...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>已链接</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>来自便携版 Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>来自商店版 Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>不支持</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>无法读取此 GGUF 文件，或它使用了不受支持的版本。</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>此 GGUF 模型用于图像或视频扩散，无法在聊天引擎中运行。</value></data>
@@ -1239,8 +1256,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>就地链接您已有的 .gguf 文件而不复制。您的原文件永远不会被修改、移动或删除。</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>就地链接您已有的 .gguf 文件而不复制。您的原文件永远不会被修改、移动或删除。</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

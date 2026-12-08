@@ -129,7 +129,13 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         SendAsync(ControlTypes.VerifyModel, new VerifyModelCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.VerifyModelCommand, ct);
 
     public Task ImportModelAsync(string path, CancellationToken ct = default) =>
-        SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path }, AiHostJsonContext.Default.ImportModelCommand, ct);
+        ImportModelAsync(path, copyIntoStore: false, ct);
+
+    public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path, CopyIntoStore = copyIntoStore }, AiHostJsonContext.Default.ImportModelCommand, ct);
+
+    public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.RelinkModel, new RelinkModelCommand { CatalogueId = catalogueId, Path = newPath }, AiHostJsonContext.Default.RelinkModelCommand, ct);
 
     public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.GroupSplitModels, AiHostJsonContext.Default.GroupSplitModelsResult, ct);

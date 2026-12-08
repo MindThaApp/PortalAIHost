@@ -24,7 +24,8 @@ public sealed record ActiveModel(
     bool SupportsTools = false,
     bool SupportsReasoning = false,
     int EmbeddingDimensions = 0,
-    PlacementOverride? Override = null);
+    PlacementOverride? Override = null,
+    bool CheckFilesExist = false);
 
 /// <summary>
 /// A placement a paired device with Model control asked for. It can only lower what the PC allows: a PC setting of
@@ -938,6 +939,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private async Task LoadCoreAsync(string kind, ActiveModel model, IEngineSupervisor sup, KindState ks)
     {
         await Task.Yield();
+        if (model.CheckFilesExist && (model.Files.Count == 0 || model.Files.Any(f => string.IsNullOrWhiteSpace(f) || !File.Exists(f))))
+        {
+            throw new ApiException(ErrorCodes.NoModel, "This model file is missing from disk. Relink or remove it in Models.")
+            {
+                Details = new() { ["kind"] = JsonSerializer.SerializeToElement(kind, AiHostJsonContext.Default.String) },
+            };
+        }
+
         (Placement Placement, PlanResult? Plan) decided = default;
 
         try

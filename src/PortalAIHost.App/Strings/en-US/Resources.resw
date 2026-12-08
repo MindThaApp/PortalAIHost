@@ -470,7 +470,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Details</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Open folder</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Add your own model...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pick a .gguf file you already have. The host makes its own copy in the models folder. Makes a copy; your original file is not changed or moved.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pick a .gguf file you already have. The host links it in place without copying; your original file is not changed, moved, or deleted.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Added by you</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Unknown fit: the host cannot tell how much memory this model needs on your PC. Try it and see.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} will be removed from the host's models folder. That is the host's own copy: the original file you picked is not touched.</value></data>
@@ -933,8 +933,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Model search did not finish: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Searching for models... {0} found so far</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Searching for models...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Missing</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>This model file is no longer at its original path on disk. Choose Remove from list to forget it.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Missing, relink or remove</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>This model file is no longer at its original path on disk. Choose Relink to pick its new location, or Remove from list to forget it.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Remove watched folder {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>From ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Found on this PC</value></data>
@@ -944,6 +944,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>From LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>From Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Watched folder</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting or changing any file on disk</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting or changing any file on disk</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pick the new location of this linked model file on disk</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pick the new location of this linked model file on disk</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Relink...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Relink {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copy into Host&apos;s folder</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copy {0} ({1}) into Portal AI Host&apos;s own models folder? The original file stays where it is.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copy into Host&apos;s folder ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Make a separate copy inside Portal AI Host&apos;s own models folder. The original file stays untouched.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copy into Host&apos;s folder?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>Linked {0} in place without copying.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Linking your model in place...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Linked</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>From Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>From Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Unsupported</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>This GGUF file could not be read or uses an unsupported version.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>This GGUF model is for image or video diffusion and cannot run in the chat engine.</value></data>
@@ -1262,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Link a .gguf file you already have in place without copying it. Your original file is never changed, moved, or deleted.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Link a .gguf file you already have in place without copying it. Your original file is never changed, moved, or deleted.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

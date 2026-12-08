@@ -193,6 +193,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         DiscoverySources.ComfyUi => s.Get("Vm_Source_ComfyUi"),
         DiscoverySources.Watched => s.Get("Vm_Source_Watched"),
         DiscoverySources.DriveScan => s.Get("Vm_Source_DriveScan"),
+        DiscoverySources.PortalStore => s.Get("Vm_Source_PortalStore"),
+        DiscoverySources.PortalPortable => s.Get("Vm_Source_PortalPortable"),
         _ => "",
     };
 
@@ -243,6 +245,12 @@ public sealed partial class ModelRowViewModel : ObservableObject
     /// <summary>Fixed reason code (<see cref="FitReasons"/>), or null when the model fits.</summary>
     public string? FitReason { get; }
     public bool ExistingCopy { get; }
+    public bool IsLinked => ExistingCopy && !InOldFolder && !Missing && !ReadOnlyDiscovery;
+    public string LinkedBadgeText => _s.Get("Vm_LinkedBadge");
+    public string CopyIntoHostText => SizeBytes > 0 ? _s.Format("Vm_CopyIntoHostFormat", SizeText) : _s.Get("Vm_CopyIntoHost");
+    public string CopyIntoHostTip => _s.Get("Vm_CopyIntoHostTip");
+    internal bool HasEnoughSpaceForCopy => _freeDiskBytes <= 0 || RequiredDiskBytes <= 0 || _freeDiskBytes >= RequiredDiskBytes;
+    internal long FreeDiskBytes => _freeDiskBytes;
 
     /// <summary>A model file the user added ("Add your own model"): the host holds its own copy; fit is not estimated.</summary>
     public bool UserAdded { get; }
@@ -268,6 +276,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string AutoRemove => _s.Format("Vm_AutoRemove", Name);
     public string AutoCheck => _s.Format("Vm_AutoCheck", Name);
     public string AutoRedownload => _s.Format("Vm_AutoRedownload", Name);
+    public string AutoRelink => _s.Format("Vm_AutoRelink", Name);
 
     [ObservableProperty] private bool _installed;
     [ObservableProperty] private bool _active;
@@ -299,6 +308,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _damaged;
     [ObservableProperty] private bool _canCheck;
     [ObservableProperty] private bool _canRedownload;
+    [ObservableProperty] private bool _canRelink;
+    [ObservableProperty] private bool _canCopyIntoStore;
     [ObservableProperty] private bool _hasSecondaryActions;
 
     public bool HasCheckText => CheckText.Length > 0;
@@ -395,10 +406,13 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanShowInFolder = FilePath is { Length: > 0 } fp && !Missing && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
-        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanStopUsing || CanRemove;
+        CanRelink = !InOldFolder && ExistingCopy && Missing && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanCopyIntoStore = !InOldFolder && Installed && ExistingCopy && !Missing && !IsUnsupported && !ReadOnlyDiscovery && !Removing && !Checking
+            && FilePath is { Length: > 0 } fpCopy && fpCopy.EndsWith(".gguf", StringComparison.OrdinalIgnoreCase);
+        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanCopyIntoStore || CanStopUsing || CanRemove;
         if (ReadOnlyDiscovery)
         {
-            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = ShowProgress = false;
+            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = CanRelink = CanCopyIntoStore = ShowProgress = false;
             CanShowInFolder = FilePath is { Length: > 0 } fp2 && File.Exists(fp2);
             HasSecondaryActions = HasLocation;
             TooBig = false;
@@ -415,7 +429,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         {
             ShowProgress = true;
             ProgressText = _s.Get("Vm_Removing");
-            CanPause = CanResume = CanCancel = CanDownload = false;
+            CanPause = CanResume = CanCancel = CanDownload = CanRelink = CanCopyIntoStore = false;
         }
 
         TooBig = !FitsThisPc && !Installed && !ComingSoon;
@@ -424,7 +438,9 @@ public sealed partial class ModelRowViewModel : ObservableObject
             : Missing ? _s.Get("Vm_MissingBadge")
             : IsUnsupported ? _s.Get("Vm_UnsupportedBadge")
             : Damaged ? _s.Get("Vm_DamagedBadge")
-            : Active ? FormatActiveStateBadge() : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
+            : Active ? FormatActiveStateBadge()
+            : ExistingCopy ? ""
+            : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
     }
 
     private string FormatActiveStateBadge()
@@ -475,6 +491,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [RelayCommand] private Task CheckAsync() => _owner.CheckAsync(this);
     [RelayCommand] private Task CancelCheckAsync() => _owner.CancelStoreOperationAsync();
     [RelayCommand] private Task RedownloadAsync() => _owner.RedownloadAsync(this);
+    [RelayCommand] private Task RelinkAsync() => _owner.RelinkAsync(this);
+    [RelayCommand] private Task CopyIntoHostAsync() => _owner.CopyIntoHostAsync(this);
 }
 
 /// <summary>Models page: what suits this PC, downloads, where files go.</summary>
@@ -935,8 +953,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>
-    /// "Add your own model": the only entry point. Asks for a .gguf file, then has the host copy it into its models
-    /// folder; progress and the result arrive as events. Pro gating, when it comes, goes at the top of this method.
+    /// "Add your own model": picks a .gguf file and links it in place by default (zero copy, read-only).
+    /// Progress and the result arrive as events.
     /// </summary>
     [RelayCommand]
     private async Task AddOwnModelAsync()
@@ -944,8 +962,42 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         if (_picker is null || StoreBusy) return;
         var path = await _picker.PickModelFileAsync();
         if (string.IsNullOrEmpty(path)) return;
+        _ui.Post(() => { StoreBusy = true; StoreBusyPercent = 0; StoreBusyLine = _s.Get("Vm_LinkRunning"); });
+        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path, copyIntoStore: false));
+        if (error is not null)
+        {
+            _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });
+        }
+    }
+
+    /// <summary>Picks the new location on disk for a missing linked model and updates the link in place.</summary>
+    public async Task RelinkAsync(ModelRowViewModel row)
+    {
+        if (_picker is null) return;
+        var newPath = await _picker.PickModelFileAsync();
+        if (string.IsNullOrEmpty(newPath)) return;
+        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, newPath)))
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Explicit opt-in secondary action: copies a linked model file into the host's own models folder.</summary>
+    public async Task CopyIntoHostAsync(ModelRowViewModel row)
+    {
+        if (row.FilePath is not { Length: > 0 } path || StoreBusy) return;
+        if (!row.HasEnoughSpaceForCopy)
+        {
+            _ui.Post(() => ErrorLine = _s.Format("Vm_NotEnoughDiskSpace", Fmt.Bytes(row.RequiredDiskBytes), Fmt.Bytes(row.FreeDiskBytes)));
+            return;
+        }
+
+        var ok = await _dialogs.ConfirmAsync(_s.Get("Vm_CopyIntoHostTitle"),
+            _s.Format("Vm_CopyIntoHostBody", row.Name, row.SizeText),
+            row.CopyIntoHostText, _s.Get("Vm_Cancel"));
+        if (!ok) return;
         _ui.Post(() => { StoreBusy = true; StoreBusyPercent = 0; StoreBusyLine = _s.Format("Vm_ImportRunning", 0); });
-        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path));
+        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path, copyIntoStore: true));
         if (error is not null)
         {
             _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });

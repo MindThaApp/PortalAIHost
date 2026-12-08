@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Chi tiết</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Mở thư mục</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Thêm mô hình của bạn...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Chọn một tệp .gguf bạn đã có. Máy chủ sẽ tạo bản sao riêng trong thư mục mô hình. Đây là bản sao; tệp gốc của bạn không bị thay đổi hay di chuyển.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Chọn tệp .gguf bạn đã có. Máy chủ sẽ liên kết tại chỗ mà không sao chép; tệp gốc của bạn không bị sửa đổi, di chuyển hay xóa.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Do bạn thêm</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Không rõ mức phù hợp: máy chủ không xác định được mô hình này cần bao nhiêu bộ nhớ trên PC của bạn. Hãy thử và xem.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} sẽ bị xóa khỏi thư mục mô hình của máy chủ. Đó là bản sao riêng của máy chủ: tệp gốc bạn đã chọn không bị động đến.</value></data>
@@ -923,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Tìm kiếm mô hình chưa hoàn tất: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Đang tìm mô hình... đã thấy {0}</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Đang tìm mô hình...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Bị thiếu</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Tệp mô hình này không còn ở đường dẫn ban đầu trên đĩa. Chọn Xóa khỏi danh sách để bỏ qua.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Bị thiếu, liên kết lại hoặc gỡ</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Tệp mô hình này không còn ở đường dẫn ban đầu trên đĩa. Chọn Liên kết lại để chọn vị trí mới hoặc Xóa khỏi danh sách để quên nó.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Gỡ thư mục theo dõi {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Từ ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Tìm thấy trên PC này</value></data>
@@ -934,6 +934,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Từ LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Từ Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Thư mục theo dõi</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gỡ mô hình này khỏi danh sách mà không xóa hoặc thay đổi bất kỳ tệp nào trên đĩa</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gỡ mô hình này khỏi danh sách mà không xóa hoặc thay đổi bất kỳ tệp nào trên đĩa</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Gỡ</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn vị trí mới trên đĩa cho tệp mô hình được liên kết này</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn vị trí mới trên đĩa cho tệp mô hình được liên kết này</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Liên kết lại...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Liên kết lại {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Sao chép vào thư mục Host</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Sao chép {0} ({1}) vào thư mục mô hình riêng của Portal AI Host? Tệp gốc vẫn giữ nguyên tại chỗ.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Sao chép vào thư mục Host ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Tạo một bản sao riêng trong thư mục mô hình của Portal AI Host. Tệp gốc vẫn nguyên vẹn.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Sao chép vào thư mục Host?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>Đã liên kết {0} tại chỗ mà không sao chép.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Đang liên kết mô hình tại chỗ...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Đã liên kết</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Từ Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Từ Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Không hỗ trợ</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Không thể đọc tệp GGUF này hoặc tệp dùng phiên bản không được hỗ trợ.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Mô hình GGUF này dùng cho khuếch tán ảnh hoặc video và không thể chạy trong công cụ trò chuyện.</value></data>
@@ -1236,8 +1253,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Liên kết tệp .gguf bạn đã có ngay tại chỗ mà không sao chép. Tệp gốc của bạn không bao giờ bị sửa đổi, di chuyển hoặc xóa.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Liên kết tệp .gguf bạn đã có ngay tại chỗ mà không sao chép. Tệp gốc của bạn không bao giờ bị sửa đổi, di chuyển hoặc xóa.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

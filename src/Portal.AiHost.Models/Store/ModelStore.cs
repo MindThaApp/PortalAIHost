@@ -1350,7 +1350,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
     private static async Task<string> CopyNewAsync(string source, string dest, CancellationToken ct)
     {
         using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        await using var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, useAsync: true);
+        await using var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 1 << 20, useAsync: true);
         await using var output = new FileStream(dest, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1 << 20, useAsync: true);
         var buffer = new byte[1 << 20];
         int n;
@@ -1367,7 +1367,7 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
 
     internal static async Task<string> HashFileAsync(string path, CancellationToken ct)
     {
-        await using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, useAsync: true);
+        await using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 1 << 20, useAsync: true);
         return Convert.ToHexStringLower(await SHA256.HashDataAsync(input, ct).ConfigureAwait(false));
     }
 

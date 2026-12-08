@@ -115,11 +115,41 @@ public class ModelDiscoveryViewModelTests
         Assert.True(missing.Missing);
         Assert.Equal("Vm_Source_Jan", missing.SourceBadge);
         Assert.Equal("Vm_MissingBadge", missing.Badge);
+        Assert.False(missing.IsLinked);
+        Assert.True(missing.CanRelink);
+        Assert.False(missing.CanCopyIntoStore);
         Assert.Equal(0.55, missing.RowOpacity);
         Assert.Equal("Vm_MissingTooltip", missing.UnsupportedTooltip);
         Assert.False(missing.CanActivate);
         Assert.False(missing.CanShowInFolder);
         Assert.True(missing.CanStopUsing);
+    }
+
+    [Fact]
+    public async Task MissingLinkedRowCanBeRelinkedViaPicker()
+    {
+        using var rig = new Rig(FakeScenario.Linked);
+        var picker = new FakeDiscoveryPicker(filePath: @"D:\Moved\vanished-new.gguf");
+        using var vm = new ModelsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs, picker: picker);
+        await vm.LoadAsync();
+
+        var linked = vm.Models.Single(m => m.Id == "ext-store-qwen-72b");
+        Assert.True(linked.IsLinked);
+        Assert.Equal("Vm_Source_PortalStore", linked.SourceBadge);
+        Assert.True(linked.CanCopyIntoStore);
+        Assert.Equal("Vm_CopyIntoHostFormat:" + linked.SizeText, linked.CopyIntoHostText);
+
+        var missing = vm.Models.Single(m => m.Id == "ext-jan-missing");
+        Assert.True(missing.Missing);
+        Assert.True(missing.CanRelink);
+
+        await missing.RelinkCommand.ExecuteAsync(null);
+
+        Assert.Equal([("ext-jan-missing", @"D:\Moved\vanished-new.gguf")], rig.Host.Relinks);
+        var relinked = vm.Models.Single(m => m.Id == "ext-jan-missing");
+        Assert.False(relinked.Missing);
+        Assert.True(relinked.IsLinked);
+        Assert.Equal(@"D:\Moved\vanished-new.gguf", relinked.FilePath);
     }
 
     [Fact]

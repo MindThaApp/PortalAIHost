@@ -195,10 +195,14 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
                             <TextBlock Grid.Column="1" Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
-                            <Border Grid.Column="2" Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
+                            <Border Grid.Column="2" Style="{StaticResource StatusPill}" Visibility="{x:Bind IsLinked, Mode=OneWay}" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind LinkedBadgeText}" Style="{StaticResource StatusPillText}" />
+                            </Border>
+                            <Border Grid.Column="3" Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind SourceBadge}" Style="{StaticResource StatusPillText}" />
                             </Border>
                         </Grid>
@@ -265,6 +269,18 @@
                                 <TextBlock x:Uid="ModelUseLabel" />
                             </StackPanel>
                         </Button>
+                        <Button x:Uid="ModelRelinkBtn" AutomationProperties.Name="{x:Bind AutoRelink}" Command="{x:Bind RelinkCommand}" Visibility="{x:Bind CanRelink, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE71B;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelRelinkLabel" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Uid="ModelMissingRemoveBtn" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanRelink, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelMissingRemoveLabel" />
+                            </StackPanel>
+                        </Button>
                         <Button x:Uid="ModelRedownloadBtn" AutomationProperties.Name="{x:Bind AutoRedownload}" Command="{x:Bind RedownloadCommand}" Visibility="{x:Bind CanRedownload, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
@@ -286,6 +302,9 @@
                                     </MenuFlyoutItem>
                                     <MenuFlyoutItem x:Uid="ModelShowInFolderMenuItem" AutomationProperties.Name="{x:Bind AutoShowInFolder, Mode=OneWay}" Command="{x:Bind ShowInFolderCommand}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsEnabled="{x:Bind CanShowInFolder, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B7;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem x:Name="ModelCopyToHostMenuItem" Text="{x:Bind CopyIntoHostText, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind CopyIntoHostTip}" AutomationProperties.Name="{x:Bind CopyIntoHostText, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind CopyIntoHostTip}" Command="{x:Bind CopyIntoHostCommand}" Visibility="{x:Bind CanCopyIntoStore, Mode=OneWay}">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8C8;" /></MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
                                     <MenuFlyoutItem x:Uid="ModelRemoveFromListMenuItem" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanStopUsing, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE711;" /></MenuFlyoutItem.Icon>

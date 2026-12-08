@@ -29,25 +29,40 @@ public class ModelImportViewModelTests
     }
 
     [Fact]
-    public async Task A_picked_file_is_imported_and_the_model_appears_as_added_by_you()
+    public async Task A_picked_file_is_linked_in_place_by_default_and_can_be_explicitly_copied()
     {
         using var rig = new Rig(FakeScenario.Loaded);
         var vm = Make(rig, new FakePicker(@"C:\Temp\my-model.gguf"));
         await vm.LoadAsync();
         await vm.AddOwnModelCommand.ExecuteAsync(null);
 
-        Assert.Equal([@"C:\Temp\my-model.gguf"], rig.Host.Imports);
+        Assert.Equal([(@"C:\Temp\my-model.gguf", false)], rig.Host.ImportCalls);
         await vm.LoadAsync();
-        var row = vm.Models.Single(m => m.UserAdded);
-        Assert.True(row.Installed);
-        Assert.Equal("Vm_UserAddedBadge", row.Badge);
-        Assert.Equal("Vm_UserAddedReason", row.Reason);
-        Assert.False(row.CanCheck);
-        Assert.False(row.CanRedownload);
-        Assert.True(row.CanRemove);
-        Assert.True(row.CanActivate);
-        Assert.StartsWith("Vm_RemoveUserBody", row.RemoveBody);
+        var linked = vm.Models.Single(m => m.ExistingCopy);
+        Assert.True(linked.Installed);
+        Assert.True(linked.IsLinked);
+        Assert.Equal("Vm_LinkedBadge", linked.LinkedBadgeText);
+        Assert.Equal("", linked.Badge);
+        Assert.True(linked.CanStopUsing);
+        Assert.False(linked.CanRemove);
+        Assert.True(linked.CanCopyIntoStore);
+        Assert.Equal("Vm_CopyIntoHostFormat:" + linked.SizeText, linked.CopyIntoHostText);
+        Assert.True(linked.CanActivate);
+        Assert.StartsWith("Vm_StopUsingBody", linked.RemoveBody);
         Assert.False(vm.StoreBusy);
+
+        // Explicit secondary opt-in: Copy into Host's folder.
+        rig.Dialogs.Answer = true;
+        await linked.CopyIntoHostCommand.ExecuteAsync(null);
+        Assert.Equal(1, rig.Dialogs.Asked);
+        Assert.Contains((@"C:\Temp\my-model.gguf", true), rig.Host.ImportCalls);
+        await vm.LoadAsync();
+        var copied = vm.Models.Single(m => m.UserAdded);
+        Assert.True(copied.Installed);
+        Assert.False(copied.IsLinked);
+        Assert.Equal("Vm_UserAddedBadge", copied.Badge);
+        Assert.True(copied.CanRemove);
+        Assert.False(copied.CanCopyIntoStore);
     }
 
     [Fact]
