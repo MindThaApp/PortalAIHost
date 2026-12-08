@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -86,6 +87,7 @@ public sealed partial class ModelsPage : Page
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(XamlRoot);
         Remote.Dispose();
         Budget.Dispose();
         ViewModel.Dispose();

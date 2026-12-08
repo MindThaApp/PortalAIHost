@@ -6,8 +6,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Shapes;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
+using WinRT.Interop;
 
 namespace PortalAIHost.App;
 
@@ -25,12 +27,17 @@ public sealed partial class WelcomeWindow : Window
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
     private readonly AppearancePrefs _prefs;
     private readonly StackPanel[] _panels;
+    private readonly IntPtr _hwnd;
+    private WindowLifecycleSubclass? _lifecycle;
+    private Storyboard? _arriveBoard;
     private int _lastStep;
+    private bool _closed;
 
     public WelcomeWindow()
     {
         ViewModel = new FirstRunViewModel(_shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
+        _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
         CrashWhatsSent.NavigateUri = new Uri(Links.PrivacyUrl);
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
@@ -64,6 +71,23 @@ public sealed partial class WelcomeWindow : Window
         ViewModel.PropertyChanged += OnViewModelChanged;
         ViewModel.CloseRequested += () => Close();
         Closed += OnClosed;
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 102);
+        _lifecycle.ActivateChanged += (active, otherHwnd) => FlyoutWindowTeardown.RunSafe("welcome-wm-activate", () =>
+        {
+            if (active || _closed) return;
+            var fg = otherHwnd != IntPtr.Zero ? otherHwnd : FlyoutWindowTeardown.GetForegroundNative();
+            if (!FlyoutWindowTeardown.IsOwnedPopup(fg, _hwnd) && fg != _hwnd)
+            {
+                FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
+            }
+        });
+        _lifecycle.SystemLifecycleEvent += _ => FlyoutWindowTeardown.RunSafe("welcome-sys-event", () =>
+        {
+            if (!_closed)
+            {
+                FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
+            }
+        });
         AddKeys();
         // When the page is taller than the window (large text), the body takes Tab so the arrow keys and Page Down can scroll it.
         BodyScroll.LayoutUpdated += (_, _) => BodyScroll.IsTabStop = BodyScroll.ScrollableHeight > 0;
@@ -231,6 +255,7 @@ public sealed partial class WelcomeWindow : Window
                 first.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false }));
         });
         var move = (TranslateTransform)panel.RenderTransform;
+        StopArriveAnimation();
         if (ReducedMotion)
         {
             panel.Opacity = 1;
@@ -250,8 +275,28 @@ public sealed partial class WelcomeWindow : Window
         var board = new Storyboard();
         board.Children.Add(fade);
         board.Children.Add(slide);
-        board.Completed += (_, _) => { panel.Opacity = 1; move.X = 0; };
+        board.Completed += (_, _) =>
+        {
+            panel.Opacity = 1;
+            move.X = 0;
+            if (ReferenceEquals(_arriveBoard, board)) _arriveBoard = null;
+        };
+        _arriveBoard = board;
         board.Begin();
+    }
+
+    private void StopArriveAnimation()
+    {
+        if (_arriveBoard is not null)
+        {
+            _arriveBoard.Stop();
+            _arriveBoard = null;
+        }
+        foreach (var panel in _panels)
+        {
+            panel.Opacity = 1;
+            if (panel.RenderTransform is TranslateTransform move) move.X = 0;
+        }
     }
 
     private async void OnStartupToggled(object sender, RoutedEventArgs e)
@@ -266,6 +311,10 @@ public sealed partial class WelcomeWindow : Window
 
     private void OnClosed(object sender, WindowEventArgs args)
     {
+        _closed = true;
+        FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd, StopArriveAnimation);
+        _lifecycle?.Dispose();
+        _lifecycle = null;
         ViewModel.Dispose();
         // The welcome counts as done however it was closed; the main window opens from this.
         _shell.CompleteFirstRun();

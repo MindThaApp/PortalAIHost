@@ -28,7 +28,15 @@ public static class Program
 
     private static bool RedirectToRunningInstance()
     {
-        var keyInstance = AppInstance.FindOrRegisterForKey(InstanceKey);
+        var instanceKey = InstanceKey;
+#if DEBUG
+        if (AppOptions.StateFolder is { Length: > 0 } stateDir)
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(stateDir))));
+            instanceKey = $"{InstanceKey}-{hash[..12]}";
+        }
+#endif
+        var keyInstance = AppInstance.FindOrRegisterForKey(instanceKey);
         if (keyInstance.IsCurrent)
             return false;
 

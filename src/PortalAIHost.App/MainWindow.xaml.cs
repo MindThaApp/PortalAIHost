@@ -1,9 +1,11 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Pages;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
+using WinRT.Interop;
 
 namespace PortalAIHost.App;
 
@@ -12,10 +14,13 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private readonly ShellViewModel _shell = AppServices.Shell;
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
     private readonly Windows.UI.ViewManagement.AccessibilitySettings _access = new();
+    private readonly IntPtr _hwnd;
+    private WindowLifecycleSubclass? _lifecycle;
     private bool _firstRunShown;
     private readonly CancellationTokenSource _updateCts = new();
     private bool _updateStarted;
     private string? _updateVersion;
+    private bool _closed;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
 
     public CommandPaletteViewModel Palette { get; }
@@ -25,6 +30,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Palette = new CommandPaletteViewModel(AppServices.Strings, BuildPaletteItems);
         Palette.Closed += () => ContentFrame.Focus(FocusState.Programmatic);
         InitializeComponent();
+        _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
         Title = AppServices.Strings.Get("Vm_AppTitle");
@@ -48,9 +54,31 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         // (AccessibilitySettings.HighContrastChanged cannot be subscribed to in an unpackaged run; UISettings can.)
         try { _uiSettings.ColorValuesChanged += (_, _) => AppServices.Ui.Post(() => Apply(_prefs)); }
         catch (System.Runtime.InteropServices.COMException) { }
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 100);
+        _lifecycle.ActivateChanged += (active, otherHwnd) => FlyoutWindowTeardown.RunSafe("main-wm-activate", () =>
+        {
+            if (active || _closed) return;
+            var fg = otherHwnd != IntPtr.Zero ? otherHwnd : FlyoutWindowTeardown.GetForegroundNative();
+            if (!FlyoutWindowTeardown.IsOwnedPopup(fg, _hwnd) && fg != _hwnd)
+            {
+                DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.Deactivated);
+            }
+        });
+        _lifecycle.SystemLifecycleEvent += reason => FlyoutWindowTeardown.RunSafe("main-sys-event", () =>
+        {
+            if (!_closed)
+            {
+                DismissMainTransientPopups(dismissTrayFlyouts: true, reason);
+            }
+        });
         AddShortcuts();
         Closed += (_, _) =>
         {
+            _closed = true;
+            DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.WindowClosing);
+            FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd);
+            _lifecycle?.Dispose();
+            _lifecycle = null;
             // A removal of app access still waiting out its undo time is sent now, so it is never lost.
             try { Task.Run(_shell.FlushAsync).Wait(TimeSpan.FromSeconds(3)); }
             catch (AggregateException) { }
@@ -141,10 +169,26 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         tb.ButtonPressedForegroundColor = fg;
     }
 
+    private void DismissMainTransientPopups(bool dismissTrayFlyouts, FlyoutDismissReason reason)
+    {
+        if (dismissTrayFlyouts)
+        {
+            FlyoutInstanceRegistry.Shared.DismissAll(reason);
+        }
+
+        if (Palette.IsOpen)
+        {
+            Palette.Close();
+        }
+
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
+    }
+
     /// <summary>Applies theme, material, corners, density, text size and motion to the window. Called live from Settings.</summary>
     public void Apply(AppearancePrefs prefs)
     {
         _prefs = prefs;
+        if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
         Root.RequestedTheme = prefs.Theme switch
         {
             ThemeChoice.Light => ElementTheme.Light,
@@ -231,6 +275,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private void TogglePalette()
     {
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
         Palette.Toggle();
         if (Palette.IsOpen)
         {
@@ -421,13 +466,16 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     public void HideForWelcome()
     {
         _hidden = true;
-        AppWindow.Hide();
+        DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.ProgrammaticHide);
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: true);
     }
 
     private void ShowAgain()
     {
         if (!_hidden) return;
         _hidden = false;
+        FlyoutWindowTeardown.PrepareShow(this, _hwnd);
+        Apply(_prefs);
         if (AppOptions.NoActivate) AppWindow.Show(false);
         else
         {
@@ -459,6 +507,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             _ => typeof(HomePage),
         };
         if (ContentFrame.CurrentSourcePageType == page) return;
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
         // Slides are skipped when Windows animations are off or the user chose reduced motion.
         Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo info = ReducedMotion
             ? new Microsoft.UI.Xaml.Media.Animation.SuppressNavigationTransitionInfo()

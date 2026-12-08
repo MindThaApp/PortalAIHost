@@ -22,6 +22,7 @@ public sealed partial class InfoTip : UserControl
     {
         InitializeComponent();
         Loaded += (_, _) => Refresh();
+        Unloaded += (_, _) => Tip.IsOpen = false;
     }
 
     /// <summary>Resource name of the help text, for example "SettingsMemoryHelp" (its .Text is read).</summary>
@@ -69,5 +70,8 @@ public sealed partial class InfoTip : UserControl
         Tip.IsOpen = !Tip.IsOpen;
     }
 
-    private void OnClosed(TeachingTip sender, TeachingTipClosedEventArgs args) => TipButton.Focus(FocusState.Programmatic);
+    private void OnClosed(TeachingTip sender, TeachingTipClosedEventArgs args)
+    {
+        if (IsLoaded) TipButton.Focus(FocusState.Programmatic);
+    }
 }
