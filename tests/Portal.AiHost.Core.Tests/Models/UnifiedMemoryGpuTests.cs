@@ -410,4 +410,93 @@ public class UnifiedMemoryGpuTests
         Assert.True(plan1m.Fits);
         Assert.True(plan1m.Placement!.ContextTokens <= 524_288);
     }
+
+    [Fact]
+    public void Two_heap_uma_fixture_checks_heap1_budget_minus_10pct_and_warns_without_blocking_on_heap0_spill()
+    {
+        // 2-heap UMA fixture:
+        //   heap0: 15.82 GiB host/shared (non-DEVICE_LOCAL), budget 15.03 GiB
+        //   heap1: 96.00 GiB DEVICE_LOCAL (VGM carve-out), budget 91.20 GiB
+        // Combined --list-devices sum would be ~111.8 GiB total / ~106.2 GiB free — must NOT be treated as heap1 fit.
+        var ramBytes = (long)(31.6 * GiB);
+        var heap0Size = (long)(15.82 * GiB);
+        var heap0Budget = (long)(15.03 * GiB);
+        var heap1Size = 96 * GiB;
+        var heap1Budget = (long)(91.20 * GiB);
+
+        var gpu = new GpuProfile(
+            "AMD Radeon(TM) Graphics", "amd", "0x1", "25.3.1",
+            VramBytes: heap1Size,
+            VramBudgetBytes: heap1Budget,
+            SharedMemoryBytes: heap0Size,
+            IsIntegrated: true,
+            VulkanVramBytes: heap1Size,
+            VulkanFreeBytes: heap1Budget,
+            SharedBudgetBytes: heap0Budget);
+        var hw = new HardwareProfile("windows", "x64", 32, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "uma-2heap");
+        var mem = new MemorySnapshot(ramBytes, 24 * GiB, [heap1Budget]);
+
+        var budget = MemoryBudget.From(hw, mem, new PlannerSettings());
+        var expectedHeap1Minus10 = heap1Budget - (long)(heap1Budget * 0.10); // 82.08 GiB
+        var expectedTotalMinus10 = (long)((heap1Budget + heap0Budget) * 0.90); // 95.607 GiB
+        Assert.Equal(expectedHeap1Minus10, budget.DedicatedVramBudgetBytes);
+        Assert.True(budget.VramBudgetBytes <= expectedTotalMinus10);
+
+        // 75 GiB weights fits inside heap1_budget - 10% (82.08 GiB): optimal fit, NoMmap = true, no spill warning.
+        var fitsHeap1 = ChatModel("fits-heap1", "Fits Heap1", 90, 75 * GiB, 48);
+        var heap1Plan = PlacementPlanner.Plan(fitsHeap1, hw, mem);
+        Assert.True(heap1Plan.Fits, heap1Plan.Reason);
+        Assert.False(heap1Plan.UsesSharedMemory);
+        Assert.True(heap1Plan.Placement!.NoMmap);
+        var heap1Fit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, fitsHeap1.TotalBytes, fitsHeap1), hw, mem);
+        Assert.Equal(FitLevels.Yes, heap1Fit.Level);
+        Assert.False(heap1Fit.UsesSharedMemory);
+
+        // 86 GiB weights exceeds heap1_budget - 10% (82.08 GiB) but fits within (heap1 + heap0) - 10% (95.607 GiB):
+        // MUST ALLOW (do NOT block) and warn that it spills into shared RAM (heap0).
+        var spillsToHeap0 = ChatModel("spill-heap0", "Spills Heap0", 92, 86 * GiB, 64);
+        var spillPlan = PlacementPlanner.Plan(spillsToHeap0, hw, mem);
+        Assert.True(spillPlan.Fits, spillPlan.Reason);
+        Assert.True(spillPlan.UsesSharedMemory);
+        Assert.False(spillPlan.Placement!.NoMmap);
+        Assert.Contains("uses shared memory", spillPlan.Reason);
+        var spillFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, spillsToHeap0.TotalBytes, spillsToHeap0), hw, mem);
+        Assert.NotEqual(FitLevels.No, spillFit.Level);
+        Assert.True(spillFit.UsesSharedMemory);
+
+        // 98 GiB weights exceeds (heap1_budget + heap0_budget) - 10%: safe OOM guard refuses.
+        var overCap = ChatModel("oom-guard", "OOM Guard", 99, 98 * GiB, 64);
+        var overPlan = PlacementPlanner.Plan(overCap, hw, mem);
+        Assert.False(overPlan.Fits);
+    }
+
+    [Fact]
+    public void One_heap_discrete_fixture_uses_only_device_local_budget()
+    {
+        var ramBytes = 32 * GiB;
+        var vramSize = 8 * GiB;
+        var vramBudget = (long)(7.20 * GiB);
+        var gpu = new GpuProfile(
+            "Discrete GPU 8 GB", "nvidia", "0x1", "560.94",
+            VramBytes: vramSize,
+            VramBudgetBytes: vramBudget,
+            SharedMemoryBytes: 0,
+            IsIntegrated: false,
+            VulkanVramBytes: vramSize,
+            VulkanFreeBytes: vramBudget,
+            SharedBudgetBytes: 0);
+        var hw = new HardwareProfile("windows", "x64", 16, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 500 * GiB)], "discrete-1heap");
+        var mem = new MemorySnapshot(ramBytes, 24 * GiB, [vramBudget]);
+
+        var budget = MemoryBudget.From(hw, mem, new PlannerSettings());
+        Assert.False(budget.Unified);
+        Assert.Equal(vramBudget - (long)(vramSize * 0.10), budget.VramBudgetBytes);
+
+        var fits = ChatModel("small-4b", "Small 4B", 70, 4 * GiB, 32);
+        var fitResult = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, fits.TotalBytes, fits), hw, mem);
+        Assert.Equal(FitLevels.Yes, fitResult.Level);
+        Assert.False(fitResult.UsesSharedMemory);
+    }
 }

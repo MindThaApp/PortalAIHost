@@ -1972,4 +1972,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} को सूची से हटा दिया जाएगा। इसकी फ़ाइलें डिस्क पर नहीं हैं, इसलिए कोई फ़ाइल नहीं हटाई जाएगी।</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} को सूची से हटाया गया (कोई फ़ाइल नहीं हटाई गई)।</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>सूची से हटाया गया</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU मेमोरी {0} ({1} खाली) + साझा {2} (धीमी)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU मेमोरी {0} ({1} खाली)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} खाली) + साझा {2} (धीमी)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} खाली)</value></data>
 </root>

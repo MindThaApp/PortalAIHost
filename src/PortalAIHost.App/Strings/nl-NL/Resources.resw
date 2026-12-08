@@ -1969,4 +1969,8 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} wordt uit de lijst verwijderd. De bestanden ontbreken op schijf, dus er worden geen bestanden verwijderd.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} uit de lijst verwijderd (geen bestanden verwijderd).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Uit lijst verwijderd</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU-geheugen {0} ({1} vrij) + gedeeld {2} (trager)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-geheugen {0} ({1} vrij)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} vrij) + gedeeld {2} (trager)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} vrij)</value></data>
 </root>

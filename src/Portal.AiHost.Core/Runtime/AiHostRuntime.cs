@@ -537,10 +537,12 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 {
                     Name = g.Name,
                     Vendor = g.Vendor,
-                    VramBytes = g.EffectiveVramBytes,
+                    VramBytes = g.DedicatedVramBytes > 0 ? g.DedicatedVramBytes : g.EffectiveVramBytes,
                     Backend = "vulkan",
                     DedicatedVramBytes = g.DedicatedVramBytes,
+                    DedicatedVramFreeBytes = g.DedicatedBudgetBytes,
                     SharedVramBytes = g.EffectiveSharedMemoryBytes,
+                    SharedVramFreeBytes = g.EffectiveSharedBudgetBytes,
                     IsUnifiedMemory = g.IsUnifiedMemory,
                 }).ToList(),
             },

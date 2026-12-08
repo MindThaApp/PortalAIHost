@@ -455,7 +455,9 @@ internal sealed class ControlHandler(HostShell shell)
                         Vendor = g.Vendor,
                         VramBytes = g.VramBytes,
                         DedicatedVramBytes = g.DedicatedVramBytes,
+                        DedicatedVramFreeBytes = g.DedicatedVramFreeBytes,
                         SharedVramBytes = g.SharedVramBytes,
+                        SharedVramFreeBytes = g.SharedVramFreeBytes,
                         IsUnifiedMemory = g.IsUnifiedMemory,
                     }).ToList();
                 var hasNvidia = gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));

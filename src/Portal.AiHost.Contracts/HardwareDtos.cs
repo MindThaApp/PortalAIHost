@@ -21,7 +21,9 @@ public sealed class HardwareGpu
     public string Vendor { get; set; } = "";
     public long VramBytes { get; set; }
     public long DedicatedVramBytes { get; set; }
+    public long DedicatedVramFreeBytes { get; set; }
     public long SharedVramBytes { get; set; }
+    public long SharedVramFreeBytes { get; set; }
     public bool IsUnifiedMemory { get; set; }
 
     /// <summary>Driver version. Left out for paired devices.</summary>

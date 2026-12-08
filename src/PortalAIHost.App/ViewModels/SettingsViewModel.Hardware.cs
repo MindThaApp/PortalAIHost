@@ -129,9 +129,7 @@ public sealed partial class SettingsViewModel
         DetectedGpus.Clear();
         foreach (var g in view.Gpus)
         {
-            var vram = g.IsUnifiedMemory && g.DedicatedVramBytes > 0 && g.SharedVramBytes > 0
-                ? _s.Format("Vm_Hw_GpuMemBreakdown", Fmt.Bytes(g.DedicatedVramBytes), Fmt.Bytes(g.SharedVramBytes), Fmt.Bytes(g.DedicatedVramBytes + g.SharedVramBytes))
-                : g.VramBytes > 0 ? Fmt.Bytes(g.VramBytes) : _s.Get("Vm_Hw_VramUnknown");
+            var vram = GpuMemorySummaryFormatter.FormatDetail(_s, g.IsUnifiedMemory, g.VramBytes, g.DedicatedVramBytes, g.DedicatedVramFreeBytes, g.SharedVramBytes);
             var detail = string.IsNullOrWhiteSpace(g.Driver)
                 ? vram
                 : _s.Format("Vm_Hw_GpuDetail", vram, g.Driver);

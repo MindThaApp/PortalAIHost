@@ -1969,4 +1969,8 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} wird aus der Liste entfernt. Die Dateien fehlen auf dem Datenträger, es werden keine Dateien gelöscht.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} aus der Liste entfernt (keine Dateien gelöscht).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Aus der Liste entfernt</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU-Speicher {0} ({1} frei) + gemeinsam {2} (langsamer)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-Speicher {0} ({1} frei)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} frei) + gemeinsam {2} (langsamer)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} frei)</value></data>
 </root>

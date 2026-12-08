@@ -87,13 +87,7 @@ internal static class Program
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
                 EngineLog = engineLog.WriteLine,
-                Hardware = new WindowsHardwareProbe(
-                    probeVulkan: async probeCt => (await RuntimeProbe.ProbeVulkanDevicesAsync(
-                            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName),
-                            TimeSpan.FromSeconds(5),
-                            probeCt).ConfigureAwait(false))
-                        .Select(d => new VulkanDeviceProbe(d.Name, d.TotalMiB << 20, d.FreeMiB << 20))
-                        .ToList()),
+                Hardware = new WindowsHardwareProbe(),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.

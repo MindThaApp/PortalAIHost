@@ -1969,4 +1969,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>ستتم إزالة {0} من القائمة. ملفاته مفقودة على القرص، لذا لن يتم حذف أي ملفات.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>تمت إزالة {0} من القائمة (لم يتم حذف أي ملفات).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>تمت الإزالة من القائمة</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>ذاكرة الرسومات {0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>ذاكرة الرسومات {0} ({1} متاحة)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} متاحة)</value></data>
 </root>

@@ -1954,4 +1954,8 @@
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} を一覧から削除します。ディスク上にファイルが見つからないため、ファイルは削除されません。</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} を一覧から削除しました（ファイルは削除されていません）。</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>一覧から削除しました</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU メモリ {0}（空き {1}）+ 共有 {2}（低速）</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU メモリ {0}（空き {1}）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（空き {1}）+ 共有 {2}（低速）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（空き {1}）</value></data>
 </root>

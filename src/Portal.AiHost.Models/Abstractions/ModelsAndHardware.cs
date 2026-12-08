@@ -85,24 +85,68 @@ public sealed record GpuProfile(
     long SharedMemoryBytes = 0,
     bool IsIntegrated = false,
     long VulkanVramBytes = 0,
-    long VulkanFreeBytes = 0)
+    long VulkanFreeBytes = 0,
+    long SharedBudgetBytes = 0)
 {
     /// <summary>True when the GPU shares system RAM (Apple Silicon or Windows integrated/unified-memory APU).</summary>
     public bool IsUnifiedMemory => IsIntegrated || Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Real dedicated GPU memory in bytes: on unified/integrated GPUs, uses DXGI <c>DedicatedVideoMemory</c>
-    /// (bypassing only the legacy &lt;= 4 GiB DXGI cap when Vulkan reports a larger device heap); on discrete
-    /// GPUs, <c>DedicatedVideoMemory</c> (or Vulkan heap if DXGI reported none).
+    /// (bypassing only the legacy &lt;= 4 GiB DXGI cap when Vulkan <c>DEVICE_LOCAL</c> reports a larger heap);
+    /// on discrete GPUs, <c>DedicatedVideoMemory</c> (or Vulkan <c>DEVICE_LOCAL</c> heap if DXGI reported none).
     /// </summary>
     public long DedicatedVramBytes => IsUnifiedMemory
         ? (VramBytes > (4L << 30) ? VramBytes : (VulkanVramBytes > VramBytes ? VulkanVramBytes : VramBytes))
         : (VramBytes > 0 ? VramBytes : VulkanVramBytes);
 
     /// <summary>
-    /// Shared system memory usable by a unified/integrated GPU from DXGI <c>SharedSystemMemory</c>; 0 on discrete GPUs.
+    /// Live free/budget bytes for dedicated (<c>DEVICE_LOCAL</c>) memory, clamped to <see cref="DedicatedVramBytes"/>
+    /// when both are known. Falls back to <see cref="DedicatedVramBytes"/> when live budget is unavailable.
+    /// </summary>
+    public long DedicatedBudgetBytes
+    {
+        get
+        {
+            var ded = DedicatedVramBytes;
+            var live = VramBudgetBytes > 0 ? VramBudgetBytes : VulkanFreeBytes;
+            if (live <= 0)
+            {
+                return ded;
+            }
+
+            return ded > 0 ? Math.Min(live, ded) : live;
+        }
+    }
+
+    /// <summary>
+    /// Shared system memory usable by a unified/integrated GPU from non-<c>DEVICE_LOCAL</c> Vulkan heap or DXGI
+    /// <c>SharedSystemMemory</c>; 0 on discrete GPUs.
     /// </summary>
     public long EffectiveSharedMemoryBytes => IsUnifiedMemory ? Math.Max(0, SharedMemoryBytes) : 0;
+
+    /// <summary>
+    /// Live free/budget bytes for the host/shared pool on unified-memory GPUs; falls back to
+    /// <see cref="EffectiveSharedMemoryBytes"/> when live budget is unavailable. 0 on discrete GPUs.
+    /// </summary>
+    public long EffectiveSharedBudgetBytes
+    {
+        get
+        {
+            if (!IsUnifiedMemory)
+            {
+                return 0;
+            }
+
+            var shared = EffectiveSharedMemoryBytes;
+            if (SharedBudgetBytes <= 0)
+            {
+                return shared;
+            }
+
+            return shared > 0 ? Math.Min(SharedBudgetBytes, shared) : SharedBudgetBytes;
+        }
+    }
 
     /// <summary>
     /// Effective graphics memory available for model placement: on unified/integrated GPUs,

@@ -166,27 +166,28 @@ public sealed record MemoryBudget(
             }
             else
             {
-                // Windows integrated/unified-memory GPU (e.g. Strix Halo 96 GB VRAM / 31.6 GB RAM):
-                // DedicatedVideoMemory (BIOS VGM carve-out) is SEPARATE from Windows TotalPhys (hw.RamBytes),
-                // and SharedSystemMemory is the OS-reported shared pool (never hard-coded 50% and never all RAM).
-                // Total planned GPU load is always clamped to (dedicated + shared) minus 10% headroom.
+                // Windows integrated/unified-memory GPU:
+                // heap1 (DEVICE_LOCAL / DedicatedVideoMemory) is separate from Windows TotalPhys (hw.RamBytes),
+                // and heap0 (host/shared non-DEVICE_LOCAL / SharedSystemMemory) is the shared pool.
+                // Fit-check against heap1 budget minus 10% headroom; allow spilling into heap0 with warning,
+                // and guard against exceeding (heap1_budget + heap0_budget) - 10%.
                 var dedicatedPhysical = unifiedGpu.DedicatedVramBytes;
                 var liveFree = bestUnified < mem.FreeVramBytesPerGpu.Length && mem.FreeVramBytesPerGpu[bestUnified] > 0
                     ? mem.FreeVramBytesPerGpu[bestUnified]
                     : (unifiedGpu.VramBudgetBytes > 0 ? unifiedGpu.VramBudgetBytes
                         : unifiedGpu.VulkanFreeBytes > 0 ? unifiedGpu.VulkanFreeBytes
                         : dedicatedPhysical);
-                var dedicatedBase = dedicatedPhysical > 0 ? Math.Min(liveFree, dedicatedPhysical) : liveFree;
-                var reserve = (long)(dedicatedPhysical * s.VramReserveFraction);
+                var dedicatedLiveBudget = dedicatedPhysical > 0 ? Math.Min(liveFree, dedicatedPhysical) : liveFree;
+                var reserve = (long)(dedicatedLiveBudget * s.VramReserveFraction);
                 var committedVram = committed.VramFor(bestUnified);
-                dedicatedBudget = Math.Max(0, dedicatedBase - reserve - committedVram);
+                dedicatedBudget = Math.Max(0, dedicatedLiveBudget - reserve - committedVram);
 
-                var sharedPhysical = unifiedGpu.EffectiveSharedMemoryBytes;
-                var sharedUsable = Math.Min(sharedPhysical, ram);
-                var sharedReserve = (long)(sharedPhysical * s.VramReserveFraction);
-                var sharedBudget = Math.Max(0, Math.Min(sharedUsable, sharedPhysical - sharedReserve));
-                var totalPoolCap = Math.Max(0, (long)((dedicatedPhysical + sharedPhysical) * (1.0 - s.VramReserveFraction)) - committedVram);
-                var spillCommitted = Math.Max(0, committedVram - Math.Max(0, dedicatedBase - reserve));
+                var sharedLiveBudget = unifiedGpu.EffectiveSharedBudgetBytes;
+                var sharedUsable = Math.Min(sharedLiveBudget, ram);
+                var sharedReserve = (long)(sharedLiveBudget * s.VramReserveFraction);
+                var sharedBudget = Math.Max(0, Math.Min(sharedUsable, sharedLiveBudget - sharedReserve));
+                var totalPoolCap = Math.Max(0, (long)((dedicatedLiveBudget + sharedLiveBudget) * (1.0 - s.VramReserveFraction)) - committedVram);
+                var spillCommitted = Math.Max(0, committedVram - Math.Max(0, dedicatedLiveBudget - reserve));
                 unifiedVram = Math.Min(totalPoolCap, Math.Max(0, dedicatedBudget + Math.Max(0, sharedBudget - spillCommitted)));
             }
 
@@ -215,8 +216,8 @@ public sealed record MemoryBudget(
         var unknownFree = (long)(physicalVram * UnknownVramFreeFraction);
         var free = best < mem.FreeVramBytesPerGpu.Length && mem.FreeVramBytesPerGpu[best] > 0
             ? mem.FreeVramBytesPerGpu[best]
-            : gpu.VramBudgetBytes > 0 ? Math.Min(gpu.VramBudgetBytes, unknownFree)
-            : gpu.VulkanFreeBytes > 0 ? Math.Min(gpu.VulkanFreeBytes, unknownFree)
+            : gpu.VramBudgetBytes > 0 ? gpu.VramBudgetBytes
+            : gpu.VulkanFreeBytes > 0 ? gpu.VulkanFreeBytes
             : unknownFree;
         var vram = Math.Max(0, Math.Min(free, physicalVram) - (long)(physicalVram * s.VramReserveFraction) - committed.VramFor(best));
         if (s.GpuMemoryLimitBytes is { } gpuCap)

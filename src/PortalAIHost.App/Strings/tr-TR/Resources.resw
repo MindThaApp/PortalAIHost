@@ -1969,4 +1969,8 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} listeden kaldırılacak. Dosyaları diskte bulunmadığı için hiçbir dosya silinmeyecek.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} listeden kaldırıldı (hiçbir dosya silinmedi).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Listeden kaldırıldı</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU belleği {0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU belleği {0} ({1} boş)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} boş)</value></data>
 </root>

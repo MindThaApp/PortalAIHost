@@ -1969,4 +1969,8 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} sẽ bị xóa khỏi danh sách. Các tệp không còn trên ổ đĩa nên sẽ không có tệp nào bị xóa.</value></data>
   <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>Đã xóa {0} khỏi danh sách (không có tệp nào bị xóa).</value></data>
   <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Đã xóa khỏi danh sách</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>Bộ nhớ GPU {0} ({1} trống) + chia sẻ {2} (chậm hơn)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Bộ nhớ GPU {0} ({1} trống)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} trống) + chia sẻ {2} (chậm hơn)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} trống)</value></data>
 </root>

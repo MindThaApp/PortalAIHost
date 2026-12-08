@@ -49,10 +49,12 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
     /// <summary>False until the host reported memory; the bars fade in without moving the layout.</summary>
     [ObservableProperty] private bool _hasData;
 
-    /// <summary>True on unified-memory GPUs when Variable Graphics Memory (AMD Adrenalin / BIOS) is reported.</summary>
+    /// <summary>True on unified-memory GPUs when Variable Graphics Memory (BIOS / driver allocation) is reported.</summary>
     [ObservableProperty] private bool _showVariableGraphicsMemory;
     [ObservableProperty] private string _variableGraphicsMemoryText = "";
     [ObservableProperty] private string _variableGraphicsMemoryHint = "";
+    [ObservableProperty] private bool _showDiscreteGpuSummary;
+    [ObservableProperty] private string _gpuSummaryText = "";
     [ObservableProperty] private bool _showSharedMemoryWarning;
     [ObservableProperty] private string _sharedMemoryWarningText = "";
 
@@ -76,6 +78,8 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
             ShowVariableGraphicsMemory = false;
             VariableGraphicsMemoryText = "";
             VariableGraphicsMemoryHint = "";
+            ShowDiscreteGpuSummary = false;
+            GpuSummaryText = "";
             ShowSharedMemoryWarning = false;
             SharedMemoryWarningText = "";
             return;
@@ -91,25 +95,28 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
         var vramUsed = Math.Max(0, m.VramPlannedBytes - vramReserved);
         Vram.Set(_s.Format("Vm_MemLine", _s.Get("Vm_MemVram"), Fmt.Bytes(vramUsed), Fmt.Bytes(vramReserved),
             Fmt.Bytes(m.VramFreeBytes), Fmt.Bytes(m.VramTotalBytes)), m.VramTotalBytes, vramUsed, vramReserved);
+
+        GpuSummaryText = GpuMemorySummaryFormatter.Format(_s, m);
         if (m.IsUnifiedMemory && m.DedicatedVramBytes > 0 && m.SharedVramBytes > 0)
         {
             ShowVariableGraphicsMemory = true;
-            var usable = m.DedicatedVramBytes + m.SharedVramBytes;
-            VariableGraphicsMemoryText = _s.Format("Vm_MemGraphicsBreakdown",
-                Fmt.Bytes(m.DedicatedVramBytes), Fmt.Bytes(m.SharedVramBytes), Fmt.Bytes(usable));
+            VariableGraphicsMemoryText = GpuSummaryText;
             VariableGraphicsMemoryHint = _s.Get("Vm_MemVgmHint");
+            ShowDiscreteGpuSummary = false;
         }
         else if (m.IsUnifiedMemory && m.VariableGraphicsMemoryBytes > 0)
         {
             ShowVariableGraphicsMemory = true;
             VariableGraphicsMemoryText = _s.Format("Vm_MemVgm", Fmt.Bytes(m.VariableGraphicsMemoryBytes));
             VariableGraphicsMemoryHint = _s.Get("Vm_MemVgmHint");
+            ShowDiscreteGpuSummary = false;
         }
         else
         {
             ShowVariableGraphicsMemory = false;
             VariableGraphicsMemoryText = "";
             VariableGraphicsMemoryHint = "";
+            ShowDiscreteGpuSummary = GpuSummaryText.Length > 0;
         }
 
         ShowSharedMemoryWarning = m.UsesSharedMemory;
@@ -119,4 +126,76 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
     }
 
     public void Dispose() => _shell.SnapshotChanged -= OnChanged;
+}
+
+/// <summary>Shared formatter for per-heap GPU memory summaries across Home, Models, Settings, and Welcome.</summary>
+public static class GpuMemorySummaryFormatter
+{
+    public static string Format(IStrings strings, MemoryBudgetStatus? m)
+    {
+        if (m is null)
+        {
+            return "";
+        }
+
+        var dedicated = m.DedicatedVramBytes > 0 ? m.DedicatedVramBytes : m.VramTotalBytes;
+        if (dedicated <= 0)
+        {
+            return "";
+        }
+
+        var free = m.DedicatedVramFreeBytes > 0
+            ? m.DedicatedVramFreeBytes
+            : m.VramFreeBytes;
+        if (m.IsUnifiedMemory && m.SharedVramBytes > 0)
+        {
+            return strings.Format("Vm_MemGpuSummaryUma", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(free), Fmt.GpuTotal(m.SharedVramBytes));
+        }
+
+        return strings.Format("Vm_MemGpuSummaryDiscrete", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(free));
+    }
+
+    public static string Format(IStrings strings, GpuInfo? g)
+    {
+        if (g is null)
+        {
+            return "";
+        }
+
+        var dedicated = g.DedicatedVramBytes > 0 ? g.DedicatedVramBytes : g.VramBytes;
+        if (dedicated <= 0)
+        {
+            return "";
+        }
+
+        var free = g.DedicatedVramFreeBytes > 0 ? g.DedicatedVramFreeBytes : dedicated;
+        if (g.IsUnifiedMemory && g.SharedVramBytes > 0)
+        {
+            return strings.Format("Vm_MemGpuSummaryUma", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(free), Fmt.GpuTotal(g.SharedVramBytes));
+        }
+
+        return strings.Format("Vm_MemGpuSummaryDiscrete", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(free));
+    }
+
+    public static string FormatDetail(IStrings strings, bool isUnified, long vramBytes, long dedicatedBytes, long dedicatedFreeBytes, long sharedBytes)
+    {
+        var dedicated = dedicatedBytes > 0 ? dedicatedBytes : vramBytes;
+        if (dedicated <= 0)
+        {
+            return strings.Get("Vm_Hw_VramUnknown");
+        }
+
+        var free = dedicatedFreeBytes > 0 ? dedicatedFreeBytes : dedicated;
+        if (isUnified && sharedBytes > 0)
+        {
+            return strings.Format("Vm_Hw_GpuMemSummaryUma", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(free), Fmt.GpuTotal(sharedBytes));
+        }
+
+        if (dedicatedFreeBytes > 0)
+        {
+            return strings.Format("Vm_Hw_GpuMemSummaryDiscrete", Fmt.GpuTotal(dedicated), Fmt.GpuFreeValue(dedicatedFreeBytes));
+        }
+
+        return Fmt.Bytes(dedicated);
+    }
 }
