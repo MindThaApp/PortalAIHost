@@ -10,11 +10,17 @@
   Output name, for example PortalAIHost-1.0.6-beta1-portable-x64.
 .PARAMETER EngineRoot
   Folder with the fetched engine folders (the gitignored engine\ of the main checkout).
+.PARAMETER OutputDir
+  Optional output folder (defaults to builds\portable).
+.PARAMETER DryRun
+  Validate build hardening, project paths, lock/catalogue JSON and engine root without publishing or creating builds\ files.
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$Name,
-    [string]$EngineRoot
+    [string]$Name = '',
+    [string]$EngineRoot,
+    [string]$OutputDir,
+    [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -24,14 +30,32 @@ $svcDir = Join-Path $repo 'src\PortalAIHost.Service'
 $mcpDir = Join-Path $repo 'src\PortalAIHost.Mcp'
 $vswhereDir = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
 if (Test-Path $vswhereDir) { $env:PATH = "$env:PATH;$vswhereDir" }
-$pathMap = "$repo=C:\src\PortalAIHost"
+
+. (Join-Path $PSScriptRoot 'lib\Test-PackageCleanliness.ps1')
+Assert-HardenedBuildConfiguration -Repo $repo
+$jsonCount = Assert-LockAndCatalogueJson -Repo $repo
+foreach ($d in $appDir, $svcDir, $mcpDir) {
+    if (-not (Test-Path -LiteralPath $d)) { throw "Required project folder missing: $d" }
+}
+
+if ($DryRun) {
+    $presentEngines = @()
+    foreach ($rel in @('vulkan', 'cpu', 'ffmpeg', 'voice', 'upscale', 'vision', 'vision-models', 'sdcpp\vulkan', 'sdcpp\cpu')) {
+        if (Test-Path (Join-Path $EngineRoot $rel)) { $presentEngines += $rel }
+        else { Write-Warning "engine\$rel not found: would be left out." }
+    }
+    Write-Host ("DryRun OK: Name={0} JsonFiles={1} PresentEngines=[{2}]" -f $(if ($Name) { $Name } else { '(default)' }), $jsonCount, ($presentEngines -join ','))
+    return
+}
+
+if ([string]::IsNullOrWhiteSpace($Name)) { throw '-Name is required unless -DryRun is specified.' }
 $work = Join-Path ([IO.Path]::GetTempPath()) ('portalaihost-portable-' + [guid]::NewGuid().ToString('N'))
-$out = Join-Path $repo "builds\portable"
+$out = if ($OutputDir) { $OutputDir } else { Join-Path $repo 'builds\portable' }
 $layout = Join-Path $out $Name
 if (Test-Path $layout) { throw "$layout already exists; pick a new -Name." }
 
 function Invoke-Publish([string]$project, [string[]]$extra) {
-    $log = & dotnet publish $project -c Release @extra '-p:CrashEnvironment=dev' -p:PathMap="$pathMap" -nologo -v q 2>&1
+    $log = & dotnet publish $project -c Release @extra '-p:CrashEnvironment=dev' '-p:NoPdb=true' -m:1 -nr:false -nologo -v q 2>&1
     if ($LASTEXITCODE -ne 0) {
         $log | Select-String 'error' | Select-Object -First 5 | ForEach-Object { Write-Host $_.Line.Trim() }
         throw "dotnet publish failed: $project"
@@ -101,9 +125,12 @@ try {
         (ConvertTo-Json -InputObject ([ordered]@{ schema = 1; flavours = @($list) }) -Depth 8), [Text.UTF8Encoding]::new($false))
     $real = @($list | Where-Object { -not $_.placeholder }).Count
 
+    $scanned = Assert-PackageCleanliness -Layout $layout -Repo $repo
+
     $zip = Join-Path $out "$Name.zip"
     if (Test-Path $zip) { throw "$zip already exists." }
     Compress-Archive -Path (Join-Path $layout '*') -DestinationPath $zip -CompressionLevel Optimal
+    Write-Host ("Cleanliness: {0} files scanned, 0 PDBs, 0 leaks." -f $scanned)
     Write-Host ("Engines: {0}. CUDA entries: {1} listed, {2} real (not placeholder)." -f ($have -join ', '), @($list).Count, $real)
     Write-Host ("Zip: {0} ({1:N0} MB)" -f $zip, ((Get-Item $zip).Length / 1MB))
 }

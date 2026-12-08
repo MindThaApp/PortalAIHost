@@ -36,8 +36,9 @@ $work = Join-Path ([IO.Path]::GetTempPath()) ("portalaihost-voicebuild-" + [guid
 $swapped = $false
 try {
     $proj = Join-Path $repo 'src\Portal.AiHost.VoiceServer\Portal.AiHost.VoiceServer.csproj'
-    & dotnet publish $proj -c $Configuration -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=none -o $work -v q
+    & dotnet publish $proj -c $Configuration -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=none -m:1 -nr:false -o $work -v q
     if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
+    if ($Configuration -eq 'Release') { Get-ChildItem -LiteralPath $work -Recurse -File -Filter '*.pdb' | Remove-Item -Force }
     if (-not (Test-Path (Join-Path $work 'portal-voice-server.exe'))) { throw 'The publish has no portal-voice-server.exe.' }
 
     New-Item -ItemType Directory -Path $new | Out-Null

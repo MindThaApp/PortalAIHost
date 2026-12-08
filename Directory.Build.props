@@ -6,10 +6,40 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
-    <!-- Keep local build paths out of the shipped binaries (PDB paths, caller-file strings), whatever the casing of the checkout path. -->
-    <PathMap>$(MSBuildThisFileDirectory)=/_/,C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\DEV\=/_d/,c:\Dev\=/_d/</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
+    <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
+    <!-- Keep local build paths out of the shipped binaries (PDB paths, caller-file strings), whatever the casing of the checkout or profile paths. -->
+    <_RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</_RepoRootDir>
+    <PathMap>$(_RepoRootDir)=/_/,$(_RepoRootDir.ToLowerInvariant())=/_/</PathMap>
     <InvariantGlobalization>true</InvariantGlobalization>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(USERPROFILE)' != ''">
+    <_UserProfileDir>$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</_UserProfileDir>
+    <_UserNuGetDir>$([MSBuild]::EnsureTrailingSlash('$(_UserProfileDir).nuget\packages'))</_UserNuGetDir>
+    <PathMap>$(PathMap),$(_UserNuGetDir)=/_n/,$(_UserNuGetDir.ToLowerInvariant())=/_n/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(NUGET_PACKAGES)' != ''">
+    <_NuGetPackagesDir>$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</_NuGetPackagesDir>
+    <PathMap>$(PathMap),$(_NuGetPackagesDir)=/_n/,$(_NuGetPackagesDir.ToLowerInvariant())=/_n/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(LOCALAPPDATA)' != ''">
+    <_LocalAppDataDir>$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</_LocalAppDataDir>
+    <PathMap>$(PathMap),$(_LocalAppDataDir)=/_l/,$(_LocalAppDataDir.ToLowerInvariant())=/_l/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(USERPROFILE)' != ''">
+    <PathMap>$(PathMap),$(_UserProfileDir)=/_u/,$(_UserProfileDir.ToLowerInvariant())=/_u/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PathMap>$(PathMap),C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\DEV\=/_d/,c:\Dev\=/_d/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(NoPdb)' == 'true'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
   </PropertyGroup>
 </Project>

@@ -35,6 +35,10 @@
   partial package. Refused for a real Store upload, so an upload can never be partial by accident.
 .PARAMETER SkipEngineCheck
   Do not require the engine folders (only for layout experiments; never for a release).
+.PARAMETER OutputDir
+  Optional output folder (defaults to builds\msix\<Version>).
+.PARAMETER DryRun
+  Validate manifest, build hardening, localisations, JSON lock/catalogue files and Store prerequisites without publishing or creating builds\ files.
 #>
 [CmdletBinding()]
 param(
@@ -47,7 +51,9 @@ param(
     [switch]$PlaceholderIdentity,
     [switch]$Arm64Jit,
     [switch]$SkipEngineCheck,
-    [switch]$AllowMissingHelpers
+    [switch]$AllowMissingHelpers,
+    [string]$OutputDir,
+    [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -84,6 +90,10 @@ if ($Store) {
 elseif ($PlaceholderIdentity) { throw '-PlaceholderIdentity is only for -Store dry runs.' }
 if ($AllowMissingHelpers -and -not ($Store -and $PlaceholderIdentity)) { throw '-AllowMissingHelpers is only for -Store -PlaceholderIdentity dry runs.' }
 . (Join-Path $PSScriptRoot 'lib\Test-StoreHelpers.ps1')
+. (Join-Path $PSScriptRoot 'lib\Test-PackageCleanliness.ps1')
+Assert-HardenedBuildConfiguration -Repo $repo
+$manifestFacts = Assert-ReswAndManifestParity -Repo $repo -RequireLogos:$Store
+$jsonCount = Assert-LockAndCatalogueJson -Repo $repo
 # Fail early (before the slow publishes) when the x64 helpers are missing. The voice helper is built by prepare-voice.ps1
 # during the build, so it is checked after that step instead.
 if ($Arch -contains 'x64') {
@@ -152,10 +162,28 @@ function Get-FlavourEntries([string]$arch) {
     , $list
 }
 
-$out = Join-Path $repo "builds\msix\$Version"
+if ($DryRun) {
+    foreach ($a in $Arch) {
+        $flavours = if ($a -eq 'x64') { @('vulkan', 'cpu') } else { @('cpu-arm64') }
+        if (-not $SkipEngineCheck) {
+            foreach ($f in $flavours) {
+                try { $null = Test-EngineFolder $f }
+                catch {
+                    if ($Store -and -not $AllowMissingHelpers) { throw }
+                    Write-Warning $_.Exception.Message
+                }
+            }
+        }
+        $null = Get-FlavourEntries $a
+    }
+    Write-Host ("DryRun OK: Version={0} Arch={1} Store={2} Locales={3} ReswKeys={4} JsonFiles={5}" -f `
+        $Version, ($Arch -join ','), $Store.IsPresent, $manifestFacts.Locales, $manifestFacts.ReswKeys, $jsonCount)
+    return
+}
+
+$out = if ($OutputDir) { $OutputDir } else { Join-Path $repo "builds\msix\$Version" }
 New-Item -ItemType Directory -Force $out | Out-Null
 $work = Join-Path ([IO.Path]::GetTempPath()) ('portalaihost-msix-' + [guid]::NewGuid().ToString('N'))
-$pathMap = "$repo=C:\src\PortalAIHost"
 $summary = @()
 
 # Crash reports: the project reads the address at build time from PORTALAIHOST_SENTRY_DSN or the key file
@@ -166,7 +194,7 @@ $crashEnv = if ($Store) { 'store' } else { 'dev' }
 if ($Store -and -not $hasCrashDsn) { Write-Warning 'No crash-report address found: this build will not send crash reports.' }
 
 function Invoke-Publish([string]$project, [string[]]$extra) {
-    $log = & dotnet publish $project -c Release @extra "-p:CrashEnvironment=$crashEnv" "-p:StoreBuild=$($Store.IsPresent.ToString().ToLowerInvariant())" -p:PathMap="$pathMap" -nologo -v q 2>&1
+    $log = & dotnet publish $project -c Release @extra "-p:CrashEnvironment=$crashEnv" "-p:StoreBuild=$($Store.IsPresent.ToString().ToLowerInvariant())" '-p:NoPdb=true' -m:1 -nr:false -nologo -v q 2>&1
     if ($LASTEXITCODE -ne 0) {
         $log | Select-String 'error' | Select-Object -First 5 | ForEach-Object { Write-Host $_.Line.Trim() }
         throw "dotnet publish failed: $project"
@@ -351,6 +379,10 @@ try {
         # Store gate on the finished layout of every architecture: no model weight outside a cleared lock entry, no Python
         # runtime or music add-on, nothing named like Demucs or MUSDB (docs/design/music-stems.md section 4).
         if ($Store) { & (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -Layout $layout }
+
+        # Binary-safe leak guard: 0 .pdb files, 0 local paths, 0 AI trace strings, 0 Sentry.ProjectDirectory in Portal DLLs.
+        $scanned = Assert-PackageCleanliness -Layout $layout -Repo $repo
+        $summary += "${a}: cleanliness check passed ($scanned files, 0 PDBs, 0 leaks)"
 
         $msix = Join-Path $out "PortalAIHost_${Version}_$a.msix"
         & $makeappx pack /d $layout /p $msix /o 2>&1 | Select-String 'error|fail' | ForEach-Object { Write-Host $_.Line }
