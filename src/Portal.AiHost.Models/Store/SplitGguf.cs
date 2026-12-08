@@ -50,6 +50,13 @@ public sealed record SplitShardSet(
         : string.Empty;
 }
 
+public sealed record SplitShardSummary(
+    string Prefix,
+    int TotalParts,
+    IReadOnlyDictionary<int, string> PresentShardsByIndex,
+    IReadOnlyList<int> MissingParts,
+    string? PrimaryPath);
+
 /// <summary>
 /// Helpers for recognizing, grouping, ordering, and verifying split GGUF shard sets
 /// (<c>*-0000N-of-0000M.gguf</c>, case-insensitive).
@@ -101,8 +108,55 @@ public static partial class SplitGguf
     public static string FormatMissingPartMessage(int partIndex, int totalParts) =>
         string.Create(CultureInfo.InvariantCulture, $"Part {partIndex} of {totalParts} missing");
 
+    public static string FormatMissingPartsMessage(IReadOnlyList<int> missingIndices, int totalParts) =>
+        missingIndices.Count == 0
+            ? string.Empty
+            : string.Create(CultureInfo.InvariantCulture, $"Parts missing: {string.Join(", ", missingIndices)} of {totalParts}");
+
     public static string FormatUnreadablePartMessage(int partIndex, int totalParts) =>
         string.Create(CultureInfo.InvariantCulture, $"Part {partIndex} of {totalParts} cannot be read");
+
+    /// <summary>Summarizes the split shard count and which 1-based shard numbers are missing on disk.</summary>
+    public static SplitShardSummary? SummarizeFiles(IReadOnlyList<string> modelFiles)
+    {
+        if (modelFiles is null || modelFiles.Count == 0)
+        {
+            return null;
+        }
+
+        SplitGgufPart? anchor = null;
+        var present = new Dictionary<int, string>();
+        foreach (var file in modelFiles)
+        {
+            if (!TryParse(file, out var part))
+            {
+                continue;
+            }
+
+            anchor ??= part;
+            if (string.Equals(part.SequenceKey, anchor.SequenceKey, StringComparison.OrdinalIgnoreCase) && File.Exists(file))
+            {
+                present.TryAdd(part.PartIndex, file);
+            }
+        }
+
+        if (anchor is null)
+        {
+            return null;
+        }
+
+        var missing = new List<int>();
+        for (var i = 1; i <= anchor.TotalParts; i++)
+        {
+            if (!present.ContainsKey(i))
+            {
+                missing.Add(i);
+            }
+        }
+
+        var primary = present.TryGetValue(1, out var p1) ? p1 : SelectPrimaryModelFile(modelFiles);
+        return new SplitShardSummary(anchor.Prefix, anchor.TotalParts, present, missing, primary);
+    }
 
     /// <summary>Returns the part-1 shard path if present; otherwise falls back to the lowest shard or first path.</summary>
     public static string SelectPrimaryModelFile(IReadOnlyList<string> modelFiles)
@@ -157,29 +211,49 @@ public static partial class SplitGguf
 
     /// <summary>
     /// Resolves shards for <paramref name="anchorFilePath"/> from its own directory and, if still incomplete,
-    /// immediate non-link subdirectories of its parent folder.
+    /// immediate non-link subdirectories of its parent folder, plus optional deep search roots (watched/own/known folders).
     /// </summary>
-    public static SplitShardSet? FindSiblingShardsWithNearbyFolders(string anchorFilePath)
+    public static SplitShardSet? FindSiblingShardsWithNearbyFolders(
+        string anchorFilePath,
+        IEnumerable<string>? extraSearchRoots = null,
+        IReadOnlyList<string>? seedPaths = null)
     {
-        if (!TryParse(anchorFilePath, out _))
+        var seeds = seedPaths is { Count: > 0 } ? seedPaths : [anchorFilePath];
+        if (!TryParse(anchorFilePath, out var anchor))
         {
             return null;
         }
 
-        var initial = FindSiblingShards(anchorFilePath);
+        var initial = FindSiblingShards(seeds);
         if (initial is null || initial.IsComplete)
         {
             return initial;
         }
 
+        var extraDirs = new List<string>();
         var anchorDir = Path.GetDirectoryName(anchorFilePath);
         var parentDir = string.IsNullOrEmpty(anchorDir) ? null : Directory.GetParent(anchorDir)?.FullName;
-        if (string.IsNullOrEmpty(parentDir) || !Directory.Exists(parentDir))
+        if (!string.IsNullOrEmpty(parentDir) && Directory.Exists(parentDir))
         {
-            return initial;
+            AddImmediateNonLinkSubdirs(parentDir, extraDirs);
         }
 
-        var extraDirs = new List<string>();
+        if (extraSearchRoots is not null)
+        {
+            foreach (var root in extraSearchRoots)
+            {
+                if (!string.IsNullOrWhiteSpace(root) && Directory.Exists(root))
+                {
+                    CollectNonLinkDirsRecursive(root, maxDepth: 4, extraDirs);
+                }
+            }
+        }
+
+        return extraDirs.Count == 0 ? initial : FindSiblingShards(seeds, extraDirs);
+    }
+
+    private static void AddImmediateNonLinkSubdirs(string parentDir, List<string> target)
+    {
         try
         {
             foreach (var sub in Directory.EnumerateDirectories(parentDir))
@@ -187,9 +261,9 @@ public static partial class SplitGguf
                 try
                 {
                     var di = new DirectoryInfo(sub);
-                    if (di.Exists && di.LinkTarget is null)
+                    if (di.Exists && di.LinkTarget is null && !di.Attributes.HasFlag(FileAttributes.ReparsePoint))
                     {
-                        extraDirs.Add(sub);
+                        target.Add(sub);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -199,10 +273,46 @@ public static partial class SplitGguf
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return initial;
         }
+    }
 
-        return extraDirs.Count == 0 ? initial : FindSiblingShards(anchorFilePath, extraDirs);
+    private static void CollectNonLinkDirsRecursive(string root, int maxDepth, List<string> target)
+    {
+        var queue = new Queue<(string Path, int Depth)>();
+        queue.Enqueue((root, 0));
+        while (queue.Count > 0)
+        {
+            var (dir, depth) = queue.Dequeue();
+            try
+            {
+                var di = new DirectoryInfo(dir);
+                if (!di.Exists || di.LinkTarget is not null || di.Attributes.HasFlag(FileAttributes.ReparsePoint) || di.Attributes.HasFlag(FileAttributes.Offline))
+                {
+                    continue;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                continue;
+            }
+
+            target.Add(dir);
+            if (depth >= maxDepth)
+            {
+                continue;
+            }
+
+            try
+            {
+                foreach (var sub in Directory.EnumerateDirectories(dir))
+                {
+                    queue.Enqueue((sub, depth + 1));
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
     }
 
     /// <summary>
@@ -211,24 +321,53 @@ public static partial class SplitGguf
     /// </summary>
     public static SplitShardSet? FindSiblingShards(
         string anchorFilePath,
+        IEnumerable<string>? extraSearchDirectories = null) =>
+        FindSiblingShards([anchorFilePath], extraSearchDirectories);
+
+    public static SplitShardSet? FindSiblingShards(
+        IReadOnlyList<string> seedPaths,
         IEnumerable<string>? extraSearchDirectories = null)
     {
-        if (!TryParse(anchorFilePath, out var anchor))
+        if (seedPaths is null || seedPaths.Count == 0)
         {
             return null;
         }
 
+        SplitGgufPart? anchor = null;
         var found = new Dictionary<int, string>();
-        if (File.Exists(anchorFilePath))
+        var searchedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var seed in seedPaths)
         {
-            found[anchor.PartIndex] = anchorFilePath;
+            if (!TryParse(seed, out var part))
+            {
+                continue;
+            }
+
+            anchor ??= part;
+            if (!string.Equals(part.SequenceKey, anchor.SequenceKey, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (File.Exists(seed))
+            {
+                found.TryAdd(part.PartIndex, Path.GetFullPath(seed));
+            }
         }
 
-        var searchedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var anchorDir = Path.GetDirectoryName(anchorFilePath);
-        if (!string.IsNullOrEmpty(anchorDir))
+        if (anchor is null)
         {
-            CollectFromDirectory(anchorDir, anchor, found, overwriteOnlyMissing: false, searchedDirs);
+            return null;
+        }
+
+        foreach (var seed in seedPaths)
+        {
+            var dir = Path.GetDirectoryName(seed);
+            if (!string.IsNullOrEmpty(dir))
+            {
+                CollectFromDirectory(dir, anchor, found, overwriteOnlyMissing: found.Count > 0, searchedDirs);
+            }
         }
 
         if (found.Count < anchor.TotalParts && extraSearchDirectories is not null)

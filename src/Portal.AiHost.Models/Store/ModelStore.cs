@@ -105,10 +105,10 @@ internal sealed class ManifestModel
     public string DisplayName { get; set; } = "";
     public string Kind { get; set; } = "";
     public string Engine { get; set; } = "";
-    public ModelOrigin Origin { get; init; }
+    public ModelOrigin Origin { get; set; }
 
     /// <summary>Store-relative folder the host created for this model (catalogue models only).</summary>
-    public string? Folder { get; init; }
+    public string? Folder { get; set; }
 
     /// <summary>
     /// True for a model file the user brought in ("Add your own model"): the host holds its own copy in the store.
@@ -129,7 +129,7 @@ internal sealed class ManifestModel
 internal sealed class ManifestFile
 {
     /// <summary>Catalogue file name.</summary>
-    public string Name { get; init; } = "";
+    public string Name { get; set; } = "";
 
     /// <summary>Final path: store-relative for catalogue files, absolute for external files.</summary>
     public string Path { get; set; } = "";
@@ -522,7 +522,9 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
 
     /// <summary>True when a store file or part has this file id (a hard link into the store would match).</summary>
     internal Task<bool> HasFileIdAsync(string fileId, CancellationToken ct) =>
-        Locked(ct, () => _manifest.Models.SelectMany(m => m.Files)
+        Locked(ct, () => _manifest.Models
+            .Where(m => m.Origin == ModelOrigin.Catalogue)
+            .SelectMany(m => m.Files)
             .Any(f => string.Equals(f.FileId, fileId, StringComparison.Ordinal) || string.Equals(f.PartFileId, fileId, StringComparison.Ordinal)));
 
     public IDisposable AcquireDownload(string modelId)
@@ -801,7 +803,14 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                     continue;
                 }
 
-                model.Files.Add(new ManifestFile { Name = shardInfo.Name, Path = shardPath, Size = shardInfo.Length, State = StoredFileState.Verified });
+                model.Files.Add(new ManifestFile
+                {
+                    Name = shardInfo.Name,
+                    Path = shardPath,
+                    Size = shardInfo.Length,
+                    FileId = TryExternalFileId(shardPath),
+                    State = StoredFileState.Verified,
+                });
             }
 
             _manifest.Models.Add(model);
@@ -851,56 +860,72 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
 
     public Task RemoveDamagedAsync(string modelId, CancellationToken ct) => RemoveCore(modelId, skipIdentity: true, ct);
 
-    private Task RemoveCore(string modelId, bool skipIdentity, CancellationToken ct) =>
+    /// <summary>
+    /// Removes <paramref name="modelId"/> and returns true only when at least one file existed at the entry's exact
+    /// recorded owned paths and was recycled/deleted; returns false when only the manifest entry was removed (no files deleted).
+    /// </summary>
+    public Task<bool> RemoveReportingAsync(string modelId, bool skipIdentity, CancellationToken ct) =>
         Locked(ct, () => RemoveCoreLocked(modelId, skipIdentity));
 
-    /// <summary>The removal of a whole model; the caller holds the store gate.</summary>
-    private void RemoveCoreLocked(string modelId, bool skipIdentity)
+    private Task RemoveCore(string modelId, bool skipIdentity, CancellationToken ct) =>
+        Locked(ct, () => { _ = RemoveCoreLocked(modelId, skipIdentity); });
+
+    /// <summary>
+    /// The removal of a whole model; the caller holds the store gate.
+    /// Destructive guard (Bug 4): NEVER follow file_id or content hash into another folder during delete/recycle.
+    /// Only exact recorded owned paths inside this model's own folder are ever inspected/recycled/deleted.
+    /// </summary>
+    private bool RemoveCoreLocked(string modelId, bool skipIdentity)
+    {
+        var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
+        if (m.Files.Any(f => f.State == StoredFileState.InUse))
         {
-            var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
-            if (m.Files.Any(f => f.State == StoredFileState.InUse))
+            throw new InvalidOperationException($"'{modelId}' is in use; stop the engine first.");
+        }
+
+        if (IsDownloading(modelId))
+        {
+            throw new InvalidOperationException($"'{modelId}' is downloading; pause it first.");
+        }
+
+        if (m.Origin == ModelOrigin.External)
+        {
+            // Used in place: removing only forgets it. The user's file is never touched.
+            _manifest.Models.Remove(m);
+            SaveManifest();
+            return false;
+        }
+
+        if (m.Origin != ModelOrigin.Catalogue)
+        {
+            throw new StoreSafetyException($"'{modelId}' is not a host-managed model; nothing was deleted.");
+        }
+
+        // Check every recorded owned path first, so a refusal leaves the whole model untouched.
+        // Missing files on disk are skipped cleanly without searching elsewhere.
+        foreach (var f in m.Files)
+        {
+            _folder.AssertDeletable(f.Path, f.State == StoredFileState.Partial || skipIdentity ? null : f.Size,
+                f.State == StoredFileState.Partial || skipIdentity ? null : f.FileId);
+            if (f.State != StoredFileState.Partial)
             {
-                throw new InvalidOperationException($"'{modelId}' is in use; stop the engine first.");
+                _folder.AssertRecyclable(f.Path, Recycler); // refuse before anything moves when the Bin would not keep it
             }
 
-            if (IsDownloading(modelId))
+            if (f.PartPath is { } part)
             {
-                throw new InvalidOperationException($"'{modelId}' is downloading; pause it first.");
+                _folder.AssertDeletable(part);
+                _folder.AssertDeletable(part + ".json");
             }
+        }
 
-            if (m.Origin == ModelOrigin.External)
+        var deletedAny = false;
+        foreach (var f in m.Files.ToList())
+        {
+            if (f.State != StoredFileState.Partial)
             {
-                // Used in place: removing only forgets it. The user's file is never touched.
-                _manifest.Models.Remove(m);
-                SaveManifest();
-                return;
-            }
-
-            if (m.Origin != ModelOrigin.Catalogue)
-            {
-                throw new StoreSafetyException($"'{modelId}' is not a host-managed model; nothing was deleted.");
-            }
-
-            // Check every file first, so a refusal leaves the whole model untouched.
-            foreach (var f in m.Files)
-            {
-                _folder.AssertDeletable(f.Path, f.State == StoredFileState.Partial || skipIdentity ? null : f.Size,
-                    f.State == StoredFileState.Partial || skipIdentity ? null : f.FileId);
-                if (f.State != StoredFileState.Partial)
-                {
-                    _folder.AssertRecyclable(f.Path, Recycler); // refuse before anything moves when the Bin would not keep it
-                }
-
-                if (f.PartPath is { } part)
-                {
-                    _folder.AssertDeletable(part);
-                    _folder.AssertDeletable(part + ".json");
-                }
-            }
-
-            foreach (var f in m.Files.ToList())
-            {
-                if (f.State != StoredFileState.Partial)
+                var exactOwnedPath = _folder.Resolve(f.Path);
+                if (File.Exists(exactOwnedPath))
                 {
                     // Finished model files go to the Recycle Bin, so a removal can be undone from there.
                     if (skipIdentity)
@@ -911,27 +936,42 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                     {
                         _folder.RecycleOwnedFile(f.Path, Recycler, f.Size, f.FileId);
                     }
-                }
 
-                if (f.PartPath is { } part)
-                {
-                    _folder.DeleteOwnedFile(part);
-                    _folder.DeleteOwnedFile(part + ".json");
+                    deletedAny = true;
                 }
-
-                m.Files.Remove(f);
-                SaveManifest();
             }
 
-            _manifest.Models.Remove(m);
+            if (f.PartPath is { } part)
+            {
+                var exactPartPath = _folder.Resolve(part);
+                var exactSidecarPath = _folder.Resolve(part + ".json");
+                if (File.Exists(exactPartPath) || File.Exists(exactSidecarPath))
+                {
+                    deletedAny = true;
+                }
+
+                _folder.DeleteOwnedFile(part);
+                _folder.DeleteOwnedFile(part + ".json");
+            }
+
+            m.Files.Remove(f);
             SaveManifest();
+        }
+
+        _manifest.Models.Remove(m);
+        SaveManifest();
+        if (!string.IsNullOrWhiteSpace(m.Folder))
+        {
             try
             {
-                _folder.TryRemoveEmptyFolder(m.Folder!); // the files are gone and recorded as gone; an empty folder left behind is harmless
+                _folder.TryRemoveEmptyFolder(m.Folder); // the files are gone and recorded as gone; an empty folder left behind is harmless
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
             }
+        }
+
+        return deletedAny;
     }
 
     public Task<bool> ClearStalePreviousStoreAsync(CancellationToken ct) => Locked(ct, ClearStaleCore);
@@ -1453,6 +1493,19 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             return null; // the size check still applies
+        }
+    }
+
+    private static string? TryExternalFileId(string fullPath)
+    {
+        try
+        {
+            using var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            return FileIdentity.Read(fs.SafeFileHandle).Id;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or StoreSafetyException)
+        {
+            return null;
         }
     }
 

@@ -185,6 +185,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             var installed = s is { IsComplete: true };
             var mainFile = MainFile(s);
             var missing = IsMissingModelFiles(s, mainFile);
+            var splitInfo = s is null ? null : SplitGguf.SummarizeFiles(s.Files.Select(f => f.Path).ToList());
             var fit = FitOf(e.Kind, e.TotalBytes, e, e.MinVramGb);
             models.Add(new CatalogueModelSummary
             {
@@ -217,6 +218,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 UnsupportedReason = s?.UnsupportedReason,
                 CommercialOk = e.Licence?.CommercialOk ?? false,
                 BaseModelFamily = e.BaseModelFamily,
+                SplitPartCount = splitInfo?.TotalParts ?? 0,
+                MissingParts = splitInfo is { MissingParts.Count: > 0 } ? [.. splitInfo.MissingParts] : null,
             });
         }
 
@@ -225,6 +228,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         {
             var mainFile = MainFile(s);
             var missing = IsMissingModelFiles(s, mainFile);
+            var splitInfo = SplitGguf.SummarizeFiles(s.Files.Select(f => f.Path).ToList());
             var fit = FitOf(s.Kind, s.TotalBytes);
             models.Add(new CatalogueModelSummary
             {
@@ -241,6 +245,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 SourceApp = s.SourceApp,
                 Missing = missing,
                 UnsupportedReason = s.UnsupportedReason,
+                SplitPartCount = splitInfo?.TotalParts ?? 0,
+                MissingParts = splitInfo is { MissingParts.Count: > 0 } ? [.. splitInfo.MissingParts] : null,
             });
         }
 
@@ -414,8 +420,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         lock (_profileSync)
         {
             var hardware = _hardware;
-            var probe = _profile ??= Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
-            return probe.IsCompletedSuccessfully ? probe.Result : null;
+            if (_profile is null)
+            {
+                var task = Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+                task.Observe("hardware_probe");
+                _profile = task;
+            }
+
+            return _profile.IsCompletedSuccessfully ? _profile.Result : null;
         }
     }
 
@@ -438,7 +450,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         lock (_profileSync)
         {
             var hardware = _hardware;
-            probe = _profile ??= Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+            if (_profile is null)
+            {
+                var task = Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+                task.Observe("hardware_probe");
+                _profile = task;
+            }
+
+            probe = _profile;
         }
 
         try
@@ -1041,15 +1060,23 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
 
         await _push(new DownloadProgressEvent { CatalogueId = id, State = "removing" }).ConfigureAwait(false);
+        var filesDeleted = false;
         try
         {
-            if (removeDamaged && Hooks.Notes?.DamagedReason(id) is not null && _store is IModelStoreRepair repair)
+            var isDamaged = removeDamaged && Hooks.Notes?.DamagedReason(id) is not null;
+            if (_store is ModelStore concreteStore)
             {
+                filesDeleted = await concreteStore.RemoveReportingAsync(id, skipIdentity: isDamaged, ct).ConfigureAwait(false);
+            }
+            else if (isDamaged && _store is IModelStoreRepair repair)
+            {
+                filesDeleted = model.Origin == ModelOrigin.Catalogue && model.Files.Any(f => File.Exists(f.Path));
                 // A check found this copy damaged and the user confirmed: size and file-ID checks are skipped, all others stay.
                 await repair.RemoveDamagedAsync(id, ct).ConfigureAwait(false);
             }
             else
             {
+                filesDeleted = model.Origin == ModelOrigin.Catalogue && model.Files.Any(f => File.Exists(f.Path));
                 await _store.RemoveAsync(id, ct).ConfigureAwait(false);
             }
         }
@@ -1072,13 +1099,19 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "The model could not be removed: " + ex.Message);
         }
 
+        _lastStored = null;
         _lastState.TryRemove(id, out _);
         Hooks.Notes?.ClearDamaged(id, forgetUsage: true);
         if (model.Origin == ModelOrigin.External)
         {
             RememberDismissedExternal(model);
         }
-        await _push(new DownloadProgressEvent { CatalogueId = id, State = "removed" }).ConfigureAwait(false);
+        await _push(new DownloadProgressEvent
+        {
+            CatalogueId = id,
+            State = "removed",
+            Message = filesDeleted ? null : "Removed from list (no files deleted).",
+        }).ConfigureAwait(false);
     }
 
     /// <summary>A removal that failed after the model in use was set aside puts it back as the active model.</summary>
@@ -1396,10 +1429,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
 
             // Persisted before anything is written there: a crash or a lost drive leaves a listed folder, never an orphan.
             Hooks.RememberFolder?.Invoke(target);
-            var progress = new SyncProgress(f => _ = PushStoreAsync(new StoreProgressEvent
+            var progress = new SyncProgress(f => PushStoreAsync(new StoreProgressEvent
             {
                 Operation = StoreOperations.Move, State = StoreStates.Running, Fraction = f,
-            }));
+            }).Observe("move_progress"));
             await mover.MoveStoreAsync(parent, progress, cts.Token).ConfigureAwait(false);
             switched = true;
             var oldRoot = mover.PreviousLocation;
@@ -1591,11 +1624,11 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 var baseDone = done;
                 var hash = await HashAsync(stored.Path, read =>
                 {
-                    _ = PushStoreAsync(new StoreProgressEvent
+                    PushStoreAsync(new StoreProgressEvent
                     {
                         Operation = StoreOperations.Verify, State = StoreStates.Running, CatalogueId = id,
                         Fraction = Math.Min(1.0, (double)(baseDone + read) / total), BytesDone = baseDone + read, BytesTotal = model.TotalBytes,
-                    });
+                    }).Observe("verify_progress");
                 }, cts.Token).ConfigureAwait(false);
                 done = baseDone + stored.SizeBytes;
                 if (!string.Equals(hash, expected.Sha256, StringComparison.OrdinalIgnoreCase))
@@ -1643,15 +1676,36 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await PushStoreAsync(new StoreProgressEvent
+            BackgroundTasks.Breadcrumb("verify_model:" + ex.GetType().Name);
+            await PushStoreSafeAsync(new StoreProgressEvent
             {
                 Operation = StoreOperations.Verify, State = StoreStates.Failed, CatalogueId = id,
                 Message = "The check could not read the file: " + ex.Message,
             }).ConfigureAwait(false);
         }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            BackgroundTasks.Breadcrumb("verify_model:" + ex.GetType().Name);
+            await PushStoreSafeAsync(new StoreProgressEvent
+            {
+                Operation = StoreOperations.Verify, State = StoreStates.Failed, CatalogueId = id,
+                Message = "The check could not complete.",
+            }).ConfigureAwait(false);
+        }
         finally
         {
             EndOperation(cts);
+        }
+    }
+
+    private async Task PushStoreSafeAsync(StoreProgressEvent e)
+    {
+        try
+        {
+            await PushStoreAsync(e).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
         }
     }
 

@@ -227,8 +227,8 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>พื้นที่ดิสก์ไม่พอ</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>เปลี่ยนโฟลเดอร์ในการตั้งค่า</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>ดาวน์โหลด</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>ดูโมเดลทั้งหมด</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>ดูโมเดลทั้งหมด</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>ดาวน์โหลดโมเดล</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>ดาวน์โหลดโมเดล</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>โมเดลที่ใช้งานอยู่</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>แอปที่เชื่อมต่อ</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>ดูอุปกรณ์และแอป</value></data>
@@ -852,7 +852,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เรียกดูโมเดล</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดการดาวน์โหลดที่กำลังทำงานในหน้าโมเดล</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าดาวน์โหลด</value></data>
-  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>ดูโมเดลทั้งหมด</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>ดาวน์โหลดโมเดล</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เรียกดูโมเดลที่ติดตั้งแล้วและที่มีให้ใช้</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โมเดล</value></data>
   <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>โมเดล</value></data>
@@ -1153,8 +1153,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้รีเลย์ตรวจสอบอุปกรณ์ก่อนเชื่อมต่อ</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนหน่วยความจำที่โมเดลใช้ ไฟล์โมเดลยังอยู่ในดิสก์</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คืนหน่วยความจำที่โมเดลใช้ ไฟล์โมเดลยังอยู่ในดิสก์</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เรียกดูโมเดลทั้งหมดที่ดาวน์โหลดได้</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เรียกดูโมเดลทั้งหมดที่ดาวน์โหลดได้</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงการแจ้งเตือนเมื่อแอปขออนุญาต</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกเวลาที่ใช้รีเลย์เพื่อเข้าถึง PC ที่บ้าน</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การตรวจสอบสุขภาพ</value></data>
@@ -1255,8 +1255,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เชื่อมโยงไฟล์ .gguf ที่คุณมีอยู่แล้ว ณ ตำแหน่งเดิมโดยไม่คัดลอก ไฟล์ต้นฉบับของคุณจะไม่ถูกแก้ไข ย้าย หรือลบ</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เชื่อมโยงไฟล์ .gguf ที่คุณมีอยู่แล้ว ณ ตำแหน่งเดิมโดยไม่คัดลอก ไฟล์ต้นฉบับของคุณจะไม่ถูกแก้ไข ย้าย หรือลบ</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สำหรับโมเดลที่มีหลายส่วน ให้เลือกส่วนใดก็ได้ ระบบจะค้นหาส่วนที่เหลือให้คุณโดยอัตโนมัติ</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สำหรับโมเดลที่มีหลายส่วน ให้เลือกส่วนใดก็ได้ ระบบจะค้นหาส่วนที่เหลือให้คุณโดยอัตโนมัติ</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1955,4 +1955,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>เอนจิน AI ปฏิเสธอาร์กิวเมนต์ ({0})</value></data>
   <data name="Vm_EngineErrorReason" xml:space="preserve"><value>เอนจิน AI หยุดทำงานพร้อมข้อผิดพลาด: {0}</value></data>
   <data name="Vm_EngineExitedCode" xml:space="preserve"><value>เอนจิน AI หยุดทำงานโดยไม่คาดคิด (รหัส {0})</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นหาโมเดลเพื่อดาวน์โหลด</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} ส่วน, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>ส่วนที่ขาดหาย: {0} จาก {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>ค้นหา...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ค้นหาส่วนที่ขาดหายไปของโมเดลนี้บนดิสก์</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นหาส่วนที่ขาดหายไปของโมเดลนี้บนดิสก์</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>ค้นหาส่วนที่ขาดหายไปสำหรับ {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>เชื่อมโยงใหม่จากโฟลเดอร์...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>ระบบจะนำ {0} ออกจากรายการ ไฟล์ไม่อยู่บนดิสก์ จึงไม่มีการลบไฟล์ใดๆ</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>นำ {0} ออกจากรายการแล้ว (ไม่มีการลบไฟล์)</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>นำออกจากรายการแล้ว</value></data>
 </root>

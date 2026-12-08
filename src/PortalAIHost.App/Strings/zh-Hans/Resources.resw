@@ -227,8 +227,8 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>磁盘空间不足</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>在“设置”中更改文件夹</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>下载</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>查看所有模型</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>查看所有模型</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>下载模型</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>下载模型</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>当前模型</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>已连接的应用</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>查看设备和应用</value></data>
@@ -855,7 +855,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>浏览模型</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在“模型”页面打开当前下载</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开下载</value></data>
-  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>查看所有模型</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>下载模型</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>浏览已安装和可用的模型</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>模型</value></data>
   <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>模型</value></data>
@@ -1156,8 +1156,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>要求中继在设备连接前对其进行检查</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>释放模型占用的内存。模型文件保留在磁盘上。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>释放模型占用的内存。模型文件保留在磁盘上。</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>浏览所有可下载的模型</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>浏览所有可下载的模型</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>查找要下载的模型</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>查找要下载的模型</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>应用请求权限时显示通知</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择何时使用中继访问家用电脑</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>运行状况检查</value></data>
@@ -1258,8 +1258,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>就地链接您已有的 .gguf 文件而不复制。您的原文件永远不会被修改、移动或删除。</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>就地链接您已有的 .gguf 文件而不复制。您的原文件永远不会被修改、移动或删除。</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>对于分多个部分的模型，选择其中任意部分即可；其余部分会自动为您找到。</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>对于分多个部分的模型，选择其中任意部分即可；其余部分会自动为您找到。</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1958,4 +1958,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI 引擎拒绝了参数（{0}）。</value></data>
   <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI 引擎因错误停止：{0}</value></data>
   <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI 引擎意外停止（代码 {0}）。</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>查找要下载的模型</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>查找要下载的模型</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>查找要下载的模型</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>查找要下载的模型</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} 个部分，{1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>缺少部分：第 {0} 部分（共 {1} 部分）</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>查找...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在磁盘上定位此模型缺少的部分</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在磁盘上定位此模型缺少的部分</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>查找 {0} 缺少的部分</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>从文件夹重新链接...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>将从列表中移除 {0}。磁盘上已找不到其文件，因此不会删除任何文件。</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>已从列表中移除 {0}（未删除任何文件）。</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>已从列表中移除</value></data>
 </root>

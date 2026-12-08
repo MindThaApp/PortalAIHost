@@ -421,6 +421,7 @@ public sealed class HostShell : IAsyncDisposable
         {
             ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
             DismissedPathsFile = Path.Combine(root, "dismissed-models.json"),
+            StartupDiscoveryOptions = _o.DiscoveryOptions,
             PushDiscovery = PushDiscoveryAsync,
             Hooks = new ModelCenterHooks
             {
@@ -518,7 +519,7 @@ public sealed class HostShell : IAsyncDisposable
         Generation = CreateGeneration(root);
 
         // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -528,9 +529,9 @@ public sealed class HostShell : IAsyncDisposable
             {
                 // Retried at the next start; the folder stays listed under earlier folders.
             }
-        });
-        Runtime.EngineStateChanged += (_, change) => { _ = PushEngineStateAsync(change); _notify.OnEngineState(change); };
-        _registry.RequestPending += (_, info) => _ = PushApprovalAsync(info);
+        }).Observe("model.reconcile_move");
+        Runtime.EngineStateChanged += (_, change) => { PushEngineStateAsync(change).Observe("pipe.engine_state"); _notify.OnEngineState(change); };
+        _registry.RequestPending += (_, info) => PushApprovalAsync(info).Observe("pipe.approval");
 
         await LoadActiveModelsAsync(ct).ConfigureAwait(false);
         Server = await AiHostServer.StartAsync(Runtime, new AiHostServerOptions
@@ -558,10 +559,10 @@ public sealed class HostShell : IAsyncDisposable
             BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
                 pressure: _gpuPressure, totalVram: GpuTotalVram))),
         });
-        Remote.Changed += () => _ = PushRemoteChangedAsync();
+        Remote.Changed += () => PushRemoteChangedAsync().Observe("pipe.remote_changed");
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
             d.AllowedModels.Contains(model, StringComparer.Ordinal);
-        Remote.Alert += a => _ = PushDeviceAlertAsync(a);
+        Remote.Alert += a => PushDeviceAlertAsync(a).Observe("pipe.device_alert");
         // Client mode never listens: the suspension is in place before the first Apply, so nothing opens even briefly.
         if (settings.Mode == HostModes.Client)
         {
@@ -587,19 +588,19 @@ public sealed class HostShell : IAsyncDisposable
             AppModels = _o.SecretProtector is null ? null : new Portal.AiHost.Core.Remote.Client.AppModelStore(new Portal.AiHost.Core.Remote.Client.ClientStateStore(root, _o.SecretProtector).Directory),
         });
         Runtime.ClientStatus = () => ClientMode.StatusRemote();
-        ClientMode.Changed += () => _ = PushRemoteChangedAsync();
+        ClientMode.Changed += () => PushRemoteChangedAsync().Observe("pipe.client_changed");
         await ClientMode.RestoreAsync(settings.Mode, ct).ConfigureAwait(false);
 
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
-        _ = Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None);
+        Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None).Observe("host.auto_load");
         if (!_o.Paths.TestMode || _o.DiscoveryOptions is not null)
         {
-            _ = Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions);
+            Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions).Observe("model.startup_discovery");
         }
-        _ = Task.Run(() => NotificationLoopAsync(_notifyStop.Token));
+        Task.Run(() => NotificationLoopAsync(_notifyStop.Token)).Observe("host.notifications");
         if (_mediaPause is { } mediaPause)
         {
-            _ = Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token));
+            Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token)).Observe("host.media_pause");
         }
     }
 
@@ -679,8 +680,9 @@ public sealed class HostShell : IAsyncDisposable
             return false;
         }
 
-        _ = _pipe.BroadcastAsync(ControlTypes.EventTrayPopup,
-            JsonSerializer.SerializeToElement(new TrayPopupEvent { X = x, Y = y }, AiHostJsonContext.Default.TrayPopupEvent));
+        _pipe.BroadcastAsync(ControlTypes.EventTrayPopup,
+            JsonSerializer.SerializeToElement(new TrayPopupEvent { X = x, Y = y }, AiHostJsonContext.Default.TrayPopupEvent))
+            .Observe("pipe.tray_popup");
         return true;
     }
 
@@ -702,8 +704,9 @@ public sealed class HostShell : IAsyncDisposable
     {
         if (_pipe is { UiConnectionCount: > 0 })
         {
-            _ = _pipe.BroadcastAsync(ControlTypes.EventShowWindow,
-                JsonSerializer.SerializeToElement(new ShowRequest { Page = page }, AiHostJsonContext.Default.ShowRequest));
+            _pipe.BroadcastAsync(ControlTypes.EventShowWindow,
+                JsonSerializer.SerializeToElement(new ShowRequest { Page = page }, AiHostJsonContext.Default.ShowRequest))
+                .Observe("pipe.show_window");
             return;
         }
 
@@ -723,7 +726,7 @@ public sealed class HostShell : IAsyncDisposable
     }
 
     /// <summary>Starts a clean quit (tray Exit, tray Stop host, or pipe <c>quit</c>); safe to call more than once.</summary>
-    public void RequestQuit(bool closeApp = false) => _ = QuitAsync(closeApp);
+    public void RequestQuit(bool closeApp = false) => QuitAsync(closeApp).Observe("host.quit");
 
     public Task QuitAsync() => QuitAsync(closeApp: false);
 

@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Portal.AiHost.Contracts;
 using Portal.Shell.Flyouts;
 using PortalAIHost.App.Pages;
 using PortalAIHost.App.Services;
@@ -116,7 +117,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         if (_updateStarted || _shell.ShowFirstRun) return;
         _updateStarted = true;
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -132,7 +133,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             catch (OperationCanceledException)
             {
             }
-        });
+        }).Observe("app.update_check");
     }
 
     private void OnUpdateClick(object sender, RoutedEventArgs e)
@@ -146,7 +147,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         if (_updateVersion is not { } version) return;
         _updateVersion = null;
-        _ = Task.Run(() => AppServices.UpdateNudge.Dismiss(version));
+        Task.Run(() => AppServices.UpdateNudge.Dismiss(version)).Observe("app.update_dismiss");
     }
 
     /// <summary>Makes the caption buttons match the app theme (and follow it when it changes).</summary>
@@ -433,7 +434,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AppServices.Dialogs.Root = Root.XamlRoot;
         AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
-        _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
+        _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
         Nav.SelectedItem = Nav.MenuItems[0];
         AppServices.NavigateTo = SelectPage;
         try
@@ -450,7 +451,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         {
             if (!_shell.PairOnStart || _shell.ShowFirstRun) return;
             _shell.PairOnStart = false;
-            _ = ClientFlows.PairHomePcAsync();
+            ClientFlows.PairHomePcAsync().Observe("app.pair_home_pc");
         });
         await _shell.PumpApprovalsAsync();
     }

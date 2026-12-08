@@ -104,12 +104,21 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
                     survivor.DisplayName = exactNamePart.Prefix;
                 }
 
+                // If shards live across multiple folders or outside survivor.Folder, keep the grouped record as External
+                // so host-store path confinement is preserved and Remove never deletes user files.
+                if (survivor.Origin == ModelOrigin.Catalogue && SpansOutsideOwnFolder(survivor))
+                {
+                    survivor.Origin = ModelOrigin.External;
+                    survivor.Folder = null;
+                }
+
                 var primaryFile = survivor.Files.FirstOrDefault(f => SplitGguf.IsPrimaryPart(f.Name));
-                if (primaryFile is not null && survivor.Origin == ModelOrigin.External && File.Exists(primaryFile.Path))
+                var primaryFull = primaryFile is null ? null : ResolveStoredPath(survivor, primaryFile);
+                if (primaryFull is not null && File.Exists(primaryFull))
                 {
                     try
                     {
-                        var info = GgufReader.Read(primaryFile.Path);
+                        var info = GgufReader.Read(primaryFull);
                         if (!string.IsNullOrWhiteSpace(info.Name))
                         {
                             survivor.DisplayName = info.Name;
@@ -121,10 +130,31 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
                             survivor.Kind = EmbeddingArchitectures.Contains(arch) ? ModelKinds.Embedding : ModelKinds.Chat;
                             survivor.Engine = EngineKinds.LlamaServer;
                         }
+
+                        var orderedPaths = SplitGguf.OrderFiles(survivor.Files, f => f.Name)
+                            .Select(f => ResolveStoredPath(survivor, f))
+                            .ToList();
+                        var totalParts = SplitGguf.TryParse(primaryFull, out var pp) ? pp.TotalParts : orderedPaths.Count;
+                        if (orderedPaths.Count < totalParts || !orderedPaths.All(File.Exists))
+                        {
+                            survivor.UnsupportedReason = DiscoveryUnsupportedReasons.SplitIncomplete;
+                        }
+                        else if (info.TensorCount == 0)
+                        {
+                            survivor.UnsupportedReason = Discovery.ModelDiscoveryScanner.ValidateSplitSet(primaryFull, info, orderedPaths);
+                        }
+                        else
+                        {
+                            survivor.UnsupportedReason = null;
+                        }
                     }
                     catch (Exception ex) when (ex is GgufFormatException or IOException or UnauthorizedAccessException)
                     {
                     }
+                }
+                else if (survivor.Files.Count > 0)
+                {
+                    survivor.UnsupportedReason = DiscoveryUnsupportedReasons.SplitIncomplete;
                 }
 
                 updated.Add(ToStored(survivor));
@@ -265,5 +295,32 @@ public sealed partial class ModelStore : IModelStoreSplitMigration
         }
 
         return plans;
+    }
+
+    private string ResolveStoredPath(ManifestModel m, ManifestFile f) =>
+        m.Origin == ModelOrigin.External
+            ? f.Path
+            : Path.Combine(_folder.Root, f.State == StoredFileState.Partial && f.PartPath is not null ? f.PartPath : f.Path);
+
+    private bool SpansOutsideOwnFolder(ManifestModel m)
+    {
+        if (string.IsNullOrWhiteSpace(m.Folder))
+        {
+            return true;
+        }
+
+        var folderPrefix = OwnedFolder.Normalize(_folder.Resolve(m.Folder)) + Path.DirectorySeparatorChar;
+        foreach (var f in m.Files)
+        {
+            var full = Path.IsPathRooted(f.Path)
+                ? OwnedFolder.Normalize(f.Path)
+                : OwnedFolder.Normalize(Path.Combine(_folder.Root, f.Path));
+            if (!full.StartsWith(folderPrefix, PathComparison))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

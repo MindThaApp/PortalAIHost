@@ -58,6 +58,23 @@ public static class CrashReporting
         }
     }
 
+    /// <summary>Adds an operation-name breadcrumb (no file paths or PII). No-op when off.</summary>
+    public static void AddOperationBreadcrumb(string operation, string category = "host.op")
+    {
+        if (!_enabled || string.IsNullOrWhiteSpace(operation))
+        {
+            return;
+        }
+
+        var safe = CrashScrubber.ScrubOperationName(operation);
+        if (safe is null)
+        {
+            return;
+        }
+
+        SentrySdk.AddBreadcrumb(safe, category, level: BreadcrumbLevel.Info);
+    }
+
     /// <summary>Sends one handled error (for example a failure the app recovers from). No-op when off.</summary>
     public static void Report(Exception ex)
     {
@@ -75,13 +92,13 @@ public static class CrashReporting
         o.SendDefaultPii = false;
         o.ServerName = null;
         o.AutoSessionTracking = false;
-        o.MaxBreadcrumbs = 0;
+        o.MaxBreadcrumbs = 25;
         o.TracesSampleRate = 0;
         o.AttachStacktrace = true;
         o.IsGlobalModeEnabled = true;
         o.StackTraceMode = StackTraceMode.Original;
         o.SetBeforeSend((e, _) => _enabled ? CrashScrubber.Scrub(Tag(e)) : null);
-        o.SetBeforeBreadcrumb((_, _) => null);
+        o.SetBeforeBreadcrumb((b, _) => CrashScrubber.ScrubBreadcrumb(b));
     }
 
     private static SentryEvent Tag(SentryEvent e)

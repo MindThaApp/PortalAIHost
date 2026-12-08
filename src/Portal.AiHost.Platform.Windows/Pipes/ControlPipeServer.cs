@@ -395,7 +395,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
                 var connection = new Connection(connected, ct, WriteTimeout);
                 _connections[connection] = 0;
-                _ = ServeAsync(connection);
+                ServeAsync(connection).Observe("pipe.serve");
             }
         }
         catch (OperationCanceledException)
@@ -427,7 +427,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
                     break;
                 }
 
-                _ = AnswerAsync(c, request);
+                AnswerAsync(c, request).Observe("pipe.answer");
             }
         }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException)

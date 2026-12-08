@@ -194,6 +194,7 @@
                         <TextBlock Text="{x:Bind FilePath, Mode=OneWay}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis"
                                    FlowDirection="LeftToRight" HorizontalAlignment="Left"
                                    ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind MissingPartsText, Mode=OneWay}" Visibility="{x:Bind HasMissingParts, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                         <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
@@ -257,7 +258,13 @@
                                 <TextBlock x:Uid="ModelRelinkLabel" />
                             </StackPanel>
                         </Button>
-                        <Button x:Uid="ModelMissingRemoveBtn" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanRelink, Mode=OneWay}">
+                        <Button x:Uid="ModelFindItBtn" AutomationProperties.Name="{x:Bind AutoFindIt, Mode=OneWay}" Command="{x:Bind RelinkCommand}" Visibility="{x:Bind CanFindMissingParts, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE721;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="ModelFindItLabel" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Uid="ModelMissingRemoveBtn" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanRemoveMissing, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Uid="ModelMissingRemoveLabel" />
@@ -288,6 +295,9 @@
                                     </MenuFlyoutItem>
                                     <MenuFlyoutItem x:Name="ModelCopyToHostMenuItem" Text="{x:Bind CopyIntoHostText, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind CopyIntoHostTip}" AutomationProperties.Name="{x:Bind CopyIntoHostText, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind CopyIntoHostTip}" Command="{x:Bind CopyIntoHostCommand}" Visibility="{x:Bind CanCopyIntoStore, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8C8;" /></MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem x:Uid="ModelRelinkFolderMenuItem" AutomationProperties.Name="{x:Bind AutoRelink, Mode=OneWay}" Command="{x:Bind RelinkFromFolderCommand}" Visibility="{x:Bind CanRelinkFromFolder, Mode=OneWay}">
+                                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B7;" /></MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
                                     <MenuFlyoutItem x:Uid="ModelRemoveFromListMenuItem" AutomationProperties.Name="{x:Bind AutoStopUsing, Mode=OneWay}" Command="{x:Bind RemoveCommand}" Visibility="{x:Bind CanStopUsing, Mode=OneWay}">
                                         <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE711;" /></MenuFlyoutItem.Icon>
@@ -439,6 +449,13 @@
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasRemoveFailure, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.RemoveFailure, Mode=OneWay}" />
+            <InfoBar
+                x:Name="ModelsRemoveNoticeBar"
+                x:Uid="ModelsRemoveNoticeBar"
+                Severity="Informational"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasRemoveNotice, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.RemoveNotice, Mode=OneWay}" />
             <InfoBar
                 x:Uid="ModelsLoadFailedBar"
                 Severity="Error"

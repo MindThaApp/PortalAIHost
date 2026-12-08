@@ -818,6 +818,14 @@ public sealed class CatalogueModelSummary
     /// <summary>True for read-only in-place discovered files (e.g. LoRAs in ComfyUI/watched folders) that the host never copies or deletes.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool ReadOnlyDiscovery { get; init; }
+
+    /// <summary>Total part count for split GGUF models (for example 3 for *-00001-of-00003.gguf), or 0/1 for single-file models.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int SplitPartCount { get; init; }
+
+    /// <summary>1-based missing part numbers when a split GGUF model is incomplete (for example [3] of 3).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<int>? MissingParts { get; init; }
 }
 
 public sealed class ModelListing
@@ -890,10 +898,18 @@ public sealed class VerifyModelCommand
     public string CatalogueId { get; set; } = "";
 }
 
-/// <summary>Payload of models.import: the full path of a .gguf file on this PC.</summary>
+/// <summary>Payload of models.import: the full path(s) of .gguf file(s) on this PC.</summary>
 public sealed class ImportModelCommand
 {
     public string Path { get; set; } = "";
+
+    /// <summary>Optional multi-file selection (for example multiple shards of a split GGUF).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Paths { get; set; }
+
+    /// <summary>When true and linking in place, registers an incomplete split set so missing parts can be shown and located.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AllowIncomplete { get; set; }
 
     /// <summary>
     /// False (default): register the external file in place without copying bytes.
@@ -903,11 +919,15 @@ public sealed class ImportModelCommand
     public bool CopyIntoStore { get; set; }
 }
 
-/// <summary>Payload of models.relink: updates the file path of a missing linked model in place.</summary>
+/// <summary>Payload of models.relink: updates the file path(s) of a missing linked model in place.</summary>
 public sealed class RelinkModelCommand
 {
     public string CatalogueId { get; set; } = "";
     public string Path { get; set; } = "";
+
+    /// <summary>Optional multi-file or folder selection when relinking or locating missing split parts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Paths { get; set; }
 }
 
 /// <summary>Payload of store.move: the folder that will hold the host's own "Portal AI Host Models" subfolder.</summary>

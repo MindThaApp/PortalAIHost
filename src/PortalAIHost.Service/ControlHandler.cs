@@ -311,23 +311,30 @@ internal sealed class ControlHandler(HostShell shell)
 
             case ControlTypes.VerifyModel:
                 // Answers once the check has started; progress and the result arrive as event.store_progress.
-                _ = await shell.Models.StartVerifyAsync(Payload(r, AiHostJsonContext.Default.VerifyModelCommand)!.CatalogueId, ct)
-                    .ConfigureAwait(false);
+                (await shell.Models.StartVerifyAsync(Payload(r, AiHostJsonContext.Default.VerifyModelCommand)!.CatalogueId, ct)
+                    .ConfigureAwait(false)).Observe("model.verify");
                 return ControlPipe.Ok(id);
 
             case ControlTypes.ImportModel:
             {
-                // By default links the file in place; copies into the store only when CopyIntoStore is true.
+                // By default links the file(s) in place; copies into the store only when CopyIntoStore is true.
                 var cmd = Payload(r, AiHostJsonContext.Default.ImportModelCommand)!;
-                _ = await shell.Models.StartImportAsync(cmd.Path, ct, cmd.CopyIntoStore)
-                    .ConfigureAwait(false);
+                IReadOnlyList<string> paths = cmd.Paths is { Count: > 0 }
+                    ? cmd.Paths
+                    : string.IsNullOrWhiteSpace(cmd.Path) ? [] : [cmd.Path];
+                var allowIncomplete = cmd.AllowIncomplete || (cmd.Paths is { Count: > 0 });
+                (await shell.Models.StartImportAsync(paths, ct, cmd.CopyIntoStore, allowIncomplete)
+                    .ConfigureAwait(false)).Observe("model.import");
                 return ControlPipe.Ok(id);
             }
 
             case ControlTypes.RelinkModel:
             {
                 var cmd = Payload(r, AiHostJsonContext.Default.RelinkModelCommand)!;
-                await shell.Models.RelinkAsync(cmd.CatalogueId, cmd.Path, ct).ConfigureAwait(false);
+                IReadOnlyList<string> paths = cmd.Paths is { Count: > 0 }
+                    ? cmd.Paths
+                    : string.IsNullOrWhiteSpace(cmd.Path) ? [] : [cmd.Path];
+                await shell.Models.RelinkAsync(cmd.CatalogueId, paths, ct).ConfigureAwait(false);
                 await shell.PushStatusAsync().ConfigureAwait(false);
                 return ControlPipe.Ok(id);
             }
@@ -354,8 +361,8 @@ internal sealed class ControlHandler(HostShell shell)
             }
 
             case ControlTypes.MoveStore:
-                _ = await shell.Models.StartMoveAsync(Payload(r, AiHostJsonContext.Default.MoveStoreCommand)!.ParentFolder, ct)
-                    .ConfigureAwait(false);
+                (await shell.Models.StartMoveAsync(Payload(r, AiHostJsonContext.Default.MoveStoreCommand)!.ParentFolder, ct)
+                    .ConfigureAwait(false)).Observe("model.move_store");
                 return ControlPipe.Ok(id);
 
             case ControlTypes.CancelStoreOperation:
@@ -783,11 +790,11 @@ internal sealed class ControlHandler(HostShell shell)
 
             case ControlTypes.Quit:
                 // Answer first, then quit, so the window sees the acknowledgement.
-                _ = Task.Run(async () =>
+                Task.Run(async () =>
                 {
                     await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
                     shell.RequestQuit();
-                }, CancellationToken.None);
+                }, CancellationToken.None).Observe("host.quit");
                 return ControlPipe.Ok(id);
 
             default:
