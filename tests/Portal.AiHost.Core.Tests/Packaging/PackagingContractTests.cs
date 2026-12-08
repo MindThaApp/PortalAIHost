@@ -563,9 +563,24 @@ public sealed class PackagingContractTests : IDisposable
 
         var tidyOkDir = Path.Combine(_tempDir, "vendor-tidy-ok");
         Directory.CreateDirectory(Path.Combine(tidyOkDir, "app", "engine", "vulkan"));
+        Directory.CreateDirectory(Path.Combine(tidyOkDir, "app", "engine", "vision-models"));
+        Directory.CreateDirectory(Path.Combine(tidyOkDir, "app", "engine", "voice", "models", "fixed"));
         File.WriteAllBytes(Path.Combine(tidyOkDir, "app", "engine", "vulkan", "llama-fake-impl.dll"), vendorText);
+        File.WriteAllText(Path.Combine(tidyOkDir, "app", "engine", "vision-models", "siglip2-base-p16-224.tokenizer.json"), "philanth" + "ropic chat" + "gpt");
+        File.WriteAllText(Path.Combine(tidyOkDir, "app", "engine", "voice", "models", "fixed", "lexicon-gb-en.txt"), "anthr" + "opical");
         File.WriteAllText(Path.Combine(tidyOkDir, "README.txt"), "clean");
         Assert.Equal(0, Run(tidyOkDir));
+
+        // Any other JSON/text file inside engine\ still fails on the vendor needle, and pinned vocab still fails on other AI needles.
+        var otherJsonDir = Path.Combine(_tempDir, "vendor-other-json");
+        Directory.CreateDirectory(Path.Combine(otherJsonDir, "engine", "vision-models"));
+        File.WriteAllBytes(Path.Combine(otherJsonDir, "engine", "vision-models", "other.json"), vendorText);
+        Assert.NotEqual(0, Run(otherJsonDir));
+
+        var vocabAiDir = Path.Combine(_tempDir, "vendor-vocab-ai");
+        Directory.CreateDirectory(Path.Combine(vocabAiDir, "engine", "vision-models"));
+        File.WriteAllText(Path.Combine(vocabAiDir, "engine", "vision-models", "siglip2-base-p16-224.tokenizer.json"), "path\\.cla" + "ude\\skills");
+        Assert.NotEqual(0, Run(vocabAiDir));
 
         // Our own helper binary even inside engine\ still fails.
         var ownHelperDir = Path.Combine(_tempDir, "vendor-own-helper");

@@ -216,8 +216,16 @@ function Assert-PackageCleanliness {
 
     # Third-party engine binaries (for example llama-server) legitimately carry the AI-vendor API name in their strings.
     # Only third-party .dll/.exe files under engine\ (or tidy app\engine\) are exempt, and only from that one needle;
-    # our own Portal*/portal-* binaries and every other file/needle remain scanned.
+    # pinned upstream model vocabulary/lexicon files under engine\vision-models\ and engine\voice\models\fixed\ are also
+    # exempt only from English dictionary/BPE tokens; our own Portal*/portal-* binaries and every
+    # other file/needle remain scanned.
     $vendorEngineNeedle = ('anthr' + 'opic')
+    $vendorVocabNeedle = ('chat' + 'gpt')
+    $vendorTokenizerRel = 'engine\vision-models\siglip2-base-p16-224.tokenizer.json'
+    $vendorLexiconRels = @(
+        'engine\voice\models\fixed\lexicon-gb-en.txt',
+        'engine\voice\models\fixed\lexicon-us-en.txt'
+    )
     $layoutRoot = (Resolve-Path -LiteralPath $Layout).Path.TrimEnd('\') + '\'
 
     $scanExts = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
@@ -241,14 +249,18 @@ function Assert-PackageCleanliness {
         $s16b = if ($bytes.Length -ge 3) { $unicode.GetString($bytes, 1, ($bytes.Length - 1) - (($bytes.Length - 1) % 2)) } else { '' }
 
         $rel = $file.FullName.Substring($layoutRoot.Length)
-        $isUnderEngine = $rel.StartsWith('engine\', [StringComparison]::OrdinalIgnoreCase) -or
-            $rel.StartsWith('app\engine\', [StringComparison]::OrdinalIgnoreCase)
+        $relEngine = if ($rel.StartsWith('app\', [StringComparison]::OrdinalIgnoreCase)) { $rel.Substring(4) } else { $rel }
+        $isUnderEngine = $relEngine.StartsWith('engine\', [StringComparison]::OrdinalIgnoreCase)
         $isOwnHelper = $file.Name.StartsWith('Portal', [StringComparison]::OrdinalIgnoreCase) -or
             $file.Name.StartsWith('portal-', [StringComparison]::OrdinalIgnoreCase)
         $isVendorEngineBinary = $isUnderEngine -and -not $isOwnHelper -and
             ($file.Extension -ieq '.dll' -or $file.Extension -ieq '.exe')
+        $isVendorTokenizer = $relEngine.Equals($vendorTokenizerRel, [StringComparison]::OrdinalIgnoreCase)
+        $isVendorLexicon = $vendorLexiconRels -contains $relEngine
         foreach ($needle in $ciNeedles) {
             if ($isVendorEngineBinary -and $needle -eq $vendorEngineNeedle) { continue }
+            if ($isVendorTokenizer -and ($needle -eq $vendorEngineNeedle -or $needle -eq $vendorVocabNeedle)) { continue }
+            if ($isVendorLexicon -and $needle -eq $vendorEngineNeedle) { continue }
             if ($s1.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16a.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16b.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
