@@ -51,6 +51,13 @@ internal static class Program
         var cudaStore = new Portal.AiHost.Engine.Flavours.FlavourStore(Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(paths.DataRoot));
         var llamaCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "llama-cuda12", RuntimeProbe.ExeName);
         var sdCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "sd-cuda12", "sd-cli.exe");
+        var bundledEngineExes = new[]
+        {
+            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName),
+            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Cpu, RuntimeProbe.ExeName),
+            llamaCuda.Resolve()?.ExePath ?? "",
+        };
+        await LlamaCapabilitiesCache.Shared.WarmUpAsync(bundledEngineExes, engineLog, CancellationToken.None).ConfigureAwait(false);
         var supervisors = new Dictionary<string, IEngineSupervisor>(StringComparer.Ordinal)
         {
             [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda, engineLog),

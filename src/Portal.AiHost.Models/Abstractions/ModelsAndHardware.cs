@@ -91,13 +91,24 @@ public sealed record GpuProfile(
     public bool IsUnifiedMemory => IsIntegrated || Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Effective graphics memory available for model placement: on unified/integrated GPUs,
-    /// the larger of DedicatedVideoMemory (Variable Graphics Memory) plus SharedSystemMemory and any reported
-    /// Vulkan device heap; on discrete GPUs, DedicatedVideoMemory (or Vulkan heap if DXGI reported none).
+    /// Real dedicated GPU memory in bytes: on unified/integrated GPUs, uses DXGI <c>DedicatedVideoMemory</c>
+    /// (bypassing only the legacy &lt;= 4 GiB DXGI cap when Vulkan reports a larger device heap); on discrete
+    /// GPUs, <c>DedicatedVideoMemory</c> (or Vulkan heap if DXGI reported none).
     /// </summary>
-    public long EffectiveVramBytes => IsUnifiedMemory
-        ? Math.Max(VramBytes + Math.Max(0, SharedMemoryBytes), VulkanVramBytes)
+    public long DedicatedVramBytes => IsUnifiedMemory
+        ? (VramBytes > (4L << 30) ? VramBytes : (VulkanVramBytes > VramBytes ? VulkanVramBytes : VramBytes))
         : (VramBytes > 0 ? VramBytes : VulkanVramBytes);
+
+    /// <summary>
+    /// Shared system memory usable by a unified/integrated GPU from DXGI <c>SharedSystemMemory</c>; 0 on discrete GPUs.
+    /// </summary>
+    public long EffectiveSharedMemoryBytes => IsUnifiedMemory ? Math.Max(0, SharedMemoryBytes) : 0;
+
+    /// <summary>
+    /// Effective graphics memory available for model placement: on unified/integrated GPUs,
+    /// <see cref="DedicatedVramBytes"/> plus <see cref="EffectiveSharedMemoryBytes"/>; on discrete GPUs, <see cref="DedicatedVramBytes"/>.
+    /// </summary>
+    public long EffectiveVramBytes => DedicatedVramBytes + EffectiveSharedMemoryBytes;
 }
 
 public sealed record DriveProfile(string Root, string FileSystem, long FreeBytes);

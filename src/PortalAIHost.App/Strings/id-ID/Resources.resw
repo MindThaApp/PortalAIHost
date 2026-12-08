@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1952,4 +1952,10 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Bongkar model</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Hentikan host (biarkan jendela terbuka)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Keluar</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Memori grafis: {0} khusus + {1} bersama ({2} dapat digunakan)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} khusus + {1} bersama ({2} dapat digunakan)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Menggunakan memori bersama; menyisakan lebih sedikit RAM untuk Windows dan aplikasi</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Mesin AI menolak argumen ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Mesin AI berhenti karena kesalahan: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Mesin AI berhenti secara tidak terduga (kode {0}).</value></data>
 </root>

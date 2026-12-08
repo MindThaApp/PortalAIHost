@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1952,4 +1952,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>मॉडल अनलोड करें</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>होस्ट रोकें (विंडो खुली रखें)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>बाहर निकलें</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>ग्राफ़िक्स मेमोरी: {0} समर्पित + {1} साझा ({2} उपयोग योग्य)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} समर्पित + {1} साझा ({2} उपयोग योग्य)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>साझा मेमोरी का उपयोग करता है; Windows और ऐप्स के लिए कम RAM बचती है</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI इंजन ने एक तर्क अस्वीकार कर दिया ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI इंजन एक त्रुटि के साथ रुक गया: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI इंजन अप्रत्याशित रूप से रुक गया (कोड {0}).</value></data>
 </root>

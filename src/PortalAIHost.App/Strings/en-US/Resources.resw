@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1948,4 +1948,10 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Unload model</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Stop host (keep window open)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Graphics memory: {0} dedicated + {1} shared ({2} usable)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedicated + {1} shared ({2} usable)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Uses shared memory; leaves less RAM for Windows/apps</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>The AI engine rejected an argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>The AI engine stopped with an error: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>The AI engine stopped unexpectedly (code {0}).</value></data>
 </root>

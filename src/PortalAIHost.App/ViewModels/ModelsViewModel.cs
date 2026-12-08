@@ -61,6 +61,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         FitsThisPc = m.FitsThisPc;
         FitLevel = m.FitsThisPcLevel ?? FitLevels.Unknown;
         FitReason = m.FitsThisPcReason;
+        UsesSharedMemory = m.UsesSharedMemory;
+        SharedMemoryWarningText = m.UsesSharedMemory ? _s.Get("Vm_UsesSharedMemoryWarning") : "";
         ExistingCopy = existingCopy;
         UserAdded = m.UserAdded;
         StoreFolder = m.StoreFolder;
@@ -247,6 +249,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
 
     /// <summary>Fixed reason code (<see cref="FitReasons"/>), or null when the model fits.</summary>
     public string? FitReason { get; }
+    public bool UsesSharedMemory { get; }
+    public string SharedMemoryWarningText { get; }
     public bool ExistingCopy { get; }
     public bool IsLinked => ExistingCopy && !InOldFolder && !Missing && !ReadOnlyDiscovery;
     public string LinkedBadgeText => _s.Get("Vm_LinkedBadge");
@@ -458,9 +462,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         {
             ModelStates.Loaded => _s.Get("Vm_ModelState_Loaded"),
             ModelStates.Loading => _s.Get("Vm_ModelState_Loading"),
-            ModelStates.Failed => !string.IsNullOrWhiteSpace(live.Error)
-                ? _s.Format("Vm_ModelState_Failed", live.Error)
-                : _s.Get("Vm_StateError"),
+            ModelStates.Failed => HostErrorLocalizer.FormatLoadFailure(_s, live.Error, "Vm_ModelState_Failed"),
             _ => _s.Get("Vm_ModelState_Selected"),
         };
     }
@@ -665,9 +667,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
             .FirstOrDefault(m => m.State == ModelStates.Failed && !string.IsNullOrEmpty(m.Id));
         if (failed is not null)
         {
-            LoadFailureMessage = !string.IsNullOrWhiteSpace(failed.Error)
-                ? _s.Format("Vm_HomeFailed", failed.Error)
-                : _s.Get("Vm_StateError");
+            LoadFailureMessage = HostErrorLocalizer.FormatLoadFailure(_s, failed.Error);
             LoadFailureDetails = !string.IsNullOrWhiteSpace(failed.ErrorDetails)
                 ? failed.ErrorDetails
                 : LoadFailureMessage;

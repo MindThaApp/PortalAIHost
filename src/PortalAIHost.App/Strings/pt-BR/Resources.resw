@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Descarregar modelo</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Parar host (manter janela aberta)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Memória gráfica: {0} dedicada + {1} compartilhada ({2} utilizável)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedicada + {1} compartilhada ({2} utilizável)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Usa memória compartilhada; deixa menos RAM para o Windows e aplicativos</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>O mecanismo de IA rejeitou um argumento ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>O mecanismo de IA parou com um erro: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>O mecanismo de IA parou inesperadamente (código {0}).</value></data>
 </root>

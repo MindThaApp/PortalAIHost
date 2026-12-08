@@ -17,6 +17,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\PortalAIHost.App\ViewModels\*.cs" Link="App\ViewModels\%(Filename)%(Extension)" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\HostTypes.cs" Link="App\Services\HostTypes.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\HostErrorLocalizer.cs" Link="App\Services\HostErrorLocalizer.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\TryItText.cs" Link="App\Services\TryItText.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\MiniMarkdown.cs" Link="App\Services\MiniMarkdown.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\FakeHostControl.cs" Link="App\Services\FakeHostControl.cs" />

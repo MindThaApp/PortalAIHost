@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Gỡ mô hình</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Dừng máy chủ (giữ cửa sổ mở)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Thoát</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Bộ nhớ đồ họa: {0} chuyên dụng + {1} chia sẻ ({2} khả dụng)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} chuyên dụng + {1} chia sẻ ({2} khả dụng)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Dùng bộ nhớ chia sẻ; để lại ít RAM hơn cho Windows và ứng dụng</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Công cụ AI đã từ chối một tham số ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Công cụ AI đã dừng với lỗi: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Công cụ AI đã dừng đột ngột (mã {0}).</value></data>
 </root>

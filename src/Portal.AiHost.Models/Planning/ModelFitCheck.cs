@@ -12,7 +12,7 @@ namespace Portal.AiHost.Core.Planning;
 public sealed record FitModel(string Kind, long SizeBytes, CatalogueEntry? Entry = null, double? MinVramGb = null);
 
 /// <summary>Answer of <see cref="ModelFitCheck"/>: a <see cref="FitLevels"/> value and a <see cref="FitReasons"/> code (null for yes).</summary>
-public sealed record FitResult(string Level, string? Reason)
+public sealed record FitResult(string Level, string? Reason, bool UsesSharedMemory = false)
 {
     public static FitResult Yes { get; } = new(FitLevels.Yes, null);
 
@@ -66,6 +66,11 @@ public static class ModelFitCheck
         var wantedContext = Math.Min(entry.ContextDefault, Math.Min(entry.ContextMax > 0 ? entry.ContextMax : int.MaxValue, 262_144));
         var reducedContext = wantedContext > 0 && p.ContextTokens < wantedContext;
 
+        if (plan.UsesSharedMemory)
+        {
+            return new FitResult(FitLevels.Tight, FitReasons.RamShort, UsesSharedMemory: true);
+        }
+
         if (hasGpu && !fullyOnGpu)
         {
             return new FitResult(FitLevels.Tight, FitReasons.VramShort);
@@ -100,9 +105,11 @@ public static class ModelFitCheck
             return new FitResult(FitLevels.No, budget.Gpu is null ? FitReasons.NeedsGpu : FitReasons.VramShort);
         }
 
+        var usesShared = budget.Unified && budget.DedicatedVramBudgetBytes > 0 && need > budget.DedicatedVramBudgetBytes;
+
         if (gpu > 0 && need <= gpu * ComfortableShare)
         {
-            return FitResult.Yes;
+            return usesShared ? new FitResult(FitLevels.Yes, null, UsesSharedMemory: true) : FitResult.Yes;
         }
 
         if (gpu == 0 && need <= budget.RamBudgetBytes * ComfortableShare)
@@ -112,7 +119,7 @@ public static class ModelFitCheck
 
         if (need <= budget.RamBudgetBytes + (budget.Unified ? 0 : gpu))
         {
-            return new FitResult(FitLevels.Tight, gpu > 0 ? FitReasons.VramShort : FitReasons.RamShort);
+            return new FitResult(FitLevels.Tight, gpu > 0 ? FitReasons.VramShort : FitReasons.RamShort, UsesSharedMemory: usesShared);
         }
 
         return new FitResult(FitLevels.No, gpu > 0 ? FitReasons.VramShort : FitReasons.RamShort);

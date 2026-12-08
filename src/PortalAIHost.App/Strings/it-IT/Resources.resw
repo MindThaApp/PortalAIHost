@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Scarica modello</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Arresta host (mantieni finestra aperta)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Esci</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Memoria grafica: {0} dedicata + {1} condivisa ({2} utilizzabile)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedicata + {1} condivisa ({2} utilizzabile)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Usa memoria condivisa; lascia meno RAM per Windows e le app</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Il motore IA ha rifiutato un argomento ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Il motore IA si è arrestato con un errore: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Il motore IA si è arrestato in modo imprevisto (codice {0}).</value></data>
 </root>

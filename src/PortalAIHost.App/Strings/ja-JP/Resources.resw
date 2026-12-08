@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1934,4 +1934,10 @@
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>モデルをアンロード</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>ホストを停止 (ウィンドウを開いたままにする)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>終了</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>グラフィックス メモリ: {0} 専用 + {1} 共有 ({2} 使用可能)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} 専用 + {1} 共有 ({2} 使用可能)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>共有メモリを使用するため、Windows やアプリ向けの RAM が少なくなります</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI エンジンが引数を拒否しました ({0})。</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI エンジンがエラーで停止しました: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI エンジンが予期せず停止しました (コード {0})。</value></data>
 </root>

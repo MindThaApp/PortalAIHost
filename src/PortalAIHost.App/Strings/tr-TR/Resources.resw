@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Modeli boşalt</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Ana bilgisayarı durdur (pencereyi açık tut)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafik belleği: {0} ayrılmış + {1} paylaşılan ({2} kullanılabilir)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} ayrılmış + {1} paylaşılan ({2} kullanılabilir)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Paylaşılan bellek kullanır; Windows ve uygulamalar için daha az RAM bırakır</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Yapay zeka motoru bir bağımsız değişkeni reddetti ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Yapay zeka motoru bir hatayla durdu: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Yapay zeka motoru beklenmedik şekilde durdu (kod {0}).</value></data>
 </root>

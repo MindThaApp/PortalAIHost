@@ -263,4 +263,151 @@ public class UnifiedMemoryGpuTests
         Assert.False(vulkanPlan.Fits);
         Assert.Null(vulkanPlan.Placement);
     }
+
+    [Fact]
+    public void AiMax_real_dxgi_95_8_dedicated_plus_15_8_shared_reports_111_6_usable_even_if_vulkan_reports_127_4()
+    {
+        var ramBytes = (long)(31.6 * GiB);
+        var dedicated = (long)(95.8 * GiB);
+        var shared = (long)(15.8 * GiB);
+        var vulkanInflated = (long)(127.4 * GiB);
+
+        var gpu = new GpuProfile(
+            "AMD Radeon(TM) 8060S Graphics", "amd", "0x1", "25.3.1",
+            VramBytes: dedicated,
+            VramBudgetBytes: dedicated - (1L << 30),
+            SharedMemoryBytes: shared,
+            IsIntegrated: true,
+            VulkanVramBytes: vulkanInflated,
+            VulkanFreeBytes: vulkanInflated - (2L << 30));
+        var hw = new HardwareProfile("windows", "x64", 32, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-dxgi");
+
+        Assert.Equal(dedicated, gpu.DedicatedVramBytes);
+        Assert.Equal(shared, gpu.EffectiveSharedMemoryBytes);
+        Assert.Equal(dedicated + shared, gpu.EffectiveVramBytes);
+        Assert.Equal(dedicated + shared, PerformanceModel.BestGpu(hw).Vram);
+    }
+
+    [Fact]
+    public void Unified_gpu_prefers_dedicated_first_and_warns_when_spilling_into_shared_memory()
+    {
+        var ramBytes = (long)(31.6 * GiB);
+        var dedicated = (long)(95.8 * GiB);
+        var shared = (long)(15.8 * GiB);
+        var gpu = new GpuProfile(
+            "AMD Radeon(TM) 8060S Graphics", "amd", "0x1", "25.3.1",
+            VramBytes: dedicated,
+            VramBudgetBytes: dedicated,
+            SharedMemoryBytes: shared,
+            IsIntegrated: true,
+            VulkanVramBytes: dedicated,
+            VulkanFreeBytes: dedicated);
+        var hw = new HardwareProfile("windows", "x64", 32, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-spill");
+        var mem = new MemorySnapshot(ramBytes, (long)(24 * GiB), [dedicated]);
+
+        // Fits inside dedicated (95.8 - 10% = 86.22 GiB): no shared spill warning, NoMmap = true.
+        var fitsDedicated = ChatModel("fits-ded", "Fits Dedicated", 90, 74 * GiB, 48);
+        var dedPlan = PlacementPlanner.Plan(fitsDedicated, hw, mem);
+        Assert.True(dedPlan.Fits, dedPlan.Reason);
+        Assert.False(dedPlan.UsesSharedMemory);
+        Assert.True(dedPlan.Placement!.NoMmap);
+        Assert.DoesNotContain("uses shared memory", dedPlan.Reason);
+
+        // Exceeds dedicated 10%-headroom budget (86.22 GiB) but fits within (dedicated + shared) * 0.90 (100.44 GiB):
+        // allows spilling into shared memory and emits the shared-memory warning.
+        var needsShared = ChatModel("needs-shared", "Needs Shared", 92, 91 * GiB, 64);
+        var sharedPlan = PlacementPlanner.Plan(needsShared, hw, mem);
+        Assert.True(sharedPlan.Fits, sharedPlan.Reason);
+        Assert.True(sharedPlan.UsesSharedMemory);
+        Assert.False(sharedPlan.Placement!.NoMmap);
+        Assert.Contains("uses shared memory; leaves less RAM for Windows/apps", sharedPlan.Reason);
+
+        var fit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, needsShared.TotalBytes, needsShared), hw, mem);
+        Assert.Equal(FitLevels.Tight, fit.Level);
+        Assert.True(fit.UsesSharedMemory);
+    }
+
+    [Fact]
+    public void Unified_gpu_never_plans_exceeding_dedicated_plus_shared_minus_10_percent_headroom()
+    {
+        var ramBytes = (long)(31.6 * GiB);
+        var dedicated = (long)(95.8 * GiB);
+        var shared = (long)(15.8 * GiB);
+        var gpu = new GpuProfile(
+            "AMD Radeon(TM) 8060S Graphics", "amd", "0x1", "25.3.1",
+            VramBytes: dedicated,
+            VramBudgetBytes: dedicated,
+            SharedMemoryBytes: shared,
+            IsIntegrated: true);
+        var hw = new HardwareProfile("windows", "x64", 32, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-clamp");
+        var mem = new MemorySnapshot(ramBytes, (long)(28 * GiB), [dedicated]);
+
+        var budget = MemoryBudget.From(hw, mem, new PlannerSettings());
+        var maxAllowed = (long)((dedicated + shared) * 0.90);
+        Assert.True(budget.VramBudgetBytes <= maxAllowed,
+            $"VramBudgetBytes {budget.VramBudgetBytes} exceeded 90% cap {maxAllowed}");
+
+        // 102 GiB weights > 100.44 GiB (90% of 111.6 GiB) and > RAM -> must refuse.
+        var tooBig = ChatModel("over-cap", "Over Cap", 99, 102 * GiB, 64);
+        var plan = PlacementPlanner.Plan(tooBig, hw, mem);
+        Assert.False(plan.Fits);
+    }
+
+    [Fact]
+    public void Default_ctx_size_caps_at_524288_with_parallel_4_and_keeps_headroom()
+    {
+        var ramBytes = 64 * GiB;
+        var dedicated = 96 * GiB;
+        var gpu = new GpuProfile(
+            "AMD Radeon(TM) 8060S Graphics", "amd", "0x1", "25.3.1",
+            VramBytes: dedicated,
+            VramBudgetBytes: dedicated,
+            SharedMemoryBytes: 32 * GiB,
+            IsIntegrated: true);
+        var hw = new HardwareProfile("windows", "x64", 32, ramBytes, [gpu],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-ctx");
+        var mem = new MemorySnapshot(ramBytes, 56 * GiB, [dedicated]);
+
+        static CatalogueEntry MakeEntry(int contextMax) => new()
+        {
+            Id = $"ctx-{contextMax}",
+            DisplayName = $"Ctx {contextMax}",
+            Kind = ModelKinds.Chat,
+            Engine = EngineKinds.LlamaServer,
+            Available = true,
+            Quality = 90,
+            ParamsTotalB = 30,
+            ParamsActiveB = 30,
+            Quant = "Q4_K_M",
+            ContextDefault = 8192,
+            ContextMax = contextMax,
+            MinHostVersion = "1.0.0",
+            Files = [new CatalogueFile { Name = $"ctx-{contextMax}.gguf", Size = 20 * GiB }],
+            Memory = new ModelMemory
+            {
+                WeightsBytes = 20 * GiB,
+                NLayers = 32,
+                KvBytesPer1kCtx = 32L << 20,
+                ComputeOverheadBytes = 512L << 20,
+            },
+        };
+
+        var entry131k = MakeEntry(131_072);
+        var plan = PlacementPlanner.Plan(entry131k, hw, mem);
+        Assert.True(plan.Fits);
+        Assert.NotNull(plan.Placement);
+        Assert.True(plan.Placement!.ContextIsTotal);
+        Assert.Equal(4, plan.Placement.ParallelSlots);
+        Assert.Equal(524_288, plan.Placement.ContextTokens);
+        Assert.Equal(131_072, plan.PerSlotContext);
+
+        // Even when a model claims a 1M max context, total default ctx is capped at 524,288.
+        var entry1m = MakeEntry(1_048_576);
+        var plan1m = PlacementPlanner.Plan(entry1m, hw, mem);
+        Assert.True(plan1m.Fits);
+        Assert.True(plan1m.Placement!.ContextTokens <= 524_288);
+    }
 }

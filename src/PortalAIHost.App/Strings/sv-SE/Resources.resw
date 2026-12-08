@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Avlasta modell</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Stoppa värd (behåll fönstret öppet)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Avsluta</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafikminne: {0} dedikerat + {1} delat ({2} användbart)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedikerat + {1} delat ({2} användbart)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Använder delat minne; lämnar mindre RAM för Windows och appar</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI-motorn avvisade ett argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI-motorn stoppade med ett fel: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI-motorn stoppade oväntat (kod {0}).</value></data>
 </root>

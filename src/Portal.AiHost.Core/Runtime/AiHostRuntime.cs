@@ -535,7 +535,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 RamBytes = hardware.RamBytes,
                 Gpus = hardware.Gpus.Select(g => new GpuInfo
                 {
-                    Name = g.Name, Vendor = g.Vendor, VramBytes = g.EffectiveVramBytes, Backend = "vulkan",
+                    Name = g.Name,
+                    Vendor = g.Vendor,
+                    VramBytes = g.EffectiveVramBytes,
+                    Backend = "vulkan",
+                    DedicatedVramBytes = g.DedicatedVramBytes,
+                    SharedVramBytes = g.EffectiveSharedMemoryBytes,
+                    IsUnifiedMemory = g.IsUnifiedMemory,
                 }).ToList(),
             },
         };
@@ -887,13 +893,16 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         var hw = _hardwareProfile = await _o.Hardware.ProbeAsync(ct).ConfigureAwait(false);
         var mem = _o.Hardware.GetMemory();
         var plan = PlacementPlanner.Plan(entry, hw, mem, planner, CommittedExcept(model.Kind, ignoreKind));
-        var (_, bestGpuVram) = PerformanceModel.BestGpu(hw);
+        var (bestGpu, bestGpuVram) = (PerformanceModel.BestGpuProfile(hw), PerformanceModel.BestGpu(hw).Vram);
+        var dedGpu = bestGpu?.DedicatedVramBytes ?? 0;
+        var sharedGpu = bestGpu?.EffectiveSharedMemoryBytes ?? 0;
         _o.EngineLog?.Invoke("pre-check",
             $"model={model.ModelId} files={model.Files.Count} sizeGb={Gb(entry.TotalBytes)} " +
             $"ramGb={Gb(hw.RamBytes)} freeRamGb={Gb(mem.AvailableRamBytes)} gpuVramGb={Gb(bestGpuVram)} " +
+            $"dedVramGb={Gb(dedGpu)} sharedVramGb={Gb(sharedGpu)} " +
             $"requestedBackend={planner.Backend} fits={plan.Fits} " +
             (plan.Placement is { } pl
-                ? $"chosen={pl.Backend} ngl={pl.GpuLayers}/{pl.TotalLayers} noMmap={pl.NoMmap} ctx={pl.ContextTokens} gpuNeedGb={Gb(plan.GpuBytes)} cpuNeedGb={Gb(plan.CpuBytes)}"
+                ? $"chosen={pl.Backend} ngl={pl.GpuLayers}/{pl.TotalLayers} noMmap={pl.NoMmap} usesShared={plan.UsesSharedMemory} ctx={pl.ContextTokens} slots={pl.ParallelSlots} gpuNeedGb={Gb(plan.GpuBytes)} cpuNeedGb={Gb(plan.CpuBytes)}"
                 : $"refused={plan.Reason}"));
         if (!plan.Fits || plan.Placement is null)
         {

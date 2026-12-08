@@ -401,8 +401,9 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             throw new EngineException(ErrorCodes.EngineError, "Engine executable not found.");
         }
 
+        var capabilities = await _adapter.ResolveCapabilitiesAsync(binary.ExePath, ct).ConfigureAwait(false);
         var endpoint = new EngineEndpoint(GetFreeLoopbackPort(), Convert.ToHexString(RandomNumberGenerator.GetBytes(24)));
-        var args = _adapter.BuildArgs(spec, endpoint);
+        var args = _adapter.BuildArgs(spec, endpoint, capabilities);
         LlamaServerArgs.AssertLoopbackOnly(args);
 
         var psi = new ProcessStartInfo(binary.ExePath)
@@ -430,9 +431,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         SetState(EngineState.Starting, 0, null, spec);
         _o.EngineLog?.WriteCommand("launch", binary.ExePath, args);
         var ring = new OutputRing();
+        var stdoutDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var stderrDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
-        proc.OutputDataReceived += (_, e) => { ring.Add(e.Data); _o.EngineLog?.WriteLine("stdout", e.Data); };
-        proc.ErrorDataReceived += (_, e) => { ring.Add(e.Data); _o.EngineLog?.WriteLine("stderr", e.Data); };
+        proc.OutputDataReceived += (_, e) =>
+        {
+            if (e.Data is null) { stdoutDone.TrySetResult(); return; }
+            ring.Add(e.Data);
+            _o.EngineLog?.WriteLine("stdout", e.Data);
+        };
+        proc.ErrorDataReceived += (_, e) =>
+        {
+            if (e.Data is null) { stderrDone.TrySetResult(); return; }
+            ring.Add(e.Data);
+            _o.EngineLog?.WriteLine("stderr", e.Data);
+        };
         try
         {
             if (!proc.Start())
@@ -484,7 +497,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Timeout = Timeout.InfiniteTimeSpan,
         };
         http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", endpoint.ApiKey);
-        var run = new Run(proc, http, ring, binary, spec, requested, args);
+        var run = new Run(proc, http, ring, binary, spec, requested, args, stdoutDone.Task, stderrDone.Task);
         var wantedPriority = RequestedPriority;
         if (wantedPriority is { } wanted)
         {
@@ -554,14 +567,15 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             ct.ThrowIfCancellationRequested();
             if (run.Proc.HasExited)
             {
+                await run.DrainOutputAsync().ConfigureAwait(false);
                 var exitCode = run.Proc.ExitCode;
-                _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode})");
                 var snapshot = run.Ring.Snapshot();
                 var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
                 if (SmartAppControlPolicy.IsBlockedByWindows(null, exitCode, sacState))
                 {
                     var hasFallback = run.Binary.Flavour != RuntimeProbe.Cpu;
                     var blockedMsg = SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback);
+                    _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode}): {blockedMsg}");
                     var blockedDetails = LlamaLoadErrorParser.BuildDetails(
                         run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
                         snapshot, exitCode, blockedMsg, _o.EngineLog?.CurrentLogPath);
@@ -570,6 +584,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 }
 
                 var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+                _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode}): {classified.UserMessage}");
                 var details = LlamaLoadErrorParser.BuildDetails(
                     run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
                     snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
@@ -842,6 +857,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             var spec = _requested!;
             var allowCpuFallback = CanFallbackToCpu(spec);
             var exitCode = crashed.Proc.HasExited ? crashed.Proc.ExitCode : -1;
+            await crashed.DrainOutputAsync().ConfigureAwait(false);
             var snapshot = crashed.Ring.Snapshot();
             var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
             _o.EngineLog?.WriteLine("exit", $"{crashed.Binary.Flavour} crashed (code {exitCode}): {classified.UserMessage}");
@@ -1359,7 +1375,9 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             EngineBinary binary,
             EngineLaunchSpec spec,
             EngineLaunchSpec requested,
-            IReadOnlyList<string> args)
+            IReadOnlyList<string> args,
+            Task stdoutDone,
+            Task stderrDone)
         {
             Proc = proc;
             Http = http;
@@ -1368,6 +1386,8 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Spec = spec;
             Requested = requested;
             Args = args;
+            StdoutDone = stdoutDone;
+            StderrDone = stderrDone;
         }
 
         public Process Proc { get; }
@@ -1377,8 +1397,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         public EngineLaunchSpec Spec { get; }
         public EngineLaunchSpec Requested { get; }
         public IReadOnlyList<string> Args { get; }
+        public Task StdoutDone { get; }
+        public Task StderrDone { get; }
         public CancellationTokenSource Dead { get; } = new();
         public volatile bool StopRequested;
+
+        public async Task DrainOutputAsync()
+        {
+            try
+            {
+                await Task.WhenAll(StdoutDone, StderrDone).WaitAsync(TimeSpan.FromMilliseconds(500)).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+            }
+        }
     }
 }
 

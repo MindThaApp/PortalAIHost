@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1949,4 +1949,10 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Wyładuj model</value></data>
   <data name="TrayMenuStopHost" xml:space="preserve"><value>Zatrzymaj hosta (pozostaw okno otwarte)</value></data>
   <data name="TrayMenuExit" xml:space="preserve"><value>Zakończ</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Pamięć graficzna: {0} dedykowanej + {1} współdzielonej ({2} dostępnej)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedykowanej + {1} współdzielonej ({2} dostępnej)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Używa pamięci współdzielonej; pozostawia mniej pamięci RAM dla systemu Windows i aplikacji</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Silnik AI odrzucił argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Silnik AI zatrzymał się z powodu błędu: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Silnik AI zatrzymał się nieoczekiwanie (kod {0}).</value></data>
 </root>
