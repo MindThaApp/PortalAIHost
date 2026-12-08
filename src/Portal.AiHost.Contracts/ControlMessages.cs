@@ -719,6 +719,10 @@ public sealed class CatalogueModelSummary
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UsesSharedMemory { get; init; }
 
+    /// <summary>Bytes that would spill into shared system memory on a unified-memory GPU when loaded; 0 when none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedSpillBytes { get; init; }
+
     /// <summary>Use-case category id (see ModelCategories). Null from an older host: the window derives it from the kind.</summary>
     public string? Category { get; init; }
 
@@ -1247,6 +1251,26 @@ public sealed class HostSettings
 
     /// <summary>Extra user-chosen folders watched for in-place model discovery (Settings &gt; Models &gt; Other model folders).</summary>
     public List<string>? WatchedModelFolders { get; set; }
+
+    /// <summary>Explicit per-slot context override chosen in Settings; null uses safe auto defaults (32k, 64k max).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ContextTokensOverride { get; set; }
+
+    /// <summary>Explicit parallel slots override chosen in Settings; null uses safe auto defaults (1, or 2 with >=20% spare).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ParallelSlotsOverride { get; set; }
+
+    /// <summary>Explicit user opt-in allowing models to spill into shared host memory. Off by default.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AllowSharedMemorySpill { get; set; }
+
+    /// <summary>Catalogue or model ids for which the user explicitly clicked "Load anyway" to allow shared-memory spill.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? SharedMemoryOptInModels { get; set; }
+
+    /// <summary>Measured UMA shared-memory slowdown factor (heap1 tok/s divided by partial-spill tok/s), or null if unmeasured.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
 }
 
 /// <summary>Kinds of Windows notification the host can raise while its window is closed (<see cref="HostSettings.MutedNotifications"/>).</summary>

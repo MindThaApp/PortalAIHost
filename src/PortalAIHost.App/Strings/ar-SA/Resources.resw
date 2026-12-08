@@ -1973,4 +1973,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>ذاكرة الرسومات {0} ({1} متاحة)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} متاحة)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>حجم السياق</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>الطلبات المتوازية</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>احتياطي ذاكرة سطح المكتب</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>التحميل على أي حال</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>اختيار خيار أصغر</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>هذه الشبكة مضبوطة على عام في Windows، لذا لا يمكن للأجهزة الأخرى عليها رؤية هذا الكمبيوتر أو الوصول إليه.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>ملف تعريف الشبكة عام؛ يحظر جدار حماية Windows اتصالات الأجهزة المحلية الواردة على الشبكات العامة.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>قد يحظر جدار حماية Windows اتصالات الشبكة الخاصة الواردة على المنفذ {0}. اسمح لـ Portal AI Host عند المطالبة أو في أمن Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>يسمح جدار حماية Windows باتصالات الشبكة الخاصة الواردة على المنفذ {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>تلقائي (32k افتراضي، 64k كحد أقصى)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} رمزًا)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>تلقائي (1، أو 2 مع هامش 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>يستخدم الإعدادات التلقائية الآمنة (سياق 32k، 1-2 خانات متوازية عندما يتوفر &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>ذاكرة GPU المقدرة: {0} (الاحتياطي المحفوظ لسطح المكتب: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>الاحتياطي المحفوظ لسطح المكتب: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>إجمالي السياق/التوازي المخصص: {0} رمزًا، ذاكرة GPU المقدرة {1} (احتياطي سطح المكتب: {2}). القيم الأكبر تحتاج VRAM أكثر.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>إجمالي السياق/التوازي المخصص: {0} رمزًا (الاحتياطي المحفوظ لسطح المكتب: {1}). القيم الأكبر تحتاج VRAM أكثر.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>سيترك هذا الإعداد أقل من {0} المخصصة لاحتياطي عرض Windows/DWM وقد يجمد الشاشة. استخدم الإعدادات الآمنة أو اختر سياقًا أو نموذجًا أصغر.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>سيترك هذا النموذج والسياق أقل من احتياطي عرض Windows/DWM. استخدم الإعدادات الآمنة أو اختر نموذجًا أصغر.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>هذا النموذج لا يتسع في ذاكرة GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>سيعمل حوالي {0} غيغابايت من الذاكرة المشتركة، لذا قد تكون الردود {1}. اختر نموذجًا أصغر أو سياقًا أقصر للحفاظ على السرعة.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>حجم السياق</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>الطلبات المتوازية</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التحميل على أي حال</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>اختيار خيار أصغر</value></data>
 </root>

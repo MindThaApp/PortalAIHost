@@ -58,6 +58,9 @@ public sealed class RemoteAccessOptions
 
     /// <summary>Tests: longest wait between reconnects to the relay (default 5 minutes).</summary>
     public TimeSpan? RelayMaxDelay { get; init; }
+
+    /// <summary>Read-only probe returning (NetworkProfile, AdapterKind, FirewallStatus) for the LAN port.</summary>
+    public Func<int, (string Profile, string AdapterKind, string FirewallStatus)>? NetworkPostureProbe { get; init; }
 }
 
 /// <summary>
@@ -566,6 +569,8 @@ public sealed class RemoteAccess : IAsyncDisposable
         var offer = _pairing?.Current;
         var addresses = AddressList();
         string? fingerprint = _fingerprint is null ? null : RemoteCodec.Encode(_fingerprint);
+        var posture = _o.NetworkPostureProbe?.Invoke(Port)
+            ?? (NetworkProfileNames.Unknown, NetworkAdapterKinds.Unknown, FirewallRuleStatuses.Unknown);
         return new RemoteStatus
         {
             Enabled = _settings.Enabled,
@@ -576,6 +581,9 @@ public sealed class RemoteAccess : IAsyncDisposable
             HostName = _hostName,
             Addresses = addresses,
             Fingerprint = fingerprint,
+            NetworkProfile = posture.Profile,
+            NetworkAdapterKind = posture.AdapterKind,
+            FirewallStatus = posture.FirewallStatus,
             Devices = [.. Devices.List().Select(d => new PairedDeviceSummary
             {
                 DeviceId = d.Id, Name = d.Name, CreatedAt = d.CreatedAt, LastSeenAt = d.LastSeenAt, ModelControl = d.ModelControl,

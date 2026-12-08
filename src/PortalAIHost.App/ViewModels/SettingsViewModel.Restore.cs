@@ -68,6 +68,8 @@ public sealed partial class SettingsViewModel
                     new(nameof(BatchOvernightEndHour), "SettingsBatchHeader", s.BatchOvernightEndHour == 7),
                     new(nameof(ChatBackendIndex), "SettingsChatBackend", ChatBackendIndex == 0),
                     new(nameof(GenerationBackendIndex), "SettingsGenerationBackend", GenerationBackendIndex == 0),
+                    new(nameof(ContextChoiceIndex), "SettingsContextLength", s.ContextTokensOverride is null),
+                    new(nameof(ParallelChoiceIndex), "SettingsParallelRequests", s.ParallelSlotsOverride is null),
                 ];
 
             case SettingsSections.Models:

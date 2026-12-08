@@ -31,6 +31,10 @@ An app on your PC must ask first. Portal AI Host shows the app's name and whethe
 you decide whether to allow it. You can remove an app's access at any time on the "Devices and apps" page. An app
 running under another Windows user account is refused.
 
+When you choose to turn on "Other devices" in Settings, the packaged app declares a Windows Firewall rule that:
+- Allows connections from your home (Private) network only, for sharing with your own devices.
+- Public networks stay blocked, and sharing is off by default until you turn it on.
+
 ## What is stored on your PC
 
 The app stores, in its own data folder on your PC:

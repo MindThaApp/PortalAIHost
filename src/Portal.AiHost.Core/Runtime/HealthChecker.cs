@@ -56,6 +56,21 @@ public sealed record HealthInputs
     /// <summary>Set when Windows Smart App Control blocked a downloaded engine or helper.</summary>
     public string? BlockedByWindowsReason { get; init; }
 
+    /// <summary>True when LAN/pairing sharing with other devices is enabled.</summary>
+    public bool RemoteEnabled { get; init; }
+
+    /// <summary>Port that the LAN/pairing server listens on when enabled.</summary>
+    public int LanPort { get; init; } = RemoteApi.DefaultPort;
+
+    /// <summary>Windows network profile of the serving adapter (<see cref="NetworkProfileNames"/>).</summary>
+    public string LanNetworkProfile { get; init; } = NetworkProfileNames.Unknown;
+
+    /// <summary>Adapter kind (<see cref="NetworkAdapterKinds"/>).</summary>
+    public string LanAdapterKind { get; init; } = NetworkAdapterKinds.Unknown;
+
+    /// <summary>Read-only Windows Firewall status (<see cref="FirewallRuleStatuses"/>).</summary>
+    public string LanFirewallStatus { get; init; } = FirewallRuleStatuses.Unknown;
+
     public string SettingsLink { get; init; } = "portal-ai-host:settings/performance";
 }
 
@@ -74,6 +89,10 @@ public static class HealthChecker
         {
             Service(i), Engine(i), Graphics(i), Model(i), Disk(i), Memory(i), EaseOff(i), MemoryCap(i),
         };
+        if (i.RemoteEnabled)
+        {
+            checks.Add(LanNetwork(i));
+        }
         var worst = checks.Any(c => c.Status == HealthStatuses.Fail) ? HealthStatuses.Fail
             : checks.Any(c => c.Status == HealthStatuses.Warn) ? HealthStatuses.Warn
             : HealthStatuses.Ok;
@@ -245,4 +264,42 @@ public static class HealthChecker
         : Make(HealthIds.MemoryCap, HealthStatuses.Warn, "Memory cap",
             i.MemoryCapReason ?? "The AI engine is running without the memory cap.",
             HealthFixes.OpenPerformance, i.SettingsLink);
+
+    internal static HealthCheck LanNetwork(HealthInputs i)
+    {
+        const string title = "Home network sharing";
+        if (!i.RemoteEnabled)
+        {
+            return Make(HealthIds.LanNetwork, HealthStatuses.Ok, title, "Sharing with other devices is off.");
+        }
+
+        if (string.Equals(i.LanNetworkProfile, NetworkProfileNames.Public, StringComparison.OrdinalIgnoreCase))
+        {
+            var settingsUri = string.Equals(i.LanAdapterKind, NetworkAdapterKinds.Wifi, StringComparison.OrdinalIgnoreCase)
+                ? "ms-settings:network-wifi"
+                : "ms-settings:network-ethernet";
+            return Make(
+                HealthIds.LanNetwork,
+                HealthStatuses.Warn,
+                title,
+                "This network is set to Public in Windows, so other devices on it can't see or reach this PC.",
+                HealthFixes.OpenNetworkSettings,
+                settingsUri);
+        }
+
+        if (string.Equals(i.LanFirewallStatus, FirewallRuleStatuses.Blocked, StringComparison.OrdinalIgnoreCase))
+        {
+            return Make(
+                HealthIds.LanNetwork,
+                HealthStatuses.Warn,
+                title,
+                $"This network is Private, but Windows Firewall appears to block incoming connections on port {i.LanPort}.");
+        }
+
+        return Make(
+            HealthIds.LanNetwork,
+            HealthStatuses.Ok,
+            title,
+            "Your network is set to Private so paired devices on this network can reach this PC.");
+    }
 }

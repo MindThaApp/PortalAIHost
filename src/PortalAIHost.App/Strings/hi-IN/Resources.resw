@@ -1976,4 +1976,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU मेमोरी {0} ({1} खाली)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} खाली) + साझा {2} (धीमी)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} खाली)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>नेटवर्क सेटिंग्स खोलें</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>कॉन्टेक्स्ट आकार</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>समानांतर अनुरोध</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>डेस्कटॉप मेमोरी रिज़र्व</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>सुरक्षित सेटिंग्स उपयोग करें</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>फिर भी लोड करें</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>छोटा विकल्प चुनें</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>यह नेटवर्क Windows में पब्लिक पर सेट है, इसलिए इस पर मौजूद अन्य डिवाइस इस PC को देख या एक्सेस नहीं कर सकते।</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>नेटवर्क प्रोफ़ाइल पब्लिक है; Windows फ़ायरवॉल पब्लिक नेटवर्क पर आने वाले स्थानीय डिवाइस कनेक्शन को ब्लॉक करता है।</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows फ़ायरवॉल पोर्ट {0} पर आने वाले निजी-नेटवर्क कनेक्शन को ब्लॉक कर सकता है। संकेत मिलने पर या Windows सुरक्षा में Portal AI Host को अनुमति दें।</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows फ़ायरवॉल पोर्ट {0} पर आने वाले निजी-नेटवर्क कनेक्शन की अनुमति देता है।</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>नेटवर्क सेटिंग्स खोलें</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>ऑटो (32k डिफ़ॉल्ट, 64k अधिकतम)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} टोकन)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>ऑटो (1, या 20% मार्जिन के साथ 2)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>सुरक्षित ऑटो डिफ़ॉल्ट उपयोग करता है (32k कॉन्टेक्स्ट, &gt;= 20% खाली होने पर 1-2 समानांतर स्लॉट)।</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>अनुमानित GPU मेमोरी: {0} (डेस्कटॉप रिज़र्व खाली रखा गया: {1})।</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>डेस्कटॉप रिज़र्व खाली रखा गया: {0}।</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>कस्टम कॉन्टेक्स्ट/समानांतर कुल: {0} टोकन, अनुमानित GPU मेमोरी {1} (डेस्कटॉप रिज़र्व: {2})। बड़े मानों को अधिक VRAM चाहिए।</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>कस्टम कॉन्टेक्स्ट/समानांतर कुल: {0} टोकन (डेस्कटॉप रिज़र्व खाली रखा गया: {1})। बड़े मानों को अधिक VRAM चाहिए।</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>यह सेटिंग {0} Windows डिस्प्ले/DWM रिज़र्व से कम मेमोरी खाली छोड़ेगी और स्क्रीन को फ़्रीज़ कर सकती है। सुरक्षित सेटिंग्स उपयोग करें या छोटा कॉन्टेक्स्ट या मॉडल चुनें।</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>यह मॉडल और कॉन्टेक्स्ट Windows डिस्प्ले/DWM रिज़र्व से कम मेमोरी खाली छोड़ेंगे। सुरक्षित सेटिंग्स उपयोग करें या छोटा मॉडल चुनें।</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>यह मॉडल GPU मेमोरी में फ़िट नहीं होगा</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>लगभग {0} GB शेयर्ड मेमोरी से चलेगा, इसलिए उत्तर {1}। तेज़ गति के लिए छोटा मॉडल या छोटा कॉन्टेक्स्ट चुनें।</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>नेटवर्क सेटिंग्स खोलें</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कॉन्टेक्स्ट आकार</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>समानांतर अनुरोध</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सुरक्षित सेटिंग्स उपयोग करें</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>फिर भी लोड करें</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>छोटा विकल्प चुनें</value></data>
 </root>

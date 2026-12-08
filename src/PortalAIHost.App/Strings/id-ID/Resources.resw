@@ -1976,4 +1976,35 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Memori GPU {0} ({1} tersedia)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} tersedia) + bersama {2} (lebih lambat)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} tersedia)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Ukuran konteks</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Permintaan paralel</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Cadangan memori desktop</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Tetap muat</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Pilih opsi lebih kecil</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Jaringan ini diatur ke Publik di Windows, sehingga perangkat lain di jaringan tidak dapat melihat atau menjangkau PC ini.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Profil jaringan adalah Publik; Firewall Windows memblokir koneksi perangkat lokal masuk pada jaringan Publik.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Firewall Windows mungkin memblokir koneksi masuk jaringan Privat pada port {0}. Izinkan Portal AI Host saat diminta atau di Keamanan Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Firewall Windows mengizinkan koneksi masuk jaringan Privat pada port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Otomatis (default 32k, maks 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} token)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Otomatis (1, atau 2 dengan ruang 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Menggunakan default otomatis yang aman (konteks 32k, 1-2 slot paralel bila cadangan &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Perkiraan memori GPU: {0} (cadangan desktop dijaga kosong: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Cadangan desktop dijaga kosong: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Total konteks/paralel kustom: {0} token, perkiraan memori GPU {1} (cadangan desktop: {2}). Nilai lebih besar butuh lebih banyak VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Total konteks/paralel kustom: {0} token (cadangan desktop dijaga kosong: {1}). Nilai lebih besar butuh lebih banyak VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Pengaturan ini akan menyisakan kurang dari cadangan tampilan/DWM Windows {0} dan dapat membekukan layar. Gunakan pengaturan aman atau pilih konteks atau model lebih kecil.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Model dan konteks ini akan menyisakan kurang dari cadangan tampilan/DWM Windows. Gunakan pengaturan aman atau pilih model lebih kecil.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Model ini tidak muat di memori GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Sekitar {0} GB akan berjalan dari memori bersama, sehingga balasan {1}. Pilih model lebih kecil atau konteks lebih pendek agar tetap cepat.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ukuran konteks</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Permintaan paralel</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tetap muat</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pilih opsi lebih kecil</value></data>
 </root>

@@ -18,19 +18,22 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private readonly Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? _eventsFeedSource;
     private readonly Dictionary<string, (string State, long Done, long Total)> _activeDownloads = new(StringComparer.Ordinal);
     private readonly SuiteAppService _suiteApps;
+    private readonly LanNetworkMonitor? _networkMonitor;
     private CatalogueModelSummary? _rec;
     private int _loadVersion;
     private bool _loaded;
 
     public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings,
         Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null,
-        SuiteAppService? suiteApps = null)
+        SuiteAppService? suiteApps = null,
+        LanNetworkMonitor? networkMonitor = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
         _eventsFeedSource = eventsFeedSource;
         _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        _networkMonitor = networkMonitor;
         Live = new LiveViewModel(shell.Host, ui, strings);
         Health = new HealthViewModel(shell.Host, ui, strings);
         _shell.SnapshotChanged += OnSnapshot;
@@ -39,6 +42,10 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _shell.Host.DownloadProgress += OnProgress;
         _shell.State.ModelProfilesChanged += OnProfilesChanged;
         _suiteApps.StateChanged += OnSuiteAppsChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged += OnNetworkStatusChanged;
+        }
         _shell.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(ShellViewModel.Starting) or nameof(ShellViewModel.StartMessage)) Update();
@@ -402,6 +409,8 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         HasProfileRouteBadge = ShowInstalled;
     }
 
+    private void OnNetworkStatusChanged() => _ = Health.RefreshAsync(force: true);
+
     public void Dispose()
     {
         _shell.SnapshotChanged -= OnSnapshot;
@@ -410,6 +419,10 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.State.ModelProfilesChanged -= OnProfilesChanged;
         _suiteApps.StateChanged -= OnSuiteAppsChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged -= OnNetworkStatusChanged;
+        }
         Live.Dispose();
     }
 }

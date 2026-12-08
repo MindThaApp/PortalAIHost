@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Planning;
 using Portal.AiHost.Core.Store;
 using PortalAIHost.App.Services;
 
@@ -71,7 +72,23 @@ public sealed partial class ModelRowViewModel : ObservableObject
         FitLevel = m.FitsThisPcLevel ?? FitLevels.Unknown;
         FitReason = m.FitsThisPcReason;
         UsesSharedMemory = m.UsesSharedMemory;
-        SharedMemoryWarningText = m.UsesSharedMemory ? _s.Get("Vm_UsesSharedMemoryWarning") : "";
+        SharedSpillBytes = m.SharedSpillBytes;
+        var memStatus = owner.CurrentMemoryStatus;
+        if (m.UsesSharedMemory || m.SharedSpillBytes > 0)
+        {
+            var isUnified = memStatus?.IsUnifiedMemory ?? true;
+            var spillGuidance = SpillSpeedModel.Evaluate(isUnified, memStatus?.UmaSpillSlowdownFactor,
+                m.SharedSpillBytes > 0 ? m.SharedSpillBytes : 1L << 30);
+            SharedMemoryWarningText = _s.Get("Vm_UsesSharedMemoryWarning");
+            FitBadgeTooltip = m.SharedSpillBytes > 0
+                ? spillGuidance.BadgeTooltip
+                : SharedMemoryWarningText;
+        }
+        else
+        {
+            SharedMemoryWarningText = "";
+            FitBadgeTooltip = "";
+        }
         ExistingCopy = existingCopy;
         UserAdded = m.UserAdded;
         StoreFolder = m.StoreFolder;
@@ -264,7 +281,10 @@ public sealed partial class ModelRowViewModel : ObservableObject
     /// <summary>Fixed reason code (<see cref="FitReasons"/>), or null when the model fits.</summary>
     public string? FitReason { get; }
     public bool UsesSharedMemory { get; }
+    public long SharedSpillBytes { get; }
     public string SharedMemoryWarningText { get; }
+    public string FitBadgeTooltip { get; }
+    public bool HasFitBadgeTooltip => FitBadgeTooltip.Length > 0;
     public bool ExistingCopy { get; }
     public bool IsLinked => ExistingCopy && !InOldFolder && !Missing && !ReadOnlyDiscovery;
     public string LinkedBadgeText => _s.Get("Vm_LinkedBadge");
@@ -645,11 +665,23 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _removeNotice = "";
     [ObservableProperty] private bool _hasRemoveNotice;
 
+    internal MemoryBudgetStatus? CurrentMemoryStatus => _shell.Snapshot.Status?.Memory;
+
     /// <summary>Active model load failure and diagnostic details (for Copy details).</summary>
     [ObservableProperty] private string _loadFailureMessage = "";
     [ObservableProperty] private bool _hasLoadFailure;
     [ObservableProperty] private string _loadFailureDetails = "";
     [ObservableProperty] private bool _hasLoadFailureDetails;
+
+    /// <summary>Inline Warning InfoBar when a model requires explicit shared-memory spill opt-in.</summary>
+    [ObservableProperty] private bool _hasSpillPrompt;
+    [ObservableProperty] private string _spillPromptTitle = "";
+    [ObservableProperty] private string _spillPromptMessage = "";
+    [ObservableProperty] private string _spillPromptModelId = "";
+
+    /// <summary>Inline Warning InfoBar when the Pre-Load Guard refuses a plan below desktop reserve.</summary>
+    [ObservableProperty] private bool _hasDesktopReserveWarning;
+    [ObservableProperty] private string _desktopReserveWarningMessage = "";
 
     public Action<string>? CopyToClipboard { get; set; }
 
@@ -691,15 +723,31 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
             .FirstOrDefault(m => m.State == ModelStates.Failed && !string.IsNullOrEmpty(m.Id));
         if (failed is not null)
         {
+            var isReserveFailure = (failed.Error?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true)
+                || (failed.Error?.Contains("desktop", StringComparison.OrdinalIgnoreCase) == true && failed.Error.Contains("reserve", StringComparison.OrdinalIgnoreCase))
+                || (failed.ErrorDetails?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true);
+            if (isReserveFailure)
+            {
+                DesktopReserveWarningMessage = failed.Error ?? _s.Get("Vm_DesktopReserveWarningGeneric");
+                HasDesktopReserveWarning = true;
+            }
+            else
+            {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
+            }
+
             LoadFailureMessage = HostErrorLocalizer.FormatLoadFailure(_s, failed.Error);
             LoadFailureDetails = !string.IsNullOrWhiteSpace(failed.ErrorDetails)
                 ? failed.ErrorDetails
                 : LoadFailureMessage;
-            HasLoadFailure = true;
+            HasLoadFailure = !isReserveFailure;
             HasLoadFailureDetails = !string.IsNullOrWhiteSpace(LoadFailureDetails);
         }
         else
         {
+            HasDesktopReserveWarning = false;
+            DesktopReserveWarningMessage = "";
             LoadFailureMessage = "";
             LoadFailureDetails = "";
             HasLoadFailure = false;
@@ -916,8 +964,96 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
     public async Task ActivateAsync(ModelRowViewModel row)
     {
+        if (!row.FitsThisPc && row.UsesSharedMemory && row.SharedSpillBytes > 0)
+        {
+            var memStatus = CurrentMemoryStatus;
+            var isUnified = memStatus?.IsUnifiedMemory ?? true;
+            var guidance = SpillSpeedModel.Evaluate(isUnified, memStatus?.UmaSpillSlowdownFactor, row.SharedSpillBytes);
+            SpillPromptModelId = row.Id;
+            SpillPromptTitle = _s.Get("Vm_SpillWarnTitle");
+            var spillGb = Math.Max(0.1, row.SharedSpillBytes / (double)(1L << 30)).ToString("0.#", CultureInfo.InvariantCulture);
+            SpillPromptMessage = _s.Format("Vm_SpillWarnBody", spillGb, guidance.SlownessPhrase);
+            HasSpillPrompt = true;
+            return;
+        }
+
+        HasSpillPrompt = false;
         await Run(() => _shell.Host.ActivateModelAsync(row.Id));
         await LoadAsync();
+    }
+
+    /// <summary>Explicit user opt-in ("Load anyway"): opts in to shared-memory spill for the prompted model and activates it.</summary>
+    [RelayCommand]
+    private async Task LoadWithSpillAnywayAsync()
+    {
+        var id = SpillPromptModelId;
+        if (string.IsNullOrEmpty(id))
+        {
+            HasSpillPrompt = false;
+            return;
+        }
+
+        HasSpillPrompt = false;
+        var error = await TryAsync(async () =>
+        {
+            var settings = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
+            settings.SharedMemoryOptInModels ??= [];
+            if (!settings.SharedMemoryOptInModels.Contains(id, StringComparer.Ordinal))
+            {
+                settings.SharedMemoryOptInModels.Add(id);
+                await _shell.Host.SetSettingsAsync(settings).ConfigureAwait(false);
+            }
+
+            await _shell.Host.ActivateModelAsync(id).ConfigureAwait(false);
+        });
+        _ui.Post(() => ErrorLine = error ?? "");
+        if (error is null)
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Dismisses the shared-memory spill prompt and selects a smaller model that fits in GPU memory.</summary>
+    [RelayCommand]
+    private void PickSmallerOption()
+    {
+        HasSpillPrompt = false;
+        SpillPromptModelId = "";
+        var smaller = Models.FirstOrDefault(m => !m.InOldFolder && m.Kind == ModelKinds.Chat && m.FitsThisPc && !m.UsesSharedMemory);
+        if (smaller is not null)
+        {
+            SearchText = smaller.Name;
+        }
+    }
+
+    /// <summary>Pre-load guard recovery ("Use safe settings"): resets explicit context/parallel overrides to safe auto defaults.</summary>
+    [RelayCommand]
+    private async Task UseSafeSettingsAsync()
+    {
+        var error = await TryAsync(async () =>
+        {
+            var settings = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
+            settings.ContextTokensOverride = null;
+            settings.ParallelSlotsOverride = null;
+            await _shell.Host.SetSettingsAsync(settings).ConfigureAwait(false);
+        });
+        _ui.Post(() =>
+        {
+            if (error is null)
+            {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
+                ErrorLine = "";
+            }
+            else
+            {
+                ErrorLine = error;
+            }
+        });
+        if (error is null)
+        {
+            await LoadAsync();
+        }
     }
 
     /// <summary>Has the host re-hash the model against the model list. Progress and the result arrive as events.</summary>

@@ -107,7 +107,10 @@ public sealed partial class AiHostRuntime
             || old.ChatBackend != limits.ChatBackend
             || old.GenerationBackend != limits.GenerationBackend
             || old.GpuMemoryLimitBytes != limits.GpuMemoryLimitBytes
-            || old.CpuThreads != limits.CpuThreads;
+            || old.CpuThreads != limits.CpuThreads
+            || old.ContextTokensOverride != limits.ContextTokensOverride
+            || old.ParallelSlotsOverride != limits.ParallelSlotsOverride
+            || old.AllowSharedMemorySpill != limits.AllowSharedMemorySpill;
         if (placementChanged)
         {
             foreach (var ks in _kinds.Values)
@@ -174,6 +177,12 @@ public sealed partial class AiHostRuntime
     private PlannerSettings PlannerFor(ActiveModel model)
     {
         var planner = CurrentPlanner;
+        var modelOptIn = _o.Settings?.Invoke().SharedMemoryOptInModels?.Contains(model.ModelId, StringComparer.Ordinal) == true;
+        if (modelOptIn && !planner.AllowSharedMemorySpill)
+        {
+            planner = planner with { AllowSharedMemorySpill = true };
+        }
+
         if (model.Override is not { } o)
         {
             return planner;
@@ -245,7 +254,11 @@ public sealed partial class AiHostRuntime
             fit = PerformanceModel.Classify(plan, smaller is not null);
         }
 
+        var bestProfile = PerformanceModel.BestGpuProfile(hw);
         var (gpuName, vram) = PerformanceModel.BestGpu(hw);
+        var dedicatedVram = bestProfile?.DedicatedVramBytes > 0 ? bestProfile.DedicatedVramBytes : vram;
+        var rangeVram = bestProfile is { IsUnifiedMemory: true, DedicatedVramBytes: > 0 } ? bestProfile.DedicatedVramBytes : vram;
+        var memBudget = MemoryBudget.From(hw, mem, planner, CommittedExcept(ModelKinds.Chat));
         var presets = new Dictionary<string, PerformancePresetValues>();
         foreach (var name in new[] { PerformancePresets.Quiet, PerformancePresets.Balanced, PerformancePresets.Fast })
         {
@@ -272,11 +285,14 @@ public sealed partial class AiHostRuntime
                 MemoryCapReason = _capDropReason,
                 GpuPressure = _o.GpuPressure?.Current
                     ?? new GpuPressureInfo { State = GpuPressureStates.Unknown, Reason = GpuPressureReasons.NotMonitored },
+                ContextTokensOverride = limits.ContextTokensOverride,
+                ParallelSlotsOverride = limits.ParallelSlotsOverride,
+                UmaSpillSlowdownFactor = limits.UmaSpillSlowdownFactor,
                 Ranges = new PerformanceRanges
                 {
                     MemoryLimitBytes = PerformanceModel.MemoryRange(limits.RamBytes, limits.KeepFreeBytes),
                     KeepFreeBytes = PerformanceModel.KeepFreeRange(limits.RamBytes),
-                    GpuMemoryLimitBytes = PerformanceModel.GpuRange(vram),
+                    GpuMemoryLimitBytes = PerformanceModel.GpuRange(rangeVram),
                     CpuThreads = PerformanceModel.ThreadRange(limits.LogicalCores),
                     GpuAvailable = limits.GpuAvailable,
                 },
@@ -285,6 +301,11 @@ public sealed partial class AiHostRuntime
             LogicalCores = limits.LogicalCores,
             GpuName = gpuName,
             GpuVramBytes = vram,
+            DesktopReserveBytes = memBudget.DesktopReserveBytes,
+            DedicatedVramBytes = dedicatedVram,
+            IsUnifiedMemory = bestProfile?.IsUnifiedMemory == true,
+            EstimatedPlanGpuBytes = plan?.GpuBytes ?? 0,
+            WouldExceedDesktopReserve = plan?.DesktopReserveExceeded == true,
             GpuUnavailableReason = limits.GpuAvailable ? null : "Processor only: no supported graphics card found",
             FitModel = fitModel,
             SmallerModel = smaller,

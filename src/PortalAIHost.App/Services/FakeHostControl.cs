@@ -1098,7 +1098,14 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 ["balanced"] = new PerformancePresetValues { MemoryLimitBytes = 51 * gb, CpuThreads = 10, Priority = "low" },
                 ["fast"] = new PerformancePresetValues { MemoryLimitBytes = 56 * gb, CpuThreads = 11, Priority = "normal" },
             },
+            DesktopReserveBytes = (long)(1.5 * gb),
+            DedicatedVramBytes = 8 * gb,
+            EstimatedPlanGpuBytes = (s.ContextTokensOverride ?? 32768) >= 131072 ? 8 * gb : 5 * gb,
+            WouldExceedDesktopReserve = (s.ContextTokensOverride ?? 0) >= 131072 || (s.ParallelSlotsOverride ?? 0) >= 4,
         };
+        view.Info.ContextTokensOverride = s.ContextTokensOverride;
+        view.Info.ParallelSlotsOverride = s.ParallelSlotsOverride;
+        view.Info.UmaSpillSlowdownFactor = s.UmaSpillSlowdownFactor;
         for (var b = 2; b <= 56; b++)
         {
             view.MemoryStops.Add(new MemoryStop
@@ -1171,6 +1178,11 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public int TakeBacks { get; private set; }
 
+    /// <summary>Network posture reported by <see cref="GetRemoteAsync"/> in tests.</summary>
+    public string RemoteNetworkProfile { get; set; } = NetworkProfileNames.Private;
+    public string RemoteNetworkAdapterKind { get; set; } = NetworkAdapterKinds.Ethernet;
+    public string RemoteFirewallStatus { get; set; } = FirewallRuleStatuses.Allowed;
+
     public Task<RemoteStatus> GetRemoteAsync(CancellationToken ct = default)
     {
         Require();
@@ -1190,6 +1202,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 LoadedModels = [.. LoadedModels],
                 Pairing = _settings.Remote.Enabled ? Pairing : null,
                 Relay = _settings.Remote.Enabled && _settings.Remote.Relay ? RelayStates.Connected : RelayStates.Off,
+                NetworkProfile = RemoteNetworkProfile,
+                NetworkAdapterKind = RemoteNetworkAdapterKind,
+                FirewallStatus = RemoteFirewallStatus,
             });
         }
     }

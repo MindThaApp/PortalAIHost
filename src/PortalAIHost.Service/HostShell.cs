@@ -501,6 +501,23 @@ public sealed class HostShell : IAsyncDisposable
                 EngineFiles = _o.EngineFiles,
                 StoreFreeBytes = () => _store?.Location.FreeBytes,
                 DamagedReason = id => _notes?.DamagedReason(id),
+                LanNetwork = () =>
+                {
+                    var s = _settings.Current.Remote;
+                    if (!s.Enabled)
+                    {
+                        return (false, s.Port, NetworkProfileNames.Unknown, NetworkAdapterKinds.Unknown, FirewallRuleStatuses.Unknown);
+                    }
+
+                    var snap = Remote?.Snapshot();
+                    if (snap is not null)
+                    {
+                        return (snap.Enabled, snap.Port, snap.NetworkProfile, snap.NetworkAdapterKind, snap.FirewallStatus);
+                    }
+
+                    var p = Portal.AiHost.Platform.Windows.Security.WindowsLanNetworkProbe.Inspect(s.Port);
+                    return (true, s.Port, p.Profile, p.AdapterKind, p.FirewallStatus);
+                },
             },
         }, ct).ConfigureAwait(false);
 
@@ -558,6 +575,11 @@ public sealed class HostShell : IAsyncDisposable
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
             BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
                 pressure: _gpuPressure, totalVram: GpuTotalVram))),
+            NetworkPostureProbe = port =>
+            {
+                var p = Portal.AiHost.Platform.Windows.Security.WindowsLanNetworkProbe.Inspect(port);
+                return (p.Profile, p.AdapterKind, p.FirewallStatus);
+            },
         });
         Remote.Changed += () => PushRemoteChangedAsync().Observe("pipe.remote_changed");
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||

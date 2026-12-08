@@ -894,7 +894,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
         var hw = _hardwareProfile = await _o.Hardware.ProbeAsync(ct).ConfigureAwait(false);
         var mem = _o.Hardware.GetMemory();
-        var plan = PlacementPlanner.Plan(entry, hw, mem, planner, CommittedExcept(model.Kind, ignoreKind));
+        var committed = CommittedExcept(model.Kind, ignoreKind);
+        var plan = PlacementPlanner.Plan(entry, hw, mem, planner, committed);
         var (bestGpu, bestGpuVram) = (PerformanceModel.BestGpuProfile(hw), PerformanceModel.BestGpu(hw).Vram);
         var dedGpu = bestGpu?.DedicatedVramBytes ?? 0;
         var sharedGpu = bestGpu?.EffectiveSharedMemoryBytes ?? 0;
@@ -909,6 +910,21 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         if (!plan.Fits || plan.Placement is null)
         {
             throw InsufficientMemory(model, plan);
+        }
+
+        // Pre-load guard: refuse any resolved plan (model + ctx + parallel + ngl) that leaves < desktop reserve free.
+        var reserveValidation = PlacementPlanner.ValidateDesktopReserve(entry, plan.Placement, hw, mem, planner, committed);
+        if (!reserveValidation.Safe)
+        {
+            var refused = plan with
+            {
+                Fits = false,
+                Placement = null,
+                Reason = reserveValidation.Reason ?? "Would leave less than the Windows display/DWM reserve free.",
+                DesktopReserveExceeded = true,
+                DesktopReserveBytes = reserveValidation.RequiredReserveBytes,
+            };
+            throw InsufficientMemory(model, refused);
         }
 
         return (plan.Placement, plan);

@@ -96,6 +96,8 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasCopyDetails))]
     private string _errorDetails = "";
+    [ObservableProperty] private bool _hasDesktopReserveWarning;
+    [ObservableProperty] private string _desktopReserveWarningMessage = "";
 
     public bool HasCopyDetails => HasActionError && !string.IsNullOrWhiteSpace(ErrorDetails);
 
@@ -231,14 +233,21 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
             CanLoad = hasModel && chat!.State is ModelStates.Unloaded or ModelStates.Failed;
             if (chat?.State == ModelStates.Failed)
             {
+                var isReserve = (chat.Error?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true)
+                    || (chat.Error?.Contains("desktop", StringComparison.OrdinalIgnoreCase) == true && chat.Error.Contains("reserve", StringComparison.OrdinalIgnoreCase))
+                    || (chat.ErrorDetails?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true);
+                HasDesktopReserveWarning = isReserve;
+                DesktopReserveWarningMessage = isReserve ? (chat.Error ?? _s.Get("Vm_DesktopReserveWarningGeneric")) : "";
                 ActionError = HostErrorLocalizer.FormatLoadFailure(_s, chat.Error);
                 ErrorDetails = !string.IsNullOrWhiteSpace(chat.ErrorDetails)
                     ? chat.ErrorDetails
                     : ActionError;
-                HasActionError = true;
+                HasActionError = !isReserve;
             }
             else if (chat?.State is ModelStates.Loaded or ModelStates.Loading)
             {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
                 ActionError = "";
                 ErrorDetails = "";
                 HasActionError = false;
@@ -270,6 +279,29 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         if (age < TimeSpan.FromMinutes(1)) return _s.Get("Vm_SeenNow");
         if (age < TimeSpan.FromHours(1)) return _s.Format("Vm_SeenMinutes", (int)age.TotalMinutes);
         return _s.Format("Vm_SeenHours", (int)age.TotalHours);
+    }
+
+    [RelayCommand]
+    private async Task UseSafeSettingsAsync()
+    {
+        try
+        {
+            var settings = await _host.GetSettingsAsync().ConfigureAwait(false);
+            settings.ContextTokensOverride = null;
+            settings.ParallelSlotsOverride = null;
+            await _host.SetSettingsAsync(settings).ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
+                HasActionError = false;
+                ActionError = "";
+            });
+            await RefreshAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
+        {
+        }
     }
 
     [RelayCommand]

@@ -1973,4 +1973,35 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Bộ nhớ GPU {0} ({1} trống)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} trống) + chia sẻ {2} (chậm hơn)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} trống)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Mở cài đặt mạng</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kích thước ngữ cảnh</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Yêu cầu song song</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Bộ nhớ dự phòng màn hình</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Dùng cài đặt an toàn</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Vẫn tải</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Chọn tùy chọn nhỏ hơn</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Mạng này đang được đặt là Công cộng trong Windows, nên các thiết bị khác trên mạng không thể nhìn thấy hoặc kết nối tới PC này.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Hồ sơ mạng là Công cộng; Tường lửa Windows chặn kết nối đến từ thiết bị cục bộ trên mạng công cộng.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Tường lửa Windows có thể đang chặn kết nối mạng Riêng tư đến trên cổng {0}. Hãy cho phép Portal AI Host khi được hỏi hoặc trong Bảo mật Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Tường lửa Windows cho phép kết nối mạng Riêng tư đến trên cổng {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Mở cài đặt mạng</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Tự động (mặc định 32k, tối đa 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} token)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Tự động (1, hoặc 2 khi dư 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Dùng mặc định tự động an toàn (ngữ cảnh 32k, 1-2 khe song song khi dư &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Bộ nhớ GPU ước tính: {0} (dự phòng màn hình giữ trống: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Dự phòng màn hình giữ trống: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Tổng ngữ cảnh/song song tùy chỉnh: {0} token, bộ nhớ GPU ước tính {1} (dự phòng màn hình: {2}). Giá trị lớn hơn cần nhiều VRAM hơn.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Tổng ngữ cảnh/song song tùy chỉnh: {0} token (dự phòng màn hình giữ trống: {1}). Giá trị lớn hơn cần nhiều VRAM hơn.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Thiết lập này sẽ để trống ít hơn mức dự phòng hiển thị/DWM Windows {0} và có thể làm treo màn hình. Hãy dùng cài đặt an toàn hoặc chọn ngữ cảnh hay mô hình nhỏ hơn.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Mô hình và ngữ cảnh này sẽ để trống ít hơn mức dự phòng hiển thị/DWM Windows. Hãy dùng cài đặt an toàn hoặc chọn mô hình nhỏ hơn.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Mô hình này không vừa trong bộ nhớ GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Khoảng {0} GB sẽ chạy từ bộ nhớ dùng chung, nên phản hồi {1}. Hãy chọn mô hình nhỏ hơn hoặc ngữ cảnh ngắn hơn để giữ tốc độ.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mở cài đặt mạng</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kích thước ngữ cảnh</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yêu cầu song song</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dùng cài đặt an toàn</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vẫn tải</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chọn tùy chọn nhỏ hơn</value></data>
 </root>

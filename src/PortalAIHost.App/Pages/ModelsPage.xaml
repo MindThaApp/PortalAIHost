@@ -198,7 +198,7 @@
                         <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                        <TextBlock Text="{x:Bind SharedMemoryWarningText}" Visibility="{x:Bind UsesSharedMemory}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <TextBlock Text="{x:Bind SharedMemoryWarningText}" Visibility="{x:Bind UsesSharedMemory}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" ToolTipService.ToolTip="{x:Bind FitBadgeTooltip}" AutomationProperties.HelpText="{x:Bind FitBadgeTooltip}" />
                         <TextBlock Text="{x:Bind DiskSpaceHint, Mode=OneWay}" Visibility="{x:Bind NotEnoughDiskSpace, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                         <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ShowProgress, Mode=OneWay}" IsIndeterminate="{x:Bind Removing, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind ProgressText, Mode=OneWay}" Visibility="{x:Bind ShowProgress, Mode=OneWay}" TextWrapping="Wrap" />
@@ -457,6 +457,31 @@
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasRemoveNotice, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.RemoveNotice, Mode=OneWay}" />
+            <InfoBar
+                x:Name="ModelsSpillWarningBar"
+                Title="{x:Bind ViewModel.SpillPromptTitle, Mode=OneWay}"
+                Message="{x:Bind ViewModel.SpillPromptMessage, Mode=OneWay}"
+                Severity="Warning"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasSpillPrompt, Mode=TwoWay}">
+                <InfoBar.Content>
+                    <ctl:ChipWrap Spacing="8" Margin="0,0,0,12">
+                        <Button x:Name="ModelsSpillLoadAnywayBtn" x:Uid="ModelsSpillLoadAnywayBtn" Command="{x:Bind ViewModel.LoadWithSpillAnywayCommand}" />
+                        <Button x:Name="ModelsSpillPickSmallerBtn" x:Uid="ModelsSpillPickSmallerBtn" Command="{x:Bind ViewModel.PickSmallerOptionCommand}" />
+                    </ctl:ChipWrap>
+                </InfoBar.Content>
+            </InfoBar>
+            <InfoBar
+                x:Name="ModelsDesktopReserveBar"
+                x:Uid="DesktopReserveBar"
+                Severity="Warning"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasDesktopReserveWarning, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.DesktopReserveWarningMessage, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button x:Name="ModelsUseSafeSettingsBtn" x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.UseSafeSettingsCommand}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
             <InfoBar
                 x:Uid="ModelsLoadFailedBar"
                 Severity="Error"

@@ -139,9 +139,15 @@ public class PlanningTests
     public void LongContextUsesQ8Kv()
     {
         var model = Seed.Single(m => m.Id == "qwen3-30b-a3b-instruct-2507-q4km");
-        var plan = PlacementPlanner.Plan(model, Rtx5090With128.Hw, Rtx5090With128.Mem);
-        Assert.True(plan.PerSlotContext > 32768);
-        Assert.Equal("q8_0", plan.Placement!.KvType);
+        var autoPlan = PlacementPlanner.Plan(model, Rtx5090With128.Hw, Rtx5090With128.Mem);
+        Assert.Equal(32768, autoPlan.PerSlotContext);
+        Assert.Equal("f16", autoPlan.Placement!.KvType);
+
+        var explicitPlan = PlacementPlanner.Plan(
+            model, Rtx5090With128.Hw, Rtx5090With128.Mem,
+            new PlannerSettings { ExplicitContextTokens = 65536 });
+        Assert.True(explicitPlan.PerSlotContext > 32768);
+        Assert.Equal("q8_0", explicitPlan.Placement!.KvType);
     }
 
     [Fact]

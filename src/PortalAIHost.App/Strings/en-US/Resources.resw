@@ -1972,4 +1972,35 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU memory {0} ({1} free)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} free) + shared {2} (slower)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} free)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Context size</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallel requests</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Desktop memory reserve</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Use safe settings</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Load anyway</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Pick a smaller option</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>This network is set to Public in Windows, so other devices on it can't see or reach this PC.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Network profile is Public; Windows Firewall blocks incoming local device connections on Public networks.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Firewall may be blocking incoming Private-network connections on port {0}. Allow Portal AI Host when prompted or in Windows Security.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Firewall allows incoming Private-network connections on port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k default, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} tokens)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, or 2 with 20% headroom)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Uses safe auto defaults (32k context, 1-2 parallel slots when spare &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Estimated GPU memory: {0} (desktop reserve kept free: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Desktop reserve kept free: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Custom context/parallel total: {0} tokens, estimated GPU memory {1} (desktop reserve: {2}). Larger values need more VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Custom context/parallel total: {0} tokens (desktop reserve kept free: {1}). Larger values need more VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>This setting would leave less than the {0} Windows display/DWM reserve free and could freeze the screen. Use safe settings or choose a smaller context or model.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>This model and context would leave less than the Windows display/DWM reserve free. Use safe settings or choose a smaller model.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>This model won't fit in GPU memory</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>About {0} GB will run from shared memory, so replies {1}. Choose a smaller model or a shorter context to keep it fast.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Context size</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallel requests</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Use safe settings</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Load anyway</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pick a smaller option</value></data>
 </root>

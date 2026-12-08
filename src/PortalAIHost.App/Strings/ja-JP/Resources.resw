@@ -1958,4 +1958,35 @@
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU メモリ {0}（空き {1}）</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（空き {1}）+ 共有 {2}（低速）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（空き {1}）</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>コンテキスト サイズ</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>並列リクエスト</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>デスクトップ メモリ予約領域</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>安全な設定を使用</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>このまま読み込む</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>小さいモデルを選ぶ</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>このネットワークは Windows で「パブリック」に設定されているため、同じネットワーク上の他のデバイスがこの PC を認識または接続できません。</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>ネットワーク プロファイルがパブリックです。Windows ファイアウォールはパブリック ネットワークでのローカル デバイスからの着信接続をブロックします。</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows ファイアウォールがポート {0} でのプライベート ネットワーク着信接続をブロックしている可能性があります。確認が表示されたとき、または Windows セキュリティで Portal AI Host を許可してください。</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows ファイアウォールはポート {0} でのプライベート ネットワーク着信接続を許可しています。</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>自動 (既定 32k、最大 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} トークン)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>自動 (1、または余裕 20% 以上で 2)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>安全な自動既定値を使用します (コンテキスト 32k、余裕 &gt;= 20% で並列 1-2 スロット)。</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>推定 GPU メモリ: {0} (デスクトップ予約空き領域: {1})。</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>デスクトップ予約空き領域: {0}。</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>カスタム コンテキスト/並列合計: {0} トークン、推定 GPU メモリ {1} (デスクトップ予約: {2})。値が大きいほど多くの VRAM が必要です。</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>カスタム コンテキスト/並列合計: {0} トークン (デスクトップ予約空き領域: {1})。値が大きいほど多くの VRAM が必要です。</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>この設定では Windows ディスプレイ/DWM 予約領域 {0} 未満しか残らず、画面がフリーズする可能性があります。安全な設定を使うか、小さいコンテキストまたはモデルを選択してください。</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>このモデルとコンテキストでは Windows ディスプレイ/DWM 予約領域を下回ります。安全な設定を使うか、小さいモデルを選択してください。</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>このモデルは GPU メモリに収まりません</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB が共有メモリから実行されるため、応答が{1}。速度を保つには、小さいモデルか短いコンテキストを選択してください。</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コンテキスト サイズ</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>並列リクエスト</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>安全な設定を使用</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このまま読み込む</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>小さいモデルを選ぶ</value></data>
 </root>

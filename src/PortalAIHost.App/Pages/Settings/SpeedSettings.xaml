@@ -289,6 +289,32 @@
                         <TextBlock Text="{x:Bind ViewModel.GpuMemoryLabel, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     </StackPanel>
 
+                    <Border Style="{StaticResource SettingsDivider}" />
+
+                    <StackPanel Spacing="8">
+                        <ComboBox
+                            x:Name="Anchor_context" x:Uid="SettingsContextLength"
+                            ItemsSource="{x:Bind ViewModel.ContextChoices}"
+                            SelectedIndex="{x:Bind ViewModel.ContextChoiceIndex, Mode=TwoWay}"
+                            MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                        <ComboBox
+                            x:Name="Anchor_parallel" x:Uid="SettingsParallelRequests"
+                            ItemsSource="{x:Bind ViewModel.ParallelChoices}"
+                            SelectedIndex="{x:Bind ViewModel.ParallelChoiceIndex, Mode=TwoWay}"
+                            MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                        <TextBlock Text="{x:Bind ViewModel.ContextMemoryCostText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
+                        <InfoBar x:Name="SpeedDesktopReserveBar"
+                                 x:Uid="DesktopReserveBar"
+                                 Severity="Warning"
+                                 IsClosable="False"
+                                 IsOpen="{x:Bind ViewModel.HasDesktopReserveWarning, Mode=OneWay}"
+                                 Message="{x:Bind ViewModel.DesktopReserveWarningText, Mode=OneWay}">
+                            <InfoBar.ActionButton>
+                                <Button x:Name="SpeedUseSafeSettingsBtn" x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.UseSafeSettingsCommand}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                    </StackPanel>
+
                     <ctl:TipRow HelpKey="SettingsCoresHelp" SubjectKey="SettingsCores">
                         <StackPanel Spacing="4">
                             <Slider
