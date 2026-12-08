@@ -18,7 +18,7 @@
             <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" TextWrapping="Wrap" />
             <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasPending, Mode=OneWay}">
                 <TextBlock x:Uid="AppsWaitingHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Pending}">
+                <ItemsControl x:Name="AppsPendingList" ItemsSource="{x:Bind ViewModel.Pending}" ctl:ListWrapNavigation.IsEnabled="True">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:PendingRowViewModel">
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
@@ -50,7 +50,7 @@
                     <HyperlinkButton x:Name="GuideLink" x:Uid="AppsGuide" />
                 </ctl:ChipWrap>
             </StackPanel>
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Clients}">
+            <ItemsControl x:Name="AppsClientsList" ItemsSource="{x:Bind ViewModel.Clients}" ctl:ListWrapNavigation.IsEnabled="True">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:ClientRowViewModel">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
