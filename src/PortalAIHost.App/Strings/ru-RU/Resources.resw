@@ -1944,4 +1944,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Копировать подробности</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Копировать диагностические сведения в буфер обмена</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Открыть</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Загрузить модель</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Выгрузить модель</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Остановить хост (оставить окно открытым)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Выход</value></data>
 </root>

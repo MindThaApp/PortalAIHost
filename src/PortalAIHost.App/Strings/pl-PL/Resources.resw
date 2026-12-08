@@ -1944,4 +1944,9 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Kopiuj szczegóły</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiuj szczegóły diagnostyczne do schowka</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiuj szczegóły diagnostyczne do schowka</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Załaduj model</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Wyładuj model</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Zatrzymaj hosta (pozostaw okno otwarte)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Zakończ</value></data>
 </root>

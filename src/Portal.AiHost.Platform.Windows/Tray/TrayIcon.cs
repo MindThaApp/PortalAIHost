@@ -16,6 +16,7 @@ public sealed unsafe partial class TrayIcon : IDisposable
     private const uint WmApp = 0x8000;
     private const uint WmTrayCallback = WmApp + 1;
     private const uint WmCloseTray = WmApp + 2;
+    internal const uint WmInvokeTrayCommand = WmApp + 3;
     private const uint WmDestroy = 0x0002;
     private const uint WmCommand = 0x0111;
     private const uint WmPowerBroadcast = 0x0218;
@@ -35,26 +36,31 @@ public sealed unsafe partial class TrayIcon : IDisposable
     private const uint NifMessage = 1, NifIcon = 2, NifTip = 4;
     private const uint MfString = 0, MfSeparator = 0x800;
     private const uint TpmReturnCmd = 0x100, TpmRightButton = 0x2;
-    private const int CmdOpen = 1, CmdQuit = 2, CmdExtraFirst = 100;
+    internal const int CmdOpen = 1, CmdQuit = 2, CmdStopHost = 3, CmdExtraFirst = 100;
 
     private static readonly Dictionary<nint, TrayIcon> Windows = new();
     private static readonly Lock WindowsGate = new();
+    private static long s_classSequence;
 
     private readonly Thread _thread;
     private readonly ManualResetEventSlim _ready = new();
     private readonly string _tooltip;
-    private readonly string _openText;
-    private readonly string _quitText;
+    private volatile string _openText;
+    private volatile string _stopHostText;
+    private volatile string _quitText;
     private readonly bool _showIcon;
+    private readonly bool _allowTestInvoke;
     private uint _taskbarCreated;
     private nint _hwnd;
     private Exception? _startError;
 
-    private TrayIcon(string tooltip, string openText, string quitText, bool showIcon)
+    private TrayIcon(string tooltip, string openText, string stopHostText, string quitText, bool showIcon, bool allowTestInvoke)
     {
         _showIcon = showIcon;
+        _allowTestInvoke = allowTestInvoke;
         _tooltip = tooltip;
         _openText = openText;
+        _stopHostText = stopHostText;
         _quitText = quitText;
         _thread = new Thread(Run) { IsBackground = true, Name = "Tray" };
         _thread.SetApartmentState(ApartmentState.STA);
@@ -68,7 +74,18 @@ public sealed unsafe partial class TrayIcon : IDisposable
     /// <summary>Left click on the icon: the small status pop-up. The point is the cursor in screen pixels.</summary>
     public event EventHandler<(int X, int Y)>? PopupRequested;
 
+    /// <summary>The user chose "Stop host (keep window open)" from the tray menu.</summary>
+    public event EventHandler? StopHostRequested;
+
     public event EventHandler? QuitRequested;
+
+    /// <summary>Updates the right-click menu labels at runtime (safe from any thread).</summary>
+    public void SetLabels(string? openText, string? stopHostText, string? exitText)
+    {
+        if (!string.IsNullOrWhiteSpace(openText)) _openText = openText;
+        if (!string.IsNullOrWhiteSpace(stopHostText)) _stopHostText = stopHostText;
+        if (!string.IsNullOrWhiteSpace(exitText)) _quitText = exitText;
+    }
 
     /// <summary>
     /// Extra rows for the right-click menu, between Open and Quit. Asked each time the menu opens, on the tray thread, so
@@ -92,10 +109,15 @@ public sealed unsafe partial class TrayIcon : IDisposable
     /// Starts the hidden window and, when <paramref name="showIcon"/> is true, the tray icon. Without the icon the
     /// window still receives resume and session-end messages (test mode, or a host with no tray).
     /// </summary>
-    public static TrayIcon Start(string tooltip = "Portal AI Host", string openText = "Open", string quitText = "Quit",
-        bool showIcon = true)
+    public static TrayIcon Start(
+        string tooltip = "Portal AI Host",
+        string openText = "Open",
+        string quitText = "Exit",
+        bool showIcon = true,
+        string stopHostText = "Stop host (keep window open)",
+        bool allowTestInvoke = false)
     {
-        var tray = new TrayIcon(tooltip, openText, quitText, showIcon);
+        var tray = new TrayIcon(tooltip, openText, stopHostText, quitText, showIcon, allowTestInvoke);
         tray._thread.Start();
         tray._ready.Wait(TimeSpan.FromSeconds(10));
         if (tray._startError is { } error)
@@ -111,7 +133,11 @@ public sealed unsafe partial class TrayIcon : IDisposable
         try
         {
             var instance = GetModuleHandleW(null);
-            var className = "PortalAIHost.Tray." + Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var seq = Interlocked.Increment(ref s_classSequence);
+            var pid = Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var className = seq == 1
+                ? "PortalAIHost.Tray." + pid
+                : $"PortalAIHost.Tray.{pid}.{seq.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
             fixed (char* cls = className)
             {
                 var wc = new WndClassExW
@@ -308,6 +334,14 @@ public sealed unsafe partial class TrayIcon : IDisposable
 
                 DestroyWindow(_hwnd);
                 return 0;
+            case WmInvokeTrayCommand:
+                if (_allowTestInvoke)
+                {
+                    var extra = ExtraRows();
+                    DispatchMenuCommand((int)wParam, extra);
+                }
+
+                return 0;
             case WmDestroy:
                 lock (WindowsGate)
                 {
@@ -336,36 +370,52 @@ public sealed unsafe partial class TrayIcon : IDisposable
         }
     }
 
-    private void ShowMenu()
+    internal (nint Menu, IReadOnlyList<TrayMenuEntry> Extra) BuildPopupMenu()
     {
         var menu = CreatePopupMenu();
+        var extra = ExtraRows();
+        AppendMenuW(menu, MfString, CmdOpen, _openText);
+        for (var i = 0; i < extra.Count; i++)
+        {
+            AppendMenuW(menu, MfString, (nint)(CmdExtraFirst + i), extra[i].Text);
+        }
+
+        AppendMenuW(menu, MfSeparator, 0, null);
+        AppendMenuW(menu, MfString, CmdStopHost, _stopHostText);
+        AppendMenuW(menu, MfString, CmdQuit, _quitText);
+        return (menu, extra);
+    }
+
+    internal void DispatchMenuCommand(int cmd, IReadOnlyList<TrayMenuEntry>? extra = null)
+    {
+        if (cmd == CmdOpen)
+        {
+            OpenRequested?.Invoke(this, EventArgs.Empty);
+        }
+        else if (cmd == CmdStopHost)
+        {
+            StopHostRequested?.Invoke(this, EventArgs.Empty);
+        }
+        else if (cmd == CmdQuit)
+        {
+            QuitRequested?.Invoke(this, EventArgs.Empty);
+        }
+        else if (extra is not null && cmd >= CmdExtraFirst && cmd - CmdExtraFirst < extra.Count)
+        {
+            var action = extra[cmd - CmdExtraFirst].Invoke;
+            _ = Task.Run(action);
+        }
+    }
+
+    private void ShowMenu()
+    {
+        var (menu, extra) = BuildPopupMenu();
         try
         {
-            AppendMenuW(menu, MfString, CmdOpen, _openText);
-            var extra = ExtraRows();
-            for (var i = 0; i < extra.Count; i++)
-            {
-                AppendMenuW(menu, MfString, (nint)(CmdExtraFirst + i), extra[i].Text);
-            }
-
-            AppendMenuW(menu, MfSeparator, 0, null);
-            AppendMenuW(menu, MfString, CmdQuit, _quitText);
             GetCursorPos(out var pt);
             SetForegroundWindow(_hwnd);
             var cmd = TrackPopupMenuEx(menu, TpmReturnCmd | TpmRightButton, pt.X, pt.Y, _hwnd, 0);
-            if (cmd == CmdOpen)
-            {
-                OpenRequested?.Invoke(this, EventArgs.Empty);
-            }
-            else if (cmd == CmdQuit)
-            {
-                QuitRequested?.Invoke(this, EventArgs.Empty);
-            }
-            else if (cmd >= CmdExtraFirst && cmd - CmdExtraFirst < extra.Count)
-            {
-                var action = extra[cmd - CmdExtraFirst].Invoke;
-                _ = Task.Run(action);
-            }
+            DispatchMenuCommand(cmd, extra);
         }
         finally
         {

@@ -1929,4 +1929,9 @@
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>開く</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>モデルを読み込む</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>モデルをアンロード</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>ホストを停止 (ウィンドウを開いたままにする)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>終了</value></data>
 </root>

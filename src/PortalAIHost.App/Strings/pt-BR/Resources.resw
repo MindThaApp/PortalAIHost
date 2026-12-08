@@ -1944,4 +1944,9 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copiar detalhes</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copiar detalhes de diagnóstico para a área de transferência</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copiar detalhes de diagnóstico para a área de transferência</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Abrir</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Carregar modelo</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Descarregar modelo</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Parar host (manter janela aberta)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Sair</value></data>
 </root>

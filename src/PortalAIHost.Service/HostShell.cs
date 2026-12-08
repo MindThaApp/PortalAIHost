@@ -195,6 +195,8 @@ public sealed class HostShell : IAsyncDisposable
     private readonly List<(IEngineSupervisor Supervisor, EventHandler<EngineStateChange> Handler)> _inUseHandlers = [];
     private int _quitting;
     private volatile bool _sessionEnding;
+    private volatile string _loadModelTrayLabel = "Load model";
+    private volatile string _unloadModelTrayLabel = "Unload model";
 
     private readonly NotificationCenter _notifyCenter;
     private readonly NotificationEvents _notify;
@@ -682,8 +684,29 @@ public sealed class HostShell : IAsyncDisposable
         return true;
     }
 
+    /// <summary>Localized tray menu labels received from the window.</summary>
+    public event EventHandler<TrayLabelsCommand>? TrayLabelsUpdated;
+
+    public string LoadModelTrayLabel => _loadModelTrayLabel;
+
+    public string UnloadModelTrayLabel => _unloadModelTrayLabel;
+
+    internal void UpdateTrayLabels(TrayLabelsCommand labels)
+    {
+        if (!string.IsNullOrWhiteSpace(labels.LoadModel)) _loadModelTrayLabel = labels.LoadModel;
+        if (!string.IsNullOrWhiteSpace(labels.UnloadModel)) _unloadModelTrayLabel = labels.UnloadModel;
+        TrayLabelsUpdated?.Invoke(this, labels);
+    }
+
     public void RequestShow(string? page)
     {
+        if (_pipe is { UiConnectionCount: > 0 })
+        {
+            _ = _pipe.BroadcastAsync(ControlTypes.EventShowWindow,
+                JsonSerializer.SerializeToElement(new ShowRequest { Page = page }, AiHostJsonContext.Default.ShowRequest));
+            return;
+        }
+
         EventHandler<string?>? handler;
         lock (_showGate)
         {
@@ -699,15 +722,25 @@ public sealed class HostShell : IAsyncDisposable
         handler?.Invoke(this, page);
     }
 
-    /// <summary>Starts a clean quit (tray Quit or pipe <c>quit</c>); safe to call more than once.</summary>
-    public void RequestQuit() => _ = QuitAsync();
+    /// <summary>Starts a clean quit (tray Exit, tray Stop host, or pipe <c>quit</c>); safe to call more than once.</summary>
+    public void RequestQuit(bool closeApp = false) => _ = QuitAsync(closeApp);
 
-    public async Task QuitAsync()
+    public Task QuitAsync() => QuitAsync(closeApp: false);
+
+    public async Task QuitAsync(bool closeApp)
     {
         if (Interlocked.Exchange(ref _quitting, 1) != 0)
         {
             await _done.Task.ConfigureAwait(false);
             return;
+        }
+
+        if (_pipe is { ConnectionCount: > 0 })
+        {
+            await GuardAsync(() => _pipe.BroadcastAndFlushAsync(
+                ControlTypes.EventHostStopping,
+                JsonSerializer.SerializeToElement(new HostStoppingEvent { CloseApp = closeApp }, AiHostJsonContext.Default.HostStoppingEvent),
+                TimeSpan.FromMilliseconds(500))).ConfigureAwait(false);
         }
 
         _quit.TrySetResult();

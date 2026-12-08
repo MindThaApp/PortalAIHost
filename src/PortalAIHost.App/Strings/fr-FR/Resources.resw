@@ -1947,4 +1947,9 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copier les détails</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Charger le modèle</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Décharger le modèle</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Arrêter l’hôte (garder la fenêtre ouverte)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Quitter</value></data>
 </root>

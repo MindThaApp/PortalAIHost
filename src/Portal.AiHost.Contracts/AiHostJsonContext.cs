@@ -172,6 +172,8 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(OcrResponse))]
 [JsonSerializable(typeof(VisionCapabilities))]
 [JsonSerializable(typeof(TrayPopupEvent))]
+[JsonSerializable(typeof(TrayLabelsCommand))]
+[JsonSerializable(typeof(HostStoppingEvent))]
 [JsonSerializable(typeof(ComfyUiConfig))]
 [JsonSerializable(typeof(ComfyUiSaveCommand))]
 [JsonSerializable(typeof(ComfyUiTestCommand))]

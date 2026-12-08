@@ -164,11 +164,12 @@ internal static class Program
         // The hidden window always runs (test mode too) so shutdown, logoff, update and resume reach the host;
         // the icon itself only outside test mode unless asked for.
         var showIcon = !paths.TestMode || Environment.GetEnvironmentVariable(TrayInTestModeVariable) == "1";
+        var allowTestInvoke = paths.TestMode && Environment.GetEnvironmentVariable(TrayInTestModeVariable) == "1";
         TrayIcon? tray = null;
         try
         {
-            tray = TrayIcon.Start(showIcon: showIcon);
-            tray.OpenRequested += (_, _) => OpenWindow(paths, null);
+            tray = TrayIcon.Start(showIcon: showIcon, allowTestInvoke: allowTestInvoke);
+            tray.OpenRequested += (_, _) => shell.RequestShow(null);
             tray.PopupRequested += (_, at) =>
             {
                 if (!shell.RequestTrayPopup(at.X, at.Y))
@@ -176,12 +177,14 @@ internal static class Program
                     OpenWindow(paths, null, trayPopup: at);
                 }
             };
-            tray.QuitRequested += (_, _) => shell.RequestQuit();
-            // Right-click menu: Open, Load or Unload the chat model (as the window's button), Quit.
+            tray.StopHostRequested += (_, _) => shell.RequestQuit(closeApp: false);
+            tray.QuitRequested += (_, _) => shell.RequestQuit(closeApp: true);
+            shell.TrayLabelsUpdated += (_, labels) => tray.SetLabels(labels.Open, labels.StopHost, labels.Exit);
+            // Right-click menu: Open, Load or Unload the chat model (as the window's button), Stop host (keep window open), Exit.
             tray.ExtraMenu = () => shell.TrayModelActionNow() switch
             {
-                "load" => [new TrayMenuEntry("Load model", () => _ = shell.TrayLoadOrUnloadAsync("load"))],
-                "unload" => [new TrayMenuEntry("Unload model", () => _ = shell.TrayLoadOrUnloadAsync("unload"))],
+                "load" => [new TrayMenuEntry(shell.LoadModelTrayLabel, () => _ = shell.TrayLoadOrUnloadAsync("load"))],
+                "unload" => [new TrayMenuEntry(shell.UnloadModelTrayLabel, () => _ = shell.TrayLoadOrUnloadAsync("unload"))],
                 _ => [],
             };
             if (!paths.TestMode)

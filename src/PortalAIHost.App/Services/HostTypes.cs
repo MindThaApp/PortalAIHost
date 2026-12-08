@@ -70,6 +70,15 @@ public interface IHostControl
     /// <summary>The host says the tray icon was clicked: show the small status pop-up.</summary>
     event Action<TrayPopupEvent>? TrayPopup;
 
+    /// <summary>The host is stopping from the tray menu (true = Exit all, false = Stop host and keep window open).</summary>
+    event Action<bool>? HostStopping;
+
+    /// <summary>The host asks the connected window to show and bring itself forward (optional page tag).</summary>
+    event Action<string?>? ShowWindowRequested;
+
+    /// <summary>Sends localized tray menu labels to the host.</summary>
+    Task SetTrayLabelsAsync(TrayLabelsCommand labels, CancellationToken ct = default) => Task.CompletedTask;
+
     /// <summary>Paired devices, the pairing code or the network listener changed on the host: read <see cref="GetRemoteAsync"/> again.</summary>
     event Action? RemoteChanged;
 

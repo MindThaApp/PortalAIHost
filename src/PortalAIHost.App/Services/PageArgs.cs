@@ -36,3 +36,30 @@ public static class PageArgs
         return Array.IndexOf(Known, page) >= 0 ? (page, section) : ("home", null);
     }
 }
+
+/// <summary>Computes the single-instance registration key so isolated test roots never collide with the main desktop instance.</summary>
+public static class SingleInstanceKey
+{
+    public const string DefaultKey = "main";
+    public const string TestRootVariable = "PORTALAIHOST_TEST_DATA_ROOT";
+
+    public static string Compute(string? testDataRoot = null, string? stateFolder = null)
+    {
+        var root = testDataRoot ?? Environment.GetEnvironmentVariable(TestRootVariable);
+        if (!string.IsNullOrWhiteSpace(root))
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(root).ToUpperInvariant())));
+            return $"{DefaultKey}-test-{hash[..12]}";
+        }
+
+        if (!string.IsNullOrWhiteSpace(stateFolder))
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(stateFolder))));
+            return $"{DefaultKey}-{hash[..12]}";
+        }
+
+        return DefaultKey;
+    }
+}

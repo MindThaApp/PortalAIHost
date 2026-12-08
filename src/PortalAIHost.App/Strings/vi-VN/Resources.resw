@@ -1944,4 +1944,9 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Sao chép chi tiết</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sao chép chi tiết chẩn đoán vào bảng nhớ tạm</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sao chép chi tiết chẩn đoán vào bảng nhớ tạm</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Mở</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Tải mô hình</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Gỡ mô hình</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Dừng máy chủ (giữ cửa sổ mở)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Thoát</value></data>
 </root>

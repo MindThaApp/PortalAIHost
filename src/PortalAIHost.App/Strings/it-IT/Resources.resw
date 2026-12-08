@@ -1944,4 +1944,9 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copia dettagli</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copia i dettagli diagnostici negli appunti</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copia i dettagli diagnostici negli appunti</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Apri</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Carica modello</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Scarica modello</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Arresta host (mantieni finestra aperta)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Esci</value></data>
 </root>

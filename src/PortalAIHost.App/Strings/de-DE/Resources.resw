@@ -1944,4 +1944,9 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Details kopieren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosedetails in die Zwischenablage kopieren</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosedetails in die Zwischenablage kopieren</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Modell laden</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Modell entladen</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Host beenden (Fenster geöffnet lassen)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Beenden</value></data>
 </root>

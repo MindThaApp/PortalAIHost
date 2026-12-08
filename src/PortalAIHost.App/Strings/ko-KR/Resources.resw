@@ -1947,4 +1947,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>세부 정보 복사</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>열기</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>모델 로드</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>모델 언로드</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>호스트 중지(창 열어 두기)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>종료</value></data>
 </root>

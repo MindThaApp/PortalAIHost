@@ -1943,4 +1943,9 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copy details</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
   <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Load model</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Unload model</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Stop host (keep window open)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Exit</value></data>
 </root>
