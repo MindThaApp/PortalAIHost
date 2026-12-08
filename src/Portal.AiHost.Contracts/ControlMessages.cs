@@ -125,6 +125,9 @@ public static class ControlTypes
     /// <summary>Per-app activity today and which apps generate now. Answers <see cref="ActivityReport"/>.</summary>
     public const string GetActivity = "activity.get";
 
+    /// <summary>Titles-only recent jobs feed and interactive GPU pause state. Answers <see cref="EventsFeedReport"/>.</summary>
+    public const string GetEventsFeed = "events.feed";
+
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
 
@@ -1400,6 +1403,16 @@ public sealed class AppActivity
 public sealed class ActivityReport
 {
     public List<AppActivity> Apps { get; set; } = new();
+}
+
+/// <summary>Answer to <see cref="ControlTypes.GetEventsFeed"/>. Titles and GPU pause state only; never prompts or content.</summary>
+public sealed class EventsFeedReport
+{
+    [JsonPropertyName("paused_for_gpu")]
+    public bool PausedForGpu { get; set; }
+
+    [JsonPropertyName("titles")]
+    public List<string> Titles { get; set; } = new();
 }
 
 /// <summary>Where the tray icon was clicked, in screen pixels.</summary>

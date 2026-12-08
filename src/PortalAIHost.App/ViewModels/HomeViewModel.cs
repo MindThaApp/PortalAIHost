@@ -313,8 +313,9 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void Update()
     {
-        RefreshEventsFeed();
         var snap = _shell.Snapshot;
+        if (snap.Connected) RefreshEventsFeed();
+        else if (_eventsFeedSource is null) ApplyEventsFeed(false, []);
         NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
         StoreProblem = snap.Connected ? snap.StoreProblem ?? "" : "";

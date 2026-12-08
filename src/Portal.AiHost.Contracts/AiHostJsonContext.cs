@@ -139,6 +139,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ControlStatus))]
 [JsonSerializable(typeof(EngineCommand))]
 [JsonSerializable(typeof(ActivityReport))]
+[JsonSerializable(typeof(EventsFeedReport))]
 [JsonSerializable(typeof(GenerationJobRequest))]
 [JsonSerializable(typeof(GenerationJob))]
 [JsonSerializable(typeof(GenerationJobList))]

@@ -1465,6 +1465,9 @@ public sealed class HostShell : IAsyncDisposable
             var game = new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector();
             _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
                 () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
+            Runtime.GamingPaused = () => _mediaPause.IsPaused;
+            _mediaPause.Changed += () => Runtime.RefreshInteractiveGpuState();
+            Runtime.RefreshInteractiveGpuState();
         }
 
         var service = new GenerationService(new GenerationServiceOptions

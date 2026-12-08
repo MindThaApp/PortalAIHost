@@ -295,7 +295,7 @@
                             </Border>
                         </StackPanel>
                         <TextBlock x:Uid="HomeRecentJobsEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="{x:Bind ViewModel.NoRecentJobs, Mode=OneWay}" />
-                        <ItemsControl ItemsSource="{x:Bind ViewModel.RecentJobs}" Visibility="{x:Bind ViewModel.HasRecentJobs, Mode=OneWay}" />
+                        <ItemsControl x:Name="HomeRecentJobsList" ItemsSource="{x:Bind ViewModel.RecentJobs}" Visibility="{x:Bind ViewModel.HasRecentJobs, Mode=OneWay}" />
                     </StackPanel>
                 </StackPanel>
             </Border>
