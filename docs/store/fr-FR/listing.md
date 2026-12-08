@@ -76,9 +76,9 @@ Les modèles sont téléchargés depuis les pages de leurs éditeurs sur Hugging
 
 Aucun nom de produit tiers dans les mots-clés (politique du Store 10.1.3).
 
-## Nouveautés de cette version (1.0.11)
+## Nouveautés de cette version (1.0.12)
 
-L'hôte peut désormais aussi utiliser les modèles d'autres applications d'IA déjà en cours d'exécution sur ce PC. C'est désactivé par défaut, cela ne joint que des applications de ce PC, et vous l'autorisez application par application. Les paramètres s'ouvrent désormais sur une page d'accueil avec des cartes d'état en direct et une zone de recherche, et chaque page peut être réinitialisée avec Rétablir les valeurs par défaut.
+Vous pouvez désormais lier des fichiers de modèles existants sur ce PC sans les copier, charger ensemble les modèles GGUF découpés en plusieurs parties et gérer les téléchargements dans un onglet dédié de la page Modèles. Les GPU AMD à mémoire partagée lisent désormais leur budget réel de mémoire Vulkan pour un chargement GPU plus fiable avec des journaux clairs, et une nouvelle page Applications vous aide à trouver les applications Portal compatibles.
 
 Les outils vocaux, de création d'images et de vidéo nécessitent un PC Intel ou AMD. Ils ne sont pas encore disponibles sur les PC Arm.
 

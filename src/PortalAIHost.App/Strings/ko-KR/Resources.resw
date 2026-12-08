@@ -2114,4 +2114,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>다른 앱이 그래픽 카드를 사용 중이어서 호스트가 작업량을 줄이고 있습니다.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다른 앱이 그래픽 카드를 사용 중이어서 호스트가 작업량을 줄이고 있습니다.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다른 앱이 그래픽 카드를 사용 중이어서 호스트가 작업량을 줄이고 있습니다.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>원본 위치 모델 연결 및 분할 파일</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>기존 모델 파일을 복사하지 않고 연결하고, Store 버전과 포터블 버전 간 모델을 감지하며, 여러 파트로 나뉜 GGUF 모델을 함께 불러옵니다.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>더 나은 GPU 배치와 엔진 로그</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>공유 메모리 AMD GPU에서 호스트가 실제 그래픽 메모리 예산을 읽어 큰 모델을 프로세서 대신 Vulkan으로 불러오며, 명확한 엔진 로그를 남깁니다.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>다운로드 탭과 Portal 앱</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>이제 다운로드는 모델 페이지의 전용 탭에서 관리되고 홈은 깔끔하게 유지되며, 새 Portal 앱 페이지에서 호환되는 동반 앱을 찾을 수 있습니다.</value></data>
 </root>

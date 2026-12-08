@@ -2111,4 +2111,10 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Använd modeller på plats och delade filer</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Länka befintliga modellfiler utan att kopiera dem, hitta modeller som delas mellan Store- och portabla versioner och ladda flerdels GGUF-modeller tillsammans.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Bättre GPU-placering och motorloggar</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>På AMD-grafikprocessorer med delat minne läser värden den verkliga grafikminnesbudgeten så att stora modeller laddas via Vulkan i stället för processorn, och sparar tydliga motorloggar.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Fliken Hämtningar och Portal-appar</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Hämtningar finns nu på en egen flik på sidan Modeller medan Hem hålls avskalat, och en ny sida för Portal-appar hjälper dig att hitta kompatibla appar.</value></data>
 </root>

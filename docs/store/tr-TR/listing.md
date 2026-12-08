@@ -87,9 +87,9 @@ kullanıma izin veren modelleri (Apache 2.0 veya MIT) sunar.
 
 Anahtar kelimelerde başka ürünlerin adları kullanılmaz (Store ilkesi 10.1.3).
 
-## Bu sürümdeki yenilikler (1.0.11)
+## Bu sürümdeki yenilikler (1.0.12)
 
-Ana bilgisayar uygulaması artık bu bilgisayarda zaten çalışan diğer yapay zeka uygulamalarının modellerini de kullanabilir. Varsayılan olarak kapalıdır, yalnızca bu bilgisayardaki uygulamalara ulaşır ve her uygulama için siz izin verirsiniz. Ayarlar artık canlı durum kartları ve bir arama kutusu içeren bir ana sayfada açılır ve her sayfa Varsayılanları geri yükle ile sıfırlanabilir.
+Artık bu bilgisayardaki mevcut model dosyalarını kopyalamadan bağlayabilir, çok parçalı GGUF modellerini birlikte yükleyebilir ve indirmeleri Modeller sayfasındaki özel sekmede düzenleyebilirsiniz. Paylaşımlı bellekli AMD GPU'lar artık net motor günlükleriyle GPU yüklemesi için gerçek Vulkan bellek bütçesini okur ve yeni Uygulamalar sayfası uyumlu Portal uygulamalarını bulmanıza yardımcı olur.
 
 Sesler, görsel oluşturma ve video araçları Intel veya AMD bir bilgisayar gerektirir. Bu araçlar henüz Arm bilgisayarlarda kullanılamamaktadır.
 

@@ -2111,4 +2111,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>ใช้โมเดลในตำแหน่งเดิมและไฟล์แบบแบ่งส่วน</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>เชื่อมโยงไฟล์โมเดลที่มีอยู่โดยไม่ต้องคัดลอก ค้นหาโมเดลที่ใช้ร่วมกันระหว่างเวอร์ชัน Store และแบบพกพา และโหลดโมเดล GGUF แบบหลายส่วนพร้อมกันได้</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>การจัดวาง GPU และบันทึกการทำงานที่ดีขึ้น</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>บน GPU ของ AMD ที่ใช้หน่วยความจำร่วมกัน โฮสต์จะอ่านงบหน่วยความจำกราฟิกจริงเพื่อโหลดโมเดลขนาดใหญ่บน Vulkan แทนซีพียู พร้อมบันทึกการทำงานที่ชัดเจน</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>แท็บดาวน์โหลดและแอป Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>การดาวน์โหลดอยู่ในแท็บเฉพาะของหน้าโมเดลแล้วเพื่อให้หน้าแรกกระชับ และหน้าแอป Portal ใหม่ช่วยให้คุณพบแอปที่ใช้งานร่วมกันได้</value></data>
 </root>

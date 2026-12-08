@@ -2110,4 +2110,10 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Use models in place and split files</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Link existing model files without copying them, discover models shared between the Store and portable Hosts, and load multi-part split GGUF models together.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Better GPU placement and engine logs</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>On shared-memory AMD GPUs, the Host reads the real graphics memory budget so large models load on Vulkan instead of falling back to the processor, and keeps clear engine logs.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Downloads tab and Portal apps</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads now live on their own tab on the Models page while Home stays focused, and a new Portal apps page helps you find compatible companion apps.</value></data>
 </root>

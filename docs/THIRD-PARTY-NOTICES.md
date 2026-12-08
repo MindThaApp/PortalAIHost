@@ -92,6 +92,12 @@ Image and video file libraries shipped with the stable-diffusion.cpp build (libw
 Licence: BSD 3-Clause. Copyright (c) 2010, Google Inc. The full licence texts ship next to the files as libwebp.txt
 and libwebm.txt. https://chromium.googlesource.com/webm/libwebp
 
+## BoringSSL
+
+Secure-connection library shipped with the stable-diffusion.cpp builds from master-1206 on (used for model downloads inside the engine).
+Licence: a mix of OpenSSL, SSLeay, ISC and MIT-style terms, as set out by Google. The full licence text ships next to the files as boringssl.txt.
+https://boringssl.googlesource.com/boringssl/
+
 ## UMT5-XXL text encoder (used with Wan 2.1)
 
 Text encoder by Google (umt5-xxl), in the GGUF conversion by city96. Downloaded by the user, not bundled.

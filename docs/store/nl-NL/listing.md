@@ -76,9 +76,9 @@ Modellen worden gedownload van de pagina's van hun uitgevers op Hugging Face. El
 
 Geen namen van andere producten als trefwoord (Store-beleid 10.1.3).
 
-## Wat is nieuw in deze versie (1.0.11)
+## Wat is nieuw in deze versie (1.0.12)
 
-De host kan nu ook modellen gebruiken van andere AI-apps die al op deze pc draaien. Het staat standaard uit, bereikt alleen apps op deze pc en u staat het per app toe. Instellingen opent nu op een startpagina met live statuskaarten en een zoekvak, en elke pagina kan worden teruggezet met Standaardwaarden herstellen.
+U kunt nu bestaande modelbestanden op deze pc koppelen zonder ze te kopiëren, meerdelige GGUF-modellen samen laden en downloads beheren op een eigen tabblad op de pagina Modellen. AMD-GPU's met gedeeld geheugen lezen nu hun echte Vulkan-geheugenbudget uit voor sneller laden op de GPU met duidelijke logboeken, en een nieuwe pagina Apps helpt compatibele Portal-apps te vinden.
 
 Stemmen, het maken van afbeeldingen en videotools vereisen een Intel- of AMD-pc. Ze zijn nog niet beschikbaar op Arm-pc's.
 
