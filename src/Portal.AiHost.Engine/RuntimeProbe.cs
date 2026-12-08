@@ -29,9 +29,24 @@ public static partial class RuntimeProbe
     /// <summary>Runs the probe in its own process so a bad driver only kills the probe.</summary>
     public static async Task<VulkanProbeResult> ProbeVulkanAsync(string exePath, TimeSpan timeout, CancellationToken ct)
     {
+        var (exitCode, text, error) = await RunListDevicesAsync(exePath, timeout, ct).ConfigureAwait(false);
+        return error is not null
+            ? new VulkanProbeResult(false, null, 0, 0, error)
+            : ParseListDevices(text, exitCode);
+    }
+
+    /// <summary>Returns all Vulkan devices reported by <c>llama-server --list-devices</c> (<c>VK_EXT_memory_budget</c>).</summary>
+    public static async Task<IReadOnlyList<Hardware.ListedDevice>> ProbeVulkanDevicesAsync(string exePath, TimeSpan timeout, CancellationToken ct)
+    {
+        var (exitCode, text, error) = await RunListDevicesAsync(exePath, timeout, ct).ConfigureAwait(false);
+        return error is not null ? [] : Hardware.ListDevicesParser.Parse(text, exitCode, "Vulkan");
+    }
+
+    private static async Task<(int ExitCode, string Output, string? Error)> RunListDevicesAsync(string exePath, TimeSpan timeout, CancellationToken ct)
+    {
         if (!File.Exists(exePath))
         {
-            return new VulkanProbeResult(false, null, 0, 0, "Vulkan engine not found.");
+            return (-1, "", "Vulkan engine not found.");
         }
 
         var psi = new ProcessStartInfo(exePath, "--list-devices")
@@ -49,7 +64,7 @@ public static partial class RuntimeProbe
             proc = Process.Start(psi);
             if (proc == null)
             {
-                return new VulkanProbeResult(false, null, 0, 0, "Probe did not start.");
+                return (-1, "", "Probe did not start.");
             }
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -58,15 +73,15 @@ public static partial class RuntimeProbe
             var errTask = proc.StandardError.ReadToEndAsync(cts.Token);
             await proc.WaitForExitAsync(cts.Token).ConfigureAwait(false);
             var text = await outTask.ConfigureAwait(false) + "\n" + await errTask.ConfigureAwait(false);
-            return ParseListDevices(text, proc.ExitCode);
+            return (proc.ExitCode, text, null);
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            return new VulkanProbeResult(false, null, 0, 0, "Probe timed out.");
+            return (-1, "", "Probe timed out.");
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
         {
-            return new VulkanProbeResult(false, null, 0, 0, e.Message);
+            return (-1, "", e.Message);
         }
         finally
         {

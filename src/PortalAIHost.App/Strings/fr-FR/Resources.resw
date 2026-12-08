@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>APPLICATIONS CONNECTÉES</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Voir les appareils et applications</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>DEMANDES</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Chargé et prêt</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Préparation...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Non chargé. Il se charge lorsqu’une application le demande.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Chargé</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Sélectionné — chargé si nécessaire</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Reste chargé pour que les réponses démarrent vite.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Libère la mémoire après {0} minutes sans demande.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} applications peuvent utiliser ce modèle</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Charger maintenant</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Cela n’a pas fonctionné</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>AUJOURD’HUI</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Prêt · {0} chargé</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Chargé · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Occupé · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Occupé</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Chargement · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Prêt · {0} se charge à la demande</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Chargement… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Sélectionné · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Aucun modèle pour l’instant</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Désactivé</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Aucune demande aujourd’hui</value></data>
@@ -1200,7 +1200,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Utiliser le GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1911,4 +1911,21 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Lorsqu&apos;un backend distant sur votre réseau local est hors ligne, exécutez la tâche sur le moteur local de ce PC au lieu de renvoyer une erreur.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Mémoire graphique variable : {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Vous pouvez augmenter la mémoire graphique variable dans AMD Adrenalin ou le BIOS de votre PC pour exécuter de plus grands modèles sur le GPU.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Échec : {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Échec · {0} : {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Sélectionné</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Chargé</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Échec : {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Copier les détails</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Copier les détails</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Cela n'a pas fonctionné</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Échec du chargement du modèle</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copier les détails</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copier les détails de diagnostic dans le presse-papiers</value></data>
 </root>

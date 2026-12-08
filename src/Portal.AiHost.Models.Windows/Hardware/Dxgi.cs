@@ -4,7 +4,8 @@ namespace Portal.AiHost.Platform.Windows.Hardware;
 
 /// <summary>One hardware adapter as reported by DXGI.</summary>
 internal sealed record DxgiAdapter(
-    string Name, uint VendorId, long Luid, long DedicatedVideoMemory, long SharedSystemMemory, long BudgetBytes, long CurrentUsageBytes, string Driver);
+    string Name, uint VendorId, long Luid, long DedicatedVideoMemory, long SharedSystemMemory, long BudgetBytes, long CurrentUsageBytes, string Driver,
+    long SharedBudgetBytes = 0, long SharedCurrentUsageBytes = 0);
 
 /// <summary>
 /// Minimal DXGI enumeration through raw vtable calls (no COM interop runtime, trimming and AOT safe).
@@ -121,7 +122,7 @@ internal static unsafe partial class Dxgi
             ? $"{(umd >> 48) & 0xFFFF}.{(umd >> 32) & 0xFFFF}.{(umd >> 16) & 0xFFFF}.{umd & 0xFFFF}"
             : "unknown";
 
-        long budget = 0, usage = 0;
+        long budget = 0, usage = 0, sharedBudget = 0, sharedUsage = 0;
         nint adapter3 = 0;
         var iid3 = IidAdapter3;
         var qi = (delegate* unmanaged<nint, Guid*, nint*, int>)Vtbl(adapter)[0];
@@ -136,6 +137,13 @@ internal static unsafe partial class Dxgi
                     budget = (long)info.Budget;
                     usage = (long)info.CurrentUsage;
                 }
+
+                VideoMemoryInfo nonLocal;
+                if (query(adapter3, 0, 1 /* non-local segment */, &nonLocal) >= 0)
+                {
+                    sharedBudget = (long)nonLocal.Budget;
+                    sharedUsage = (long)nonLocal.CurrentUsage;
+                }
             }
             finally
             {
@@ -143,7 +151,7 @@ internal static unsafe partial class Dxgi
             }
         }
 
-        return new DxgiAdapter(name, desc.VendorId, luid, (long)desc.DedicatedVideoMemory, (long)desc.SharedSystemMemory, budget, usage, driver);
+        return new DxgiAdapter(name, desc.VendorId, luid, (long)desc.DedicatedVideoMemory, (long)desc.SharedSystemMemory, budget, usage, driver, sharedBudget, sharedUsage);
     }
 
     private static nint* Vtbl(nint comObject) => *(nint**)comObject;

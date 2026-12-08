@@ -87,8 +87,18 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _canLoad;
     [ObservableProperty] private bool _actionPending;
     [ObservableProperty] private string _pendingText = "";
-    [ObservableProperty] private bool _hasActionError;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCopyDetails))]
+    private bool _hasActionError;
     [ObservableProperty] private string _actionError = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCopyDetails))]
+    private string _errorDetails = "";
+
+    public bool HasCopyDetails => HasActionError && !string.IsNullOrWhiteSpace(ErrorDetails);
+
+    /// <summary>Set by the view: copies diagnostic details to the clipboard.</summary>
+    public Action<string>? CopyToClipboard { get; set; }
 
     // Today list.
     [ObservableProperty] private bool _hasToday;
@@ -158,7 +168,7 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
 
     private void ApplyOffline() => Apply(null, []);
 
-    private void Apply(HostStatus? status, IReadOnlyList<AppActivity> activity)
+    internal void Apply(HostStatus? status, IReadOnlyList<AppActivity> activity)
     {
         Status = status;
         var generating = activity.Where(a => a.Running > 0).ToList();
@@ -211,6 +221,22 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         {
             CanUnload = chat?.State == ModelStates.Loaded;
             CanLoad = hasModel && chat!.State is ModelStates.Unloaded or ModelStates.Failed;
+            if (chat?.State == ModelStates.Failed)
+            {
+                ActionError = !string.IsNullOrWhiteSpace(chat.Error)
+                    ? _s.Format("Vm_HomeFailed", chat.Error)
+                    : _s.Get("Vm_StateError");
+                ErrorDetails = !string.IsNullOrWhiteSpace(chat.ErrorDetails)
+                    ? chat.ErrorDetails
+                    : ActionError;
+                HasActionError = true;
+            }
+            else if (chat?.State is ModelStates.Loaded or ModelStates.Loading)
+            {
+                ActionError = "";
+                ErrorDetails = "";
+                HasActionError = false;
+            }
         }
 
         Today.Clear();
@@ -238,6 +264,15 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         if (age < TimeSpan.FromMinutes(1)) return _s.Get("Vm_SeenNow");
         if (age < TimeSpan.FromHours(1)) return _s.Format("Vm_SeenMinutes", (int)age.TotalMinutes);
         return _s.Format("Vm_SeenHours", (int)age.TotalHours);
+    }
+
+    [RelayCommand]
+    private void CopyErrorDetails()
+    {
+        if (!string.IsNullOrWhiteSpace(ErrorDetails))
+        {
+            CopyToClipboard?.Invoke(ErrorDetails);
+        }
     }
 
     [RelayCommand]
@@ -342,7 +377,9 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         PendingText = _s.Get(load ? "Vm_LivePendingLoad" : "Vm_LivePendingUnload");
         HasActionError = false;
         ActionError = "";
+        ErrorDetails = "";
         string? failure = null;
+        string? details = null;
         try
         {
             await Task.Yield(); // let the pending state render before the call goes out
@@ -356,6 +393,17 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         catch (HostRequestException ex)
         {
             failure = ex.Message;
+            try
+            {
+                var snap = await _host.GetStatusAsync(CancellationToken.None).ConfigureAwait(false);
+                if (snap.Status?.Models.TryGetValue(ModelKinds.Chat, out var chat) == true)
+                {
+                    details = chat.ErrorDetails;
+                }
+            }
+            catch (Exception refreshedEx) when (refreshedEx is HostUnavailableException or HostRequestException)
+            {
+            }
         }
         _ui.Post(() =>
         {
@@ -367,6 +415,7 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
                 CanUnload = wasUnload;
                 CanLoad = wasLoad;
                 ActionError = _s.Format(load ? "Vm_LiveLoadFailed" : "Vm_LiveUnloadFailed", failure);
+                ErrorDetails = !string.IsNullOrWhiteSpace(details) ? details : ActionError;
                 HasActionError = true;
             }
         });

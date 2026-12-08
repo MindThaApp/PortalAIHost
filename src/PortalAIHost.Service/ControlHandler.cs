@@ -506,8 +506,15 @@ internal sealed class ControlHandler(HostShell shell)
             case ControlTypes.LoadEngine:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
-                await runtime.EnsureLoadedAsync(kind, ct).ConfigureAwait(false);
-                await shell.PushStatusAsync().ConfigureAwait(false);
+                try
+                {
+                    await runtime.EnsureLoadedAsync(kind, ct, userInitiated: true).ConfigureAwait(false);
+                }
+                finally
+                {
+                    await shell.PushStatusAsync().ConfigureAwait(false);
+                }
+
                 return ControlPipe.Ok(id);
             }
 

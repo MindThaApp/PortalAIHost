@@ -19,7 +19,9 @@ public sealed record PerformanceLimits(
     int LogicalCores,
     long GpuVramBytes,
     int CpuCeilingPercent = PerformanceModel.MaxCpuCeilingPercent,
-    IReadOnlyList<string>? EaseOff = null)
+    IReadOnlyList<string>? EaseOff = null,
+    string ChatBackend = "auto",
+    string GenerationBackend = "auto")
 {
     /// <summary>The ease-off flags that are on (never null).</summary>
     public IReadOnlyList<string> EaseOffFlags => EaseOff ?? [];
@@ -102,10 +104,23 @@ public static class PerformanceModel
             return (null, 0);
         }
 
-        var vram = best.IsUnifiedMemory && hw.RamBytes > 0
-            ? Math.Min(best.EffectiveVramBytes, hw.RamBytes)
+        var vram = best.IsUnifiedMemory
+            ? BestUnifiedGpuBytes(best, hw.RamBytes)
             : best.EffectiveVramBytes;
         return (best.Name, vram);
+    }
+
+    private static long BestUnifiedGpuBytes(GpuProfile best, long ramBytes)
+    {
+        var dedicated = Math.Max(best.VramBytes, best.VulkanVramBytes);
+        var shared = Math.Max(0, best.SharedMemoryBytes);
+        if (ramBytes > 0)
+        {
+            shared = Math.Min(shared, ramBytes);
+        }
+
+        // Dedicated carve-out VRAM on UMA (e.g. Strix Halo 96 GB) is not capped by Windows TotalPhys.
+        return Math.Max(dedicated + shared, best.EffectiveVramBytes);
     }
 
     /// <summary>The best GPU profile on this PC, preferring discrete GPUs unless a unified-memory GPU is larger (>= 32 GB) or no discrete GPU exists.</summary>
@@ -186,10 +201,25 @@ public static class PerformanceModel
         var (_, vram) = BestGpu(hw);
         var gpuAvailable = vram >= MinGpuForChoiceBytes
             || hw.Gpus.Any(g => g.IsUnifiedMemory);
+        var chatBackend = NormalizeBackend(s.ChatBackend);
+        var genBackend = NormalizeBackend(s.GenerationBackend);
         var compute = s.Compute is "gpu" or "cpu" ? s.Compute : s.Backend is "gpu" or "cpu" ? s.Backend : "auto";
+        if (chatBackend is "cuda" or "vulkan")
+        {
+            compute = "gpu";
+        }
+        else if (chatBackend == "cpu" && compute == "auto")
+        {
+            compute = "cpu";
+        }
+
         if (compute == "gpu" && !gpuAvailable)
         {
             compute = "cpu"; // asked for a graphics card this PC does not have
+            if (chatBackend is "cuda" or "vulkan")
+            {
+                chatBackend = "cpu";
+            }
         }
 
         long? gpuLimit = null;
@@ -204,8 +234,18 @@ public static class PerformanceModel
             : s.Priority == PerformancePriorities.Low ? PerformancePriorities.Low
             : presetValues.Priority;
         return new PerformanceLimits(preset, memory, keepFree, compute, gpuLimit, threads, priority, gpuAvailable, ram,
-            logical, vram, ClampCeiling(s.CpuCeilingPercent), EaseOffReasons.Normalize(s.EaseOff));
+            logical, vram, ClampCeiling(s.CpuCeilingPercent), EaseOffReasons.Normalize(s.EaseOff),
+            chatBackend, genBackend);
     }
+
+    private static string NormalizeBackend(string? value) =>
+        value?.Trim().ToLowerInvariant() switch
+        {
+            "cuda" => "cuda",
+            "vulkan" => "vulkan",
+            "cpu" => "cpu",
+            _ => "auto",
+        };
 
     /// <summary>Planner inputs for these limits. The planner stays the one place that decides placement.</summary>
     public static PlannerSettings ToPlanner(PerformanceLimits l, PlannerSettings? basis = null) =>
@@ -214,7 +254,7 @@ public static class PerformanceModel
             MemoryLimitBytes = l.MemoryLimitBytes,
             KeepFreeBytes = l.KeepFreeBytes,
             GpuMemoryLimitBytes = l.GpuMemoryLimitBytes,
-            Backend = l.Compute,
+            Backend = l.ChatBackend is "cuda" or "vulkan" or "cpu" ? l.ChatBackend : l.Compute,
         };
 
     /// <summary>Convenience for callers that only have settings: planner inputs for this hardware.</summary>

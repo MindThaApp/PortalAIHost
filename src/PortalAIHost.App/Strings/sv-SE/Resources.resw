@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>ANSLUTNA APPAR</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Visa enheter och appar</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>FÖRFRÅGNINGAR</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Laddad och klar</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Förbereder...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Inte laddad. Den laddas när en app begär den.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Inläst</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Läser in…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Vald — läses in vid behov</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Hålls laddad så att svaren kommer snabbt.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Frigör minne efter {0} minuter utan förfrågningar.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} appar kan använda den här modellen</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Ladda nu</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Det gick inte</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>IDAG</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Klar · {0} laddad</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Inläst · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Upptagen · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Upptagen</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laddar · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Klar · {0} laddas när den begärs</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Läser in… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Vald · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Ingen modell än</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Av</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Inga förfrågningar idag</value></data>
@@ -1197,7 +1197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Använd GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1908,4 +1908,21 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>När en fjärrbackend i ditt lokala nätverk är offline körs jobbet på den här datorns lokala motor i stället för att returnera ett fel.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variabelt grafikminne: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Du kan öka variabelt grafikminne i AMD Adrenalin eller datorns BIOS för att köra större modeller på GPU:n.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Misslyckades: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Misslyckades · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Vald</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Inläst</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Läser in…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Misslyckades: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Det fungerade inte</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Modellen kunde inte läsas in</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
 </root>

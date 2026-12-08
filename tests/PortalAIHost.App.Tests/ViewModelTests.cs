@@ -301,7 +301,70 @@ public class ModelsTests
         await vm.LoadAsync();
         Assert.True(vm.Models.First(m => m.Id == "qwen3-30b").TooBig);
         Assert.StartsWith("Vm_UpgradeOffer:", vm.UpgradeLine);
-        Assert.Equal("Vm_InUse", vm.Models.First(m => m.Id == "chat-14b").Badge);
+        Assert.Equal("Vm_ModelState_Selected", vm.Models.First(m => m.Id == "chat-14b").Badge);
+
+        await rig.Shell.InitializeAsync();
+        Assert.Equal("Vm_ModelState_Loaded", vm.Models.First(m => m.Id == "chat-14b").Badge);
+    }
+
+    [Fact]
+    public async Task Unified_states_and_copy_details_stay_consistent_when_load_fails()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.InitializeAsync();
+        var models = Make(rig);
+        await models.LoadAsync();
+        var home = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings);
+
+        string? copiedFromHome = null;
+        string? copiedFromModels = null;
+        home.Live.CopyToClipboard = text => copiedFromHome = text;
+        models.CopyToClipboard = text => copiedFromModels = text;
+
+        // Loaded -> consistent Loaded on Home & Models.
+        Assert.Equal("Vm_HomeLoaded", home.ModelLine);
+        Assert.Equal("Vm_ModelState_Loaded", models.Models.First(m => m.Id == "chat-14b").Badge);
+        Assert.False(models.HasLoadFailure);
+
+        // Selected (Unloaded) -> consistent Selected without "In use".
+        var unloaded = new HostStatus
+        {
+            State = HostStates.Idle,
+            Models = new()
+            {
+                [ModelKinds.Chat] = new ModelStatus
+                {
+                    Id = "chat-14b",
+                    DisplayName = "14B model (medium)",
+                    State = ModelStates.Unloaded,
+                },
+            },
+        };
+        home.Live.Apply(unloaded, []);
+        Assert.False(home.Live.HasActionError);
+        Assert.True(home.Live.CanLoad);
+
+        // Failed -> consistent error reason + Copy details across Home & Models.
+        var failed = new HostStatus
+        {
+            State = HostStates.Error,
+            Models = new()
+            {
+                [ModelKinds.Chat] = new ModelStatus
+                {
+                    Id = "chat-14b",
+                    DisplayName = "14B model (medium)",
+                    State = ModelStates.Failed,
+                    Error = "Not enough memory: needs 77 GB, GPU has 96 GB, RAM 32 GB",
+                    ErrorDetails = "Backend: vulkan\nLog: C:\\logs\\engine-1.log",
+                },
+            },
+        };
+        home.Live.Apply(failed, []);
+        Assert.True(home.Live.HasActionError);
+        Assert.True(home.Live.HasCopyDetails);
+        home.Live.CopyErrorDetailsCommand.Execute(null);
+        Assert.Contains("engine-1.log", copiedFromHome);
     }
 }
 

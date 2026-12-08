@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>التطبيقات المتصلة</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>عرض الأجهزة والتطبيقات</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>الطلبات</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>محمّل وجاهز</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>جارٍ التجهيز...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>غير محمّل. يُحمَّل عندما يطلبه تطبيق.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>تم التحميل</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>محدد — يُحمَّل عند الحاجة</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>يبقى محمّلًا لتبدأ الإجابات بسرعة.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>يحرّر الذاكرة بعد {0} دقيقة دون طلبات.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>يمكن لـ {0} تطبيقات استخدام هذا النموذج</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>تحميل الآن</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>لم تنجح العملية</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>اليوم</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>جاهز · تم تحميل {0}</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>تم التحميل · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>مشغول · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>مشغول</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>جارٍ التحميل · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>جاهز · يُحمَّل {0} عند الطلب</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>جارٍ التحميل… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>محدد · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>لا يوجد نموذج بعد</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>إيقاف</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>لا توجد طلبات اليوم</value></data>
@@ -1197,7 +1197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>استخدام وحدة معالجة الرسومات (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1908,4 +1908,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>عندما يكون الخادم البعيد على شبكتك المحلية غير متصل، شغّل المهمة على المحرك المحلي لهذا الكمبيوتر بدلاً من إرجاع خطأ.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>ذاكرة الرسومات المتغيرة: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>يمكنك زيادة ذاكرة الرسومات المتغيرة في AMD Adrenalin أو BIOS الخاص بجهازك لتشغيل نماذج أكبر على وحدة معالجة الرسومات.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>فشل: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>فشل · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>محدد</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>تم التحميل</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>فشل: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>لم تنجح العملية</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>فشل تحميل النموذج</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
 </root>

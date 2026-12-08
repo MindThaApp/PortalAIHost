@@ -142,6 +142,8 @@ public sealed class ModelStatus
     public double LoadProgress { get; init; }
     public bool KeepLoaded { get; init; }
     public int IdleUnloadSeconds { get; init; }
+    public string? Error { get; init; }
+    public string? ErrorDetails { get; init; }
 }
 
 public sealed class QueueStatus

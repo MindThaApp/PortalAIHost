@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>연결된 앱</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>장치 및 앱 보기</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>요청</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>로드되어 준비됨</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>준비하는 중...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>로드되지 않음. 앱이 요청하면 로드돼요.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>로드됨</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>로드 중…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>선택됨 — 필요할 때 로드됩니다</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>응답이 빨리 시작되도록 로드된 상태를 유지해요.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>요청이 없으면 {0}분 후 메모리를 확보해요.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>앱 {0}개가 이 모델을 사용할 수 있어요</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>지금 로드</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>작동하지 않았어요</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>오늘</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>준비됨 · {0} 로드됨</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>로드됨 · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>사용 중 · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>사용 중</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>로드하는 중 · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>준비됨 · 요청 시 {0} 로드</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>로드 중… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>선택됨 · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>아직 모델 없음</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>끔</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>오늘 요청 없음</value></data>
@@ -1200,7 +1200,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU 사용 (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1911,4 +1911,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>로컬 네트워크의 원격 백엔드가 오프라인일 때 오류를 반환하는 대신 이 PC의 로컬 엔진에서 작업을 실행합니다.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>가변 그래픽 메모리: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>AMD Adrenalin 또는 PC BIOS에서 가변 그래픽 메모리를 늘리면 더 큰 모델을 GPU에서 실행할 수 있습니다.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>실패: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>실패 · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>선택됨</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>로드됨</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>로드 중…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>실패: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>세부 정보 복사</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>세부 정보 복사</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>작동하지 않았습니다</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>모델을 로드하지 못했습니다</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>세부 정보 복사</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>진단 세부 정보를 클립보드에 복사</value></data>
 </root>

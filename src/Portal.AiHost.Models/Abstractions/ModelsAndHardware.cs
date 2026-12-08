@@ -83,18 +83,21 @@ public sealed record GpuProfile(
     long VramBytes,
     long VramBudgetBytes,
     long SharedMemoryBytes = 0,
-    bool IsIntegrated = false)
+    bool IsIntegrated = false,
+    long VulkanVramBytes = 0,
+    long VulkanFreeBytes = 0)
 {
     /// <summary>True when the GPU shares system RAM (Apple Silicon or Windows integrated/unified-memory APU).</summary>
     public bool IsUnifiedMemory => IsIntegrated || Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Effective graphics memory available for model placement: on unified/integrated GPUs,
-    /// DedicatedVideoMemory (Variable Graphics Memory) plus SharedSystemMemory; on discrete GPUs, DedicatedVideoMemory only.
+    /// the larger of DedicatedVideoMemory (Variable Graphics Memory) plus SharedSystemMemory and any reported
+    /// Vulkan device heap; on discrete GPUs, DedicatedVideoMemory (or Vulkan heap if DXGI reported none).
     /// </summary>
     public long EffectiveVramBytes => IsUnifiedMemory
-        ? VramBytes + Math.Max(0, SharedMemoryBytes)
-        : VramBytes;
+        ? Math.Max(VramBytes + Math.Max(0, SharedMemoryBytes), VulkanVramBytes)
+        : (VramBytes > 0 ? VramBytes : VulkanVramBytes);
 }
 
 public sealed record DriveProfile(string Root, string FileSystem, long FreeBytes);

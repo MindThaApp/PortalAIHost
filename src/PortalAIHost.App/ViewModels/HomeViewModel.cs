@@ -350,12 +350,15 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         if (hasModel)
         {
             ModelName = chat!.DisplayName!;
-            ModelLine = _s.Get(chat.State switch
+            ModelLine = chat.State switch
             {
-                ModelStates.Loaded => "Vm_HomeLoaded",
-                ModelStates.Loading => "Vm_HomeLoading",
-                _ => "Vm_HomeUnloaded",
-            });
+                ModelStates.Loaded => _s.Get("Vm_HomeLoaded"),
+                ModelStates.Loading => _s.Get("Vm_HomeLoading"),
+                ModelStates.Failed => !string.IsNullOrWhiteSpace(chat.Error)
+                    ? _s.Format("Vm_HomeFailed", chat.Error)
+                    : _s.Get("Vm_StateError"),
+                _ => _s.Get("Vm_HomeUnloaded"),
+            };
             IdleLine = chat.KeepLoaded
                 ? _s.Get("Vm_HomeKeepLoaded")
                 : chat.IdleUnloadSeconds > 0

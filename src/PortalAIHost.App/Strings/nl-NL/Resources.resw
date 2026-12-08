@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>VERBONDEN APPS</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Apparaten en apps bekijken</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>VERZOEKEN</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Geladen en gereed</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Wordt klaargemaakt...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Niet geladen. Het wordt geladen wanneer een app erom vraagt.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Geladen</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Laden…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Geselecteerd — wordt geladen wanneer nodig</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Blijft geladen, zodat antwoorden snel beginnen.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Maakt geheugen vrij na {0} minuten zonder verzoeken.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} apps kunnen dit model gebruiken</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Nu laden</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Dat is niet gelukt</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>VANDAAG</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Gereed · {0} geladen</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Geladen · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Bezig · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Bezig</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laden · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Gereed · {0} laadt wanneer erom wordt gevraagd</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laden… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Geselecteerd · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Nog geen model</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Uit</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Vandaag geen verzoeken</value></data>
@@ -1197,7 +1197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU gebruiken (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1908,4 +1908,21 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Wanneer een externe backend in uw lokale netwerk offline is, wordt de taak uitgevoerd op de lokale engine van deze pc in plaats van een fout terug te geven.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variabel grafisch geheugen: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Je kunt het variabele grafische geheugen verhogen in AMD Adrenalin of het BIOS van je pc om grotere modellen op de GPU te draaien.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Mislukt: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Mislukt · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Geselecteerd</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Geladen</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Laden…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Mislukt: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Dat is niet gelukt</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model kan niet worden geladen</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
 </root>

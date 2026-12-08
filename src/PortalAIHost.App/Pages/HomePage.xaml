@@ -260,7 +260,12 @@
                                    Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" />
                     </StackPanel>
                     <InfoBar x:Uid="HomeActionErrorBar" Severity="Error" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
-                             IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}" />
+                             IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
+                        <InfoBar.ActionButton>
+                            <Button x:Uid="HomeCopyDetailsButton" Command="{x:Bind ViewModel.Live.CopyErrorDetailsCommand}"
+                                    Visibility="{x:Bind ViewModel.Live.HasCopyDetails, Mode=OneWay}" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="HomeTodayLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind ViewModel.Live.TodayEmptyText, Mode=OneWay}" TextWrapping="Wrap" Visibility="{x:Bind ViewModel.Live.NoToday, Mode=OneWay}" />

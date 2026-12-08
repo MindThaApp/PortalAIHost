@@ -424,7 +424,26 @@ public sealed partial class ModelRowViewModel : ObservableObject
             : Missing ? _s.Get("Vm_MissingBadge")
             : IsUnsupported ? _s.Get("Vm_UnsupportedBadge")
             : Damaged ? _s.Get("Vm_DamagedBadge")
-            : Active ? _s.Get("Vm_InUse") : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
+            : Active ? FormatActiveStateBadge() : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
+    }
+
+    private string FormatActiveStateBadge()
+    {
+        var live = _owner.HostModelStatus(Id, Kind);
+        if (live is null)
+        {
+            return _s.Get("Vm_ModelState_Selected");
+        }
+
+        return live.State switch
+        {
+            ModelStates.Loaded => _s.Get("Vm_ModelState_Loaded"),
+            ModelStates.Loading => _s.Get("Vm_ModelState_Loading"),
+            ModelStates.Failed => !string.IsNullOrWhiteSpace(live.Error)
+                ? _s.Format("Vm_ModelState_Failed", live.Error)
+                : _s.Get("Vm_StateError"),
+            _ => _s.Get("Vm_ModelState_Selected"),
+        };
     }
 
     partial void OnActiveChanged(bool value) => Refresh();
@@ -494,6 +513,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.DiscoveryProgress += OnDiscoveryProgress;
+        shell.SnapshotChanged += OnSnapshotChanged;
         InitProfiles();
     }
 
@@ -578,6 +598,70 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _removeFailure = "";
     [ObservableProperty] private bool _hasRemoveFailure;
 
+    /// <summary>Active model load failure and diagnostic details (for Copy details).</summary>
+    [ObservableProperty] private string _loadFailureMessage = "";
+    [ObservableProperty] private bool _hasLoadFailure;
+    [ObservableProperty] private string _loadFailureDetails = "";
+    [ObservableProperty] private bool _hasLoadFailureDetails;
+
+    public Action<string>? CopyToClipboard { get; set; }
+
+    [RelayCommand]
+    private void CopyLoadDetails()
+    {
+        if (!string.IsNullOrWhiteSpace(LoadFailureDetails))
+        {
+            CopyToClipboard?.Invoke(LoadFailureDetails);
+        }
+    }
+
+    internal ModelStatus? HostModelStatus(string modelId, string kind)
+    {
+        var models = _shell.Snapshot.Status?.Models;
+        if (models is null)
+        {
+            return null;
+        }
+
+        if (models.TryGetValue(kind, out var byKind) && string.Equals(byKind.Id, modelId, StringComparison.Ordinal))
+        {
+            return byKind;
+        }
+
+        return models.Values.FirstOrDefault(m => string.Equals(m.Id, modelId, StringComparison.Ordinal));
+    }
+
+    private void OnSnapshotChanged() => _ui.Post(SyncHostStates);
+
+    private void SyncHostStates()
+    {
+        foreach (var row in Models)
+        {
+            row.Refresh();
+        }
+
+        var failed = _shell.Snapshot.Status?.Models.Values
+            .FirstOrDefault(m => m.State == ModelStates.Failed && !string.IsNullOrEmpty(m.Id));
+        if (failed is not null)
+        {
+            LoadFailureMessage = !string.IsNullOrWhiteSpace(failed.Error)
+                ? _s.Format("Vm_HomeFailed", failed.Error)
+                : _s.Get("Vm_StateError");
+            LoadFailureDetails = !string.IsNullOrWhiteSpace(failed.ErrorDetails)
+                ? failed.ErrorDetails
+                : LoadFailureMessage;
+            HasLoadFailure = true;
+            HasLoadFailureDetails = !string.IsNullOrWhiteSpace(LoadFailureDetails);
+        }
+        else
+        {
+            LoadFailureMessage = "";
+            LoadFailureDetails = "";
+            HasLoadFailure = false;
+            HasLoadFailureDetails = false;
+        }
+    }
+
     /// <summary>A move of the models folder is running (or just ended): progress or result text.</summary>
     [ObservableProperty] private string _storeBusyLine = "";
     [ObservableProperty] private bool _storeBusy;
@@ -629,6 +713,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         HasDownloaded = Downloaded.Count > 0;
         RefreshProfiles(view.Models);
         RefreshDownloadsTab();
+        SyncHostStates();
         _ = RegroupAsync();
         CanOpenFolder = view.StorageFolder.Length > 0;
         Recommended = Models.FirstOrDefault(m => m.Recommended && !m.InOldFolder);
@@ -900,6 +985,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.DiscoveryProgress -= OnDiscoveryProgress;
+        _shell.SnapshotChanged -= OnSnapshotChanged;
         DisposeProfiles();
         ContextualApps.Dispose();
     }

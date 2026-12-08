@@ -62,4 +62,34 @@ public class HardwareProbeTests
         request.Dispose();
         Assert.False(PowerRequestSleepBlocker.IsActive(request));
     }
+
+    [Fact]
+    public void BuildGpuProfiles_merges_dxgi_and_vulkan_budget_ignoring_4gb_dxgi_cap()
+    {
+        const long giB = 1L << 30;
+        var adapters = new[]
+        {
+            new DxgiAdapter(
+                Name: "AMD Radeon(TM) 8060S Graphics",
+                VendorId: 0x1002,
+                Luid: 12345,
+                DedicatedVideoMemory: 4 * giB,
+                SharedSystemMemory: 15 * giB,
+                BudgetBytes: 4 * giB,
+                CurrentUsageBytes: 0,
+                Driver: "25.3.1",
+                SharedBudgetBytes: 15 * giB),
+        };
+        var vulkan = new[]
+        {
+            new VulkanDeviceProbe("AMD Radeon(TM) 8060S Graphics", 96 * giB, 94 * giB),
+        };
+
+        var profiles = WindowsHardwareProbe.BuildGpuProfiles(adapters, vulkan);
+        var gpu = Assert.Single(profiles);
+        Assert.True(gpu.IsUnifiedMemory);
+        Assert.Equal(96 * giB, gpu.VulkanVramBytes);
+        Assert.Equal(94 * giB, gpu.VulkanFreeBytes);
+        Assert.True(gpu.EffectiveVramBytes >= 96 * giB);
+    }
 }

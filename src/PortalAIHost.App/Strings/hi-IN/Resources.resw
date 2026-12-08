@@ -233,9 +233,9 @@
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>जुड़े हुए ऐप्स</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>डिवाइस और ऐप्स देखें</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>अनुरोध</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>लोड है और तैयार है</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>तैयार हो रहा है...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>लोड नहीं है। ऐप के माँगने पर लोड होता है।</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>लोड हो गया</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>लोड हो रहा है…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>चयनित — आवश्यकता होने पर लोड होता है</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>लोड रहता है ताकि उत्तर तेज़ी से शुरू हों।</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>अनुरोध के बिना {0} मिनट बाद मेमोरी खाली कर देता है।</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} ऐप्स इस मॉडल का उपयोग कर सकते हैं</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>अभी लोड करें</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>यह काम नहीं किया</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>आज</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>तैयार · {0} लोड है</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>लोड हो गया · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>व्यस्त · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>व्यस्त</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>लोड हो रहा है · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>तैयार · माँगने पर {0} लोड होता है</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>लोड हो रहा है… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>चयनित · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>अभी कोई मॉडल नहीं</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>बंद</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>आज कोई अनुरोध नहीं</value></data>
@@ -1200,7 +1200,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU उपयोग करें (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1911,4 +1911,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>जब आपके स्थानीय नेटवर्क पर कोई रिमोट बैकएंड ऑफ़लाइन हो, तो त्रुटि लौटाने के बजाय कार्य को इस पीसी के स्थानीय इंजन पर चलाएँ।</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>वेरिएबल ग्राफिक्स मेमोरी: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>GPU पर बड़े मॉडल चलाने के लिए आप AMD Adrenalin या अपने PC के BIOS में वेरिएबल ग्राफिक्स मेमोरी बढ़ा सकते हैं।</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>विफल: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>विफल · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>चयनित</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>लोड हो गया</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>लोड हो रहा है…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>विफल: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>यह काम नहीं कर सका</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>मॉडल लोड नहीं हो सका</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>विवरण कॉपी करें</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>निदान विवरण क्लिपबोर्ड पर कॉपी करें</value></data>
 </root>

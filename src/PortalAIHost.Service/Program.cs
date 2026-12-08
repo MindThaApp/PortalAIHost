@@ -47,16 +47,17 @@ internal static class Program
         HostShell? shell = null;
         // The downloaded CUDA builds live in the host's own engines folder (the same one the Engine downloads card fills).
         var engineManifest = LoadEngineManifest();
+        var engineLog = new EngineLogWriter(Path.Combine(paths.DataRoot, "logs"));
         var cudaStore = new Portal.AiHost.Engine.Flavours.FlavourStore(Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(paths.DataRoot));
         var llamaCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "llama-cuda12", RuntimeProbe.ExeName);
         var sdCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "sd-cuda12", "sd-cli.exe");
         var supervisors = new Dictionary<string, IEngineSupervisor>(StringComparer.Ordinal)
         {
-            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda),
-            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding), llamaCuda),
+            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda, engineLog),
+            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding), llamaCuda, engineLog),
             // The second chat engine: a second llama-server process (own port, own Job object) that only a device with Model control fills.
             [ModelSlots.Second(ModelKinds.Chat)] = CreateSupervisor(ModelSlots.Second(ModelKinds.Chat),
-                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
+                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda, engineLog),
         };
         var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
         var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
@@ -78,7 +79,14 @@ internal static class Program
                 BackendKeyProtector = new DpapiBackendKeyProtector(),
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
-                Hardware = new WindowsHardwareProbe(),
+                EngineLog = engineLog.WriteLine,
+                Hardware = new WindowsHardwareProbe(
+                    probeVulkan: async probeCt => (await RuntimeProbe.ProbeVulkanDevicesAsync(
+                            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName),
+                            TimeSpan.FromSeconds(5),
+                            probeCt).ConfigureAwait(false))
+                        .Select(d => new VulkanDeviceProbe(d.Name, d.TotalMiB << 20, d.FreeMiB << 20))
+                        .ToList()),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
@@ -307,7 +315,7 @@ internal static class Program
     }
 
     private static EngineSupervisor CreateSupervisor(string kind, Func<TimeSpan?> idle,
-        Portal.AiHost.Engine.Flavours.CudaFlavourResolver cuda) => new(kind, new LlamaServerAdapter(),
+        Portal.AiHost.Engine.Flavours.CudaFlavourResolver cuda, EngineLogWriter engineLog) => new(kind, new LlamaServerAdapter(),
         new EngineSupervisorOptions
         {
             IdleUnloadPolicy = idle,
@@ -316,16 +324,23 @@ internal static class Program
             CudaDriverVersion = cuda.DriverVersion,
             SmartAppControl = SmartAppControl,
             Log = line => Trace.WriteLine("Portal AI Host: " + line),
+            EngineLog = engineLog,
             ResolveBinary = (spec, cpu) =>
             {
-                // CUDA first when it is downloaded, verified and the card and driver suit it; otherwise Vulkan, then the processor.
-                if (!cpu && spec.Placement.Backend != RuntimeProbe.Cpu && cuda.Resolve() is { } c)
+                var pref = spec.PreferredBackend;
+                if (cpu || string.Equals(pref, RuntimeProbe.Cpu, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(spec.Placement.Backend, RuntimeProbe.Cpu, StringComparison.OrdinalIgnoreCase))
+                {
+                    return new EngineBinary(RuntimeProbe.Cpu, Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Cpu, RuntimeProbe.ExeName));
+                }
+
+                // Explicit Vulkan override skips CUDA; auto/cuda uses CUDA first when available, else Vulkan.
+                if (!string.Equals(pref, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase) && cuda.Resolve() is { } c)
                 {
                     return new EngineBinary(RuntimeProbe.Cuda, c.ExePath, c.CudartFolder);
                 }
 
-                var flavour = cpu || spec.Placement.Backend == RuntimeProbe.Cpu ? RuntimeProbe.Cpu : RuntimeProbe.Vulkan;
-                return new EngineBinary(flavour, Path.Combine(AppContext.BaseDirectory, "engine", flavour, RuntimeProbe.ExeName));
+                return new EngineBinary(RuntimeProbe.Vulkan, Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName));
             },
         });
 
