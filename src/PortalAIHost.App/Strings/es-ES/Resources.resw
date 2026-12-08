@@ -1973,4 +1973,35 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Memoria de GPU {0} ({1} libre)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} libre) + compartida {2} (más lenta)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} libre)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Abrir configuración de red</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Tamaño de contexto</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Solicitudes en paralelo</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Reserva de memoria del escritorio</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Usar configuración segura</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Cargar de todos modos</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Elegir una opción más pequeña</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Esta red está configurada como Pública en Windows, por lo que otros dispositivos en ella no pueden ver ni alcanzar este PC.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>El perfil de red es Público; el Firewall de Windows bloquea las conexiones entrantes de dispositivos locales en redes públicas.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Es posible que el Firewall de Windows esté bloqueando las conexiones entrantes de red privada en el puerto {0}. Permite Portal AI Host cuando se solicite o en Seguridad de Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>El Firewall de Windows permite las conexiones entrantes de red privada en el puerto {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Abrir configuración de red</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Automático (32k predeterminado, 64k máx.)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} tokens)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Automático (1, o 2 con 20 % de margen)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Usa valores automáticos seguros (contexto 32k, 1-2 ranuras paralelas con &gt;= 20 % libre).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Memoria de GPU estimada: {0} (reserva de escritorio libre: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Reserva de escritorio libre: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Total personalizado de contexto/paralelo: {0} tokens, memoria de GPU estimada {1} (reserva de escritorio: {2}). Valores mayores requieren más VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Total personalizado de contexto/paralelo: {0} tokens (reserva de escritorio libre: {1}). Valores mayores requieren más VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Esta configuración dejaría libre menos de la reserva de pantalla/DWM de Windows ({0}) y podría congelar la pantalla. Usa la configuración segura o elige un contexto o modelo más pequeño.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Este modelo y contexto dejarían libre menos de la reserva de pantalla/DWM de Windows. Usa la configuración segura o elige un modelo más pequeño.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Este modelo no cabe en la memoria de la GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Alrededor de {0} GB se ejecutarán desde la memoria compartida, por lo que las respuestas {1}. Elige un modelo más pequeño o un contexto más corto para mantener la velocidad.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir configuración de red</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tamaño de contexto</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Solicitudes en paralelo</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usar configuración segura</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cargar de todos modos</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir una opción más pequeña</value></data>
 </root>

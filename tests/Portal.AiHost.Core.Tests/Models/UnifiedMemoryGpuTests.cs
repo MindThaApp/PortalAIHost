@@ -94,9 +94,20 @@ public class UnifiedMemoryGpuTests
         Assert.True(hw.Gpus[0].IsUnifiedMemory);
         Assert.Equal((512L << 20) + 96 * GiB, hw.Gpus[0].EffectiveVramBytes);
 
-        var fit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Video, 24 * GiB, MinVramGb: 16), hw, MemOf(hw));
-        Assert.Equal(FitLevels.Yes, fit.Level);
-        Assert.Null(fit.Reason);
+        // Safe no-auto-spill default keeps dedicated fit within heap1 only, unless the user explicitly opts into shared spill.
+        var defaultFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Video, 24 * GiB, MinVramGb: 16), hw, MemOf(hw));
+        Assert.Equal(FitLevels.No, defaultFit.Level);
+        Assert.True(defaultFit.RequiresSharedMemoryOptIn);
+
+        var optInFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Video, 24 * GiB, MinVramGb: 16), hw, MemOf(hw),
+            new PlannerSettings { AllowSharedMemorySpill = true });
+        Assert.Equal(FitLevels.Yes, optInFit.Level);
+        Assert.Null(optInFit.Reason);
+
+        var fullCarveoutHw = Unified96GbHw(vgmBytes: 96 * GiB);
+        var dedicatedFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Video, 24 * GiB, MinVramGb: 16), fullCarveoutHw, MemOf(fullCarveoutHw));
+        Assert.Equal(FitLevels.Yes, dedicatedFit.Level);
+        Assert.Null(dedicatedFit.Reason);
     }
 
     [Fact]
@@ -111,7 +122,7 @@ public class UnifiedMemoryGpuTests
         var discreteRec = Recommender.Recommend(catalogue, ModelKinds.Chat, discreteHw, MemOf(discreteHw), ctx);
         Assert.Equal("small-8b-q4", discreteRec.Best?.Entry.Id);
 
-        var unifiedHw = Unified96GbHw();
+        var unifiedHw = Unified96GbHw(vgmBytes: 96 * GiB);
         var unifiedRec = Recommender.Recommend(catalogue, ModelKinds.Chat, unifiedHw, MemOf(unifiedHw), ctx);
         Assert.Equal("large-32b-q4", unifiedRec.Best?.Entry.Id);
         Assert.Equal("vulkan", unifiedRec.Best?.Plan.Placement?.Backend);
@@ -157,12 +168,22 @@ public class UnifiedMemoryGpuTests
     public void GenerationPlanner_uses_effective_vram_on_unified_gpu_even_when_vgm_is_small()
     {
         var hw = Unified96GbHw(vgmBytes: 4 * GiB);
-        var budget = MemoryBudget.From(hw, MemOf(hw), new PlannerSettings());
+        var safeBudget = MemoryBudget.From(hw, MemOf(hw), new PlannerSettings());
         var needs = new GenerationNeeds(16 * GiB, 4 * GiB, 1 * GiB, 2 * GiB, Video: true);
 
-        var plan = GenerationPlanner.Plan(needs, budget, "auto", gpuBuild: true, minVramBytes: 12 * GiB);
-        Assert.True(plan.Fits);
-        Assert.Equal("vulkan", plan.Placement?.Backend);
+        // Without explicit shared-memory opt-in, a 4 GiB carve-out stays protected against unprompted heap0 spill.
+        var optInBudget = MemoryBudget.From(hw, MemOf(hw), new PlannerSettings { AllowSharedMemorySpill = true });
+        var optInPlan = GenerationPlanner.Plan(needs, optInBudget, "auto", gpuBuild: true, minVramBytes: 12 * GiB);
+        Assert.True(optInPlan.Fits);
+        Assert.Equal("vulkan", optInPlan.Placement?.Backend);
+        Assert.Equal(0, safeBudget.DedicatedVramBudgetBytes);
+
+        // With full 96 GiB DEVICE_LOCAL carve-out, default safe auto settings run on vulkan without shared spill.
+        var fullHw = Unified96GbHw(vgmBytes: 96 * GiB);
+        var fullBudget = MemoryBudget.From(fullHw, MemOf(fullHw), new PlannerSettings());
+        var fullPlan = GenerationPlanner.Plan(needs, fullBudget, "auto", gpuBuild: true, minVramBytes: 12 * GiB);
+        Assert.True(fullPlan.Fits);
+        Assert.Equal("vulkan", fullPlan.Placement?.Backend);
     }
 
     [Fact]
@@ -220,9 +241,41 @@ public class UnifiedMemoryGpuTests
         Assert.NotNull(plan.Placement);
         Assert.Equal("vulkan", plan.Placement!.Backend);
         Assert.Equal(48, plan.Placement.GpuLayers);
-        Assert.Equal(0, plan.Placement.CpuMoeLayers ?? 0);
-        Assert.True(plan.Placement.NoMmap);
-        Assert.True(plan.CpuBytes <= 1 * GiB);
+        // 76.5 GiB exceeds 94 - 10 (reserve) - 9.4 (headroom) = 74.6 GiB fit budget, so 3 MoE layers safely spill to CPU RAM.
+        Assert.Equal(3, plan.Placement.CpuMoeLayers ?? 0);
+
+        // A slightly smaller 68 GiB split MoE model fits cleanly inside the 74.6 GiB dedicated fit budget with 0 CPU MoE + NoMmap.
+        var entry68 = new CatalogueEntry
+        {
+            Id = entry.Id + "-smaller",
+            DisplayName = entry.DisplayName,
+            Kind = entry.Kind,
+            Engine = entry.Engine,
+            Available = true,
+            Quality = entry.Quality,
+            ParamsTotalB = 110,
+            ParamsActiveB = 10,
+            Quant = entry.Quant,
+            ContextDefault = entry.ContextDefault,
+            ContextMax = entry.ContextMax,
+            Files = entry.Files,
+            Memory = new ModelMemory
+            {
+                WeightsBytes = 68 * GiB,
+                NonExpertBytes = 5_000_000_000,
+                ExpertBytes = 63 * GiB,
+                NLayers = 48,
+                KvBytesPer1kCtx = 192L << 20,
+                ComputeOverheadBytes = 1L << 30,
+            },
+        };
+        var fitPlan = PlacementPlanner.Plan(entry68, hw, mem, new PlannerSettings());
+        Assert.True(fitPlan.Fits, fitPlan.Reason);
+        Assert.NotNull(fitPlan.Placement);
+        Assert.Equal("vulkan", fitPlan.Placement!.Backend);
+        Assert.Equal(0, fitPlan.Placement.CpuMoeLayers ?? 0);
+        Assert.True(fitPlan.Placement.NoMmap);
+        Assert.True(fitPlan.CpuBytes <= 1 * GiB);
     }
 
     [Fact]
@@ -307,26 +360,37 @@ public class UnifiedMemoryGpuTests
             [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-spill");
         var mem = new MemorySnapshot(ramBytes, (long)(24 * GiB), [dedicated]);
 
-        // Fits inside dedicated (95.8 - 10% = 86.22 GiB): no shared spill warning, NoMmap = true.
-        var fitsDedicated = ChatModel("fits-ded", "Fits Dedicated", 90, 74 * GiB, 48);
+        // Fits inside dedicated fit budget (95.8 - 10 GiB reserve - 10% headroom = 76.22 GiB): no shared spill, NoMmap = true.
+        var fitsDedicated = ChatModel("fits-ded", "Fits Dedicated", 90, 70 * GiB, 48);
         var dedPlan = PlacementPlanner.Plan(fitsDedicated, hw, mem);
         Assert.True(dedPlan.Fits, dedPlan.Reason);
         Assert.False(dedPlan.UsesSharedMemory);
         Assert.True(dedPlan.Placement!.NoMmap);
         Assert.DoesNotContain("uses shared memory", dedPlan.Reason);
 
-        // Exceeds dedicated 10%-headroom budget (86.22 GiB) but fits within (dedicated + shared) * 0.90 (100.44 GiB):
-        // allows spilling into shared memory and emits the shared-memory warning.
-        var needsShared = ChatModel("needs-shared", "Needs Shared", 92, 91 * GiB, 64);
-        var sharedPlan = PlacementPlanner.Plan(needsShared, hw, mem);
+        // Exceeds dedicated fit budget (76.22 GiB) -> REFUSES by default (no auto-spill) and flags RequiresSharedMemoryOptIn.
+        var needsShared = ChatModel("needs-shared", "Needs Shared", 92, 85 * GiB, 64);
+        var blockedPlan = PlacementPlanner.Plan(needsShared, hw, mem);
+        Assert.False(blockedPlan.Fits);
+        Assert.True(blockedPlan.RequiresSharedMemoryOptIn);
+        Assert.True(blockedPlan.SharedSpillBytes > 0);
+
+        var defaultFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, needsShared.TotalBytes, needsShared), hw, mem);
+        Assert.Equal(FitLevels.No, defaultFit.Level);
+        Assert.True(defaultFit.RequiresSharedMemoryOptIn);
+        Assert.True(defaultFit.SharedSpillBytes > 0);
+
+        // With explicit opt-in, spills into shared memory cleanly and emits the shared-memory warning.
+        var optInSettings = new PlannerSettings { AllowSharedMemorySpill = true };
+        var sharedPlan = PlacementPlanner.Plan(needsShared, hw, mem, optInSettings);
         Assert.True(sharedPlan.Fits, sharedPlan.Reason);
         Assert.True(sharedPlan.UsesSharedMemory);
         Assert.False(sharedPlan.Placement!.NoMmap);
-        Assert.Contains("uses shared memory; leaves less RAM for Windows/apps", sharedPlan.Reason);
+        Assert.Contains("uses shared memory", sharedPlan.Reason);
 
-        var fit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, needsShared.TotalBytes, needsShared), hw, mem);
-        Assert.Equal(FitLevels.Tight, fit.Level);
-        Assert.True(fit.UsesSharedMemory);
+        var optInFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, needsShared.TotalBytes, needsShared), hw, mem, optInSettings);
+        Assert.Equal(FitLevels.Tight, optInFit.Level);
+        Assert.True(optInFit.UsesSharedMemory);
     }
 
     [Fact]
@@ -400,15 +464,53 @@ public class UnifiedMemoryGpuTests
         Assert.True(plan.Fits);
         Assert.NotNull(plan.Placement);
         Assert.True(plan.Placement!.ContextIsTotal);
-        Assert.Equal(4, plan.Placement.ParallelSlots);
-        Assert.Equal(524_288, plan.Placement.ContextTokens);
-        Assert.Equal(131_072, plan.PerSlotContext);
+        // Auto safe defaults: 32k per slot, 64k max auto total, parallel 2 ONLY when >= 20% spare fit budget remains.
+        Assert.Equal(32_768, plan.PerSlotContext);
+        Assert.Equal(2, plan.Placement.ParallelSlots);
+        Assert.Equal(65_536, plan.Placement.ContextTokens);
 
-        // Even when a model claims a 1M max context, total default ctx is capped at 524,288.
+        // When model leaves < 20% spare fit budget, auto parallel drops back down to 1.
+        var tightEntry = new CatalogueEntry
+        {
+            Id = "tight-68b",
+            DisplayName = "Tight 68B",
+            Kind = ModelKinds.Chat,
+            Engine = EngineKinds.LlamaServer,
+            Available = true,
+            Quality = 90,
+            ParamsTotalB = 68,
+            ParamsActiveB = 68,
+            Quant = "Q4_K_M",
+            ContextDefault = 8192,
+            ContextMax = 131_072,
+            MinHostVersion = "1.0.0",
+            Files = [new CatalogueFile { Name = "tight-68b.gguf", Size = 68 * GiB }],
+            Memory = new ModelMemory
+            {
+                WeightsBytes = 68 * GiB,
+                NLayers = 48,
+                KvBytesPer1kCtx = 32L << 20,
+                ComputeOverheadBytes = 512L << 20,
+            },
+        };
+        var tightPlan = PlacementPlanner.Plan(tightEntry, hw, mem);
+        Assert.True(tightPlan.Fits);
+        Assert.Equal(1, tightPlan.Placement!.ParallelSlots);
+        Assert.Equal(32_768, tightPlan.Placement.ContextTokens);
+
+        // Even when a model claims a 1M max context, auto total ctx is capped at 65,536 (32k per slot).
         var entry1m = MakeEntry(1_048_576);
         var plan1m = PlacementPlanner.Plan(entry1m, hw, mem);
         Assert.True(plan1m.Fits);
-        Assert.True(plan1m.Placement!.ContextTokens <= 524_288);
+        Assert.Equal(32_768, plan1m.PerSlotContext);
+        Assert.True(plan1m.Placement!.ContextTokens <= 65_536);
+
+        // Explicit user choice unlocks higher context and parallelism.
+        var explicitPlan = PlacementPlanner.Plan(entry1m, hw, mem,
+            new PlannerSettings { ExplicitContextTokens = 65_536, ExplicitParallelSlots = 4 });
+        Assert.True(explicitPlan.Fits);
+        Assert.Equal(4, explicitPlan.Placement!.ParallelSlots);
+        Assert.Equal(262_144, explicitPlan.Placement.ContextTokens);
     }
 
     [Fact]
@@ -438,13 +540,14 @@ public class UnifiedMemoryGpuTests
         var mem = new MemorySnapshot(ramBytes, 24 * GiB, [heap1Budget]);
 
         var budget = MemoryBudget.From(hw, mem, new PlannerSettings());
-        var expectedHeap1Minus10 = heap1Budget - (long)(heap1Budget * 0.10); // 82.08 GiB
-        var expectedTotalMinus10 = (long)((heap1Budget + heap0Budget) * 0.90); // 95.607 GiB
-        Assert.Equal(expectedHeap1Minus10, budget.DedicatedVramBudgetBytes);
-        Assert.True(budget.VramBudgetBytes <= expectedTotalMinus10);
+        var expectedReserve = Math.Max(PlannerSettings.DefaultUmaDesktopReserveMinBytes, (long)(heap1Size * 0.10));
+        var expectedHeap1FitBudget = heap1Budget - expectedReserve - (long)(heap1Budget * 0.10); // ~72.08 GiB (77_395_310_674 B)
+        Assert.Equal(expectedReserve, budget.DesktopReserveBytes);
+        Assert.Equal(expectedHeap1FitBudget, budget.DedicatedVramBudgetBytes);
+        Assert.Equal(expectedHeap1FitBudget, budget.VramBudgetBytes); // auto mode: no heap0 auto-spill
 
-        // 75 GiB weights fits inside heap1_budget - 10% (82.08 GiB): optimal fit, NoMmap = true, no spill warning.
-        var fitsHeap1 = ChatModel("fits-heap1", "Fits Heap1", 90, 75 * GiB, 48);
+        // 58 GiB weights fits comfortably inside heap1 fit budget: optimal fit, NoMmap = true, no spill warning.
+        var fitsHeap1 = ChatModel("fits-heap1", "Fits Heap1", 90, 58 * GiB, 48);
         var heap1Plan = PlacementPlanner.Plan(fitsHeap1, hw, mem);
         Assert.True(heap1Plan.Fits, heap1Plan.Reason);
         Assert.False(heap1Plan.UsesSharedMemory);
@@ -453,21 +556,35 @@ public class UnifiedMemoryGpuTests
         Assert.Equal(FitLevels.Yes, heap1Fit.Level);
         Assert.False(heap1Fit.UsesSharedMemory);
 
-        // 86 GiB weights exceeds heap1_budget - 10% (82.08 GiB) but fits within (heap1 + heap0) - 10% (95.607 GiB):
-        // MUST ALLOW (do NOT block) and warn that it spills into shared RAM (heap0).
-        var spillsToHeap0 = ChatModel("spill-heap0", "Spills Heap0", 92, 86 * GiB, 64);
-        var spillPlan = PlacementPlanner.Plan(spillsToHeap0, hw, mem);
+        // 76 GiB weights exceeds heap1 fit budget (72.08 GiB): MUST block auto-spill into heap0 by default
+        // and signal RequiresSharedMemoryOptIn + SharedSpillBytes.
+        var spillsToHeap0 = ChatModel("spill-heap0", "Spills Heap0", 92, 76 * GiB, 64);
+        var blockedPlan = PlacementPlanner.Plan(spillsToHeap0, hw, mem);
+        Assert.False(blockedPlan.Fits);
+        Assert.True(blockedPlan.RequiresSharedMemoryOptIn);
+        Assert.True(blockedPlan.SharedSpillBytes > 0);
+        var blockedFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, spillsToHeap0.TotalBytes, spillsToHeap0), hw, mem);
+        Assert.Equal(FitLevels.No, blockedFit.Level);
+        Assert.True(blockedFit.RequiresSharedMemoryOptIn);
+        Assert.True(blockedFit.SharedSpillBytes > 0);
+
+        // When user explicitly opts in (AllowSharedMemorySpill = true), allow spill into heap0 and warn.
+        var optIn = new PlannerSettings { AllowSharedMemorySpill = true };
+        var optInBudget = MemoryBudget.From(hw, mem, optIn);
+        var expectedTotalMinusReserveAnd10 = (long)((heap1Budget + heap0Budget) * 0.90) - expectedReserve;
+        Assert.True(optInBudget.VramBudgetBytes <= expectedTotalMinusReserveAnd10);
+        var spillPlan = PlacementPlanner.Plan(spillsToHeap0, hw, mem, optIn);
         Assert.True(spillPlan.Fits, spillPlan.Reason);
         Assert.True(spillPlan.UsesSharedMemory);
         Assert.False(spillPlan.Placement!.NoMmap);
         Assert.Contains("uses shared memory", spillPlan.Reason);
-        var spillFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, spillsToHeap0.TotalBytes, spillsToHeap0), hw, mem);
+        var spillFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, spillsToHeap0.TotalBytes, spillsToHeap0), hw, mem, optIn);
         Assert.NotEqual(FitLevels.No, spillFit.Level);
         Assert.True(spillFit.UsesSharedMemory);
 
-        // 98 GiB weights exceeds (heap1_budget + heap0_budget) - 10%: safe OOM guard refuses.
+        // 98 GiB weights exceeds (heap1_budget + heap0_budget) - reserve - 10% even with opt-in: safe OOM guard refuses.
         var overCap = ChatModel("oom-guard", "OOM Guard", 99, 98 * GiB, 64);
-        var overPlan = PlacementPlanner.Plan(overCap, hw, mem);
+        var overPlan = PlacementPlanner.Plan(overCap, hw, mem, optIn);
         Assert.False(overPlan.Fits);
     }
 
@@ -492,11 +609,97 @@ public class UnifiedMemoryGpuTests
 
         var budget = MemoryBudget.From(hw, mem, new PlannerSettings());
         Assert.False(budget.Unified);
-        Assert.Equal(vramBudget - (long)(vramSize * 0.10), budget.VramBudgetBytes);
+        var expectedDiscreteReserve = PlannerSettings.DefaultDiscreteDesktopReserveBytes;
+        var expectedDiscreteBudget = vramBudget - expectedDiscreteReserve - (long)(vramBudget * 0.10);
+        Assert.Equal(expectedDiscreteReserve, budget.DesktopReserveBytes);
+        Assert.Equal(expectedDiscreteBudget, budget.VramBudgetBytes);
 
-        var fits = ChatModel("small-4b", "Small 4B", 70, 4 * GiB, 32);
+        var fits = ChatModel("small-4b", "Small 4B", 70, 3 * GiB, 32);
         var fitResult = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, fits.TotalBytes, fits), hw, mem);
         Assert.Equal(FitLevels.Yes, fitResult.Level);
         Assert.False(fitResult.UsesSharedMemory);
+
+        var tightDiscrete = ChatModel("tight-5b", "Tight 5B", 72, 4 * GiB, 32);
+        var tightFit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, tightDiscrete.TotalBytes, tightDiscrete), hw, mem);
+        Assert.Equal(FitLevels.Tight, tightFit.Level);
+    }
+
+    [Fact]
+    public void Desktop_reserve_scales_at_10pct_on_large_uma_and_preload_guard_refuses_below_reserve()
+    {
+        var largeUma = new GpuProfile(
+            "Integrated UMA GPU", "amd", "0x1", "25.3.1",
+            VramBytes: 128 * GiB,
+            VramBudgetBytes: 124 * GiB,
+            SharedMemoryBytes: 16 * GiB,
+            IsIntegrated: true,
+            VulkanVramBytes: 128 * GiB,
+            VulkanFreeBytes: 124 * GiB);
+        var largeHw = new HardwareProfile("windows", "x64", 32, 32 * GiB, [largeUma],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "uma-128gb");
+        var largeMem = new MemorySnapshot(32 * GiB, 24 * GiB, [124 * GiB]);
+        var largeBudget = MemoryBudget.From(largeHw, largeMem, new PlannerSettings());
+        Assert.Equal((long)(128 * GiB * 0.10), largeBudget.DesktopReserveBytes);
+
+        // Pre-load guard: 96 GiB UMA has 10 GiB reserve. A placement that uses 86 GiB on 91 GiB live leaves only 5 GiB < 10 GiB -> refuse!
+        var uma96 = new GpuProfile(
+            "Integrated UMA GPU", "amd", "0x1", "25.3.1",
+            VramBytes: 96 * GiB,
+            VramBudgetBytes: 91 * GiB,
+            SharedMemoryBytes: 16 * GiB,
+            IsIntegrated: true,
+            VulkanVramBytes: 96 * GiB,
+            VulkanFreeBytes: 91 * GiB);
+        var hw96 = new HardwareProfile("windows", "x64", 32, 32 * GiB, [uma96],
+            [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "uma-96gb");
+        var mem96 = new MemorySnapshot(32 * GiB, 24 * GiB, [91 * GiB]);
+        var bigModel = ChatModel("huge-86b", "Huge 86B", 95, 86 * GiB, 64);
+        var aggressivePlacement = new Placement
+        {
+            Backend = "vulkan",
+            Devices = [new PlacementDevice("Vulkan0", "amd", 64)],
+            GpuLayers = 64,
+            TotalLayers = 64,
+            ContextTokens = 32768,
+            ParallelSlots = 1,
+            NoMmap = true,
+        };
+        var guard = PlacementPlanner.ValidateDesktopReserve(bigModel, aggressivePlacement, hw96, mem96, new PlannerSettings());
+        Assert.False(guard.Safe);
+        Assert.Equal(PlannerSettings.DefaultUmaDesktopReserveMinBytes, guard.RequiredReserveBytes);
+        Assert.Contains("display/DWM reserve", guard.Reason, StringComparison.OrdinalIgnoreCase);
+
+        // Safe recovery: clearing explicit oversized ctx/parallel returns to safe 32k defaults cleanly inside fit budget.
+        var midModel = ChatModel("mid-50b", "Mid 50B", 90, 50 * GiB, 48);
+        var unsafeExplicit = PlacementPlanner.Plan(midModel, hw96, mem96,
+            new PlannerSettings { ExplicitContextTokens = 131_072, ExplicitParallelSlots = 4 });
+        var safeRecovered = PlacementPlanner.Plan(midModel, hw96, mem96, new PlannerSettings());
+        Assert.True(safeRecovered.Fits);
+        Assert.Equal(32_768, safeRecovered.PerSlotContext);
+        Assert.True(!unsafeExplicit.Fits || unsafeExplicit.GpuBytes > safeRecovered.GpuBytes);
+    }
+
+    [Fact]
+    public void Spill_speed_model_distinguishes_discrete_and_uma_measured_factors()
+    {
+        var discrete = SpillSpeedModel.Evaluate(isUnifiedMemory: false, umaMeasuredFactor: null, spillBytes: 4 * GiB);
+        Assert.Equal("will be much slower", discrete.SlownessPhrase);
+        Assert.Equal(SpillWarningSeverity.Warning, discrete.Severity);
+
+        var umaUnmeasured = SpillSpeedModel.Evaluate(isUnifiedMemory: true, umaMeasuredFactor: null, spillBytes: 4 * GiB);
+        Assert.Equal("may be slower depending on device class (unmeasured)", umaUnmeasured.SlownessPhrase);
+        Assert.Equal(SpillWarningSeverity.Warning, umaUnmeasured.Severity);
+
+        var umaFast = SpillSpeedModel.Evaluate(isUnifiedMemory: true, umaMeasuredFactor: 1.05, spillBytes: 4 * GiB);
+        Assert.Equal(SpillWarningSeverity.Info, umaFast.Severity);
+        Assert.Contains("under 10% speed difference", umaFast.SlownessPhrase);
+
+        var umaModerate = SpillSpeedModel.Evaluate(isUnifiedMemory: true, umaMeasuredFactor: 1.35, spillBytes: 4 * GiB);
+        Assert.Equal(SpillWarningSeverity.Warning, umaModerate.Severity);
+        Assert.Equal("may be slightly slower", umaModerate.SlownessPhrase);
+
+        var umaSlow = SpillSpeedModel.Evaluate(isUnifiedMemory: true, umaMeasuredFactor: 2.4, spillBytes: 4 * GiB);
+        Assert.Equal(SpillWarningSeverity.Warning, umaSlow.Severity);
+        Assert.Contains("about 2.4", umaSlow.SlownessPhrase);
     }
 }

@@ -7,6 +7,15 @@
     <ScrollViewer IsTabStop="False">
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
             <TextBlock x:Uid="DevicesTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <InfoBar x:Name="DevicesPublicNetworkBar"
+                     IsOpen="{x:Bind ViewModel.HasPublicNetworkWarning, Mode=OneWay}"
+                     Severity="Warning"
+                     Message="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
+                     IsClosable="False">
+                <InfoBar.ActionButton>
+                    <Button x:Name="DevicesOpenNetworkSettingsBtn" x:Uid="OpenNetworkSettingsBtn" Command="{x:Bind ViewModel.OpenNetworkSettingsCommand}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
             <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
 
             <Border Style="{StaticResource CardBorder}">

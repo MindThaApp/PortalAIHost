@@ -25,7 +25,7 @@ public sealed partial class SettingsPage : Page
 
     public SettingsPage()
     {
-        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip, AppServices.FilePicker);
+        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip, AppServices.FilePicker, AppServices.NetworkMonitor);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Planning;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -120,7 +121,11 @@ public sealed partial class MemoryBudgetViewModel : ObservableObject, IDisposabl
         }
 
         ShowSharedMemoryWarning = m.UsesSharedMemory;
-        SharedMemoryWarningText = m.UsesSharedMemory ? _s.Get("Vm_UsesSharedMemoryWarning") : "";
+        SharedMemoryWarningText = m.UsesSharedMemory
+            ? (m.UmaSpillSlowdownFactor is { } factor
+                ? SpillSpeedModel.Evaluate(m.IsUnifiedMemory, factor, Math.Max(1L << 30, m.VramPlannedBytes - m.DedicatedFitBudgetBytes)).Body
+                : _s.Get("Vm_UsesSharedMemoryWarning"))
+            : "";
 
         HasData = true;
     }

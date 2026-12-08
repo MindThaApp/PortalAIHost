@@ -10,7 +10,7 @@ public sealed partial class HomePage : Page
 {
     public HomePage()
     {
-        ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, suiteApps: AppServices.SuiteApps);
+        ViewModel = new HomeViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, suiteApps: AppServices.SuiteApps, networkMonitor: AppServices.NetworkMonitor);
         ViewModel.Health.Navigate = tag => Go(tag, typeof(SettingsPage));
         ViewModel.Live.CopyToClipboard = CopyText;
         InitializeComponent();

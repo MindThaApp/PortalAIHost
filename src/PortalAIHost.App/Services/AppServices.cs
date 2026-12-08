@@ -41,6 +41,11 @@ public static class AppServices
     /// <summary>Refreshes localized tray menu labels on the running host.</summary>
     public static Action? TrayLabelsChanged { get; set; }
     public static IStartupControl Startup { get; private set; } = new UnavailableStartupControl();
+    /// <summary>Launches safe system settings URIs (such as ms-settings:network-wifi / network-ethernet).</summary>
+    public static Func<Uri, Task<bool>> UriLauncher { get; set; } = static async uri =>
+        await Windows.System.Launcher.LaunchUriAsync(uri);
+    /// <summary>Watches NetworkInformation.NetworkStatusChanged to re-evaluate LAN Public-network warnings.</summary>
+    public static LanNetworkMonitor NetworkMonitor { get; private set; } = new(subscribe: false);
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
     public static SuiteAppService SuiteApps { get; private set; } = SuiteAppService.CreateNoOp();
@@ -107,6 +112,8 @@ public static class AppServices
         {
             CrashReportsApplier = CrashReporting.SetEnabled,
         };
+        NetworkMonitor.Dispose();
+        NetworkMonitor = new LanNetworkMonitor(subscribe: AppOptions.Fake is null);
         // Not for fake, test-root, or check runs, which never send anything.
         if (AppOptions.Fake is null && !AppOptions.SkipFirstRun && testRoot is null)
             CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);

@@ -146,6 +146,7 @@ Paste into Submission options > "Why do you need the runFullTrust capability":
 >    the GPU through Vulkan.
 > 4. The optional "Start with Windows" uses the standard desktop StartupTask, off by default and turned on only when
 >    the user ticks it.
+> 5. The package declares an inbound TCP Windows Firewall rule (`desktop2:FirewallRules`) for `PortalAIHost.Service.exe` on ports 48123–48133 (`Profile="private"`): Allows connections from your home (Private) network only, for sharing with your own devices. Public networks stay blocked, and nothing listens until the user turns "Other devices" on in Settings.
 > No restricted capabilities other than runFullTrust are requested. No drivers, services or elevation are
 > installed. The app writes only to its own package data folder and to a models folder the user chooses.
 

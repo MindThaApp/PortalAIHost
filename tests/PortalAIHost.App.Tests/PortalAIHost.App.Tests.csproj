@@ -44,6 +44,7 @@
     <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\SuiteAppService.cs" Link="App\Services\SuiteAppService.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\FakeSuiteAppPlatform.cs" Link="App\Services\FakeSuiteAppPlatform.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\LanNetworkMonitor.cs" Link="App\Services\LanNetworkMonitor.cs" />
     <Compile Include="..\..\src\Portal.AiHost.Core\Settings\AtomicFile.cs" Link="App\Services\AtomicFile.cs" />
   </ItemGroup>
 </Project>

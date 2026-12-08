@@ -1973,4 +1973,35 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-geheugen {0} ({1} vrij)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} vrij) + gedeeld {2} (trager)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} vrij)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Contextgrootte</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallelle aanvragen</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Bureaubladgeheugenreserve</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Toch laden</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Kleinere optie kiezen</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Dit netwerk is in Windows ingesteld als Openbaar, waardoor andere apparaten erop deze pc niet kunnen zien of bereiken.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Netwerkprofiel is Openbaar; Windows Firewall blokkeert inkomende verbindingen van lokale apparaten op openbare netwerken.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Firewall blokkeert mogelijk inkomende verbindingen van het particuliere netwerk op poort {0}. Sta Portal AI Host toe wanneer gevraagd of in Windows-beveiliging.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Firewall staat inkomende verbindingen van het particuliere netwerk op poort {0} toe.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k standaard, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} tokens)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, of 2 bij 20% ruimte)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Gebruikt veilige automatische standaardwaarden (32k context, 1-2 parallelle slots bij &gt;= 20% ruimte).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Geschat GPU-geheugen: {0} (vrije bureaubladreserve: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Vrije bureaubladreserve: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Aangepast totaal context/parallel: {0} tokens, geschat GPU-geheugen {1} (bureaubladreserve: {2}). Grotere waarden vereisen meer VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Aangepast totaal context/parallel: {0} tokens (vrije bureaubladreserve: {1}). Grotere waarden vereisen meer VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Deze instelling zou minder dan de {0} Windows-weergave/DWM-reserve vrij laten en kan het scherm bevriezen. Gebruik veilige instellingen of kies een kleinere context of model.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Dit model en deze context zouden minder dan de Windows-weergave/DWM-reserve vrij laten. Gebruik veilige instellingen of kies een kleiner model.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Dit model past niet in GPU-geheugen</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ongeveer {0} GB draait vanuit gedeeld geheugen, dus antwoorden {1}. Kies een kleiner model of kortere context om het snel te houden.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Contextgrootte</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallelle aanvragen</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Toch laden</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kleinere optie kiezen</value></data>
 </root>

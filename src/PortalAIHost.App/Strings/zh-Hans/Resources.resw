@@ -1976,4 +1976,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU 内存 {0}（可用 {1}）</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共享 {2}（较慢）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>打开网络设置</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文大小</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>并行请求数</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>桌面显存保留</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>使用安全设置</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>仍然加载</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>选择更小选项</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>此网络在 Windows 中设置为“公用”，因此同一网络上的其他设备无法看到或连接到此电脑。</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>网络配置文件为“公用”；Windows 防火墙会阻止公用网络上的传入本地设备连接。</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows 防火墙可能正在阻止端口 {0} 上的传入专用网络连接。请在提示时或在 Windows 安全中心中允许 Portal AI Host。</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows 防火墙允许端口 {0} 上的传入专用网络连接。</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>打开网络设置</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>自动（默认 32k，最高 64k）</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0}（{1} 个 token）</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>自动（1，或在余量 &gt;= 20% 时为 2）</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>使用安全的自动默认设置（32k 上下文，余量 &gt;= 20% 时启用 1-2 个并行槽）。</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>预计 GPU 内存：{0}（保留的桌面空闲内存：{1}）。</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>保留的桌面空闲内存：{0}。</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>自定义上下文/并行总计：{0} 个 token，预计 GPU 内存 {1}（桌面保留：{2}）。更大的值需要更多显存。</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>自定义上下文/并行总计：{0} 个 token（保留的桌面空闲内存：{1}）。更大的值需要更多显存。</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>此设置留出的空闲内存少于 Windows 显示/DWM 保留的 {0}，可能导致屏幕卡死。请使用安全设置或选择更小的上下文或模型。</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>此模型和上下文留出的空闲内存少于 Windows 显示/DWM 保留。请使用安全设置或选择更小的模型。</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>此模型无法放入 GPU 内存</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>约 {0} GB 将从共享内存运行，因此回复{1}。请选择更小的模型或更短的上下文以保持速度。</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>打开网络设置</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文大小</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>并行请求数</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用安全设置</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>仍然加载</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择更小选项</value></data>
 </root>

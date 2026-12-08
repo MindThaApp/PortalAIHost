@@ -106,8 +106,8 @@ public sealed class UmaPlacementAndRetryTests
             Id = "qwen3.5-122b-a10b-q4km",
             DisplayName = "Qwen3.5-122B",
             Kind = ModelKinds.Chat,
-            Files = [new CatalogueFile { Name = "part1.gguf", Size = (long)(76.5 * GiB) }],
-            Memory = new ModelMemory { WeightsBytes = (long)(76.5 * GiB), NonExpertBytes = 5_000_000_000, ExpertBytes = (long)(71.5 * GiB), NLayers = 48 },
+            Files = [new CatalogueFile { Name = "part1.gguf", Size = (long)(70.0 * GiB) }],
+            Memory = new ModelMemory { WeightsBytes = (long)(70.0 * GiB), NonExpertBytes = 5_000_000_000, ExpertBytes = (long)(65.0 * GiB), NLayers = 48 },
         };
         await runtime.SetActiveAsync(ModelKinds.Chat, new ActiveModel(ModelKinds.Chat, entry.Id, entry.DisplayName, ["part1.gguf"], entry), CancellationToken.None);
         await runtime.ApplyPerformanceAsync(CancellationToken.None);

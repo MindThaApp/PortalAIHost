@@ -1973,4 +1973,35 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-minne {0} ({1} ledigt)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} ledigt) + delat {2} (långsammare)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} ledigt)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kontextstorlek</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallella förfrågningar</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Minnesreserv för skrivbordet</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Använd säkra inställningar</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Läs in ändå</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Välj ett mindre alternativ</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Detta nätverk är inställt på Offentligt i Windows, så andra enheter på det kan inte se eller nå denna dator.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Nätverksprofilen är Offentlig; Windows-brandväggen blockerar inkommande anslutningar från lokala enheter på offentliga nätverk.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows-brandväggen kan blockera inkommande anslutningar från privat nätverk på port {0}. Tillåt Portal AI Host när du tillfrågas eller i Windows-säkerhet.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows-brandväggen tillåter inkommande anslutningar från privat nätverk på port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k standard, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} token)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, eller 2 med 20 % marginal)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Använder säkra automatiska standardvärden (32k kontext, 1-2 parallella platser vid &gt;= 20 % fritt).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Beräknat GPU-minne: {0} (fri skrivbordsreserv: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Fri skrivbordsreserv: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Anpassat totalt kontext/parallell: {0} token, beräknat GPU-minne {1} (skrivbordsreserv: {2}). Större värden kräver mer VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Anpassat totalt kontext/parallell: {0} token (fri skrivbordsreserv: {1}). Större värden kräver mer VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Den här inställningen skulle lämna mindre än Windows bildskärms-/DWM-reserv på {0} fri och kan frysa skärmen. Använd säkra inställningar eller välj en mindre kontext eller modell.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Den här modellen och kontexten skulle lämna mindre än Windows bildskärms-/DWM-reserv fri. Använd säkra inställningar eller välj en mindre modell.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Modellen får inte plats i GPU-minnet</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ungefär {0} GB körs från delat minne, så svar {1}. Välj en mindre modell eller kortare kontext för att hålla den snabb.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kontextstorlek</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallella förfrågningar</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Använd säkra inställningar</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Läs in ändå</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Välj ett mindre alternativ</value></data>
 </root>

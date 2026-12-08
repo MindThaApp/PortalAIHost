@@ -1973,4 +1973,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Память GPU {0} ({1} свободно)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} свободно) + общая {2} (медленнее)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} свободно)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Открыть параметры сети</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Размер контекста</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Параллельные запросы</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Резерв памяти рабочего стола</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Безопасные настройки</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Всё равно загрузить</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Выбрать вариант поменьше</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Эта сеть настроена в Windows как общедоступная, поэтому другие устройства в ней не могут видеть или находить этот ПК.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Профиль сети — общедоступный; брандмауэр Windows блокирует входящие подключения локальных устройств в общедоступных сетях.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Брандмауэр Windows может блокировать входящие подключения из частной сети на порту {0}. Разрешите Portal AI Host при запросе или в центре «Безопасность Windows».</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Брандмауэр Windows разрешает входящие подключения из частной сети на порту {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Открыть параметры сети</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Авто (по умолчанию 32k, макс. 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} токенов)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Авто (1, или 2 при запасе 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Использует безопасные автонастройки (контекст 32k, 1-2 параллельных слота при запасе &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Оценка памяти GPU: {0} (свободный резерв рабочего стола: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Свободный резерв рабочего стола: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Пользовательский итог контекста/параллели: {0} токенов, оценка памяти GPU {1} (резерв рабочего стола: {2}). Большие значения требуют больше VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Пользовательский итог контекста/параллели: {0} токенов (свободный резерв рабочего стола: {1}). Большие значения требуют больше VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Этот параметр оставит свободным меньше резерва экрана/DWM Windows ({0}) и может привести к зависанию экрана. Используйте безопасные настройки или выберите меньший контекст или модель.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Эта модель и контекст оставят свободным меньше резерва экрана/DWM Windows. Используйте безопасные настройки или выберите меньшую модель.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Эта модель не помещается в память GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Около {0} ГБ будет работать из общей памяти, поэтому ответы {1}. Выберите модель поменьше или более короткий контекст для высокой скорости.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Открыть параметры сети</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Размер контекста</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параллельные запросы</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Безопасные настройки</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Всё равно загрузить</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Выбрать вариант поменьше</value></data>
 </root>

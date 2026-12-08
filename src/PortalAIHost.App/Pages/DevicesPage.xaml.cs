@@ -10,7 +10,7 @@ public sealed partial class DevicesPage : Page
 {
     public DevicesPage()
     {
-        ViewModel = new DevicesViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs);
+        ViewModel = new DevicesViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.NetworkMonitor, AppServices.UriLauncher);
         InitializeComponent();
     }
 

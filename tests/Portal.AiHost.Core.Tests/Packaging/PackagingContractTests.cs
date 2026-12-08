@@ -414,6 +414,7 @@ public sealed class PackagingContractTests : IDisposable
             ("build-msix.ps1", new[] { "-Store", "-PlaceholderIdentity", "-AllowMissingHelpers", "-DryRun" }),
             ("build-portable.ps1", new[] { "-DryRun" }),
             ("pack-shared.ps1", new[] { "-DryRun" }),
+            ("Measure-UmaSpillRatio.ps1", new[] { "-DryRun" }),
         };
 
         foreach (var (script, args) in cases)
@@ -718,5 +719,70 @@ public sealed class PackagingContractTests : IDisposable
         {
             Assert.Equal("/_/", dir);
         }
+    }
+
+    [Fact]
+    public void PackageManifest_Declares_PrivateOnly_Desktop2_FirewallRules_And_Docs()
+    {
+        var root = RepoRoot();
+        var manifest = XDocument.Load(Path.Combine(root, "src", "PortalAIHost.App", "Package.appxmanifest"));
+        XNamespace desktop2 = "http://schemas.microsoft.com/appx/manifest/desktop/windows10/2";
+        var firewallExts = manifest.Descendants(desktop2 + "FirewallRules").ToList();
+        var ruleGroup = Assert.Single(firewallExts);
+        Assert.Equal("PortalAIHost.Service.exe", ruleGroup.Attribute("Executable")?.Value);
+
+        var rules = ruleGroup.Elements(desktop2 + "Rule").ToList();
+        var rule = Assert.Single(rules);
+        Assert.Equal("in", rule.Attribute("Direction")?.Value);
+        Assert.Equal("TCP", rule.Attribute("IPProtocol")?.Value);
+        Assert.Equal("private", rule.Attribute("Profile")?.Value);
+        Assert.False(string.IsNullOrWhiteSpace(rule.Attribute("LocalPortMin")?.Value));
+        Assert.False(string.IsNullOrWhiteSpace(rule.Attribute("LocalPortMax")?.Value));
+
+        var privacy = File.ReadAllText(Path.Combine(root, "docs", "store", "privacy-policy.md"));
+        var listing = File.ReadAllText(Path.Combine(root, "docs", "store", "listing-en.md"));
+        const string expectedNote = "Allows connections from your home (Private) network only, for sharing with your own devices.";
+        Assert.Contains(expectedNote, privacy, StringComparison.Ordinal);
+        Assert.Contains(expectedNote, listing, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Source_Never_Modifies_Firewall_Or_Network_Profile()
+    {
+        var root = RepoRoot();
+        var srcDir = Path.Combine(root, "src");
+        var scriptsDir = Path.Combine(root, "scripts");
+        var bannedPatterns = new[]
+        {
+            @"\bnetsh\b",
+            @"INetFwPolicy2",
+            @"HNetCfg\.FwPolicy2",
+            @"Set-NetConnectionProfile",
+            @"New-NetFirewallRule",
+            @"Enable-NetFirewallRule",
+        };
+        var regex = new Regex(string.Join("|", bannedPatterns), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        var files = Directory.EnumerateFiles(srcDir, "*.*", SearchOption.AllDirectories)
+            .Concat(Directory.EnumerateFiles(scriptsDir, "*.*", SearchOption.AllDirectories))
+            .Where(p => !p.EndsWith("Package.appxmanifest", StringComparison.OrdinalIgnoreCase))
+            .Where(p => p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)
+                || p.EndsWith(".xaml", StringComparison.OrdinalIgnoreCase)
+                || p.EndsWith(".ps1", StringComparison.OrdinalIgnoreCase))
+            .Where(p => !p.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase)
+                && !p.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase));
+
+        var hits = new List<string>();
+        foreach (var file in files)
+        {
+            var text = File.ReadAllText(file);
+            var match = regex.Match(text);
+            if (match.Success)
+            {
+                hits.Add($"{Path.GetRelativePath(root, file)}: matched '{match.Value}'");
+            }
+        }
+
+        Assert.True(hits.Count == 0, "Banned firewall/network-profile write reference found:\n" + string.Join('\n', hits));
     }
 }

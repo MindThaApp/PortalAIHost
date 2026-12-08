@@ -18,8 +18,18 @@
                 <ctl:TipRow HelpKey="SettingsRemoteHelp" SubjectKey="SettingsRemoteEnabled">
                     <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
                 </ctl:TipRow>
+                <InfoBar x:Name="RemotePublicNetworkBar"
+                         IsOpen="{x:Bind ViewModel.HasPublicNetworkWarning, Mode=OneWay}"
+                         Message="{x:Bind ViewModel.PublicNetworkWarningText, Mode=OneWay}"
+                         Severity="Warning"
+                         IsClosable="False">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="RemoteOpenNetworkSettingsBtn" x:Uid="OpenNetworkSettingsBtn" Command="{x:Bind ViewModel.OpenNetworkSettingsCommand}" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar IsOpen="{x:Bind ViewModel.HasRemoteProblem, Mode=OneWay}" Message="{x:Bind ViewModel.RemoteProblem, Mode=OneWay}" Severity="Warning" IsClosable="False" />
                 <TextBlock Text="{x:Bind ViewModel.RemoteAddressText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
+                <TextBlock x:Name="RemoteFirewallStatusText" Text="{x:Bind ViewModel.FirewallStatusText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasFirewallStatus, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
                 <InfoBar x:Name="RemoteResultBar" IsOpen="{x:Bind ViewModel.HasRemoteMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
                 <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
                         Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}" HorizontalAlignment="Left">

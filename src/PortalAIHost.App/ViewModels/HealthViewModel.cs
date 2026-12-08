@@ -64,6 +64,9 @@ public sealed partial class HealthViewModel : ObservableObject
     /// <summary>Asked to open a page, for example "models" or "settings/performance".</summary>
     public Action<string>? Navigate { get; set; }
 
+    /// <summary>Launches an allowed Windows settings URI (ms-settings:network-ethernet / ms-settings:network-wifi).</summary>
+    public Func<Uri, Task<bool>>? LaunchUri { get; set; }
+
     public ObservableCollection<HealthRow> Rows { get; } = new();
 
     [ObservableProperty] private bool _hasReport;
@@ -137,6 +140,7 @@ public sealed partial class HealthViewModel : ObservableObject
         HealthFixes.CheckFiles => _s.Get("Vm_HealthFixCheckFiles"),
         HealthFixes.OpenPerformance => _s.Get("Vm_HealthFixPerformance"),
         HealthFixes.OpenModels => _s.Get("Vm_HealthFixModels"),
+        HealthFixes.OpenNetworkSettings => _s.Get("Vm_HealthFixNetworkSettings"),
         _ => null,
     };
 
@@ -154,6 +158,15 @@ public sealed partial class HealthViewModel : ObservableObject
             case HealthFixes.OpenPerformance:
                 Navigate?.Invoke(PageFor(check.FixTarget));
                 return;
+            case HealthFixes.OpenNetworkSettings:
+            {
+                var uriText = check.FixTarget is LanNetworkMonitor.WifiSettingsUri or LanNetworkMonitor.EthernetSettingsUri
+                    ? check.FixTarget
+                    : LanNetworkMonitor.EthernetSettingsUri;
+                var launcher = LaunchUri ?? LanNetworkMonitor.DefaultUriLauncher;
+                await launcher(new Uri(uriText)).ConfigureAwait(false);
+                return;
+            }
         }
 
         Busy = true;

@@ -280,6 +280,13 @@
                         <TextBlock Text="{x:Bind ViewModel.Live.PendingText, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap"
                                    Visibility="{x:Bind ViewModel.Live.ActionPending, Mode=OneWay}" />
                     </ctl:ChipWrap>
+                    <InfoBar x:Name="HomeDesktopReserveBar" x:Uid="DesktopReserveBar" Severity="Warning"
+                             Message="{x:Bind ViewModel.Live.DesktopReserveWarningMessage, Mode=OneWay}"
+                             IsOpen="{x:Bind ViewModel.Live.HasDesktopReserveWarning, Mode=TwoWay}">
+                        <InfoBar.ActionButton>
+                            <Button x:Uid="UseSafeSettingsBtn" Command="{x:Bind ViewModel.Live.UseSafeSettingsCommand}" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
                     <InfoBar x:Uid="HomeActionErrorBar" Severity="Error" Message="{x:Bind ViewModel.Live.ActionError, Mode=OneWay}"
                              IsOpen="{x:Bind ViewModel.Live.HasActionError, Mode=TwoWay}">
                         <InfoBar.ActionButton>

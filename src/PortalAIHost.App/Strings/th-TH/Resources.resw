@@ -1973,4 +1973,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>หน่วยความจำ GPU {0} (ว่าง {1})</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} (ว่าง {1}) + แชร์ {2} (ช้ากว่า)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} (ว่าง {1})</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>เปิดการตั้งค่าเครือข่าย</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>ขนาดบริบท</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>หน่วยความจำสำรองของเดสก์ท็อป</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>ใช้การตั้งค่าที่ปลอดภัย</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>โหลดต่อไป</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>เลือกตัวเลือกที่เล็กกว่า</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>เครือข่ายนี้ถูกตั้งค่าเป็นสาธารณะใน Windows อุปกรณ์อื่นบนเครือข่ายจึงไม่สามารถมองเห็นหรือเชื่อมต่อ PC เครื่องนี้ได้</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>โปรไฟล์เครือข่ายเป็นสาธารณะ ไฟร์วอลล์ Windows บล็อกการเชื่อมต่อขาเข้าจากอุปกรณ์ภายในเครื่องบนเครือข่ายสาธารณะ</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>ไฟร์วอลล์ Windows อาจกำลังบล็อกการเชื่อมต่อขาเข้าจากเครือข่ายส่วนตัวบนพอร์ต {0} โปรดอนุญาต Portal AI Host เมื่อระบบถามหรือในความปลอดภัยของ Windows</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>ไฟร์วอลล์ Windows อนุญาตการเชื่อมต่อขาเข้าจากเครือข่ายส่วนตัวบนพอร์ต {0}</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>เปิดการตั้งค่าเครือข่าย</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>อัตโนมัติ (ค่าเริ่มต้น 32k, สูงสุด 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} โทเค็น)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>อัตโนมัติ (1 หรือ 2 เมื่อเหลือ &gt;= 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>ใช้ค่าเริ่มต้นอัตโนมัติที่ปลอดภัย (บริบท 32k, 1-2 ช่องพร้อมกันเมื่อมีที่ว่าง &gt;= 20%)</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>หน่วยความจำ GPU โดยประมาณ: {0} (สำรองเดสก์ท็อปที่ว่างไว้: {1})</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>สำรองเดสก์ท็อปที่ว่างไว้: {0}</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>ผลรวมบริบท/พร้อมกันแบบกำหนดเอง: {0} โทเค็น, หน่วยความจำ GPU โดยประมาณ {1} (สำรองเดสก์ท็อป: {2}) ค่าที่สูงขึ้นต้องใช้ VRAM มากขึ้น</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>ผลรวมบริบท/พร้อมกันแบบกำหนดเอง: {0} โทเค็น (สำรองเดสก์ท็อปที่ว่างไว้: {1}) ค่าที่สูงขึ้นต้องใช้ VRAM มากขึ้น</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>การตั้งค่านี้จะเหลือพื้นที่น้อยกว่าค่าสำรองจอแสดงผล/DWM ของ Windows ที่ {0} และอาจทำให้หน้าจอค้าง ใช้การตั้งค่าที่ปลอดภัยหรือเลือกบริบทหรือโมเดลที่เล็กลง</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>โมเดลและบริบทนี้จะเหลือพื้นที่น้อยกว่าค่าสำรองจอแสดงผล/DWM ของ Windows ใช้การตั้งค่าที่ปลอดภัยหรือเลือกโมเดลที่เล็กลง</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>โมเดลนี้ไม่พอดีกับหน่วยความจำ GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>ประมาณ {0} GB จะทำงานจากหน่วยความจำร่วม ดังนั้นการตอบกลับ{1} เลือกโมเดลที่เล็กลงหรือบริบทที่สั้นลงเพื่อให้เร็วขึ้น</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เปิดการตั้งค่าเครือข่าย</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ขนาดบริบท</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คำขอพร้อมกัน</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ใช้การตั้งค่าที่ปลอดภัย</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โหลดต่อไป</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เลือกตัวเลือกที่เล็กกว่า</value></data>
 </root>

@@ -1973,4 +1973,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU 記憶體 {0}（可用 {1}）</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文大小</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>平行請求數</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>桌面記憶體保留</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>使用安全設定</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>仍然載入</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>選擇較小選項</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>此網路在 Windows 中設為「公用」，因此網路上的其他裝置無法看見或連線到此電腦。</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>網路設定檔為「公用」；Windows 防火牆會封鎖公用網路上的連入本機裝置連線。</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows 防火牆可能正封鎖連接埠 {0} 上的連入私人網路連線。請在提示時或於 Windows 安全性中允許 Portal AI Host。</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows 防火牆允許連接埠 {0} 上的連入私人網路連線。</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>自動（預設 32k，最高 64k）</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0}（{1} 個權杖）</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>自動（1，或於餘量 &gt;= 20% 時為 2）</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>使用安全的自動預設值（32k 上下文，餘量 &gt;= 20% 時啟用 1-2 個平行槽）。</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>預估 GPU 記憶體：{0}（保留的桌面可用記憶體：{1}）。</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>保留的桌面可用記憶體：{0}。</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>自訂上下文/平行總計：{0} 個權杖，預估 GPU 記憶體 {1}（桌面保留：{2}）。較大的值需要更多 VRAM。</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>自訂上下文/平行總計：{0} 個權杖（保留的桌面可用記憶體：{1}）。較大的值需要更多 VRAM。</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>此設定保留的可用記憶體少於 Windows 顯示/DWM 保留的 {0}，可能會導致畫面凍結。請使用安全設定或選擇較小的上下文或模型。</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>此模型與上下文保留的可用記憶體少於 Windows 顯示/DWM 保留。請使用安全設定或選擇較小的模型。</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>此模型無法放入 GPU 記憶體</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB 將從共用記憶體執行，因此回覆{1}。請選擇較小的模型或較短的上下文以維持速度。</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文大小</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>平行請求數</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用安全設定</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>仍然載入</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>選擇較小選項</value></data>
 </root>

@@ -670,6 +670,18 @@ public sealed class MemoryBudgetStatus
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UsesSharedMemory { get; set; }
 
+    /// <summary>Desktop / DWM reserve kept free on DEVICE_LOCAL GPU memory in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DesktopReserveBytes { get; set; }
+
+    /// <summary>Fit budget on DEVICE_LOCAL GPU memory after desktop reserve and 10% headroom, in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedFitBudgetBytes { get; set; }
+
+    /// <summary>Measured UMA shared-memory slowdown factor if calibrated on this PC, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
+
     /// <summary>Per engine split. Engines of other kinds and apps' own reservations use their own names.</summary>
     public List<EngineMemoryStatus> Engines { get; set; } = [];
 }
@@ -752,6 +764,18 @@ public sealed class PerformanceInfo
 
     public PerformanceRanges Ranges { get; set; } = new();
     public string SettingsLink { get; set; } = "portal-ai-host:settings/performance";
+
+    /// <summary>Explicit per-slot context override from settings, or null for safe auto.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ContextTokensOverride { get; set; }
+
+    /// <summary>Explicit parallel slots override from settings, or null for safe auto.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ParallelSlotsOverride { get; set; }
+
+    /// <summary>Measured UMA spill slowdown factor, or null if unmeasured.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
 }
 
 /// <summary>The <c>gpu_pressure</c> object of GET /host/performance. Counts and fixed codes only: never a program name or path.</summary>
@@ -841,6 +865,26 @@ public sealed class PerformanceView
 
     /// <summary>The values of each preset on this PC, so the window shows them at once.</summary>
     public Dictionary<string, PerformancePresetValues> Presets { get; set; } = new();
+
+    /// <summary>Desktop reserve kept free on the active GPU in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DesktopReserveBytes { get; set; }
+
+    /// <summary>Dedicated DEVICE_LOCAL GPU memory in bytes (without adding shared host RAM).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; set; }
+
+    /// <summary>True when the best GPU is a unified-memory adapter.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsUnifiedMemory { get; set; }
+
+    /// <summary>Estimated GPU memory (bytes) for the active chat model under candidate settings.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long EstimatedPlanGpuBytes { get; set; }
+
+    /// <summary>True when candidate settings would leave less than <see cref="DesktopReserveBytes"/> free on GPU.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WouldExceedDesktopReserve { get; set; }
 }
 
 public sealed class PerformancePresetValues
@@ -871,6 +915,7 @@ public static class HealthIds
     public const string Memory = "memory";
     public const string EaseOff = "ease_off";
     public const string MemoryCap = "memory_cap";
+    public const string LanNetwork = "lan_network";
 }
 
 /// <summary>
@@ -893,6 +938,9 @@ public static class HealthFixes
 
     /// <summary>Open the Models page.</summary>
     public const string OpenModels = "open_models";
+
+    /// <summary>Open Windows network settings (ms-settings:network-ethernet or ms-settings:network-wifi) for Public profile warning.</summary>
+    public const string OpenNetworkSettings = "open_network_settings";
 }
 
 /// <summary>One line of the health report.</summary>

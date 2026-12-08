@@ -117,6 +117,8 @@ public sealed partial class AiHostRuntime
         var sharedFree = isUnified ? Math.Max(0, sharedBudgetBase - sharedSpill) : 0;
         var vgmBytes = isUnified ? dedicatedVram : 0;
         var usesShared = isUnified && (anyUsesShared || (dedicatedVram > 0 && vram > dedicatedVram));
+        var planner = CurrentPlanner;
+        var memBudget = MemoryBudget.From(hw, _o.Hardware?.GetMemory() ?? new MemorySnapshot(hw.RamBytes, 0, []), planner);
         return new MemoryBudgetStatus
         {
             RamLimitBytes = limit,
@@ -132,6 +134,9 @@ public sealed partial class AiHostRuntime
             SharedVramBytes = sharedVram,
             SharedVramFreeBytes = sharedFree,
             UsesSharedMemory = usesShared,
+            DesktopReserveBytes = memBudget.DesktopReserveBytes,
+            DedicatedFitBudgetBytes = memBudget.DedicatedVramBudgetBytes,
+            UmaSpillSlowdownFactor = _o.Settings?.Invoke().UmaSpillSlowdownFactor ?? planner.UmaSpillSlowdownFactor,
             Engines = engines,
         };
     }
@@ -222,15 +227,27 @@ public sealed partial class AiHostRuntime
         var (_, bestGpuVram) = _hardwareProfile is not null ? PerformanceModel.BestGpu(_hardwareProfile) : (null, 0L);
         var ramTotal = _hardwareProfile?.RamBytes ?? budget?.RamLimitBytes ?? 0;
         var ramLimitNote = budget is not null ? $" (RAM limit {Gb(budget.RamLimitBytes)} GB)" : "";
-        var reason = need > 0 && (_hardwareProfile is not null || budget is not null)
-            ? $"Not enough memory for {model.DisplayName}: needs {Gb(need)} GB, GPU has {Gb(bestGpuVram)} GB, RAM {Gb(ramTotal)} GB{ramLimitNote}. Unload a model or raise the memory limit."
-            : "The model cannot load in the memory available now.";
+        var reason = !string.IsNullOrWhiteSpace(plan.Reason) && (plan.DesktopReserveExceeded || plan.RequiresSharedMemoryOptIn)
+            ? plan.Reason
+            : need > 0 && (_hardwareProfile is not null || budget is not null)
+                ? $"Not enough memory for {model.DisplayName}: needs {Gb(need)} GB, GPU has {Gb(bestGpuVram)} GB, RAM {Gb(ramTotal)} GB{ramLimitNote}. Unload a model or raise the memory limit."
+                : "The model cannot load in the memory available now.";
         var details = new Dictionary<string, JsonElement>
         {
             ["need_bytes"] = Num(need),
             ["gpu_bytes"] = Num(bestGpuVram),
             ["ram_bytes"] = Num(ramTotal),
         };
+        if (plan.DesktopReserveExceeded)
+        {
+            details["desktop_reserve_violation"] = JsonDocument.Parse("true").RootElement.Clone();
+            details["desktop_reserve_bytes"] = Num(plan.DesktopReserveBytes);
+        }
+        if (plan.RequiresSharedMemoryOptIn)
+        {
+            details["requires_shared_memory_opt_in"] = JsonDocument.Parse("true").RootElement.Clone();
+            details["shared_spill_bytes"] = Num(plan.SharedSpillBytes);
+        }
         if (budget is not null)
         {
             details["ram_limit_bytes"] = Num(budget.RamLimitBytes);

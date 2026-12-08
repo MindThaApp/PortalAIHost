@@ -1973,4 +1973,35 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU belleği {0} ({1} boş)</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} boş)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Bağlam boyutu</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Paralel istekler</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Masaüstü bellek rezervi</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Yine de yükle</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Daha küçük bir seçenek seç</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Bu ağ Windows'ta Ortak olarak ayarlandığından, ağdaki diğer cihazlar bu bilgisayarı göremez veya ona ulaşamaz.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Ağ profili Ortak; Windows Güvenlik Duvarı ortak ağlarda gelen yerel cihaz bağlantılarını engeller.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Güvenlik Duvarı {0} bağlantı noktasında gelen Özel ağ bağlantılarını engelliyor olabilir. İstendiğinde veya Windows Güvenliği'nde Portal AI Host'a izin verin.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Güvenlik Duvarı {0} bağlantı noktasında gelen Özel ağ bağlantılarına izin veriyor.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Otomatik (32k varsayılan, 64k maks.)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} belirteç)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Otomatik (1 veya %20 boşlukla 2)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Güvenli otomatik varsayılanları kullanır (32k bağlam, &gt;= %20 boşlukta 1-2 paralel yuva).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Tahmini GPU belleği: {0} (boş tutulan masaüstü rezervi: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Boş tutulan masaüstü rezervi: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Özel bağlam/paralel toplamı: {0} belirteç, tahmini GPU belleği {1} (masaüstü rezervi: {2}). Daha büyük değerler daha fazla VRAM gerektirir.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Özel bağlam/paralel toplamı: {0} belirteç (boş tutulan masaüstü rezervi: {1}). Daha büyük değerler daha fazla VRAM gerektirir.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Bu ayar, {0} Windows ekran/DWM rezervinden daha az bellek boş bırakır ve ekranı dondurabilir. Güvenli ayarları kullanın veya daha küçük bir bağlam ya da model seçin.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Bu model ve bağlam, Windows ekran/DWM rezervinden daha az bellek boş bırakır. Güvenli ayarları kullanın veya daha küçük bir model seçin.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Bu model GPU belleğine sığmıyor</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Yaklaşık {0} GB paylaşımlı bellekten çalışacaktır, bu yüzden yanıtlar {1}. Hızlı kalması için daha küçük bir model veya daha kısa bir bağlam seçin.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bağlam boyutu</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paralel istekler</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yine de yükle</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Daha küçük bir seçenek seç</value></data>
 </root>
