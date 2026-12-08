@@ -132,6 +132,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     /// <summary>Titles-only host job/engine event feed and interactive GPU pause state.</summary>
     public Services.UnattendedBatchScheduler BatchScheduler { get; } = new();
 
+    /// <summary>Optional external gaming/fullscreen pause signal combined with GPU pressure.</summary>
+    public Func<bool>? GamingPaused { get; set; }
+
+    /// <summary>Recomputes <see cref="Services.UnattendedBatchScheduler.IsPausedForInteractiveGpu"/> from GPU pressure and gaming pause.</summary>
+    public void RefreshInteractiveGpuState() =>
+        BatchScheduler.UpdateInteractiveGpuState(_o.GpuPressure?.Current.State == GpuPressureStates.Busy || GamingPaused?.Invoke() == true);
+
     private AiHostRuntime(AiHostRuntimeOptions options)
     {
         _o = options;
@@ -148,8 +155,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         {
             // The engines' own graphics use is subtracted before deciding whether another program is the cause.
             pressure.EngineOwn = pid => options.Supervisors.Values.OfType<IEngineProcess>().Any(s => s.ProcessId == pid);
-            pressure.StateChanged += state => BatchScheduler.UpdateInteractiveGpuState(state == GpuPressureStates.Busy);
-            BatchScheduler.UpdateInteractiveGpuState(pressure.Current.State == GpuPressureStates.Busy);
+            pressure.StateChanged += _ => RefreshInteractiveGpuState();
+            RefreshInteractiveGpuState();
         }
 
         foreach (var (kind, sup) in options.Supervisors)

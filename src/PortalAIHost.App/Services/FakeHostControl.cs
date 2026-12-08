@@ -16,6 +16,7 @@ public enum FakeScenario
     LowDisk,
     DownloadsQueue,
     Linked,
+    PausedForGpu,
 }
 
 /// <summary>A host stand-in with scripted state. Nothing here touches disk or the network.</summary>
@@ -89,10 +90,13 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             case FakeScenario.Loaded:
             case FakeScenario.SafeMode:
             case FakeScenario.ApprovalPending:
+            case FakeScenario.PausedForGpu:
                 Install("chat-14b");
                 _activeId = "chat-14b";
                 _clients.Add(new ClientSummary { TokenId = "t1", AppId = "voice-portal", AppName = "Voice Portal", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-3), LastUsedAt = DateTimeOffset.Now.AddMinutes(-12), Priority = AppPriorities.High });
                 _clients.Add(new ClientSummary { TokenId = "t2", AppId = "pdf-portal", AppName = "PDF Portal Editor", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-1), Paused = true });
+                if (scenario == FakeScenario.PausedForGpu)
+                    EventsFeed = new EventsFeedSnapshot(true, ["chat engine", "Voice Portal job"]);
                 break;
             case FakeScenario.Linked:
                 _models.Add(new CatalogueModelSummary
@@ -2050,7 +2054,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             if (!_connected) return HostSnapshot.NoHost;
             var active = _models.FirstOrDefault(m => m.Id == _activeId);
             var downloading = _downloads.Values.Any(d => d.State == "downloading");
-            var loaded = _loadedNow ?? Scenario is FakeScenario.Loaded or FakeScenario.ApprovalPending;
+            var loaded = _loadedNow ?? Scenario is FakeScenario.Loaded or FakeScenario.ApprovalPending or FakeScenario.PausedForGpu;
             var chat = new ModelStatus
             {
                 Id = active?.Id,

@@ -192,6 +192,26 @@ public class PipeHostControlTests
         Assert.Equal([ControlTypes.RemoveModel, ControlTypes.ResumeDownload, ControlTypes.SetSettings], ch.Sent.Select(s => s.Type));
         Assert.Equal("a", ch.Sent[0].Payload!.Value.Deserialize(AiHostJsonContext.Default.RemoveModelCommand)!.CatalogueId);
     }
+
+    [Fact]
+    public async Task GetEventsFeed_sends_events_feed_command_and_maps_titles_and_gpu_pause()
+    {
+        var ch = new ScriptedChannel();
+        ch.Answers[ControlTypes.GetEventsFeed] = _ => ScriptedChannel.Ok(new EventsFeedReport
+        {
+            PausedForGpu = true,
+            Titles = ["chat engine", "Voice Portal job"],
+        }, AiHostJsonContext.Default.EventsFeedReport);
+        var factory = new ScriptedFactory();
+        factory.Next.Enqueue(ch);
+        await using var host = new PipeHostControl(factory);
+
+        var feed = await host.GetEventsFeedAsync();
+
+        Assert.True(feed.PausedForGpu);
+        Assert.Equal(["chat engine", "Voice Portal job"], feed.Titles);
+        Assert.Equal([ControlTypes.GetEventsFeed], ch.Sent.Select(s => s.Type));
+    }
 }
 
 public class ProcessHostLauncherTests

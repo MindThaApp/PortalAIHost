@@ -514,6 +514,16 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, new ActivityReport { Apps = apps }, AiHostJsonContext.Default.ActivityReport);
             }
 
+            case ControlTypes.GetEventsFeed:
+            {
+                var items = runtime.BatchScheduler.GetReadOnlyFeed(50);
+                return Ok(id, new EventsFeedReport
+                {
+                    PausedForGpu = runtime.BatchScheduler.IsPausedForInteractiveGpu,
+                    Titles = items.Select(e => e.Title).ToList(),
+                }, AiHostJsonContext.Default.EventsFeedReport);
+            }
+
             case ControlTypes.LoadEngine:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
