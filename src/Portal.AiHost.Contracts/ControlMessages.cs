@@ -797,7 +797,7 @@ public sealed class CatalogueModelSummary
     /// <summary>Reason code (<see cref="DiscoveryUnsupportedReasons"/>) when a discovered model format is not supported.</summary>
     public string? UnsupportedReason { get; init; }
     /// <summary>True when the licence permits commercial use (required for Store builds). Defaults to true for legacy hosts.</summary>
-    public bool CommercialOk { get; init; } = true;
+    public bool CommercialOk { get; set; } = true; // set, not init: generated readers would reset an init default
 
     /// <summary>Base-model family targeted by a LoRA entry (e.g. sdxl, qwen-image, wan2.1, wan2.2), or null.</summary>
     public string? BaseModelFamily { get; init; }

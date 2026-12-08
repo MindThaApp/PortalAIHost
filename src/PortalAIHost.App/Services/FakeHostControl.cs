@@ -17,6 +17,7 @@ public enum FakeScenario
     DownloadsQueue,
     Linked,
     PausedForGpu,
+    LoraLightning,
 }
 
 /// <summary>A host stand-in with scripted state. Nothing here touches disk or the network.</summary>
@@ -125,6 +126,70 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                     SourceApp = DiscoverySources.Jan,
                     Missing = true,
                     FilePath = @"C:\Users\Demo\jan\models\vanished.gguf",
+                });
+                break;
+            case FakeScenario.LoraLightning:
+                Install("chat-14b");
+                _activeId = "chat-14b";
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "sdxl-base",
+                    DisplayName = "SDXL Base 1.0",
+                    Kind = ModelKinds.Image,
+                    Category = ModelCategories.Image,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 6_900_000_000,
+                    Quality = 82,
+                    Installed = true,
+                    FitsThisPc = true,
+                    BaseModelFamily = "sdxl",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "wan2.2-a14b-q4",
+                    DisplayName = "Wan 2.2 A14B (Q4)",
+                    Kind = ModelKinds.Video,
+                    Category = ModelCategories.Video,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 12_500_000_000,
+                    Quality = 88,
+                    FitsThisPc = true,
+                    MinVramGb = 12,
+                    BaseModelFamily = "wan2.2",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "lora:sdxl-lightning",
+                    DisplayName = "sdxl_lightning_4step_lora",
+                    Kind = ModelKinds.Lora,
+                    Category = ModelCategories.Lora,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 393_855_608,
+                    Quality = 70,
+                    Installed = true,
+                    ExistingCopy = true,
+                    ReadOnlyDiscovery = true,
+                    FitsThisPc = true,
+                    FilePath = @"C:\ComfyUI\models\loras\sdxl_lightning_4step_lora.safetensors",
+                    BaseModelFamily = "sdxl",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "qwen-image-lightning-4step-lora",
+                    DisplayName = "Qwen-Image Lightning 4-Step LoRA",
+                    Kind = ModelKinds.Lora,
+                    Category = ModelCategories.Lora,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 410_000_000,
+                    Quality = 72,
+                    FitsThisPc = true,
+                    LicenceName = "Qwen-Research",
+                    LicenceUrl = "https://huggingface.co/lightx2v/Qwen-Image-Lightning",
+                    BaseModelFamily = "qwen-image",
+                    CommercialOk = false,
                 });
                 break;
         }
@@ -2232,7 +2297,11 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Damaged = m.Installed && DamagedIds.Contains(m.Id),
         LastUsedAt = m.Installed ? DateTimeOffset.UtcNow.AddDays(-2) : null,
         MemoryNeededBytes = m.SizeBytes + 1_000_000_000,
-        LicenceName = "apache-2.0", LicenceUrl = "https://www.apache.org/licenses/LICENSE-2.0",
+        LicenceName = m.LicenceName ?? "apache-2.0",
+        LicenceUrl = m.LicenceUrl ?? "https://www.apache.org/licenses/LICENSE-2.0",
+        CommercialOk = m.CommercialOk,
+        BaseModelFamily = m.BaseModelFamily,
+        ReadOnlyDiscovery = m.ReadOnlyDiscovery,
         AdviceSummary = m.Id == "chat-14b" ? "A good all-rounder for writing and questions." : null,
         GoodFor = m.Id == "chat-14b" ? ["everyday chat", "writing"] : null,
         DownloadState = !m.Installed && _downloads.TryGetValue(m.Id, out var d) && d.State != "done" ? d.State : null,

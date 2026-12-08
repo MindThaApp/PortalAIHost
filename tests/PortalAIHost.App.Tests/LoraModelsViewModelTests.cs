@@ -132,4 +132,26 @@ public sealed class LoraModelsViewModelTests
         var mismatch = vm.FormatLoraMismatchError("my_sdxl_lora", LoraBaseFamilies.Sdxl, LoraBaseFamilies.Wan22);
         Assert.Equal("Vm_LoraMismatchError:my_sdxl_lora|SDXL|Wan 2.2", mismatch);
     }
+
+    [Fact]
+    public async Task LoraLightningFakeScenarioExposesLoraChipLightningToggleAndStoreFiltering()
+    {
+        using var storeRig = new Rig(FakeScenario.LoraLightning);
+        using var storeVm = new ModelsViewModel(storeRig.Shell, storeRig.Ui, storeRig.Strings, storeRig.Dialogs, isStoreBuild: true);
+        await storeVm.LoadAsync();
+
+        Assert.Contains(storeVm.Chips, c => c.Id == ModelCategories.Lora);
+        Assert.DoesNotContain(storeVm.Models, r => r.Id == "qwen-image-lightning-4step-lora");
+        var sdxl = Assert.Single(storeVm.Models, r => r.Id == "sdxl-base");
+        Assert.True(sdxl.SupportsLightningPreset);
+        var loraRow = Assert.Single(storeVm.Models, r => r.Id == "lora:sdxl-lightning");
+        Assert.True(loraRow.ReadOnlyDiscovery);
+        Assert.False(loraRow.CanDownload);
+        Assert.False(loraRow.CanRemove);
+
+        using var personalRig = new Rig(FakeScenario.LoraLightning);
+        using var personalVm = new ModelsViewModel(personalRig.Shell, personalRig.Ui, personalRig.Strings, personalRig.Dialogs, isStoreBuild: false);
+        await personalVm.LoadAsync();
+        Assert.Contains(personalVm.Models, r => r.Id == "qwen-image-lightning-4step-lora");
+    }
 }

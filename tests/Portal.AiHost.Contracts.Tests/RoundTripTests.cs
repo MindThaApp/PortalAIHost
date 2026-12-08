@@ -341,7 +341,8 @@ public class RoundTripTests
         RoundTrip("""
             { "models": [ { "id": "m", "display_name": "M", "kind": "chat", "engine": "llama-server", "size_bytes": 10,
               "quality": 4.5, "recommended": true, "installed": false, "active": false, "fits_this_pc": true,
-              "existing_copy": false, "download_state": "paused", "bytes_done": 4, "reason": "fits" } ],
+              "existing_copy": false, "download_state": "paused", "bytes_done": 4, "reason": "fits",
+              "commercial_ok": true } ],
               "models_folder": "D:/Models/Portal AI Host Models", "free_bytes": 1000, "catalogue_available": true }
             """, Ctx.ModelListing);
         // A listing without the field (an older host) reads as "catalogue available".
@@ -391,7 +392,7 @@ public class RoundTripTests
               "existing_copy": false, "bytes_done": 0, "last_used_at": "2026-11-20T10:00:00+00:00", "damaged": true,
               "damaged_reason": "m.gguf does not match the model list.", "advice_summary": "Good all-rounder.",
               "good_for": [ "everyday chat" ], "caveats": [ "slow without a graphics card" ], "memory_needed_bytes": 5000,
-              "licence_name": "apache-2.0", "licence_url": "https://example.invalid/licence" } ],
+              "licence_name": "apache-2.0", "licence_url": "https://example.invalid/licence", "commercial_ok": true } ],
               "models_folder": "D:/Models", "free_bytes": 1000, "models_bytes": 10, "catalogue_available": true }
             """, Ctx.ModelListing);
         Assert.Equal("store.open_folder", ControlTypes.OpenStoreFolder);
@@ -413,6 +414,8 @@ public class RoundTripTests
         Assert.Equal(600, k.IdleUnloadSeconds);
         var l = JsonSerializer.Deserialize("""{ }""", Ctx.ModelListing)!;
         Assert.NotNull(l.Models);
+        var legacyListing = JsonSerializer.Deserialize("""{ "models": [ { "id": "m", "display_name": "M" } ] }""", Ctx.ModelListing)!;
+        Assert.True(legacyListing.Models[0].CommercialOk);
     }
 
     [Fact]
