@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Mô hình GGUF này dùng cho khuếch tán ảnh hoặc video và không thể chạy trong công cụ trò chuyện.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Định dạng tệp mô hình này không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Định dạng Safetensors không được Portal AI Host hỗ trợ trực tiếp (cần GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Thiếu một phần của mô hình chia nhỏ này. Hãy giữ tất cả tệp của nó trong cùng một thư mục.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Các phần của mô hình chia nhỏ này không khớp nhau hoặc không chứa dữ liệu mô hình.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Công cụ AI cục bộ và trình quản lý mô hình dùng chung cho PC của bạn.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Trợ lý trò chuyện và tài liệu riêng tư chạy trên PC của bạn.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Trình quản lý tệp hiện đại với xem trước tức thì và công cụ AI cục bộ.</value></data>

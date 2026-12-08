@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dit GGUF-model is voor beeld- of videodiffusie en werkt niet in de chat-engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Dit modelformaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Het Safetensors-formaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Een deel van dit gesplitste model ontbreekt. Bewaar alle bestanden in dezelfde map.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>De delen van dit gesplitste model komen niet overeen of bevatten geen modelgegevens.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokale AI-engine en gedeeld modelbeheer voor uw pc.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privéchat- en documentassistent aangedreven door uw pc.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Moderne verkenner met directe voorvertoning en lokale AI-tools.</value></data>

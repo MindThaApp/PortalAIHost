@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Эта модель GGUF предназначена для диффузии изображений или видео и не может работать в чате.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Этот формат модели не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Формат Safetensors не поддерживается напрямую Portal AI Host (требуется GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Отсутствует часть этой составной модели. Храните все её файлы в одной папке.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Части этой составной модели не совпадают друг с другом или не содержат данных модели.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Локальный движок ИИ и общий менеджер моделей для вашего ПК.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Приватный помощник для чата и документов на вашем ПК.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Современный проводник с мгновенным просмотром и локальными инструментами ИИ.</value></data>

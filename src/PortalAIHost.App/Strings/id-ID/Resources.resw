@@ -959,6 +959,8 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Model GGUF ini untuk difusi gambar atau video dan tidak dapat berjalan di mesin obrolan.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Format file model ini tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Format Safetensors tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Satu bagian dari model terpisah ini hilang. Simpan semua filenya di folder yang sama.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Bagian-bagian model terpisah ini tidak cocok satu sama lain atau tidak berisi data model.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Mesin AI lokal dan pengelola model bersama untuk PC Anda.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Asisten obrolan dan dokumen pribadi yang berjalan di PC Anda.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Penjelajah file modern dengan pratinjau instan dan alat AI lokal.</value></data>

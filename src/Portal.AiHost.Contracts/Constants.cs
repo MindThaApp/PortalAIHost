@@ -443,4 +443,10 @@ public static class DiscoveryUnsupportedReasons
     public const string CorruptGguf = "corrupt_gguf";
     public const string DiffusionGguf = "diffusion_gguf";
     public const string UnsupportedFormat = "unsupported_format";
+
+    /// <summary>A split model is missing one or more of its parts.</summary>
+    public const string SplitIncomplete = "split_incomplete";
+
+    /// <summary>All parts of a split model are present but disagree with each other or hold no tensors.</summary>
+    public const string SplitInvalid = "split_invalid";
 }

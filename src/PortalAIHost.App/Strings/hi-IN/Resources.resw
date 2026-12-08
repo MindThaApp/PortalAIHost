@@ -959,6 +959,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>यह GGUF मॉडल छवि या वीडियो डिफ़्यूज़न के लिए है और चैट इंजन में नहीं चल सकता।</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>यह मॉडल फ़ाइल प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>इस विभाजित मॉडल का एक भाग गायब है। इसकी सभी फ़ाइलें एक ही फ़ोल्डर में रखें।</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>इस विभाजित मॉडल के भाग आपस में मेल नहीं खाते या उनमें मॉडल डेटा नहीं है।</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>आपके पीसी के लिए स्थानीय AI इंजन और साझा मॉडल प्रबंधक।</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>आपके पीसी पर चलने वाला निजी चैट और दस्तावेज़ सहायक।</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>तुरंत पूर्वावलोकन और स्थानीय AI टूल वाला आधुनिक फ़ाइल एक्सप्लोरर।</value></data>

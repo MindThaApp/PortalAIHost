@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Bu GGUF modeli görüntü veya video difüzyonu içindir ve sohbet motorunda çalışamaz.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Bu model dosya biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Bu bölünmüş modelin bir parçası eksik. Tüm dosyalarını aynı klasörde tutun.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Bu bölünmüş modelin parçaları birbiriyle uyuşmuyor veya model verisi içermiyor.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Bilgisayarınız için yerel yapay zeka motoru ve paylaşılan model yöneticisi.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Bilgisayarınızla çalışan gizli sohbet ve belge asistanı.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Anında önizleme ve yerel yapay zeka araçlarına sahip modern dosya gezgini.</value></data>

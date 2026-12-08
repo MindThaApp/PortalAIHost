@@ -826,7 +826,7 @@ public static partial class ModelDiscoveryScanner
                 continue;
             }
 
-            var inspected = InspectModelFile(primary.FullPath, totalSize, primary.SourceApp, displayNameOverride: null);
+            var inspected = InspectModelFile(primary.FullPath, totalSize, primary.SourceApp, displayNameOverride: null, shardPaths: shardPaths);
             if (inspected is not null)
             {
                 var displayName = string.Equals(
@@ -852,7 +852,8 @@ public static partial class ModelDiscoveryScanner
         string fullPath,
         long sizeBytes,
         string sourceApp,
-        string? displayNameOverride)
+        string? displayNameOverride,
+        IReadOnlyList<string>? shardPaths = null)
     {
         var ext = Path.GetExtension(fullPath);
         if (string.Equals(ext, ".safetensors", StringComparison.OrdinalIgnoreCase))
@@ -879,6 +880,23 @@ public static partial class ModelDiscoveryScanner
         try
         {
             var info = GgufReader.Read(fullPath);
+            if (info.TensorCount == 0)
+            {
+                // Only the first file of a split model may carry no tensors; judge the whole set, not this file alone.
+                var setReason = ValidateSplitSet(fullPath, info, shardPaths);
+                if (setReason is not null)
+                {
+                    return new DiscoveredModelEntry(
+                        fullPath,
+                        displayNameOverride ?? Path.GetFileNameWithoutExtension(fullPath),
+                        ModelKinds.Chat,
+                        "",
+                        sizeBytes,
+                        sourceApp,
+                        setReason);
+                }
+            }
+
             var arch = info.Architecture ?? "";
             if (DiffusionArchitectures.Contains(arch))
             {
@@ -921,6 +939,92 @@ public static partial class ModelDiscoveryScanner
         {
             return null;
         }
+    }
+
+    private const long MinPartBytes = 32;
+
+    /// <summary>
+    /// Validates a split model whose first file carries no tensors: every part must be present, readable, agree on the
+    /// split layout and architecture, and together hold at least one tensor. Returns null when the set is usable, or the
+    /// reason it is not. Read-only.
+    /// </summary>
+    internal static string? ValidateSplitSet(string firstPath, GgufInfo first, IReadOnlyList<string>? knownShards)
+    {
+        if (first.SplitCount is not > 1 or > 100_000)
+        {
+            return DiscoveryUnsupportedReasons.SplitInvalid;
+        }
+
+        var total = (int)first.SplitCount.Value;
+        var byIndex = new Dictionary<int, string>();
+        if (knownShards is not null)
+        {
+            foreach (var shard in knownShards)
+            {
+                if (SplitGguf.TryParse(shard, out var part))
+                {
+                    byIndex.TryAdd(part.PartIndex, shard);
+                }
+            }
+        }
+        else if (SplitGguf.FindSiblingShardsWithNearbyFolders(firstPath) is { } found)
+        {
+            foreach (var (index, shard) in found.ShardsByIndex)
+            {
+                byIndex.TryAdd(index, shard);
+            }
+        }
+
+        byIndex[1] = firstPath;
+        if (SplitGguf.TryParse(firstPath, out var firstPart) && firstPart.TotalParts != total)
+        {
+            return DiscoveryUnsupportedReasons.SplitInvalid;
+        }
+
+        for (var i = 2; i <= total; i++)
+        {
+            if (!byIndex.TryGetValue(i, out var path) || !File.Exists(path))
+            {
+                return DiscoveryUnsupportedReasons.SplitIncomplete;
+            }
+        }
+
+        if (new FileInfo(firstPath).Length < MinPartBytes)
+        {
+            return DiscoveryUnsupportedReasons.SplitInvalid;
+        }
+
+        var tensors = first.TensorCount;
+        for (var i = 2; i <= total; i++)
+        {
+            var path = byIndex[i];
+            if (new FileInfo(path).Length < MinPartBytes)
+            {
+                return DiscoveryUnsupportedReasons.SplitInvalid;
+            }
+
+            GgufInfo part;
+            try
+            {
+                part = GgufReader.Read(path, allowEmptySplitPart: true);
+            }
+            catch (GgufFormatException)
+            {
+                return DiscoveryUnsupportedReasons.CorruptGguf;
+            }
+
+            if ((part.SplitCount is not null && part.SplitCount != total)
+                || (part.SplitNo is not null && part.SplitNo != i - 1)
+                || (part.Architecture is not null && first.Architecture is not null
+                    && !string.Equals(part.Architecture, first.Architecture, StringComparison.OrdinalIgnoreCase)))
+            {
+                return DiscoveryUnsupportedReasons.SplitInvalid;
+            }
+
+            tensors += part.TensorCount;
+        }
+
+        return tensors == 0 ? DiscoveryUnsupportedReasons.SplitInvalid : null;
     }
 
 }

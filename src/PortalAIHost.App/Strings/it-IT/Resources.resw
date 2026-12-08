@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Questo modello GGUF è per la diffusione di immagini o video e non può essere eseguito nel motore chat.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Questo formato di modello non è supportato direttamente da Portal AI Host (è richiesto GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Il formato Safetensors non è supportato direttamente da Portal AI Host (è richiesto GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Manca una parte di questo modello suddiviso. Tieni tutti i suoi file nella stessa cartella.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Le parti di questo modello suddiviso non corrispondono tra loro o non contengono dati del modello.</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Motore IA locale e gestore di modelli condiviso per il tuo PC.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Assistente privato per chat e documenti basato sul tuo PC.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Esplora file moderno con anteprima istantanea e strumenti IA locali.</value></data>

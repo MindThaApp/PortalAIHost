@@ -956,6 +956,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>โมเดล GGUF นี้ใช้สำหรับสร้างภาพหรือวิดีโอและไม่สามารถทำงานในเครื่องมือแชทได้</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host ไม่รองรับรูปแบบไฟล์โมเดลนี้โดยตรง (ต้องใช้ GGUF)</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host ไม่รองรับรูปแบบ Safetensors โดยตรง (ต้องใช้ GGUF)</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>ไม่พบบางส่วนของโมเดลที่แบ่งไฟล์นี้ โปรดเก็บไฟล์ทั้งหมดไว้ในโฟลเดอร์เดียวกัน</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>ส่วนต่าง ๆ ของโมเดลที่แบ่งไฟล์นี้ไม่ตรงกันหรือไม่มีข้อมูลโมเดล</value></data>
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>เอนจิน AI บนเครื่องและตัวจัดการโมเดลที่ใช้ร่วมกันสำหรับพีซีของคุณ</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>ผู้ช่วยแชทและเอกสารส่วนตัวที่ประมวลผลบนพีซีของคุณ</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>ตัวจัดการไฟล์สมัยใหม่พร้อมการแสดงตัวอย่างทันทีและเครื่องมือ AI บนเครื่อง</value></data>

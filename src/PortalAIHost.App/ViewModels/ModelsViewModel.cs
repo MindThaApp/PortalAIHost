@@ -89,6 +89,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(m.AdviceSummary)) details.Add(m.AdviceSummary);
         if (m.GoodFor is { Count: > 0 }) details.Add(_s.Format("Vm_GoodFor", string.Join(", ", m.GoodFor)));
         if (m.Caveats is { Count: > 0 }) details.Add(_s.Format("Vm_Caveats", string.Join(", ", m.Caveats)));
+        UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
+        if (!m.Missing && !string.IsNullOrEmpty(UnsupportedTooltip)) details.Add(UnsupportedTooltip);
         AdviceText = string.Join("\n", details);
         MemoryText = m.MemoryNeededBytes > 0 ? _s.Format("Vm_MemoryNeeded", Fmt.Bytes(m.MemoryNeededBytes)) : "";
         LicenceName = m.LicenceName ?? "";
@@ -97,7 +99,6 @@ public sealed partial class ModelRowViewModel : ObservableObject
         SourceBadge = FormatSourceBadge(strings, m.SourceApp);
         Missing = m.Missing;
         UnsupportedReason = m.UnsupportedReason;
-        UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
         Refresh();
     }
 
@@ -208,6 +209,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
             DiscoveryUnsupportedReasons.CorruptGguf => s.Get("Vm_Unsupported_CorruptGguf"),
             DiscoveryUnsupportedReasons.DiffusionGguf => s.Get("Vm_Unsupported_DiffusionGguf"),
             DiscoveryUnsupportedReasons.UnsupportedFormat => s.Get("Vm_Unsupported_Format"),
+            DiscoveryUnsupportedReasons.SplitIncomplete => s.Get("Vm_Unsupported_SplitIncomplete"),
+            DiscoveryUnsupportedReasons.SplitInvalid => s.Get("Vm_Unsupported_SplitInvalid"),
             _ => reason,
         };
     }
