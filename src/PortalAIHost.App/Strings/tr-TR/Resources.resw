@@ -227,8 +227,8 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Yeterli disk alanı yok</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Ayarlar'da klasörü değiştir</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>İndir</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Tüm modelleri gör</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Tüm modelleri gör</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Modelleri indir</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Modelleri indir</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>ETKİN MODEL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>BAĞLI UYGULAMALAR</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Cihazları ve uygulamaları gör</value></data>
@@ -852,7 +852,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellere göz at</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modeller sayfasında etkin indirmeleri aç</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirmeleri aç</value></data>
-  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Tüm modelleri gör</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Modelleri indir</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yüklü ve kullanılabilir modellere göz at</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller</value></data>
   <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modeller</value></data>
@@ -1153,8 +1153,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cihazlar bağlanmadan önce röleden denetlemesini isteyin</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilebilen tüm modellere göz atın</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilebilen tüm modellere göz atın</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir uygulama izin istediğinde bildirim gösterin</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ev PC'sine ulaşmak için rölenin ne zaman kullanılacağını seçin</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sağlık denetimleri</value></data>
@@ -1255,8 +1255,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zaten sahip olduğunuz bir .gguf dosyasını kopyalamadan yerinde bağlayın. Özgün dosyanız asla değiştirilmez, taşınmaz veya silinmez.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zaten sahip olduğunuz bir .gguf dosyasını kopyalamadan yerinde bağlayın. Özgün dosyanız asla değiştirilmez, taşınmaz veya silinmez.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Birden çok parçalı bir modelde herhangi bir parçayı seçin; diğerleri sizin için bulunur.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Birden çok parçalı bir modelde herhangi bir parçayı seçin; diğerleri sizin için bulunur.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1955,4 +1955,18 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Yapay zeka motoru bir bağımsız değişkeni reddetti ({0}).</value></data>
   <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Yapay zeka motoru bir hatayla durdu: {0}</value></data>
   <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Yapay zeka motoru beklenmedik şekilde durdu (kod {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} parça, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Eksik parçalar: {0} / {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Bul...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin eksik parçalarını diskte bulun</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu modelin eksik parçalarını diskte bulun</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>{0} için eksik parçaları bul</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Klasörden yeniden bağla...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} listeden kaldırılacak. Dosyaları diskte bulunmadığı için hiçbir dosya silinmeyecek.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} listeden kaldırıldı (hiçbir dosya silinmedi).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Listeden kaldırıldı</value></data>
 </root>

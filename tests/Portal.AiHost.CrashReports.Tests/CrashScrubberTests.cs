@@ -149,4 +149,17 @@ public class CrashScrubberTests
         Assert.False(CrashReporting.IsEnabled);
         CrashReporting.Report(new InvalidOperationException("x"));
     }
+
+    [Fact]
+    public void ScrubBreadcrumb_AllowsSafeOperationNamesAndStripsPathsOrNonOpCategories()
+    {
+        var safe = CrashScrubber.ScrubBreadcrumb(new Breadcrumb(
+            "model.startup_discovery", "default", new Dictionary<string, string> { ["path"] = @"C:\Secret" }, "host.op", BreadcrumbLevel.Info));
+        Assert.NotNull(safe);
+        Assert.Equal("model.startup_discovery", safe!.Message);
+        Assert.True(safe.Data is null or { Count: 0 });
+
+        Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb("opened", "ui", category: "ui.lifecycle")));
+        Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb(@"C:\Users\Jane\model.gguf", "default", category: "host.op")));
+    }
 }

@@ -150,9 +150,13 @@ public interface IHostControl
     /// </summary>
     Task ImportModelAsync(string path, CancellationToken ct = default);
     Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) => ImportModelAsync(path, ct);
+    Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default) =>
+        paths.Count > 0 ? ImportModelAsync(paths[0], copyIntoStore, ct) : Task.CompletedTask;
 
-    /// <summary>Updates the file path of a missing linked model in place without copying or deleting files.</summary>
+    /// <summary>Updates the file path(s) of a missing linked model in place without copying or deleting files.</summary>
     Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) => Task.CompletedTask;
+    Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default) =>
+        paths.Count > 0 ? RelinkModelAsync(catalogueId, paths[0], ct) : Task.CompletedTask;
     /// <summary>The models folder, to open in Explorer. The host changes nothing.</summary>
     Task<string> GetStoreFolderAsync(CancellationToken ct = default);
     /// <summary>Moves the models to a folder (the host adds its own "Portal AI Host Models" subfolder); progress arrives as <see cref="StoreProgress"/>.</summary>
@@ -358,6 +362,11 @@ public sealed record TryItStats(long? FirstTokenMs, long TotalMs, long Tokens, d
 public interface IModelFilePicker
 {
     Task<string?> PickModelFileAsync();
+    async Task<IReadOnlyList<string>> PickModelFilesAsync()
+    {
+        var single = await PickModelFileAsync().ConfigureAwait(false);
+        return string.IsNullOrEmpty(single) ? [] : [single];
+    }
     Task<string?> PickFolderAsync() => Task.FromResult<string?>(null);
 }
 

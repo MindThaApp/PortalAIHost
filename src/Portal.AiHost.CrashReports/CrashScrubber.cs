@@ -70,6 +70,41 @@ public static partial class CrashScrubber
         return s.Replace(name, "[name]", StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Allows only explicit operation-name breadcrumbs with no paths, URLs, or PII.</summary>
+    public static string? ScrubOperationName(string? operation)
+    {
+        if (string.IsNullOrWhiteSpace(operation))
+        {
+            return null;
+        }
+
+        var scrubbed = ScrubText(operation.Trim());
+        if (string.IsNullOrWhiteSpace(scrubbed)
+            || scrubbed.Contains(PathMark, StringComparison.Ordinal)
+            || scrubbed.Contains(TextMark, StringComparison.Ordinal)
+            || scrubbed.Contains("[url]", StringComparison.Ordinal)
+            || scrubbed.Contains("[email]", StringComparison.Ordinal)
+            || scrubbed.Contains("[ip]", StringComparison.Ordinal)
+            || scrubbed.Contains("[name]", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return scrubbed.Length > 64 ? scrubbed[..64] : scrubbed;
+    }
+
+    /// <summary>Drops all automatic breadcrumbs; permits only safe host/app operation breadcrumbs with no data dictionary.</summary>
+    public static Breadcrumb? ScrubBreadcrumb(Breadcrumb? b)
+    {
+        if (b is null || b.Category is not ("host.op" or "app.op"))
+        {
+            return null;
+        }
+
+        var msg = ScrubOperationName(b.Message);
+        return msg is null ? null : new Breadcrumb(msg, b.Type ?? "default", null, b.Category, b.Level);
+    }
+
     /// <summary>The Sentry callback: cleans the event in place and returns it.</summary>
     public static SentryEvent? Scrub(SentryEvent? e)
     {

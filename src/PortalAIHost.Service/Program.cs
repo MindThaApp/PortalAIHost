@@ -163,6 +163,14 @@ internal static class Program
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
 
+        BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
+        TaskScheduler.UnobservedTaskException += static (_, e) =>
+        {
+            e.SetObserved();
+            var inner = e.Exception.Flatten().InnerException ?? e.Exception;
+            CrashReporting.AddOperationBreadcrumb("unobserved_task:" + inner.GetType().Name);
+        };
+
         shell.ShowRequested += (_, page) => OpenWindow(paths, page);
         if (launch == LaunchMode.Open && LaunchArgs.IsProtocol(args))
         {
@@ -190,8 +198,8 @@ internal static class Program
             // Right-click menu: Open, Load or Unload the chat model (as the window's button), Stop host (keep window open), Exit.
             tray.ExtraMenu = () => shell.TrayModelActionNow() switch
             {
-                "load" => [new TrayMenuEntry(shell.LoadModelTrayLabel, () => _ = shell.TrayLoadOrUnloadAsync("load"))],
-                "unload" => [new TrayMenuEntry(shell.UnloadModelTrayLabel, () => _ = shell.TrayLoadOrUnloadAsync("unload"))],
+                "load" => [new TrayMenuEntry(shell.LoadModelTrayLabel, () => shell.TrayLoadOrUnloadAsync("load").Observe("tray.load"))],
+                "unload" => [new TrayMenuEntry(shell.UnloadModelTrayLabel, () => shell.TrayLoadOrUnloadAsync("unload").Observe("tray.unload"))],
                 _ => [],
             };
             if (!paths.TestMode)
@@ -202,7 +210,7 @@ internal static class Program
                 tray.BalloonClicked += (_, page) => shell.RequestShow(page);
             }
 
-            tray.Resumed += (_, _) => _ = shell.OnResumeAsync();
+            tray.Resumed += (_, _) => shell.OnResumeAsync().Observe("host.resume");
             tray.SessionEnding += (_, _) => shell.StopForSessionEnd(SessionEndBudget);
         }
         catch (InvalidOperationException)

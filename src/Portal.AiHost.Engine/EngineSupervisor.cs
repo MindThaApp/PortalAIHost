@@ -106,11 +106,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         _o = options;
         if (_o.IdleUnloadPolicy is { } policy)
         {
-            _ = Task.Run(() => IdleLoopAsync(policy, TimeSpan.FromSeconds(2)));
+            Task.Run(() => IdleLoopAsync(policy, TimeSpan.FromSeconds(2))).Observe("engine.idle_loop");
         }
         else if (_o.IdleUnloadAfter is { } idle)
         {
-            _ = Task.Run(() => IdleLoopAsync(() => idle, TimeSpan.FromMilliseconds(Math.Clamp(idle.TotalMilliseconds / 4, 20, 5000))));
+            Task.Run(() => IdleLoopAsync(() => idle, TimeSpan.FromMilliseconds(Math.Clamp(idle.TotalMilliseconds / 4, 20, 5000)))).Observe("engine.idle_loop");
         }
     }
 
@@ -532,8 +532,8 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
 
         SetState(EngineState.Ready, 1, null, spec);
-        _ = Task.Run(() => WatchAsync(run));
-        _ = Task.Run(() => HeartbeatAsync(run));
+        Task.Run(() => WatchAsync(run)).Observe("engine.watch");
+        Task.Run(() => HeartbeatAsync(run)).Observe("engine.heartbeat");
         return run;
     }
 

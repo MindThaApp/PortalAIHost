@@ -1,5 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.CrashReports;
 using Portal.Shell.Flyouts;
 using PortalAIHost.App.Services;
 
@@ -21,6 +23,13 @@ public partial class App : Application
     {
         InitializeComponent();
         PortalAIHost.App.ViewModels.FriendlyError.Log = ex => DebugLog.Write("Handled: " + ex);
+        BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
+        TaskScheduler.UnobservedTaskException += static (_, e) =>
+        {
+            e.SetObserved();
+            var inner = e.Exception.Flatten().InnerException ?? e.Exception;
+            CrashReporting.AddOperationBreadcrumb("unobserved_task:" + inner.GetType().Name);
+        };
 #if DEBUG
         UnhandledException += (_, e) => DebugLog.Write("UnhandledException: " + e.Message + Environment.NewLine + e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => DebugLog.Write("AppDomain.UnhandledException: " + e.ExceptionObject);
@@ -100,7 +109,7 @@ public partial class App : Application
             StopHost = strings.Get("TrayMenuStopHost"),
             Exit = strings.Get("TrayMenuExit"),
         };
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -110,7 +119,7 @@ public partial class App : Application
             {
                 Interlocked.Exchange(ref _trayLabelsSynced, 0);
             }
-        });
+        }).Observe("app.sync_tray_labels");
     }
 
     private void OnRedirected(AppActivationArguments e)
@@ -201,7 +210,7 @@ public partial class App : Application
         WindowShow.Open(window);
         // A new install opens the welcome first, so the main window stays hidden until that is decided.
         if (!AppServices.Shell.State.FirstRunDone) window.HideForWelcome();
-        _ = window.StartAsync();
+        window.StartAsync().Observe("app.window_start");
         return window;
     }
 

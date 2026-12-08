@@ -27,8 +27,8 @@ public sealed class SplitGgufServerTests
         return ms.ToArray();
     }
 
-    private static ModelCenter NewCenter(ModelStore store, ConcurrentQueue<StoreProgressEvent> events) =>
-        new(store, null, null, null, () => new HostSettings(), _ => null, _ => Task.CompletedTask)
+    private static ModelCenter NewCenter(ModelStore store, ConcurrentQueue<StoreProgressEvent> events, ConcurrentQueue<DownloadProgressEvent>? downloads = null) =>
+        new(store, null, null, null, () => new HostSettings(), _ => null, e => { downloads?.Enqueue(e); return Task.CompletedTask; })
         {
             Hooks = new ModelCenterHooks
             {
@@ -137,5 +137,83 @@ public sealed class SplitGgufServerTests
         Assert.True(File.Exists(p1));
         Assert.True(File.Exists(p2));
         Assert.True(File.Exists(p3));
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task MultiPathImport_IncompleteFindIt_MissingRemoveNoFilesDeleted_AndFolderRelink()
+    {
+        using var root = new TestRoot();
+        var srcDir = root.Sub("multi-import");
+        var extraDir = root.Sub("part3-dir");
+        var p1 = Path.Combine(srcDir, "qwen-split-00001-of-00003.gguf");
+        var p2 = Path.Combine(srcDir, "qwen-split-00002-of-00003.gguf");
+        var p3 = Path.Combine(extraDir, "qwen-split-00003-of-00003.gguf");
+        var b1 = GgufHeader("Qwen Split", filler: 2048);
+        var b2 = new byte[3000];
+        var b3 = new byte[4000];
+        File.WriteAllBytes(p1, b1);
+        File.WriteAllBytes(p2, b2);
+
+        using var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "store"));
+        var events = new ConcurrentQueue<StoreProgressEvent>();
+        var center = NewCenter(store, events);
+
+        // Multi-path import with part 3 missing links in place and surfaces SplitIncomplete + MissingParts = [3].
+        await await center.StartImportAsync([p1, p2], CancellationToken.None, copyIntoStore: false, allowIncompleteSplit: true);
+        var before = await center.ListAsync(CancellationToken.None);
+        var partial = Assert.Single(before.Models);
+        Assert.Equal(3, partial.SplitPartCount);
+        Assert.Equal([3], partial.MissingParts);
+        Assert.Equal(DiscoveryUnsupportedReasons.SplitIncomplete, partial.UnsupportedReason);
+
+        // User locates part 3 in extraDir via "Find it..." / folder relink.
+        File.WriteAllBytes(p3, b3);
+        await center.RelinkAsync(partial.Id, [extraDir], CancellationToken.None);
+        var after = await center.ListAsync(CancellationToken.None);
+        var complete = Assert.Single(after.Models);
+        Assert.Equal(3, complete.SplitPartCount);
+        Assert.Null(complete.MissingParts);
+        Assert.Null(complete.UnsupportedReason);
+
+        // Bug 4 in ModelCenter: missing user-* model removal leaves identical copies elsewhere untouched and reports no files deleted.
+        var userStoreDir = Path.Combine(root.Path, "user-store");
+        Guid userStoreId;
+        using (var init = ModelStore.OpenOrCreate(userStoreDir))
+        {
+            userStoreId = init.Location.StoreId;
+        }
+        var otherCopy = Path.Combine(root.Sub("intact-other"), "dup.gguf");
+        File.WriteAllBytes(otherCopy, b1);
+        var sha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(b1));
+        var missingManifest = new
+        {
+            version = 1,
+            store_id = userStoreId,
+            models = new[]
+            {
+                new
+                {
+                    id = "user-missing",
+                    display_name = "Missing User Model",
+                    kind = ModelKinds.Chat,
+                    engine = EngineKinds.LlamaServer,
+                    origin = "Catalogue",
+                    user_added = true,
+                    folder = "user-missing",
+                    files = new[]
+                    {
+                        new { name = "dup.gguf", path = Path.Combine("user-missing", "dup.gguf"), size = (long)b1.Length, sha256 = sha, state = "Verified" },
+                    },
+                },
+            },
+        };
+        File.WriteAllText(Path.Combine(userStoreDir, "store.json"), JsonSerializer.Serialize(missingManifest));
+        using var userStore = ModelStore.OpenOrCreate(userStoreDir);
+        var userEvents = new ConcurrentQueue<StoreProgressEvent>();
+        var downloadEvents = new ConcurrentQueue<DownloadProgressEvent>();
+        var userCenter = NewCenter(userStore, userEvents, downloadEvents);
+        await userCenter.RemoveAsync("user-missing", CancellationToken.None);
+        Assert.Contains(downloadEvents, e => e.Message is { } m && m.Contains("no files deleted", StringComparison.OrdinalIgnoreCase));
+        Assert.True(File.Exists(otherCopy));
     }
 }

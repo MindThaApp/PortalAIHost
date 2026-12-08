@@ -558,6 +558,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             _downloads.Remove(catalogueId);
             DamagedIds.Remove(catalogueId);
             var i = _models.FindIndex(m => m.Id == catalogueId);
+            var wasMissing = i >= 0 && _models[i].Missing;
             if (i >= 0) _models[i] = With(_models[i], installed: false, active: false);
             if (wasActive) _activeId = switchToId;
         }
@@ -633,7 +634,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     /// <summary>Paths passed to "Add your own model" (path, copyIntoStore).</summary>
     public List<string> Imports { get; } = new();
     public List<(string Path, bool CopyIntoStore)> ImportCalls { get; } = new();
+    public List<IReadOnlyList<string>> ImportBatches { get; } = new();
     public List<(string Id, string Path)> Relinks { get; } = new();
+    public List<(string Id, IReadOnlyList<string> Paths)> RelinkBatches { get; } = new();
 
     /// <summary>When set, the next import is refused up front with this message.</summary>
     public string? RefuseImport { get; set; }
@@ -643,6 +646,63 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public Task ImportModelAsync(string path, CancellationToken ct = default) =>
         ImportModelAsync(path, copyIntoStore: false, ct);
+
+    public Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default)
+    {
+        if (paths.Count == 0) return Task.CompletedTask;
+        ImportBatches.Add(paths.ToArray());
+        if (!copyIntoStore && Portal.AiHost.Core.Store.SplitGguf.TryParse(paths[0], out var anchor))
+        {
+            if (RefuseImport is { } why) throw new HostRequestException(ErrorCodes.InvalidRequest, why);
+            foreach (var p in paths)
+            {
+                Imports.Add(p);
+                ImportCalls.Add((p, copyIntoStore));
+            }
+
+            if (HoldImport)
+            {
+                StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
+                return Task.CompletedTask;
+            }
+
+            var part1 = Path.Combine(
+                anchor.Directory,
+                $"{anchor.Prefix}-00001-of-{anchor.TotalParts:00000}{Path.GetExtension(paths[0])}");
+            var id = "external-" + Path.GetFileNameWithoutExtension(part1).ToLowerInvariant();
+            var presentParts = new HashSet<int>();
+            foreach (var p in paths)
+            {
+                if (Portal.AiHost.Core.Store.SplitGguf.TryParse(p, out var parsed) && string.Equals(parsed.SequenceKey, anchor.SequenceKey, StringComparison.Ordinal))
+                {
+                    presentParts.Add(parsed.PartIndex);
+                }
+            }
+
+            var missing = Enumerable.Range(1, anchor.TotalParts).Where(n => !presentParts.Contains(n)).ToList();
+            lock (_gate)
+            {
+                _models.RemoveAll(m => m.Id == id);
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = id,
+                    DisplayName = anchor.Prefix,
+                    SizeBytes = 100L * Math.Max(1, presentParts.Count),
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    FilePath = part1,
+                    SplitPartCount = anchor.TotalParts,
+                    MissingParts = missing.Count > 0 ? missing : null,
+                });
+            }
+
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, BytesDone = 0, BytesTotal = 100, Message = $"Linked {anchor.Prefix} in place." });
+            return Task.CompletedTask;
+        }
+
+        return ImportModelAsync(paths[0], copyIntoStore, ct);
+    }
 
     public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default)
     {
@@ -693,6 +753,13 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + name + "." });
         }
         return Task.CompletedTask;
+    }
+
+    public Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default)
+    {
+        if (paths.Count == 0) return Task.CompletedTask;
+        RelinkBatches.Add((catalogueId, paths.ToArray()));
+        return RelinkModelAsync(catalogueId, paths[0], ct);
     }
 
     public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default)
@@ -2295,6 +2362,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         FitsThisPc = m.FitsThisPc, Reason = m.Reason, UserAdded = m.UserAdded,
         ExistingCopy = m.ExistingCopy, FilePath = m.FilePath,
         SourceApp = m.SourceApp, Missing = m.Missing, UnsupportedReason = m.UnsupportedReason,
+        SplitPartCount = m.SplitPartCount, MissingParts = m.MissingParts,
         Category = m.Category, ComingSoon = m.ComingSoon, MinVramGb = m.MinVramGb, RecommendedVramGb = m.RecommendedVramGb,
         Damaged = m.Installed && DamagedIds.Contains(m.Id),
         LastUsedAt = m.Installed ? DateTimeOffset.UtcNow.AddDays(-2) : null,

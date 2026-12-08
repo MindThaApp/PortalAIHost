@@ -227,8 +227,8 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Spazio su disco insufficiente</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Cambia cartella nelle Impostazioni</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Scarica</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Vedi tutti i modelli</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Vedi tutti i modelli</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Scarica modelli</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Scarica modelli</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>MODELLO ATTIVO</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>APP COLLEGATE</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Vedi dispositivi e app</value></data>
@@ -852,7 +852,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sfoglia modelli</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Apri i download attivi nella pagina Modelli</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apri download</value></data>
-  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Vedi tutti i modelli</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Scarica modelli</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sfoglia i modelli installati e disponibili</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modelli</value></data>
   <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modelli</value></data>
@@ -1153,8 +1153,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Richiedi che il relay controlli i dispositivi prima che si connettano</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Libera la memoria usata dal modello. Il file del modello resta su disco.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Libera la memoria usata dal modello. Il file del modello resta su disco.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sfoglia tutti i modelli che si possono scaricare</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sfoglia tutti i modelli che si possono scaricare</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mostra un avviso quando un'app chiede il permesso</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli quando usare il relay per raggiungere il PC di casa</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Controlli dello stato</value></data>
@@ -1255,8 +1255,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Collega sul posto un file .gguf già presente senza copiarlo. Il file originale non viene mai modificato, spostato o eliminato.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Collega sul posto un file .gguf già presente senza copiarlo. Il file originale non viene mai modificato, spostato o eliminato.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Per un modello diviso in più parti, scegli una qualsiasi parte; le altre verranno trovate automaticamente.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Per un modello diviso in più parti, scegli una qualsiasi parte; le altre verranno trovate automaticamente.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1955,4 +1955,18 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Il motore IA ha rifiutato un argomento ({0}).</value></data>
   <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Il motore IA si è arrestato con un errore: {0}</value></data>
   <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Il motore IA si è arrestato in modo imprevisto (codice {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Trova un modello da scaricare</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} parti, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Parti mancanti: {0} di {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Trova...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Individua su disco le parti mancanti di questo modello</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Individua su disco le parti mancanti di questo modello</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Trova parti mancanti per {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Ricollega da cartella...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} verrà rimosso dall'elenco. I file mancano sul disco, quindi nessun file verrà eliminato.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} rimosso dall'elenco (nessun file eliminato).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Rimosso dall'elenco</value></data>
 </root>

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Portal.AiHost.Contracts;
 
 namespace Portal.AiHost.Platform.Windows.Tray;
 
@@ -403,7 +404,7 @@ public sealed unsafe partial class TrayIcon : IDisposable
         else if (extra is not null && cmd >= CmdExtraFirst && cmd - CmdExtraFirst < extra.Count)
         {
             var action = extra[cmd - CmdExtraFirst].Invoke;
-            _ = Task.Run(action);
+            Task.Run(action).Observe("tray.extra_menu");
         }
     }
 

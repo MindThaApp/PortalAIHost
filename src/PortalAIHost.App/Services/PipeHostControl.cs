@@ -140,8 +140,29 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) =>
         SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path, CopyIntoStore = copyIntoStore }, AiHostJsonContext.Default.ImportModelCommand, ct);
 
+    public Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default) =>
+        paths.Count == 0
+            ? Task.CompletedTask
+            : SendAsync(ControlTypes.ImportModel, new ImportModelCommand
+            {
+                Path = paths[0],
+                Paths = paths.ToList(),
+                CopyIntoStore = copyIntoStore,
+                AllowIncomplete = !copyIntoStore,
+            }, AiHostJsonContext.Default.ImportModelCommand, ct);
+
     public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) =>
         SendAsync(ControlTypes.RelinkModel, new RelinkModelCommand { CatalogueId = catalogueId, Path = newPath }, AiHostJsonContext.Default.RelinkModelCommand, ct);
+
+    public Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default) =>
+        paths.Count == 0
+            ? Task.CompletedTask
+            : SendAsync(ControlTypes.RelinkModel, new RelinkModelCommand
+            {
+                CatalogueId = catalogueId,
+                Path = paths[0],
+                Paths = paths.ToList(),
+            }, AiHostJsonContext.Default.RelinkModelCommand, ct);
 
     public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.GroupSplitModels, AiHostJsonContext.Default.GroupSplitModelsResult, ct);
@@ -601,7 +622,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         }
 
         channel.EventReceived -= OnEvent;
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -610,7 +631,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
             {
             }
-        });
+        }).Observe("pipe.drop_channel");
         if (!_hostStoppingExit)
         {
             StatusChanged?.Invoke(HostSnapshot.NoHost);

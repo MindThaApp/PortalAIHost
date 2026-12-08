@@ -193,7 +193,7 @@ public sealed class ControlPipeClient : IAsyncDisposable
         EventReceived += Handler;
         try
         {
-            using var stopper = ct.Register(() => _ = ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None));
+            using var stopper = ct.Register(() => ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None).Observe("pipe.try_it_cancel"));
             var answer = await ExchangeAsync(ControlTypes.TryItStream,
                 JsonSerializer.SerializeToElement(new TryItRequest { Request = request, RunId = runId }, AiHostJsonContext.Default.TryItRequest),
                 CancellationToken.None).ConfigureAwait(false);

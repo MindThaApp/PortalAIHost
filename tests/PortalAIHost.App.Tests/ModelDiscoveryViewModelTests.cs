@@ -202,4 +202,52 @@ public class ModelDiscoveryViewModelTests
         Assert.False(vm.HasWatchedFolders);
         Assert.Empty(vm.WatchedFolders);
     }
+
+    [Fact]
+    public async Task Bug4And6_MissingUserAddedModel_CanBeRelinkedFromFileOrFolder_AndRemoveSaysNoFilesDeleted()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        rig.Host.AddModel(new CatalogueModelSummary
+        {
+            Id = "user-missing-1",
+            DisplayName = "My Missing Model",
+            Kind = ModelKinds.Chat,
+            SizeBytes = 10_000_000_000,
+            Installed = true,
+            UserAdded = true,
+            Missing = true,
+            FilePath = @"C:\Missing\model.gguf",
+        });
+
+        var picker = new FakeDiscoveryPicker(filePath: @"D:\Relocated\model.gguf", folderPath: @"D:\RelocatedFolder");
+        using var vm = new ModelsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs, picker: picker);
+        await vm.LoadAsync();
+
+        var missing = vm.Models.Single(m => m.Id == "user-missing-1");
+        Assert.True(missing.CanRelink);
+        Assert.True(missing.CanRelinkFromFolder);
+        Assert.True(missing.CanRemoveMissing);
+        Assert.Equal("", missing.FreesText);
+        Assert.StartsWith("Vm_RemoveMissingBody:", missing.RemoveBody);
+
+        await missing.RelinkFromFolderCommand.ExecuteAsync(null);
+        Assert.Contains(("user-missing-1", @"D:\RelocatedFolder"), rig.Host.Relinks);
+
+        rig.Dialogs.Answer = true;
+        rig.Host.AddModel(new CatalogueModelSummary
+        {
+            Id = "user-missing-2",
+            DisplayName = "Vanished Model",
+            Kind = ModelKinds.Chat,
+            SizeBytes = 10_000_000_000,
+            Installed = true,
+            UserAdded = true,
+            Missing = true,
+        });
+        await vm.LoadAsync();
+        var missing2 = vm.Models.Single(m => m.Id == "user-missing-2");
+        await missing2.RemoveCommand.ExecuteAsync(null);
+        Assert.True(vm.HasRemoveNotice);
+        Assert.StartsWith("Vm_RemovedNoFilesDeleted:", vm.RemoveNotice);
+    }
 }

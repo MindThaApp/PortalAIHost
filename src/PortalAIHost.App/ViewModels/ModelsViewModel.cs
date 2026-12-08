@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Store;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -45,8 +46,16 @@ public sealed partial class ModelRowViewModel : ObservableObject
         VramHintText = NeedsHighVram ? strings.Get("Vm_VramNeeds12Plus") : "";
         Name = m.DisplayName;
         SizeBytes = m.SizeBytes;
+        SplitPartCount = m.SplitPartCount;
+        MissingParts = m.MissingParts ?? [];
+        HasMissingParts = MissingParts.Count > 0;
+        MissingPartsText = HasMissingParts
+            ? strings.Format("Vm_PartsMissing", string.Join(", ", MissingParts), SplitPartCount > 0 ? SplitPartCount : MissingParts[^1])
+            : "";
         RequiredDiskBytes = m.SizeBytes > 0 ? m.SizeBytes + (long)(m.SizeBytes * 0.02) + (2L << 30) : 0;
-        SizeText = Fmt.Bytes(m.SizeBytes);
+        SizeText = m.SplitPartCount > 1
+            ? strings.Format("Vm_SplitPartsSize", m.SplitPartCount, Fmt.Bytes(m.SizeBytes))
+            : Fmt.Bytes(m.SizeBytes);
         var stars = Fmt.StarScale(m.Quality);
         QualityScore = m.Quality;
         QualityText = Fmt.Stars(stars);
@@ -162,6 +171,10 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string Name { get; }
     public long SizeBytes { get; }
     public string SizeText { get; }
+    public int SplitPartCount { get; }
+    public IReadOnlyList<int> MissingParts { get; }
+    public bool HasMissingParts { get; }
+    public string MissingPartsText { get; }
     public double QualityScore { get; }
 
     /// <summary>"Last used 3 days ago" or "Not used yet". Empty for models that are not installed.</summary>
@@ -220,8 +233,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
     /// <summary>The licence name shown as the link text.</summary>
     public string LicenceText => _s.Format("Vm_Licence", LicenceName);
 
-    /// <summary>"This frees 4.2 GB." from the listing's file size. Empty for a model added in place or when unknown.</summary>
-    public string FreesText => ExistingCopy || SizeBytes <= 0 ? "" : _s.Format("Vm_RemoveFrees", Fmt.Bytes(SizeBytes));
+    /// <summary>"This frees 4.2 GB." from the listing's file size. Empty for a model added in place, a missing model, or when unknown.</summary>
+    public string FreesText => ExistingCopy || Missing || SizeBytes <= 0 ? "" : _s.Format("Vm_RemoveFrees", Fmt.Bytes(SizeBytes));
 
     /// <summary>Body of the remove confirmation: what is removed (and that the model in use is unloaded first), then the space it frees.</summary>
     public string RemoveBody
@@ -229,6 +242,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         get
         {
             if (ExistingCopy) return _s.Format("Vm_StopUsingBody", Name, FilePath ?? "");
+            if (Missing) return _s.Format("Vm_RemoveMissingBody", Name);
             var body = _s.Format(UserAdded ? "Vm_RemoveUserBody" : Active ? "Vm_RemoveActiveBody" : "Vm_RemoveBody", Name);
             body += "\n\n" + _s.Get("Vm_RemoveRecycleNote");
             return FreesText.Length == 0 ? body : body + "\n\n" + FreesText;
@@ -284,6 +298,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string AutoCheck => _s.Format("Vm_AutoCheck", Name);
     public string AutoRedownload => _s.Format("Vm_AutoRedownload", Name);
     public string AutoRelink => _s.Format("Vm_AutoRelink", Name);
+    public string AutoFindIt => _s.Format("Vm_AutoFindIt", Name);
 
     [ObservableProperty] private bool _installed;
     [ObservableProperty] private bool _active;
@@ -316,6 +331,9 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _canCheck;
     [ObservableProperty] private bool _canRedownload;
     [ObservableProperty] private bool _canRelink;
+    [ObservableProperty] private bool _canFindMissingParts;
+    [ObservableProperty] private bool _canRemoveMissing;
+    [ObservableProperty] private bool _canRelinkFromFolder;
     [ObservableProperty] private bool _canCopyIntoStore;
     [ObservableProperty] private bool _hasSecondaryActions;
 
@@ -413,13 +431,16 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanShowInFolder = FilePath is { Length: > 0 } fp && !Missing && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
-        CanRelink = !InOldFolder && ExistingCopy && Missing && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanRelink = !InOldFolder && Missing && !HasMissingParts && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanFindMissingParts = !InOldFolder && HasMissingParts && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanRemoveMissing = CanRelink || CanFindMissingParts;
+        CanRelinkFromFolder = !InOldFolder && (Missing || HasMissingParts) && !Removing && !Checking && !ReadOnlyDiscovery;
         CanCopyIntoStore = !InOldFolder && Installed && ExistingCopy && !Missing && !IsUnsupported && !ReadOnlyDiscovery && !Removing && !Checking
             && FilePath is { Length: > 0 } fpCopy && fpCopy.EndsWith(".gguf", StringComparison.OrdinalIgnoreCase);
-        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanCopyIntoStore || CanStopUsing || CanRemove;
+        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanCopyIntoStore || CanStopUsing || CanRemove || CanRelinkFromFolder;
         if (ReadOnlyDiscovery)
         {
-            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = CanRelink = CanCopyIntoStore = ShowProgress = false;
+            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = CanRelink = CanFindMissingParts = CanRemoveMissing = CanRelinkFromFolder = CanCopyIntoStore = ShowProgress = false;
             CanShowInFolder = FilePath is { Length: > 0 } fp2 && File.Exists(fp2);
             HasSecondaryActions = HasLocation;
             TooBig = false;
@@ -436,7 +457,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         {
             ShowProgress = true;
             ProgressText = _s.Get("Vm_Removing");
-            CanPause = CanResume = CanCancel = CanDownload = CanRelink = CanCopyIntoStore = false;
+            CanPause = CanResume = CanCancel = CanDownload = CanRelink = CanFindMissingParts = CanRemoveMissing = CanRelinkFromFolder = CanCopyIntoStore = false;
         }
 
         TooBig = !FitsThisPc && !Installed && !ComingSoon;
@@ -497,6 +518,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [RelayCommand] private Task CancelCheckAsync() => _owner.CancelStoreOperationAsync();
     [RelayCommand] private Task RedownloadAsync() => _owner.RedownloadAsync(this);
     [RelayCommand] private Task RelinkAsync() => _owner.RelinkAsync(this);
+    [RelayCommand] private Task RelinkFromFolderAsync() => _owner.RelinkFromFolderAsync(this);
     [RelayCommand] private Task CopyIntoHostAsync() => _owner.CopyIntoHostAsync(this);
 }
 
@@ -620,6 +642,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     /// <summary>Why the last removal failed; the row was put back as it was.</summary>
     [ObservableProperty] private string _removeFailure = "";
     [ObservableProperty] private bool _hasRemoveFailure;
+    [ObservableProperty] private string _removeNotice = "";
+    [ObservableProperty] private bool _hasRemoveNotice;
 
     /// <summary>Active model load failure and diagnostic details (for Copy details).</summary>
     [ObservableProperty] private string _loadFailureMessage = "";
@@ -850,6 +874,9 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     {
         HasRemoveFailure = false;
         RemoveFailure = "";
+        HasRemoveNotice = false;
+        RemoveNotice = "";
+        var wasMissing = row.Missing;
         row.Removing = true; // same frame: "Removing..."
         var error = row.StoreFolder is { } old
             ? await TryAsync(() => _shell.Host.RemoveOldModelAsync(row.Id, old))
@@ -866,7 +893,15 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
             return false;
         }
 
-        _ui.Post(() => ErrorLine = "");
+        _ui.Post(() =>
+        {
+            ErrorLine = "";
+            if (wasMissing)
+            {
+                RemoveNotice = _s.Format("Vm_RemovedNoFilesDeleted", row.Name);
+                HasRemoveNotice = true;
+            }
+        });
         await LoadAsync();
         return true;
     }
@@ -956,30 +991,75 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>
-    /// "Add your own model": picks a .gguf file and links it in place by default (zero copy, read-only).
-    /// Progress and the result arrive as events.
+    /// "Add your own model": picks one or more .gguf files (including any part of a split set) and links in place
+    /// by default (zero copy, read-only). Progress and the result arrive as events.
     /// </summary>
     [RelayCommand]
     private async Task AddOwnModelAsync()
     {
         if (_picker is null || StoreBusy) return;
-        var path = await _picker.PickModelFileAsync();
-        if (string.IsNullOrEmpty(path)) return;
+        var picked = await _picker.PickModelFilesAsync();
+        if (picked.Count == 0) return;
+        var groups = GroupPickedSplitPaths(picked);
         _ui.Post(() => { StoreBusy = true; StoreBusyPercent = 0; StoreBusyLine = _s.Get("Vm_LinkRunning"); });
-        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path, copyIntoStore: false));
-        if (error is not null)
+        foreach (var group in groups)
         {
-            _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });
+            var error = await TryAsync(() => _shell.Host.ImportModelAsync(group, copyIntoStore: false));
+            if (error is not null)
+            {
+                _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });
+                return;
+            }
         }
     }
 
-    /// <summary>Picks the new location on disk for a missing linked model and updates the link in place.</summary>
+    private static List<IReadOnlyList<string>> GroupPickedSplitPaths(IReadOnlyList<string> picked)
+    {
+        var result = new List<IReadOnlyList<string>>();
+        var splitBuckets = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in picked)
+        {
+            if (string.IsNullOrWhiteSpace(path)) continue;
+            if (SplitGguf.TryParse(path, out var split))
+            {
+                var key = split.SequenceKey;
+                if (!splitBuckets.TryGetValue(key, out var list))
+                {
+                    list = [];
+                    splitBuckets[key] = list;
+                    result.Add(list);
+                }
+
+                list.Add(path);
+            }
+            else
+            {
+                result.Add([path]);
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>Picks the new location(s) on disk for a missing model or incomplete split set and updates links in place.</summary>
     public async Task RelinkAsync(ModelRowViewModel row)
     {
         if (_picker is null) return;
-        var newPath = await _picker.PickModelFileAsync();
-        if (string.IsNullOrEmpty(newPath)) return;
-        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, newPath)))
+        var picked = await _picker.PickModelFilesAsync();
+        if (picked.Count == 0) return;
+        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, picked)))
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Picks a folder containing a moved model (or missing split parts) and updates links in place.</summary>
+    public async Task RelinkFromFolderAsync(ModelRowViewModel row)
+    {
+        if (_picker is null) return;
+        var folder = await _picker.PickFolderAsync();
+        if (string.IsNullOrEmpty(folder)) return;
+        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, [folder])))
         {
             await LoadAsync();
         }

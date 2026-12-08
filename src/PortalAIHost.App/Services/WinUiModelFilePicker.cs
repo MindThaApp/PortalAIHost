@@ -10,12 +10,27 @@ public sealed class WinUiModelFilePicker : IModelFilePicker
 
     public async Task<string?> PickModelFileAsync()
     {
-        if (WindowHandle == IntPtr.Zero) return null;
+        var files = await PickModelFilesAsync();
+        return files.Count > 0 ? files[0] : null;
+    }
+
+    public async Task<IReadOnlyList<string>> PickModelFilesAsync()
+    {
+        if (WindowHandle == IntPtr.Zero) return [];
         var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Downloads, ViewMode = PickerViewMode.List };
         picker.FileTypeFilter.Add(".gguf");
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WindowHandle);
-        var file = await picker.PickSingleFileAsync();
-        return file?.Path;
+        var files = await picker.PickMultipleFilesAsync();
+        if (files is null || files.Count == 0) return [];
+        var result = new List<string>(files.Count);
+        foreach (var file in files)
+        {
+            if (!string.IsNullOrWhiteSpace(file?.Path))
+            {
+                result.Add(file.Path);
+            }
+        }
+        return result;
     }
 
     public async Task<string?> PickFolderAsync()

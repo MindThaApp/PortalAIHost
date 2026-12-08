@@ -16,6 +16,37 @@ public interface IModelStoreDiscovery : IModelStore
         throw new NotSupportedException();
 
     /// <summary>
+    /// Relinks a missing model (or incomplete split set) from picked file(s) or folder(s), matching by FileId / size + hash,
+    /// updating <c>store.json</c> paths in place without copying or deleting any files.
+    /// </summary>
+    Task<StoredModel> RelinkModelAsync(
+        string modelId,
+        IReadOnlyList<string> pickedPaths,
+        IReadOnlyList<string>? extraSearchRoots,
+        CancellationToken ct) =>
+        throw new NotSupportedException();
+
+    /// <summary>
+    /// Links one or more user-picked GGUF files in place (registering split sets as one entry keyed on part 1),
+    /// searching watched/known/own loose folders for missing parts. Never copies files.
+    /// </summary>
+    Task<StoredModel> LinkInPlaceAsync(
+        IReadOnlyList<string> pickedPaths,
+        IReadOnlyList<string> searchRoots,
+        bool allowIncompleteSplit,
+        CancellationToken ct) =>
+        throw new NotSupportedException();
+
+    /// <summary>
+    /// On startup: heals moved files in <c>store.json</c>, migrates and self-arranges legacy per-part split entries
+    /// across any valid folders, and indexes loose complete split sets inside Host's own <c>models\</c> folder.
+    /// </summary>
+    Task<IReadOnlyList<StoredModel>> ReconcileAndMigrateOnStartupAsync(
+        IReadOnlyList<string> searchRoots,
+        CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<StoredModel>>([]);
+
+    /// <summary>
     /// Looks again at linked models marked unsupported because their GGUF could not be read (including split sets) and
     /// clears the mark for any that now pass. Read-only on the files; returns the models that changed.
     /// </summary>
@@ -56,7 +87,7 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     }
 
                     var full = Path.GetFullPath(candidate);
-                    if (_folder.IsStrictlyInside(full) || string.Equals(OwnedFolder.Normalize(full), _folder.Root, PathComparison))
+                    if (IsCatalogueOwnedPathLocked(full))
                     {
                         continue;
                     }
@@ -116,7 +147,11 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                         changed = true;
                     }
 
-                    if (!string.Equals(existing.UnsupportedReason, entry.UnsupportedReason, StringComparison.Ordinal))
+                    var preserveCompleteSet = existing.Files.Count > resolvedShards.Count
+                        && existing.UnsupportedReason is null
+                        && SplitGguf.VerifyShardsComplete(existing.Files.Select(f => f.Path).ToList()).IsComplete;
+
+                    if (!preserveCompleteSet && !string.Equals(existing.UnsupportedReason, entry.UnsupportedReason, StringComparison.Ordinal))
                     {
                         existing.UnsupportedReason = entry.UnsupportedReason;
                         changed = true;
@@ -133,6 +168,12 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                                 file.Size = shard.Size;
                                 changed = true;
                             }
+
+                            if (file.FileId is null && TryExternalFileId(shard.Path) is { } fid)
+                            {
+                                file.FileId = fid;
+                                changed = true;
+                            }
                         }
                         else if (_manifest.Models.All(other => !other.Files.Any(f => string.Equals(OwnedFolder.Normalize(f.Path), normShard, PathComparison))))
                         {
@@ -141,6 +182,7 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                                 Name = shard.Name,
                                 Path = shard.Path,
                                 Size = shard.Size,
+                                FileId = TryExternalFileId(shard.Path),
                                 State = StoredFileState.Verified,
                             });
                             changed = true;
@@ -201,6 +243,7 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                         Name = shard.Name,
                         Path = shard.Path,
                         Size = shard.Size,
+                        FileId = TryExternalFileId(shard.Path),
                         State = StoredFileState.Verified,
                     });
                 }
@@ -239,6 +282,11 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                 try
                 {
                     if (!ordered.All(File.Exists))
+                    {
+                        continue;
+                    }
+
+                    if (SplitGguf.TryParse(primary, out var splitAnchor) && ordered.Count < splitAnchor.TotalParts)
                     {
                         continue;
                     }
@@ -323,11 +371,307 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                 Name = info.Name,
                 Path = full,
                 Size = info.Length,
+                FileId = TryExternalFileId(full),
                 State = StoredFileState.Verified,
             });
             SaveManifest();
             return ToStored(m);
         });
+    }
+
+    public async Task<StoredModel> RelinkModelAsync(
+        string modelId,
+        IReadOnlyList<string> pickedPaths,
+        IReadOnlyList<string>? extraSearchRoots,
+        CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(pickedPaths);
+        var cleanPicked = pickedPaths.Where(p => !string.IsNullOrWhiteSpace(p)).Select(Path.GetFullPath).Distinct(StringComparer.FromComparison(PathComparison)).ToList();
+        if (cleanPicked.Count == 0)
+        {
+            throw new ArgumentException("Pick a model file or folder.", nameof(pickedPaths));
+        }
+
+        var snapshot = await GetAsync(modelId, ct).ConfigureAwait(false) ?? throw new KeyNotFoundException(modelId);
+        var recordedMeta = await Locked(ct, () =>
+        {
+            var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
+            return m.Files.Select(f => (f.Name, f.Path, f.Size, f.Sha256, f.FileId)).ToList();
+        }).ConfigureAwait(false);
+
+        var isSplit = recordedMeta.Any(f => SplitGguf.IsSplitPart(f.Name))
+            || cleanPicked.Any(p => File.Exists(p) && SplitGguf.IsSplitPart(p));
+
+        if (!isSplit)
+        {
+            var target = recordedMeta.FirstOrDefault();
+            string matchedPath;
+            if (cleanPicked.Count == 1 && Directory.Exists(cleanPicked[0]))
+            {
+                matchedPath = await FindMatchingFileInFolderAsync(cleanPicked[0], target.Size, target.Sha256, target.FileId, ct).ConfigureAwait(false)
+                    ?? throw new InvalidOperationException("No matching model file (same size and checksum) was found in that folder.");
+            }
+            else
+            {
+                var file = cleanPicked.FirstOrDefault(File.Exists)
+                    ?? throw new FileNotFoundException("Model file not found.", cleanPicked[0]);
+                var fi = new FileInfo(file);
+                if (fi.LinkTarget is not null || fi.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                {
+                    throw new StoreSafetyException("Links cannot be added. Pick the model file itself.");
+                }
+
+                if (target.Size > 0 && fi.Length != target.Size)
+                {
+                    throw new InvalidOperationException("That file is a different size than the missing model.");
+                }
+
+                if (!string.IsNullOrWhiteSpace(target.Sha256))
+                {
+                    var actualHash = await HashFileAsync(file, ct).ConfigureAwait(false);
+                    if (!string.Equals(actualHash, target.Sha256, StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new InvalidOperationException("That file does not match the missing model's checksum.");
+                    }
+                }
+
+                matchedPath = file;
+            }
+
+            var header = GgufReader.Read(matchedPath);
+            var arch = header.Architecture ?? "";
+            var kind = EmbeddingArchitectures.Contains(arch) ? ModelKinds.Embedding : ModelKinds.Chat;
+            var matchedInfo = new FileInfo(matchedPath);
+            if (matchedInfo.LinkTarget is not null || matchedInfo.Attributes.HasFlag(FileAttributes.ReparsePoint))
+            {
+                throw new StoreSafetyException("Links cannot be added. Pick the model file itself.");
+            }
+
+            return await Locked(ct, () =>
+            {
+                var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
+                if (IsCatalogueOwnedPathLocked(matchedPath, exceptModelId: modelId))
+                {
+                    throw new StoreSafetyException("That file belongs to another host-managed model.");
+                }
+
+                if (m.Origin == ModelOrigin.Catalogue)
+                {
+                    m.Origin = ModelOrigin.External;
+                    m.Folder = null;
+                }
+
+                if (!string.IsNullOrWhiteSpace(header.Name))
+                {
+                    m.DisplayName = header.Name;
+                }
+
+                m.Kind = kind;
+                m.Engine = EngineKinds.LlamaServer;
+                m.UnsupportedReason = null;
+                m.Files.Clear();
+                m.Files.Add(new ManifestFile
+                {
+                    Name = matchedInfo.Name,
+                    Path = matchedPath,
+                    Size = matchedInfo.Length,
+                    Sha256 = target.Sha256,
+                    FileId = TryExternalFileId(matchedPath),
+                    State = StoredFileState.Verified,
+                });
+                SaveManifest();
+                return ToStored(m);
+            }).ConfigureAwait(false);
+        }
+
+        // Split GGUF relink / "Find it..."
+        return await RelinkSplitModelAsync(modelId, snapshot, recordedMeta, cleanPicked, extraSearchRoots ?? [], ct).ConfigureAwait(false);
+    }
+
+    private async Task<StoredModel> RelinkSplitModelAsync(
+        string modelId,
+        StoredModel snapshot,
+        List<(string Name, string Path, long Size, string? Sha256, string? FileId)> recordedMeta,
+        List<string> cleanPicked,
+        IReadOnlyList<string> extraSearchRoots,
+        CancellationToken ct)
+    {
+        var anchorPath = snapshot.Files.Select(f => f.Path).FirstOrDefault(SplitGguf.IsSplitPart)
+            ?? cleanPicked.FirstOrDefault(p => File.Exists(p) && SplitGguf.IsSplitPart(p));
+
+        var seedFiles = new List<string>();
+        var folderRoots = new List<string>(extraSearchRoots);
+        foreach (var f in snapshot.Files)
+        {
+            if (File.Exists(f.Path))
+            {
+                seedFiles.Add(f.Path);
+            }
+        }
+
+        foreach (var p in cleanPicked)
+        {
+            if (Directory.Exists(p))
+            {
+                folderRoots.Add(p);
+            }
+            else if (File.Exists(p))
+            {
+                seedFiles.Add(p);
+                var dir = Path.GetDirectoryName(p);
+                if (!string.IsNullOrEmpty(dir))
+                {
+                    folderRoots.Add(dir);
+                }
+            }
+        }
+
+        var shardsByIndex = new Dictionary<int, string>();
+        SplitGgufPart? anchorPart = null;
+        if (anchorPath is not null && SplitGguf.TryParse(anchorPath, out var parsedAnchor))
+        {
+            anchorPart = parsedAnchor;
+            if (seedFiles.Count > 0)
+            {
+                var foundSet = SplitGguf.FindSiblingShardsWithNearbyFolders(seedFiles[0], folderRoots, seedFiles);
+                if (foundSet is not null)
+                {
+                    foreach (var kv in foundSet.ShardsByIndex)
+                    {
+                        shardsByIndex[kv.Key] = kv.Value;
+                    }
+                }
+            }
+        }
+
+        // Also match any missing recorded shard by FileId or Size+Sha256 inside picked folders (even if renamed).
+        var folderFiles = CollectCandidateFiles(folderRoots, maxDepth: 4, excludeCatalogueDirs: null, ct);
+        foreach (var rec in recordedMeta)
+        {
+            if (File.Exists(rec.Path))
+            {
+                continue;
+            }
+
+            if (SplitGguf.TryParse(rec.Name, out var recPart) && shardsByIndex.TryGetValue(recPart.PartIndex, out var already))
+            {
+                if (rec.Size > 0 && new FileInfo(already).Length != rec.Size)
+                {
+                    throw new InvalidOperationException($"Part {recPart.PartIndex} does not match the expected size.");
+                }
+
+                if (!string.IsNullOrWhiteSpace(rec.Sha256))
+                {
+                    var actual = await HashFileAsync(already, ct).ConfigureAwait(false);
+                    if (!string.Equals(actual, rec.Sha256, StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new InvalidOperationException($"Part {recPart.PartIndex} does not match the missing model's checksum.");
+                    }
+                }
+
+                continue;
+            }
+
+            var matched = await FindBestCandidateMatchAsync(rec, folderFiles, ct).ConfigureAwait(false);
+            if (matched is not null && SplitGguf.TryParse(rec.Name, out var targetPart))
+            {
+                shardsByIndex[targetPart.PartIndex] = matched.FullPath;
+            }
+        }
+
+        if (shardsByIndex.Count == 0)
+        {
+            throw new InvalidOperationException("No matching model files were found in that location.");
+        }
+
+        var orderedPaths = shardsByIndex.OrderBy(kv => kv.Key).Select(kv => kv.Value).ToList();
+        var totalParts = anchorPart?.TotalParts ?? orderedPaths.Count;
+        var primary = shardsByIndex.TryGetValue(1, out var p1) ? p1 : orderedPaths[0];
+
+        string? unsupported = null;
+        string? display = null;
+        var kind = snapshot.Kind;
+        if (shardsByIndex.ContainsKey(1))
+        {
+            var totalBytes = orderedPaths.Sum(p => new FileInfo(p).Length);
+            var inspected = ModelDiscoveryScanner.InspectModelFile(primary, totalBytes, snapshot.SourceApp ?? DiscoverySources.Watched, null, orderedPaths);
+            if (inspected is not null)
+            {
+                unsupported = inspected.UnsupportedReason;
+                if (unsupported is null)
+                {
+                    display = inspected.DisplayName;
+                    kind = inspected.Kind;
+                }
+            }
+
+            if (unsupported is null && orderedPaths.Count < totalParts)
+            {
+                unsupported = DiscoveryUnsupportedReasons.SplitIncomplete;
+            }
+        }
+        else
+        {
+            unsupported = DiscoveryUnsupportedReasons.SplitIncomplete;
+        }
+
+        if (display is null && anchorPart is not null)
+        {
+            display = anchorPart.Prefix;
+        }
+
+        return await Locked(ct, () =>
+        {
+            var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
+            if (m.Origin == ModelOrigin.Catalogue)
+            {
+                m.Origin = ModelOrigin.External;
+                m.Folder = null;
+            }
+
+            if (!string.IsNullOrWhiteSpace(display))
+            {
+                m.DisplayName = display;
+            }
+
+            m.Kind = kind;
+            m.Engine = EngineKinds.LlamaServer;
+            m.UnsupportedReason = unsupported;
+            m.Files.Clear();
+            foreach (var sp in orderedPaths)
+            {
+                var fi = new FileInfo(sp);
+                if (!fi.Exists || fi.LinkTarget is not null)
+                {
+                    continue;
+                }
+
+                var oldRec = recordedMeta.FirstOrDefault(r => string.Equals(r.Name, fi.Name, StringComparison.OrdinalIgnoreCase));
+                m.Files.Add(new ManifestFile
+                {
+                    Name = fi.Name,
+                    Path = sp,
+                    Size = fi.Length,
+                    Sha256 = oldRec.Sha256,
+                    FileId = TryExternalFileId(sp),
+                    State = StoredFileState.Verified,
+                });
+            }
+
+            SaveManifest();
+            return ToStored(m);
+        }).ConfigureAwait(false);
+    }
+
+    private bool IsCatalogueOwnedPathLocked(string fullPath, string? exceptModelId = null)
+    {
+        var norm = OwnedFolder.Normalize(fullPath);
+        return _manifest.Models.Any(m =>
+            m.Origin == ModelOrigin.Catalogue
+            && !string.Equals(m.Id, exceptModelId, StringComparison.Ordinal)
+            && (!string.IsNullOrWhiteSpace(m.Folder)
+                && norm.StartsWith(OwnedFolder.Normalize(_folder.Resolve(m.Folder)) + Path.DirectorySeparatorChar, PathComparison)
+                || m.Files.Any(f => string.Equals(OwnedFolder.Normalize(Path.Combine(_folder.Root, f.Path)), norm, PathComparison))));
     }
 
     private string PickDiscoveredId(string displayName, string fullPath)

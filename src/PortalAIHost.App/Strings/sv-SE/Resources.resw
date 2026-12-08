@@ -227,8 +227,8 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>För lite diskutrymme</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Ändra mapp i Inställningar</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Hämta</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>AKTIV MODELL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>ANSLUTNA APPAR</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Visa enheter och appar</value></data>
@@ -852,7 +852,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bläddra bland modeller</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna aktiva hämtningar på sidan Modeller</value></data>
   <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna hämtningar</value></data>
-  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bläddra bland installerade och tillgängliga modeller</value></data>
   <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller</value></data>
   <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modeller</value></data>
@@ -1153,8 +1153,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kräv att reläet kontrollerar enheter innan de ansluter</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bläddra bland alla modeller som kan hämtas</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bläddra bland alla modeller som kan hämtas</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa ett meddelande när en app begär tillstånd</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj när reläet används för att nå hemdatorn</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hälsokontroller</value></data>
@@ -1255,8 +1255,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Länka en befintlig .gguf-fil på plats utan att kopiera den. Din originalfil ändras, flyttas eller tas aldrig bort.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Länka en befintlig .gguf-fil på plats utan att kopiera den. Din originalfil ändras, flyttas eller tas aldrig bort.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>För en modell i flera delar väljer du valfri del; resten hittas åt dig.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>För en modell i flera delar väljer du valfri del; resten hittas åt dig.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1955,4 +1955,18 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI-motorn avvisade ett argument ({0}).</value></data>
   <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI-motorn stoppade med ett fel: {0}</value></data>
   <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI-motorn stoppade oväntat (kod {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} delar, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Saknade delar: {0} av {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Hitta...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Leta upp modellens saknade delar på disken</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Leta upp modellens saknade delar på disken</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Hitta saknade delar för {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Länka om från mapp...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} tas bort från listan. Filerna saknas på disken, så inga filer tas bort.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} togs bort från listan (inga filer togs bort).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Borttagen från listan</value></data>
 </root>
