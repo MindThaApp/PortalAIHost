@@ -214,6 +214,12 @@ function Assert-PackageCleanliness {
 
     $csNeedles = @('Portal Apps')
 
+    # Third-party engine binaries (for example llama-server) legitimately carry the AI-vendor API name in their strings.
+    # Only third-party .dll/.exe files under engine\ (or tidy app\engine\) are exempt, and only from that one needle;
+    # our own Portal*/portal-* binaries and every other file/needle remain scanned.
+    $vendorEngineNeedle = ('anthr' + 'opic')
+    $layoutRoot = (Resolve-Path -LiteralPath $Layout).Path.TrimEnd('\') + '\'
+
     $scanExts = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach ($e in @('.exe', '.dll', '.winmd', '.pri', '.xml', '.json', '.config', '.manifest', '.resw', '.txt', '.md', '.ps1', '.bat', '.cmd', '.pdb')) {
         $null = $scanExts.Add($e)
@@ -224,7 +230,7 @@ function Assert-PackageCleanliness {
     $hits = New-Object System.Collections.Generic.List[string]
     $scanned = 0
 
-    foreach ($file in (Get-ChildItem -LiteralPath $Layout -Recurse -File)) {
+    foreach ($file in (Get-ChildItem -LiteralPath $layoutRoot -Recurse -File)) {
         if (-not $scanExts.Contains($file.Extension)) { continue }
         $scanned++
         $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
@@ -234,7 +240,15 @@ function Assert-PackageCleanliness {
         $s16a = if ($bytes.Length -ge 2) { $unicode.GetString($bytes, 0, $bytes.Length - ($bytes.Length % 2)) } else { '' }
         $s16b = if ($bytes.Length -ge 3) { $unicode.GetString($bytes, 1, ($bytes.Length - 1) - (($bytes.Length - 1) % 2)) } else { '' }
 
+        $rel = $file.FullName.Substring($layoutRoot.Length)
+        $isUnderEngine = $rel.StartsWith('engine\', [StringComparison]::OrdinalIgnoreCase) -or
+            $rel.StartsWith('app\engine\', [StringComparison]::OrdinalIgnoreCase)
+        $isOwnHelper = $file.Name.StartsWith('Portal', [StringComparison]::OrdinalIgnoreCase) -or
+            $file.Name.StartsWith('portal-', [StringComparison]::OrdinalIgnoreCase)
+        $isVendorEngineBinary = $isUnderEngine -and -not $isOwnHelper -and
+            ($file.Extension -ieq '.dll' -or $file.Extension -ieq '.exe')
         foreach ($needle in $ciNeedles) {
+            if ($isVendorEngineBinary -and $needle -eq $vendorEngineNeedle) { continue }
             if ($s1.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16a.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16b.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {

@@ -542,6 +542,67 @@ public sealed class PackagingContractTests : IDisposable
     }
 
     [Fact]
+    public void BinaryLeakGuard_Exempts_Only_Vendor_Engine_Binaries_From_The_Vendor_Api_Needle()
+    {
+        var shell = FindPowerShell();
+        Assert.SkipWhen(shell is null, "PowerShell is not on PATH.");
+
+        var lib = Path.Combine(RepoRoot(), "scripts", "lib", "Test-PackageCleanliness.ps1");
+        var vendorText = Encoding.ASCII.GetBytes("vendor api: " + "anthr" + "opic");
+
+        int Run(string dir) => RunPowerShellCommand(
+            shell!,
+            $"$ErrorActionPreference='Stop'; . '{lib}'; Assert-PackageCleanliness -Layout '{dir}'").Code;
+
+        // A fake vendor engine DLL under engine\ or tidy app\engine\ may carry the string.
+        var okDir = Path.Combine(_tempDir, "vendor-ok");
+        Directory.CreateDirectory(Path.Combine(okDir, "engine", "vulkan"));
+        File.WriteAllBytes(Path.Combine(okDir, "engine", "vulkan", "llama-fake-impl.dll"), vendorText);
+        File.WriteAllText(Path.Combine(okDir, "Portal.Own.txt"), "clean");
+        Assert.Equal(0, Run(okDir));
+
+        var tidyOkDir = Path.Combine(_tempDir, "vendor-tidy-ok");
+        Directory.CreateDirectory(Path.Combine(tidyOkDir, "app", "engine", "vulkan"));
+        File.WriteAllBytes(Path.Combine(tidyOkDir, "app", "engine", "vulkan", "llama-fake-impl.dll"), vendorText);
+        File.WriteAllText(Path.Combine(tidyOkDir, "README.txt"), "clean");
+        Assert.Equal(0, Run(tidyOkDir));
+
+        // Our own helper binary even inside engine\ still fails.
+        var ownHelperDir = Path.Combine(_tempDir, "vendor-own-helper");
+        Directory.CreateDirectory(Path.Combine(ownHelperDir, "engine", "voice"));
+        File.WriteAllBytes(Path.Combine(ownHelperDir, "engine", "voice", "portal-voice-server.dll"), vendorText);
+        Assert.NotEqual(0, Run(ownHelperDir));
+
+        // The same string in our own DLL, outside engine\, still fails.
+        var ownDir = Path.Combine(_tempDir, "vendor-own-dll");
+        Directory.CreateDirectory(ownDir);
+        File.WriteAllBytes(Path.Combine(ownDir, "Portal.Own.dll"), vendorText);
+        Assert.NotEqual(0, Run(ownDir));
+
+        // A non-binary file under engine\ still fails.
+        var textDir = Path.Combine(_tempDir, "vendor-engine-text");
+        Directory.CreateDirectory(Path.Combine(textDir, "engine", "vulkan"));
+        File.WriteAllBytes(Path.Combine(textDir, "engine", "vulkan", "notes.txt"), vendorText);
+        Assert.NotEqual(0, Run(textDir));
+
+        // Other needles still fail inside engine\ (an AI tool folder name, a Sentry project path, a .pdb).
+        var aiDir = Path.Combine(_tempDir, "vendor-engine-other-needle");
+        Directory.CreateDirectory(Path.Combine(aiDir, "engine", "cpu"));
+        File.WriteAllBytes(Path.Combine(aiDir, "engine", "cpu", "llama-fake-impl.dll"), Encoding.ASCII.GetBytes("path\\.cla" + "ude\\skills"));
+        Assert.NotEqual(0, Run(aiDir));
+
+        var sentryDir = Path.Combine(_tempDir, "vendor-engine-sentry");
+        Directory.CreateDirectory(Path.Combine(sentryDir, "engine", "cpu"));
+        File.WriteAllBytes(Path.Combine(sentryDir, "engine", "cpu", "llama-fake-impl.dll"), Encoding.ASCII.GetBytes("Sentry.ProjectDirectory"));
+        Assert.NotEqual(0, Run(sentryDir));
+
+        var pdbDir = Path.Combine(_tempDir, "vendor-engine-pdb");
+        Directory.CreateDirectory(Path.Combine(pdbDir, "engine", "cpu"));
+        File.WriteAllText(Path.Combine(pdbDir, "engine", "cpu", "x.pdb"), "pdb");
+        Assert.NotEqual(0, Run(pdbDir));
+    }
+
+    [Fact]
     public void Scratch_Release_Publish_Has_Zero_Pdbs_Zero_Leaks_And_Scrubs_SentryProjectDirectory()
     {
         var root = RepoRoot();
