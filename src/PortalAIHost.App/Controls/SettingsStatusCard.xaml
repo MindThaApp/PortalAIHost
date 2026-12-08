@@ -20,10 +20,10 @@
                     </Grid.ColumnDefinitions>
                     <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="{x:Bind Card.Glyph}" />
                     <StackPanel Grid.Column="1" Spacing="6">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ctl:ChipWrap Spacing="8">
                             <TextBlock Text="{x:Bind Card.Title}" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:NewBadge Since="{x:Bind Card.NewSince}" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
                         <ctl:ChipWrap Spacing="8">
                             <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind Card.HasPill, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw">
                                 <StackPanel Orientation="Horizontal" Spacing="6">

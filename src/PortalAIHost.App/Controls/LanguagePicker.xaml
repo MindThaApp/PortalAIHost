@@ -2,9 +2,10 @@
     x:Class="PortalAIHost.App.Controls.LanguagePicker"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:svc="using:PortalAIHost.App.Services">
     <StackPanel Spacing="8">
-        <ComboBox x:Name="Picker" x:Uid="LanguagePicker" MinWidth="300" SelectionChanged="OnSelectionChanged">
+        <ComboBox x:Name="Picker" x:Uid="LanguagePicker" MinWidth="220" MaxWidth="360" HorizontalAlignment="Left" SelectionChanged="OnSelectionChanged">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="svc:LanguageOption">
                     <StackPanel Orientation="Horizontal" Spacing="10">
@@ -32,7 +33,7 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-        <StackPanel x:Name="RestartRow" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+        <ctl:ChipWrap x:Name="RestartRow" Spacing="12" Visibility="Collapsed">
             <TextBlock x:Uid="LanguageRestartNote" VerticalAlignment="Center" TextWrapping="Wrap"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             <Button x:Uid="LanguageRestartButton" Click="OnRestart">
@@ -41,6 +42,6 @@
                     <TextBlock x:Uid="LanguageRestartLabel" />
                 </StackPanel>
             </Button>
-        </StackPanel>
+        </ctl:ChipWrap>
     </StackPanel>
 </UserControl>

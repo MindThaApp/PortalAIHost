@@ -49,7 +49,7 @@ public sealed partial class WinUiDialogService : IBackendDialogs
             AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
             AutomationProperties.SetName(problem, _s.Get("Vm_WwProblemName"));
 
-            var panel = new StackPanel { Spacing = 12, MinWidth = 360 };
+            var panel = new StackPanel { Spacing = 12, MinWidth = 280 };
             foreach (var child in new UIElement[] { name, address, key, note, problem }) panel.Children.Add(child);
 
             var dialog = new ContentDialog
@@ -58,7 +58,7 @@ public sealed partial class WinUiDialogService : IBackendDialogs
                 FlowDirection = UiDirection.Current,
                 RequestedTheme = ThemeOf(),
                 Title = _s.Get("Vm_WwAddTitle"),
-                Content = new ScrollViewer { Content = panel },
+                Content = new ScrollViewer { Content = panel, IsTabStop = false },
                 PrimaryButtonText = _s.Get("Vm_WwAddConfirm"),
                 CloseButtonText = _s.Get("Vm_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
@@ -164,7 +164,7 @@ public sealed partial class WinUiDialogService : IBackendDialogs
             AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Assertive);
             AutomationProperties.SetName(problem, _s.Get("Vm_WwProblemName"));
 
-            var panel = new StackPanel { Spacing = 12, MinWidth = 360 };
+            var panel = new StackPanel { Spacing = 12, MinWidth = 280 };
             foreach (var child in new UIElement[] { link, address, port, code, name, problem }) panel.Children.Add(child);
 
             var dialog = new ContentDialog
@@ -173,7 +173,7 @@ public sealed partial class WinUiDialogService : IBackendDialogs
                 FlowDirection = UiDirection.Current,
                 RequestedTheme = ThemeOf(),
                 Title = _s.Get("Vm_WwPeerPairTitle"),
-                Content = new ScrollViewer { Content = panel },
+                Content = new ScrollViewer { Content = panel, IsTabStop = false },
                 PrimaryButtonText = _s.Get("Vm_WwPeerPairConfirm"),
                 CloseButtonText = _s.Get("Vm_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,

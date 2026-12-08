@@ -11,7 +11,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Uid="TryItTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Uid="TryItTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
                 <Button Grid.Column="1" x:Uid="TryItClear" Command="{x:Bind ViewModel.ClearCommand}" VerticalAlignment="Center" />
             </Grid>
             <TextBlock x:Uid="TryItIntro" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -22,7 +22,9 @@
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Suggestions}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="x:String">
-                            <Button Content="{x:Bind}" Click="OnSuggestion" Margin="0,0,0,8" HorizontalContentAlignment="Left" />
+                            <Button Click="OnSuggestion" Margin="0,0,0,8" HorizontalContentAlignment="Left">
+                                <TextBlock Text="{x:Bind}" TextWrapping="Wrap" />
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -78,10 +80,10 @@
                     <KeyboardAccelerator Key="Enter" Modifiers="Control" Invoked="OnSendAccelerator" />
                 </TextBox.KeyboardAccelerators>
             </TextBox>
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <ctl:ChipWrap Spacing="8">
                 <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}" Style="{StaticResource AccentButtonStyle}" />
                 <Button x:Uid="TryItStop" Command="{x:Bind ViewModel.StopCommand}" />
-            </StackPanel>
+            </ctl:ChipWrap>
 
             <ctl:ContextualAppSuggestionBar Suggestions="{x:Bind ViewModel.ContextualApps}" />
         </StackPanel>

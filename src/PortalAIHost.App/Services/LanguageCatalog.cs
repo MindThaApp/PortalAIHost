@@ -8,6 +8,7 @@ public sealed record LanguageOption(string Tag, string NativeName, string Englis
     public bool HasBadge => FlagFile is null && Badge is not null;
     public bool HasGlyph => FlagFile is null && Badge is null;
     public string FlagUri => FlagFile is null ? "" : "ms-appx:///Assets/Flags/" + FlagFile;
+    public override string ToString() => IsDefault ? NativeName : $"{NativeName} ({EnglishName})";
 }
 
 /// <summary>The languages the app ships, with the flag (or fallback) shown next to each.</summary>

@@ -14,6 +14,10 @@ public static class Program
     {
         WinRT.ComWrappersSupport.InitializeComWrappers();
         AppOptions.Parse(args);
+        if (AppOptions.LanguageOverride is { Length: > 0 } langOverride)
+        {
+            Services.UiDirection.SetLanguageOverride(langOverride);
+        }
         if (RedirectToRunningInstance())
             return 0;
 
@@ -100,6 +104,15 @@ public static class AppOptions
     /// <summary>Test runs: show windows without activating them, so a check never takes the keyboard (debug builds only).</summary>
     public static bool NoActivate { get; private set; }
 
+    /// <summary>Check-only: force a UI language tag (e.g. ar-SA, de-DE, ru-RU) without saving it (debug builds only).</summary>
+    public static string? LanguageOverride { get; private set; }
+
+    /// <summary>Check-only: initial MainWindow width in DIPs/pixels (debug builds only).</summary>
+    public static int? WindowWidth { get; private set; }
+
+    /// <summary>Check-only: initial MainWindow height in DIPs/pixels (debug builds only).</summary>
+    public static int? WindowHeight { get; private set; }
+
     public static void Parse(string[] args)
     {
         foreach (var a in args)
@@ -120,6 +133,17 @@ public static class AppOptions
             else if (a.StartsWith("--state-dir=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
             else if (a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)) ShotDir = a[11..];
             else if (a.StartsWith("--theme=", StringComparison.OrdinalIgnoreCase)) ThemeOverride = a[8..].ToLowerInvariant();
+            else if (a.StartsWith("--lang=", StringComparison.OrdinalIgnoreCase))
+            {
+                var normalized = Services.LanguageCatalog.Normalize(a[7..]);
+                LanguageOverride = normalized.Length > 0 ? normalized : a[7..].Trim();
+            }
+            else if (a.StartsWith("--width=", StringComparison.OrdinalIgnoreCase)
+                     && int.TryParse(a[8..], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var w))
+                WindowWidth = Math.Clamp(w, 320, 3840);
+            else if (a.StartsWith("--height=", StringComparison.OrdinalIgnoreCase)
+                     && int.TryParse(a[9..], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var h))
+                WindowHeight = Math.Clamp(h, 320, 2160);
             else if (a.StartsWith("--text-scale=", StringComparison.OrdinalIgnoreCase)
                      && double.TryParse(a[13..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k))
                 TextScale = Math.Clamp(k, 1, 3);

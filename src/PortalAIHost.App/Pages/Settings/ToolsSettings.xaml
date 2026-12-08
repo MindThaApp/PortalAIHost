@@ -25,15 +25,15 @@
                 <Grid ColumnSpacing="12">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                     <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE943;" />
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <ctl:ChipWrap Grid.Column="1" Spacing="8">
                         <TextBlock x:Uid="SettingsMcpHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                         <ctl:NewBadge Since="1.0.11" />
                         <ctl:InfoTip HelpKey="SettingsMcpHelp" SubjectKey="SettingsMcpHeader" />
-                    </StackPanel>
+                    </ctl:ChipWrap>
                 </Grid>
                 <TextBlock x:Uid="SettingsMcpDescription" Style="{StaticResource SettingsCardDescription}" />
                 <TextBlock Text="{x:Bind Mcp.PathLine}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                <StackPanel Orientation="Horizontal" Spacing="8">
+                <ctl:ChipWrap Spacing="8">
                     <Button x:Uid="SettingsMcpCopy" Command="{x:Bind Mcp.CopyConfigCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE8C8;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
@@ -47,25 +47,21 @@
                         </StackPanel>
                     </Button>
                     <HyperlinkButton x:Uid="SettingsMcpGuide" NavigateUri="{x:Bind GuideUri}" />
-                </StackPanel>
+                </ctl:ChipWrap>
                 <TextBlock Text="{x:Bind Mcp.CopyNote, Mode=OneWay}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Border>
 
-        <Grid ColumnSpacing="12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock x:Name="Anchor_list" x:Uid="SettingsToolsListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level2" />
-            <Button x:Name="Anchor_create" x:Uid="SettingsToolsCreate" Grid.Column="1" Click="OnCreate" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
+        <ctl:SettingRow TextMinWidth="180" Spacing="12">
+            <TextBlock x:Name="Anchor_list" x:Uid="SettingsToolsListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
+            <Button x:Name="Anchor_create" x:Uid="SettingsToolsCreate" Click="OnCreate" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsToolsCreateText" />
                 </StackPanel>
             </Button>
-        </Grid>
+        </ctl:SettingRow>
 
         <Border Style="{StaticResource SettingsCard}" Visibility="{x:Bind Tools.ShowEmpty, Mode=OneWay}">
             <TextBlock x:Uid="SettingsToolsEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -80,11 +76,7 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ToolTokenRow">
                     <Border Style="{StaticResource SettingsCard}" Opacity="{x:Bind RowOpacity}">
-                        <Grid ColumnSpacing="12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+                        <ctl:SettingRow TextMinWidth="180" Spacing="12">
                             <StackPanel Spacing="2">
                                 <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                 <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap"
@@ -96,14 +88,14 @@
                                 <TextBlock Text="{x:Bind ExpiryText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                 <TextBlock Text="{x:Bind LastUsedText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                             </StackPanel>
-                            <Button Grid.Column="1" x:Uid="SettingsToolsRevoke" Tag="{x:Bind TokenId}" Click="OnRevoke" Visibility="{x:Bind CanRevoke}"
+                            <Button x:Uid="SettingsToolsRevoke" Tag="{x:Bind TokenId}" Click="OnRevoke" Visibility="{x:Bind CanRevoke}"
                                     AutomationProperties.Name="{x:Bind RevokeAutomation}" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <FontIcon Glyph="&#xE74D;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock x:Uid="SettingsToolsRevokeText" />
                                 </StackPanel>
                             </Button>
-                        </Grid>
+                        </ctl:SettingRow>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

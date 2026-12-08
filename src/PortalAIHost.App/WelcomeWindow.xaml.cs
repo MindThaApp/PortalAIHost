@@ -37,6 +37,7 @@ public sealed partial class WelcomeWindow : Window
     {
         ViewModel = new FirstRunViewModel(_shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
+        Bindings?.Initialize();
         _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
         CrashWhatsSent.NavigateUri = new Uri(Links.PrivacyUrl);
@@ -262,12 +263,14 @@ public sealed partial class WelcomeWindow : Window
             move.X = 0;
             return;
         }
+        var rtlSign = Root.FlowDirection == FlowDirection.RightToLeft ? -1 : 1;
+        var offset = 24 * direction * rtlSign;
         panel.Opacity = 0;
-        move.X = 24 * direction;
+        move.X = offset;
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
         var duration = new Duration(TimeSpan.FromMilliseconds(ArriveMs));
         var fade = new DoubleAnimation { From = 0, To = 1, Duration = duration, EasingFunction = ease };
-        var slide = new DoubleAnimation { From = 24 * direction, To = 0, Duration = duration, EasingFunction = ease };
+        var slide = new DoubleAnimation { From = offset, To = 0, Duration = duration, EasingFunction = ease };
         Storyboard.SetTarget(fade, panel);
         Storyboard.SetTargetProperty(fade, "Opacity");
         Storyboard.SetTarget(slide, move);

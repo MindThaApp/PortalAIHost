@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
+using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.Controls;
 
@@ -50,9 +51,18 @@ public sealed partial class InfoTip : UserControl
     {
         foreach (var property in properties)
         {
+            var key = uid + "/" + property;
+            if (AppServices.Strings is { } strings)
+            {
+                var resolved = strings.Get(key);
+                if (!string.IsNullOrEmpty(resolved) && !string.Equals(resolved, key, StringComparison.Ordinal))
+                {
+                    return resolved;
+                }
+            }
             try
             {
-                var text = loader.GetString(uid + "/" + property);
+                var text = loader.GetString(key);
                 if (!string.IsNullOrEmpty(text)) return text;
             }
             catch (Exception)
@@ -67,6 +77,7 @@ public sealed partial class InfoTip : UserControl
     private void OnClick(object sender, RoutedEventArgs e)
     {
         Tip.Target = TipButton;
+        Tip.FlowDirection = UiDirection.Current;
         Tip.IsOpen = !Tip.IsOpen;
     }
 

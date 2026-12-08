@@ -7,33 +7,29 @@
     <Page.Resources>
         <DataTemplate x:Key="DownloadQueueItemTemplate" x:DataType="vm:DownloadQueueItemViewModel">
             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
-                <Grid ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <ctl:SettingRow TextMinWidth="180" Spacing="12">
                     <StackPanel Spacing="6">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                        <ctl:ChipWrap Spacing="8">
+                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" />
                             <Border Style="{StaticResource StatusPill}" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind StatusLabel, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
                             </Border>
-                        </StackPanel>
-                        <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" />
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="{x:Bind PercentText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
-                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" Visibility="{x:Bind HasSpeed, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </ctl:ChipWrap>
+                        <ProgressBar Value="{x:Bind Percent, Mode=OneWay}" Maximum="100" AutomationProperties.Name="{x:Bind Name}" />
+                        <ctl:ChipWrap Spacing="12">
+                            <TextBlock Text="{x:Bind PercentText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind SpeedText, Mode=OneWay}" Visibility="{x:Bind HasSpeed, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
                             <TextBlock Text="{x:Bind EtaText, Mode=OneWay}" Visibility="{x:Bind HasEta, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
                         <TextBlock Text="{x:Bind ErrorMessage, Mode=OneWay}" Visibility="{x:Bind HasError, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <ctl:ChipWrap Spacing="6" VerticalAlignment="Center">
                         <Button x:Uid="DownloadMoveUpBtn" AutomationProperties.Name="{x:Bind AutoMoveUp, Mode=OneWay}" Command="{x:Bind MoveUpCommand}" IsEnabled="{x:Bind CanMoveUp, Mode=OneWay}" Visibility="{x:Bind CanReorder, Mode=OneWay}" MinWidth="32" Padding="6,4">
-                            <TextBlock Text="▲" FontSize="11" />
+                            <TextBlock Text="▲" FontSize="11" AutomationProperties.AccessibilityView="Raw" />
                         </Button>
                         <Button x:Uid="DownloadMoveDownBtn" AutomationProperties.Name="{x:Bind AutoMoveDown, Mode=OneWay}" Command="{x:Bind MoveDownCommand}" IsEnabled="{x:Bind CanMoveDown, Mode=OneWay}" Visibility="{x:Bind CanReorder, Mode=OneWay}" MinWidth="32" Padding="6,4">
-                            <TextBlock Text="▼" FontSize="11" />
+                            <TextBlock Text="▼" FontSize="11" AutomationProperties.AccessibilityView="Raw" />
                         </Button>
                         <Button x:Uid="ModelPauseBtn" AutomationProperties.Name="{x:Bind AutoPause, Mode=OneWay}" Command="{x:Bind PauseCommand}" Visibility="{x:Bind CanPause, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -59,22 +55,18 @@
                                 <TextBlock x:Uid="ModelCancelLabel" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
-                </Grid>
+                    </ctl:ChipWrap>
+                </ctl:SettingRow>
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="PartialFileItemTemplate" x:DataType="vm:PartialFileItemViewModel">
             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8">
-                <Grid ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <ctl:SettingRow TextMinWidth="180" Spacing="12">
                     <StackPanel Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock Text="{x:Bind DetailText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+                        <TextBlock Text="{x:Bind DetailText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <ctl:ChipWrap Spacing="6" VerticalAlignment="Center">
                         <Button x:Uid="ModelResumeBtn" AutomationProperties.Name="{x:Bind AutoResume, Mode=OneWay}" Command="{x:Bind ResumeCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE768;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
@@ -87,37 +79,38 @@
                                 <TextBlock x:Uid="DownloadDeletePartialLabel" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
-                </Grid>
+                    </ctl:ChipWrap>
+                </ctl:SettingRow>
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="CleanupItemTemplate" x:DataType="vm:CleanupItemViewModel">
             <CheckBox IsChecked="{x:Bind Selected, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Name}" Margin="0,0,0,4">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="{x:Bind Name}" />
-                        <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
+                    <ctl:ChipWrap Spacing="10">
+                        <TextBlock Text="{x:Bind Name}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                    </ctl:ChipWrap>
                     <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
                 </StackPanel>
             </CheckBox>
         </DataTemplate>
         <DataTemplate x:Key="ProfileRowTemplate" x:DataType="vm:ModelProfileRowViewModel">
-            <Grid ColumnSpacing="12" Padding="0,6">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <ctl:SettingRow TextMinWidth="160" Spacing="12" Margin="0,6">
+                <Grid ColumnSpacing="10" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                    <StackPanel Spacing="2" ToolTipService.ToolTip="{x:Bind Tooltip}" AutomationProperties.HelpText="{x:Bind Tooltip}">
-                        <TextBlock Text="{x:Bind Label}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <StackPanel Grid.Column="1" Spacing="2" ToolTipService.ToolTip="{x:Bind Tooltip}" AutomationProperties.HelpText="{x:Bind Tooltip}">
+                        <TextBlock Text="{x:Bind Label}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind TargetModelText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"
+                                   FlowDirection="LeftToRight" HorizontalAlignment="Left"
                                    ToolTipService.ToolTip="{x:Bind TargetModelText, Mode=OneWay}" />
                     </StackPanel>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                </Grid>
+                <ctl:ChipWrap Spacing="4" VerticalAlignment="Center">
                     <ToggleButton x:Uid="ModelsProfileFastBtn" IsChecked="{x:Bind IsFast, Mode=OneWay}" Command="{x:Bind SelectFastCommand}"
                                   AutomationProperties.Name="{x:Bind FastName}" MinWidth="68">
                         <StackPanel Orientation="Horizontal" Spacing="4">
@@ -139,28 +132,24 @@
                             <TextBlock x:Uid="ModelsProfileBestLabel" />
                         </StackPanel>
                     </ToggleButton>
-                </StackPanel>
-            </Grid>
+                </ctl:ChipWrap>
+            </ctl:SettingRow>
         </DataTemplate>
         <DataTemplate x:Key="RemoteModelRowTemplate" x:DataType="vm:RemoteModelRowViewModel">
             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
-                <Grid ColumnSpacing="16">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <ctl:SettingRow TextMinWidth="180" Spacing="16">
                     <StackPanel Spacing="4">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <ctl:ChipWrap Spacing="10">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" FlowDirection="LeftToRight" />
                             <TextBlock Text="{x:Bind StateText, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
+                        <ctl:ChipWrap Spacing="12">
+                            <TextBlock Text="{x:Bind SizeText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind LoadedByText, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </ctl:ChipWrap>
                         <TextBlock x:Uid="RemoteModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center" MinWidth="150">
+                    <StackPanel Spacing="6" VerticalAlignment="Center" MinWidth="150">
                         <ComboBox x:Uid="RemoteModelPlacement" ItemsSource="{x:Bind PlacementChoices}" SelectedIndex="{x:Bind PlacementIndex, Mode=TwoWay}" IsEnabled="{x:Bind CanLoad, Mode=OneWay}" HorizontalAlignment="Stretch" />
                         <Button x:Uid="RemoteModelLoad" AutomationProperties.Name="{x:Bind AutoLoad, Mode=OneWay}" Command="{x:Bind LoadCommand}" Visibility="{x:Bind CanLoad, Mode=OneWay}" IsEnabled="{x:Bind Idle, Mode=OneWay}" HorizontalAlignment="Stretch">
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -174,9 +163,9 @@
                                 <TextBlock x:Uid="RemoteModelUnloadLabel" />
                             </StackPanel>
                         </Button>
-                        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind Busy, Mode=OneWay}" />
+                        <ProgressBar IsIndeterminate="True" Visibility="{x:Bind Busy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
                     </StackPanel>
-                </Grid>
+                </ctl:SettingRow>
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="ModelRowTemplate" x:DataType="vm:ModelRowViewModel">
@@ -184,35 +173,27 @@
                     Opacity="{x:Bind RowOpacity, Mode=OneWay}"
                     ToolTipService.ToolTip="{x:Bind UnsupportedTooltip, Mode=OneWay}"
                     AutomationProperties.HelpText="{x:Bind UnsupportedTooltip, Mode=OneWay}">
-                <Grid ColumnSpacing="16">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <ctl:SettingRow TextMinWidth="200" Spacing="16">
                     <StackPanel Spacing="4">
-                        <Grid ColumnSpacing="8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="1" Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
-                            <Border Grid.Column="2" Style="{StaticResource StatusPill}" Visibility="{x:Bind IsLinked, Mode=OneWay}" VerticalAlignment="Center">
+                        <ctl:ChipWrap Spacing="8">
+                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind Badge, Mode=OneWay}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" />
+                            <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind IsLinked, Mode=OneWay}" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind LinkedBadgeText}" Style="{StaticResource StatusPillText}" />
                             </Border>
-                            <Border Grid.Column="3" Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
+                            <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind HasSourceBadge, Mode=OneWay}" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind SourceBadge}" Style="{StaticResource StatusPillText}" />
                             </Border>
-                        </Grid>
+                        </ctl:ChipWrap>
                         <TextBlock Text="{x:Bind Reason}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock Text="{x:Bind QualityText}" AutomationProperties.Name="{x:Bind QualityName}" />
-                            <TextBlock Text="{x:Bind LastUsedText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
-                        <TextBlock Text="{x:Bind FilePath, Mode=OneWay}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <ctl:ChipWrap Spacing="12">
+                            <TextBlock Text="{x:Bind SizeText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind QualityText}" AutomationProperties.Name="{x:Bind QualityName}" FlowDirection="LeftToRight" />
+                            <TextBlock Text="{x:Bind LastUsedText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </ctl:ChipWrap>
+                        <TextBlock Text="{x:Bind FilePath, Mode=OneWay}" Visibility="{x:Bind HasLocation, Mode=OneWay}" IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis"
+                                   FlowDirection="LeftToRight" HorizontalAlignment="Left"
+                                   ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock x:Uid="ModelTooBig" Visibility="{x:Bind TooBig, Mode=OneWay}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind VramText}" Visibility="{x:Bind HasVram}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind VramHintText}" Visibility="{x:Bind NeedsHighVram}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
@@ -231,7 +212,7 @@
                             </StackPanel>
                         </Expander>
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <ctl:ChipWrap Spacing="6" VerticalAlignment="Center">
                         <ToggleButton IsChecked="{x:Bind LightningPresetEnabled, Mode=TwoWay}" Visibility="{x:Bind SupportsLightningPreset}"
                                       ToolTipService.ToolTip="{x:Bind LightningPresetTooltip}" AutomationProperties.Name="{x:Bind LightningPresetAutoName}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -287,10 +268,11 @@
                                 <TextBlock x:Uid="ModelRedownloadLabel" />
                             </StackPanel>
                         </Button>
-                        <Button x:Uid="ModelCancelCheckBtn" Command="{x:Bind CancelCheckCommand}" Visibility="{x:Bind Checking, Mode=OneWay}">
+                        <Button x:Uid="ModelCancelCheckBtn" Command="{x:Bind CancelCheckCommand}" Visibility="{x:Bind Checking, Mode=OneWay}"
+                                AutomationProperties.LabeledBy="{Binding ElementName=ModelCancelCheckLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelCancelCheckLabel" />
+                                <TextBlock x:Name="ModelCancelCheckLabel" x:Uid="ModelCancelCheckLabel" />
                             </StackPanel>
                         </Button>
                         <Button x:Uid="ModelMoreBtn" Visibility="{x:Bind HasSecondaryActions, Mode=OneWay}" MinWidth="34" Padding="8,5">
@@ -315,8 +297,8 @@
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>
-                    </StackPanel>
-                </Grid>
+                    </ctl:ChipWrap>
+                </ctl:SettingRow>
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="ModelChipTemplate" x:DataType="vm:ModelCategoryChip">
@@ -329,11 +311,11 @@
         </DataTemplate>
         <DataTemplate x:Key="ModelGroupTemplate" x:DataType="vm:ModelGroupViewModel">
             <StackPanel Spacing="8" Margin="0,0,0,12">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <ctl:ChipWrap Spacing="8">
+                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" AutomationProperties.AccessibilityView="Raw" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" />
                     <TextBlock Text="{x:Bind CountText, Mode=OneWay}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                </StackPanel>
+                </ctl:ChipWrap>
                 <ItemsControl ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource ModelRowTemplate}" />
                 <Button Command="{x:Bind ToggleAllCommand}" Visibility="{x:Bind CanToggle, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ToggleText, Mode=OneWay}" AutomationProperties.Name="{x:Bind ToggleText, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
@@ -346,8 +328,8 @@
     </Page.Resources>
     <ScrollViewer IsTabStop="False">
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
-            <TextBlock x:Uid="ModelsTitle" Style="{StaticResource TitleTextBlockStyle}" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock x:Uid="ModelsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <ctl:ChipWrap Spacing="8">
                 <Button x:Name="ModelsBrowseTab" x:Uid="ModelsBrowseTab" Command="{x:Bind ViewModel.SelectBrowseTabCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE8A9;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
@@ -363,32 +345,28 @@
                         </Border>
                     </StackPanel>
                 </Button>
-            </StackPanel>
+            </ctl:ChipWrap>
 
             <!-- Downloads tab -->
             <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsDownloadsTab, Mode=OneWay}">
                 <Border Style="{StaticResource CardBorder}">
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                    <ctl:SettingRow TextMinWidth="180" Spacing="12">
                         <TextBlock Text="{x:Bind ViewModel.DownloadsSummaryLine, Mode=OneWay}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <Button x:Name="ModelsPauseAllBtn" x:Uid="ModelsPauseAllBtn" Command="{x:Bind ViewModel.PauseAllDownloadsCommand}" IsEnabled="{x:Bind ViewModel.CanPauseAll, Mode=OneWay}">
+                        <ctl:ChipWrap Spacing="8" VerticalAlignment="Center">
+                            <Button x:Name="ModelsPauseAllBtn" x:Uid="ModelsPauseAllBtn" Command="{x:Bind ViewModel.PauseAllDownloadsCommand}" IsEnabled="{x:Bind ViewModel.CanPauseAll, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind ModelsPauseAllLabel}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <FontIcon Glyph="&#xE769;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                    <TextBlock x:Uid="ModelsPauseAllLabel" />
+                                    <TextBlock x:Name="ModelsPauseAllLabel" x:Uid="ModelsPauseAllLabel" />
                                 </StackPanel>
                             </Button>
-                            <Button x:Name="ModelsResumeAllBtn" x:Uid="ModelsResumeAllBtn" Command="{x:Bind ViewModel.ResumeAllDownloadsCommand}" IsEnabled="{x:Bind ViewModel.CanResumeAll, Mode=OneWay}">
+                            <Button x:Name="ModelsResumeAllBtn" x:Uid="ModelsResumeAllBtn" Command="{x:Bind ViewModel.ResumeAllDownloadsCommand}" IsEnabled="{x:Bind ViewModel.CanResumeAll, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind ModelsResumeAllLabel}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <FontIcon Glyph="&#xE768;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                    <TextBlock x:Uid="ModelsResumeAllLabel" />
+                                    <TextBlock x:Name="ModelsResumeAllLabel" x:Uid="ModelsResumeAllLabel" />
                                 </StackPanel>
                             </Button>
-                        </StackPanel>
-                    </Grid>
+                        </ctl:ChipWrap>
+                    </ctl:SettingRow>
                 </Border>
                 <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.NoDownloadsInTab, Mode=OneWay}">
                     <StackPanel Spacing="10">
@@ -397,7 +375,7 @@
                     </StackPanel>
                 </Border>
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasDownloadQueue, Mode=OneWay}">
-                    <TextBlock x:Uid="ModelsDownloadQueueHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Uid="ModelsDownloadQueueHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                     <ListView x:Name="DownloadsQueueList"
                               ItemsSource="{x:Bind ViewModel.DownloadQueue}"
                               ItemTemplate="{StaticResource DownloadQueueItemTemplate}"
@@ -419,7 +397,7 @@
                     </ListView>
                 </StackPanel>
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasPartialFiles, Mode=OneWay}">
-                    <TextBlock x:Uid="ModelsPartialFilesHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Uid="ModelsPartialFilesHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                     <ItemsControl ItemsSource="{x:Bind ViewModel.PartialFiles}" ItemTemplate="{StaticResource PartialFileItemTemplate}" />
                 </StackPanel>
             </StackPanel>
@@ -428,21 +406,21 @@
             <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsBrowseTab, Mode=OneWay}">
             <Border Style="{StaticResource CardBorder}">
                 <Grid>
-                    <ProgressRing IsActive="True" Width="20" Height="20" HorizontalAlignment="Left" Opacity="{x:Bind Budget.PlaceholderOpacity, Mode=OneWay}" />
+                    <ProgressRing IsActive="True" Width="20" Height="20" HorizontalAlignment="Left" Opacity="{x:Bind Budget.PlaceholderOpacity, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
                     <StackPanel Spacing="8" Opacity="{x:Bind Budget.BarOpacity, Mode=OneWay}">
-                        <TextBlock x:Uid="ModelsMemoryTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="ModelsMemoryTitle" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                         <StackPanel Spacing="2">
                             <TextBlock Text="{x:Bind Budget.Ram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                             <Grid>
-                                <ProgressBar Value="{x:Bind Budget.Ram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" />
-                                <ProgressBar Value="{x:Bind Budget.Ram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" />
+                                <ProgressBar Value="{x:Bind Budget.Ram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <ProgressBar Value="{x:Bind Budget.Ram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" AutomationProperties.Name="{x:Bind Budget.Ram.Text, Mode=OneWay}" />
                             </Grid>
                         </StackPanel>
                         <StackPanel Spacing="2" Visibility="{x:Bind Budget.Vram.Visible, Mode=OneWay}">
                             <TextBlock Text="{x:Bind Budget.Vram.Text, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                             <Grid>
-                                <ProgressBar Value="{x:Bind Budget.Vram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" />
-                                <ProgressBar Value="{x:Bind Budget.Vram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" />
+                                <ProgressBar Value="{x:Bind Budget.Vram.ReservedEndPercent, Mode=OneWay}" Maximum="100" Foreground="{ThemeResource ControlStrongFillColorDefaultBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <ProgressBar Value="{x:Bind Budget.Vram.UsedPercent, Mode=OneWay}" Maximum="100" Background="Transparent" AutomationProperties.Name="{x:Bind Budget.Vram.Text, Mode=OneWay}" />
                             </Grid>
                         </StackPanel>
                         <StackPanel Spacing="2" Visibility="{x:Bind Budget.ShowVariableGraphicsMemory, Mode=OneWay}">
@@ -513,47 +491,38 @@
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.StorageLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                    <Grid ColumnSpacing="8" RowSpacing="8">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Row="0" Grid.Column="0" x:Uid="ModelsOpenFolderBtn" Command="{x:Bind ViewModel.OpenFolderCommand}" IsEnabled="{x:Bind ViewModel.CanOpenFolder, Mode=OneWay}">
+                    <ctl:ChipWrap Spacing="8">
+                        <Button x:Uid="ModelsOpenFolderBtn" Command="{x:Bind ViewModel.OpenFolderCommand}" IsEnabled="{x:Bind ViewModel.CanOpenFolder, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind ModelsOpenFolderLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE8B7;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsOpenFolderLabel" />
+                                <TextBlock x:Name="ModelsOpenFolderLabel" x:Uid="ModelsOpenFolderLabel" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Row="0" Grid.Column="1" x:Uid="ModelsFreeUpBtn" Command="{x:Bind ViewModel.FreeUpSpaceCommand}">
+                        <Button x:Uid="ModelsFreeUpBtn" Command="{x:Bind ViewModel.FreeUpSpaceCommand}" AutomationProperties.LabeledBy="{x:Bind ModelsFreeUpLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xEA99;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsFreeUpLabel" />
+                                <TextBlock x:Name="ModelsFreeUpLabel" x:Uid="ModelsFreeUpLabel" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Row="0" Grid.Column="2" x:Uid="ModelsAddOwnBtn" Command="{x:Bind ViewModel.AddOwnModelCommand}">
+                        <Button x:Uid="ModelsAddOwnBtn" Command="{x:Bind ViewModel.AddOwnModelCommand}" AutomationProperties.LabeledBy="{x:Bind ModelsAddOwnLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsAddOwnLabel" />
+                                <TextBlock x:Name="ModelsAddOwnLabel" x:Uid="ModelsAddOwnLabel" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Row="1" Grid.Column="0" x:Uid="ModelsSearchForModelsBtn" Command="{x:Bind ViewModel.SearchForModelsCommand}" IsEnabled="{x:Bind ViewModel.CanStartDiscovery, Mode=OneWay}">
+                        <Button x:Uid="ModelsSearchForModelsBtn" Command="{x:Bind ViewModel.SearchForModelsCommand}" IsEnabled="{x:Bind ViewModel.CanStartDiscovery, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind ModelsSearchForModelsLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE721;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsSearchForModelsLabel" />
+                                <TextBlock x:Name="ModelsSearchForModelsLabel" x:Uid="ModelsSearchForModelsLabel" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Row="1" Grid.Column="1" x:Uid="ModelsBrowseForModelsBtn" Command="{x:Bind ViewModel.BrowseForModelsCommand}">
+                        <Button x:Uid="ModelsBrowseForModelsBtn" Command="{x:Bind ViewModel.BrowseForModelsCommand}" AutomationProperties.LabeledBy="{x:Bind ModelsBrowseForModelsLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xED25;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsBrowseForModelsLabel" />
+                                <TextBlock x:Name="ModelsBrowseForModelsLabel" x:Uid="ModelsBrowseForModelsLabel" />
                             </StackPanel>
                         </Button>
-                    </Grid>
+                    </ctl:ChipWrap>
                     <Grid Visibility="{x:Bind ViewModel.DiscoveryBusy, Mode=OneWay}" ColumnSpacing="8" RowSpacing="4">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -563,17 +532,17 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ProgressBar Grid.Row="0" Grid.Column="0" Value="{x:Bind ViewModel.DiscoveryPercent, Mode=OneWay}" Maximum="100" VerticalAlignment="Center" />
-                        <Button Grid.Row="0" Grid.Column="1" x:Uid="ModelsDiscoveryCancelBtn" Command="{x:Bind ViewModel.CancelDiscoveryCommand}">
+                        <ProgressBar Grid.Row="0" Grid.Column="0" Value="{x:Bind ViewModel.DiscoveryPercent, Mode=OneWay}" Maximum="100" VerticalAlignment="Center" AutomationProperties.Name="{x:Bind ViewModel.DiscoveryLine, Mode=OneWay}" />
+                        <Button Grid.Row="0" Grid.Column="1" x:Uid="ModelsDiscoveryCancelBtn" Command="{x:Bind ViewModel.CancelDiscoveryCommand}" AutomationProperties.LabeledBy="{x:Bind ModelsDiscoveryCancelLabel}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock x:Uid="ModelsDiscoveryCancelLabel" />
+                                <TextBlock x:Name="ModelsDiscoveryCancelLabel" x:Uid="ModelsDiscoveryCancelLabel" />
                             </StackPanel>
                         </Button>
                         <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.DiscoveryLine, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
                     </Grid>
                     <TextBlock Text="{x:Bind ViewModel.DiscoveryResultLine, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasDiscoveryResult, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <ProgressBar Value="{x:Bind ViewModel.StoreBusyPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" />
+                    <ProgressBar Value="{x:Bind ViewModel.StoreBusyPercent, Mode=OneWay}" Maximum="100" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" />
                     <TextBlock Text="{x:Bind ViewModel.StoreBusyLine, Mode=OneWay}" TextWrapping="Wrap" />
                     <Button x:Uid="ModelsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.StoreBusy, Mode=OneWay}" />
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.CleanupOpen, Mode=OneWay}">
@@ -591,34 +560,40 @@
                             <TextBlock x:Uid="ModelsCleanupDamagedHeader" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <ItemsControl ItemsSource="{x:Bind ViewModel.CleanupDamaged}" ItemTemplate="{StaticResource CleanupItemTemplate}" />
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ctl:ChipWrap Spacing="8">
                             <Button x:Uid="ModelsCleanupConfirmBtn" Content="{x:Bind ViewModel.CleanupButtonText, Mode=OneWay}" Command="{x:Bind ViewModel.ConfirmCleanupCommand}" IsEnabled="{x:Bind ViewModel.CanCleanup, Mode=OneWay}" Visibility="{x:Bind ViewModel.CleanupHasItems, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
                             <Button x:Uid="ModelsCleanupClose" Command="{x:Bind ViewModel.CloseCleanupCommand}" />
-                        </StackPanel>
+                        </ctl:ChipWrap>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
             <Expander x:Uid="ModelsProfilesExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
                 <Expander.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="10" Padding="0,6">
+                    <Grid ColumnSpacing="10" Padding="0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock x:Uid="ModelsProfilesTitle" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
-                        <TextBlock Text="{x:Bind ViewModel.ProfileSummaryLine, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                    </StackPanel>
+                        <ctl:ChipWrap Grid.Column="1" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock x:Uid="ModelsProfilesTitle" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind ViewModel.ProfileSummaryLine, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </ctl:ChipWrap>
+                    </Grid>
                 </Expander.Header>
                 <ItemsControl ItemsSource="{x:Bind ViewModel.ProfileRows}" ItemTemplate="{StaticResource ProfileRowTemplate}" />
             </Expander>
 
             <StackPanel Spacing="8" Visibility="{x:Bind Remote.IsClientMode, Mode=OneWay}">
-                <TextBlock Text="{x:Bind Remote.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock Text="{x:Bind Remote.Title, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock Text="{x:Bind Link.ChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" AutomationProperties.LiveSetting="Polite" />
                 <InfoBar Severity="Informational" IsClosable="False" Message="{x:Bind Link.UsingLaptopText, Mode=OneWay}" IsOpen="{x:Bind Link.UsingLaptopModel, Mode=OneWay}" />
                 <InfoBar Severity="Warning" IsClosable="False" Message="{x:Bind Link.AttentionText, Mode=OneWay}" IsOpen="{x:Bind Link.NeedsAttention, Mode=OneWay}" />
                 <TextBlock x:Uid="ModelsLocalNote" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 <InfoBar IsOpen="{x:Bind Remote.HasMessage, Mode=OneWay}" Severity="Warning" Message="{x:Bind Remote.Message, Mode=OneWay}" IsClosable="False" />
-                <ProgressRing IsActive="{x:Bind Remote.IsLoading, Mode=OneWay}" Visibility="{x:Bind Remote.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" />
+                <ProgressRing IsActive="{x:Bind Remote.IsLoading, Mode=OneWay}" Visibility="{x:Bind Remote.IsLoading, Mode=OneWay}" HorizontalAlignment="Left" Width="28" Height="28" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock Text="{x:Bind Remote.EmptyText, Mode=OneWay}" Visibility="{x:Bind Remote.ShowEmpty, Mode=OneWay}" TextWrapping="Wrap" />
                 <ItemsControl ItemsSource="{x:Bind Remote.Rows}" ItemTemplate="{StaticResource RemoteModelRowTemplate}" Opacity="{x:Bind Remote.ListOpacity, Mode=OneWay}">
                     <ItemsControl.OpacityTransition>
@@ -635,10 +610,10 @@
             </ItemsRepeater>
             <TextBlock x:Uid="ModelsNoMatches" Visibility="{x:Bind ViewModel.NoMatches, Mode=OneWay}" TextWrapping="Wrap" />
 
-            <TextBlock x:Uid="ModelsDownloadedHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasDownloadedShown, Mode=OneWay}" />
+            <TextBlock x:Uid="ModelsDownloadedHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasDownloadedShown, Mode=OneWay}" AutomationProperties.HeadingLevel="Level2" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.DownloadedShown}" ItemTemplate="{StaticResource ModelRowTemplate}" />
 
-            <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
             <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}" ItemTemplate="{StaticResource ModelGroupTemplate}" />
             </StackPanel>
 

@@ -38,6 +38,7 @@ public sealed partial class TrayPopupWindow : LightDismissWindow
         };
         ViewModel.Live.CopyToClipboard = CopyText;
         InitializeComponent();
+        Bindings?.Initialize();
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
         Title = AppServices.Strings.Get("TrayWindowTitle");
         _hwnd = WindowNative.GetWindowHandle(this);

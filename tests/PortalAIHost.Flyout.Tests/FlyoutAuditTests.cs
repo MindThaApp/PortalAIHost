@@ -214,6 +214,249 @@ public sealed class FlyoutAuditTests
         });
     }
 
+    [Fact]
+    public void MainWindow_Narrow_Dark_DeDe_RuRu_ZeroClippedOrUnnamedControls()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+            var cases = new (string Lang, int Width, string ExpectedSettingsCard)[]
+            {
+                ("de-DE", 460, "KI auf diesem PC"),
+                ("ru-RU", 600, "ИИ на этом ПК"),
+            };
+
+            foreach (var (lang, width, expectedSettingsCard) in cases)
+            {
+                using var sandbox = new AppSandbox(exe);
+                using var proc = LaunchApp(
+                    sandbox.ExePath,
+                    sandbox.StateDir,
+                    "--offscreen",
+                    "--skip-first-run",
+                    "--no-activate",
+                    "--fake=loaded",
+                    "--theme=dark",
+                    "--text-scale=1.5",
+                    $"--lang={lang}",
+                    $"--width={width}",
+                    "--height=760",
+                    "--page=settings");
+                using var watchdog = StartWatchdog(proc, TimeSpan.FromSeconds(60));
+
+                try
+                {
+                    var mainHwnd = WaitForVisibleWindow(proc, requireInteractiveButton: true, TimeSpan.FromSeconds(20));
+                    Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                    var rootEl = AutomationElement.FromHandle(mainHwnd);
+                    var card = WaitForNamedElement(rootEl, expectedSettingsCard, TimeSpan.FromSeconds(10));
+                    Assert.NotNull(card);
+
+                    var (unnamedSettings, clippedSettings) = AuditInteractiveNamesAndBounds(rootEl);
+                    Assert.True(unnamedSettings.Count == 0, $"{lang} {width}px page=settings unnamed: {string.Join(", ", unnamedSettings)}");
+                    Assert.True(clippedSettings.Count == 0, $"{lang} {width}px page=settings clipped: {string.Join(", ", clippedSettings)}");
+
+                    foreach (var page in new[] { "models", "apps", "devices", "tryit", "home" })
+                    {
+                        using var nav = LaunchApp(sandbox.ExePath, sandbox.StateDir, "--no-activate", $"--page={page}");
+                        Assert.True(nav.WaitForExit(10_000), $"Page redirect --page={page} did not exit promptly.");
+                        Thread.Sleep(400);
+
+                        var (unnamed, clipped) = AuditInteractiveNamesAndBounds(rootEl);
+                        Assert.True(unnamed.Count == 0, $"{lang} {width}px page={page} unnamed: {string.Join(", ", unnamed)}");
+                        Assert.True(clipped.Count == 0, $"{lang} {width}px page={page} clipped: {string.Join(", ", clipped)}");
+                    }
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                    _ = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5));
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void MainWindow_And_TrayPopup_ArabicRtl_MirrorsLayout_ZeroGhostWindows()
+    {
+        RunIfOwnerAway(() =>
+        {
+            var exe = FindAppExe();
+
+            // 1. Verify MainWindow mirrors in ar-SA (AppMenuButton moves to the right half of the title bar).
+            using (var sandbox = new AppSandbox(exe))
+            using (var proc = LaunchApp(
+                sandbox.ExePath,
+                sandbox.StateDir,
+                "--offscreen",
+                "--skip-first-run",
+                "--no-activate",
+                "--fake=loaded",
+                "--lang=ar-SA",
+                "--width=800",
+                "--height=760",
+                "--page=settings"))
+            using (var watchdog = StartWatchdog(proc, TimeSpan.FromSeconds(60)))
+            {
+                try
+                {
+                    var mainHwnd = WaitForVisibleWindow(proc, requireInteractiveButton: true, TimeSpan.FromSeconds(20));
+                    Assert.NotEqual(IntPtr.Zero, mainHwnd);
+
+                    var rootEl = AutomationElement.FromHandle(mainHwnd);
+                    Assert.NotNull(WaitForNamedElement(rootEl, "الذكاء الاصطناعي على هذا الكمبيوتر", TimeSpan.FromSeconds(10)));
+
+                    var menuBtn = WaitForChildByAutomationId(rootEl, "AppMenuButton", TimeSpan.FromSeconds(6));
+                    Assert.NotNull(menuBtn);
+                    var winRect = rootEl.Current.BoundingRectangle;
+                    var menuRect = menuBtn!.Current.BoundingRectangle;
+                    Assert.False(menuRect.IsEmpty);
+                    Assert.True(
+                        menuRect.Left + menuRect.Width / 2.0 > winRect.Left + winRect.Width / 2.0,
+                        $"Expected AppMenuButton on right half in ar-SA RTL (menu={menuRect}, win={winRect}).");
+
+                    var (unnamed, clipped) = AuditInteractiveNamesAndBounds(rootEl);
+                    Assert.True(unnamed.Count == 0, $"ar-SA MainWindow unnamed controls: {string.Join(", ", unnamed)}");
+                    Assert.True(clipped.Count == 0, $"ar-SA MainWindow clipped controls: {string.Join(", ", clipped)}");
+                }
+                finally
+                {
+                    StopProcessCleanly(proc);
+                    _ = WaitForZeroVisibleTopLevelWindows(proc.Id, TimeSpan.FromSeconds(5));
+                }
+            }
+
+            // 2. Verify TrayPopupWindow mirrors in ar-SA and leaves zero ghost windows on close.
+            using (var traySandbox = new AppSandbox(exe))
+            using (var trayProc = LaunchApp(
+                traySandbox.ExePath,
+                traySandbox.StateDir,
+                "--fake=loaded",
+                "--no-activate",
+                "--lang=ar-SA",
+                "--tray-popup=400,400"))
+            using (var trayWatchdog = StartWatchdog(trayProc, TimeSpan.FromSeconds(60)))
+            {
+                try
+                {
+                    var popupHwnd = WaitForVisibleWindow(trayProc, requireInteractiveButton: true, TimeSpan.FromSeconds(20));
+                    Assert.NotEqual(IntPtr.Zero, popupHwnd);
+                    Thread.Sleep(350);
+
+                    var rootEl = AutomationElement.FromHandle(popupHwnd);
+                    var openBtn = WaitForChildByAutomationId(rootEl, "TrayOpenBtn", TimeSpan.FromSeconds(6));
+                    var unloadBtn = WaitForChildByAutomationId(rootEl, "TrayUnloadBtn", TimeSpan.FromSeconds(6));
+                    Assert.NotNull(openBtn);
+                    Assert.NotNull(unloadBtn);
+
+                    var openRect = openBtn!.Current.BoundingRectangle;
+                    var unloadRect = unloadBtn!.Current.BoundingRectangle;
+                    Assert.True(
+                        openRect.Left > unloadRect.Left,
+                        $"Expected TrayOpenBtn to sit to the right of TrayUnloadBtn in ar-SA RTL (open={openRect}, unload={unloadRect}).");
+
+                    var (unnamed, clipped) = AuditInteractiveNamesAndBounds(rootEl);
+                    Assert.True(unnamed.Count == 0, $"ar-SA TrayPopup unnamed controls: {string.Join(", ", unnamed)}");
+                    Assert.True(clipped.Count == 0, $"ar-SA TrayPopup clipped controls: {string.Join(", ", clipped)}");
+
+                    PostMessageW(popupHwnd, WmKeyDown, new IntPtr(VkEscape), IntPtr.Zero);
+                    Assert.Empty(WaitForZeroVisibleTopLevelWindows(trayProc.Id, TimeSpan.FromSeconds(5)));
+                    Assert.Empty(FindUiaTopLevelWindows(trayProc.Id));
+                }
+                finally
+                {
+                    StopProcessCleanly(trayProc);
+                }
+            }
+        });
+    }
+
+    private static AutomationElement? WaitForNamedElement(AutomationElement root, string name, TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (DateTime.UtcNow < deadline)
+        {
+            try
+            {
+                var found = root.FindFirst(
+                    TreeScope.Descendants,
+                    new PropertyCondition(AutomationElement.NameProperty, name));
+                if (found is not null)
+                {
+                    return found;
+                }
+            }
+            catch
+            {
+            }
+
+            Thread.Sleep(100);
+        }
+
+        return null;
+    }
+
+    private static (List<string> Unnamed, List<string> Clipped) AuditInteractiveNamesAndBounds(AutomationElement root)
+    {
+        var unnamed = new List<string>();
+        var clipped = new List<string>();
+        var winRect = root.Current.BoundingRectangle;
+        if (winRect.IsEmpty || double.IsInfinity(winRect.Width) || winRect.Width <= 0)
+        {
+            return (unnamed, clipped);
+        }
+
+        var interactive = new HashSet<ControlType>
+        {
+            ControlType.Button,
+            ControlType.CheckBox,
+            ControlType.ComboBox,
+            ControlType.Edit,
+            ControlType.Hyperlink,
+            ControlType.Slider,
+            ControlType.MenuItem,
+        };
+
+        var all = root.FindAll(TreeScope.Descendants, System.Windows.Automation.Condition.TrueCondition);
+        for (var i = 0; i < all.Count; i++)
+        {
+            try
+            {
+                var el = all[i];
+                var ct = el.Current.ControlType;
+                if (!interactive.Contains(ct) || el.Current.IsOffscreen)
+                {
+                    continue;
+                }
+
+                var rect = el.Current.BoundingRectangle;
+                if (rect.IsEmpty || double.IsInfinity(rect.Width) || rect.Width <= 0 || rect.Height <= 0)
+                {
+                    continue;
+                }
+
+                var name = el.Current.Name;
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    unnamed.Add($"{ct.ProgrammaticName}(id='{el.Current.AutomationId}')");
+                }
+
+                // Check visible controls sitting vertically inside the window viewport do not overflow horizontally.
+                if (rect.Top >= winRect.Top - 2 && rect.Bottom <= winRect.Bottom + 2
+                    && (rect.Left < winRect.Left - 4 || rect.Right > winRect.Right + 4))
+                {
+                    clipped.Add($"{ct.ProgrammaticName}('{name}', id='{el.Current.AutomationId}', rect={rect}, win={winRect})");
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        return (unnamed, clipped);
+    }
+
     private static IDisposable StartWatchdog(Process proc, TimeSpan timeout) =>
         new Timer(_ => StopProcessCleanly(proc), null, timeout, Timeout.InfiniteTimeSpan);
 
