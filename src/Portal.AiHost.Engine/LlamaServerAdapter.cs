@@ -1,6 +1,7 @@
 using System.Globalization;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Store;
 
 namespace Portal.AiHost.Engine;
 
@@ -71,7 +72,7 @@ public static class LlamaServerArgs
             "--port", endpoint.Port.ToString(CultureInfo.InvariantCulture),
             "--no-webui",
             // Only the first part of a split GGUF is passed; llama.cpp finds the other parts itself.
-            "-m", spec.ModelFiles[0],
+            "-m", SplitGguf.SelectPrimaryModelFile(spec.ModelFiles),
             // llama-server divides --ctx-size across the parallel slots, so ask for the total.
             "--ctx-size", (Math.Max(0, p.ContextTokens) * slots).ToString(CultureInfo.InvariantCulture),
             "--parallel", slots.ToString(CultureInfo.InvariantCulture),

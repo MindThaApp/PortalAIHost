@@ -746,24 +746,64 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 throw new StoreSafetyException("Files inside the host's own store cannot be added as external models.");
             }
 
+            var resolvedPaths = new List<string>();
+            var displayName = Path.GetFileNameWithoutExtension(full);
+            if (SplitGguf.TryParse(full, out var splitPart))
+            {
+                displayName = splitPart.Prefix;
+                var shardSet = SplitGguf.FindSiblingShardsWithNearbyFolders(full);
+                if (shardSet is not null)
+                {
+                    foreach (var p in shardSet.OrderedPresentPaths)
+                    {
+                        if (!(_folder.IsStrictlyInside(p) || string.Equals(OwnedFolder.Normalize(p), _folder.Root, PathComparison)))
+                        {
+                            resolvedPaths.Add(Path.GetFullPath(p));
+                        }
+                    }
+                }
+            }
+
+            if (resolvedPaths.Count == 0)
+            {
+                resolvedPaths.Add(full);
+            }
+
             var existing = _manifest.Models.FirstOrDefault(m =>
-                m.Origin == ModelOrigin.External && m.Files.Any(f => string.Equals(f.Path, full, PathComparison)));
+                m.Origin == ModelOrigin.External &&
+                m.Files.Any(f => resolvedPaths.Any(p => string.Equals(f.Path, p, PathComparison))));
             if (existing is not null)
             {
                 return ToStored(existing);
             }
 
-            var stem = SafeIdChars().Replace(Path.GetFileNameWithoutExtension(full).ToLowerInvariant(), "-").Trim('-');
-            var hash = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(full.ToUpperInvariant())))[..8];
+            var primaryPath = SplitGguf.SelectPrimaryModelFile(resolvedPaths);
+            var stem = SafeIdChars().Replace((SplitGguf.TryParse(primaryPath, out var primaryPart) ? primaryPart.Prefix : Path.GetFileNameWithoutExtension(primaryPath)).ToLowerInvariant(), "-").Trim('-');
+            if (stem.Length == 0)
+            {
+                stem = "model";
+            }
+
+            var hash = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(primaryPath.ToUpperInvariant())))[..8];
             var model = new ManifestModel
             {
                 Id = $"external-{(stem.Length > 40 ? stem[..40] : stem)}-{hash}",
-                DisplayName = Path.GetFileNameWithoutExtension(full),
+                DisplayName = displayName,
                 Kind = kind,
                 Engine = engine,
                 Origin = ModelOrigin.External,
-                Files = { new ManifestFile { Name = info.Name, Path = full, Size = info.Length, State = StoredFileState.Verified } },
             };
+            foreach (var shardPath in resolvedPaths)
+            {
+                var shardInfo = new FileInfo(shardPath);
+                if (!shardInfo.Exists)
+                {
+                    continue;
+                }
+
+                model.Files.Add(new ManifestFile { Name = shardInfo.Name, Path = shardPath, Size = shardInfo.Length, State = StoredFileState.Verified });
+            }
+
             _manifest.Models.Add(model);
             SaveManifest();
             return ToStored(model);
@@ -1430,8 +1470,13 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
 
     private static bool Exists(string p) => File.Exists(p) || Directory.Exists(p);
 
-    private StoredModel ToStored(ManifestModel m) =>
-        new(m.Id, m.DisplayName, m.Kind, m.Engine, m.Origin, m.Files.Select(f => ToStoredFile(f, m.Origin)).ToList(), m.UserAdded, m.SourceApp, m.UnsupportedReason);
+    private StoredModel ToStored(ManifestModel m)
+    {
+        var files = m.Files.Count > 1
+            ? SplitGguf.OrderFiles(m.Files, f => f.Name)
+            : m.Files;
+        return new(m.Id, m.DisplayName, m.Kind, m.Engine, m.Origin, files.Select(f => ToStoredFile(f, m.Origin)).ToList(), m.UserAdded, m.SourceApp, m.UnsupportedReason);
+    }
 
     private StoredFile ToStoredFile(ManifestFile f, ModelOrigin origin)
     {

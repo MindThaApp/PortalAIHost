@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح صفحة Microsoft Store لتحديث Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح صفحة Microsoft Store لتحديث Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>تحديث</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>تم العثور على أجزاء نموذج مقسّمة</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>تم تجميع النماذج</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>إصلاح: تجميع في نموذج واحد</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إصلاح: تجميع في نموذج واحد</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>تم تسجيل {0} من مجموعات النماذج المقسّمة كأجزاء منفصلة. يدمجها التجميع في نموذج واحد دون حذف أي ملفات.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>تم تجميع {0} من النماذج المقسّمة في إدخالات مفردة مع إبقاء جميع الملفات على القرص كما هي.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>قريبًا</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>يحتاج إلى {0} غيغابايت من ذاكرة الرسومات مع التفريغ إلى المعالج؛ يُوصى بـ {1} غيغابايت.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>يحتاج إلى {0} غيغابايت من ذاكرة الرسومات مع التفريغ إلى المعالج.</value></data>

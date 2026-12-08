@@ -145,9 +145,12 @@ public sealed class ModelDownloader
         using var session = _store.AcquireDownload(entry.Id);
         await _store.EnsureModelAsync(entry.Id, entry.DisplayName, entry.Kind, entry.Engine, ct).ConfigureAwait(false);
         var stored = await _store.GetAsync(entry.Id, ct).ConfigureAwait(false);
-        var pending = entry.Files
+        var rawPending = entry.Files
             .Where(f => stored?.Files.FirstOrDefault(s => s.Name == f.Name) is not { State: not StoredFileState.Partial })
             .ToList();
+        var pending = rawPending.Count > 1
+            ? SplitGguf.OrderFiles(rawPending, f => f.Name)
+            : rawPending;
 
         var total = entry.TotalBytes;
         long alreadyThere = total - pending.Sum(f => f.Size);

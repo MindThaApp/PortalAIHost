@@ -10,6 +10,7 @@ using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Planning;
+using Portal.AiHost.Core.Store;
 
 namespace Portal.AiHost.Engine;
 
@@ -287,6 +288,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     {
         try
         {
+            var verification = SplitGguf.VerifyShardsComplete(spec.ModelFiles);
+            if (!verification.IsComplete)
+            {
+                throw new EngineException(ErrorCodes.ModelNotInstalled, verification.ErrorMessage!);
+            }
+
             Run run;
             try
             {
@@ -294,14 +301,14 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 {
                     run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
                 }
-                catch (EngineException) when (IsCudaAttempt(spec))
+                catch (EngineException ex) when (ex.ErrorCode != ErrorCodes.ModelNotInstalled && IsCudaAttempt(spec))
                 {
                     // The CUDA build died while loading: mark it bad and retry on the next build (Vulkan, then CPU).
                     MarkCudaBad("CUDA engine failed to load; using the Vulkan engine.");
                     run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
                 }
             }
-            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
+            catch (EngineException ex) when (ex.ErrorCode != ErrorCodes.ModelNotInstalled && !VulkanMarkedBad && IsVulkanAttempt(spec))
             {
                 // The Vulkan build died while loading (or was blocked by Windows): mark it bad and retry once on the CPU build.
                 var reason = ex.ErrorCode == ErrorCodes.EngineBlockedByWindows

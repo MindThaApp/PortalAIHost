@@ -28,22 +28,48 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     continue;
                 }
 
-                var full = Path.GetFullPath(entry.FilePath);
-                if (_folder.IsStrictlyInside(full) || string.Equals(OwnedFolder.Normalize(full), _folder.Root, PathComparison))
+                var candidatePaths = entry.ShardPaths is { Count: > 0 }
+                    ? entry.ShardPaths
+                    : (SplitGguf.TryParse(entry.FilePath, out _)
+                        ? (SplitGguf.FindSiblingShardsWithNearbyFolders(entry.FilePath)?.OrderedPresentPaths ?? [entry.FilePath])
+                        : [entry.FilePath]);
+
+                var resolvedShards = new List<(string Path, string Name, long Size)>();
+                var seenPaths = new HashSet<string>(StringComparer.FromComparison(PathComparison));
+                foreach (var candidate in SplitGguf.OrderFiles(candidatePaths, p => p))
+                {
+                    if (string.IsNullOrWhiteSpace(candidate) || !Path.IsPathFullyQualified(candidate))
+                    {
+                        continue;
+                    }
+
+                    var full = Path.GetFullPath(candidate);
+                    if (_folder.IsStrictlyInside(full) || string.Equals(OwnedFolder.Normalize(full), _folder.Root, PathComparison))
+                    {
+                        continue;
+                    }
+
+                    var info = new FileInfo(full);
+                    if (!info.Exists || info.LinkTarget is not null || !seenPaths.Add(full))
+                    {
+                        continue;
+                    }
+
+                    resolvedShards.Add((full, info.Name, info.Length));
+                }
+
+                if (resolvedShards.Count == 0)
                 {
                     continue;
                 }
 
-                var info = new FileInfo(full);
-                if (!info.Exists || info.LinkTarget is not null)
-                {
-                    continue;
-                }
+                var matchingModels = _manifest.Models.Where(m =>
+                    m.Origin == ModelOrigin.External &&
+                    m.Files.Any(f => resolvedShards.Any(s => string.Equals(OwnedFolder.Normalize(f.Path), OwnedFolder.Normalize(s.Path), PathComparison)))).ToList();
 
-                var existing = _manifest.Models.FirstOrDefault(m =>
-                    m.Origin == ModelOrigin.External && m.Files.Any(f => string.Equals(f.Path, full, PathComparison)));
-                if (existing is not null)
+                if (matchingModels.Count == 1)
                 {
+                    var existing = matchingModels[0];
                     var changed = false;
                     if (!string.Equals(existing.DisplayName, entry.DisplayName, StringComparison.Ordinal))
                     {
@@ -75,11 +101,29 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                         changed = true;
                     }
 
-                    var file = existing.Files.FirstOrDefault(f => string.Equals(f.Path, full, PathComparison));
-                    if (file is not null && file.Size != info.Length)
+                    foreach (var shard in resolvedShards)
                     {
-                        file.Size = info.Length;
-                        changed = true;
+                        var normShard = OwnedFolder.Normalize(shard.Path);
+                        var file = existing.Files.FirstOrDefault(f => string.Equals(OwnedFolder.Normalize(f.Path), normShard, PathComparison));
+                        if (file is not null)
+                        {
+                            if (file.Size != shard.Size)
+                            {
+                                file.Size = shard.Size;
+                                changed = true;
+                            }
+                        }
+                        else if (_manifest.Models.All(other => !other.Files.Any(f => string.Equals(OwnedFolder.Normalize(f.Path), normShard, PathComparison))))
+                        {
+                            existing.Files.Add(new ManifestFile
+                            {
+                                Name = shard.Name,
+                                Path = shard.Path,
+                                Size = shard.Size,
+                                State = StoredFileState.Verified,
+                            });
+                            changed = true;
+                        }
                     }
 
                     if (changed)
@@ -91,7 +135,34 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     continue;
                 }
 
-                var id = PickDiscoveredId(entry.DisplayName, full);
+                if (matchingModels.Count > 1)
+                {
+                    // Legacy duplicate orphan shard records remain visible so the explicit Fix migration action can merge them.
+                    var updatedAny = false;
+                    foreach (var existing in matchingModels)
+                    {
+                        foreach (var shard in resolvedShards)
+                        {
+                            var file = existing.Files.FirstOrDefault(f => string.Equals(f.Path, shard.Path, PathComparison));
+                            if (file is not null && file.Size != shard.Size)
+                            {
+                                file.Size = shard.Size;
+                                dirty = true;
+                                updatedAny = true;
+                            }
+                        }
+                    }
+
+                    if (updatedAny)
+                    {
+                        addedOrUpdated.Add(ToStored(matchingModels[0]));
+                    }
+
+                    continue;
+                }
+
+                var primaryPath = SplitGguf.SelectPrimaryModelFile(resolvedShards.Select(s => s.Path).ToList());
+                var id = PickDiscoveredId(entry.DisplayName, primaryPath);
                 var model = new ManifestModel
                 {
                     Id = id,
@@ -101,17 +172,18 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     Origin = ModelOrigin.External,
                     SourceApp = entry.SourceApp,
                     UnsupportedReason = entry.UnsupportedReason,
-                    Files =
-                    {
-                        new ManifestFile
-                        {
-                            Name = info.Name,
-                            Path = full,
-                            Size = info.Length,
-                            State = StoredFileState.Verified,
-                        },
-                    },
                 };
+                foreach (var shard in resolvedShards)
+                {
+                    model.Files.Add(new ManifestFile
+                    {
+                        Name = shard.Name,
+                        Path = shard.Path,
+                        Size = shard.Size,
+                        State = StoredFileState.Verified,
+                    });
+                }
+
                 _manifest.Models.Add(model);
                 dirty = true;
                 addedOrUpdated.Add(ToStored(model));

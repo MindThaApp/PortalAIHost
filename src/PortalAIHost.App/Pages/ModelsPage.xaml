@@ -457,6 +457,28 @@
                 IsClosable="False"
                 IsOpen="{x:Bind ViewModel.HasUpgrade, Mode=OneWay}"
                 Message="{x:Bind ViewModel.UpgradeLine, Mode=OneWay}" />
+            <InfoBar
+                x:Name="ModelsOrphanSplitBar"
+                x:Uid="ModelsOrphanSplitBar"
+                Severity="Warning"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.HasOrphanSplits, Mode=OneWay}"
+                Message="{x:Bind ViewModel.OrphanSplitLine, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button
+                        x:Name="ModelsFixOrphanSplitBtn"
+                        x:Uid="ModelsFixOrphanSplitBtn"
+                        Command="{x:Bind ViewModel.FixOrphanSplitsCommand}"
+                        IsEnabled="{x:Bind ViewModel.CanFixOrphanSplits, Mode=OneWay}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <InfoBar
+                x:Name="ModelsOrphanSplitFixedBar"
+                x:Uid="ModelsOrphanSplitFixedBar"
+                Severity="Success"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasOrphanSplitFixed, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.OrphanSplitFixedLine, Mode=OneWay}" />
 
             <Border Style="{StaticResource CardBorder}">
                 <StackPanel Spacing="8">

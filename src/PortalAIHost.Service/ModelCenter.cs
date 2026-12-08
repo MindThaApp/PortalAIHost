@@ -184,7 +184,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             plans.TryGetValue(e.Id, out var c);
             var installed = s is { IsComplete: true };
             var mainFile = MainFile(s);
-            var missing = s is { Origin: ModelOrigin.External } && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
+            var missing = IsMissingModelFiles(s, mainFile);
             var fit = FitOf(e.Kind, e.TotalBytes, e, e.MinVramGb);
             models.Add(new CatalogueModelSummary
             {
@@ -223,7 +223,7 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         foreach (var s in stored.Where(s => _catalogue?.Any(e => e.Id == s.Id) != true))
         {
             var mainFile = MainFile(s);
-            var missing = s.Origin == ModelOrigin.External && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
+            var missing = IsMissingModelFiles(s, mainFile);
             var fit = FitOf(s.Kind, s.TotalBytes);
             models.Add(new CatalogueModelSummary
             {
@@ -303,6 +303,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             });
         }
 
+        var orphanSplitCount = _store is IModelStoreSplitMigration splitMig
+            ? await splitMig.CountOrphanSplitGroupsAsync(ct).ConfigureAwait(false)
+            : 0;
+
         return new ModelListing
         {
             Models = models,
@@ -311,6 +315,28 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             ModelsBytes = stored.Where(m => m.Origin == ModelOrigin.Catalogue).Sum(m => m.Files.Sum(f => f.SizeBytes)),
             UpgradeModelId = UpgradeModelId,
             CatalogueAvailable = CatalogueAvailable,
+            OrphanSplitCount = orphanSplitCount,
+        };
+    }
+
+    public async Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct)
+    {
+        if (_store is not IModelStoreSplitMigration migration)
+        {
+            return new GroupSplitModelsResult();
+        }
+
+        var result = await migration.GroupOrphanSplitModelsAsync(ct).ConfigureAwait(false);
+        _lastStored = null;
+        if (result.GroupedModelsCount > 0 && Hooks.RefreshActive is not null)
+        {
+            await Hooks.RefreshActive(ct).ConfigureAwait(false);
+        }
+
+        return new GroupSplitModelsResult
+        {
+            GroupedModelsCount = result.GroupedModelsCount,
+            RemovedDuplicateRecordsCount = result.RemovedDuplicateRecordsCount,
         };
     }
 
@@ -1460,9 +1486,39 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
     }
 
-    /// <summary>The model's first finished file: the path "Show in folder" selects in Explorer.</summary>
-    private static string? MainFile(StoredModel? s) =>
-        s?.Files.FirstOrDefault(f => f.State != StoredFileState.Partial)?.Path;
+    /// <summary>The model's first finished file (part 1 for split GGUFs): the path "Show in folder" selects in Explorer.</summary>
+    private static string? MainFile(StoredModel? s)
+    {
+        if (s is null)
+        {
+            return null;
+        }
+
+        var completePaths = s.Files
+            .Where(f => f.State != StoredFileState.Partial)
+            .Select(f => f.Path)
+            .ToList();
+        return completePaths.Count == 0 ? null : SplitGguf.SelectPrimaryModelFile(completePaths);
+    }
+
+    private static bool IsMissingModelFiles(StoredModel? s, string? mainFile)
+    {
+        if (s is null)
+        {
+            return false;
+        }
+
+        var paths = s.Files.Select(f => f.Path).ToList();
+        if (s.Origin == ModelOrigin.External)
+        {
+            if (string.IsNullOrEmpty(mainFile) || paths.Any(p => !File.Exists(p)))
+            {
+                return true;
+            }
+        }
+
+        return paths.Count > 0 && !SplitGguf.VerifyShardsComplete(paths).IsComplete;
+    }
 
     private void ForgetIfGone(string folder)
     {

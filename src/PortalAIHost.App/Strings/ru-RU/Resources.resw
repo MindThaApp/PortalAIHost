@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть страницу Microsoft Store, чтобы обновить Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть страницу Microsoft Store, чтобы обновить Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Обновить</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Найдены разделённые части модели</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Модели объединены</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Исправить: объединить в одну модель</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Исправить: объединить в одну модель</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>Наборов разделённых моделей, зарегистрированных как отдельные части: {0}. Объединение соберёт их в одну модель без удаления файлов.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>Объединено разделённых моделей: {0}. Все файлы на диске остались нетронутыми.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Скоро</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Требуется {0} ГБ памяти видеокарты с выгрузкой на процессор; рекомендуется {1} ГБ.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Требуется {0} ГБ памяти видеокарты с выгрузкой на процессор.</value></data>

@@ -39,6 +39,9 @@ public sealed record ModelCatalogView(
 
     /// <summary>False when the host has no trusted model list: only installed models are shown.</summary>
     public bool CatalogueAvailable { get; init; } = true;
+
+    /// <summary>Number of split-GGUF sequences registered as separate orphan entries in store.json.</summary>
+    public int OrphanSplitCount { get; init; }
 }
 
 /// <summary>Raised by a host control when the host cannot be reached.</summary>
@@ -306,6 +309,10 @@ public interface IHostControl
 
     /// <summary>Removes a watched model folder from Settings without touching any files on disk.</summary>
     Task<IReadOnlyList<string>> RemoveWatchedFolderAsync(string path, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<string>>([]);
+
+    /// <summary>Merges broken orphan split-GGUF records in store.json into single models without deleting any files.</summary>
+    Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
+        Task.FromResult(new GroupSplitModelsResult());
     /// <summary>Paired Portal AI Host peer backends on the LAN.</summary>
     Task<PeerHostListing> GetPeerHostsAsync(CancellationToken ct = default);
 

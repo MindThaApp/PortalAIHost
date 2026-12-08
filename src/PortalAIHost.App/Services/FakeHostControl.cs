@@ -350,7 +350,20 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             return Task.FromResult(new ModelCatalogView(_models.Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade)
             {
                 ModelsBytes = _models.Where(m => m.Installed).Sum(m => m.SizeBytes),
+                OrphanSplitCount = FakeOrphanSplitCount,
             });
+        }
+    }
+
+    public int FakeOrphanSplitCount { get; set; }
+
+    public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            var grouped = FakeOrphanSplitCount;
+            FakeOrphanSplitCount = 0;
+            return Task.FromResult(new GroupSplitModelsResult { GroupedModelsCount = grouped, RemovedDuplicateRecordsCount = grouped });
         }
     }
 

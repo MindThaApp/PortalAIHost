@@ -44,9 +44,25 @@ internal sealed partial class ModelCenter
             throw new ControlPipeException(ErrorCodes.NotFound, "That file was not found.");
         }
 
+        var headerPath = path;
+        var total = info.Length;
+        if (SplitGguf.TryParse(path, out _))
+        {
+            var shardSet = SplitGguf.FindSiblingShardsWithNearbyFolders(path);
+            var candidatePaths = shardSet?.OrderedPresentPaths ?? [path];
+            var verification = SplitGguf.VerifyShardsComplete(candidatePaths);
+            if (!verification.IsComplete)
+            {
+                throw new ControlPipeException(ErrorCodes.NotFound, verification.ErrorMessage!);
+            }
+
+            headerPath = shardSet!.PrimaryPath!;
+            total = shardSet.OrderedPresentPaths.Sum(p => new FileInfo(p).Length);
+        }
+
         try
         {
-            GgufReader.Read(path);
+            GgufReader.Read(headerPath);
         }
         catch (GgufFormatException ex)
         {
@@ -57,7 +73,6 @@ internal sealed partial class ModelCenter
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "The file could not be read: " + ex.Message);
         }
 
-        var total = info.Length;
         var cts = BeginOperation(StoreOperations.Import);
         try
         {
@@ -103,12 +118,12 @@ internal sealed partial class ModelCenter
                     await PushStoreAsync(new StoreProgressEvent
                     {
                         Operation = StoreOperations.Import, State = StoreStates.Failed,
-                        Message = result.Status switch
+                        Message = result.Message ?? (result.Status switch
                         {
                             ImportStatus.NotEnoughSpace => $"Not enough space in the models folder: this file needs about {result.NeededBytes / 1e9:0.0} GB free.",
                             ImportStatus.SourceMissing => "That file was not found.",
                             _ => "Links cannot be added. Pick the model file itself.",
-                        },
+                        }),
                     }).ConfigureAwait(false);
                     break;
             }

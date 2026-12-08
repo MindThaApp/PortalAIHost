@@ -124,6 +124,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(CleanupScan))]
 [JsonSerializable(typeof(CleanupCommand))]
 [JsonSerializable(typeof(CleanupResult))]
+[JsonSerializable(typeof(GroupSplitModelsResult))]
 [JsonSerializable(typeof(StoreProgressEvent))]
 [JsonSerializable(typeof(EngineListing))]
 [JsonSerializable(typeof(DownloadEngineCommand))]

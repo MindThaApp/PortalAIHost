@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host'u güncellemek için Microsoft Store sayfasını açın</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host'u güncellemek için Microsoft Store sayfasını açın</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Güncelle</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Bölünmüş model parçaları bulundu</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modeller gruplandı</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Düzelt: tek bir modelde grupla</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Düzelt: tek bir modelde grupla</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} bölünmüş model seti ayrı parçalar olarak kayıtlı. Gruplama, hiçbir dosyayı silmeden bunları tek bir modelde birleştirir.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} bölünmüş model tek kayıtlar hâlinde gruplandı. Diskteki tüm dosyalar dokunulmadan korundu.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Yakında</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister; {1} GB önerilir.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister.</value></data>

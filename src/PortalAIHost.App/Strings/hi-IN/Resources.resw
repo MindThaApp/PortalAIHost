@@ -1031,6 +1031,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host अपडेट करने के लिए Microsoft Store पेज खोलें</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host अपडेट करने के लिए Microsoft Store पेज खोलें</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>अपडेट करें</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>विभाजित मॉडल भाग मिले</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>मॉडल समूहीकृत</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>ठीक करें: एक मॉडल में समूहीकृत करें</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ठीक करें: एक मॉडल में समूहीकृत करें</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} विभाजित मॉडल सेट अलग-अलग भागों के रूप में पंजीकृत हैं। समूहीकरण बिना किसी फ़ाइल को हटाए उन्हें एक मॉडल में जोड़ता है।</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} विभाजित मॉडल को एकल प्रविष्टियों में समूहीकृत किया गया। डिस्क पर हर फ़ाइल सुरक्षित रखी गई।</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>जल्द आ रहा है</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU ऑफ़लोड के साथ {0} GB ग्राफ़िक्स मेमोरी चाहिए; {1} GB सुझाई जाती है।</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU ऑफ़लोड के साथ {0} GB ग्राफ़िक्स मेमोरी चाहिए।</value></data>
