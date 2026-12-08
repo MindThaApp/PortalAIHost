@@ -244,7 +244,7 @@ public class UnifiedMemoryGpuTests
         // 76.5 GiB exceeds 94 - 10 (reserve) - 9.4 (headroom) = 74.6 GiB fit budget, so 3 MoE layers safely spill to CPU RAM.
         Assert.Equal(3, plan.Placement.CpuMoeLayers ?? 0);
 
-        // A slightly smaller 68 GiB split MoE model fits cleanly inside the 74.6 GiB dedicated fit budget with 0 CPU MoE + NoMmap.
+        // A slightly smaller 68 GiB split MoE model fits cleanly inside the 74.6 GiB dedicated fit budget with 0 CPU MoE + mmap load mode.
         var entry68 = new CatalogueEntry
         {
             Id = entry.Id + "-smaller",
@@ -274,7 +274,8 @@ public class UnifiedMemoryGpuTests
         Assert.NotNull(fitPlan.Placement);
         Assert.Equal("vulkan", fitPlan.Placement!.Backend);
         Assert.Equal(0, fitPlan.Placement.CpuMoeLayers ?? 0);
-        Assert.True(fitPlan.Placement.NoMmap);
+        Assert.False(fitPlan.Placement.NoMmap);
+        Assert.Equal("mmap", fitPlan.Placement.LoadMode);
         Assert.True(fitPlan.CpuBytes <= 1 * GiB);
     }
 
@@ -360,12 +361,13 @@ public class UnifiedMemoryGpuTests
             [new DriveProfile("C:\\", "NTFS", 1000 * GiB)], "aimax-spill");
         var mem = new MemorySnapshot(ramBytes, (long)(24 * GiB), [dedicated]);
 
-        // Fits inside dedicated fit budget (95.8 - 10 GiB reserve - 10% headroom = 76.22 GiB): no shared spill, NoMmap = true.
+        // Fits inside dedicated fit budget (95.8 - 10 GiB reserve - 10% headroom = 76.22 GiB): no shared spill, mmap load mode.
         var fitsDedicated = ChatModel("fits-ded", "Fits Dedicated", 90, 70 * GiB, 48);
         var dedPlan = PlacementPlanner.Plan(fitsDedicated, hw, mem);
         Assert.True(dedPlan.Fits, dedPlan.Reason);
         Assert.False(dedPlan.UsesSharedMemory);
-        Assert.True(dedPlan.Placement!.NoMmap);
+        Assert.False(dedPlan.Placement!.NoMmap);
+        Assert.Equal("mmap", dedPlan.Placement.LoadMode);
         Assert.DoesNotContain("uses shared memory", dedPlan.Reason);
 
         // Exceeds dedicated fit budget (76.22 GiB) -> REFUSES by default (no auto-spill) and flags RequiresSharedMemoryOptIn.
@@ -546,12 +548,13 @@ public class UnifiedMemoryGpuTests
         Assert.Equal(expectedHeap1FitBudget, budget.DedicatedVramBudgetBytes);
         Assert.Equal(expectedHeap1FitBudget, budget.VramBudgetBytes); // auto mode: no heap0 auto-spill
 
-        // 58 GiB weights fits comfortably inside heap1 fit budget: optimal fit, NoMmap = true, no spill warning.
+        // 58 GiB weights fits comfortably inside heap1 fit budget: optimal fit, mmap load mode, no spill warning.
         var fitsHeap1 = ChatModel("fits-heap1", "Fits Heap1", 90, 58 * GiB, 48);
         var heap1Plan = PlacementPlanner.Plan(fitsHeap1, hw, mem);
         Assert.True(heap1Plan.Fits, heap1Plan.Reason);
         Assert.False(heap1Plan.UsesSharedMemory);
-        Assert.True(heap1Plan.Placement!.NoMmap);
+        Assert.False(heap1Plan.Placement!.NoMmap);
+        Assert.Equal("mmap", heap1Plan.Placement.LoadMode);
         var heap1Fit = ModelFitCheck.Evaluate(new FitModel(ModelKinds.Chat, fitsHeap1.TotalBytes, fitsHeap1), hw, mem);
         Assert.Equal(FitLevels.Yes, heap1Fit.Level);
         Assert.False(heap1Fit.UsesSharedMemory);

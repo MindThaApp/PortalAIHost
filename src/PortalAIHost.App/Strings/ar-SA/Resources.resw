@@ -1974,8 +1974,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} متاحة)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>حجم السياق</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>الطلبات المتوازية</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>طول السياق</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>المحادثات المتوازية</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>احتياطي ذاكرة سطح المكتب</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>التحميل على أي حال</value></data>
@@ -1999,9 +1999,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>هذا النموذج لا يتسع في ذاكرة GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>سيعمل حوالي {0} غيغابايت من الذاكرة المشتركة، لذا قد تكون الردود {1}. اختر نموذجًا أصغر أو سياقًا أقصر للحفاظ على السرعة.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>حجم السياق</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>الطلبات المتوازية</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>طول السياق</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>المحادثات المتوازية</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التحميل على أي حال</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>اختيار خيار أصغر</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إلغاء تحميل النموذج</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إيقاف تحميل هذا النموذج</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>الحد الأقصى لرموز المحادثة المحفوظة في الذاكرة لكل خانة. القيم الأكبر تستهلك ذاكرة رسوميات أكثر.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>عدد المحادثات التي يمكن تشغيلها في الوقت نفسه. كل خانة إضافية تضاعف ذاكرة السياق المطلوبة.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>يقوم برنامج تشغيل الرسوميات بتحرير الذاكرة</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>انتهت مهلة تحميل النموذج بعد {0} ث قبل أن يصبح المحرك جاهزًا.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>انتهت مهلة تحميل النموذج قبل أن يصبح المحرك جاهزًا.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>جارٍ تحميل النموذج... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>جارٍ تحميل النموذج... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>تستخدم النماذج {2} مرتبطة ({0}). المتاح {1} على ذلك المحرك.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>تستخدم النماذج {2} في {0} ({3} مرتبطة). المتاح {1} على ذلك المحرك.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>لا يزال برنامج تشغيل الرسوميات يحرر الذاكرة؛ أعد تشغيل Windows إذا لم تنتهِ العملية</value></data>
 </root>

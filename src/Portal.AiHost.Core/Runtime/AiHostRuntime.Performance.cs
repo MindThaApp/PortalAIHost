@@ -41,23 +41,24 @@ public sealed partial class AiHostRuntime
     /// more without the cap, in case the cap is what stopped the engine from allocating. The retry is logged (no
     /// content) and shown by GET /host/performance as memory_cap_active false with a reason, until the limits change.
     /// </summary>
-    private async Task StartWithCapFallbackAsync(IEngineSupervisor sup, EngineLaunchSpec spec, string kind)
+    private async Task StartWithCapFallbackAsync(IEngineSupervisor sup, EngineLaunchSpec spec, string kind, CancellationToken ct)
     {
         try
         {
-            await sup.StartAsync(spec, _lifetime.Token).ConfigureAwait(false);
+            await sup.StartAsync(spec, ct).ConfigureAwait(false);
             if (spec.MemoryLimitBytes is not null)
             {
                 _capDropReason = null;
             }
         }
-        catch (EngineException ex) when (spec.MemoryLimitBytes is not null &&
+        catch (EngineException ex) when (!ct.IsCancellationRequested &&
+            spec.MemoryLimitBytes is not null &&
             ex.ErrorCode != ErrorCodes.InsufficientMemory &&
             ex.ErrorCode != ErrorCodes.ModelNotInstalled)
         {
             _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
             _o.Log?.Invoke($"engine '{kind}' failed to start under the memory cap ({ex.ErrorCode}); retrying once without the cap");
-            await sup.StartAsync(spec with { MemoryLimitBytes = null }, _lifetime.Token).ConfigureAwait(false);
+            await sup.StartAsync(spec with { MemoryLimitBytes = null }, ct).ConfigureAwait(false);
         }
     }
 
@@ -244,9 +245,13 @@ public sealed partial class AiHostRuntime
         string? fit = null;
         string? fitModel = null;
         string? smaller = null;
+        long weightsAndOverheadBytes = 0;
+        double kvBytesPer1kCtx = 0;
         if (GetActive(ModelKinds.Chat) is { Entry: { } entry })
         {
             fitModel = entry.DisplayName;
+            weightsAndOverheadBytes = entry.Memory.WeightsBytes + entry.Memory.ComputeOverheadBytes;
+            kvBytesPer1kCtx = entry.Memory.KvBytesPer1kCtx;
             plan = PlacementPlanner.Plan(entry, hw, mem, planner, CommittedExcept(ModelKinds.Chat));
             var smallerFit = plan.Fits || _o.Catalogue is null ? null
                 : PerformanceModel.BestFit(_o.Catalogue, hw, mem, planner);
@@ -305,6 +310,9 @@ public sealed partial class AiHostRuntime
             DedicatedVramBytes = dedicatedVram,
             IsUnifiedMemory = bestProfile?.IsUnifiedMemory == true,
             EstimatedPlanGpuBytes = plan?.GpuBytes ?? 0,
+            EstimatedWeightsAndOverheadBytes = weightsAndOverheadBytes,
+            EstimatedKvBytesPer1kCtx = kvBytesPer1kCtx,
+            Q8KvAboveTokens = planner.Q8KvAboveTokens,
             WouldExceedDesktopReserve = plan?.DesktopReserveExceeded == true,
             GpuUnavailableReason = limits.GpuAvailable ? null : "Processor only: no supported graphics card found",
             FitModel = fitModel,

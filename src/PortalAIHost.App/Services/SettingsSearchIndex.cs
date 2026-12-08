@@ -60,6 +60,8 @@ public static class SettingsSearchIndex
         new("SettingsKeepFree", SettingsSections.Speed, "keepfree", "SettingsKeepFreeHelp"),
         new("SettingsRunOn", SettingsSections.Speed, "runon"),
         new("SettingsGpuMemory", SettingsSections.Speed, "gpumemory"),
+        new("SettingsContextLength", SettingsSections.Speed, "context", "SettingsContextLengthHelp"),
+        new("SettingsParallelRequests", SettingsSections.Speed, "parallel", "SettingsParallelRequestsHelp"),
         new("SettingsCores", SettingsSections.Speed, "cores", "SettingsCoresHelp"),
         new("SettingsPriority", SettingsSections.Speed, "priority"),
         new("SettingsCeiling", SettingsSections.Speed, "ceiling", "SettingsCeilingHelp"),

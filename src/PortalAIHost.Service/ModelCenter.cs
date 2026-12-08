@@ -25,6 +25,9 @@ internal sealed class ModelCenterHooks
     /// <summary>Points the active models at the current store after a move.</summary>
     public Func<CancellationToken, Task>? RefreshActive { get; init; }
 
+    /// <summary>Re-points active models (and active-models.json) after startup reconcile or split grouping merges/renames IDs.</summary>
+    public Func<IReadOnlyDictionary<string, string>, CancellationToken, Task>? ReconcileActive { get; init; }
+
     /// <summary>After a move: saves the new models folder and forgets the old store folder in settings.</summary>
     public Action<string, string?>? ApplyMovedFolder { get; init; }
 
@@ -317,12 +320,17 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             ? await splitMig.CountOrphanSplitGroupsAsync(ct).ConfigureAwait(false)
             : 0;
 
+        var catalogueBytes = stored.Where(m => m.Origin == ModelOrigin.Catalogue).Sum(m => m.Files.Sum(f => f.SizeBytes));
+        var linkedBytes = stored.Where(m => m.Origin == ModelOrigin.External).Sum(m => m.Files.Sum(f => f.SizeBytes))
+            + models.Where(m => m.Installed && m.ExistingCopy && m.ReadOnlyDiscovery).Sum(m => m.SizeBytes);
+
         return new ModelListing
         {
             Models = models,
             ModelsFolder = _store?.Location.Path,
             FreeBytes = FreeBytes(),
-            ModelsBytes = stored.Where(m => m.Origin == ModelOrigin.Catalogue).Sum(m => m.Files.Sum(f => f.SizeBytes)),
+            ModelsBytes = catalogueBytes,
+            LinkedModelsBytes = linkedBytes,
             UpgradeModelId = UpgradeModelId,
             CatalogueAvailable = CatalogueAvailable,
             OrphanSplitCount = orphanSplitCount,
@@ -338,9 +346,16 @@ internal sealed partial class ModelCenter : IAsyncDisposable
 
         var result = await migration.GroupOrphanSplitModelsAsync(ct).ConfigureAwait(false);
         _lastStored = null;
-        if (result.GroupedModelsCount > 0 && Hooks.RefreshActive is not null)
+        if (result.GroupedModelsCount > 0)
         {
-            await Hooks.RefreshActive(ct).ConfigureAwait(false);
+            if (Hooks.ReconcileActive is not null)
+            {
+                await Hooks.ReconcileActive(result.IdRedirects, ct).ConfigureAwait(false);
+            }
+            else if (Hooks.RefreshActive is not null)
+            {
+                await Hooks.RefreshActive(ct).ConfigureAwait(false);
+            }
         }
 
         return new GroupSplitModelsResult

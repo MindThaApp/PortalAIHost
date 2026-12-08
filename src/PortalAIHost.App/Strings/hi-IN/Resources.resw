@@ -1977,8 +1977,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} खाली) + साझा {2} (धीमी)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} खाली)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>नेटवर्क सेटिंग्स खोलें</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>कॉन्टेक्स्ट आकार</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>समानांतर अनुरोध</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>कॉन्टेक्स्ट लंबाई</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>समानांतर चैट</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>डेस्कटॉप मेमोरी रिज़र्व</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>सुरक्षित सेटिंग्स उपयोग करें</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>फिर भी लोड करें</value></data>
@@ -2002,9 +2002,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>यह मॉडल GPU मेमोरी में फ़िट नहीं होगा</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>लगभग {0} GB शेयर्ड मेमोरी से चलेगा, इसलिए उत्तर {1}। तेज़ गति के लिए छोटा मॉडल या छोटा कॉन्टेक्स्ट चुनें।</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>नेटवर्क सेटिंग्स खोलें</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कॉन्टेक्स्ट आकार</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>समानांतर अनुरोध</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कॉन्टेक्स्ट लंबाई</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>समानांतर चैट</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सुरक्षित सेटिंग्स उपयोग करें</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>फिर भी लोड करें</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>छोटा विकल्प चुनें</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मॉडल लोड रद्द करें</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस मॉडल को लोड करना बंद करें</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>प्रति चैट स्लॉट मेमोरी में रखे जाने वाले अधिकतम वार्तालाप टोकन। बड़े मान अधिक ग्राफ़िक्स मेमोरी उपयोग करते हैं।</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>एक साथ कितनी चैट चल सकती हैं। प्रत्येक अतिरिक्त स्लॉट आवश्यक कॉन्टेक्स्ट मेमोरी को बढ़ाता है।</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>ग्राफ़िक्स ड्राइवर मेमोरी खाली कर रहा है</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>इंजन तैयार होने से पहले मॉडल लोड {0} सेकंड के बाद टाइम आउट हो गया।</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>इंजन तैयार होने से पहले मॉडल लोड टाइम आउट हो गया।</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>मॉडल लोड हो रहा है... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>मॉडल लोड हो रहा है... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>मॉडल {2} लिंक किए गए उपयोग करते हैं ({0})। उस ड्राइव पर {1} खाली है।</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>मॉडल {0} में {2} उपयोग करते हैं ({3} लिंक किए गए)। उस ड्राइव पर {1} खाली है।</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>ग्राफ़िक्स ड्राइवर अभी भी मेमोरी खाली कर रहा है; यदि यह साफ़ न हो तो Windows को पुनः प्रारंभ करें</value></data>
 </root>

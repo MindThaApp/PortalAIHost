@@ -240,7 +240,80 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         ks.LastFailureCode = null;
         ks.LastFailureReason = null;
         ks.LastFailureDetails = null;
+        ks.BytesRead = 0;
+        ks.BytesTotal = 0;
+        ks.TeardownStalled = false;
         await sup.StopAsync(ct).ConfigureAwait(false);
+        if (sup.TeardownStalled)
+        {
+            ks.TeardownStalled = true;
+            ks.LastFailureCode = ErrorCodes.EngineError;
+            ks.LastFailureReason = EngineMessages.StalledTeardown;
+            ks.LastFailureDetails = sup.LastErrorDetails ?? EngineMessages.StalledTeardown;
+        }
+
+        Interlocked.Increment(ref _revision);
+    }
+
+    /// <summary>
+    /// Cancels an in-progress model load for <paramref name="kind"/>, tears down the loading engine process tree,
+    /// and waits for exit (bounded by <see cref="EngineSupervisorOptions.TeardownTimeout"/> / stalled-thread detection).
+    /// </summary>
+    public async Task CancelLoadAsync(string kind, CancellationToken ct)
+    {
+        var sup = Supervisor(kind);
+        if (!_kinds.TryGetValue(kind, out var ks))
+        {
+            return;
+        }
+
+        Task? pending;
+        CancellationTokenSource? loadCts;
+        lock (ks)
+        {
+            pending = ks.Load is { IsCompleted: false } l ? l : null;
+            loadCts = ks.LoadCts;
+            ks.AutoLoadPaused = true;
+        }
+
+        if (loadCts is not null)
+        {
+            try
+            {
+                loadCts.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+        }
+
+        if (pending is not null)
+        {
+            try
+            {
+                await pending.WaitAsync(ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+            }
+        }
+
+        if (sup is not null)
+        {
+            if (sup.State is EngineState.Starting or EngineState.Loading or EngineState.Stopping)
+            {
+                await sup.StopAsync(ct).ConfigureAwait(false);
+            }
+
+            if (sup.TeardownStalled)
+            {
+                ks.TeardownStalled = true;
+                ks.LastFailureCode = ErrorCodes.EngineError;
+                ks.LastFailureReason = EngineMessages.StalledTeardown;
+                ks.LastFailureDetails = sup.LastErrorDetails ?? EngineMessages.StalledTeardown;
+            }
+        }
+
         Interlocked.Increment(ref _revision);
     }
 
@@ -492,6 +565,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 State = state,
                 LoadedSince = state == ModelStates.Loaded ? ks.LoadedSince : null,
                 LoadProgress = state == ModelStates.Loaded ? 1.0 : state == ModelStates.Loading ? ks.Progress : 0.0,
+                LoadBytesRead = state == ModelStates.Loading && ks.BytesTotal > 0 ? ks.BytesRead : null,
+                LoadBytesTotal = state == ModelStates.Loading && ks.BytesTotal > 0 ? ks.BytesTotal : null,
+                TeardownStalled = ks.TeardownStalled || sup.TeardownStalled,
                 KeepLoaded = idle.KeepLoaded,
                 IdleUnloadSeconds = idle.KeepLoaded ? 0 : idle.IdleUnloadSeconds,
                 Error = state == ModelStates.Failed ? ks.LastFailureReason : null,
@@ -905,7 +981,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             $"dedVramGb={Gb(dedGpu)} sharedVramGb={Gb(sharedGpu)} " +
             $"requestedBackend={planner.Backend} fits={plan.Fits} " +
             (plan.Placement is { } pl
-                ? $"chosen={pl.Backend} ngl={pl.GpuLayers}/{pl.TotalLayers} noMmap={pl.NoMmap} usesShared={plan.UsesSharedMemory} ctx={pl.ContextTokens} slots={pl.ParallelSlots} gpuNeedGb={Gb(plan.GpuBytes)} cpuNeedGb={Gb(plan.CpuBytes)}"
+                ? $"chosen={pl.Backend} ngl={pl.GpuLayers}/{pl.TotalLayers} loadMode={pl.LoadMode ?? (pl.NoMmap ? "none" : "auto")} noMmap={pl.NoMmap} usesShared={plan.UsesSharedMemory} ctx={pl.ContextTokens} slots={pl.ParallelSlots} gpuNeedGb={Gb(plan.GpuBytes)} cpuNeedGb={Gb(plan.CpuBytes)}"
                 : $"refused={plan.Reason}"));
         if (!plan.Fits || plan.Placement is null)
         {
@@ -952,6 +1028,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ks.LastFailureCode = null;
                 ks.LastFailureReason = null;
                 ks.LastFailureDetails = null;
+                ks.TeardownStalled = false;
             }
 
             if (ks.Load is null || ks.Load.IsCompleted || ks.LoadModelId != model.ModelId)
@@ -960,6 +1037,9 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ks.LastFailureCode = null;
                 ks.LastFailureReason = null;
                 ks.LastFailureDetails = null;
+                ks.TeardownStalled = false;
+                ks.BytesRead = 0;
+                ks.BytesTotal = 0;
                 ks.LoadModelId = model.ModelId;
                 ks.Load = LoadCoreAsync(kind, model, sup, ks);
             }
@@ -973,8 +1053,23 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private async Task LoadCoreAsync(string kind, ActiveModel model, IEngineSupervisor sup, KindState ks)
     {
         await Task.Yield();
+        using var loadCts = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
+        lock (ks)
+        {
+            ks.LoadCts = loadCts;
+        }
+
+        var loadToken = loadCts.Token;
         if (model.CheckFilesExist && (model.Files.Count == 0 || model.Files.Any(f => string.IsNullOrWhiteSpace(f) || !File.Exists(f))))
         {
+            lock (ks)
+            {
+                if (ReferenceEquals(ks.LoadCts, loadCts))
+                {
+                    ks.LoadCts = null;
+                }
+            }
+
             throw new ApiException(ErrorCodes.NoModel, "This model file is missing from disk. Relink or remove it in Models.")
             {
                 Details = new() { ["kind"] = JsonSerializer.SerializeToElement(kind, AiHostJsonContext.Default.String) },
@@ -994,12 +1089,12 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
             // One placement decision at a time across slots, and the planned memory is reserved before the gate opens, so a PC
             // load and a device load that start together cannot both plan against the same free memory.
-            await _placeGate.WaitAsync(_lifetime.Token).ConfigureAwait(false);
+            await _placeGate.WaitAsync(loadToken).ConfigureAwait(false);
             try
             {
                 try
                 {
-                    decided = await DecidePlacementAsync(model, _lifetime.Token).ConfigureAwait(false);
+                    decided = await DecidePlacementAsync(model, loadToken).ConfigureAwait(false);
                 }
                 catch (ApiException ex) when (ex.Code == ErrorCodes.InsufficientMemory && !ModelSlots.IsSecond(kind) &&
                     HasDeviceClaim is { } claimed && !claimed(kind) && claimed(ModelSlots.Second(kind)) &&
@@ -1007,8 +1102,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 {
                     // The PC's own model does not fit next to a device's second model. Only when it would fit without it does
                     // the PC's limit win: the device's engine stops (memory only, files untouched) and the load is planned again.
-                    var alone = await DecidePlacementAsync(model, ModelSlots.Second(kind), _lifetime.Token).ConfigureAwait(false);
-                    await secondSup.StopAsync(_lifetime.Token).ConfigureAwait(false); // engine stop: slot 2 only
+                    var alone = await DecidePlacementAsync(model, ModelSlots.Second(kind), loadToken).ConfigureAwait(false);
+                    await secondSup.StopAsync(loadToken).ConfigureAwait(false); // engine stop: slot 2 only
                     decided = alone;
                 }
 
@@ -1032,6 +1127,15 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 if (c.State == EngineState.Loading)
                 {
                     ks.Progress = c.Progress;
+                    ks.BytesRead = c.BytesRead;
+                    if (c.BytesTotal > 0)
+                    {
+                        ks.BytesTotal = c.BytesTotal;
+                    }
+                }
+                else if (c.TeardownStalled)
+                {
+                    ks.TeardownStalled = true;
                 }
             }
 
@@ -1039,6 +1143,8 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             try
             {
                 ks.Progress = 0;
+                ks.BytesRead = 0;
+                ks.BytesTotal = modelBytes;
                 await StartWithCapFallbackAsync(sup, new EngineLaunchSpec
                 {
                     Kind = kind,
@@ -1053,7 +1159,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     MemoryLimitBytes = _limits is { } lim ? PerformanceModel.CapFor(lim.MemoryLimitBytes) : null,
                     PreferredBackend = plannerBackend,
                     AllowCpuFallback = allowCpuFallback,
-                }, kind).ConfigureAwait(false);
+                }, kind, loadToken).ConfigureAwait(false);
                 ks.LastPlan = plan;
                 ks.Reserved = null;
                 ks.LoadedSince = _o.Time.GetUtcNow();
@@ -1062,6 +1168,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ks.LastFailureCode = null;
                 ks.LastFailureReason = null;
                 ks.LastFailureDetails = null;
+                ks.TeardownStalled = false;
                 if (ModelSlots.KindOf(kind) == ModelKinds.Chat)
                 {
                     _o.Scheduler.SetSlots(kind, Math.Max(1, placement.ParallelSlots));
@@ -1075,9 +1182,35 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 sup.StateChanged -= OnState;
             }
         }
+        catch (OperationCanceledException) when (loadToken.IsCancellationRequested && !_lifetime.IsCancellationRequested)
+        {
+            ks.AutoLoadPaused = true;
+            ks.BytesRead = 0;
+            ks.BytesTotal = 0;
+            if (sup.TeardownStalled)
+            {
+                ks.TeardownStalled = true;
+                ks.LastFailureCode = ErrorCodes.EngineError;
+                ks.LastFailureReason = EngineMessages.StalledTeardown;
+                ks.LastFailureDetails = sup.LastErrorDetails ?? EngineMessages.StalledTeardown;
+                Interlocked.Increment(ref _revision);
+                EngineStateChanged?.Invoke(this, new EngineStateChange(kind, EngineState.Failed, 0, EngineMessages.StalledTeardown, TeardownStalled: true));
+            }
+            else
+            {
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
+                Interlocked.Increment(ref _revision);
+                EngineStateChanged?.Invoke(this, new EngineStateChange(kind, EngineState.Stopped, 0, null));
+            }
+
+            throw;
+        }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             ks.AutoLoadPaused = true;
+            ks.TeardownStalled = sup.TeardownStalled;
             ks.LastFailureCode = ex switch
             {
                 EngineException ee => ee.ErrorCode,
@@ -1090,8 +1223,18 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ?? BuildFailureDetails(model, ex.Message, decided.Plan, _hardwareProfile);
             _o.EngineLog?.Invoke("error", $"kind={kind} model={model.ModelId} failed={ex.Message}");
             Interlocked.Increment(ref _revision);
-            EngineStateChanged?.Invoke(this, new EngineStateChange(kind, EngineState.Failed, 0, ex.Message));
+            EngineStateChanged?.Invoke(this, new EngineStateChange(kind, EngineState.Failed, 0, ex.Message, TeardownStalled: sup.TeardownStalled));
             throw;
+        }
+        finally
+        {
+            lock (ks)
+            {
+                if (ReferenceEquals(ks.LoadCts, loadCts))
+                {
+                    ks.LoadCts = null;
+                }
+            }
         }
     }
 
@@ -1823,10 +1966,14 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private sealed class KindState
     {
         public Task? Load;
+        public CancellationTokenSource? LoadCts;
         public string? LoadModelId;
         public volatile PlanResult? LastPlan;
         public volatile PlanResult? Reserved;
         public double Progress;
+        public long BytesRead;
+        public long BytesTotal;
+        public volatile bool TeardownStalled;
         public DateTimeOffset? LoadedSince;
         public volatile bool AutoLoadPaused;
         public volatile bool ResumeRetryUsed;

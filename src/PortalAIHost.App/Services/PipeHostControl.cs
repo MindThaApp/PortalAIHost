@@ -58,6 +58,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public Task LoadEngineAsync(CancellationToken ct = default) =>
         SendAsync(ControlTypes.LoadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
 
+    public Task CancelLoadEngineAsync(CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelLoadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
+
     public Task UnloadEngineAsync(CancellationToken ct = default) =>
         SendAsync(ControlTypes.UnloadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
 
@@ -94,6 +97,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         listing.UpgradeModelId)
     {
         ModelsBytes = listing.ModelsBytes,
+        LinkedModelsBytes = listing.LinkedModelsBytes,
         CatalogueAvailable = listing.CatalogueAvailable,
         OrphanSplitCount = listing.OrphanSplitCount,
     };

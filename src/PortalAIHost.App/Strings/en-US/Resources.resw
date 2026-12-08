@@ -1973,8 +1973,8 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} free) + shared {2} (slower)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} free)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Open network settings</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Context size</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallel requests</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Context length</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallel chats</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Desktop memory reserve</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Use safe settings</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Load anyway</value></data>
@@ -1998,9 +1998,22 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>This model won't fit in GPU memory</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>About {0} GB will run from shared memory, so replies {1}. Choose a smaller model or a shorter context to keep it fast.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Open network settings</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Context size</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallel requests</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Context length</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallel chats</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Use safe settings</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Load anyway</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pick a smaller option</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancel model load</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop loading this model</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximum conversation tokens kept in memory per chat slot. Larger values use more graphics memory.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>How many chats can run at the same time. Each extra slot multiplies the context memory needed.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Graphics driver is freeing memory</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Model load timed out after {0}s before the engine became ready.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Model load timed out before the engine became ready.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Loading model... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Loading model... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Models use {2} linked ({0}). {1} free on that drive.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Models use {2} in {0} ({3} linked). {1} free on that drive.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>The graphics driver is still freeing memory; restart Windows if it doesn't clear</value></data>
 </root>

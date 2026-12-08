@@ -1959,8 +1959,8 @@
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（空き {1}）+ 共有 {2}（低速）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（空き {1}）</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>コンテキスト サイズ</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>並列リクエスト</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>コンテキスト長</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>並列チャット</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>デスクトップ メモリ予約領域</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>安全な設定を使用</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>このまま読み込む</value></data>
@@ -1984,9 +1984,22 @@
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>このモデルは GPU メモリに収まりません</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB が共有メモリから実行されるため、応答が{1}。速度を保つには、小さいモデルか短いコンテキストを選択してください。</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コンテキスト サイズ</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>並列リクエスト</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コンテキスト長</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>並列チャット</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>安全な設定を使用</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このまま読み込む</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>小さいモデルを選ぶ</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデルの読み込みをキャンセル</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このモデルの読み込みを停止</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>チャットスロットごとにメモリへ保持する最大トークン数です。大きいほどグラフィックスメモリを多く消費します。</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>同時に実行できるチャット数です。スロットを増やすと必要なコンテキストメモリが倍増します。</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>グラフィックスドライバーがメモリを解放しています</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>エンジンが準備完了になる前にモデルの読み込みが {0} 秒でタイムアウトしました。</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>エンジンが準備完了になる前にモデルの読み込みがタイムアウトしました。</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>モデルを読み込み中... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>モデルを読み込み中... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>モデルはリンク済みの {2} を使用します（{0}）。そのドライブの空き容量は {1} です。</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>モデルは {0} の {2} を使用します（リンク済み {3}）。そのドライブの空き容量は {1} です。</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>グラフィックスドライバーがまだメモリを解放しています。解消しない場合は Windows を再起動してください</value></data>
 </root>

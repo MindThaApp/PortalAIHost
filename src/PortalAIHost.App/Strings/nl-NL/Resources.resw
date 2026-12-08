@@ -1974,8 +1974,8 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} vrij) + gedeeld {2} (trager)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} vrij)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Contextgrootte</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallelle aanvragen</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Contextlengte</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallelle chats</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Bureaubladgeheugenreserve</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Toch laden</value></data>
@@ -1999,9 +1999,22 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Dit model past niet in GPU-geheugen</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ongeveer {0} GB draait vanuit gedeeld geheugen, dus antwoorden {1}. Kies een kleiner model of kortere context om het snel te houden.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Contextgrootte</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallelle aanvragen</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Contextlengte</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallelle chats</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Toch laden</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kleinere optie kiezen</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Laden van model annuleren</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop het laden van dit model</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximaal aantal gesprekstokens in het geheugen per chatslot. Grotere waarden gebruiken meer grafisch geheugen.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Hoeveel chats tegelijk kunnen draaien. Elk extra slot vermenigvuldigt het benodigde contextgeheugen.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafisch stuurprogramma maakt geheugen vrij</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Time-out bij laden van model na {0} s voordat de engine gereed was.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Time-out bij laden van model voordat de engine gereed was.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Model laden... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Model laden... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modellen gebruiken {2} gekoppeld ({0}). {1} vrij op die schijf.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modellen gebruiken {2} in {0} ({3} gekoppeld). {1} vrij op die schijf.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Het grafische stuurprogramma maakt nog geheugen vrij; start Windows opnieuw als dit niet verdwijnt</value></data>
 </root>

@@ -77,6 +77,12 @@ seen as used RAM.
 **Tuning for Pro 1.1 (host only, not offered in apps):** context length, the number of graphics-card layers, batch
 size, memory locking, and several models loaded at once.
 
+### `--load-mode` Default & UMA Benchmark Plan
+
+- On builds supporting `llama-server --load-mode` (`mmap`, `none`, `dio`, `auto`), Portal AI Host defaults GPU and UMA Vulkan placements to `--load-mode mmap` (`NoMmap = false`) rather than `--load-mode none`.
+- **Why not `none` by default on UMA:** On a UMA device with smaller OS-visible RAM than dedicated GPU carve-out (for example, 32 GB OS RAM with 96 GB GPU carve-out), `--load-mode none` performs full synchronous buffered host-heap `fread` + staging copies before Vulkan upload. On 70+ GB models this caused >180 s cold load stalls and heavy pagefile thrashing with only ~4 GB initially resident on GPU, whereas `--load-mode mmap` maps GGUF weights virtually and uploads tensors without a synchronous host-heap double-buffer.
+- **Benchmarking on UMA:** Use `scripts/Measure-LoadModes.ps1` to measure cold and warm `mmap`, `none`, and `dio` runs (`LoadSeconds`, `TokensPerSecond`, `WorkingSetGb`, `PrivateMemoryGb`, `IoReadGb`).
+
 ## 3. Hardware limits on what's offered
 
 Apps and the host build each control from the hardware probe:

@@ -1974,8 +1974,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} свободно) + общая {2} (медленнее)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} свободно)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Открыть параметры сети</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Размер контекста</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Параллельные запросы</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Длина контекста</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Параллельные чаты</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Резерв памяти рабочего стола</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Безопасные настройки</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Всё равно загрузить</value></data>
@@ -1999,9 +1999,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Эта модель не помещается в память GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Около {0} ГБ будет работать из общей памяти, поэтому ответы {1}. Выберите модель поменьше или более короткий контекст для высокой скорости.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Открыть параметры сети</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Размер контекста</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параллельные запросы</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Длина контекста</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параллельные чаты</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Безопасные настройки</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Всё равно загрузить</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Выбрать вариант поменьше</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Отменить загрузку модели</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Остановить загрузку этой модели</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Отмена</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Максимум токенов диалога в памяти на один слот чата. Большие значения требуют больше видеопамяти.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Сколько чатов может выполняться одновременно. Каждый дополнительный слот кратно увеличивает память контекста.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Графический драйвер освобождает память</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Время ожидания загрузки модели истекло через {0} с до готовности движка.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Время ожидания загрузки модели истекло до готовности движка.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Загрузка модели... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Загрузка модели... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Модели используют {2} по ссылке ({0}). На этом диске свободно {1}.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Модели занимают {2} в {0} ({3} по ссылке). На этом диске свободно {1}.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Графический драйвер всё ещё освобождает память; перезагрузите Windows, если это не пройдёт</value></data>
 </root>

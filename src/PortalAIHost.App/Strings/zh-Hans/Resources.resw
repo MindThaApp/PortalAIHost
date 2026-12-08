@@ -1977,8 +1977,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共享 {2}（较慢）</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>打开网络设置</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文大小</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>并行请求数</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文长度</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>并行对话</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>桌面显存保留</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>使用安全设置</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>仍然加载</value></data>
@@ -2002,9 +2002,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>此模型无法放入 GPU 内存</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>约 {0} GB 将从共享内存运行，因此回复{1}。请选择更小的模型或更短的上下文以保持速度。</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>打开网络设置</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文大小</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>并行请求数</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文长度</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>并行对话</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用安全设置</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>仍然加载</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择更小选项</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消加载模型</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止加载此模型</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>每个对话槽位在内存中保留的最大对话令牌数。数值越大，占用的显存越多。</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>可同时运行的对话数量。每增加一个槽位都会成倍增加所需的上下文内存。</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>显卡驱动正在释放内存</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>模型加载在 {0} 秒后超时，引擎尚未就绪。</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>模型加载超时，引擎尚未就绪。</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>正在加载模型... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>正在加载模型... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>模型已链接使用 {2}（{0}）。该驱动器上还有 {1} 可用空间。</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>模型在 {0} 中占用 {2}（已链接 {3}）。该驱动器上还有 {1} 可用空间。</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>显卡驱动仍在释放内存；如果长时间未释放，请重启 Windows</value></data>
 </root>

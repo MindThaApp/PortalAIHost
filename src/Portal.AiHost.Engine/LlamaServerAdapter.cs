@@ -138,20 +138,39 @@ public static class LlamaServerArgs
             args.Add(ngl.ToString(CultureInfo.InvariantCulture));
         }
 
-        if (!cpu && p.NoMmap)
+        if (!cpu)
         {
-            if (capabilities is null)
+            if (p.NoMmap)
             {
-                args.Add("--no-mmap");
+                if (capabilities is null)
+                {
+                    args.Add("--no-mmap");
+                }
+                else if (capabilities.SupportsLoadMode("none"))
+                {
+                    args.Add(capabilities.FirstSupported("--load-mode", "-lm") ?? "--load-mode");
+                    args.Add("none");
+                }
+                else if (capabilities.Supports("--no-mmap"))
+                {
+                    args.Add("--no-mmap");
+                }
             }
-            else if (capabilities.SupportsLoadMode("none"))
+            else if (capabilities is not null && capabilities.Supports("--load-mode"))
             {
-                args.Add(capabilities.FirstSupported("--load-mode", "-lm") ?? "--load-mode");
-                args.Add("none");
-            }
-            else if (capabilities.Supports("--no-mmap"))
-            {
-                args.Add("--no-mmap");
+                // On UMA and discrete Vulkan builds supporting --load-mode, prefer mmap (or auto) over none
+                // to avoid synchronous 70+ GB host-heap copy traps during cold model loads.
+                var requestedMode = !string.IsNullOrWhiteSpace(p.LoadMode) ? p.LoadMode : "mmap";
+                var selectedMode = capabilities.SupportsLoadMode(requestedMode)
+                    ? requestedMode
+                    : capabilities.SupportsLoadMode("mmap")
+                        ? "mmap"
+                        : capabilities.SupportsLoadMode("auto") ? "auto" : null;
+                if (selectedMode is not null)
+                {
+                    args.Add(capabilities.FirstSupported("--load-mode", "-lm") ?? "--load-mode");
+                    args.Add(selectedMode);
+                }
             }
         }
 

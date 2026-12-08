@@ -6,6 +6,11 @@ using Portal.AiHost.Core.Discovery;
 
 namespace Portal.AiHost.Core.Store;
 
+/// <summary>Result of startup model reconciliation, including any merged/renamed model ID redirects.</summary>
+public sealed record ReconcileResult(
+    IReadOnlyList<StoredModel> ChangedModels,
+    IReadOnlyDictionary<string, string> IdRedirects);
+
 /// <summary>Registers discovered external models in place without copying or writing to their files.</summary>
 public interface IModelStoreDiscovery : IModelStore
 {
@@ -45,6 +50,19 @@ public interface IModelStoreDiscovery : IModelStore
         IReadOnlyList<string> searchRoots,
         CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<StoredModel>>([]);
+
+    /// <summary>
+    /// Startup reconciliation returning both changed models and any old-to-surviving model ID redirects so callers
+    /// such as <c>active-models.json</c> can re-point seamlessly.
+    /// </summary>
+    async Task<ReconcileResult> ReconcileStartupAsync(
+        IReadOnlyList<string> searchRoots,
+        IReadOnlyList<string>? watchedFolders,
+        CancellationToken ct)
+    {
+        var changed = await ReconcileAndMigrateOnStartupAsync(searchRoots, ct).ConfigureAwait(false);
+        return new ReconcileResult(changed, new Dictionary<string, string>(StringComparer.Ordinal));
+    }
 
     /// <summary>
     /// Looks again at linked models marked unsupported because their GGUF could not be read (including split sets) and
@@ -87,7 +105,8 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     }
 
                     var full = Path.GetFullPath(candidate);
-                    if (IsCatalogueOwnedPathLocked(full))
+                    if (IsCatalogueOwnedPathLocked(full)
+                        || ModelDiscoveryScanner.IsCrossPackagePrivatePath(full, _folder.Root))
                     {
                         continue;
                     }
@@ -346,6 +365,11 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                 throw new StoreSafetyException("Files inside the host's own store cannot be linked.");
             }
 
+            if (ModelDiscoveryScanner.IsCrossPackagePrivatePath(full, _folder.Root))
+            {
+                throw new StoreSafetyException("Files inside another app's private package folder cannot be linked.");
+            }
+
             var info = new FileInfo(full);
             if (!info.Exists)
             {
@@ -386,10 +410,19 @@ public sealed partial class ModelStore : IModelStoreDiscovery
         CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(pickedPaths);
-        var cleanPicked = pickedPaths.Where(p => !string.IsNullOrWhiteSpace(p)).Select(Path.GetFullPath).Distinct(StringComparer.FromComparison(PathComparison)).ToList();
+        var cleanPicked = pickedPaths
+            .Where(p => !string.IsNullOrWhiteSpace(p))
+            .Select(Path.GetFullPath)
+            .Distinct(StringComparer.FromComparison(PathComparison))
+            .ToList();
         if (cleanPicked.Count == 0)
         {
             throw new ArgumentException("Pick a model file or folder.", nameof(pickedPaths));
+        }
+
+        if (cleanPicked.Any(p => ModelDiscoveryScanner.IsCrossPackagePrivatePath(p, _folder.Root)))
+        {
+            throw new StoreSafetyException("Files inside another app's private package folder cannot be linked.");
         }
 
         var snapshot = await GetAsync(modelId, ct).ConfigureAwait(false) ?? throw new KeyNotFoundException(modelId);
@@ -538,14 +571,17 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                 {
                     foreach (var kv in foundSet.ShardsByIndex)
                     {
-                        shardsByIndex[kv.Key] = kv.Value;
+                        if (!ModelDiscoveryScanner.IsCrossPackagePrivatePath(kv.Value, _folder.Root))
+                        {
+                            shardsByIndex[kv.Key] = kv.Value;
+                        }
                     }
                 }
             }
         }
 
         // Also match any missing recorded shard by FileId or Size+Sha256 inside picked folders (even if renamed).
-        var folderFiles = CollectCandidateFiles(folderRoots, maxDepth: 4, excludeCatalogueDirs: null, ct);
+        var folderFiles = CollectCandidateFiles(folderRoots, maxDepth: 4, excludeCatalogueDirs: null, ownAllowedRoot: _folder.Root, ct);
         foreach (var rec in recordedMeta)
         {
             if (File.Exists(rec.Path))

@@ -94,12 +94,86 @@ public static partial class ModelDiscoveryScanner
         ".git",
     };
 
+    private static readonly HashSet<string> PackagePrivateSubfolders = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "LocalState",
+        "LocalCache",
+        "RoamingState",
+        "TempState",
+        "SystemAppData",
+        "AC",
+        "AppData",
+        "Settings",
+    };
+
+    /// <summary>
+    /// True when <paramref name="path"/> points into another app's or MSIX/Store package's private folder
+    /// (<c>WindowsApps</c>, <c>Packages\*\LocalState</c>, <c>LocalCache</c>, <c>RoamingState</c>, <c>TempState</c>, etc.),
+    /// unless it lies inside <paramref name="ownAllowedRoot"/> (our own Host folder).
+    /// </summary>
+    public static bool IsCrossPackagePrivatePath(string? path, string? ownAllowedRoot = null)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return false;
+        }
+
+        string full;
+        try
+        {
+            full = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(ownAllowedRoot))
+        {
+            try
+            {
+                var own = Path.GetFullPath(ownAllowedRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                if (string.Equals(full, own, PathComparison)
+                    || full.StartsWith(own + Path.DirectorySeparatorChar, PathComparison))
+                {
+                    return false;
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+            }
+        }
+
+        var segments = full.Split(['\\', '/'], StringSplitOptions.RemoveEmptyEntries);
+        for (var i = 0; i < segments.Length; i++)
+        {
+            if (string.Equals(segments[i], "WindowsApps", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            if (string.Equals(segments[i], "Packages", StringComparison.OrdinalIgnoreCase)
+                && i + 2 < segments.Length
+                && PackagePrivateSubfolders.Contains(segments[i + 2]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     internal static bool IsCloudOrLink(FileAttributes attrs) => (attrs & CloudOrLinkMask) != 0;
 
     internal static bool ShouldSkipDirectory(DirectoryInfo dir, bool isDriveScan, string? excludeStoreRoot)
     {
         var attrs = dir.Attributes;
         if (IsCloudOrLink(attrs))
+        {
+            return true;
+        }
+
+        if (IsCrossPackagePrivatePath(dir.FullName, excludeStoreRoot))
         {
             return true;
         }
@@ -171,7 +245,7 @@ public static partial class ModelDiscoveryScanner
             try
             {
                 var path = Path.GetFullPath(parts.Length == 0 ? root : Path.Combine([root, .. parts]));
-                if (seenPaths.Add(path))
+                if (!IsCrossPackagePrivatePath(path) && seenPaths.Add(path))
                 {
                     list.Add(new DiscoveryKnownLocation(path, source));
                 }
@@ -271,7 +345,13 @@ public static partial class ModelDiscoveryScanner
 
         foreach (var (localState, sourceApp) in localStates)
         {
-            add(localState, sourceApp, ["models"]);
+            // Never link into another package's private LocalState\models folder; only read settings.json
+            // to discover user-configured folders outside Packages\*\LocalState.
+            if (!IsCrossPackagePrivatePath(localState))
+            {
+                add(localState, sourceApp, ["models"]);
+            }
+
             ReadHostSettingsLocations(Path.Combine(localState, "settings.json"), sourceApp, add);
         }
     }
@@ -391,13 +471,21 @@ public static partial class ModelDiscoveryScanner
         var seen = new HashSet<string>(PathComparer);
         var scannedDirs = 0;
 
-        var locations = new List<DiscoveryKnownLocation>(
-            options.KnownLocationsOverride ?? DefaultKnownLocations());
+        var locations = new List<DiscoveryKnownLocation>();
+        // User-watched folders always take priority over well-known app locations.
         foreach (var watched in options.WatchedFolders)
         {
-            if (!string.IsNullOrWhiteSpace(watched))
+            if (!string.IsNullOrWhiteSpace(watched) && !IsCrossPackagePrivatePath(watched, options.ExcludeStoreRoot))
             {
                 locations.Add(new DiscoveryKnownLocation(watched, DiscoverySources.Watched));
+            }
+        }
+
+        foreach (var loc in options.KnownLocationsOverride ?? DefaultKnownLocations())
+        {
+            if (!IsCrossPackagePrivatePath(loc.Path, options.ExcludeStoreRoot))
+            {
+                locations.Add(loc);
             }
         }
 
@@ -469,7 +557,8 @@ public static partial class ModelDiscoveryScanner
     {
         return Task.Run(() =>
         {
-            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder))
+            if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)
+                || IsCrossPackagePrivatePath(folder, excludeStoreRoot))
             {
                 return new DiscoveryScanResult([], TimedOut: false, Cancelled: ct.IsCancellationRequested);
             }

@@ -1974,8 +1974,8 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} libre) + compartida {2} (más lenta)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} libre)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Abrir configuración de red</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Tamaño de contexto</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Solicitudes en paralelo</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Longitud de contexto</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Chats en paralelo</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Reserva de memoria del escritorio</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Usar configuración segura</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Cargar de todos modos</value></data>
@@ -1999,9 +1999,22 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Este modelo no cabe en la memoria de la GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Alrededor de {0} GB se ejecutarán desde la memoria compartida, por lo que las respuestas {1}. Elige un modelo más pequeño o un contexto más corto para mantener la velocidad.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir configuración de red</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tamaño de contexto</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Solicitudes en paralelo</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Longitud de contexto</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chats en paralelo</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usar configuración segura</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cargar de todos modos</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir una opción más pequeña</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancelar carga del modelo</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Detener la carga de este modelo</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Máximo de tokens de conversación en memoria por ranura de chat. Valores mayores usan más memoria gráfica.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Cuántos chats pueden ejecutarse a la vez. Cada ranura adicional multiplica la memoria de contexto necesaria.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>El controlador gráfico está liberando memoria</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Tiempo de espera agotado al cargar el modelo tras {0} s antes de que el motor estuviera listo.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Tiempo de espera agotado al cargar el modelo antes de que el motor estuviera listo.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Cargando modelo... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Cargando modelo... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Los modelos usan {2} vinculados ({0}). Hay {1} libres en esa unidad.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Los modelos usan {2} en {0} ({3} vinculados). Hay {1} libres en esa unidad.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>El controlador gráfico sigue liberando memoria; reinicia Windows si no se despeja</value></data>
 </root>

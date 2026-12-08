@@ -1977,8 +1977,8 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} tersedia) + bersama {2} (lebih lambat)</value></data>
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} tersedia)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
-  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Ukuran konteks</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Permintaan paralel</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Panjang konteks</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Obrolan paralel</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Cadangan memori desktop</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Tetap muat</value></data>
@@ -2002,9 +2002,22 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Model ini tidak muat di memori GPU</value></data>
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Sekitar {0} GB akan berjalan dari memori bersama, sehingga balasan {1}. Pilih model lebih kecil atau konteks lebih pendek agar tetap cepat.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
-  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ukuran konteks</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Permintaan paralel</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Panjang konteks</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Obrolan paralel</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tetap muat</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pilih opsi lebih kecil</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Batalkan pemuatan model</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hentikan pemuatan model ini</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Batal</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maksimum token percakapan di memori per slot obrolan. Nilai lebih besar memakai lebih banyak memori grafis.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Berapa banyak obrolan yang dapat berjalan bersamaan. Setiap slot tambahan mengalikan memori konteks yang dibutuhkan.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Driver grafis sedang membebaskan memori</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Waktu pemuatan model habis setelah {0} dtk sebelum mesin siap.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Waktu pemuatan model habis sebelum mesin siap.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Memuat model... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Memuat model... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Model menggunakan {2} tertaut ({0}). {1} kosong di drive itu.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Model menggunakan {2} di {0} ({3} tertaut). {1} kosong di drive itu.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Driver grafis masih membebaskan memori; mulai ulang Windows jika tidak kunjung selesai</value></data>
 </root>

@@ -1975,7 +1975,7 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} livre)</value></data>
   <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Abrir configurações de rede</value></data>
   <data name="SettingsContextLength.Header" xml:space="preserve"><value>Tamanho do contexto</value></data>
-  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Solicitações paralelas</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Chats paralelos</value></data>
   <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Reserva de memória da área de trabalho</value></data>
   <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Usar configurações seguras</value></data>
   <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Carregar mesmo assim</value></data>
@@ -2000,8 +2000,21 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Cerca de {0} GB serão executados na memória compartilhada, portanto as respostas {1}. Escolha um modelo menor ou um contexto mais curto para manter a velocidade.</value></data>
   <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir configurações de rede</value></data>
   <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tamanho do contexto</value></data>
-  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Solicitações paralelas</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chats paralelos</value></data>
   <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Usar configurações seguras</value></data>
   <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Carregar mesmo assim</value></data>
   <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Escolher uma opção menor</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancelar carregamento do modelo</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Parar o carregamento deste modelo</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Máximo de tokens da conversa mantidos na memória por slot de chat. Valores maiores usam mais memória gráfica.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Quantos chats podem rodar ao mesmo tempo. Cada slot extra multiplica a memória de contexto necessária.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>O driver gráfico está liberando memória</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>O carregamento do modelo atingiu o tempo limite após {0} s antes que o mecanismo ficasse pronto.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>O carregamento do modelo atingiu o tempo limite antes que o mecanismo ficasse pronto.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Carregando modelo... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Carregando modelo... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Os modelos usam {2} vinculados ({0}). {1} livres nessa unidade.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Os modelos usam {2} em {0} ({3} vinculados). {1} livres nessa unidade.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>O driver gráfico ainda está liberando memória; reinicie o Windows se não liberar</value></data>
 </root>

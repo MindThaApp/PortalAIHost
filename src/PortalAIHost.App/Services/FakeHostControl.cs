@@ -282,6 +282,16 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) _models.Add(model);
     }
 
+    /// <summary>Replaces the fake model catalogue list (tests).</summary>
+    public void SeedModels(IEnumerable<CatalogueModelSummary> models)
+    {
+        lock (_gate)
+        {
+            _models.Clear();
+            _models.AddRange(models);
+        }
+    }
+
     /// <summary>Marks a model as installed without a download (tests).</summary>
     public void MarkInstalled(string id)
     {
@@ -450,7 +460,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 return Task.FromResult(new ModelCatalogView(_models.Where(m => m.Installed).Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade) { CatalogueAvailable = false });
             return Task.FromResult(new ModelCatalogView(_models.Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade)
             {
-                ModelsBytes = _models.Where(m => m.Installed).Sum(m => m.SizeBytes),
+                ModelsBytes = _models.Where(m => m.Installed && !m.ExistingCopy).Sum(m => m.SizeBytes),
+                LinkedModelsBytes = _models.Where(m => m.Installed && m.ExistingCopy).Sum(m => m.SizeBytes),
                 OrphanSplitCount = FakeOrphanSplitCount,
             });
         }
@@ -1100,6 +1111,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             },
             DesktopReserveBytes = (long)(1.5 * gb),
             DedicatedVramBytes = 8 * gb,
+            EstimatedWeightsAndOverheadBytes = 4 * gb,
+            EstimatedKvBytesPer1kCtx = 32L << 20,
+            Q8KvAboveTokens = 16_384,
             EstimatedPlanGpuBytes = (s.ContextTokensOverride ?? 32768) >= 131072 ? 8 * gb : 5 * gb,
             WouldExceedDesktopReserve = (s.ContextTokensOverride ?? 0) >= 131072 || (s.ParallelSlotsOverride ?? 0) >= 4,
         };
@@ -1728,7 +1742,28 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.FromResult<IReadOnlyList<AppActivity>>(Activity.ToList());
     }
 
+    public int CancelLoadCalls { get; private set; }
+    public bool SimulateTeardownStalledOnCancel { get; set; }
+
     public Task LoadEngineAsync(CancellationToken ct = default) => EngineAsync(true);
+
+    public Task CancelLoadEngineAsync(CancellationToken ct = default)
+    {
+        Require();
+        CancelLoadCalls++;
+        lock (_gate)
+        {
+            _loadedNow = false;
+        }
+
+        if (SimulateTeardownStalledOnCancel)
+        {
+            EngineFailure = "The graphics driver is still freeing memory; restart Windows if it doesn't clear";
+        }
+
+        StatusChanged?.Invoke(Snapshot());
+        return Task.CompletedTask;
+    }
 
     public Task UnloadEngineAsync(CancellationToken ct = default) => EngineAsync(false);
 

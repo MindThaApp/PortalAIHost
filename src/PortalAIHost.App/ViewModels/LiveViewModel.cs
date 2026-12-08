@@ -84,11 +84,24 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _hasGpuMemorySummary;
     [ObservableProperty] private string _gpuMemorySummary = "";
 
-    // Unload and Load.
+    // Unload, Load, Progress & Cancel.
     [ObservableProperty] private bool _canUnload;
     [ObservableProperty] private bool _canLoad;
-    [ObservableProperty] private bool _actionPending;
-    [ObservableProperty] private string _pendingText = "";
+    [ObservableProperty] private bool _canCancelLoad;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPendingRing))]
+    [NotifyPropertyChangedFor(nameof(ShowPendingText))]
+    private bool _actionPending;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPendingText))]
+    private string _pendingText = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPendingRing))]
+    [NotifyPropertyChangedFor(nameof(ShowPendingText))]
+    private bool _isLoadingModel;
+    [ObservableProperty] private double _loadProgressPercent;
+    [ObservableProperty] private bool _isLoadIndeterminate = true;
+    [ObservableProperty] private string _loadProgressText = "";
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasCopyDetails))]
     private bool _hasActionError;
@@ -98,7 +111,14 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     private string _errorDetails = "";
     [ObservableProperty] private bool _hasDesktopReserveWarning;
     [ObservableProperty] private string _desktopReserveWarningMessage = "";
+    [ObservableProperty] private bool _hasTeardownStalledWarning;
+    [ObservableProperty] private string _teardownStalledMessage = "";
 
+    private volatile bool _loadCancelledByUser;
+    private volatile bool _cancellingLoad;
+
+    public bool ShowPendingRing => ActionPending && !IsLoadingModel;
+    public bool ShowPendingText => ActionPending && !IsLoadingModel && PendingText.Length > 0;
     public bool HasCopyDetails => HasActionError && !string.IsNullOrWhiteSpace(ErrorDetails);
 
     /// <summary>Set by the view: copies diagnostic details to the clipboard.</summary>
@@ -227,12 +247,45 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         HasGpuMemorySummary = GpuMemorySummary.Length > 0;
 
         var hasModel = chat is not null && chat.State != ModelStates.NotInstalled;
+        var isLoadingNow = chat?.State == ModelStates.Loading;
+        if (!_cancellingLoad)
+        {
+            if (isLoadingNow)
+            {
+                IsLoadingModel = true;
+                CanCancelLoad = true;
+                CanLoad = false;
+                CanUnload = false;
+                UpdateLoadProgressDisplay(chat!);
+            }
+            else if (!ActionPending)
+            {
+                IsLoadingModel = false;
+                CanCancelLoad = false;
+                LoadProgressPercent = 0;
+                IsLoadIndeterminate = true;
+                LoadProgressText = "";
+            }
+        }
+
+        if (chat?.TeardownStalled == true || chat?.Error?.Contains("graphics driver is still freeing memory", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            HasTeardownStalledWarning = true;
+            TeardownStalledMessage = _s.Get("Vm_TeardownStalled");
+        }
+        else if (chat?.State is ModelStates.Loaded or ModelStates.Loading)
+        {
+            HasTeardownStalledWarning = false;
+            TeardownStalledMessage = "";
+        }
+
         if (!ActionPending)
         {
             CanUnload = chat?.State == ModelStates.Loaded;
             CanLoad = hasModel && chat!.State is ModelStates.Unloaded or ModelStates.Failed;
             if (chat?.State == ModelStates.Failed)
             {
+                var isStalled = chat.TeardownStalled || (chat.Error?.Contains("graphics driver is still freeing memory", StringComparison.OrdinalIgnoreCase) == true);
                 var isReserve = (chat.Error?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true)
                     || (chat.Error?.Contains("desktop", StringComparison.OrdinalIgnoreCase) == true && chat.Error.Contains("reserve", StringComparison.OrdinalIgnoreCase))
                     || (chat.ErrorDetails?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true);
@@ -242,7 +295,7 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
                 ErrorDetails = !string.IsNullOrWhiteSpace(chat.ErrorDetails)
                     ? chat.ErrorDetails
                     : ActionError;
-                HasActionError = !isReserve;
+                HasActionError = !isReserve && !isStalled;
             }
             else if (chat?.State is ModelStates.Loaded or ModelStates.Loading)
             {
@@ -313,11 +366,84 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         }
     }
 
+    private void UpdateLoadProgressDisplay(ModelStatus chat)
+    {
+        if (chat.LoadBytesTotal is { } total && total > 0)
+        {
+            var read = Math.Clamp(chat.LoadBytesRead ?? 0, 0, total);
+            var pct = (int)Math.Clamp(Math.Round(100.0 * read / total), 0, 99);
+            IsLoadIndeterminate = false;
+            LoadProgressPercent = pct;
+            LoadProgressText = _s.Format("Vm_LiveLoadingBytes", Fmt.Bytes(read), Fmt.Bytes(total), pct);
+            return;
+        }
+
+        if (chat.LoadProgress > 0)
+        {
+            var pct = (int)Math.Clamp(Math.Round(chat.LoadProgress * 100.0), 1, 99);
+            IsLoadIndeterminate = false;
+            LoadProgressPercent = pct;
+            LoadProgressText = _s.Format("Vm_LiveLoadingPercent", pct);
+            return;
+        }
+
+        IsLoadIndeterminate = true;
+        LoadProgressPercent = 0;
+        LoadProgressText = _s.Get("Vm_LivePendingLoad");
+    }
+
     [RelayCommand]
     private Task UnloadAsync() => EngineActionAsync(load: false);
 
     [RelayCommand]
     private Task LoadAsync() => EngineActionAsync(load: true);
+
+    [RelayCommand]
+    private async Task CancelLoadAsync()
+    {
+        if (_cancellingLoad || !CanCancelLoad) return;
+        _loadCancelledByUser = true;
+        _cancellingLoad = true;
+        CanCancelLoad = false;
+        IsLoadingModel = false;
+        ActionPending = true;
+        PendingText = _s.Get("Vm_LivePendingCancel");
+        string? failure = null;
+        try
+        {
+            await Task.Yield();
+            await _host.CancelLoadEngineAsync().ConfigureAwait(false);
+        }
+        catch (HostUnavailableException)
+        {
+            failure = _s.Get("Vm_NoHostTitle");
+        }
+        catch (HostRequestException ex)
+        {
+            failure = ex.Message;
+        }
+
+        _cancellingLoad = false;
+        _ui.Post(() =>
+        {
+            ActionPending = false;
+            PendingText = "";
+            if (failure is not null)
+            {
+                if (failure.Contains("graphics driver is still freeing memory", StringComparison.OrdinalIgnoreCase))
+                {
+                    HasTeardownStalledWarning = true;
+                    TeardownStalledMessage = _s.Get("Vm_TeardownStalled");
+                }
+                else
+                {
+                    ActionError = _s.Format("Vm_LiveUnloadFailed", HostErrorLocalizer.FormatEngineReason(_s, failure));
+                    HasActionError = true;
+                }
+            }
+        });
+        if (failure is null) await RefreshAsync().ConfigureAwait(false);
+    }
 
     [RelayCommand]
     private async Task PauseActiveAppAsync()
@@ -409,9 +535,21 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         // Same frame: the buttons go pending before any work starts.
         var wasUnload = CanUnload;
         var wasLoad = CanLoad;
+        if (load) _loadCancelledByUser = false;
         ActionPending = true;
         CanUnload = false;
         CanLoad = false;
+        if (load)
+        {
+            IsLoadingModel = true;
+            CanCancelLoad = true;
+            IsLoadIndeterminate = true;
+            LoadProgressPercent = 0;
+            LoadProgressText = _s.Get("Vm_LivePendingLoad");
+            HasTeardownStalledWarning = false;
+            TeardownStalledMessage = "";
+        }
+
         PendingText = _s.Get(load ? "Vm_LivePendingLoad" : "Vm_LivePendingUnload");
         HasActionError = false;
         ActionError = "";
@@ -443,22 +581,38 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
             {
             }
         }
+
+        var cancelledByUser = load && _loadCancelledByUser;
         _ui.Post(() =>
         {
             ActionPending = false;
             PendingText = "";
-            if (failure is not null)
+            if (load)
+            {
+                IsLoadingModel = false;
+                CanCancelLoad = false;
+            }
+
+            if (failure is not null && !cancelledByUser)
             {
                 // Roll back to what was shown before, and say why.
                 CanUnload = wasUnload;
                 CanLoad = wasLoad;
                 var localized = HostErrorLocalizer.FormatEngineReason(_s, failure);
-                ActionError = _s.Format(load ? "Vm_LiveLoadFailed" : "Vm_LiveUnloadFailed", localized);
-                ErrorDetails = !string.IsNullOrWhiteSpace(details) ? details : ActionError;
-                HasActionError = true;
+                if (failure.Contains("graphics driver is still freeing memory", StringComparison.OrdinalIgnoreCase))
+                {
+                    HasTeardownStalledWarning = true;
+                    TeardownStalledMessage = _s.Get("Vm_TeardownStalled");
+                }
+                else
+                {
+                    ActionError = _s.Format(load ? "Vm_LiveLoadFailed" : "Vm_LiveUnloadFailed", localized);
+                    ErrorDetails = !string.IsNullOrWhiteSpace(details) ? details : ActionError;
+                    HasActionError = true;
+                }
             }
         });
-        if (failure is null) await RefreshAsync().ConfigureAwait(false);
+        if (failure is null || cancelledByUser) await RefreshAsync().ConfigureAwait(false);
     }
 
     public void Dispose() => Stop();
