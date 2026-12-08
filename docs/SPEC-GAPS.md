@@ -28,7 +28,7 @@ Demucs from an owner-only folder. Store phase waits on the owner.
 |---|---|---|---|
 | 2a Helper, image and video upscale routes, jobs, client methods | DONE | Image route is wired to the helper (`Program.cs` 101, `UpscaleHelperRunner`); video via `VideoUpscaleRunner`; `UpscaleJobTests`, `VideoUpscaleJobTests`; `AiHostClient.Upscale.cs` has image and video methods | The Host window has no upscale screen; the UI is AI Portal's |
 | 2b Auto-call `build-upscale.ps1` from `build-msix.ps1` | TODO | The `-Store` build now fails when an x64 helper or model is missing (`3e49558`, merge `c05bd28`; see the shipped list), but the script still copies `engine\upscale` only if it is already built and never calls `build-upscale.ps1` (or `build-vision.ps1`). `engine/upscale` is not in git | Make the script build the helpers for x64. UNVERIFIED: open the submitted 1.0.10 package and look for `engine\upscale\portal-upscale.exe` |
-| 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 212 | - |
+| 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 226 | - |
 | 2d Real model run through helper and signed list | UNVERIFIED | Tests use fakes | On a PC: download an upscale model, run an image and a video job from the built package |
 | 2e Best tier add-on (Python, `addons/best-upscale`) | UNVERIFIED | `BestTierHardware.cs`, `abff6b4`; personal only | Owner: 12 GB+ NVIDIA test (section 7) |
 
@@ -70,7 +70,7 @@ apps' models" switch on the Apps page. Not built: the music Settings action (see
 
 | Row | Status | Evidence / next |
 |---|---|---|
-| Benchmark and learned rates | TODO | `measure-upscale.ps1` never run against a real model; only `DefaultUpscaleRate` exists (`HostShell.cs` 1274) |
+| Benchmark and learned rates | PARTLY | `scripts/measure-upscale.ps1` exists (supports `-DryRun` / `-SelfTest` and synthetic PNG input, verified by `MeasureUpscaleScriptTests`; never run against a real model on hardware); learned-rate persistence not built — only `DefaultUpscaleRate` / `DefaultRate` exist (`HostShell.cs` 1514, `GenerationService.Upscale.cs` 19) |
 | `lang-runtime` merge | DONE (branch obsolete) | The picker is in main (`9d90b0a`, `Controls/LanguagePicker`, Look page); the branch tip only carries older version bumps. Delete the branch when convenient |
 | Music extras: "Clear music results" Settings action, `CapabilitiesRevision` bump for music, separate `app_paused` reporting, real music `insufficient_memory` and a real music `FitsThisPc` | TODO | `fits_this_pc` is DONE for model lists (`2e27399`) and the Music Settings card shows status (`e05857e`), but the music estimate still sets `FitsThisPc` to a constant `true` (`MusicService.cs` 190, 764); the clear action, revision bump and `app_paused` reporting are not in source |
 | Detect-only face route | TODO | Only if a measurement shows analyse is too slow |
