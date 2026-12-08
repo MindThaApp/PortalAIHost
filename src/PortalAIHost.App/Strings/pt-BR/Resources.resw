@@ -939,6 +939,46 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Este modelo GGUF é para difusão de imagem ou vídeo e não pode ser executado no mecanismo de chat.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Este formato de modelo não é suportado diretamente pelo Portal AI Host (GGUF obrigatório).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>O formato Safetensors não é suportado diretamente pelo Portal AI Host (GGUF obrigatório).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Motor de IA local e gerenciador de modelos compartilhado para seu PC.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Assistente privado de chat e documentos com a potência do seu PC.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Explorador de arquivos moderno com pré-visualização instantânea e ferramentas de IA locais.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Gere imagens, clipes de vídeo e curtas com IA local.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Grave reuniões localmente e transforme transcrições em notas claras.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Crie e explore músicas localmente no seu PC.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Leia, anote, assine e edite PDFs offline no seu PC.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Marque e meça plantas e desenhos PDF de construção no seu PC.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Meça quantidades e contagens em desenhos PDF de construção.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Ditado e transcrição offline rápidos em todos os seus aplicativos.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Ver todos os aplicativos</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ver todos os aplicativos</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir a página Aplicativos para ver todos os aplicativos complementares</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Mais aplicativos Portal AI</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Descobrir e abrir aplicativos complementares do Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Não foi possível abrir o aplicativo</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verificar novamente quais aplicativos do Portal estão instalados neste PC</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verificar novamente quais aplicativos do Portal estão instalados neste PC</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Restaurar sugestões dispensadas</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mostrar novamente as sugestões de aplicativos complementares dispensadas</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Restaurar sugestões dispensadas</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Aplicativos complementares do Portal que funcionam com o Portal AI Host neste PC.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Aplicativos</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, verificando instalação</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Dispensar sugestão de {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Baixar {0} grátis na Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Instalado · Abrir {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Verificando...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Dispensar sugestão</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Baixar grátis na Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Instalado · Abrir</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Não foi possível abrir {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Baixar {0} grátis na Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Abrir {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Desparear este PC?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Este notebook vai esquecer {0} e deixar de usá-lo. Modelos e downloads não são afetados. Você pode parear novamente depois.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Desparear</value></data>

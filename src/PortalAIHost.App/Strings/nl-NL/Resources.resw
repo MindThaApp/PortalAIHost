@@ -939,6 +939,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dit GGUF-model is voor beeld- of videodiffusie en werkt niet in de chat-engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Dit modelformaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Het Safetensors-formaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokale AI-engine en gedeeld modelbeheer voor uw pc.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privéchat- en documentassistent aangedreven door uw pc.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Moderne verkenner met directe voorvertoning en lokale AI-tools.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Genereer afbeeldingen, videoclips en korte films met lokale AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Neem vergaderingen lokaal op en zet transcripties om in heldere notities.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Maak en verken muziek lokaal op uw pc.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Lees, annoteer, onderteken en bewerk PDF&apos;s offline op uw pc.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Annoteer en meet bouwtekeningen in PDF op uw pc.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Meet hoeveelheden en aantallen op bouwtekeningen in PDF.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Snel offline dicteren en transcriberen in al uw apps.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Alle apps bekijken</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alle apps bekijken</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de pagina Apps om alle bijbehorende apps te bekijken</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Meer Portal AI-apps</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ontdek en open bijbehorende Portal-apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Kan app niet openen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Controleer opnieuw welke Portal-apps op deze pc zijn geïnstalleerd</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Controleer opnieuw welke Portal-apps op deze pc zijn geïnstalleerd</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Genegeerde suggesties herstellen</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eerder gesloten suggesties voor bijbehorende apps opnieuw tonen</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Genegeerde suggesties herstellen</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Bijbehorende Portal-apps die op deze pc samenwerken met Portal AI Host.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, installatiestatus controleren</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Suggestie voor {0} sluiten</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Download {0} gratis in de Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Geïnstalleerd · {0} openen</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Controleren...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Suggestie sluiten</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Gratis downloaden in de Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Geïnstalleerd · Openen</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Kan {0} niet openen.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Download {0} gratis in de Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} openen: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Deze pc ontkoppelen?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Deze laptop vergeet {0} en gebruikt hem niet meer. Modellen en downloads worden niet aangeraakt. Je kunt later opnieuw koppelen.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Ontkoppelen</value></data>

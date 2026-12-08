@@ -939,6 +939,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Den här GGUF-modellen är för bild- eller videodiffusion och kan inte köras i chattmotorn.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Det här modellformatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors-formatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokal AI-motor och delad modellhanterare för din dator.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privat chatt- och dokumentassistent som drivs av din dator.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern filutforskare med direkt förhandsvisning och lokala AI-verktyg.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Skapa bilder, videoklipp och kortfilmer med lokal AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Spela in möten lokalt och gör transkriptioner till tydliga anteckningar.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Skapa och utforska musik lokalt på din dator.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Läs, kommentera, signera och redigera PDF-filer offline på din dator.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Markera och mät byggritningar i PDF på din dator.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Mät mängder och antal på byggritningar i PDF.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Snabb offlinediktering och transkribering i alla dina appar.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Visa alla appar</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visa alla appar</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna sidan Appar för att se alla följeslagarappar</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Fler Portal AI-appar</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Appar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Upptäck och öppna Portals följeslagarappar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Appar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Appar</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Kunde inte öppna appen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kontrollera igen vilka Portal-appar som är installerade på den här datorn</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kontrollera igen vilka Portal-appar som är installerade på den här datorn</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ avvisade förslag</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Visa tidigare avvisade förslag på följeslagarappar igen</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Återställ avvisade förslag</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Följeslagarappar från Portal som fungerar med Portal AI Host på den här datorn.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Appar</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Appar</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, kontrollerar installationsstatus</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Stäng förslag för {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Hämta {0} gratis i Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Installerad · Öppna {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Kontrollerar...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Stäng förslag</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Hämta gratis i Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Installerad · Öppna</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Kunde inte öppna {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Hämta {0} gratis i Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Öppna {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Koppla bort den här datorn?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Den här bärbara datorn glömmer {0} och slutar använda den. Modeller och hämtningar berörs inte. Du kan koppla igen senare.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Koppla bort</value></data>

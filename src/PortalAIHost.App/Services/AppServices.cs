@@ -3,7 +3,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Settings;
 using Portal.AiHost.CrashReports;
+using Portal.AppDirectory;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -36,6 +39,7 @@ public static class AppServices
     public static IStartupControl Startup { get; private set; } = new UnavailableStartupControl();
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
+    public static SuiteAppService SuiteApps { get; private set; } = SuiteAppService.CreateNoOp();
 
     public static void Build()
     {
@@ -50,7 +54,9 @@ public static class AppServices
             Host = fake;
             launcher = new FakeHostLauncher(fake, succeeds: false);
             // A fake run never reads or writes the real app folder.
-            stateFolder = Path.Combine(Path.GetTempPath(), "PortalAIHost.fake-" + Environment.ProcessId);
+            stateFolder = AppOptions.StateFolder is { Length: > 0 } customFake
+                ? customFake
+                : Path.Combine(Path.GetTempPath(), "PortalAIHost.fake-" + Environment.ProcessId);
         }
         else
         {
@@ -67,6 +73,18 @@ public static class AppServices
         }
         EngineTip = new EngineTipStore(stateFolder);
         IAppState state = AppOptions.SkipFirstRun ? new FixedAppState(true) : new AppStateStore(stateFolder);
+        var embeddedCatalog = AppDirectoryCatalog.LoadEmbedded();
+        var useRealSuitePlatform = AppOptions.Fake is null && !AppOptions.OffScreen && AppOptions.ShotDir is null;
+        ISuiteAppPlatform suitePlatform = useRealSuitePlatform
+            ? new WindowsSuiteAppPlatform()
+            : new FakeSuiteAppPlatform("ai-portal");
+        IAppSuggestionDismissalStore dismissalStore = new FileAppSuggestionDismissalStore(stateFolder, (path, bytes) => AtomicFile.WriteAllBytes(path, bytes));
+        SuiteApps = new SuiteAppService(
+            embeddedCatalog,
+            suitePlatform,
+            dismissalStore,
+            useRealSuitePlatform ? new AppDirectoryRefreshService() : null,
+            enableBackgroundRefresh: useRealSuitePlatform);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
             UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 }, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
         Shell = new ShellViewModel(Host, launcher, Ui, Strings, state)

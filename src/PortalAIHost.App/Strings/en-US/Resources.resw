@@ -949,6 +949,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>This GGUF model is for image or video diffusion and cannot run in the chat engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>This model file format is not supported directly by Portal AI Host (GGUF is required).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors format is not supported directly by Portal AI Host (GGUF is required).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Local AI engine and shared model manager for your PC.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Private chat and document assistant powered by your PC.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern file explorer with instant preview and local AI tools.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Generate images, video clips, and short films with local AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Record meetings locally and turn transcripts into clear notes.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Create and explore music locally on your PC.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Read, annotate, sign, and edit PDFs offline on your PC.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Mark up and measure construction PDF drawings on your PC.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Measure quantities and counts on construction PDF drawings.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Fast offline dictation and transcription across your apps.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>See all apps</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>See all apps</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the Apps page to view all companion apps</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>More Portal AI apps</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Discover and open Portal companion apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Could not open app</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check again which Portal apps are installed on this PC</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check again which Portal apps are installed on this PC</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Restore dismissed suggestions</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Show previously dismissed companion app suggestions again</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Restore dismissed suggestions</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Companion Portal apps that work with Portal AI Host on this PC.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, checking install status</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Dismiss suggestion for {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Get {0} free in the Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Installed · Open {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Checking...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Dismiss suggestion</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Get it free in the Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Installed · Open</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Could not open {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Get {0} free in the Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Open {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Unpair this PC?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>This laptop will forget {0} and stop using it. Models and downloads are not touched. You can pair again later.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Unpair</value></data>

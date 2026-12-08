@@ -41,6 +41,7 @@
     <ProjectReference Include="..\Portal.AiHost.CrashReports\Portal.AiHost.CrashReports.csproj" />
     <ProjectReference Include="..\Portal.AiHost.Core\Portal.AiHost.Core.csproj" />
     <ProjectReference Include="..\Portal.AiHost.Platform.Windows\Portal.AiHost.Platform.Windows.csproj" />
+    <ProjectReference Include="..\Portal.AppDirectory\Portal.AppDirectory.csproj" />
   </ItemGroup>
   <!-- Pseudo-localisation: build with -p:PseudoLoc=true to replace the English text with accented, longer text. -->
   <Target Name="PseudoLocalise" BeforeTargets="BeforeBuild;PrepareForBuild" Condition="'$(PseudoLoc)' == 'true'">

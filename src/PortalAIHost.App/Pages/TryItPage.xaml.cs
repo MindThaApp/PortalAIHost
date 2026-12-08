@@ -10,7 +10,7 @@ public sealed partial class TryItPage : Page
 {
     public TryItPage()
     {
-        ViewModel = new TryItViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
+        ViewModel = new TryItViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.SuiteApps);
         InitializeComponent();
         ViewModel.PropertyChanged += (_, e) =>
         {
@@ -32,4 +32,6 @@ public sealed partial class TryItPage : Page
         args.Handled = true;
         if (ViewModel.SendCommand.CanExecute(null)) ViewModel.SendCommand.Execute(null);
     }
+
+    protected override void OnNavigatedFrom(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e) => ViewModel.Dispose();
 }

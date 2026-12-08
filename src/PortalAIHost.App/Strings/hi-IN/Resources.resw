@@ -942,6 +942,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>यह GGUF मॉडल छवि या वीडियो डिफ़्यूज़न के लिए है और चैट इंजन में नहीं चल सकता।</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>यह मॉडल फ़ाइल प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors प्रारूप Portal AI Host द्वारा सीधे समर्थित नहीं है (GGUF आवश्यक है)।</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>आपके पीसी के लिए स्थानीय AI इंजन और साझा मॉडल प्रबंधक।</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>आपके पीसी पर चलने वाला निजी चैट और दस्तावेज़ सहायक।</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>तुरंत पूर्वावलोकन और स्थानीय AI टूल वाला आधुनिक फ़ाइल एक्सप्लोरर।</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>स्थानीय AI से छवियाँ, वीडियो क्लिप और लघु फ़िल्में बनाएँ।</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>मीटिंग को स्थानीय रूप से रिकॉर्ड करें और ट्रांसक्रिप्ट को स्पष्ट नोट्स में बदलें।</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>अपने पीसी पर स्थानीय रूप से संगीत बनाएँ और एक्सप्लोर करें।</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>अपने पीसी पर ऑफ़लाइन PDF पढ़ें, टिप्पणी करें, हस्ताक्षर करें और संपादित करें।</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>अपने पीसी पर निर्माण PDF ड्रॉइंग पर मार्कअप और माप करें।</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>निर्माण PDF ड्रॉइंग पर मात्रा और गिनती मापें।</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>आपके सभी ऐप्स में तेज़ ऑफ़लाइन डिक्टेशन और ट्रांसक्रिप्शन।</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>सभी ऐप्स देखें</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>सभी ऐप्स देखें</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सभी सहयोगी ऐप्स देखने के लिए ऐप्स पृष्ठ खोलें</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>अन्य Portal AI ऐप्स</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal सहयोगी ऐप्स खोजें और खोलें</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>ऐप खोला नहीं जा सका</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस पीसी पर कौन-से Portal ऐप्स इंस्टॉल हैं, फिर से जाँचें</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>रीफ़्रेश करें</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस पीसी पर कौन-से Portal ऐप्स इंस्टॉल हैं, फिर से जाँचें</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>रीफ़्रेश करें</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>बंद किए गए सुझाव पुनर्स्थापित करें</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>पहले बंद किए गए सहयोगी ऐप सुझाव फिर से दिखाएँ</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>बंद किए गए सुझाव पुनर्स्थापित करें</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>सहयोगी Portal ऐप्स जो इस पीसी पर Portal AI Host के साथ काम करते हैं।</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>ऐप्स</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, इंस्टॉल स्थिति जाँची जा रही है</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>{0} के लिए सुझाव बंद करें</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Microsoft Store से {0} मुफ़्त प्राप्त करें</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>इंस्टॉल है · {0} खोलें</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>जाँच हो रही है...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>सुझाव बंद करें</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Store से मुफ़्त पाएँ</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>इंस्टॉल है · खोलें</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} खोला नहीं जा सका।</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Microsoft Store से {0} मुफ़्त प्राप्त करें: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} खोलें: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>इस पीसी को अनपेयर करें?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>यह लैपटॉप {0} को भूल जाएगा और उसका उपयोग बंद कर देगा। मॉडल और डाउनलोड को छुआ नहीं जाता। आप बाद में फिर से पेयर कर सकते हैं।</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>अनपेयर करें</value></data>

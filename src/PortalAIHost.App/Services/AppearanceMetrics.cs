@@ -19,14 +19,20 @@ public sealed class AppearanceMetrics : INotifyPropertyChanged
     public CornerRadius CardRadius { get; private set; } = new(8);
     public CornerRadius ControlRadius { get; private set; } = new(4);
     public Thickness CardPadding { get; private set; } = new(16);
+    public double RowGap { get; private set; } = 10;
+    public Thickness CardMargin { get; private set; } = new(0, 0, 0, 10);
 
     public void Set(AppearancePrefs p)
     {
         CardRadius = new CornerRadius(AppearanceMath.CardRadius(p.Corners));
         ControlRadius = new CornerRadius(AppearanceMath.ControlRadius(p.Corners));
         CardPadding = new Thickness(AppearanceMath.CardPadding(p.Density));
+        RowGap = AppearanceMath.RowGap(p.Density);
+        CardMargin = new Thickness(0, 0, 0, RowGap);
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CardRadius)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ControlRadius)));
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CardPadding)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(RowGap)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CardMargin)));
     }
 }

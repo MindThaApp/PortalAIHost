@@ -474,9 +474,11 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     /// <summary>Models that were in use when "Download again" removed them: chosen again when the download is done.</summary>
     private readonly HashSet<string> _reactivate = new(StringComparer.Ordinal);
 
+    private readonly SuiteAppService _suiteApps;
+
     public ModelsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
         IFolderOpener? folders = null, Func<DateTimeOffset>? clock = null, IModelFilePicker? picker = null,
-        bool? isStoreBuild = null)
+        bool? isStoreBuild = null, SuiteAppService? suiteApps = null)
     {
         _shell = shell;
         _ui = ui;
@@ -486,11 +488,25 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _picker = picker;
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
         _isStoreBuild = isStoreBuild ?? BuildFlavour.IsStoreBuild;
+        _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, MapCategoryToTrigger(ModelGrouping.All));
+        _ = _suiteApps.EnsureDetectedAsync();
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.DiscoveryProgress += OnDiscoveryProgress;
         InitProfiles();
     }
+
+    /// <summary>Contextual dismissible Portal app suggestion matching the active model category.</summary>
+    public ContextualSuggestionsViewModel ContextualApps { get; }
+
+    public static string MapCategoryToTrigger(string? category) => category?.Trim().ToLowerInvariant() switch
+    {
+        ModelCategories.Image => "image",
+        ModelCategories.Video => "video",
+        ModelCategories.Search or ModelCategories.Vision => "files",
+        _ => "chat",
+    };
 
     internal void SetLightningPreset(string modelId, bool enabled)
     {
@@ -884,5 +900,6 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.DiscoveryProgress -= OnDiscoveryProgress;
         DisposeProfiles();
+        ContextualApps.Dispose();
     }
 }

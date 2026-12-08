@@ -9,7 +9,7 @@ public sealed partial class AppsPage : Page
 {
     public AppsPage()
     {
-        ViewModel = new AppsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs);
+        ViewModel = new AppsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, suiteApps: AppServices.SuiteApps);
         InitializeComponent();
         GuideLink.NavigateUri = new Uri(Links.UserGuideUrl);
     }

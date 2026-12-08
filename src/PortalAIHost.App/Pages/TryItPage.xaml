@@ -82,6 +82,8 @@
                 <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}" Style="{StaticResource AccentButtonStyle}" />
                 <Button x:Uid="TryItStop" Command="{x:Bind ViewModel.StopCommand}" />
             </StackPanel>
+
+            <ctl:ContextualAppSuggestionBar Suggestions="{x:Bind ViewModel.ContextualApps}" />
         </StackPanel>
     </ScrollViewer>
 </Page>

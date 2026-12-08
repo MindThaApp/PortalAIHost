@@ -12,6 +12,7 @@
     <Project Path="src/Portal.AiHost.Client/Portal.AiHost.Client.csproj" />
     <Project Path="src/Portal.AiHost.Platform.Windows/Portal.AiHost.Platform.Windows.csproj" />
     <Project Path="src/Portal.AiHost.Server/Portal.AiHost.Server.csproj" />
+    <Project Path="src/Portal.AppDirectory/Portal.AppDirectory.csproj" />
     <Project Path="src/PortalAIHost.Service/PortalAIHost.Service.csproj" />
     <Project Path="src/PortalAIHost.App/PortalAIHost.App.csproj" />
     <Project Path="src/PortalAIHost.Mcp/PortalAIHost.Mcp.csproj" />

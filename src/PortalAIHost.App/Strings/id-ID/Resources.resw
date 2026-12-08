@@ -942,6 +942,46 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Model GGUF ini untuk difusi gambar atau video dan tidak dapat berjalan di mesin obrolan.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Format file model ini tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Format Safetensors tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Mesin AI lokal dan pengelola model bersama untuk PC Anda.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Asisten obrolan dan dokumen pribadi yang berjalan di PC Anda.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Penjelajah file modern dengan pratinjau instan dan alat AI lokal.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Buat gambar, klip video, dan film pendek dengan AI lokal.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Rekam rapat secara lokal dan ubah transkrip menjadi catatan yang jelas.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Buat dan jelajahi musik secara lokal di PC Anda.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Baca, beri anotasi, tanda tangani, dan edit PDF secara offline di PC Anda.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Tandai dan ukur gambar PDF konstruksi di PC Anda.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Ukur kuantitas dan hitungan pada gambar PDF konstruksi.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Dikte dan transkripsi offline cepat di semua aplikasi Anda.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Lihat semua aplikasi</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lihat semua aplikasi</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka halaman Aplikasi untuk melihat semua aplikasi pendamping</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Aplikasi Portal AI lainnya</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan dan buka aplikasi pendamping Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Tidak dapat membuka aplikasi</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Periksa lagi aplikasi Portal mana yang terinstal di PC ini</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Muat ulang</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Periksa lagi aplikasi Portal mana yang terinstal di PC ini</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Muat ulang</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pulihkan saran yang ditutup</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tampilkan lagi saran aplikasi pendamping yang sebelumnya ditutup</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Pulihkan saran yang ditutup</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Aplikasi pendamping Portal yang bekerja dengan Portal AI Host di PC ini.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, memeriksa status instalasi</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Tutup saran untuk {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Dapatkan {0} gratis di Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Terinstal · Buka {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Memeriksa...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Tutup saran</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Dapatkan gratis di Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Terinstal · Buka</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Tidak dapat membuka {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Dapatkan {0} gratis di Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Buka {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Batalkan pemasangan PC ini?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Laptop ini akan melupakan {0} dan berhenti menggunakannya. Model dan unduhan tidak disentuh. Anda bisa memasangkannya lagi nanti.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Batalkan pemasangan</value></data>

@@ -939,6 +939,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dieses GGUF-Modell ist für Bild- oder Videodiffusion gedacht und kann nicht in der Chat-Engine laufen.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Dieses Modellformat wird von Portal AI Host nicht direkt unterstützt (GGUF erforderlich).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Das Safetensors-Format wird von Portal AI Host nicht direkt unterstützt (GGUF erforderlich).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokale KI-Engine und gemeinsame Modellverwaltung für Ihren PC.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privater Chat- und Dokumentassistent auf Ihrem PC.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Moderner Datei-Explorer mit Sofortvorschau und lokalen KI-Tools.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Bilder, Videoclips und Kurzfilme lokal mit KI erstellen.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Besprechungen lokal aufnehmen und Transkripte in klare Notizen verwandeln.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Musik lokal auf Ihrem PC erstellen und entdecken.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>PDFs offline auf Ihrem PC lesen, kommentieren, signieren und bearbeiten.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Bauzeichnungen im PDF-Format auf Ihrem PC markieren und vermessen.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Mengen und Stückzahlen in PDF-Bauzeichnungen erfassen.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Schnelles Offline-Diktieren und Transkribieren in Ihren Apps.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Alle Apps anzeigen</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alle Apps anzeigen</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps-Seite öffnen, um alle Begleit-Apps zu sehen</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Weitere Portal-KI-Apps</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal-Begleit-Apps entdecken und öffnen</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>App konnte nicht geöffnet werden</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Erneut prüfen, welche Portal-Apps auf diesem PC installiert sind</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Erneut prüfen, welche Portal-Apps auf diesem PC installiert sind</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ausgeblendete Vorschläge wiederherstellen</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zuvor ausgeblendete Begleit-App-Vorschläge wieder anzeigen</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Ausgeblendete Vorschläge wiederherstellen</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Portal-Begleit-Apps, die auf diesem PC mit Portal AI Host zusammenarbeiten.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, Installationsstatus wird geprüft</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Vorschlag für {0} ausblenden</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>{0} kostenlos im Microsoft Store laden</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Installiert · {0} öffnen</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Wird geprüft...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Vorschlag ausblenden</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Kostenlos im Store laden</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Installiert · Öffnen</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} konnte nicht geöffnet werden.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>{0} kostenlos im Microsoft Store laden: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} öffnen: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Kopplung mit diesem PC aufheben?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Dieser Laptop vergisst {0} und verwendet ihn nicht mehr. Modelle und Downloads bleiben unberührt. Sie können später erneut koppeln.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Kopplung aufheben</value></data>

@@ -939,6 +939,46 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Bu GGUF modeli görüntü veya video difüzyonu içindir ve sohbet motorunda çalışamaz.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Bu model dosya biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Bilgisayarınız için yerel yapay zeka motoru ve paylaşılan model yöneticisi.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Bilgisayarınızla çalışan gizli sohbet ve belge asistanı.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Anında önizleme ve yerel yapay zeka araçlarına sahip modern dosya gezgini.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Yerel yapay zeka ile görseller, video klipler ve kısa filmler oluşturun.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Toplantıları yerel olarak kaydedin ve dökümleri net notlara dönüştürün.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Bilgisayarınızda yerel olarak müzik oluşturun ve keşfedin.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Bilgisayarınızda PDF&apos;leri çevrimdışı okuyun, not ekleyin, imzalayın ve düzenleyin.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Bilgisayarınızda inşaat PDF çizimlerini işaretleyin ve ölçün.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>İnşaat PDF çizimlerinde metraj ve adet ölçümleri yapın.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Tüm uygulamalarınızda hızlı çevrimdışı dikte ve döküm.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Tüm uygulamaları gör</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tüm uygulamaları gör</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tüm yardımcı uygulamaları görmek için Uygulamalar sayfasını açın</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Diğer Portal AI uygulamaları</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal yardımcı uygulamalarını keşfedin ve açın</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Uygulama açılamadı</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayarda hangi Portal uygulamalarının yüklü olduğunu yeniden denetleyin</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayarda hangi Portal uygulamalarının yüklü olduğunu yeniden denetleyin</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kapatılan önerileri geri yükle</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Daha önce kapatılan yardımcı uygulama önerilerini yeniden göster</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Kapatılan önerileri geri yükle</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Bu bilgisayarda Portal AI Host ile birlikte çalışan Portal yardımcı uygulamaları.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, yükleme durumu denetleniyor</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>{0} önerisini kapat</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>{0} uygulamasını Microsoft Store&apos;dan ücretsiz edin</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Yüklü · {0} aç</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Denetleniyor...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Öneriyi kapat</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Store&apos;dan ücretsiz edin</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Yüklü · Aç</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} açılamadı.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>{0} uygulamasını Microsoft Store&apos;dan ücretsiz edin: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} aç: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Bu PC'nin eşleştirmesi kaldırılsın mı?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Bu dizüstü bilgisayar {0} PC'sini unutacak ve kullanmayı bırakacak. Modeller ve indirmelere dokunulmaz. Daha sonra yeniden eşleşebilirsiniz.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Eşleştirmeyi kaldır</value></data>

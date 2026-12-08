@@ -17,17 +17,20 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private readonly IStrings _s;
     private readonly Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? _eventsFeedSource;
     private readonly Dictionary<string, (string State, long Done, long Total)> _activeDownloads = new(StringComparer.Ordinal);
+    private readonly SuiteAppService _suiteApps;
     private CatalogueModelSummary? _rec;
     private int _loadVersion;
     private bool _loaded;
 
     public HomeViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings,
-        Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null)
+        Func<(bool PausedForGpu, IReadOnlyList<string> Titles)>? eventsFeedSource = null,
+        SuiteAppService? suiteApps = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
         _eventsFeedSource = eventsFeedSource;
+        _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
         Live = new LiveViewModel(shell.Host, ui, strings);
         Health = new HealthViewModel(shell.Host, ui, strings);
         _shell.SnapshotChanged += OnSnapshot;
@@ -35,11 +38,13 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _shell.ClientsChanged += OnClientsChanged;
         _shell.Host.DownloadProgress += OnProgress;
         _shell.State.ModelProfilesChanged += OnProfilesChanged;
+        _suiteApps.StateChanged += OnSuiteAppsChanged;
         _shell.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(ShellViewModel.Starting) or nameof(ShellViewModel.StartMessage)) Update();
         };
         Update();
+        RefreshCompanionApps();
     }
 
     /// <summary>The link to the home PC: the status card, and which local-model blocks stay hidden in client mode.</summary>
@@ -63,10 +68,39 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanTryIt))]
     private bool _noHost;
-    [ObservableProperty] private bool _showOnboarding;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowCompanionCard))]
+    private bool _showOnboarding;
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanTryIt))]
     private bool _showInstalled;
+
+    /// <summary>Compact Portal suite companion apps card shown on Home outside first-run onboarding.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<SuiteAppRowViewModel> CompanionApps { get; } = [];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowCompanionCard))]
+    private bool _hasCompanionApps;
+    [ObservableProperty] private bool _hasCompanionError;
+    [ObservableProperty] private string _companionError = "";
+
+    public bool ShowCompanionCard => !ShowOnboarding && HasCompanionApps;
+
+    public void RefreshCompanionApps()
+    {
+        var entries = _suiteApps.GetHomeCompanionApps(_shell.State.Appearance);
+        CompanionApps.Clear();
+        foreach (var entry in entries)
+        {
+            CompanionApps.Add(new SuiteAppRowViewModel(entry, _suiteApps, _ui, _s, showDescription: true, msg =>
+            {
+                CompanionError = msg;
+                HasCompanionError = !string.IsNullOrEmpty(msg);
+            }));
+        }
+        HasCompanionApps = CompanionApps.Count > 0;
+    }
+
+    private void OnSuiteAppsChanged() => _ui.Post(RefreshCompanionApps);
 
     /// <summary>The Try it button: a model is installed and the host is running.</summary>
     public bool CanTryIt => ShowInstalled && !NoHost;
@@ -152,6 +186,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     public async Task LoadAsync()
     {
         var version = Interlocked.Increment(ref _loadVersion);
+        _ = _suiteApps.EnsureDetectedAsync();
         if (!_shell.Snapshot.Connected) return;
         _ = Health.RefreshAsync(force: true);
         _ = RefreshEventsFeedAsync();
@@ -372,6 +407,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _shell.ClientsChanged -= OnClientsChanged;
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.State.ModelProfilesChanged -= OnProfilesChanged;
+        _suiteApps.StateChanged -= OnSuiteAppsChanged;
         Live.Dispose();
     }
 }

@@ -30,7 +30,7 @@ public sealed partial class TryItMessage : ObservableObject
 /// Try it page: a small test bench for the model. One conversation kept in memory (never saved), streamed token by token,
 /// with the time to the first words and the tokens per second after each answer. Not a chat product.
 /// </summary>
-public sealed partial class TryItViewModel : ObservableObject
+public sealed partial class TryItViewModel : ObservableObject, IDisposable
 {
     /// <summary>Turns sent back to the model with a new question; older ones are left out so the context stays small.</summary>
     public const int MaxHistoryTurns = 6;
@@ -38,13 +38,17 @@ public sealed partial class TryItViewModel : ObservableObject
     private readonly ShellViewModel _shell;
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
+    private readonly SuiteAppService _suiteApps;
     private CancellationTokenSource? _cts;
 
-    public TryItViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
+    public TryItViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, SuiteAppService? suiteApps = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
+        _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, "tryit");
+        _ = _suiteApps.EnsureDetectedAsync();
         Suggestions = [_s.Get("Vm_TrySuggest1"), _s.Get("Vm_TrySuggest2"), _s.Get("Vm_TrySuggest3")];
         Messages.CollectionChanged += (_, _) =>
         {
@@ -53,6 +57,9 @@ public sealed partial class TryItViewModel : ObservableObject
             ClearCommand.NotifyCanExecuteChanged();
         };
     }
+
+    /// <summary>Contextual dismissible suggestion for companion chat apps (e.g. AI Portal).</summary>
+    public ContextualSuggestionsViewModel ContextualApps { get; }
 
     /// <summary>The conversation so far, oldest first.</summary>
     public ObservableCollection<TryItMessage> Messages { get; } = new();
@@ -255,4 +262,6 @@ public sealed partial class TryItViewModel : ObservableObject
         Prompt = text;
         await SendAsync().ConfigureAwait(false);
     }
+
+    public void Dispose() => ContextualApps.Dispose();
 }
