@@ -1038,6 +1038,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open the Microsoft Store page to update Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the Microsoft Store page to update Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Update</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Split model parts found</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Models grouped</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Fix: group into one model</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fix: group into one model</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} split model set(s) are registered as separate parts. Grouping combines them into one model without deleting any files.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>Grouped {0} split model(s) into single entries. Every file on disk was kept untouched.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Needs {0} GB of graphics memory with CPU offload; {1} GB recommended.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Needs {0} GB of graphics memory with CPU offload.</value></data>

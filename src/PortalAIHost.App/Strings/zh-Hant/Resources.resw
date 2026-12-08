@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟 Microsoft Store 頁面以更新 Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟 Microsoft Store 頁面以更新 Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>發現分割模型分片</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>模型已分組</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>修復：合併為一個模型</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>修復：合併為一個模型</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>偵測到 {0} 組分割模型被分開註冊為多個分片。合併動作會將它們歸入同一個模型，不會刪除磁碟上的任何檔案。</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>已將 {0} 組分割模型合併為單一條目。磁碟上的所有檔案均保持原樣。</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>即將推出</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體; 建議 {1} GB。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體。</value></data>

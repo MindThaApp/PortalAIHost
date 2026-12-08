@@ -1013,6 +1013,12 @@
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Microsoft Store のページを開いて Portal AI Host を更新します</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Microsoft Store のページを開いて Portal AI Host を更新します</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>分割モデルのパーツが見つかりました</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>モデルをグループ化しました</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>修復: 1つのモデルにまとめる</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>修復: 1つのモデルにまとめる</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} 件の分割モデルセットが別々のパーツとして登録されています。グループ化すると、ファイルを削除せずに 1 つのモデルにまとめられます。</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} 件の分割モデルを 1 つのエントリにまとめました。ディスク上のすべてのファイルはそのまま保持されています。</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。推奨は {1} GB です。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。</value></data>

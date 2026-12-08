@@ -321,6 +321,13 @@ internal sealed class ControlHandler(HostShell shell)
                     .ConfigureAwait(false);
                 return ControlPipe.Ok(id);
 
+            case ControlTypes.GroupSplitModels:
+            {
+                var grouped = await shell.Models.GroupSplitModelsAsync(ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return Ok(id, grouped, AiHostJsonContext.Default.GroupSplitModelsResult);
+            }
+
             case ControlTypes.OpenStoreFolder:
                 return Ok(id, new StoreFolderInfo { Path = shell.Models.StoreFolder() }, AiHostJsonContext.Default.StoreFolderInfo);
 

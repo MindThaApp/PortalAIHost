@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้า Microsoft Store เพื่ออัปเดต Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้า Microsoft Store เพื่ออัปเดต Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>อัปเดต</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>พบส่วนย่อยของโมเดลที่แยกไว้</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>จัดกลุ่มโมเดลแล้ว</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>แก้ไข: รวมเป็นโมเดลเดียว</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>แก้ไข: รวมเป็นโมเดลเดียว</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>ชุดโมเดลที่แยกไว้ {0} ชุดถูกลงทะเบียนเป็นส่วนแยกกัน การจัดกลุ่มจะรวมเป็นโมเดลเดียวโดยไม่ลบไฟล์ใดๆ</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>จัดกลุ่มโมเดลที่แยกไว้ {0} รายการเป็นรายการเดียวแล้ว ไฟล์ทั้งหมดบนดิสก์ยังคงอยู่ครบถ้วน</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>เร็ว ๆ นี้</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>ต้องใช้หน่วยความจำกราฟิก {0} GB เมื่อออฟโหลดไปยัง CPU แนะนำ {1} GB</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>ต้องใช้หน่วยความจำกราฟิก {0} GB เมื่อออฟโหลดไปยัง CPU</value></data>

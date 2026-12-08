@@ -639,6 +639,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         UpgradeLine = upgrade is null ? "" : _s.Format("Vm_UpgradeOffer", upgrade.Name);
         HasExisting = ExistingCopyLine.Length > 0;
         HasUpgrade = UpgradeLine.Length > 0;
+        ApplyOrphanSplits(view.OrphanSplitCount);
     }
 
     private void OnProgress(DownloadProgressEvent e) => _ui.Post(() =>

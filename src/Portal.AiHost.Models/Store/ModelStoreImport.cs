@@ -23,7 +23,7 @@ public enum ImportStatus
     NotEnoughSpace,
 }
 
-public sealed record ImportResult(ImportStatus Status, StoredModel? Model = null, GgufInfo? Info = null, long NeededBytes = 0)
+public sealed record ImportResult(ImportStatus Status, StoredModel? Model = null, GgufInfo? Info = null, long NeededBytes = 0, string? Message = null)
 {
     public bool Succeeded => Status is ImportStatus.Imported or ImportStatus.AlreadyStored;
 }
@@ -71,22 +71,73 @@ public sealed partial class ModelStore : IModelStoreImporter
             return new ImportResult(ImportStatus.SourceIsLink);
         }
 
-        var header = GgufReader.Read(source);
-        var size = info.Length;
-        var needed = size + (long)(size * 0.02) + (256L << 20);
+        var shardsToImport = new List<(string SourcePath, string StoreFileName, long Size)>();
+        string primarySource;
+        string modelBaseName;
+        string displayFallback;
+
+        if (SplitGguf.TryParse(source, out var parsedSplit))
+        {
+            var shardSet = SplitGguf.FindSiblingShardsWithNearbyFolders(source);
+            if (shardSet is null || !shardSet.IsComplete)
+            {
+                var missingIdx = shardSet?.MissingIndices.FirstOrDefault() ?? 1;
+                var msg = SplitGguf.FormatMissingPartMessage(missingIdx, parsedSplit.TotalParts);
+                return new ImportResult(ImportStatus.SourceMissing, Message: msg);
+            }
+
+            var safePrefix = SafeStoreStem(shardSet.Prefix, maxLength: 130);
+            for (var i = 1; i <= shardSet.TotalParts; i++)
+            {
+                var shardPath = Path.GetFullPath(shardSet.ShardsByIndex[i]);
+                if (_folder.IsStrictlyInside(shardPath))
+                {
+                    throw new StoreRefusedException("That file is already inside the model store.");
+                }
+
+                var shardInfo = new FileInfo(shardPath);
+                if (!shardInfo.Exists)
+                {
+                    return new ImportResult(
+                        ImportStatus.SourceMissing,
+                        Message: SplitGguf.FormatMissingPartMessage(i, shardSet.TotalParts));
+                }
+
+                if (shardInfo.LinkTarget is not null)
+                {
+                    return new ImportResult(ImportStatus.SourceIsLink);
+                }
+
+                shardsToImport.Add((shardPath, SplitGguf.FormatShardFileName(safePrefix, i, shardSet.TotalParts), shardInfo.Length));
+            }
+
+            primarySource = shardsToImport[0].SourcePath;
+            modelBaseName = safePrefix + ".gguf";
+            displayFallback = shardSet.Prefix;
+        }
+        else
+        {
+            primarySource = source;
+            modelBaseName = SafeStoreFileName(Path.GetFileNameWithoutExtension(source));
+            displayFallback = Path.GetFileNameWithoutExtension(source);
+            shardsToImport.Add((source, modelBaseName, info.Length));
+        }
+
+        var header = GgufReader.Read(primarySource);
+        var totalSize = shardsToImport.Sum(s => s.Size);
+        var needed = totalSize + (long)(totalSize * 0.02) + (256L << 20);
         if (_disk.GetFreeBytes(_folder.Root) < needed)
         {
             return new ImportResult(ImportStatus.NotEnoughSpace, Info: header, NeededBytes: needed);
         }
 
-        var fileName = SafeStoreFileName(Path.GetFileNameWithoutExtension(source));
-        var modelId = await Locked(ct, () => PickUserModelId(fileName)).ConfigureAwait(false);
+        var modelId = await Locked(ct, () => PickUserModelId(modelBaseName)).ConfigureAwait(false);
         using var session = AcquireDownload(modelId);
 
         var architecture = header.Architecture ?? "";
         var kind = EmbeddingArchitectures.Contains(architecture) ? ModelKinds.Embedding : ModelKinds.Chat;
-        var display = header.Name ?? Path.GetFileNameWithoutExtension(source);
-        string? part = null;
+        var display = header.Name ?? displayFallback;
+        var copiedParts = new List<(string PartPath, string Sha256, long Size)>();
         var committed = false;
         try
         {
@@ -100,59 +151,77 @@ public sealed partial class ModelStore : IModelStoreImporter
                 SaveManifest();
             }).ConfigureAwait(false);
 
-            await using var src = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20, useAsync: true);
-            var (_, sourceId) = FileIdentity.Read(src.SafeFileHandle);
-            if (sourceId is not null && await HasFileIdAsync(sourceId, ct).ConfigureAwait(false))
+            long copiedBeforeCurrentShard = 0;
+            foreach (var shard in shardsToImport)
             {
-                throw new StoreRefusedException("That file is already inside the model store.");
-            }
-
-            if (src.Length != size)
-            {
-                throw new IOException("The file changed while it was being read. Try again once it is finished.");
-            }
-
-            part = await BeginFileAsync(modelId, fileName, ct).ConfigureAwait(false);
-            string sha;
-            long copied = 0;
-            using (var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256))
-            {
-                await using var dst = await OpenPartForWriteAsync(modelId, part, 1 << 20, ct).ConfigureAwait(false);
-                dst.SetLength(0); // a part this call just created, nothing to lose
-                var buffer = new byte[1 << 20];
-                var lastReport = Environment.TickCount64;
-                int n;
-                while ((n = await src.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+                await using var src = new FileStream(shard.SourcePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20, useAsync: true);
+                var (_, sourceId) = FileIdentity.Read(src.SafeFileHandle);
+                if (sourceId is not null && await HasFileIdAsync(sourceId, ct).ConfigureAwait(false))
                 {
-                    hash.AppendData(buffer, 0, n);
-                    await dst.WriteAsync(buffer.AsMemory(0, n), ct).ConfigureAwait(false);
-                    copied += n;
-                    if (onCopied is not null && Environment.TickCount64 - lastReport > 150)
-                    {
-                        lastReport = Environment.TickCount64;
-                        onCopied(copied);
-                    }
+                    throw new StoreRefusedException("That file is already inside the model store.");
                 }
 
-                await dst.FlushAsync(ct).ConfigureAwait(false);
-                dst.Flush(flushToDisk: true);
-                sha = Convert.ToHexStringLower(hash.GetHashAndReset());
+                if (src.Length != shard.Size)
+                {
+                    throw new IOException("The file changed while it was being read. Try again once it is finished.");
+                }
+
+                var part = await BeginFileAsync(modelId, shard.StoreFileName, ct).ConfigureAwait(false);
+                // Track immediately so cancellation or an error during copying always removes this .part too.
+                copiedParts.Add((part, "", shard.Size));
+
+                string sha;
+                long shardCopied = 0;
+                using (var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256))
+                {
+                    await using var dst = await OpenPartForWriteAsync(modelId, part, 1 << 20, ct).ConfigureAwait(false);
+                    dst.SetLength(0); // a part this call just created, nothing to lose
+                    var buffer = new byte[1 << 20];
+                    var lastReport = Environment.TickCount64;
+                    int n;
+                    while ((n = await src.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
+                    {
+                        hash.AppendData(buffer, 0, n);
+                        await dst.WriteAsync(buffer.AsMemory(0, n), ct).ConfigureAwait(false);
+                        shardCopied += n;
+                        if (onCopied is not null && Environment.TickCount64 - lastReport > 150)
+                        {
+                            lastReport = Environment.TickCount64;
+                            onCopied(copiedBeforeCurrentShard + shardCopied);
+                        }
+                    }
+
+                    await dst.FlushAsync(ct).ConfigureAwait(false);
+                    dst.Flush(flushToDisk: true);
+                    sha = Convert.ToHexStringLower(hash.GetHashAndReset());
+                }
+
+                if (shardCopied != shard.Size || new FileInfo(part).Length != shard.Size)
+                {
+                    throw new IOException("The copy is not the same size as the original, so it was discarded.");
+                }
+
+                copiedBeforeCurrentShard += shardCopied;
+                copiedParts[^1] = (part, sha, shard.Size);
+                onCopied?.Invoke(copiedBeforeCurrentShard);
             }
 
-            if (copied != size || new FileInfo(part).Length != size)
-            {
-                throw new IOException("The copy is not the same size as the original, so it was discarded.");
-            }
-
-            onCopied?.Invoke(copied);
-            var twin = await Locked(ct, () => _manifest.Models.FirstOrDefault(m => m.UserAdded && m.Id != modelId
-                && m.Files.Any(f => f.State != StoredFileState.Partial && string.Equals(f.Sha256, sha, StringComparison.OrdinalIgnoreCase)))).ConfigureAwait(false);
+            var importedShas = copiedParts.Select(p => p.Sha256).ToList();
+            var twin = await Locked(ct, () => _manifest.Models.FirstOrDefault(m =>
+                m.UserAdded && m.Id != modelId && m.Files.Count == importedShas.Count &&
+                importedShas.All(sha => m.Files.Any(f =>
+                    f.State != StoredFileState.Partial &&
+                    string.Equals(f.Sha256, sha, StringComparison.OrdinalIgnoreCase))))).ConfigureAwait(false);
             if (twin is not null)
             {
                 return new ImportResult(ImportStatus.AlreadyStored, ToStored(twin), header);
             }
 
-            await CommitFileAsync(modelId, part, sha, size, ct).ConfigureAwait(false);
+            foreach (var (part, sha, shardSize) in copiedParts)
+            {
+                await CommitFileAsync(modelId, part, sha, shardSize, ct).ConfigureAwait(false);
+            }
+
             committed = true;
             var stored = await GetAsync(modelId, ct).ConfigureAwait(false);
             return new ImportResult(ImportStatus.Imported, stored, header);
@@ -163,9 +232,12 @@ public sealed partial class ModelStore : IModelStoreImporter
             {
                 try
                 {
-                    if (part is not null)
+                    foreach (var (part, _, _) in copiedParts)
                     {
-                        await DiscardPartAsync(modelId, part, CancellationToken.None).ConfigureAwait(false);
+                        if (part is not null)
+                        {
+                            await DiscardPartAsync(modelId, part, CancellationToken.None).ConfigureAwait(false);
+                        }
                     }
 
                     await ForgetIfEmptyAsync(modelId, CancellationToken.None).ConfigureAwait(false);
@@ -179,7 +251,10 @@ public sealed partial class ModelStore : IModelStoreImporter
     }
 
     /// <summary>A store file name from the user's file name: letters, digits, dot, dash and underscore, ending in .gguf.</summary>
-    internal static string SafeStoreFileName(string stem)
+    internal static string SafeStoreFileName(string stem) =>
+        SafeStoreStem(stem, maxLength: 150) + ".gguf";
+
+    internal static string SafeStoreStem(string stem, int maxLength = 150)
     {
         var s = DotRuns().Replace(UnsafeNameChars().Replace(stem, "-"), ".").Trim('-', '.', '_');
         if (s.Length == 0 || OwnedFolder.IsReservedDeviceName(s))
@@ -187,13 +262,13 @@ public sealed partial class ModelStore : IModelStoreImporter
             s = "model";
         }
 
-        if (s.Length > 150)
+        if (s.Length > maxLength)
         {
-            s = s[..150].Trim('-', '.', '_');
+            s = s[..maxLength].Trim('-', '.', '_');
             if (s.Length == 0) s = "model";
         }
 
-        return s + ".gguf";
+        return s;
     }
 
     private string PickUserModelId(string fileName)

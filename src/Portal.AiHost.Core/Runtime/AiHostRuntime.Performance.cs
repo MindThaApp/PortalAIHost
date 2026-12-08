@@ -51,7 +51,9 @@ public sealed partial class AiHostRuntime
                 _capDropReason = null;
             }
         }
-        catch (EngineException ex) when (spec.MemoryLimitBytes is not null && ex.ErrorCode != ErrorCodes.InsufficientMemory)
+        catch (EngineException ex) when (spec.MemoryLimitBytes is not null &&
+            ex.ErrorCode != ErrorCodes.InsufficientMemory &&
+            ex.ErrorCode != ErrorCodes.ModelNotInstalled)
         {
             _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
             _o.Log?.Invoke($"engine '{kind}' failed to start under the memory cap ({ex.ErrorCode}); retrying once without the cap");

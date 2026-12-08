@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna sidan i Microsoft Store för att uppdatera Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna sidan i Microsoft Store för att uppdatera Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Delade modelldelar hittades</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modeller grupperade</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Åtgärda: gruppera till en modell</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Åtgärda: gruppera till en modell</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} delade modelluppsättningar är registrerade som separata delar. Gruppering samlar dem i en modell utan att ta bort några filer.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>Grupperade {0} delade modeller till enskilda poster. Alla filer på disken lämnades orörda.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Kommer snart</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning; {1} GB rekommenderas.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning.</value></data>

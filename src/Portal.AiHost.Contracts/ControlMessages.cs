@@ -52,6 +52,9 @@ public static class ControlTypes
     /// </summary>
     public const string ImportModel = "models.import";
 
+    /// <summary>Merges broken orphan split-GGUF records in store.json into single model records without deleting any files.</summary>
+    public const string GroupSplitModels = "models.group_splits";
+
     /// <summary>Answers <see cref="StoreFolderInfo"/>: the models folder the window may open in Explorer. The host changes nothing.</summary>
     public const string OpenStoreFolder = "store.open_folder";
 
@@ -819,6 +822,10 @@ public sealed class ModelListing
     /// field is missing (an older host), so the window never shows a false "list unavailable".
     /// </summary>
     public bool CatalogueAvailable { get; set; } = true; // set, not init: generated readers would reset an init default
+
+    /// <summary>Number of split-GGUF sets registered as separate/incomplete orphan records in store.json.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int OrphanSplitCount { get; set; }
 }
 
 public sealed class DownloadCommand
@@ -938,6 +945,13 @@ public sealed class CleanupResult
     public long FreedBytes { get; init; }
     public List<string> Removed { get; init; } = new();
     public List<CleanupSkipped> Skipped { get; init; } = new();
+}
+
+/// <summary>Answer to models.group_splits.</summary>
+public sealed class GroupSplitModelsResult
+{
+    public int GroupedModelsCount { get; init; }
+    public int RemovedDuplicateRecordsCount { get; init; }
 }
 
 /// <summary>Operation names of <see cref="StoreProgressEvent"/>.</summary>

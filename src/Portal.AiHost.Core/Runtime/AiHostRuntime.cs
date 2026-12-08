@@ -8,6 +8,7 @@ using Portal.AiHost.Core.Api;
 using Portal.AiHost.Core.Catalogue;
 using Portal.AiHost.Core.Planning;
 using Portal.AiHost.Core.Remote.Client;
+using Portal.AiHost.Core.Store;
 
 namespace Portal.AiHost.Core.Runtime;
 
@@ -836,6 +837,13 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private async Task LoadCoreAsync(string kind, ActiveModel model, IEngineSupervisor sup, KindState ks)
     {
         await Task.Yield();
+        var vision = VisionOf(model);
+        var verification = SplitGguf.VerifyShardsComplete(vision.Weights);
+        if (!verification.IsComplete)
+        {
+            throw new ApiException(ErrorCodes.ModelNotInstalled, verification.ErrorMessage!);
+        }
+
         (Placement Placement, PlanResult? Plan) decided;
 
         // One placement decision at a time across slots, and the planned memory is reserved before the gate opens, so a PC
@@ -866,7 +874,6 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         }
 
         var (placement, plan) = decided;
-        var vision = VisionOf(model);
         void OnState(object? s, EngineStateChange c)
         {
             if (c.State == EngineState.Loading)

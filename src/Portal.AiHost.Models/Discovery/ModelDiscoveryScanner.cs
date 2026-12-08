@@ -1,10 +1,9 @@
-using System.Text.RegularExpressions;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Store;
 
 namespace Portal.AiHost.Core.Discovery;
 
-/// <summary>One model file found in place on disk (read-only).</summary>
+/// <summary>One model (single file or grouped split shards) found in place on disk (read-only).</summary>
 public sealed record DiscoveredModelEntry(
     string FilePath,
     string DisplayName,
@@ -12,7 +11,8 @@ public sealed record DiscoveredModelEntry(
     string Engine,
     long SizeBytes,
     string SourceApp,
-    string? UnsupportedReason = null);
+    string? UnsupportedReason = null,
+    IReadOnlyList<string>? ShardPaths = null);
 
 public sealed record DiscoveryKnownLocation(string Path, string SourceApp);
 
@@ -204,6 +204,7 @@ public static partial class ModelDiscoveryScanner
 
         var token = timeoutCts.Token;
         var results = new List<DiscoveredModelEntry>();
+        var splitCandidates = new List<SplitCandidate>();
         var seen = new HashSet<string>(PathComparer);
         var scannedDirs = 0;
 
@@ -251,6 +252,7 @@ public static partial class ModelDiscoveryScanner
                 isDriveScan: false,
                 options.ExcludeStoreRoot,
                 results,
+                splitCandidates,
                 seen,
                 ref scannedDirs,
                 progress,
@@ -258,6 +260,8 @@ public static partial class ModelDiscoveryScanner
                 totalBudget: options.StartupTimeout,
                 token);
         }
+
+        FinalizeSplitCandidates(splitCandidates, minBytes: 0, results);
 
         var timedOut = timeoutCts.IsCancellationRequested && !ct.IsCancellationRequested;
         return new DiscoveryScanResult(results, timedOut, ct.IsCancellationRequested);
@@ -281,6 +285,7 @@ public static partial class ModelDiscoveryScanner
             }
 
             var results = new List<DiscoveredModelEntry>();
+            var splitCandidates = new List<SplitCandidate>();
             var seen = new HashSet<string>(PathComparer);
             var scannedDirs = 0;
             if (LooksLikeOllamaModelsFolder(folder))
@@ -302,12 +307,14 @@ public static partial class ModelDiscoveryScanner
                     isDriveScan: false,
                     excludeStoreRoot,
                     results,
+                    splitCandidates,
                     seen,
                     ref scannedDirs,
                     progress,
                     startTick: Environment.TickCount64,
                     totalBudget: DiscoveryOptions.DefaultDeepScanTimeout,
                     ct);
+                FinalizeSplitCandidates(splitCandidates, minBytes: 0, results);
             }
 
             return new DiscoveryScanResult(results, TimedOut: false, Cancelled: ct.IsCancellationRequested);
@@ -343,6 +350,7 @@ public static partial class ModelDiscoveryScanner
 
         var token = timeoutCts.Token;
         var results = new List<DiscoveredModelEntry>();
+        var splitCandidates = new List<SplitCandidate>();
         var seen = new HashSet<string>(PathComparer);
         var scannedDirs = 0;
         var startTick = Environment.TickCount64;
@@ -367,6 +375,7 @@ public static partial class ModelDiscoveryScanner
                 isDriveScan: true,
                 options.ExcludeStoreRoot,
                 results,
+                splitCandidates,
                 seen,
                 ref scannedDirs,
                 progress,
@@ -374,6 +383,8 @@ public static partial class ModelDiscoveryScanner
                 options.DeepScanTimeout,
                 token);
         }
+
+        FinalizeSplitCandidates(splitCandidates, options.DeepScanMinBytes, results);
 
         var timedOut = timeoutCts.IsCancellationRequested && !ct.IsCancellationRequested;
         return new DiscoveryScanResult(results, timedOut, ct.IsCancellationRequested);
@@ -404,6 +415,7 @@ public static partial class ModelDiscoveryScanner
         bool isDriveScan,
         string? excludeStoreRoot,
         List<DiscoveredModelEntry> results,
+        List<SplitCandidate> splitCandidates,
         HashSet<string> seen,
         ref int scannedDirs,
         IProgress<DiscoveryScanProgress>? progress,
@@ -493,11 +505,6 @@ public static partial class ModelDiscoveryScanner
                     continue;
                 }
 
-                if (IsSecondarySplitPart(file))
-                {
-                    continue;
-                }
-
                 try
                 {
                     var fi = new FileInfo(file);
@@ -506,12 +513,22 @@ public static partial class ModelDiscoveryScanner
                         continue;
                     }
 
+                    var full = Path.GetFullPath(file);
+                    if (SplitGguf.TryParse(full, out var splitPart))
+                    {
+                        if (seen.Add(full))
+                        {
+                            splitCandidates.Add(new SplitCandidate(splitPart, full, fi.Length, sourceApp));
+                        }
+
+                        continue;
+                    }
+
                     if (fi.Length < minBytes)
                     {
                         continue;
                     }
 
-                    var full = Path.GetFullPath(file);
                     if (!seen.Add(full))
                     {
                         continue;
@@ -537,12 +554,105 @@ public static partial class ModelDiscoveryScanner
             || string.Equals(ext, ".safetensors", StringComparison.OrdinalIgnoreCase);
     }
 
-    internal static bool IsSecondarySplitPart(string filePath)
+    internal static bool IsSecondarySplitPart(string filePath) =>
+        SplitGguf.TryParse(filePath, out var part) && part.PartIndex > 1;
+
+    private sealed record SplitCandidate(SplitGgufPart Part, string FullPath, long SizeBytes, string SourceApp);
+
+    private static void FinalizeSplitCandidates(
+        List<SplitCandidate> candidates,
+        long minBytes,
+        List<DiscoveredModelEntry> results)
     {
-        var match = SplitGgufRegex().Match(Path.GetFileName(filePath));
-        return match.Success
-            && int.TryParse(match.Groups[1].Value, out var part)
-            && part > 1;
+        if (candidates.Count == 0)
+        {
+            return;
+        }
+
+        // First bucket shards living in the same directory with the same sequence key.
+        var dirGroups = candidates
+            .GroupBy(
+                c => (Dir: c.Part.Directory.ToUpperInvariant(), Key: c.Part.SequenceKey))
+            .Select(g => g.OrderBy(c => c.Part.PartIndex).ToList())
+            .ToList();
+
+        // Next merge cross-folder buckets for the same split sequence only when shard indices are disjoint.
+        var mergedGroups = new List<(Dictionary<int, SplitCandidate> ByIndex, int TotalParts)>();
+        foreach (var bucket in dirGroups)
+        {
+            var seqKey = bucket[0].Part.SequenceKey;
+            var totalParts = bucket[0].Part.TotalParts;
+            var indices = bucket.Select(c => c.Part.PartIndex).ToHashSet();
+
+            var target = mergedGroups.FirstOrDefault(m =>
+                m.TotalParts == totalParts &&
+                string.Equals(m.ByIndex.Values.First().Part.SequenceKey, seqKey, StringComparison.OrdinalIgnoreCase) &&
+                !indices.Overlaps(m.ByIndex.Keys) &&
+                m.ByIndex.Count + indices.Count <= totalParts);
+
+            if (target.ByIndex is null)
+            {
+                var dict = new Dictionary<int, SplitCandidate>();
+                foreach (var item in bucket)
+                {
+                    dict.TryAdd(item.Part.PartIndex, item);
+                }
+
+                mergedGroups.Add((dict, totalParts));
+            }
+            else
+            {
+                foreach (var item in bucket)
+                {
+                    target.ByIndex.TryAdd(item.Part.PartIndex, item);
+                }
+            }
+        }
+
+        foreach (var (byIndex, _) in mergedGroups)
+        {
+            var ordered = byIndex.OrderBy(kv => kv.Key).Select(kv => kv.Value).ToList();
+            var totalSize = ordered.Sum(c => c.SizeBytes);
+            if (totalSize < minBytes)
+            {
+                continue;
+            }
+
+            var primary = byIndex.TryGetValue(1, out var partOne) ? partOne : ordered[0];
+            var shardPaths = ordered.Select(c => c.FullPath).ToList();
+
+            if (primary.Part.PartIndex != 1)
+            {
+                // Part 1 is missing so secondary shard lacks the GGUF header; still group into one model cleanly.
+                results.Add(new DiscoveredModelEntry(
+                    primary.FullPath,
+                    primary.Part.Prefix,
+                    ModelKinds.Chat,
+                    EngineKinds.LlamaServer,
+                    totalSize,
+                    primary.SourceApp,
+                    UnsupportedReason: null,
+                    ShardPaths: shardPaths));
+                continue;
+            }
+
+            var inspected = InspectModelFile(primary.FullPath, totalSize, primary.SourceApp, displayNameOverride: null);
+            if (inspected is not null)
+            {
+                var displayName = string.Equals(
+                        inspected.DisplayName,
+                        Path.GetFileNameWithoutExtension(primary.FullPath),
+                        StringComparison.OrdinalIgnoreCase)
+                    ? primary.Part.Prefix
+                    : inspected.DisplayName;
+                results.Add(inspected with
+                {
+                    DisplayName = displayName,
+                    SizeBytes = totalSize,
+                    ShardPaths = shardPaths,
+                });
+            }
+        }
     }
 
     /// <summary>
@@ -623,6 +733,4 @@ public static partial class ModelDiscoveryScanner
         }
     }
 
-    [GeneratedRegex("-(\\d{5})-of-(\\d{5})\\.gguf$", RegexOptions.IgnoreCase)]
-    private static partial Regex SplitGgufRegex();
 }

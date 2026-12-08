@@ -89,6 +89,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     {
         ModelsBytes = listing.ModelsBytes,
         CatalogueAvailable = listing.CatalogueAvailable,
+        OrphanSplitCount = listing.OrphanSplitCount,
     };
 
     public Task StartDownloadAsync(string catalogueId, CancellationToken ct = default) => Download(ControlTypes.StartDownload, catalogueId, ct);
@@ -129,6 +130,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public Task ImportModelAsync(string path, CancellationToken ct = default) =>
         SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path }, AiHostJsonContext.Default.ImportModelCommand, ct);
+
+    public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.GroupSplitModels, AiHostJsonContext.Default.GroupSplitModelsResult, ct);
 
     public async Task<string> GetStoreFolderAsync(CancellationToken ct = default) =>
         (await RequestAsync(ControlTypes.OpenStoreFolder, AiHostJsonContext.Default.StoreFolderInfo, ct).ConfigureAwait(false)).Path;

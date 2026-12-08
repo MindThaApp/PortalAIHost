@@ -1028,6 +1028,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Die Seite im Microsoft Store öffnen, um Portal AI Host zu aktualisieren</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Die Seite im Microsoft Store öffnen, um Portal AI Host zu aktualisieren</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Geteilte Modellteile gefunden</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modelle gruppiert</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Beheben: zu einem Modell gruppieren</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Beheben: zu einem Modell gruppieren</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} geteilte(r) Modellsatz/-sätze sind als getrennte Teile registriert. Durch Gruppieren werden sie zu einem Modell zusammengefasst, ohne Dateien zu löschen.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} geteilte(s) Modell(e) zu einzelnen Einträgen gruppiert. Alle Dateien auf dem Datenträger blieben unverändert.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Demnächst verfügbar</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Benötigt {0} GB Grafikspeicher mit CPU-Auslagerung; empfohlen sind {1} GB.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Benötigt {0} GB Grafikspeicher mit CPU-Auslagerung.</value></data>

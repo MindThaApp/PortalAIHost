@@ -1028,6 +1028,12 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Abre a página do Portal AI Host na Microsoft Store para atualizar</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abre a página do Portal AI Host na Microsoft Store para atualizar</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Partes de modelo divididas encontradas</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modelos agrupados</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Corrigir: agrupar em um modelo</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Corrigir: agrupar em um modelo</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} conjunto(s) de modelo dividido estão registrados como partes separadas. Agrupar os reúne em um único modelo sem excluir nenhum arquivo.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} modelo(s) dividido(s) agrupado(s) em entradas únicas. Todos os arquivos no disco permaneceram intactos.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Em breve</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Precisa de {0} GB de memória de vídeo com descarregamento no processador; {1} GB recomendados.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Precisa de {0} GB de memória de vídeo com descarregamento no processador.</value></data>

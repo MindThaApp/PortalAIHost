@@ -1031,6 +1031,12 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ouvrir la page du Microsoft Store pour mettre à jour Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ouvrir la page du Microsoft Store pour mettre à jour Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Mettre à jour</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Parties de modèle fractionnées détectées</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modèles regroupés</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Corriger : regrouper en un seul modèle</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Corriger : regrouper en un seul modèle</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} ensemble(s) de modèle fractionné sont enregistrés comme des parties distinctes. Le regroupement les réunit en un seul modèle sans supprimer aucun fichier.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} modèle(s) fractionné(s) regroupé(s) en entrées uniques. Tous les fichiers sur le disque ont été conservés intacts.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Bientôt disponible</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Nécessite {0} Go de mémoire graphique avec délestage sur le processeur ; {1} Go recommandés.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Nécessite {0} Go de mémoire graphique avec délestage sur le processeur.</value></data>

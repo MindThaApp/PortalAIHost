@@ -1100,7 +1100,16 @@ public sealed class HostShell : IAsyncDisposable
 
         if (stored.Origin == ModelOrigin.External && stored.Files.Any(f => !File.Exists(f.Path)))
         {
-            throw new ControlPipeException(ErrorCodes.NotFound, "This model file is missing from disk.");
+            var splitCheck = SplitGguf.VerifyShardsComplete(stored.Files.Select(f => f.Path).ToList());
+            throw new ControlPipeException(
+                ErrorCodes.NotFound,
+                !splitCheck.IsComplete ? splitCheck.ErrorMessage! : "This model file is missing from disk.");
+        }
+
+        var splitVerification = SplitGguf.VerifyShardsComplete(stored.Files.Select(f => f.Path).ToList());
+        if (!splitVerification.IsComplete)
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, splitVerification.ErrorMessage!);
         }
 
         // The owner's choice wins over a device's: the device's claim on this kind ends first.
@@ -1377,7 +1386,7 @@ public sealed class HostShell : IAsyncDisposable
     }
 
     private static ActiveModel ToActive(StoredModel m) =>
-        new(m.Kind, m.Id, m.DisplayName, m.Files.Select(f => f.Path).ToList());
+        new(m.Kind, m.Id, m.DisplayName, SplitGguf.OrderFiles(m.Files, f => f.Path).Select(f => f.Path).ToList());
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 

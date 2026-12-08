@@ -1031,6 +1031,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>打开 Microsoft Store 页面以更新 Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开 Microsoft Store 页面以更新 Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>发现拆分模型分片</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>模型已分组</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>修复：合并为一个模型</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>修复：合并为一个模型</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>检测到 {0} 组拆分模型被单独注册为多个分片。合并操作会将其归入同一个模型，不会删除磁盘上的任何文件。</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>已将 {0} 组拆分模型合并为单个条目。磁盘上的所有文件均保持原样。</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>使用 CPU 卸载需要 {0} GB 显存；建议 {1} GB。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>使用 CPU 卸载需要 {0} GB 显存。</value></data>
