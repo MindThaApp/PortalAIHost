@@ -275,8 +275,26 @@ internal sealed class ControlHandler(HostShell shell)
                 return ControlPipe.Ok(id);
 
             case ControlTypes.CancelDownload:
-                await shell.Models.CancelAsync(Payload(r, AiHostJsonContext.Default.DownloadCommand)!.CatalogueId, ct).ConfigureAwait(false);
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.DownloadCommand)!;
+                await shell.Models.CancelAsync(cmd.CatalogueId, ct, cmd.DeletePartial ?? true).ConfigureAwait(false);
                 return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.PauseAllDownloads:
+                await shell.Models.PauseAllAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+
+            case ControlTypes.ResumeAllDownloads:
+                await shell.Models.ResumeAllAsync(ct).ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+
+            case ControlTypes.ReorderDownload:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.ReorderDownloadCommand)!;
+                await shell.Models.ReorderDownloadAsync(cmd.CatalogueId, cmd.TargetIndex, ct).ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
 
             case ControlTypes.RemoveModel:
                 var remove = Payload(r, AiHostJsonContext.Default.RemoveModelCommand)!;

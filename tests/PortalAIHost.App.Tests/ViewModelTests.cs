@@ -110,7 +110,7 @@ public class HomeTests
     }
 
     [Fact]
-    public async Task No_model_shows_the_recommended_model_and_a_download_button()
+    public async Task No_model_shows_the_recommended_model_without_home_download_controls()
     {
         var (rig, home) = await Open(FakeScenario.Fresh);
         using var _ = rig;
@@ -121,38 +121,39 @@ public class HomeTests
         Assert.Equal("8.4 GB", home.RecSize);
         Assert.Contains("Runs well on your graphics card", home.RecReason);
         Assert.False(home.CatalogueUnavailable);
-        Assert.False(home.NotEnoughSpace);
-        Assert.True(home.CanDownload);
-        Assert.False(home.IsDownloading);
+        Assert.False(home.HasActiveDownloads);
     }
 
     [Fact]
-    public async Task Download_button_starts_the_download_and_progress_reaches_the_panel()
+    public async Task Live_downloads_chip_updates_on_progress_and_hides_when_zero()
     {
         var (rig, home) = await Open(FakeScenario.Fresh);
         using var _ = rig;
-        await home.DownloadCommand.ExecuteAsync(null);
-        Assert.True(home.IsDownloading);
-        Assert.False(home.CanDownload);
+        Assert.False(home.HasActiveDownloads);
+        Assert.Equal("", home.DownloadsChipText);
+
+        await rig.Host.StartDownloadAsync("chat-14b");
+        await rig.Host.StartDownloadAsync("chat-8b");
         rig.Host.Tick();
-        Assert.True(home.Percent > 0);
-        Assert.StartsWith("Vm_Download", home.ProgressText);
-        for (var i = 0; i < 25; i++) rig.Host.Tick();
-        // The host reports the model as installed: the panel gives way to the status card.
-        await rig.Shell.RefreshAsync();
-        Assert.True(home.ShowInstalled);
-        Assert.False(home.ShowOnboarding);
+        Assert.True(home.HasActiveDownloads);
+        Assert.Equal(2, home.ActiveDownloadCount);
+        Assert.StartsWith("Vm_HomeDownloadsChip:2|", home.DownloadsChipText);
+
+        await rig.Host.PauseAllDownloadsAsync();
+        Assert.False(home.HasActiveDownloads);
+        Assert.Equal(0, home.ActiveDownloadCount);
+        Assert.Equal("", home.DownloadsChipText);
     }
 
     [Fact]
-    public async Task A_running_download_is_shown_when_the_page_opens()
+    public async Task A_running_download_is_shown_as_chip_when_the_page_opens()
     {
         var (rig, home) = await Open(FakeScenario.Downloading);
         using var _ = rig;
         Assert.True(home.ShowOnboarding);
-        Assert.True(home.IsDownloading);
-        Assert.False(home.CanDownload);
-        Assert.InRange(home.Percent, 34, 36);
+        Assert.True(home.HasActiveDownloads);
+        Assert.Equal(1, home.ActiveDownloadCount);
+        Assert.Equal("Vm_HomeDownloadsChip:1|35", home.DownloadsChipText);
     }
 
     [Fact]
@@ -165,27 +166,10 @@ public class HomeTests
         await home.LoadAsync();
         Assert.True(home.CatalogueUnavailable);
         Assert.False(home.HasRecommendation);
-        Assert.False(home.CanDownload);
         rig.Host.CatalogueAvailable = true;
         await home.TryAgainCommand.ExecuteAsync(null);
         Assert.False(home.CatalogueUnavailable);
         Assert.True(home.HasRecommendation);
-        Assert.True(home.CanDownload);
-    }
-
-    [Fact]
-    public async Task Not_enough_disk_space_blocks_the_download_and_says_why()
-    {
-        using var rig = new Rig(FakeScenario.Fresh);
-        rig.Host.FreeBytes = 1_000_000_000;
-        await rig.Shell.InitializeAsync();
-        var home = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings);
-        await home.LoadAsync();
-        Assert.True(home.NotEnoughSpace);
-        Assert.False(home.CanDownload);
-        Assert.StartsWith("Vm_HomeNoSpace:8.4 GB|", home.SpaceLine);
-        await home.DownloadCommand.ExecuteAsync(null);
-        Assert.False(home.IsDownloading);
     }
 
     [Fact]
@@ -260,24 +244,27 @@ public class ModelsTests
     }
 
     [Fact]
-    public async Task Cancelling_a_download_needs_a_yes_first()
+    public async Task Cancelling_a_download_asks_to_delete_or_keep_partial_file()
     {
         using var rig = new Rig(FakeScenario.Downloading);
         var vm = Make(rig);
         await vm.LoadAsync();
         var row = vm.Models.First(m => m.Id == "chat-14b");
         rig.Host.Tick();
-        rig.Dialogs.Answer = false;
+        rig.Dialogs.Answer = false; // Keep
         await row.CancelCommand.ExecuteAsync(null);
         Assert.Equal(1, rig.Dialogs.Asked);
-        rig.Host.Tick();
-        Assert.True(row.ShowProgress); // still going
+        Assert.True(rig.Dialogs.DefaultConfirms[0]);
+        Assert.StartsWith("Vm_CancelDlDeleteBody:", rig.Dialogs.Bodies[0]);
+        Assert.Equal("cancelled", row.State);
+        Assert.Single(vm.PartialFiles);
 
-        rig.Dialogs.Answer = true;
+        await row.ResumeCommand.ExecuteAsync(null);
+        rig.Dialogs.Answer = true; // Delete
         await row.CancelCommand.ExecuteAsync(null);
         Assert.False(row.ShowProgress);
-        rig.Host.Tick();
-        Assert.False(row.ShowProgress);
+        Assert.Equal("none", row.State);
+        Assert.Empty(vm.PartialFiles);
     }
 
     [Fact]

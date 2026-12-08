@@ -769,6 +769,44 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
             return ToStored(model);
         });
 
+    /// <summary>
+    /// Proves whether <paramref name="fullPath"/> resolves strictly inside this store's marked folder (with no
+    /// symlinks/reparse points on the way) and is recorded under a host-downloaded/managed model (never external).
+    /// </summary>
+    public bool IsManagedHostPath(string fullPath)
+    {
+        if (string.IsNullOrWhiteSpace(fullPath) || !Path.IsPathFullyQualified(fullPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var rel = _folder.ToRelative(fullPath);
+            var resolved = _folder.Resolve(rel);
+            return _manifest.Models.Any(m =>
+                m.Origin == ModelOrigin.Catalogue
+                && m.Files.Any(f =>
+                {
+                    if (string.Equals(f.Path, rel, PathComparison))
+                    {
+                        return string.Equals(_folder.Resolve(f.Path), resolved, PathComparison);
+                    }
+
+                    if (f.PartPath is { } part && (string.Equals(part, rel, PathComparison) || string.Equals(part + ".json", rel, PathComparison)))
+                    {
+                        return string.Equals(_folder.Resolve(rel), resolved, PathComparison);
+                    }
+
+                    return false;
+                }));
+        }
+        catch (Exception ex) when (ex is StoreSafetyException or IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            return false;
+        }
+    }
+
     public Task RemoveAsync(string modelId, CancellationToken ct) => RemoveCore(modelId, skipIdentity: false, ct);
 
     public Task RemoveDamagedAsync(string modelId, CancellationToken ct) => RemoveCore(modelId, skipIdentity: true, ct);
@@ -796,6 +834,11 @@ public sealed partial class ModelStore : IModelStoreWriter, IModelStoreMover, IM
                 _manifest.Models.Remove(m);
                 SaveManifest();
                 return;
+            }
+
+            if (m.Origin != ModelOrigin.Catalogue)
+            {
+                throw new StoreSafetyException($"'{modelId}' is not a host-managed model; nothing was deleted.");
             }
 
             // Check every file first, so a refusal leaves the whole model untouched.

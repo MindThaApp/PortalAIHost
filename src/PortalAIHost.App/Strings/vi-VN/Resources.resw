@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Tự động</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Thủ công</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Hãy ghép một PC trước.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Xóa khỏi danh sách</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa tệp đã tải xuống một phần này</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa tệp một phần</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chuyển bản tải xuống xuống dưới trong hàng đợi</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chuyển xuống</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chuyển bản tải xuống lên trên trong hàng đợi</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chuyển lên</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thử lại bản tải xuống bị lỗi này</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Duyệt mô hình</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Duyệt mô hình</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở các bản tải xuống đang hoạt động trên trang Mô hình</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở Tải xuống</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Xem tất cả mô hình</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Duyệt các mô hình đã cài đặt và khả dụng</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mô hình</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Mô hình</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Hàng đợi tải xuống</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Hiện không có bản tải xuống nào đang chạy, chờ hoặc tạm dừng.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quản lý các bản tải xuống đang chạy, chờ, tạm dừng và bị lỗi</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Tệp tải dở</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tạm dừng tất cả bản tải xuống đang chạy và đang chờ</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tạm dừng tất cả</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Tạm dừng tất cả</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tiếp tục tất cả bản tải xuống đang tạm dừng và bị lỗi</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tiếp tục tất cả</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Tiếp tục tất cả</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Xóa tệp một phần cho {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Chuyển {0} xuống trong hàng đợi</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Chuyển {0} lên trong hàng đợi</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Thử tải xuống lại {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Xóa tệp đã tải xuống một phần ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Giữ lại</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Xóa tệp một phần?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>còn {0} giờ {1} phút</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>còn {0} phút</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>còn {0} giây</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Đã hủy</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Đang tải xuống</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Thất bại</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>Đang chờ</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Đang xác minh</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Không có bản tải xuống nào đang chạy hoặc tạm dừng.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} đang tải · {1} tạm dừng · {2} lỗi</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>đang tải {0} · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Ngừng sử dụng</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa hay thay đổi tệp trên đĩa</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa mô hình này khỏi danh sách mà không xóa hay thay đổi tệp trên đĩa</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn một thư mục để theo dõi tệp mô hình. Các mô hình tìm thấy được dùng tại chỗ mà không sao chép.</value></data>
@@ -1175,7 +1228,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Xóa mô hình</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

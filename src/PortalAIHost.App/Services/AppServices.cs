@@ -226,7 +226,10 @@ public sealed partial class WinUiDialogService : IDialogService
     /// </summary>
     private ElementTheme ThemeOf() => Root?.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
 
-    public async Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText)
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText) =>
+        ConfirmAsync(title, body, confirmText, cancelText, defaultConfirm: false);
+
+    public async Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm)
     {
         if (Root is null) return false;
         await _one.WaitAsync();
@@ -241,7 +244,7 @@ public sealed partial class WinUiDialogService : IDialogService
                 Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
                 PrimaryButtonText = confirmText,
                 CloseButtonText = cancelText,
-                DefaultButton = ContentDialogButton.Close,
+                DefaultButton = defaultConfirm ? ContentDialogButton.Primary : ContentDialogButton.Close,
             };
             Current = dialog;
             return await dialog.ShowAsync() == ContentDialogResult.Primary;

@@ -25,6 +25,8 @@ public sealed partial class HomePage : Page
 
     private void OnSeeModels(object sender, RoutedEventArgs e) => Go("models", typeof(ModelsPage));
 
+    private void OnOpenDownloads(object sender, RoutedEventArgs e) => Go("models/downloads", typeof(ModelsPage));
+
     private void OnSeeApps(object sender, RoutedEventArgs e) => Go("apps", typeof(AppsPage));
 
     private void OnTryIt(object sender, RoutedEventArgs e) => Go("tryit", typeof(TryItPage));

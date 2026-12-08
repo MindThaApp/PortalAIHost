@@ -67,6 +67,11 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     private readonly Func<DownloadProgressEvent, Task> _push;
     private readonly ConcurrentDictionary<string, Running> _running = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, string> _lastState = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, string> _lastErrors = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, (double? Speed, double? Eta)> _lastTelemetry = new(StringComparer.Ordinal);
+    private readonly List<string> _queued = new();
+    private readonly object _queueSync = new();
+    private string? _activeDownloadId;
     private readonly object _profileSync = new();
     private readonly object _opSync = new();
     private CancellationTokenSource? _op;
@@ -192,6 +197,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? true, Reason = c.Candidate?.Reason,
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },
                 DownloadState = installed ? null : DownloadStateFor(e.Id, s),
+                QueuePosition = installed ? null : QueuePositionFor(e.Id),
+                DownloadError = !installed && _lastErrors.TryGetValue(e.Id, out var dlErr) ? dlErr : null,
+                SpeedBytesPerSecond = !installed && _running.ContainsKey(e.Id) && _lastTelemetry.TryGetValue(e.Id, out var tel) ? tel.Speed : null,
+                EtaSeconds = !installed && _running.ContainsKey(e.Id) && _lastTelemetry.TryGetValue(e.Id, out var tel2) ? tel2.Eta : null,
                 BytesDone = installed || s is null ? 0 : s.Files.Sum(f => f.SizeBytes),
                 LastUsedAt = Hooks.Notes?.LastUsed(e.Id), FilePath = installed ? mainFile : null,
                 Damaged = installed && Hooks.Notes?.DamagedReason(e.Id) is not null,
@@ -223,6 +232,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = !missing && s.UnsupportedReason is null,
                 ExistingCopy = s.Origin == ModelOrigin.External, UserAdded = s.UserAdded,
                 DownloadState = s.IsComplete ? null : DownloadStateFor(s.Id, s),
+                QueuePosition = s.IsComplete ? null : QueuePositionFor(s.Id),
+                DownloadError = !s.IsComplete && _lastErrors.TryGetValue(s.Id, out var sDlErr) ? sDlErr : null,
                 BytesDone = s.IsComplete ? 0 : s.Files.Sum(f => f.SizeBytes),
                 LastUsedAt = Hooks.Notes?.LastUsed(s.Id), FilePath = s.IsComplete ? mainFile : null,
                 SourceApp = s.SourceApp,
@@ -303,11 +314,49 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         };
     }
 
-    private string? DownloadStateFor(string id, StoredModel? s) =>
-        _running.ContainsKey(id) ? "downloading"
-        : s is null ? null
-        : _lastState.TryGetValue(id, out var last) && last is "failed" or "paused" ? last
-        : "paused"; // a partial download left from an earlier run resumes from its .part files
+    private string? DownloadStateFor(string id, StoredModel? s)
+    {
+        if (_running.ContainsKey(id))
+        {
+            return "downloading";
+        }
+
+        lock (_queueSync)
+        {
+            if (_queued.Contains(id))
+            {
+                return "queued";
+            }
+        }
+
+        if (s is null)
+        {
+            return _lastState.TryGetValue(id, out var cached) && cached is "failed" or "paused" or "cancelled" ? cached : null;
+        }
+
+        return _lastState.TryGetValue(id, out var last) && last is "failed" or "paused" or "cancelled"
+            ? last
+            : "paused"; // a partial download left from an earlier run resumes from its .part files
+    }
+
+    private int? QueuePositionFor(string id)
+    {
+        lock (_queueSync)
+        {
+            if (string.Equals(_activeDownloadId, id, StringComparison.Ordinal))
+            {
+                return 0;
+            }
+
+            var idx = _queued.IndexOf(id);
+            if (idx >= 0)
+            {
+                return _activeDownloadId is not null ? idx + 1 : idx;
+            }
+
+            return null;
+        }
+    }
 
     private long FreeBytes()
     {
@@ -412,8 +461,9 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     // ---- downloads ------------------------------------------------------------------------------
 
     /// <summary>
-    /// Starts a download, or resumes a paused or failed one from its partial file. Problems known up front (no
-    /// model list, not downloadable, a file the user added, not enough space) are answered as pipe errors.
+    /// Starts a download (or adds it to the download queue), or resumes a paused, cancelled or failed one from its
+    /// partial file. Problems known up front (no model list, not downloadable, a file the user added, not enough space)
+    /// are answered as pipe errors.
     /// </summary>
     public async Task StartAsync(string id, CancellationToken ct = default)
     {
@@ -435,12 +485,21 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             return; // already downloading
         }
 
+        lock (_queueSync)
+        {
+            if (_queued.Contains(id))
+            {
+                return; // already queued
+            }
+        }
+
         if (!entry.IsDownloadable)
         {
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "This model cannot be downloaded: the model list has no verified files for it.");
         }
 
-        if (_store is not null && await _store.GetAsync(id, ct).ConfigureAwait(false) is { Origin: ModelOrigin.External })
+        var stored = _store is not null ? await _store.GetAsync(id, ct).ConfigureAwait(false) : null;
+        if (stored is { Origin: ModelOrigin.External })
         {
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "This model is a file you added on this PC; it is not downloaded.");
         }
@@ -454,27 +513,74 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
         }
 
-        var run = new Running();
-        bool added;
+        var enqueued = false;
+        var queuePos = 0;
+        Running? startedRun = null;
         lock (_opSync)
         {
             // Taking the download slot and checking for a running move, check or clean is one step, so a clean cannot slip in between.
             if (_op is not null)
             {
-                run.Dispose();
                 AssertIdle();
             }
 
-            added = !_disposed && _running.TryAdd(id, run);
+            if (_disposed)
+            {
+                return;
+            }
+
+            lock (_queueSync)
+            {
+                if (_running.ContainsKey(id) || _queued.Contains(id))
+                {
+                    return;
+                }
+
+                _lastState.TryRemove(id, out _);
+                _lastErrors.TryRemove(id, out _);
+                if (_activeDownloadId is null)
+                {
+                    startedRun = StartDownloadLocked(entry, downloader);
+                }
+                else
+                {
+                    _queued.Add(id);
+                    enqueued = true;
+                    queuePos = _queued.Count; // 1-based after active at 0
+                }
+            }
         }
 
-        if (!added)
+        if (enqueued)
+        {
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "queued", BytesDone = done, BytesTotal = entry.TotalBytes, QueuePosition = queuePos,
+            }).ConfigureAwait(false);
+        }
+        else if (startedRun is not null)
+        {
+            LaunchRunTask(entry, downloader, startedRun);
+        }
+    }
+
+    private Running StartDownloadLocked(CatalogueEntry entry, ModelDownloader downloader)
+    {
+        var run = new Running();
+        if (!_running.TryAdd(entry.Id, run))
         {
             run.Dispose();
-            return; // already downloading, or the host started shutting down
+            throw new InvalidOperationException($"'{entry.Id}' is already downloading.");
         }
 
-        _lastState.TryRemove(id, out _);
+        _activeDownloadId = entry.Id;
+        return run;
+    }
+
+    private void LaunchRunTask(CatalogueEntry entry, ModelDownloader downloader, Running run)
+    {
+        var id = entry.Id;
         var progress = new Progress(this);
         var token = run.Token;
         run.Task = Task.Run(async () =>
@@ -497,17 +603,113 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             finally
             {
                 _running.TryRemove(new KeyValuePair<string, Running>(id, run));
+                var suppress = run.SuppressPump;
+                lock (_queueSync)
+                {
+                    if (string.Equals(_activeDownloadId, id, StringComparison.Ordinal))
+                    {
+                        _activeDownloadId = null;
+                    }
+                }
+
                 run.Dispose();
+                if (!suppress && !_disposed)
+                {
+                    await PumpQueueAsync().ConfigureAwait(false);
+                }
             }
         }, CancellationToken.None);
     }
 
-    /// <summary>Stops a download and keeps its partial file, so a resume continues from there.</summary>
-    public async Task PauseAsync(string id)
+    private async Task PumpQueueAsync()
     {
+        if (_disposed || _downloader is not { } downloader)
+        {
+            return;
+        }
+
+        List<(CatalogueEntry Entry, Running Run)> toStart = new();
+        List<DownloadProgressEvent> queuedUpdates = new();
+        lock (_opSync)
+        {
+            if (_op is not null || _disposed)
+            {
+                return;
+            }
+
+            lock (_queueSync)
+            {
+                while (_activeDownloadId is null && _queued.Count > 0)
+                {
+                    var nextId = _queued[0];
+                    _queued.RemoveAt(0);
+                    var entry = Find(nextId);
+                    if (entry is null || !entry.IsDownloadable || _running.ContainsKey(nextId))
+                    {
+                        continue;
+                    }
+
+                    _lastState.TryRemove(nextId, out _);
+                    _lastErrors.TryRemove(nextId, out _);
+                    toStart.Add((entry, StartDownloadLocked(entry, downloader)));
+                    for (var i = 0; i < _queued.Count; i++)
+                    {
+                        var qid = _queued[i];
+                        var qEntry = Find(qid);
+                        queuedUpdates.Add(new DownloadProgressEvent
+                        {
+                            CatalogueId = qid, State = "queued", BytesTotal = qEntry?.TotalBytes ?? 0, QueuePosition = i + 1,
+                        });
+                    }
+                }
+            }
+        }
+
+        foreach (var ev in queuedUpdates)
+        {
+            Push(ev);
+        }
+
+        foreach (var (entry, run) in toStart)
+        {
+            LaunchRunTask(entry, downloader, run);
+        }
+
+        await Task.CompletedTask;
+    }
+
+    /// <summary>Stops a download (or removes it from the queue) and keeps its partial file, so a resume continues from there.</summary>
+    public Task PauseAsync(string id) => PauseCoreAsync(id, suppressPump: false);
+
+    private async Task PauseCoreAsync(string id, bool suppressPump)
+    {
+        var removedFromQueue = false;
+        lock (_queueSync)
+        {
+            removedFromQueue = _queued.Remove(id);
+        }
+
+        if (removedFromQueue)
+        {
+            _lastState[id] = "paused";
+            var entry = Find(id);
+            var stored = _store is not null ? await _store.GetAsync(id, CancellationToken.None).ConfigureAwait(false) : null;
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "paused", BytesDone = done, BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
+            return;
+        }
+
         if (!_running.TryGetValue(id, out var run))
         {
             return;
+        }
+
+        if (suppressPump)
+        {
+            run.SuppressPump = true;
         }
 
         run.Cancel();
@@ -515,26 +717,203 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         _lastState[id] = "paused";
     }
 
-    /// <summary>Stops a download and has the downloader discard its unfinished files (finished models are refused).</summary>
-    public async Task CancelAsync(string id, CancellationToken ct)
+    /// <summary>Pauses all active and queued downloads, keeping partial files for later resume.</summary>
+    public async Task PauseAllAsync()
     {
-        await PauseAsync(id).ConfigureAwait(false);
+        List<string> pausedQueued;
+        string? activeId;
+        lock (_queueSync)
+        {
+            pausedQueued = [.. _queued];
+            _queued.Clear();
+            activeId = _activeDownloadId;
+        }
+
+        foreach (var qid in pausedQueued)
+        {
+            _lastState[qid] = "paused";
+            var entry = Find(qid);
+            var stored = _store is not null ? await _store.GetAsync(qid, CancellationToken.None).ConfigureAwait(false) : null;
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = qid, State = "paused", BytesDone = done, BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
+        }
+
+        if (activeId is not null)
+        {
+            await PauseCoreAsync(activeId, suppressPump: true).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    public async Task ResumeAllAsync(CancellationToken ct = default)
+    {
+        var ids = new List<string>();
+        if (_store is not null)
+        {
+            foreach (var m in await _store.ListAsync(ct).ConfigureAwait(false))
+            {
+                if (m.Origin == ModelOrigin.Catalogue && !m.IsComplete
+                    && (!_lastState.TryGetValue(m.Id, out var st) || st is "paused" or "failed"))
+                {
+                    ids.Add(m.Id);
+                }
+            }
+        }
+
+        foreach (var kvp in _lastState)
+        {
+            if (kvp.Value is "paused" or "failed" && !ids.Contains(kvp.Key))
+            {
+                ids.Add(kvp.Key);
+            }
+        }
+
+        foreach (var id in ids)
+        {
+            await StartAsync(id, ct).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>Moves an active or queued download to <paramref name="targetIndex"/> (0-based).</summary>
+    public async Task ReorderDownloadAsync(string id, int targetIndex, CancellationToken ct = default)
+    {
+        AssertIdle();
+        List<string> order;
+        string? currentActive;
+        lock (_queueSync)
+        {
+            order = new List<string>();
+            currentActive = _activeDownloadId;
+            if (currentActive is not null)
+            {
+                order.Add(currentActive);
+            }
+
+            order.AddRange(_queued);
+        }
+
+        var oldIndex = order.IndexOf(id);
+        if (oldIndex < 0)
+        {
+            return;
+        }
+
+        targetIndex = Math.Clamp(targetIndex, 0, order.Count - 1);
+        if (oldIndex == targetIndex)
+        {
+            return;
+        }
+
+        // If the active item stays at index 0, we only reorder _queued.
+        if (currentActive is not null && oldIndex > 0 && targetIndex > 0)
+        {
+            lock (_queueSync)
+            {
+                var qOld = _queued.IndexOf(id);
+                var qTarget = Math.Clamp(targetIndex - 1, 0, _queued.Count - 1);
+                if (qOld >= 0 && qOld != qTarget)
+                {
+                    _queued.RemoveAt(qOld);
+                    _queued.Insert(qTarget, id);
+                }
+
+                for (var i = 0; i < _queued.Count; i++)
+                {
+                    var qid = _queued[i];
+                    var entry = Find(qid);
+                    Push(new DownloadProgressEvent { CatalogueId = qid, State = "queued", BytesTotal = entry?.TotalBytes ?? 0, QueuePosition = i + 1 });
+                }
+            }
+
+            return;
+        }
+
+        // Active item is changing: pause current active cleanly, rebuild queue in new order, and pump.
+        if (currentActive is not null)
+        {
+            await PauseCoreAsync(currentActive, suppressPump: true).ConfigureAwait(false);
+        }
+
+        lock (_queueSync)
+        {
+            order.RemoveAt(oldIndex);
+            order.Insert(targetIndex, id);
+            _queued.Clear();
+            foreach (var item in order)
+            {
+                _lastState.TryRemove(item, out _);
+                _queued.Add(item);
+            }
+        }
+
+        await PumpQueueAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>Stops a download and optionally discards or keeps its unfinished files (finished/external models are refused).</summary>
+    public async Task CancelAsync(string id, CancellationToken ct, bool deletePartial = true)
+    {
+        lock (_queueSync)
+        {
+            _queued.Remove(id);
+        }
+
+        await PauseCoreAsync(id, suppressPump: true).ConfigureAwait(false);
         if (_downloader is null)
         {
             return;
         }
 
-        try
+        var entry = Find(id);
+        var stored = _store is not null ? await _store.GetAsync(id, ct).ConfigureAwait(false) : null;
+        if (deletePartial)
         {
-            await _downloader.CancelAsync(id, ct).ConfigureAwait(false);
+            try
+            {
+                await _downloader.CancelAsync(id, ct).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException ex)
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+            }
+
+            _lastState.TryRemove(id, out _);
+            _lastErrors.TryRemove(id, out _);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "cancelled", PartialKept = false, BytesDone = 0, BytesTotal = entry?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
         }
-        catch (InvalidOperationException ex)
+        else
         {
-            throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+            if (stored is { IsComplete: true } || stored is { Origin: ModelOrigin.External })
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, $"'{id}' is not an unfinished download; use Remove.");
+            }
+
+            var bytesDone = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            var hasPartial = stored is { Origin: ModelOrigin.Catalogue, IsComplete: false };
+            if (hasPartial)
+            {
+                _lastState[id] = "cancelled";
+                _lastErrors.TryRemove(id, out _);
+            }
+            else
+            {
+                _lastState.TryRemove(id, out _);
+                _lastErrors.TryRemove(id, out _);
+            }
+
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "cancelled", PartialKept = hasPartial, BytesDone = bytesDone,
+                BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
         }
 
-        _lastState.TryRemove(id, out _);
-        await _push(new DownloadProgressEvent { CatalogueId = id, State = "cancelled" }).ConfigureAwait(false);
+        await PumpQueueAsync().ConfigureAwait(false);
     }
 
     /// <summary>
@@ -1250,9 +1629,13 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     {
         _disposed = true;
         await DisposeDiscoveryAsync().ConfigureAwait(false);
+        lock (_queueSync)
+        {
+            _queued.Clear();
+        }
         foreach (var id in _running.Keys.ToList())
         {
-            await PauseAsync(id).ConfigureAwait(false);
+            await PauseCoreAsync(id, suppressPump: true).ConfigureAwait(false);
         }
     }
 
@@ -1284,6 +1667,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         public CancellationToken Token { get; }
 
         public Task Task { get; set; } = Task.CompletedTask;
+
+        public volatile bool SuppressPump;
 
         public void Cancel()
         {
@@ -1331,6 +1716,24 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 owner._lastState[p.ModelId] = p.State;
             }
 
+            if (p.State == "failed" && p.Message is { Length: > 0 } msg)
+            {
+                owner._lastErrors[p.ModelId] = msg;
+            }
+            else if (p.State is "downloading" or "done")
+            {
+                owner._lastErrors.TryRemove(p.ModelId, out _);
+            }
+
+            if (p.State is "downloading" or "verifying")
+            {
+                owner._lastTelemetry[p.ModelId] = (p.SpeedBytesPerSecond, p.EtaSeconds);
+            }
+            else
+            {
+                owner._lastTelemetry.TryRemove(p.ModelId, out _);
+            }
+
             if (p.State == "done")
             {
                 owner.Hooks.Notes?.ClearDamaged(p.ModelId); // a fresh download replaces a damaged copy
@@ -1339,7 +1742,9 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             owner.Push(new DownloadProgressEvent
             {
                 CatalogueId = p.ModelId, State = p.State, BytesDone = p.BytesDone, BytesTotal = p.BytesTotal,
-                EtaSeconds = p.EtaSeconds, Message = p.Message,
+                EtaSeconds = p.EtaSeconds, SpeedBytesPerSecond = p.SpeedBytesPerSecond,
+                QueuePosition = p.State is "downloading" or "verifying" ? 0 : null,
+                Message = p.Message,
             });
         }
     }

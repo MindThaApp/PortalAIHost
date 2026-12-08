@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Автоматически</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Вручную</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Сначала свяжите ПК.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Удалить из списка</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удалить этот частично загруженный файл</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить частичный файл</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Удалить</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Переместить загрузку вниз в очереди</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вниз</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Переместить загрузку вверх в очереди</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вверх</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Повторить неудачную загрузку</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Повторить</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Повторить</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Обзор моделей</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Обзор моделей</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Открыть активные загрузки на странице «Модели»</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть загрузки</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Посмотреть все модели</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Просмотр установленных и доступных моделей</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Модели</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Модели</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Очередь загрузок</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Сейчас нет активных, ожидающих или приостановленных загрузок.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Управление активными, ожидающими, приостановленными и неудачными загрузками</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Загрузки</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Загрузки</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Частичные файлы</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Приостановить все активные и ожидающие загрузки</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Приостановить все</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Приостановить все</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Возобновить все приостановленные и неудачные загрузки</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Возобновить все</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Возобновить все</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Удалить частичный файл для {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Переместить {0} вниз в очереди</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Переместить {0} вверх в очереди</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Повторить загрузку {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Удалить частично загруженный файл ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Удалить частичный файл?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>осталось {0} ч {1} мин</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>осталось {0} мин</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>осталось {0} с</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Загрузка</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Приостановлено</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>В очереди</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Проверка</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Нет активных или приостановленных загрузок.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} активн. · {1} приост. · {2} с ошибкой</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>загружается {0} · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} из {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Прекратить использование</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удалить эту модель из списка без удаления или изменения файла на диске</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удалить эту модель из списка без удаления или изменения файла на диске</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите папку для отслеживания моделей. Найденные модели используются на месте без копирования.</value></data>
@@ -1175,7 +1228,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Удалить модель</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

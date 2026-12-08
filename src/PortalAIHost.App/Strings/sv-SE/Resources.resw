@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatisk</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manuell</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Koppla en dator först.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Ta bort från listan</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här delvis nedladdade filen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort delfil</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Flytta ned hämtning i kön</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Flytta ned</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Flytta upp hämtning i kön</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Flytta upp</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Försök hämta igen</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Bläddra bland modeller</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bläddra bland modeller</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna aktiva hämtningar på sidan Modeller</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna hämtningar</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bläddra bland installerade och tillgängliga modeller</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Hämtningskö</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Inga aktiva, köade eller pausade hämtningar just nu.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hantera aktiva, köade, pausade och misslyckade hämtningar</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hämtningar</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Hämtningar</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Delfiler</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pausa alla aktiva och köade hämtningar</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausa alla</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Pausa alla</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återuppta alla pausade och misslyckade hämtningar</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återuppta alla</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Återuppta alla</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Ta bort delfil för {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Flytta ned {0} i kön</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Flytta upp {0} i kön</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Försök hämta {0} igen</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Ta bort den delvis nedladdade filen ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Behåll</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Ta bort delfilen?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} tim {1} min kvar</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} min kvar</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} s kvar</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Avbruten</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Hämtar</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Misslyckades</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Pausad</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>I kö</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Verifierar</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Inga aktiva eller pausade hämtningar.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} aktiva · {1} pausade · {2} misslyckade</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} hämtas · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} av {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Sluta använda</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra filen på disken</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra filen på disken</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj en mapp att bevaka för modellfiler. Hittade modeller används på plats utan att kopieras.</value></data>
@@ -1175,7 +1228,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Ta bort modell</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>

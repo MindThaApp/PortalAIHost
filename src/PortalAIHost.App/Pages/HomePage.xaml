@@ -6,6 +6,23 @@
     <ScrollViewer>
         <StackPanel Padding="32,24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
             <TextBlock x:Uid="HomeTitle" Style="{StaticResource TitleTextBlockStyle}" />
+            <Button x:Name="HomeDownloadsChip"
+                    x:Uid="HomeDownloadsChip"
+                    Click="OnOpenDownloads"
+                    Visibility="{x:Bind ViewModel.HasActiveDownloads, Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind ViewModel.DownloadsChipText, Mode=OneWay}"
+                    CornerRadius="14" Padding="12,5"
+                    HorizontalAlignment="Left"
+                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE896;" FontSize="14" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Text="{x:Bind ViewModel.DownloadsChipText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Button>
             <InfoBar
                 x:Uid="HomeSafeModeBar"
                 Severity="Warning"
@@ -162,32 +179,8 @@
                             <TextBlock Text="{x:Bind ViewModel.RecSize, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock Text="{x:Bind ViewModel.RecReason, Mode=OneWay}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <InfoBar
-                            x:Uid="HomeNoSpaceBar"
-                            Severity="Error"
-                            IsClosable="False"
-                            Message="{x:Bind ViewModel.SpaceLine, Mode=OneWay}"
-                            IsOpen="{x:Bind ViewModel.NotEnoughSpace, Mode=OneWay}">
-                            <InfoBar.ActionButton>
-                                <Button x:Uid="HomeChangeFolderButton" Click="OnOpenSettings" />
-                            </InfoBar.ActionButton>
-                        </InfoBar>
-                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsDownloading, Mode=OneWay}">
-                            <ProgressBar Value="{x:Bind ViewModel.Percent, Mode=OneWay}" Maximum="100" />
-                            <TextBlock Text="{x:Bind ViewModel.ProgressText, Mode=OneWay}" TextWrapping="Wrap" />
-                        </StackPanel>
-                        <TextBlock
-                            Text="{x:Bind ViewModel.NoteText, Mode=OneWay}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind ViewModel.HasNote, Mode=OneWay}" />
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <Button
-                                x:Uid="HomeDownloadButton"
-                                Style="{StaticResource AccentButtonStyle}"
-                                AutomationProperties.Name="{x:Bind ViewModel.RecAutoDownload, Mode=OneWay}"
-                                Command="{x:Bind ViewModel.DownloadCommand}"
-                                IsEnabled="{x:Bind ViewModel.CanDownload, Mode=OneWay}" />
-                            <HyperlinkButton x:Uid="HomeSeeAllModelsLink" Click="OnSeeModels" />
+                            <Button x:Uid="HomeSeeAllModelsBtn" Style="{StaticResource AccentButtonStyle}" Click="OnSeeModels" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

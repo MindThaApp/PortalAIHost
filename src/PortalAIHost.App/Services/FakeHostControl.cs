@@ -14,6 +14,7 @@ public enum FakeScenario
     ApprovalPending,
     NoCatalogue,
     LowDisk,
+    DownloadsQueue,
 }
 
 /// <summary>A host stand-in with scripted state. Nothing here touches disk or the network.</summary>
@@ -24,6 +25,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     private readonly List<ClientSummary> _clients = new();
     private readonly List<PendingApproval> _pending = new();
     private readonly Dictionary<string, DownloadProgressEvent> _downloads = new();
+    private readonly List<string> _downloadOrder = new();
+    private readonly Dictionary<string, string> _downloadErrors = new();
     private readonly Timer? _timer;
     private HostSettings _settings = new()
     {
@@ -53,6 +56,34 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         {
             case FakeScenario.Downloading:
                 SetDownload("chat-14b", "downloading", 3_150_000_000, 9_000_000_000);
+                _downloadOrder.Add("chat-14b");
+                break;
+            case FakeScenario.DownloadsQueue:
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-ollama-llama3",
+                    DisplayName = "llama3.2:latest (external)",
+                    Kind = ModelKinds.Chat,
+                    SizeBytes = 2_200_000_000,
+                    Quality = 70,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    SourceApp = DiscoverySources.Ollama,
+                    FilePath = @"C:\Users\You\.ollama\models\blobs\sha256-sample",
+                });
+                Install("chat-3b");
+                _activeId = "chat-3b";
+                SetDownload("chat-14b", "downloading", 4_050_000_000, 9_000_000_000, queuePosition: 0);
+                _downloadOrder.Add("chat-14b");
+                SetDownload("chat-8b", "queued", 1_000_000_000, 5_000_000_000, queuePosition: 1);
+                _downloadOrder.Add("chat-8b");
+                SetDownload("qwen3-30b", "paused", 6_000_000_000, 18_000_000_000);
+                _models.Add(Model("embed-small", "Embedding model (small)", 1_200_000_000, 50, fits: true, "Compact embeddings model."));
+                SetDownload("embed-small", "failed", 400_000_000, 1_200_000_000, message: "Connection timed out.");
+                _downloadErrors["embed-small"] = "Connection timed out.";
+                _models.Add(Model("vision-7b", "Vision 7B", 4_500_000_000, 75, fits: true, "Captions and OCR."));
+                SetDownload("vision-7b", "cancelled", 1_500_000_000, 4_500_000_000);
                 break;
             case FakeScenario.Loaded:
             case FakeScenario.SafeMode:
@@ -171,6 +202,28 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         StatusChanged?.Invoke(Snapshot());
     }
 
+    /// <summary>Seeds a download state for tests.</summary>
+    public void SeedDownload(string id, string state, long bytesDone, long totalBytes, string? error = null)
+    {
+        lock (_gate)
+        {
+            if (state is "downloading" or "queued")
+            {
+                if (!_downloadOrder.Contains(id)) _downloadOrder.Add(id);
+            }
+            else
+            {
+                _downloadOrder.Remove(id);
+            }
+
+            if (error is { Length: > 0 }) _downloadErrors[id] = error;
+            else _downloadErrors.Remove(id);
+
+            var pos = _downloadOrder.IndexOf(id);
+            _downloads[id] = Make(id, state, bytesDone, totalBytes, pos >= 0 ? pos : null, error);
+        }
+    }
+
     /// <summary>Advances every running download by one step. Public so tests can drive time.</summary>
     public void Tick()
     {
@@ -183,8 +236,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 var d = _downloads[key];
                 if (d.State != "downloading") continue;
                 var done = Math.Min(d.BytesTotal, d.BytesDone + d.BytesTotal / 20);
-                var next = done >= d.BytesTotal ? Done(key, d.BytesTotal) : Make(key, "downloading", done, d.BytesTotal);
-                if (next.State == "done") finished = true;
+                var next = done >= d.BytesTotal ? Done(key, d.BytesTotal) : Make(key, "downloading", done, d.BytesTotal, 0);
+                if (next.State == "done")
+                {
+                    finished = true;
+                    _downloadOrder.Remove(key);
+                    if (_downloadOrder.Count > 0)
+                    {
+                        var nextId = _downloadOrder[0];
+                        if (_downloads.TryGetValue(nextId, out var qd))
+                        {
+                            var promoted = Make(nextId, "downloading", qd.BytesDone, qd.BytesTotal, 0);
+                            _downloads[nextId] = promoted;
+                            events.Add(promoted);
+                        }
+                    }
+                }
                 _downloads[key] = next;
                 events.Add(next);
             }
@@ -294,8 +361,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         {
             var total = _models.First(m => m.Id == catalogueId).SizeBytes;
             var done = _downloads.TryGetValue(catalogueId, out var old) ? old.BytesDone : 0;
-            _downloads[catalogueId] = Make(catalogueId, "downloading", done, total);
-            ev = _downloads[catalogueId];
+            _downloadErrors.Remove(catalogueId);
+            if (_downloads.TryGetValue(catalogueId, out var cur) && cur.State is "downloading" or "queued")
+            {
+                return Task.CompletedTask;
+            }
+
+            var hasActive = _downloads.Values.Any(d => d.State == "downloading");
+            if (!_downloadOrder.Contains(catalogueId))
+            {
+                if (hasActive) _downloadOrder.Add(catalogueId);
+                else _downloadOrder.Insert(0, catalogueId);
+            }
+
+            var state = hasActive ? "queued" : "downloading";
+            var pos = _downloadOrder.IndexOf(catalogueId);
+            _downloads[catalogueId] = ev = Make(catalogueId, state, done, total, pos);
         }
         DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
@@ -303,11 +384,30 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public Task PauseDownloadAsync(string catalogueId, CancellationToken ct = default)
     {
-        DownloadProgressEvent? ev = null;
+        List<DownloadProgressEvent> events = new();
         lock (_gate)
+        {
+            _downloadOrder.Remove(catalogueId);
             if (_downloads.TryGetValue(catalogueId, out var d))
-                _downloads[catalogueId] = ev = Make(catalogueId, "paused", d.BytesDone, d.BytesTotal);
-        if (ev is not null) DownloadProgress?.Invoke(ev);
+            {
+                var ev = Make(catalogueId, "paused", d.BytesDone, d.BytesTotal);
+                _downloads[catalogueId] = ev;
+                events.Add(ev);
+            }
+
+            if (!_downloads.Values.Any(x => x.State == "downloading") && _downloadOrder.Count > 0)
+            {
+                var nextId = _downloadOrder[0];
+                if (_downloads.TryGetValue(nextId, out var next))
+                {
+                    var promoted = Make(nextId, "downloading", next.BytesDone, next.BytesTotal, 0);
+                    _downloads[nextId] = promoted;
+                    events.Add(promoted);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
     }
 
@@ -564,9 +664,118 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Recommended = m.Recommended, Installed = installed, Active = active, FitsThisPc = m.FitsThisPc, Reason = m.Reason,
     };
 
-    public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default)
+    public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default) =>
+        CancelDownloadAsync(catalogueId, deletePartial: true, ct);
+
+    public Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default)
     {
-        lock (_gate) _downloads.Remove(catalogueId);
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            _downloadOrder.Remove(catalogueId);
+            _downloadErrors.Remove(catalogueId);
+            if (deletePartial)
+            {
+                _downloads.Remove(catalogueId);
+                events.Add(new DownloadProgressEvent { CatalogueId = catalogueId, State = "cancelled", PartialKept = false });
+            }
+            else if (_downloads.TryGetValue(catalogueId, out var cur))
+            {
+                var kept = cur.BytesDone > 0;
+                if (kept)
+                {
+                    var ev = new DownloadProgressEvent
+                    {
+                        CatalogueId = catalogueId, State = "cancelled", PartialKept = true,
+                        BytesDone = cur.BytesDone, BytesTotal = cur.BytesTotal,
+                    };
+                    _downloads[catalogueId] = ev;
+                    events.Add(ev);
+                }
+                else
+                {
+                    _downloads.Remove(catalogueId);
+                    events.Add(new DownloadProgressEvent { CatalogueId = catalogueId, State = "cancelled", PartialKept = false });
+                }
+            }
+
+            if (!_downloads.Values.Any(x => x.State == "downloading") && _downloadOrder.Count > 0)
+            {
+                var nextId = _downloadOrder[0];
+                if (_downloads.TryGetValue(nextId, out var next))
+                {
+                    var promoted = Make(nextId, "downloading", next.BytesDone, next.BytesTotal, 0);
+                    _downloads[nextId] = promoted;
+                    events.Add(promoted);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
+        return Task.CompletedTask;
+    }
+
+    public Task PauseAllDownloadsAsync(CancellationToken ct = default)
+    {
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            foreach (var id in _downloadOrder.ToList())
+            {
+                if (_downloads.TryGetValue(id, out var d))
+                {
+                    var ev = Make(id, "paused", d.BytesDone, d.BytesTotal);
+                    _downloads[id] = ev;
+                    events.Add(ev);
+                }
+            }
+
+            _downloadOrder.Clear();
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
+        return Task.CompletedTask;
+    }
+
+    public async Task ResumeAllDownloadsAsync(CancellationToken ct = default)
+    {
+        List<string> ids;
+        lock (_gate)
+        {
+            ids = _downloads.Where(kv => kv.Value.State is "paused" or "failed").Select(kv => kv.Key).ToList();
+        }
+
+        foreach (var id in ids)
+        {
+            await StartDownloadAsync(id, ct).ConfigureAwait(false);
+        }
+    }
+
+    public Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default)
+    {
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            var oldIndex = _downloadOrder.IndexOf(catalogueId);
+            if (oldIndex < 0) return Task.CompletedTask;
+            targetIndex = Math.Clamp(targetIndex, 0, _downloadOrder.Count - 1);
+            if (oldIndex == targetIndex) return Task.CompletedTask;
+            _downloadOrder.RemoveAt(oldIndex);
+            _downloadOrder.Insert(targetIndex, catalogueId);
+            for (var i = 0; i < _downloadOrder.Count; i++)
+            {
+                var id = _downloadOrder[i];
+                if (_downloads.TryGetValue(id, out var d))
+                {
+                    var state = i == 0 ? "downloading" : "queued";
+                    var ev = Make(id, state, d.BytesDone, d.BytesTotal, i);
+                    _downloads[id] = ev;
+                    events.Add(ev);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
     }
 
@@ -1761,7 +1970,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         }
     }
 
-    private void SetDownload(string id, string state, long done, long total) => _downloads[id] = Make(id, state, done, total);
+    private void SetDownload(string id, string state, long done, long total, int? queuePosition = null, string? message = null) =>
+        _downloads[id] = Make(id, state, done, total, queuePosition, message);
 
     /// <summary>Custom hardware view for Settings tests. Null returns a sample with an AMD RX 6600 and probed encoders.</summary>
     public HardwareView? HardwareOverride { get; set; }
@@ -1907,13 +2117,20 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         AdviceSummary = m.Id == "chat-14b" ? "A good all-rounder for writing and questions." : null,
         GoodFor = m.Id == "chat-14b" ? ["everyday chat", "writing"] : null,
         DownloadState = !m.Installed && _downloads.TryGetValue(m.Id, out var d) && d.State != "done" ? d.State : null,
+        QueuePosition = !m.Installed && _downloadOrder.IndexOf(m.Id) is >= 0 and var qp ? qp : null,
+        DownloadError = !m.Installed && _downloadErrors.TryGetValue(m.Id, out var derr) ? derr : null,
+        SpeedBytesPerSecond = !m.Installed && _downloads.TryGetValue(m.Id, out var dSpd) ? dSpd.SpeedBytesPerSecond : null,
+        EtaSeconds = !m.Installed && _downloads.TryGetValue(m.Id, out var dEta) ? dEta.EtaSeconds : null,
         BytesDone = !m.Installed && _downloads.TryGetValue(m.Id, out var d2) ? d2.BytesDone : 0,
     };
 
-    private static DownloadProgressEvent Make(string id, string state, long done, long total) => new()
+    private static DownloadProgressEvent Make(string id, string state, long done, long total, int? queuePosition = null, string? message = null) => new()
     {
         CatalogueId = id, State = state, BytesDone = done, BytesTotal = total,
+        QueuePosition = queuePosition,
+        SpeedBytesPerSecond = state == "downloading" ? 50_000_000.0 : null,
         EtaSeconds = state == "downloading" ? Math.Max(1, (total - done) / 50_000_000.0) : null,
+        Message = message,
     };
 
     private static CatalogueModelSummary Model(string id, string name, long size, double quality, bool fits, string reason, bool recommended = false) => new()

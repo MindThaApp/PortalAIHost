@@ -841,7 +841,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>자동</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>수동</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>먼저 PC를 페어링하세요.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>목록에서 제거</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>부분 다운로드된 이 파일 삭제</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>부분 파일 삭제</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>삭제</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>대기열에서 다운로드 아래로 이동</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>아래로 이동</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>대기열에서 다운로드 위로 이동</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>위로 이동</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>실패한 다운로드 다시 시도</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>모델 찾아보기</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모델 찾아보기</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 페이지에서 활성 다운로드 열기</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>다운로드 열기</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>모든 모델 보기</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>설치된 모델 및 사용 가능한 모델 찾아보기</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모델</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>모델</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>다운로드 대기열</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>현재 활성, 대기 또는 일시 중지된 다운로드가 없습니다.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>활성, 대기, 일시 중지 및 실패한 다운로드 관리</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다운로드</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>다운로드</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>부분 파일</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>활성 및 대기 중인 모든 다운로드 일시 중지</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모두 일시 중지</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>모두 일시 중지</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>일시 중지 및 실패한 모든 다운로드 재개</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>모두 재개</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>모두 재개</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>{0}의 부분 파일 삭제</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>대기열에서 {0} 아래로 이동</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>대기열에서 {0} 위로 이동</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>{0} 다운로드 다시 시도</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>부분 다운로드된 파일({0})을 삭제하시겠습니까?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>삭제</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>유지</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>부분 파일을 삭제하시겠습니까?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0}시간 {1}분 남음</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0}분 남음</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0}초 남음</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>취소됨</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>다운로드 중</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>실패</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>일시 중지됨</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>대기 중</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>확인 중</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>활성 또는 일시 중지된 다운로드가 없습니다.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0}개 활성 · {1}개 일시 중지 · {2}개 실패</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0}개 다운로드 중 · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>사용 중지</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>디스크의 파일을 삭제하거나 변경하지 않고 목록에서 이 모델을 제거합니다</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>디스크의 파일을 삭제하거나 변경하지 않고 목록에서 이 모델을 제거합니다</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>모델 파일을 감시할 폴더를 선택합니다. 찾은 모델은 복사 없이 제자리에서 사용됩니다.</value></data>
@@ -1178,7 +1231,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>모델 삭제</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
