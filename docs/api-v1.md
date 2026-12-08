@@ -960,16 +960,19 @@ clip is H.264 from the Windows encoder, exactly as before. Fields (all optional)
   needs WebM, which jobs do not offer). A codec this PC cannot encode is `400 unsupported_parameter` too.
 - `preset`: `fast`, `balanced` (default) or `best`.
 - `mode`: `quality` (default) or `bitrate`. `quality` is 0-100 (higher is better, omitted: the preset's own value);
-  `bitrate_kbps` (100-200000) is required, and only allowed, in mode `bitrate`.
+  `bitrate_kbps` (100-200000) is required, and only allowed, in mode `bitrate` (sending `quality` in `bitrate` mode or
+  `bitrate_kbps` in `quality` mode is `400 invalid_request`).
 - The host picks the encoder itself: the card's hardware encoder for the codec, then the Windows one, then software
   (`libsvtav1` for AV1). Unknown fields are ignored; a wrong value is `400 invalid_request` with `param`
-  (`encode.codec`, `encode.quality`, ...). `encode` needs `container: "mp4"` on a job.
+  (`encode.codec`, `encode.quality`, ...). `encode` needs `container: "mp4"` on a video job (`400 unsupported_parameter`
+  otherwise).
 
 `GET /host/media/encoders` returns `{ "object": "list", "data": [{ "id": "h264_amf", "codec": "h264", "hardware": true,
-"vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }`. The first call
+"vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }` (`vendor` is
+one of `AMD`, `NVIDIA`, `Intel`, `Windows` or `software`; `auto` lists only codecs this PC can encode). The first call
 runs a 0.1 s test encode per encoder of the bundled ffmpeg (it can take a few seconds); the answer is then cached
 until the host restarts. `generation.media_encoders` is true and the endpoint `media.encoders` is listed while
-ffmpeg is there.
+ffmpeg is there. Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
 
 ```json
 { "clips": ["gen_6f1c2a9e4b7d4c0f9a51d3e8b2c47a10", "gen_0a1b2c3d4e5f60718293a4b5c6d7e8f9"],
@@ -1006,14 +1009,15 @@ relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the
 
 | Route | What it does |
 |---|---|
-| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
-| `GET /host/uploads/{id}` | The record of one upload (no content). |
+| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`, and an empty body is `400 invalid_request`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
+| `GET /host/uploads/{id}` | The record of one upload (`200` with the same JSON shape, no content; `404 not_found` for an unknown, unfinished, expired, or another app's id). |
 | `DELETE /host/uploads/{id}` | Deletes this app's upload (the host's copy only). `204`. |
 
+- Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
 - A body over `limits.max_upload_bytes` (default 8 GiB) is `413 request_too_large`; a declared `Content-Length` over it is refused before any byte is read.
 - At most 4 uploads are open per app (`429 queue_full`); delete one to make room.
 - Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A WAV is checked and measured by the host itself; the other audio types must start like their type and are measured with ffprobe (`503 engine_missing` without ffmpeg). A refused or cancelled upload leaves no file.
-- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (a join that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
+- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (any job, join, upscale or vision call that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
 - A join takes an upload id in `clips` like a job id: `{ "clips": ["upl_...", "gen_..."] }`. Only video uploads are clips; a picture is `404 not_found` there.
 
 ### Faces (apps on this PC only)
