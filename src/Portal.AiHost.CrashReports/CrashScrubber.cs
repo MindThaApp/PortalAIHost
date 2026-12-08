@@ -116,8 +116,22 @@ public static partial class CrashScrubber
         e.User = new SentryUser();
         e.ServerName = null;
         e.Request = new SentryRequest();
-        // Breadcrumbs and extras are never recorded (see CrashReporting options), so there is nothing to clear.
-        e.Message = null; // free text logged by the code; the exception below carries the cause
+        if (e.SentryExceptions?.Any() == true)
+        {
+            // Exception events carry type + stacktrace; drop free-text message payloads on exception events.
+            e.Message = null;
+        }
+        else if (e.Message is { } msg)
+        {
+            msg.Message = ScrubText(msg.Message);
+            msg.Formatted = ScrubText(msg.Formatted);
+            msg.Params = null;
+            if (string.IsNullOrEmpty(msg.Message) && string.IsNullOrEmpty(msg.Formatted))
+            {
+                e.Message = null;
+            }
+        }
+
         e.TransactionName = null;
         e.Contexts.Device.Name = null;
         e.Contexts.Device.Timezone = null;
@@ -129,6 +143,12 @@ public static partial class CrashScrubber
         {
             app.Identifier = null;
             app.StartTime = null;
+        }
+
+        foreach (var image in e.DebugImages ?? [])
+        {
+            image.CodeFile = ScrubLeafFileName(image.CodeFile);
+            image.DebugFile = ScrubLeafFileName(image.DebugFile);
         }
 
         foreach (var ex in e.SentryExceptions ?? [])
@@ -144,6 +164,7 @@ public static partial class CrashScrubber
 
         foreach (var thread in e.SentryThreads ?? [])
         {
+            thread.Name = string.IsNullOrWhiteSpace(thread.Name) ? null : ScrubText(thread.Name);
             if (thread.Stacktrace is { } st)
             {
                 ScrubFrames(st.Frames);
@@ -158,11 +179,59 @@ public static partial class CrashScrubber
         foreach (var f in frames)
         {
             f.AbsolutePath = null;
-            f.FileName = null;
+            f.FileName = ScrubFrameFileName(f.FileName);
             f.ContextLine = null;
             f.PreContext.Clear();
             f.PostContext.Clear();
             f.Vars.Clear();
         }
+    }
+
+    /// <summary>
+    /// Preserves deterministic <c>/_/</c> PathMap paths and falls back to the scrubbed leaf filename for any
+    /// local, user-profile, or unmapped path so stack frames remain diagnosable without leaking local paths.
+    /// </summary>
+    internal static string? ScrubFrameFileName(string? fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            return null;
+        }
+
+        var normalized = fileName.Replace('\\', '/').Trim();
+        if (normalized.StartsWith("/_/", StringComparison.Ordinal))
+        {
+            var rel = normalized[3..].TrimStart('/');
+            if (rel.Length == 0)
+            {
+                return null;
+            }
+
+            var scrubbedRel = ScrubText(rel);
+            if (!string.IsNullOrWhiteSpace(scrubbedRel)
+                && !scrubbedRel.Contains(PathMark, StringComparison.Ordinal)
+                && !scrubbedRel.Contains("[url]", StringComparison.Ordinal)
+                && !scrubbedRel.Contains("[email]", StringComparison.Ordinal)
+                && !scrubbedRel.Contains("[ip]", StringComparison.Ordinal)
+                && !scrubbedRel.Contains(TextMark, StringComparison.Ordinal))
+            {
+                return "/_/" + scrubbedRel;
+            }
+        }
+
+        return ScrubLeafFileName(normalized);
+    }
+
+    private static string? ScrubLeafFileName(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return null;
+        }
+
+        var normalized = path.Replace('\\', '/').Trim();
+        var slash = normalized.LastIndexOf('/');
+        var leaf = slash >= 0 ? normalized[(slash + 1)..] : normalized;
+        return string.IsNullOrWhiteSpace(leaf) ? null : ScrubText(leaf);
     }
 }

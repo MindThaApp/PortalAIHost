@@ -18,23 +18,59 @@ public partial class App : Application
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? _lingerTimer;
     private int _trayLabelsSynced;
     private bool _exiting;
+    private bool _mainWindowClosed;
 
     public App()
     {
         InitializeComponent();
+        CrashLog.Configure(ResolveLogsDirectory());
         PortalAIHost.App.ViewModels.FriendlyError.Log = ex => DebugLog.Write("Handled: " + ex);
         BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
         TaskScheduler.UnobservedTaskException += static (_, e) =>
         {
             e.SetObserved();
-            var inner = e.Exception.Flatten().InnerException ?? e.Exception;
-            CrashReporting.AddOperationBreadcrumb("unobserved_task:" + inner.GetType().Name);
+            CrashReporting.HandleUnobservedTaskException(e.Exception);
         };
-#if DEBUG
-        UnhandledException += (_, e) => DebugLog.Write("UnhandledException: " + e.Message + Environment.NewLine + e.Exception);
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => DebugLog.Write("AppDomain.UnhandledException: " + e.ExceptionObject);
-#endif
-        UnhandledException += (_, e) => e.Handled = true;
+        AppDomain.CurrentDomain.UnhandledException += static (_, e) =>
+        {
+            DebugLog.Write("AppDomain.UnhandledException: " + e.ExceptionObject);
+            CrashReporting.HandleAppDomainUnhandledException(e.ExceptionObject, e.IsTerminating);
+        };
+        UnhandledException += (_, e) =>
+        {
+            DebugLog.Write("UnhandledException: " + e.Message + Environment.NewLine + e.Exception);
+            if (CrashReporting.HandleXamlUnhandledException(e.Exception, e.Message, isShuttingDown: _exiting || _mainWindowClosed))
+            {
+                e.Handled = true;
+            }
+        };
+    }
+
+    private static string? ResolveLogsDirectory()
+    {
+        if (AppOptions.Fake is not null || AppOptions.SkipFirstRun)
+        {
+            return null;
+        }
+
+        var testRoot = Environment.GetEnvironmentVariable(HostPipeName.TestRootVariable);
+        if (!string.IsNullOrWhiteSpace(testRoot) && Path.IsPathFullyQualified(testRoot))
+        {
+            var full = Path.GetFullPath(testRoot);
+            if (Directory.Exists(full) && File.Exists(Path.Combine(full, HostPipeName.TestRootMarker)))
+            {
+                return Path.Combine(full, "logs");
+            }
+        }
+
+        if (AppOptions.StateFolder is { Length: > 0 } custom)
+        {
+            return Path.Combine(custom, "logs");
+        }
+
+        return Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+            ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "logs")
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "logs");
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
@@ -199,8 +235,10 @@ public partial class App : Application
         if (_window is { } existing) return existing;
         var window = new MainWindow();
         _window = window;
+        _mainWindowClosed = false;
         window.Closed += (_, _) =>
         {
+            _mainWindowClosed = true;
             _window = null;
             _popup?.QuitFlyout(); // the process ends with its last window
             _popup = null;

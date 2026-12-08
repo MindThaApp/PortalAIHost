@@ -35,7 +35,7 @@ public class CrashScrubberTests
     }
 
     [Fact]
-    public void Removes_user_machine_ip_request_and_message()
+    public void Removes_user_machine_ip_request_and_exception_event_message()
     {
         var e = CrashScrubber.Scrub(Event("boom"))!;
         Assert.Null(e.ServerName);
@@ -51,12 +51,12 @@ public class CrashScrubberTests
     }
 
     [Fact]
-    public void Removes_file_names_and_source_lines_from_frames()
+    public void Scrubs_paths_and_preserves_leaf_filename_on_frames()
     {
         var e = CrashScrubber.Scrub(Event("boom"))!;
         var f = e.SentryExceptions!.Single().Stacktrace!.Frames.Single();
         Assert.Null(f.AbsolutePath);
-        Assert.Null(f.FileName);
+        Assert.Equal("X.cs", f.FileName);
         Assert.Null(f.ContextLine);
         Assert.Equal("Run", f.Function);
     }
@@ -181,6 +181,6 @@ public class CrashScrubberTests
         var frame = Assert.Single(ex.Stacktrace!.Frames);
         Assert.Equal("Run", frame.Function);
         Assert.Null(frame.AbsolutePath);
-        Assert.Null(frame.FileName);
+        Assert.Equal("X.cs", frame.FileName);
     }
 }

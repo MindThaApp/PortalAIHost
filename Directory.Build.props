@@ -38,8 +38,9 @@
     <PathMap>$(PathMap),C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\DEV\=/_d/,c:\Dev\=/_d/</PathMap>
   </PropertyGroup>
   <PropertyGroup Condition="'$(NoPdb)' == 'true'">
-    <DebugType>none</DebugType>
-    <DebugSymbols>false</DebugSymbols>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>true</DebugSymbols>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
   </PropertyGroup>
 </Project>
