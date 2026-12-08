@@ -200,6 +200,32 @@ public class GgufTests
         Assert.Equal(32, info.BlockCount);
         Assert.Throws<InvalidDataException>(() => GgufReader.Read(new MemoryStream(new byte[16])));
     }
+
+    [Fact]
+    public void ReadsHeaderWhileOtherProcessHoldsReadWriteAndDeleteShare()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "portalaihost-gguf-lock-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var path = Path.Combine(dir, "locked.gguf");
+            using (var w = new BinaryWriter(File.Create(path), Encoding.UTF8))
+            {
+                w.Write(0x46554747u); w.Write(3u); w.Write(0UL); w.Write(2UL);
+                w.Write(Str("general.architecture")); w.Write(8u); w.Write(Str("llama"));
+                w.Write(Str("llama.block_count")); w.Write(4u); w.Write(32u);
+            }
+
+            using var holder = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.Read | FileShare.Delete);
+            var info = GgufReader.Read(path);
+            Assert.Equal("llama", info.Architecture);
+            Assert.Equal(32, info.BlockCount);
+        }
+        finally
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        }
+    }
 }
 
 public class ProbeTests : IDisposable

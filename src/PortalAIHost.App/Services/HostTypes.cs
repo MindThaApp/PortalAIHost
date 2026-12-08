@@ -132,8 +132,15 @@ public interface IHostControl
     Task RemoveDamagedModelAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>Has the host re-hash an installed model against the model list. Read-only; progress arrives as <see cref="StoreProgress"/>.</summary>
     Task VerifyModelAsync(string catalogueId, CancellationToken ct = default);
-    /// <summary>"Add your own model": has the host copy a .gguf file into its models folder. Progress and the result arrive as <see cref="StoreProgress"/> (operation import). The original is only read.</summary>
+    /// <summary>
+    /// "Add your own model": by default links a .gguf file in place without copying (<see cref="ImportModelAsync(string, bool, CancellationToken)"/> with <c>copyIntoStore = false</c>);
+    /// when <c>copyIntoStore</c> is true, copies it into the host's models folder. Progress and the result arrive as <see cref="StoreProgress"/> (operation import). The original is only read.
+    /// </summary>
     Task ImportModelAsync(string path, CancellationToken ct = default);
+    Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) => ImportModelAsync(path, ct);
+
+    /// <summary>Updates the file path of a missing linked model in place without copying or deleting files.</summary>
+    Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) => Task.CompletedTask;
     /// <summary>The models folder, to open in Explorer. The host changes nothing.</summary>
     Task<string> GetStoreFolderAsync(CancellationToken ct = default);
     /// <summary>Moves the models to a folder (the host adds its own "Portal AI Host Models" subfolder); progress arrives as <see cref="StoreProgress"/>.</summary>

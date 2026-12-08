@@ -316,10 +316,21 @@ internal sealed class ControlHandler(HostShell shell)
                 return ControlPipe.Ok(id);
 
             case ControlTypes.ImportModel:
-                // Answers once the copy has started; progress and the result arrive as event.store_progress.
-                _ = await shell.Models.StartImportAsync(Payload(r, AiHostJsonContext.Default.ImportModelCommand)!.Path, ct)
+            {
+                // By default links the file in place; copies into the store only when CopyIntoStore is true.
+                var cmd = Payload(r, AiHostJsonContext.Default.ImportModelCommand)!;
+                _ = await shell.Models.StartImportAsync(cmd.Path, ct, cmd.CopyIntoStore)
                     .ConfigureAwait(false);
                 return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.RelinkModel:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.RelinkModelCommand)!;
+                await shell.Models.RelinkAsync(cmd.CatalogueId, cmd.Path, ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
 
             case ControlTypes.OpenStoreFolder:
                 return Ok(id, new StoreFolderInfo { Path = shell.Models.StoreFolder() }, AiHostJsonContext.Default.StoreFolderInfo);

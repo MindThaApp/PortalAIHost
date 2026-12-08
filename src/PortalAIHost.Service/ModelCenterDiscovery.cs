@@ -73,6 +73,24 @@ internal sealed partial class ModelCenter
         SaveDismissedPaths(snapshot);
     }
 
+    private void ClearDismissedPath(string filePath)
+    {
+        List<string>? snapshot = null;
+        var full = Path.GetFullPath(filePath);
+        lock (_discoverySync)
+        {
+            if (_dismissedPaths.Remove(full))
+            {
+                snapshot = [.. _dismissedPaths];
+            }
+        }
+
+        if (snapshot is not null)
+        {
+            SaveDismissedPaths(snapshot);
+        }
+    }
+
     private void ClearDismissedUnder(string? folder)
     {
         List<string>? snapshot = null;

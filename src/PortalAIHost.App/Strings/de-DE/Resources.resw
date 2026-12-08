@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Details</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Ordner öffnen</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Eigenes Modell hinzufügen...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Wählen Sie eine vorhandene .gguf-Datei aus. Der Host erstellt eine eigene Kopie im Modellordner. Ihre Originaldatei wird nicht geändert oder verschoben.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Wählen Sie eine vorhandene .gguf-Datei aus. Der Host verknüpft sie direkt ohne Kopie; Ihre Originaldatei wird nicht geändert, verschoben oder gelöscht.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Von Ihnen hinzugefügt</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Eignung unbekannt: Der Host kann nicht feststellen, wie viel Arbeitsspeicher dieses Modell auf Ihrem PC benötigt. Probieren Sie es aus.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} wird aus dem Modellordner des Hosts entfernt. Dabei handelt es sich um die eigene Kopie des Hosts: Die von Ihnen ausgewählte Originaldatei bleibt unberührt.</value></data>
@@ -923,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Modellsuche nicht abgeschlossen: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Suche nach Modellen... bisher {0} gefunden</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Suche nach Modellen...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Fehlt</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Diese Modelldatei befindet sich nicht mehr am ursprünglichen Pfad. Wählen Sie Aus Liste entfernen, um den Eintrag zu vergessen.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Fehlt, neu verknüpfen oder entfernen</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Diese Modelldatei befindet sich nicht mehr am ursprünglichen Pfad. Wählen Sie „Neu verknüpfen…“, um den neuen Ort anzugeben, oder „Aus Liste entfernen“, um sie zu vergessen.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Überwachten Ordner {0} entfernen</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Aus ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Auf diesem PC gefunden</value></data>
@@ -934,6 +934,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Aus LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Aus Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Überwachter Ordner</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dieses Modell aus der Liste entfernen, ohne Dateien auf dem Datenträger zu löschen oder zu ändern</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dieses Modell aus der Liste entfernen, ohne Dateien auf dem Datenträger zu löschen oder zu ändern</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Neuen Speicherort dieser verknüpften Modelldatei auf dem Datenträger auswählen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Neuen Speicherort dieser verknüpften Modelldatei auf dem Datenträger auswählen</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Neu verknüpfen...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} neu verknüpfen</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>In Host-Ordner kopieren</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>{0} ({1}) in den eigenen Modellordner von Portal AI Host kopieren? Die Originaldatei bleibt an ihrem Ort.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>In Host-Ordner kopieren ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Eine separate Kopie im eigenen Modellordner von Portal AI Host anlegen. Die Originaldatei bleibt unverändert.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>In Host-Ordner kopieren?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} direkt verknüpft, ohne zu kopieren.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Modell wird direkt verknüpft...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Verknüpft</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Von Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Von Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Nicht unterstützt</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Diese GGUF-Datei konnte nicht gelesen werden oder verwendet eine nicht unterstützte Version.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dieses GGUF-Modell ist für Bild- oder Videodiffusion gedacht und kann nicht in der Chat-Engine laufen.</value></data>
@@ -1230,8 +1247,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eine vorhandene .gguf-Datei direkt an ihrem Speicherort verknüpfen, ohne sie zu kopieren. Ihre Originaldatei wird niemals geändert, verschoben oder gelöscht.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Eine vorhandene .gguf-Datei direkt an ihrem Speicherort verknüpfen, ohne sie zu kopieren. Ihre Originaldatei wird niemals geändert, verschoben oder gelöscht.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

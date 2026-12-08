@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>विवरण</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>फ़ोल्डर खोलें</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>अपना मॉडल जोड़ें...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>अपने पास पहले से मौजूद कोई .gguf फ़ाइल चुनें। होस्ट मॉडल फ़ोल्डर में उसकी अपनी प्रति बनाता है। यह प्रति बनाता है; आपकी मूल फ़ाइल न बदली जाती है, न हिलाई जाती है।</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>अपनी मौजूदा .gguf फ़ाइल चुनें। होस्ट इसे बिना कॉपी किए उसी स्थान पर लिंक करता है; आपकी मूल फ़ाइल बदली, ले जाई या हटाई नहीं जाती।</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>आपके द्वारा जोड़ा गया</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>फ़िट अज्ञात: होस्ट नहीं बता सकता कि इस मॉडल को आपके पीसी पर कितनी मेमोरी चाहिए। आज़माकर देखें।</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} होस्ट के मॉडल फ़ोल्डर से हटा दिया जाएगा। वह होस्ट की अपनी प्रति है: आपकी चुनी हुई मूल फ़ाइल को छुआ नहीं जाता।</value></data>
@@ -926,8 +926,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>मॉडल खोज पूरी नहीं हो सकी: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>मॉडल खोजे जा रहे हैं... अब तक {0} मिले</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>मॉडल खोजे जा रहे हैं...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>लापता</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>यह मॉडल फ़ाइल अब डिस्क के मूल पथ पर नहीं है। इसे भूलने के लिए सूची से हटाएँ चुनें।</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>अनुपलब्ध, पुनः लिंक करें या हटाएँ</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>यह मॉडल फ़ाइल डिस्क पर अपने मूल पथ पर नहीं है। नया स्थान चुनने के लिए पुनः लिंक करें, या इसे भूलने के लिए सूची से हटाएँ चुनें।</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>निगरानी वाला फ़ोल्डर {0} हटाएँ</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI से</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>इस PC पर मिला</value></data>
@@ -937,6 +937,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio से</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama से</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>निगरानी फ़ोल्डर</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिस्क पर किसी फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिस्क पर किसी फ़ाइल को हटाए या बदले बिना इस मॉडल को सूची से हटाएँ</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>डिस्क पर इस लिंक की गई मॉडल फ़ाइल का नया स्थान चुनें</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>डिस्क पर इस लिंक की गई मॉडल फ़ाइल का नया स्थान चुनें</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>पुनः लिंक करें...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} को पुनः लिंक करें</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>होस्ट के फ़ोल्डर में कॉपी करें</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>क्या {0} ({1}) को Portal AI Host के अपने मॉडल फ़ोल्डर में कॉपी करें? मूल फ़ाइल जहाँ है वहीं रहेगी।</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>होस्ट के फ़ोल्डर में कॉपी करें ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Portal AI Host के अपने मॉडल फ़ोल्डर में एक अलग प्रति बनाएँ। मूल फ़ाइल अछूती रहती है।</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>होस्ट के फ़ोल्डर में कॉपी करें?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} को बिना कॉपी किए उसी स्थान पर लिंक किया गया।</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>आपका मॉडल उसी स्थान पर लिंक किया जा रहा है...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>लिंक किया गया</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>पोर्टेबल होस्ट से</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>स्टोर होस्ट से</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>असमर्थित</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>यह GGUF फ़ाइल पढ़ी नहीं जा सकी या असमर्थित संस्करण का उपयोग करती है।</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>यह GGUF मॉडल छवि या वीडियो डिफ़्यूज़न के लिए है और चैट इंजन में नहीं चल सकता।</value></data>
@@ -1233,8 +1250,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>अपनी मौजूदा .gguf फ़ाइल को कॉपी किए बिना उसी स्थान पर लिंक करें। आपकी मूल फ़ाइल कभी बदली, ले जाई या हटाई नहीं जाती।</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>अपनी मौजूदा .gguf फ़ाइल को कॉपी किए बिना उसी स्थान पर लिंक करें। आपकी मूल फ़ाइल कभी बदली, ले जाई या हटाई नहीं जाती।</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

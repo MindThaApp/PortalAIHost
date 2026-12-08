@@ -119,6 +119,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ActivateModelCommand))]
 [JsonSerializable(typeof(VerifyModelCommand))]
 [JsonSerializable(typeof(ImportModelCommand))]
+[JsonSerializable(typeof(RelinkModelCommand))]
 [JsonSerializable(typeof(MoveStoreCommand))]
 [JsonSerializable(typeof(StoreFolderInfo))]
 [JsonSerializable(typeof(CleanupScan))]

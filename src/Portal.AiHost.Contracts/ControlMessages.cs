@@ -46,11 +46,15 @@ public static class ControlTypes
     public const string VerifyModel = "models.verify";
 
     /// <summary>
-    /// "Add your own model": copies a GGUF file the user picked into the host's models folder. Payload
-    /// <see cref="ImportModelCommand"/>; answers once the copy has started, progress and the result arrive as
-    /// <see cref="EventStoreProgress"/> (operation "import"). The original file is only read. Cancel with <see cref="CancelStoreOperation"/>.
+    /// "Add your own model": by default links a GGUF file in place without copying (<see cref="ImportModelCommand.CopyIntoStore"/> = false);
+    /// when <c>CopyIntoStore</c> is true, copies the file into the host's models folder. Payload <see cref="ImportModelCommand"/>;
+    /// progress and the result arrive as <see cref="EventStoreProgress"/> (operation "import"). The original file is only read.
+    /// Cancel with <see cref="CancelStoreOperation"/>.
     /// </summary>
     public const string ImportModel = "models.import";
+
+    /// <summary>Updates the file path of a missing external/linked model in place without copying or deleting files. Payload <see cref="RelinkModelCommand"/>.</summary>
+    public const string RelinkModel = "models.relink";
 
     /// <summary>Answers <see cref="StoreFolderInfo"/>: the models folder the window may open in Explorer. The host changes nothing.</summary>
     public const string OpenStoreFolder = "store.open_folder";
@@ -866,6 +870,20 @@ public sealed class VerifyModelCommand
 /// <summary>Payload of models.import: the full path of a .gguf file on this PC.</summary>
 public sealed class ImportModelCommand
 {
+    public string Path { get; set; } = "";
+
+    /// <summary>
+    /// False (default): register the external file in place without copying bytes.
+    /// True: explicitly copy the GGUF file into the host's own models folder.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CopyIntoStore { get; set; }
+}
+
+/// <summary>Payload of models.relink: updates the file path of a missing linked model in place.</summary>
+public sealed class RelinkModelCommand
+{
+    public string CatalogueId { get; set; } = "";
     public string Path { get; set; } = "";
 }
 

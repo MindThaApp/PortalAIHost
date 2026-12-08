@@ -9,6 +9,10 @@ namespace Portal.AiHost.Core.Store;
 public interface IModelStoreDiscovery : IModelStore
 {
     Task<IReadOnlyList<StoredModel>> RegisterDiscoveredAsync(IEnumerable<DiscoveredModelEntry> entries, CancellationToken ct);
+
+    /// <summary>Updates the file path of an existing external (linked) model in place without touching files on disk.</summary>
+    Task<StoredModel> RelinkExternalAsync(string modelId, string newPath, string? displayName, string kind, string engine, CancellationToken ct) =>
+        throw new NotSupportedException();
 }
 
 public sealed partial class ModelStore : IModelStoreDiscovery
@@ -34,12 +38,21 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     continue;
                 }
 
-                var info = new FileInfo(full);
-                if (!info.Exists || info.LinkTarget is not null)
+                FileInfo info;
+                try
+                {
+                    info = new FileInfo(full);
+                    if (!info.Exists || info.LinkTarget is not null)
+                    {
+                        continue;
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
                 {
                     continue;
                 }
 
+                var sourceApp = string.IsNullOrWhiteSpace(entry.SourceApp) ? null : entry.SourceApp;
                 var existing = _manifest.Models.FirstOrDefault(m =>
                     m.Origin == ModelOrigin.External && m.Files.Any(f => string.Equals(f.Path, full, PathComparison)));
                 if (existing is not null)
@@ -63,9 +76,9 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                         changed = true;
                     }
 
-                    if (!string.Equals(existing.SourceApp, entry.SourceApp, StringComparison.Ordinal))
+                    if (!string.Equals(existing.SourceApp, sourceApp, StringComparison.Ordinal))
                     {
-                        existing.SourceApp = entry.SourceApp;
+                        existing.SourceApp = sourceApp;
                         changed = true;
                     }
 
@@ -99,7 +112,7 @@ public sealed partial class ModelStore : IModelStoreDiscovery
                     Kind = entry.Kind,
                     Engine = entry.Engine,
                     Origin = ModelOrigin.External,
-                    SourceApp = entry.SourceApp,
+                    SourceApp = sourceApp,
                     UnsupportedReason = entry.UnsupportedReason,
                     Files =
                     {
@@ -123,6 +136,59 @@ public sealed partial class ModelStore : IModelStoreDiscovery
             }
 
             return addedOrUpdated;
+        });
+    }
+
+    public Task<StoredModel> RelinkExternalAsync(string modelId, string newPath, string? displayName, string kind, string engine, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(newPath) || !Path.IsPathFullyQualified(newPath))
+        {
+            throw new ArgumentException("The path must be a full path.", nameof(newPath));
+        }
+
+        return Locked(ct, () =>
+        {
+            var m = Find(modelId) ?? throw new KeyNotFoundException(modelId);
+            if (m.Origin != ModelOrigin.External)
+            {
+                throw new StoreSafetyException($"'{modelId}' is not a linked model and cannot be relinked.");
+            }
+
+            var full = Path.GetFullPath(newPath);
+            if (_folder.IsStrictlyInside(full) || string.Equals(OwnedFolder.Normalize(full), _folder.Root, PathComparison))
+            {
+                throw new StoreSafetyException("Files inside the host's own store cannot be linked.");
+            }
+
+            var info = new FileInfo(full);
+            if (!info.Exists)
+            {
+                throw new FileNotFoundException("Model file not found.", full);
+            }
+
+            if (info.LinkTarget is not null)
+            {
+                throw new StoreSafetyException("Links cannot be added. Pick the model file itself.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(displayName))
+            {
+                m.DisplayName = displayName;
+            }
+
+            m.Kind = kind;
+            m.Engine = engine;
+            m.UnsupportedReason = null;
+            m.Files.Clear();
+            m.Files.Add(new ManifestFile
+            {
+                Name = info.Name,
+                Path = full,
+                Size = info.Length,
+                State = StoredFileState.Verified,
+            });
+            SaveManifest();
+            return ToStored(m);
         });
     }
 

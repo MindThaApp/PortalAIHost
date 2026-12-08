@@ -1377,7 +1377,7 @@ public sealed class HostShell : IAsyncDisposable
     }
 
     private static ActiveModel ToActive(StoredModel m) =>
-        new(m.Kind, m.Id, m.DisplayName, m.Files.Select(f => f.Path).ToList());
+        new(m.Kind, m.Id, m.DisplayName, m.Files.Select(f => f.Path).ToList(), CheckFilesExist: m.Origin == ModelOrigin.External);
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 

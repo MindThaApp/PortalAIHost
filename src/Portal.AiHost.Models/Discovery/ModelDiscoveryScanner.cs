@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Store;
@@ -129,7 +130,13 @@ public static partial class ModelDiscoveryScanner
         return false;
     }
 
-    /// <summary>Default well-known model folders on Windows for Ollama, LM Studio, Hugging Face, Jan, GPT4All, and ComfyUI.</summary>
+    private static readonly string[] KnownStorePackageFamilies =
+    [
+        "34458MindtheApp.PortalAIHost_24e29cj9741rt",
+        "MindThaApp.PortalAIHost_PLACEHOLDER",
+    ];
+
+    /// <summary>Default well-known model folders on Windows for Ollama, LM Studio, Hugging Face, Jan, GPT4All, ComfyUI, and sibling Portal AI Host installs.</summary>
     public static IReadOnlyList<DiscoveryKnownLocation> DefaultKnownLocations(Func<string, string?>? getEnv = null)
     {
         getEnv ??= Environment.GetEnvironmentVariable;
@@ -152,6 +159,7 @@ public static partial class ModelDiscoveryScanner
         }
 
         var list = new List<DiscoveryKnownLocation>();
+        var seenPaths = new HashSet<string>(PathComparer);
         void Add(string? root, string source, params string[] parts)
         {
             if (string.IsNullOrWhiteSpace(root))
@@ -159,8 +167,17 @@ public static partial class ModelDiscoveryScanner
                 return;
             }
 
-            var path = parts.Length == 0 ? root : Path.Combine([root, .. parts]);
-            list.Add(new DiscoveryKnownLocation(path, source));
+            try
+            {
+                var path = Path.GetFullPath(parts.Length == 0 ? root : Path.Combine([root, .. parts]));
+                if (seenPaths.Add(path))
+                {
+                    list.Add(new DiscoveryKnownLocation(path, source));
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+            }
         }
 
         Add(userProfile, DiscoverySources.Ollama, ".ollama", "models");
@@ -175,7 +192,172 @@ public static partial class ModelDiscoveryScanner
         Add(userProfile, DiscoverySources.ComfyUi, "Documents", "ComfyUI", "models");
         Add(localAppData, DiscoverySources.ComfyUi, "ComfyUI", "models");
         Add(appData, DiscoverySources.ComfyUi, "ComfyUI", "models");
+
+        AddSiblingHostLocations(localAppData, getEnv, Add);
         return list;
+    }
+
+    private static void AddSiblingHostLocations(
+        string? localAppData,
+        Func<string, string?> getEnv,
+        Action<string?, string, string[]> add)
+    {
+        var localStates = new List<(string LocalState, string SourceApp)>();
+        var seenLocalStates = new HashSet<string>(PathComparer);
+
+        void QueueLocalState(string? localStatePath, string sourceApp)
+        {
+            if (string.IsNullOrWhiteSpace(localStatePath))
+            {
+                return;
+            }
+
+            try
+            {
+                var full = Path.GetFullPath(localStatePath);
+                if (seenLocalStates.Add(full))
+                {
+                    localStates.Add((full, sourceApp));
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(localAppData))
+        {
+            var packagesRoot = Path.Combine(localAppData, "Packages");
+            foreach (var pfn in KnownStorePackageFamilies)
+            {
+                QueueLocalState(Path.Combine(packagesRoot, pfn, "LocalState"), DiscoverySources.PortalStore);
+            }
+
+            try
+            {
+                if (Directory.Exists(packagesRoot))
+                {
+                    foreach (var dir in Directory.EnumerateDirectories(packagesRoot))
+                    {
+                        try
+                        {
+                            var name = Path.GetFileName(dir);
+                            if (name.Contains("PortalAIHost", StringComparison.OrdinalIgnoreCase)
+                                && !IsCloudOrLink(new DirectoryInfo(dir).Attributes))
+                            {
+                                QueueLocalState(Path.Combine(dir, "LocalState"), DiscoverySources.PortalStore);
+                            }
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                        {
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+            }
+
+            QueueLocalState(Path.Combine(localAppData, "PortalAIHost-portable", "LocalState"), DiscoverySources.PortalPortable);
+            QueueLocalState(Path.Combine(localAppData, "PortalAIHost", "LocalState"), DiscoverySources.PortalPortable);
+        }
+
+        var customPortableRoot = getEnv("PORTALAIHOST_DATA_ROOT");
+        if (!string.IsNullOrWhiteSpace(customPortableRoot) && Path.IsPathFullyQualified(customPortableRoot))
+        {
+            QueueLocalState(Path.Combine(customPortableRoot, "LocalState"), DiscoverySources.PortalPortable);
+        }
+
+        foreach (var (localState, sourceApp) in localStates)
+        {
+            add(localState, sourceApp, ["models"]);
+            ReadHostSettingsLocations(Path.Combine(localState, "settings.json"), sourceApp, add);
+        }
+    }
+
+    private static void ReadHostSettingsLocations(
+        string settingsPath,
+        string sourceApp,
+        Action<string?, string, string[]> add)
+    {
+        try
+        {
+            if (!File.Exists(settingsPath))
+            {
+                return;
+            }
+
+            using var fs = new FileStream(settingsPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var doc = JsonDocument.Parse(fs);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return;
+            }
+
+            var settings = root.TryGetProperty("settings", out var s) && s.ValueKind == JsonValueKind.Object
+                ? s
+                : root;
+
+            if (TryGetString(settings, "models_folder", "ModelsFolder") is { Length: > 0 } modelsFolder
+                && Path.IsPathFullyQualified(modelsFolder))
+            {
+                add(modelsFolder, sourceApp, [HostFolders.ModelsSubfolder]);
+                if (string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(modelsFolder)),
+                        HostFolders.ModelsSubfolder, StringComparison.OrdinalIgnoreCase))
+                {
+                    add(modelsFolder, sourceApp, []);
+                }
+            }
+
+            AddFolderArray(settings, "previous_store_folders", "PreviousStoreFolders", sourceApp, add);
+            AddFolderArray(settings, "watched_model_folders", "WatchedModelFolders", DiscoverySources.Watched, add);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException)
+        {
+        }
+    }
+
+    private static string? TryGetString(JsonElement obj, string snakeName, string pascalName)
+    {
+        if (obj.TryGetProperty(snakeName, out var v) && v.ValueKind == JsonValueKind.String)
+        {
+            return v.GetString();
+        }
+
+        if (obj.TryGetProperty(pascalName, out var v2) && v2.ValueKind == JsonValueKind.String)
+        {
+            return v2.GetString();
+        }
+
+        return null;
+    }
+
+    private static void AddFolderArray(
+        JsonElement obj,
+        string snakeName,
+        string pascalName,
+        string sourceApp,
+        Action<string?, string, string[]> add)
+    {
+        if (!obj.TryGetProperty(snakeName, out var arr) && !obj.TryGetProperty(pascalName, out arr))
+        {
+            return;
+        }
+
+        if (arr.ValueKind != JsonValueKind.Array)
+        {
+            return;
+        }
+
+        foreach (var item in arr.EnumerateArray())
+        {
+            if (item.ValueKind == JsonValueKind.String && item.GetString() is { Length: > 0 } folder
+                && Path.IsPathFullyQualified(folder))
+            {
+                add(folder, sourceApp, []);
+            }
+        }
     }
 
     /// <summary>
@@ -224,23 +406,30 @@ public static partial class ModelDiscoveryScanner
                 break;
             }
 
-            if (!Directory.Exists(loc.Path))
+            try
             {
-                continue;
-            }
-
-            if (loc.SourceApp == DiscoverySources.Ollama || LooksLikeOllamaModelsFolder(loc.Path))
-            {
-                foreach (var entry in OllamaManifestParser.Scan(loc.Path, token))
+                if (!Directory.Exists(loc.Path))
                 {
-                    if (seen.Add(entry.FilePath))
-                    {
-                        results.Add(entry);
-                    }
+                    continue;
                 }
 
-                scannedDirs++;
-                progress?.Report(new DiscoveryScanProgress(scannedDirs, results.Count, loc.Path, 0.5));
+                if (loc.SourceApp == DiscoverySources.Ollama || LooksLikeOllamaModelsFolder(loc.Path))
+                {
+                    foreach (var entry in OllamaManifestParser.Scan(loc.Path, token))
+                    {
+                        if (seen.Add(entry.FilePath))
+                        {
+                            results.Add(entry);
+                        }
+                    }
+
+                    scannedDirs++;
+                    progress?.Report(new DiscoveryScanProgress(scannedDirs, results.Count, loc.Path, 0.5));
+                    continue;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
                 continue;
             }
 

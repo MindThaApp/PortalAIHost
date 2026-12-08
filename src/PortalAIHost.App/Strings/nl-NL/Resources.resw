@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Details</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Map openen</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Eigen model toevoegen...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Kies een .gguf-bestand dat je al hebt. De host maakt een eigen kopie in de modellenmap. Er wordt een kopie gemaakt; je oorspronkelijke bestand wordt niet gewijzigd of verplaatst.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Kies een .gguf-bestand dat je al hebt. De host koppelt het ter plaatse zonder te kopiëren; je oorspronkelijke bestand wordt niet gewijzigd, verplaatst of verwijderd.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Door jou toegevoegd</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Onbekende geschiktheid: de host kan niet bepalen hoeveel geheugen dit model op je pc nodig heeft. Probeer het en kijk wat er gebeurt.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} wordt uit de modellenmap van de host verwijderd. Dat is de eigen kopie van de host: het oorspronkelijke bestand dat je koos, wordt niet aangeraakt.</value></data>
@@ -923,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Zoeken naar modellen is niet voltooid: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Zoeken naar modellen... {0} gevonden</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Zoeken naar modellen...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Ontbreekt</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Dit modelbestand staat niet meer op het oorspronkelijke pad. Kies Uit lijst verwijderen om het te vergeten.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Ontbreekt, opnieuw koppelen of verwijderen</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Dit modelbestand staat niet meer op het oorspronkelijke pad op schijf. Kies Opnieuw koppelen om de nieuwe locatie te kiezen of Uit lijst verwijderen om het te vergeten.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Gevolgde map {0} verwijderen</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Van ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Gevonden op deze pc</value></data>
@@ -934,6 +934,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Van LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Van Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Gevolgde map</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder bestanden op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder bestanden op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies de nieuwe locatie van dit gekoppelde modelbestand op schijf</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies de nieuwe locatie van dit gekoppelde modelbestand op schijf</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Opnieuw koppelen...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} opnieuw koppelen</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Kopiëren naar Host-map</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>{0} ({1}) kopiëren naar de eigen modellenmap van Portal AI Host? Het oorspronkelijke bestand blijft staan waar het staat.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Kopiëren naar Host-map ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Maakt een afzonderlijke kopie in de eigen modellenmap van Portal AI Host. Het oorspronkelijke bestand blijft onaangeroerd.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Kopiëren naar Host-map?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} ter plaatse gekoppeld zonder te kopiëren.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Model ter plaatse koppelen...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Gekoppeld</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Van Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Van Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Niet ondersteund</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Dit GGUF-bestand kon niet worden gelezen of gebruikt een niet-ondersteunde versie.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dit GGUF-model is voor beeld- of videodiffusie en werkt niet in de chat-engine.</value></data>
@@ -1230,8 +1247,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Koppel een bestaand .gguf-bestand ter plaatse zonder te kopiëren. Je oorspronkelijke bestand wordt nooit gewijzigd, verplaatst of verwijderd.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Koppel een bestaand .gguf-bestand ter plaatse zonder te kopiëren. Je oorspronkelijke bestand wordt nooit gewijzigd, verplaatst of verwijderd.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>

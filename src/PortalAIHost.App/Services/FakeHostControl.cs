@@ -15,6 +15,7 @@ public enum FakeScenario
     NoCatalogue,
     LowDisk,
     DownloadsQueue,
+    Linked,
 }
 
 /// <summary>A host stand-in with scripted state. Nothing here touches disk or the network.</summary>
@@ -92,6 +93,35 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 _activeId = "chat-14b";
                 _clients.Add(new ClientSummary { TokenId = "t1", AppId = "voice-portal", AppName = "Voice Portal", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-3), LastUsedAt = DateTimeOffset.Now.AddMinutes(-12), Priority = AppPriorities.High });
                 _clients.Add(new ClientSummary { TokenId = "t2", AppId = "pdf-portal", AppName = "PDF Portal Editor", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-1), Paused = true });
+                break;
+            case FakeScenario.Linked:
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-store-qwen-72b",
+                    DisplayName = "Qwen 2.5 72B Linked",
+                    Kind = ModelKinds.Chat,
+                    Engine = EngineKinds.LlamaServer,
+                    SizeBytes = 42_800_000_000,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    SourceApp = DiscoverySources.PortalStore,
+                    FilePath = @"C:\Users\Demo\AppData\Local\Packages\34458MindtheApp.PortalAIHost_24e29cj9741rt\LocalState\models\qwen2.5-72b.gguf",
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-jan-missing",
+                    DisplayName = "Missing Linked Model",
+                    Kind = ModelKinds.Chat,
+                    Engine = EngineKinds.LlamaServer,
+                    SizeBytes = 4_500_000_000,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = false,
+                    SourceApp = DiscoverySources.Jan,
+                    Missing = true,
+                    FilePath = @"C:\Users\Demo\jan\models\vanished.gguf",
+                });
                 break;
         }
         if (scenario == FakeScenario.ApprovalPending)
@@ -516,8 +546,10 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.CompletedTask;
     }
 
-    /// <summary>Paths passed to "Add your own model".</summary>
+    /// <summary>Paths passed to "Add your own model" (path, copyIntoStore).</summary>
     public List<string> Imports { get; } = new();
+    public List<(string Path, bool CopyIntoStore)> ImportCalls { get; } = new();
+    public List<(string Id, string Path)> Relinks { get; } = new();
 
     /// <summary>When set, the next import is refused up front with this message.</summary>
     public string? RefuseImport { get; set; }
@@ -525,16 +557,86 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     /// <summary>Keeps an import running (no done event) so a test can cancel it.</summary>
     public bool HoldImport { get; set; }
 
-    public Task ImportModelAsync(string path, CancellationToken ct = default)
+    public Task ImportModelAsync(string path, CancellationToken ct = default) =>
+        ImportModelAsync(path, copyIntoStore: false, ct);
+
+    public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default)
     {
         if (RefuseImport is { } why) throw new HostRequestException(ErrorCodes.InvalidRequest, why);
         Imports.Add(path);
+        ImportCalls.Add((path, copyIntoStore));
+        if (!copyIntoStore)
+        {
+            if (HoldImport)
+            {
+                StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
+                return Task.CompletedTask;
+            }
+
+            var name = Path.GetFileNameWithoutExtension(path);
+            var id = "external-" + name.ToLowerInvariant();
+            lock (_gate)
+            {
+                if (_models.All(m => m.Id != id))
+                {
+                    _models.Add(new CatalogueModelSummary
+                    {
+                        Id = id,
+                        DisplayName = name,
+                        SizeBytes = 100,
+                        Installed = true,
+                        ExistingCopy = true,
+                        FitsThisPc = true,
+                        FilePath = path,
+                    });
+                }
+            }
+
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, BytesDone = 0, BytesTotal = 100, Message = $"Linked {name} in place." });
+            return Task.CompletedTask;
+        }
+
         StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
         if (!HoldImport)
         {
-            var id = "user-" + Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
-            _models.Add(new CatalogueModelSummary { Id = id, DisplayName = Path.GetFileNameWithoutExtension(path), SizeBytes = 100, Installed = true, UserAdded = true, FitsThisPc = true });
-            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + Path.GetFileNameWithoutExtension(path) + "." });
+            var name = Path.GetFileNameWithoutExtension(path);
+            var id = "user-" + name.ToLowerInvariant();
+            lock (_gate)
+            {
+                _models.RemoveAll(m => m.ExistingCopy && string.Equals(m.FilePath, path, StringComparison.OrdinalIgnoreCase));
+                _models.Add(new CatalogueModelSummary { Id = id, DisplayName = name, SizeBytes = 100, Installed = true, UserAdded = true, FitsThisPc = true, FilePath = path });
+            }
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + name + "." });
+        }
+        return Task.CompletedTask;
+    }
+
+    public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default)
+    {
+        Require();
+        Relinks.Add((catalogueId, newPath));
+        lock (_gate)
+        {
+            var i = _models.FindIndex(m => m.Id == catalogueId);
+            if (i >= 0)
+            {
+                var old = _models[i];
+                _models[i] = new CatalogueModelSummary
+                {
+                    Id = old.Id,
+                    DisplayName = old.DisplayName,
+                    Kind = old.Kind,
+                    Engine = old.Engine,
+                    SizeBytes = old.SizeBytes,
+                    Installed = true,
+                    Active = old.Active,
+                    ExistingCopy = old.ExistingCopy,
+                    FitsThisPc = true,
+                    SourceApp = old.SourceApp,
+                    Missing = false,
+                    FilePath = newPath,
+                };
+            }
         }
         return Task.CompletedTask;
     }

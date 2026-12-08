@@ -432,6 +432,8 @@ public static class DiscoverySources
     public const string ComfyUi = "comfyui";
     public const string Watched = "watched";
     public const string DriveScan = "drive_scan";
+    public const string PortalStore = "portal_store";
+    public const string PortalPortable = "portal_portable";
 }
 
 /// <summary>Reason codes when a discovered model file cannot be run directly by Portal AI Host.</summary>

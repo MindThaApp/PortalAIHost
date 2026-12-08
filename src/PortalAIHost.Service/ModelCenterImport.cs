@@ -1,24 +1,31 @@
 using System.Diagnostics;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Discovery;
 using Portal.AiHost.Core.Store;
 using Portal.AiHost.Platform.Windows.Pipes;
 
 namespace PortalAIHost.Service;
 
 /// <summary>
-/// "Add your own model": the single entry point for bringing a GGUF file the user has into the host. Pro gating,
-/// when it comes, belongs here (at the start of <see cref="StartImportAsync"/>). The original file is only read.
+/// "Add your own model": links a GGUF file in place by default (zero copy, read-only), or explicitly copies it into
+/// the host's models folder when <c>copyIntoStore</c> is true. Also handles relinking missing external models.
 /// </summary>
 internal sealed partial class ModelCenter
 {
-    /// <summary>
-    /// Checks the file up front (a path, a readable GGUF header) and starts copying it into the models folder.
-    /// Problems known now are pipe errors; progress, the result and failures arrive as event.store_progress.
-    /// </summary>
-    public async Task<Task> StartImportAsync(string path, CancellationToken ct)
+    private static readonly HashSet<string> ImportEmbeddingArchitectures = new(StringComparer.OrdinalIgnoreCase)
     {
-        if (_store is not IModelStoreImporter importer)
+        "bert", "nomic-bert", "nomic-bert-moe", "jina-bert-v2", "jina-bert-v3", "modern-bert", "neo-bert",
+    };
+
+    /// <summary>
+    /// Checks the file up front (a path, a readable GGUF header) and either links it in place (default) or starts
+    /// copying it into the models folder (<paramref name="copyIntoStore"/> = true).
+    /// </summary>
+    public async Task<Task> StartImportAsync(string path, CancellationToken ct, bool copyIntoStore = false)
+    {
+        if (_store is null || (copyIntoStore && _store is not IModelStoreImporter))
         {
             throw new ControlPipeException(ErrorCodes.FeatureDisabled, "The models folder is not available.");
         }
@@ -44,9 +51,15 @@ internal sealed partial class ModelCenter
             throw new ControlPipeException(ErrorCodes.NotFound, "That file was not found.");
         }
 
+        if (info.LinkTarget is not null)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "Links cannot be added. Pick the model file itself.");
+        }
+
+        GgufInfo header;
         try
         {
-            GgufReader.Read(path);
+            header = GgufReader.Read(path);
         }
         catch (GgufFormatException ex)
         {
@@ -57,6 +70,68 @@ internal sealed partial class ModelCenter
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "The file could not be read: " + ex.Message);
         }
 
+        if (!copyIntoStore)
+        {
+            var full = Path.GetFullPath(path);
+            var storeRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(_store.Location.Path));
+            if (string.Equals(Path.TrimEndingDirectorySeparator(full), storeRoot, StringComparison.OrdinalIgnoreCase)
+                || full.StartsWith(storeRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, "That file is already inside the model store.");
+            }
+
+            var kind = ImportEmbeddingArchitectures.Contains(header.Architecture ?? "") ? ModelKinds.Embedding : ModelKinds.Chat;
+            var display = !string.IsNullOrWhiteSpace(header.Name) ? header.Name : Path.GetFileNameWithoutExtension(full);
+
+            StoredModel linked;
+            try
+            {
+                if (_store is IModelStoreDiscovery discovery)
+                {
+                    var entry = new DiscoveredModelEntry(full, display, kind, EngineKinds.LlamaServer, info.Length, "");
+                    var added = await discovery.RegisterDiscoveredAsync([entry], ct).ConfigureAwait(false);
+                    if (added.Count > 0)
+                    {
+                        linked = added[0];
+                    }
+                    else
+                    {
+                        var all = await _store.ListAsync(ct).ConfigureAwait(false);
+                        linked = all.FirstOrDefault(m => m.Origin == ModelOrigin.External
+                                && m.Files.Any(f => string.Equals(f.Path, full, StringComparison.OrdinalIgnoreCase)))
+                            ?? await _store.AddExternalAsync(full, kind, EngineKinds.LlamaServer, ct).ConfigureAwait(false);
+                    }
+                }
+                else
+                {
+                    linked = await _store.AddExternalAsync(full, kind, EngineKinds.LlamaServer, ct).ConfigureAwait(false);
+                }
+            }
+            catch (StoreSafetyException ex)
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, "The file could not be linked: " + ex.Message);
+            }
+
+            ClearDismissedPath(full);
+            _lastStored = null;
+            await PushStoreAsync(new StoreProgressEvent
+            {
+                Operation = StoreOperations.Import,
+                State = StoreStates.Done,
+                CatalogueId = linked.Id,
+                Fraction = 1,
+                BytesDone = 0,
+                BytesTotal = info.Length,
+                Message = $"Linked {linked.DisplayName} in place.",
+            }).ConfigureAwait(false);
+            return Task.CompletedTask;
+        }
+
+        var importer = (IModelStoreImporter)_store;
         var total = info.Length;
         var cts = BeginOperation(StoreOperations.Import);
         try
@@ -70,6 +145,80 @@ internal sealed partial class ModelCenter
         }
 
         return Task.Run(() => ImportCoreAsync(importer, path, total, cts), CancellationToken.None);
+    }
+
+    /// <summary>Updates the file path of a missing external/linked model in place without copying or deleting files.</summary>
+    public async Task<StoredModel> RelinkAsync(string modelId, string newPath, CancellationToken ct)
+    {
+        if (_store is not IModelStoreDiscovery discovery)
+        {
+            throw new ControlPipeException(ErrorCodes.FeatureDisabled, "The models folder is not available.");
+        }
+
+        if (_disposed)
+        {
+            throw new ControlPipeException(ErrorCodes.HostStopping, "The host is shutting down.");
+        }
+
+        if (string.IsNullOrWhiteSpace(newPath) || !Path.IsPathFullyQualified(newPath))
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "Pick a model file from a drive on this PC.");
+        }
+
+        var info = new FileInfo(newPath);
+        if (!info.Exists)
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, "That file was not found.");
+        }
+
+        if (info.LinkTarget is not null)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "Links cannot be added. Pick the model file itself.");
+        }
+
+        GgufInfo header;
+        try
+        {
+            header = GgufReader.Read(newPath);
+        }
+        catch (GgufFormatException ex)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "The file could not be read: " + ex.Message);
+        }
+
+        var kind = ImportEmbeddingArchitectures.Contains(header.Architecture ?? "") ? ModelKinds.Embedding : ModelKinds.Chat;
+        var display = !string.IsNullOrWhiteSpace(header.Name) ? header.Name : Path.GetFileNameWithoutExtension(newPath);
+
+        StoredModel updated;
+        try
+        {
+            updated = await discovery.RelinkExternalAsync(modelId, newPath, display, kind, EngineKinds.LlamaServer, ct).ConfigureAwait(false);
+        }
+        catch (KeyNotFoundException)
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, "That model is not on this PC.");
+        }
+        catch (StoreSafetyException ex)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            throw new ControlPipeException(ErrorCodes.InvalidRequest, "The model could not be relinked: " + ex.Message);
+        }
+
+        ClearDismissedPath(newPath);
+        _lastStored = null;
+        if (_activeId(updated.Kind) == updated.Id && Hooks.RefreshActive is { } refresh)
+        {
+            await refresh(ct).ConfigureAwait(false);
+        }
+
+        return updated;
     }
 
     private async Task ImportCoreAsync(IModelStoreImporter importer, string path, long total, CancellationTokenSource cts)
@@ -89,6 +238,7 @@ internal sealed partial class ModelCenter
             {
                 case ImportStatus.Imported:
                 case ImportStatus.AlreadyStored:
+                    await ReplaceMatchingExternalLinkAsync(path, result.Model).ConfigureAwait(false);
                     _lastStored = null;
                     await PushStoreAsync(new StoreProgressEvent
                     {
@@ -140,6 +290,43 @@ internal sealed partial class ModelCenter
         finally
         {
             EndOperation(cts);
+        }
+    }
+
+    private async Task ReplaceMatchingExternalLinkAsync(string sourcePath, StoredModel? copiedModel)
+    {
+        if (_store is null || copiedModel is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var full = Path.GetFullPath(sourcePath);
+            var stored = await _store.ListAsync(CancellationToken.None).ConfigureAwait(false);
+            var ext = stored.FirstOrDefault(m => m.Origin == ModelOrigin.External
+                && m.Files.Any(f => string.Equals(f.Path, full, StringComparison.OrdinalIgnoreCase)));
+            if (ext is null)
+            {
+                return;
+            }
+
+            RememberDismissedExternal(ext);
+            if (_activeId(ext.Kind) == ext.Id)
+            {
+                if (Hooks.Activate is not { } activate)
+                {
+                    return;
+                }
+
+                await activate(copiedModel.Id, CancellationToken.None).ConfigureAwait(false);
+            }
+
+            // External models are only unregistered from store.json; the original file is never touched.
+            await _store.RemoveAsync(ext.Id, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
         }
     }
 }

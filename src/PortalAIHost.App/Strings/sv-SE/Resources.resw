@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Detaljer</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Öppna mapp</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Lägg till din egen modell...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Välj en .gguf-fil du redan har. Värden gör sin egen kopia i modellmappen. Det görs en kopia; din originalfil ändras eller flyttas inte.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Välj en .gguf-fil du redan har. Värden länkar den på plats utan att kopiera; din originalfil ändras, flyttas eller tas inte bort.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Tillagd av dig</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Okänd passform: värden kan inte avgöra hur mycket minne den här modellen behöver på din dator. Prova och se.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} tas bort från värdens modellmapp. Det är värdens egen kopia: filen du valde som original rörs inte.</value></data>
@@ -923,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Modellsökningen slutfördes inte: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Söker efter modeller... {0} hittade hittills</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Söker efter modeller...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Saknas</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Modellfilen finns inte längre på sin ursprungliga sökväg. Välj Ta bort från listan för att glömma den.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Saknas, länka om eller ta bort</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Den här modellfilen finns inte längre på sin ursprungliga sökväg på disken. Välj Länka om för att ange en ny plats, eller Ta bort från listan för att glömma den.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Ta bort bevakad mapp {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Från ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Hittad på den här datorn</value></data>
@@ -934,6 +934,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Från LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Från Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Bevakad mapp</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra några filer på disken</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra några filer på disken</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj den nya platsen på disken för den här länkade modellfilen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Välj den nya platsen på disken för den här länkade modellfilen</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Länka om...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Länka om {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Kopiera till värdens mapp</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Kopiera {0} ({1}) till Portal AI Hosts egen modellmapp? Originalfilen ligger kvar där den är.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Kopiera till värdens mapp ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Skapar en separat kopia i Portal AI Hosts egen modellmapp. Originalfilen förblir orörd.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Kopiera till värdens mapp?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>Länkade {0} på plats utan att kopiera.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Länkar din modell på plats...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Länkad</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Från Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Från Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Stöds inte</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Det gick inte att läsa den här GGUF-filen eller så använder den en version som inte stöds.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Den här GGUF-modellen är för bild- eller videodiffusion och kan inte köras i chattmotorn.</value></data>
@@ -1230,8 +1247,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Länka en befintlig .gguf-fil på plats utan att kopiera den. Din originalfil ändras, flyttas eller tas aldrig bort.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Länka en befintlig .gguf-fil på plats utan att kopiera den. Din originalfil ändras, flyttas eller tas aldrig bort.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
