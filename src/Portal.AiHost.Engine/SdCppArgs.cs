@@ -6,7 +6,7 @@ namespace Portal.AiHost.Engine;
 /// <summary>
 /// The stable-diffusion.cpp command-line flags, in one table, so a runtime update that renames a flag is a change here
 /// and nowhere else. <see cref="Entry.Verified"/> is true for every flag checked against <c>sd-cli --help</c> of the
-/// pinned release (engine/sdcpp.lock.json, master-1142-908965d). Check the table again whenever the pin changes.
+/// pinned release (engine/sdcpp.lock.json, master-1206-baf0da0). Check the table again whenever the pin changes.
 /// </summary>
 public static class SdCppFlags
 {
@@ -70,6 +70,10 @@ public static class SdCppFlags
         new(FilePrefix + GenerationFileRoles.T5xxl, "--t5xxl", true),
         new(FilePrefix + GenerationFileRoles.Vae, "--vae", true),
         new(FilePrefix + GenerationFileRoles.ClipVision, "--clip_vision", true),
+        new(FilePrefix + GenerationFileRoles.Llm, "--llm", true),
+        new(FilePrefix + GenerationFileRoles.LlmVision, "--llm_vision", true),
+        new(FilePrefix + GenerationFileRoles.AudioVae, "--audio-vae", true),
+        new(FilePrefix + GenerationFileRoles.EmbeddingsConnectors, "--embeddings-connectors", true),
 
         // Request values.
         new(Prompt, "-p", true),
@@ -138,12 +142,12 @@ public sealed record SdCppOptions
 /// <summary>Builds and checks the sd.cpp command line for one job.</summary>
 public static class SdCppArgs
 {
-    /// <summary>Families the engine runs, per kind. LTX-Video and others are not supported by this runtime.</summary>
+    /// <summary>Families the engine runs, per kind (checked against pinned sd-cli master-1206-baf0da0).</summary>
     public static bool Supports(string family, string kind) => kind switch
     {
         "image" => family is GenerationFamilies.Sd15 or GenerationFamilies.Sd2 or GenerationFamilies.Sdxl
-            or GenerationFamilies.Sd3 or GenerationFamilies.Flux,
-        "video" => family is GenerationFamilies.Wan,
+            or GenerationFamilies.Sd3 or GenerationFamilies.Flux or GenerationFamilies.ZImage,
+        "video" => family is GenerationFamilies.Wan or GenerationFamilies.Wan22_5B or GenerationFamilies.Ltx,
         _ => false,
     };
 
