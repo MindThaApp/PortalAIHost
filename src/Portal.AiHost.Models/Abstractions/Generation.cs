@@ -8,7 +8,10 @@ public static class GenerationFamilies
     public const string Sdxl = "sdxl";
     public const string Sd3 = "sd3";
     public const string Flux = "flux";
+    public const string ZImage = "z-image";
     public const string Wan = "wan";
+    public const string Wan22_5B = "wan2.2-5b";
+    public const string Ltx = "ltx";
 
     /// <summary>
     /// Maps the catalogue's family text ("SD 1.5", "stable-diffusion-xl", "wan2.1") to a known family, or null. A
@@ -44,6 +47,10 @@ public static class GenerationFamilies
             "sdxl" or "sd-xl" or "sdxl-turbo" or "sdxl1.0" => Sdxl,
             "sd3" or "sd3.5" or "sd35" => Sd3,
             _ when f.StartsWith("flux", StringComparison.Ordinal) => Flux,
+            "z-image" or "zimage" or "z-image-turbo" or "zimageturbo" => ZImage,
+            _ when f.StartsWith("z-image", StringComparison.Ordinal) || f.StartsWith("zimage", StringComparison.Ordinal) => ZImage,
+            _ when f.StartsWith("ltx", StringComparison.Ordinal) => Ltx,
+            _ when (f.StartsWith("wan2.2", StringComparison.Ordinal) || f.StartsWith("wan-2.2", StringComparison.Ordinal)) && f.Contains("5b", StringComparison.Ordinal) => Wan22_5B,
             _ when f.StartsWith("wan", StringComparison.Ordinal) => Wan,
             _ => null,
         };
@@ -73,6 +80,18 @@ public static class GenerationFileRoles
     /// <summary>Wan 2.1 image to video: the picture encoder.</summary>
     public const string ClipVision = "clip_vision";
 
+    /// <summary>LLM text encoder (e.g. Qwen2.5-VL for Qwen-Image, Qwen3 for Z-Image).</summary>
+    public const string Llm = "llm";
+
+    /// <summary>LLM vision tower paired with <see cref="Llm"/>.</summary>
+    public const string LlmVision = "llm_vision";
+
+    /// <summary>Standalone audio VAE (LTX-2 / LTXAV).</summary>
+    public const string AudioVae = "audio_vae";
+
+    /// <summary>Embeddings connector weights (LTXAV / P-H3-Image).</summary>
+    public const string EmbeddingsConnectors = "embeddings_connectors";
+
     /// <summary>
     /// The engine role of a file from its catalogue role (checkpoint, diffusion_model, vae, text_encoder; this host's own
     /// role words are accepted too). A text_encoder is narrowed by its file name (clip_l, clip_g, clip_vision, else
@@ -93,7 +112,7 @@ public static class GenerationFileRoles
             case "text_encoder":
                 var guess = Guess(fileName, 2);
                 return IsEncoder(guess) ? guess : T5xxl;
-            case Model or Diffusion or HighNoise or ClipL or ClipG or T5xxl or Vae or ClipVision:
+            case Model or Diffusion or HighNoise or ClipL or ClipG or T5xxl or Vae or ClipVision or Llm or LlmVision or AudioVae or EmbeddingsConnectors:
                 return r;
             default:
                 return Guess(fileName, fileCount);
@@ -101,7 +120,7 @@ public static class GenerationFileRoles
     }
 
     /// <summary>True for the text and picture encoders (they can run on the processor with clip-on-cpu).</summary>
-    public static bool IsEncoder(string role) => role is ClipL or ClipG or T5xxl or ClipVision;
+    public static bool IsEncoder(string role) => role is ClipL or ClipG or T5xxl or ClipVision or Llm or LlmVision;
 
     /// <summary>Guesses the role from a file name when the catalogue gives none.</summary>
     public static string Guess(string fileName, int fileCount)
@@ -125,6 +144,26 @@ public static class GenerationFileRoles
         if (n.Contains("t5", StringComparison.Ordinal) || n.Contains("umt5", StringComparison.Ordinal))
         {
             return T5xxl;
+        }
+
+        if (n.Contains("llm_vision", StringComparison.Ordinal) || n.Contains("llm-vision", StringComparison.Ordinal) || n.Contains("qwen2vl_vision", StringComparison.Ordinal))
+        {
+            return LlmVision;
+        }
+
+        if (n.Contains("qwen3", StringComparison.Ordinal) || n.Contains("qwen2vl", StringComparison.Ordinal) || n.Contains("qwen2.5-vl", StringComparison.Ordinal))
+        {
+            return Llm;
+        }
+
+        if (n.Contains("audio_vae", StringComparison.Ordinal) || n.Contains("audio-vae", StringComparison.Ordinal))
+        {
+            return AudioVae;
+        }
+
+        if (n.Contains("embeddings_connector", StringComparison.Ordinal) || n.Contains("embeddings-connector", StringComparison.Ordinal))
+        {
+            return EmbeddingsConnectors;
         }
 
         if (n.Contains("vae", StringComparison.Ordinal) || n.Contains("ae.safetensors", StringComparison.Ordinal))
