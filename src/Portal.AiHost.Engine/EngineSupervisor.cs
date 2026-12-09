@@ -576,7 +576,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         try
         {
             _job ??= new JobObject();
-            _job.SetMemoryLimit(spec.MemoryLimitBytes);
+            _job.SetMemoryLimit(ResolveEffectiveJobMemoryLimit(spec, binary.Flavour, totalModelBytes));
             int? wantedCeiling;
             lock (_sync)
             {
@@ -665,6 +665,58 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         return bytes;
     }
 
+    /// <summary>
+    /// Computes the effective Windows Job Object commit limit for an engine launch.
+    /// Ensures full-GPU Vulkan offload is never clamped below the model's weight allocation when a raw
+    /// OS-RAM-only cap was supplied (e.g. UMA systems where Vulkan <c>DEVICE_LOCAL</c> allocations charge process commit).
+    /// </summary>
+    internal static long? ResolveEffectiveJobMemoryLimit(EngineLaunchSpec spec, string flavour, long totalModelBytes)
+    {
+        if (spec.MemoryLimitBytes is not { } limit || limit <= 0)
+        {
+            return null;
+        }
+
+        var fullGpuVulkan = string.Equals(flavour, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase)
+            && spec.Placement.GpuLayers > 0
+            && (spec.Placement.TotalLayers <= 0 || spec.Placement.GpuLayers >= spec.Placement.TotalLayers)
+            && spec.Placement.CpuMoeLayers is null or <= 0;
+        if (!fullGpuVulkan || totalModelBytes <= 0)
+        {
+            return limit;
+        }
+
+        var minCommitForFullGpu = PerformanceModel.CapFor(totalModelBytes);
+        if (limit >= minCommitForFullGpu)
+        {
+            return limit;
+        }
+
+        return limit > long.MaxValue - minCommitForFullGpu
+            ? long.MaxValue
+            : limit + minCommitForFullGpu;
+    }
+
+    internal static bool DidJobMemoryCapRejectAllocation(
+        long? activeCapBytes,
+        long? peakJobMemoryBytes,
+        IReadOnlyList<string> stderrLines)
+    {
+        if (activeCapBytes is not > 0 || peakJobMemoryBytes is not >= 0)
+        {
+            return false;
+        }
+
+        var failedAllocBytes = LlamaLoadErrorParser.TryExtractFailedAllocationBytes(stderrLines) ?? 0L;
+        if (failedAllocBytes > 0 && peakJobMemoryBytes.Value + failedAllocBytes >= activeCapBytes.Value)
+        {
+            return true;
+        }
+
+        var headroomWindow = Math.Max(4L << 30, activeCapBytes.Value / 10);
+        return activeCapBytes.Value - peakJobMemoryBytes.Value <= headroomWindow;
+    }
+
     private TimeSpan ComputeLoadTimeout(EngineLaunchSpec spec)
     {
         if (_o.LoadTimeout is { } t)
@@ -704,11 +756,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 }
 
                 var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+                var memoryCapHit = classified.ErrorCode == ErrorCodes.InsufficientMemory
+                    && DidJobMemoryCapRejectAllocation(_job?.MemoryLimitBytes, _job?.TryGetPeakMemoryUsed(), snapshot);
                 _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode}): {classified.UserMessage}");
                 var details = LlamaLoadErrorParser.BuildDetails(
                     run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
                     snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
-                throw new EngineException(classified.ErrorCode, classified.UserMessage, details: details);
+                throw new EngineException(classified.ErrorCode, classified.UserMessage, details: details, memoryCapHit: memoryCapHit);
             }
 
             var ioBytes = readIo(run.Proc);

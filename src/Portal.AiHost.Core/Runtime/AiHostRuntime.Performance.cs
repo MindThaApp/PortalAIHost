@@ -37,9 +37,52 @@ public sealed partial class AiHostRuntime
     private volatile string? _capDropReason;
 
     /// <summary>
-    /// Starts an engine under the memory cap. If that start fails while a cap was set, the same start is tried once
-    /// more without the cap, in case the cap is what stopped the engine from allocating. The retry is logged (no
-    /// content) and shown by GET /host/performance as memory_cap_active false with a reason, until the limits change.
+    /// Computes the Windows Job Object commit limit (<c>JOB_OBJECT_LIMIT_JOB_MEMORY</c>) for an engine launch.
+    /// On unified-memory (UMA) GPUs with dedicated <c>DEVICE_LOCAL</c> memory separate from OS RAM, Vulkan drivers
+    /// charge <c>vkAllocateMemory</c> allocations against the child process's virtual commit, so the job limit
+    /// must cover both the OS RAM cap and the planned <c>DEVICE_LOCAL</c> GPU allocation (plus headroom).
+    /// </summary>
+    internal static long? ResolveJobMemoryLimitBytes(
+        PerformanceLimits? limits,
+        HardwareProfile? hardware,
+        Placement placement,
+        PlanResult? plan,
+        long modelBytes)
+    {
+        if (limits is null)
+        {
+            return null;
+        }
+
+        var osRamCap = PerformanceModel.CapFor(limits.MemoryLimitBytes);
+        var bestGpu = hardware is not null ? PerformanceModel.BestGpuProfile(hardware) : null;
+        var usesGpuOffload = !string.Equals(placement.Backend, "cpu", StringComparison.OrdinalIgnoreCase)
+            && (placement.GpuLayers > 0 || (plan?.GpuBytes ?? 0) > 0);
+        if (bestGpu is not { IsUnifiedMemory: true } || bestGpu.DedicatedVramBytes <= 0 || !usesGpuOffload)
+        {
+            return osRamCap;
+        }
+
+        var fallbackDeviceLocal = bestGpu.DedicatedBudgetBytes > 0 ? bestGpu.DedicatedBudgetBytes : bestGpu.DedicatedVramBytes;
+        var deviceLocalPlanned = plan is not null && plan.GpuBytes > 0
+            ? Math.Max(0, plan.GpuBytes - plan.SharedSpillBytes)
+            : (modelBytes > 0 ? Math.Min(modelBytes, fallbackDeviceLocal) : fallbackDeviceLocal);
+        if (deviceLocalPlanned <= 0)
+        {
+            return osRamCap;
+        }
+
+        var gpuCommitAllowance = PerformanceModel.CapFor(deviceLocalPlanned);
+        return osRamCap > long.MaxValue - gpuCommitAllowance
+            ? long.MaxValue
+            : osRamCap + gpuCommitAllowance;
+    }
+
+    /// <summary>
+    /// Starts an engine under the memory cap. If that start fails while a cap was set (including an OOM or
+    /// allocation failure caused by the Job Object commit cap itself), the same start is tried once more without
+    /// the cap. Plans that violate desktop reserve are already rejected before this point. The retry is logged
+    /// (no content) and shown by GET /host/performance as memory_cap_active false with a reason, until limits change.
     /// </summary>
     private async Task StartWithCapFallbackAsync(IEngineSupervisor sup, EngineLaunchSpec spec, string kind, CancellationToken ct)
     {
@@ -53,14 +96,26 @@ public sealed partial class AiHostRuntime
         }
         catch (EngineException ex) when (!ct.IsCancellationRequested &&
             spec.MemoryLimitBytes is not null &&
-            ex.ErrorCode != ErrorCodes.InsufficientMemory &&
-            ex.ErrorCode != ErrorCodes.ModelNotInstalled)
+            ShouldRetryWithoutMemoryCap(ex))
         {
-            _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
             _o.Log?.Invoke($"engine '{kind}' failed to start under the memory cap ({ex.ErrorCode}); retrying once without the cap");
-            await sup.StartAsync(spec with { MemoryLimitBytes = null }, ct).ConfigureAwait(false);
+            try
+            {
+                await sup.StartAsync(spec with { MemoryLimitBytes = null }, ct).ConfigureAwait(false);
+                _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
+            }
+            catch
+            {
+                _capDropReason = null;
+                throw;
+            }
         }
     }
+
+    internal static bool ShouldRetryWithoutMemoryCap(EngineException ex) =>
+        ex.ErrorCode != ErrorCodes.ModelNotInstalled
+        && ex.ErrorCode != ErrorCodes.EngineBlockedByWindows
+        && (ex.ErrorCode != ErrorCodes.InsufficientMemory || ex.MemoryCapHit);
 
     private async Task<HardwareProfile> ProbeHardwareAsync(CancellationToken ct)
     {
@@ -141,9 +196,10 @@ public sealed partial class AiHostRuntime
 
             try
             {
-                var (placement, _) = await DecidePlacementAsync(model, ct).ConfigureAwait(false);
+                var (placement, plan) = await DecidePlacementAsync(model, ct).ConfigureAwait(false);
+                var expectedMemoryLimit = ResolveJobMemoryLimitBytes(limits, _hardwareProfile, placement, plan, EffectiveModelBytes(model));
                 if (SamePlacement(current.Placement, placement) && current.Threads == ThreadsFor(model)
-                    && current.MemoryLimitBytes == limits.MemoryLimitBytes)
+                    && current.MemoryLimitBytes == expectedMemoryLimit)
                 {
                     continue;
                 }

@@ -1156,7 +1156,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     SupportsTools = model.SupportsTools,
                     SupportsReasoning = model.SupportsReasoning,
                     Threads = ThreadsFor(model),
-                    MemoryLimitBytes = _limits is { } lim ? PerformanceModel.CapFor(lim.MemoryLimitBytes) : null,
+                    MemoryLimitBytes = ResolveJobMemoryLimitBytes(_limits, _hardwareProfile, placement, plan, modelBytes),
                     PreferredBackend = plannerBackend,
                     AllowCpuFallback = allowCpuFallback,
                 }, kind, loadToken).ConfigureAwait(false);

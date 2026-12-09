@@ -106,17 +106,21 @@ public sealed class EngineCrashedException : Exception
 /// <summary>An engine-side failure that maps to a stable API error code.</summary>
 public sealed class EngineException : Exception
 {
-    public EngineException(string errorCode, string message, Exception? inner = null, string? details = null)
+    public EngineException(string errorCode, string message, Exception? inner = null, string? details = null, bool memoryCapHit = false)
         : base(message, inner)
     {
         ErrorCode = errorCode;
         Details = details;
+        MemoryCapHit = memoryCapHit;
     }
 
     public string ErrorCode { get; }
 
     /// <summary>Sanitized multi-line diagnostic details (command line, placement summary, stderr tail, log path).</summary>
     public string? Details { get; }
+
+    /// <summary>True when a Windows Job Object memory cap was reached during a failed load.</summary>
+    public bool MemoryCapHit { get; }
 }
 
 /// <summary>

@@ -305,16 +305,14 @@ internal sealed partial class ModelCenter
                 {
                     // Run reconciliation once more in case a freshly discovered entry can complete/merge an existing set.
                     var postReconcile = await discovery.ReconcileStartupAsync(searchRoots, watchedFolders, ct).ConfigureAwait(false);
-                    if (postReconcile.IdRedirects.Count > 0 || postReconcile.ChangedModels.Count > 0)
+                    if (Hooks?.ReconcileActive is { } reconcileActive)
                     {
-                        if (Hooks?.ReconcileActive is { } reconcileActive)
-                        {
-                            await reconcileActive(postReconcile.IdRedirects, ct).ConfigureAwait(false);
-                        }
-                        else if (Hooks?.RefreshActive is { } refreshActive)
-                        {
-                            await refreshActive(ct).ConfigureAwait(false);
-                        }
+                        await reconcileActive(postReconcile.IdRedirects, ct).ConfigureAwait(false);
+                    }
+                    else if (Hooks?.RefreshActive is { } refreshActive
+                        && (postReconcile.IdRedirects.Count > 0 || postReconcile.ChangedModels.Count > 0))
+                    {
+                        await refreshActive(ct).ConfigureAwait(false);
                     }
 
                     _lastStored = null;
