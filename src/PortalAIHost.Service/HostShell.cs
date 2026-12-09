@@ -1118,11 +1118,29 @@ public sealed class HostShell : IAsyncDisposable
 
     private string ActiveModelsPath => Path.Combine(_o.Paths.DataRoot, "active-models.json");
 
+    private static bool IsHealthyStoredModel(StoredModel stored) =>
+        stored.IsComplete
+        && stored.UnsupportedReason is null
+        && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path)));
+
     private async Task LoadActiveModelsAsync(CancellationToken ct)
     {
         if (_store is null || !File.Exists(ActiveModelsPath))
         {
             return;
+        }
+
+        var allStored = await _store.ListAsync(ct).ConfigureAwait(false);
+        var knownIds = allStored.Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+        var healthy = allStored.Where(IsHealthyStoredModel).ToList();
+        lock (_activeWriteLock)
+        {
+            ActiveModelsReconciler.TryReconcileFile(
+                ActiveModelsPath,
+                new Dictionary<string, string>(StringComparer.Ordinal),
+                knownIds,
+                healthy,
+                out _);
         }
 
         Dictionary<string, string>? map;
@@ -1285,35 +1303,41 @@ public sealed class HostShell : IAsyncDisposable
             return;
         }
 
-        // 1. Re-point persisted active-models.json atomically when any role points at a merged/renamed ID.
-        if (idRedirects.Count > 0)
+        // 1. Compute re-pointed active-models.json map, update Runtime in memory first, then persist atomically
+        // so observers polling active-models.json never see updated IDs before Runtime.GetActive reflects them.
+        var allStored = await _store.ListAsync(ct).ConfigureAwait(false);
+        var knownIds = allStored.Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+        var healthy = allStored.Where(IsHealthyStoredModel).ToList();
+        Dictionary<string, string>? updatedMap = null;
+        lock (_activeWriteLock)
         {
-            Dictionary<string, string>? updatedMap = null;
-            lock (_activeWriteLock)
+            if (ActiveModelsReconciler.TryComputeReconciledMap(ActiveModelsPath, idRedirects, knownIds, healthy, out var map))
             {
-                if (ActiveModelsReconciler.TryReconcileFile(ActiveModelsPath, idRedirects, out var map))
+                updatedMap = map;
+            }
+        }
+
+        if (updatedMap is not null)
+        {
+            foreach (var (kind, targetId) in updatedMap)
+            {
+                if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                    && stored.Kind == kind
+                    && stored.UnsupportedReason is null
+                    && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path))))
                 {
-                    updatedMap = map;
+                    if (Remote is { } remote)
+                    {
+                        await remote.ModelControl.OwnerChangedAsync(kind, ct, stored.Id).ConfigureAwait(false);
+                    }
+
+                    await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
                 }
             }
 
-            if (updatedMap is not null)
+            lock (_activeWriteLock)
             {
-                foreach (var (kind, targetId) in updatedMap)
-                {
-                    if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
-                        && stored.Kind == kind
-                        && stored.UnsupportedReason is null
-                        && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path))))
-                    {
-                        if (Remote is { } remote)
-                        {
-                            await remote.ModelControl.OwnerChangedAsync(kind, ct, stored.Id).ConfigureAwait(false);
-                        }
-
-                        await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
-                    }
-                }
+                ActiveModelsReconciler.TryReconcileFile(ActiveModelsPath, idRedirects, knownIds, healthy, out _);
             }
         }
 

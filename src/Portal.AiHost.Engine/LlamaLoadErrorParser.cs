@@ -41,6 +41,11 @@ public static partial class LlamaLoadErrorParser
         RegexOptions.CultureInvariant)]
     private static partial Regex WindowsPathRegex();
 
+    [GeneratedRegex(
+        @"Device memory allocation of size (\d+) failed",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex FailedAllocationSizeRegex();
+
     /// <summary>Classifies an engine exit into an API error code and a clear human message.</summary>
     public static ClassifiedError Classify(IReadOnlyList<string> lines, int exitCode)
     {
@@ -51,6 +56,16 @@ public static partial class LlamaLoadErrorParser
                 ? "This engine version doesn't support this model architecture yet, update the engine."
                 : $"This engine version doesn't support {unknownArch} yet, update the engine.";
             return new ClassifiedError(ErrorCodes.EngineError, msg);
+        }
+
+        foreach (var line in lines)
+        {
+            if (IsOutOfMemoryLine(line))
+            {
+                return new ClassifiedError(
+                    ErrorCodes.InsufficientMemory,
+                    "Not enough GPU or system memory to load this model.");
+            }
         }
 
         foreach (var line in lines)
@@ -68,16 +83,6 @@ public static partial class LlamaLoadErrorParser
                     ? $"Split model file is missing (part {part} of {total}: {Path.GetFileName(splitMatch.Groups[1].Value)})."
                     : $"Split model file is missing ({Path.GetFileName(splitMatch.Groups[1].Value)}).";
                 return new ClassifiedError(ErrorCodes.ModelNotInstalled, msg);
-            }
-        }
-
-        foreach (var line in lines)
-        {
-            if (IsOutOfMemoryLine(line))
-            {
-                return new ClassifiedError(
-                    ErrorCodes.InsufficientMemory,
-                    "Not enough GPU or system memory to load this model.");
             }
         }
 
@@ -192,11 +197,34 @@ public static partial class LlamaLoadErrorParser
         || line.Contains("failed to allocate", StringComparison.OrdinalIgnoreCase)
         || line.Contains("ErrorOutOfDeviceMemory", StringComparison.OrdinalIgnoreCase)
         || line.Contains("VK_ERROR_OUT_OF_DEVICE_MEMORY", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("ErrorOutOfHostMemory", StringComparison.OrdinalIgnoreCase)
+        || line.Contains("VK_ERROR_OUT_OF_HOST_MEMORY", StringComparison.OrdinalIgnoreCase)
         || line.Contains("unable to allocate", StringComparison.OrdinalIgnoreCase)
         || line.Contains("not enough memory", StringComparison.OrdinalIgnoreCase)
+        || (line.Contains("vk::Device::allocateMemory", StringComparison.OrdinalIgnoreCase)
+            && (line.Contains("Error", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("fail", StringComparison.OrdinalIgnoreCase)))
+        || (line.Contains("Device memory allocation", StringComparison.OrdinalIgnoreCase)
+            && line.Contains("fail", StringComparison.OrdinalIgnoreCase))
         || (line.Contains("ggml_vulkan", StringComparison.OrdinalIgnoreCase)
             && line.Contains("alloc", StringComparison.OrdinalIgnoreCase)
             && line.Contains("fail", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Extracts the largest failed device allocation size in bytes reported in engine stderr, if any.</summary>
+    public static long? TryExtractFailedAllocationBytes(IReadOnlyList<string> lines)
+    {
+        long? max = null;
+        foreach (var line in lines)
+        {
+            var match = FailedAllocationSizeRegex().Match(line);
+            if (match.Success && long.TryParse(match.Groups[1].Value, out var bytes) && bytes > 0)
+            {
+                max = max is { } prev ? Math.Max(prev, bytes) : bytes;
+            }
+        }
+
+        return max;
+    }
 
     /// <summary>Builds a sanitized diagnostic text block suitable for Copy details.</summary>
     public static string BuildDetails(

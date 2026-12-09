@@ -99,6 +99,27 @@ public sealed partial class JobObject : IDisposable
     /// <summary>The memory cap in force, or null when none is set.</summary>
     public long? MemoryLimitBytes { get; private set; }
 
+    /// <summary>
+    /// Reads the peak committed memory used by all processes in the job (<c>PeakJobMemoryUsed</c>), or null
+    /// if the query fails.
+    /// </summary>
+    public long? TryGetPeakMemoryUsed()
+    {
+        if (_disposed)
+        {
+            return null;
+        }
+
+        var info = new JOBOBJECT_EXTENDED_LIMIT_INFORMATION();
+        if (!QueryInformationJobObject(_handle, JobObjectExtendedLimitInformation, ref info,
+            (uint)Marshal.SizeOf<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>(), out _))
+        {
+            return null;
+        }
+
+        return (long)info.PeakJobMemoryUsed;
+    }
+
     /// <summary>Puts a running process in the job. Throws if the OS refuses.</summary>
     public void Assign(Process process)
     {
@@ -174,6 +195,10 @@ public sealed partial class JobObject : IDisposable
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetInformationJobObject(nint job, int infoClass, ref JOBOBJECT_CPU_RATE_CONTROL_INFORMATION info, uint size);
+
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool QueryInformationJobObject(nint job, int infoClass, ref JOBOBJECT_EXTENDED_LIMIT_INFORMATION info, uint size, out uint returnLength);
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
