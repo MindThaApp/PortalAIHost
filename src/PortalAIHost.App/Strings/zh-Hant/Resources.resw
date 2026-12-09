@@ -2017,4 +2017,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>模型已連結使用 {2}（{0}）。該磁碟機尚有 {1} 可用。</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>模型在 {0} 中使用 {2}（已連結 {3}）。該磁碟機尚有 {1} 可用。</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>圖形驅動程式仍在釋放記憶體；若未清除，請重新啟動 Windows</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows 磁碟機可用空間不足</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>磁碟機 {0} 僅剩 {1} 可用空間（低於 {2}）。載入大型 Vulkan 統一記憶體模型可能會大幅擴展 Windows 分頁檔案；請先在 {0} 釋放空間以避免載入失敗。</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>引擎功能</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>開啟或關閉內建 llama-server 的各項能力。已安裝引擎版本不支援的選項會自動停用。</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>部分功能已停用，因為目前安裝的引擎建置版本未宣告支援它們。</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>視覺投影器</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>視覺投影器</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>掛載配套的多模態投影器（--mmproj），讓視覺模型能夠讀取圖片。</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>掛載配套的多模態投影器（--mmproj），讓視覺模型能夠讀取圖片。</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>預設開啟。載入視覺模型時透過 --mmproj 連接配套的 mmproj GGUF 檔案。關閉後將以純文字方式執行以節省記憶體。</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>工具呼叫與 JSON 結構描述</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>工具呼叫與 JSON 結構描述</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>啟用 Jinja 聊天範本（--jinja）、工具呼叫、JSON 結構描述及文法限制輸出。</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>啟用 Jinja 聊天範本（--jinja）、工具呼叫、JSON 結構描述及文法限制輸出。</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>預設開啟。傳遞 --jinja 並支援 OpenAI 工具呼叫、response_format JSON 結構描述與 GBNF 文法（--grammar）。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>嵌入向量與重新排序</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>嵌入向量與重新排序</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>支援時透過 --embeddings 與 --reranking 提供 /v1/embeddings 與 /v1/rerank 端點。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>支援時透過 --embeddings 與 --reranking 提供 /v1/embeddings 與 /v1/rerank 端點。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>預設開啟。當引擎建置版本支援時，為本機應用程式啟用文字嵌入與文件重新排序端點。</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>多模型路由模式</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>多模型路由模式</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用 llama-server 路由模式（--models-dir）依需求提供模型資料夾中的多個模型。</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使用 llama-server 路由模式（--models-dir）依需求提供模型資料夾中的多個模型。</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>預設關閉。使用 --models-dir、--models-max 與 --models-autoload，讓 llama-server 自動切換已安裝的模型。</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>推測解碼</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>推測解碼</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將作用中的對話模型與較小的草稿模型（--model-draft）配對，加速文字生成。</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將作用中的對話模型與較小的草稿模型（--model-draft）配對，加速文字生成。</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>預設關閉。在支援時使用較小的已安裝對話模型作為草稿模型（--model-draft），更快提出候選權杖。</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>草稿模型</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>草稿模型</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇作為推測解碼草稿模型的已安裝對話模型。</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選擇作為推測解碼草稿模型的已安裝對話模型。</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自動（已安裝的最小模型）</value></data>
 </root>

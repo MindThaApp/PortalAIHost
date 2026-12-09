@@ -230,6 +230,59 @@
             </StackPanel>
         </Border>
 
+        <!-- Capability-gated llama-server features (vision mmproj, tools/grammar, embeddings/rerank, router, speculative). -->
+        <Border x:Name="SettingsLlamaFeaturesCard" Style="{StaticResource SettingsCard}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="12">
+                    <ctl:SettingRow>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE9F5;" />
+                            <ctl:ChipWrap Grid.Column="1" Spacing="4">
+                                <TextBlock x:Name="Anchor_llamafeatures" x:Uid="SettingsLlamaFeaturesHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                                <ctl:InfoTip HelpKey="SettingsLlamaFeaturesHelp" SubjectKey="SettingsLlamaFeaturesHeader" />
+                            </ctl:ChipWrap>
+                        </Grid>
+                    </ctl:SettingRow>
+                    <TextBlock Text="{x:Bind ViewModel.LlamaFeaturesUnsupportedNote, Mode=OneWay}"
+                               Visibility="{x:Bind ViewModel.HasLlamaFeaturesUnsupportedNote, Mode=OneWay}"
+                               Style="{StaticResource SettingsCardDescription}"
+                               Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                    <ctl:TipRow HelpKey="SettingsLlamaVisionHelp" SubjectKey="SettingsLlamaVision">
+                        <ToggleSwitch x:Name="Anchor_llamavision" x:Uid="SettingsLlamaVision"
+                                      IsOn="{x:Bind ViewModel.LlamaVisionEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.LlamaVisionSupported, Mode=OneWay}" />
+                    </ctl:TipRow>
+                    <ctl:TipRow HelpKey="SettingsLlamaToolsGrammarHelp" SubjectKey="SettingsLlamaToolsGrammar">
+                        <ToggleSwitch x:Name="Anchor_llamatools" x:Uid="SettingsLlamaToolsGrammar"
+                                      IsOn="{x:Bind ViewModel.LlamaToolsGrammarEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.LlamaToolsGrammarSupported, Mode=OneWay}" />
+                    </ctl:TipRow>
+                    <ctl:TipRow HelpKey="SettingsLlamaEmbeddingsRerankHelp" SubjectKey="SettingsLlamaEmbeddingsRerank">
+                        <ToggleSwitch x:Name="Anchor_llamaembeddings" x:Uid="SettingsLlamaEmbeddingsRerank"
+                                      IsOn="{x:Bind ViewModel.LlamaEmbeddingsRerankEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.LlamaEmbeddingsRerankSupported, Mode=OneWay}" />
+                    </ctl:TipRow>
+                    <ctl:TipRow HelpKey="SettingsLlamaRouterModeHelp" SubjectKey="SettingsLlamaRouterMode">
+                        <ToggleSwitch x:Name="Anchor_llamarouter" x:Uid="SettingsLlamaRouterMode"
+                                      IsOn="{x:Bind ViewModel.LlamaRouterModeEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.LlamaRouterModeSupported, Mode=OneWay}" />
+                    </ctl:TipRow>
+                    <ctl:TipRow HelpKey="SettingsLlamaSpeculativeHelp" SubjectKey="SettingsLlamaSpeculative">
+                        <ToggleSwitch x:Name="Anchor_llamaspeculative" x:Uid="SettingsLlamaSpeculative"
+                                      IsOn="{x:Bind ViewModel.LlamaSpeculativeEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.LlamaSpeculativeSupported, Mode=OneWay}" />
+                    </ctl:TipRow>
+                    <ComboBox x:Name="Anchor_llamadraft" x:Uid="SettingsLlamaDraftModel"
+                              ItemsSource="{x:Bind ViewModel.DraftModelChoices}"
+                              SelectedIndex="{x:Bind ViewModel.DraftModelIndex, Mode=TwoWay}"
+                              Visibility="{x:Bind ViewModel.ShowDraftModelPicker, Mode=OneWay}"
+                              IsEnabled="{x:Bind ViewModel.LlamaSpeculativeSupported, Mode=OneWay}"
+                              MinWidth="240" MaxWidth="360" HorizontalAlignment="Left" />
+                </StackPanel>
+            </ContentControl>
+        </Border>
+
         <!-- Fine-tune: the expert limits. Closed until opened. -->
         <Expander x:Name="FineTune" x:Uid="SettingsFineTune" Style="{StaticResource FineTuneExpander}">
             <Expander.Header>

@@ -72,6 +72,36 @@ public sealed record EngineLaunchSpec
     /// <summary>Picture projector of a vision chat model (llama-server --mmproj), or null. Never listed in <see cref="ModelFiles"/>.</summary>
     public string? MmprojFile { get; init; }
 
+    /// <summary>True to emit --mmproj when <see cref="MmprojFile"/> is set and supported by the engine binary.</summary>
+    public bool EnableVisionMmproj { get; init; } = true;
+
+    /// <summary>True to enable Jinja tool calling and grammar/JSON-schema output (--jinja, --grammar).</summary>
+    public bool EnableToolCalling { get; init; } = true;
+
+    /// <summary>Optional BNF/GBNF grammar passed via --grammar when supported.</summary>
+    public string? Grammar { get; init; }
+
+    /// <summary>True to emit --embeddings for embedding-kind models when supported.</summary>
+    public bool EnableEmbeddings { get; init; } = true;
+
+    /// <summary>True to emit --reranking for embedding/rerank models when supported.</summary>
+    public bool EnableRerank { get; init; } = true;
+
+    /// <summary>True to launch llama-server in multi-model router mode (--models-dir, --models-max).</summary>
+    public bool RouterMode { get; init; }
+
+    /// <summary>Directory containing models when <see cref="RouterMode"/> is true.</summary>
+    public string? ModelsDirectory { get; init; }
+
+    /// <summary>Maximum simultaneous models in router mode (--models-max).</summary>
+    public int? RouterMaxModels { get; init; }
+
+    /// <summary>MiB of device memory to keep free per device in router mode (--models-memory-margin).</summary>
+    public int? RouterMemoryMarginMb { get; init; }
+
+    /// <summary>Optional draft model GGUF path for speculative decoding (--model-draft / -md).</summary>
+    public string? DraftModelFile { get; init; }
+
     /// <summary>Processor threads for generation (llama-server --threads), or null for the engine's own choice.</summary>
     public int? Threads { get; init; }
 
@@ -155,6 +185,10 @@ public interface IEngineSupervisor : IAsyncDisposable
     IAsyncEnumerable<ChatCompletionChunk> StreamChatAsync(ChatCompletionRequest request, CancellationToken ct);
 
     Task<EmbeddingsResponse> EmbedAsync(EmbeddingsRequest request, CancellationToken ct);
+
+    /// <summary>Reranks documents against a query (POST /v1/rerank).</summary>
+    Task<RerankResponse> RerankAsync(RerankRequest request, CancellationToken ct) =>
+        throw new NotSupportedException("Rerank is not supported by this engine supervisor.");
 
     /// <summary>Counts tokens exactly as the loaded model would.</summary>
     Task<int> CountTokensAsync(TokenizeRequest request, CancellationToken ct);

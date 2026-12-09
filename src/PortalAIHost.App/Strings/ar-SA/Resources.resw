@@ -2017,4 +2017,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>تستخدم النماذج {2} مرتبطة ({0}). المتاح {1} على ذلك المحرك.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>تستخدم النماذج {2} في {0} ({3} مرتبطة). المتاح {1} على ذلك المحرك.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>لا يزال برنامج تشغيل الرسوميات يحرر الذاكرة؛ أعد تشغيل Windows إذا لم تنتهِ العملية</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>مساحة حرة منخفضة على محرك Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>يحتوي محرك الأقراص {0} على {1} مساحة حرة (أقل من {2}). قد يؤدي تحميل نموذج Vulkan كبير على الذاكرة الموحدة إلى توسيع ملف الصفحة في Windows بشكل كبير؛ أفرغ مساحة على {0} لتجنب فشل التحميل.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>ميزات المحرك</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>تفعيل أو إيقاف قدرات llama-server المضمنة. يتم تعطيل الخيارات غير المدعومة في نسخة المحرك المثبتة تلقائيًا.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>تم تعطيل بعض الميزات لأن نسخة المحرك المثبتة لا تعلن عن دعمها.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>عارض الرؤية</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>عارض الرؤية</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إرفاق ملفات العرض متعدد الوسائط المصاحبة (--mmproj) لتتمكن نماذج الرؤية من قراءة الصور.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إرفاق ملفات العرض متعدد الوسائط المصاحبة (--mmproj) لتتمكن نماذج الرؤية من قراءة الصور.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يربط ملفات mmproj GGUF المصاحبة عبر --mmproj عند تحميل نماذج الرؤية. أوقفه لتشغيلها للنصوص فقط وتوفير الذاكرة.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>استدعاء الأدوات ومخطط JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استدعاء الأدوات ومخطط JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تفعيل قوالب Jinja (--jinja) واستدعاء الأدوات ومخطط JSON والمخرجات المقيدة بالقواعد.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تفعيل قوالب Jinja (--jinja) واستدعاء الأدوات ومخطط JSON والمخرجات المقيدة بالقواعد.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يمرر --jinja ويدعم أدوات OpenAI ومخططات response_format JSON وقواعد GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>التضمينات وإعادة الترتيب</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التضمينات وإعادة الترتيب</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إتاحة نقاط نهاية /v1/embeddings و/v1/rerank باستخدام --embeddings و--reranking عند دعمها.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إتاحة نقاط نهاية /v1/embeddings و/v1/rerank باستخدام --embeddings و--reranking عند دعمها.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يتيح تضمينات النصوص وإعادة ترتيب المستندات للتطبيقات المحلية عند دعم نسخة المحرك لها.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>وضع الموجّه متعدد النماذج</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>وضع الموجّه متعدد النماذج</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تقديم عدة نماذج من مجلد النماذج عند الطلب باستخدام وضع الموجّه في llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تقديم عدة نماذج من مجلد النماذج عند الطلب باستخدام وضع الموجّه في llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يستخدم --models-dir و--models-max و--models-autoload لتبديل النماذج المثبتة تلقائيًا.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>فك الترميز التخميني</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فك الترميز التخميني</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تسريع توليد النصوص عبر إقران نموذج المحادثة النشط بنموذج مسودة أصغر (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تسريع توليد النصوص عبر إقران نموذج المحادثة النشط بنموذج مسودة أصغر (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يستخدم نموذج محادثة مثبتًا أصغر كنموذج مسودة (--model-draft) لاقتراح الرموز بشكل أسرع عند الدعم.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>نموذج المسودة</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>نموذج المسودة</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>تلقائي (الأصغر مثبتًا)</value></data>
 </root>

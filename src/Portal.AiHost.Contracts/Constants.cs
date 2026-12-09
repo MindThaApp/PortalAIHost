@@ -51,6 +51,21 @@ public static class HostFeatureNames
 {
     /// <summary>The host honours <see cref="HeaderNames.LocalOnly"/>.</summary>
     public const string LocalOnlyHeader = "local_only_header";
+
+    /// <summary>Vision multimodal projector (--mmproj) support is enabled.</summary>
+    public const string VisionProjector = "vision_mmproj";
+
+    /// <summary>Tool calling and JSON schema / GBNF grammar output (--jinja, --grammar) are enabled.</summary>
+    public const string ToolCallingGrammar = "tool_calling_grammar";
+
+    /// <summary>Document reranking endpoint (/v1/rerank) is enabled.</summary>
+    public const string Rerank = "rerank";
+
+    /// <summary>Multi-model router mode (--models-dir) is enabled.</summary>
+    public const string RouterMode = "router_mode";
+
+    /// <summary>Speculative decoding with a draft model (--model-draft) is enabled.</summary>
+    public const string SpeculativeDecoding = "speculative_decoding";
 }
 
 /// <summary>What a tool token may call (docs/design/tool-tokens.md). Read-only status routes are always allowed.</summary>
@@ -291,6 +306,7 @@ public static class EndpointNames
 {
     public const string ChatCompletions = "chat.completions";
     public const string Embeddings = "embeddings";
+    public const string Rerank = "rerank";
     public const string Models = "models";
     public const string Tokenize = "tokenize";
     public const string Warmup = "warmup";
@@ -362,6 +378,7 @@ public static class Routes
     public const string Models = "/v1/models";
     public const string ChatCompletions = "/v1/chat/completions";
     public const string Embeddings = "/v1/embeddings";
+    public const string Rerank = "/v1/rerank";
     public const string AudioTranscriptions = "/v1/audio/transcriptions";
 
     // Generation jobs (api-v1.md section 6, "Image and video jobs"): POST creates, GET /{id} reads, DELETE /{id} cancels,

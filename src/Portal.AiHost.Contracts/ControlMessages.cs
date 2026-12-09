@@ -1290,6 +1290,36 @@ public sealed class HostSettings
     /// <summary>Measured UMA shared-memory slowdown factor override (heap1 tok/s divided by partial-spill tok/s), or null to use <see cref="DefaultUmaSpillSlowdownFactor"/> (1.89x).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? UmaSpillSlowdownFactor { get; set; }
+
+    /// <summary>Capability-gated llama-server engine feature toggles (null uses defaults).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LlamaFeatureSettings? Llama { get; set; }
+}
+
+/// <summary>User toggles for capability-gated llama-server features (vision mmproj, tools/grammar, embeddings/rerank, router, speculative decoding).</summary>
+public sealed class LlamaFeatureSettings
+{
+    /// <summary>Attach companion multimodal vision projector (--mmproj) for vision models.</summary>
+    public bool VisionProjector { get; set; } = true;
+
+    /// <summary>Enable Jinja tool calling and JSON schema / GBNF grammar constrained output (--jinja, --grammar).</summary>
+    public bool ToolCallingAndGrammar { get; set; } = true;
+
+    /// <summary>Enable embeddings and rerank endpoints (--embeddings, --reranking / /v1/embeddings &amp; /v1/rerank).</summary>
+    public bool EmbeddingsAndRerank { get; set; } = true;
+
+    /// <summary>Enable multi-model router mode (--models-dir, --models-max).</summary>
+    public bool RouterMode { get; set; }
+
+    /// <summary>Maximum simultaneous models in router mode (--models-max).</summary>
+    public int RouterMaxModels { get; set; } = 2;
+
+    /// <summary>Enable speculative decoding with a draft model (--model-draft / -md).</summary>
+    public bool SpeculativeDecoding { get; set; }
+
+    /// <summary>Optional installed chat model id used as draft model, or null to auto-pick.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DraftModelId { get; set; }
 }
 
 /// <summary>Kinds of Windows notification the host can raise while its window is closed (<see cref="HostSettings.MutedNotifications"/>).</summary>

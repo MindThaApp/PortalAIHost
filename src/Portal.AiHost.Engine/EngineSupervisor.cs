@@ -95,7 +95,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 {
     public const string StalledTeardownMessage = EngineMessages.StalledTeardown;
 
-    private static readonly string[] AllowedForwardPaths = { "/v1/chat/completions", "/v1/embeddings", "/tokenize", "/apply-template", "/v1/speech" };
+    private static readonly string[] AllowedForwardPaths = { "/v1/chat/completions", "/v1/embeddings", "/v1/rerank", "/tokenize", "/apply-template", "/v1/speech" };
 
     private readonly IEngineAdapter _adapter;
     private readonly EngineSupervisorOptions _o;
@@ -1546,6 +1546,32 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             {
                 var text = await resp.Content.ReadAsStringAsync(linked.Token).ConfigureAwait(false);
                 return JsonSerializer.Deserialize(text, AiHostJsonContext.Default.EmbeddingsResponse)
+                    ?? throw new EngineException(ErrorCodes.EngineError, "Empty engine reply.");
+            }
+            catch (Exception e) when (e is OperationCanceledException or HttpRequestException or IOException)
+            {
+                throw Translate(run, ct, e);
+            }
+        }
+        finally
+        {
+            Release();
+        }
+    }
+
+    public async Task<RerankResponse> RerankAsync(RerankRequest request, CancellationToken ct)
+    {
+        var run = Acquire();
+        try
+        {
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, run.Dead.Token);
+            var node = JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.RerankRequest)!;
+            using var req = new HttpRequestMessage(HttpMethod.Post, _adapter.RerankPath) { Content = JsonBody(node) };
+            using var resp = await SendAsync(run, req, HttpCompletionOption.ResponseContentRead, linked.Token, ct).ConfigureAwait(false);
+            try
+            {
+                var text = await resp.Content.ReadAsStringAsync(linked.Token).ConfigureAwait(false);
+                return JsonSerializer.Deserialize(text, AiHostJsonContext.Default.RerankResponse)
                     ?? throw new EngineException(ErrorCodes.EngineError, "Empty engine reply.");
             }
             catch (Exception e) when (e is OperationCanceledException or HttpRequestException or IOException)

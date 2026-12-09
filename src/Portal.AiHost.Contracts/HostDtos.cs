@@ -314,6 +314,15 @@ public sealed class ChatFeatures
 
     /// <summary>The loaded model reads pictures (image_url parts with base64 data URLs). Additive.</summary>
     public bool? Vision { get; init; }
+
+    /// <summary>GBNF grammar constraint is accepted on chat completions. Additive.</summary>
+    public bool? Grammar { get; init; }
+
+    /// <summary>Multi-model router mode (--models-dir) is active. Additive.</summary>
+    public bool? RouterMode { get; init; }
+
+    /// <summary>Speculative decoding with a draft model (--model-draft) is active. Additive.</summary>
+    public bool? SpeculativeDecoding { get; init; }
 }
 
 public sealed class PlacementInfo
@@ -340,6 +349,9 @@ public sealed class EmbeddingCapabilities
     public int? MaxInputTokens { get; init; }
     public int? MaxBatchInputs { get; init; }
     public bool? Normalized { get; init; }
+
+    /// <summary>Document reranking endpoint (/v1/rerank) is supported. Additive.</summary>
+    public bool? Rerank { get; init; }
 }
 
 public sealed class EmbeddingModelInfo

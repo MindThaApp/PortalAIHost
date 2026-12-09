@@ -66,6 +66,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
         InitHardwareAndMedia();
+        InitLlamaFeatures();
         InitHomePc();
         InitEngines();
     }
@@ -332,10 +333,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             var s = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
             var startup = await _startup.GetStateAsync().ConfigureAwait(false);
             var shownFolder = "";
-            try { shownFolder = (await _shell.Host.ListModelsAsync().ConfigureAwait(false)).StorageFolder; }
+            IReadOnlyList<CatalogueModelSummary>? catalogModels = null;
+            try
+            {
+                var catalog = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
+                shownFolder = catalog.StorageFolder;
+                catalogModels = catalog.Models;
+            }
             catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
             await LoadPerformanceAsync().ConfigureAwait(false);
-            await LoadHardwareAsync(s).ConfigureAwait(false);
+            await LoadHardwareAsync(s, catalogModels: catalogModels).ConfigureAwait(false);
             _ui.Post(() =>
             {
                 _loading = true;
@@ -478,6 +485,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         };
         WritePerformance(next);
         WriteHardwareAndMedia(next);
+        WriteLlamaFeatures(next);
         return next;
     }
 

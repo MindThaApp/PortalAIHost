@@ -2017,4 +2017,49 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller {2} bağlantılı kullanır ({0}). Bu sürücüde {1} boş alan var.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller {0} sürücüsünde {2} yer kaplar ({3} bağlantılı). Bu sürücüde {1} boş alan var.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafik sürücüsü hâlâ belleği boşaltıyor; düzelmezse Windows'u yeniden başlatın</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows sürücüsünde boş alan az</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>{0} sürücüsünde {1} boş alan var ({2} değerinden az). Büyük bir Vulkan birleşik bellek modeli yüklemek Windows disk belleği dosyasını ciddi ölçüde büyütebilir; yükleme hatalarını önlemek için {0} üzerinde yer açın.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Motor özellikleri</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Yerleşik llama-server özelliklerini açın veya kapatın. Yüklü motor derlemesi tarafından desteklenmeyen seçenekler otomatik olarak devre dışı bırakılır.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Yüklü motor derlemesi desteklemediği için bazı özellikler devre dışı bırakıldı.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Görüş projektörü</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Görüş projektörü</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Görüş modellerinin resimleri okuyabilmesi için eşlik eden çok kipli projektörleri (--mmproj) bağlayın.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Görüş modellerinin resimleri okuyabilmesi için eşlik eden çok kipli projektörleri (--mmproj) bağlayın.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. Görüş modelleri yüklenirken eşlik eden mmproj GGUF dosyalarını --mmproj ile bağlar. Yalnızca metin çalıştırıp bellek tasarrufu yapmak için kapatın.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Araç çağırma ve JSON şeması</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Araç çağırma ve JSON şeması</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja sohbet şablonlarını (--jinja), araç çağırmayı, JSON şemasını ve dilbilgisi kısıtlı çıktıyı etkinleştirin.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja sohbet şablonlarını (--jinja), araç çağırmayı, JSON şemasını ve dilbilgisi kısıtlı çıktıyı etkinleştirin.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. --jinja parametresini iletir ve OpenAI araçlarını, response_format JSON şemalarını ve GBNF dilbilgilerini (--grammar) destekler.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Yerleştirmeler ve yeniden sıralama</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yerleştirmeler ve yeniden sıralama</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Desteklendiğinde --embeddings ve --reranking kullanarak /v1/embeddings ve /v1/rerank uç noktalarını açın.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Desteklendiğinde --embeddings ve --reranking kullanarak /v1/embeddings ve /v1/rerank uç noktalarını açın.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. Motor derlemesi desteklediğinde yerel uygulamalar için metin yerleştirmelerini ve belge yeniden sıralamasını etkinleştirir.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Çoklu model yönlendirici modu</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Çoklu model yönlendirici modu</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server yönlendirici modunu (--models-dir) kullanarak modeller klasörünüzdeki birden fazla modeli isteğe bağlı sunun.</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server yönlendirici modunu (--models-dir) kullanarak modeller klasörünüzdeki birden fazla modeli isteğe bağlı sunun.</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalı. llama-server'ın yüklü modeller arasında otomatik geçiş yapması için --models-dir, --models-max ve --models-autoload kullanır.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Kurgusal kod çözme</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kurgusal kod çözme</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Etkin sohbet modelini daha küçük bir taslak modelle (--model-draft) eşleştirerek metin üretimini hızlandırın.</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Etkin sohbet modelini daha küçük bir taslak modelle (--model-draft) eşleştirerek metin üretimini hızlandırın.</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalı. Desteklendiğinde belirteçleri daha hızlı önermek için daha küçük bir yüklü sohbet modelini taslak model (--model-draft) olarak kullanır.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Taslak model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Taslak model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kurgusal kod çözmede taslak model olarak görev yapacak yüklü sohbet modelini seçin.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kurgusal kod çözmede taslak model olarak görev yapacak yüklü sohbet modelini seçin.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Otomatik (en küçük yüklü)</value></data>
 </root>

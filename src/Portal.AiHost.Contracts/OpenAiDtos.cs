@@ -25,6 +25,9 @@ public sealed class ChatCompletionRequest
     public double? FrequencyPenalty { get; init; }
     public ResponseFormat? ResponseFormat { get; init; }
 
+    /// <summary>Optional BNF/GBNF grammar to constrain generated output.</summary>
+    public string? Grammar { get; init; }
+
     /// <summary>none (default), low, medium or high.</summary>
     public string? ReasoningEffort { get; init; }
 
@@ -232,6 +235,39 @@ public sealed class EmbeddingsResponse
     public List<EmbeddingData> Data { get; set; } = new();
     public string Model { get; set; } = "";
     public EmbeddingsUsage? Usage { get; init; }
+}
+
+// ---- rerank -----------------------------------------------------------------
+
+/// <summary>POST /v1/rerank body (llama-server --reranking compatible).</summary>
+public sealed class RerankRequest
+{
+    public string? Model { get; init; }
+    public string Query { get; set; } = "";
+    public List<string> Documents { get; set; } = new();
+    public int? TopN { get; init; }
+    public bool? ReturnDocuments { get; init; }
+}
+
+public sealed class RerankResponse
+{
+    public string? Id { get; init; }
+    public string Object { get; set; } = "list";
+    public string Model { get; set; } = "";
+    public List<RerankResult> Results { get; set; } = new();
+    public EmbeddingsUsage? Usage { get; init; }
+}
+
+public sealed class RerankResult
+{
+    public int Index { get; init; }
+    public double RelevanceScore { get; init; }
+    public RerankDocument? Document { get; init; }
+}
+
+public sealed class RerankDocument
+{
+    public string Text { get; set; } = "";
 }
 
 public sealed class EmbeddingData

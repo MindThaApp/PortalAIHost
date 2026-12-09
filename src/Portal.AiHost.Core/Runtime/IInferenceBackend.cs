@@ -15,6 +15,7 @@ public enum InferenceRoute
     Tokenize,
     ChatCompletions,
     Embeddings,
+    Rerank,
 }
 
 /// <summary>

@@ -2020,4 +2020,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>모델은 연결된 {2}을(를) 사용해요({0}). 해당 드라이브의 여유 공간은 {1}이에요.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>모델은 {0}에서 {2}을(를) 사용해요(연결됨 {3}). 해당 드라이브의 여유 공간은 {1}이에요.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>그래픽 드라이버가 아직 메모리를 해제하고 있어요. 해결되지 않으면 Windows를 다시 시작하세요</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows 드라이브의 여유 공간 부족</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>{0} 드라이브의 여유 공간이 {1}입니다({2} 미만). 대용량 Vulkan 통합 메모리 모델을 로드하면 Windows 페이지 파일이 크게 확장될 수 있으므로 로드 실패를 방지하려면 {0}의 공간을 확보하세요.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>엔진 기능</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>번들된 llama-server 기능을 켜거나 끕니다. 설치된 엔진 빌드에서 지원하지 않는 옵션은 자동으로 비활성화됩니다.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>설치된 엔진 빌드에서 지원하지 않아 일부 기능이 비활성화되었습니다.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>비전 프로젝터</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>켜짐</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>비전 프로젝터</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>비전 모델이 이미지를 읽을 수 있도록 보조 멀티모달 프로젝터(--mmproj)를 연결합니다.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>비전 모델이 이미지를 읽을 수 있도록 보조 멀티모달 프로젝터(--mmproj)를 연결합니다.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>기본값은 켜짐입니다. 비전 모델을 로드할 때 --mmproj로 보조 mmproj GGUF 파일을 연결합니다. 텍스트 전용으로 실행해 메모리를 절약하려면 끄세요.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>도구 호출 및 JSON 스키마</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>켜짐</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>도구 호출 및 JSON 스키마</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja 채팅 템플릿(--jinja), 도구 호출, JSON 스키마 및 문법 제한 출력을 사용합니다.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja 채팅 템플릿(--jinja), 도구 호출, JSON 스키마 및 문법 제한 출력을 사용합니다.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>기본값은 켜짐입니다. --jinja를 전달하며 OpenAI 도구, response_format JSON 스키마, GBNF 문법(--grammar)을 지원합니다.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>임베딩 및 재순위화</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>켜짐</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>임베딩 및 재순위화</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>지원되는 경우 --embeddings 및 --reranking으로 /v1/embeddings 및 /v1/rerank를 제공합니다.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>지원되는 경우 --embeddings 및 --reranking으로 /v1/embeddings 및 /v1/rerank를 제공합니다.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>기본값은 켜짐입니다. 엔진 빌드가 지원할 때 로컬 앱을 위한 텍스트 임베딩 및 문서 재순위화 엔드포인트를 활성화합니다.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>다중 모델 라우터 모드</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>켜짐</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>다중 모델 라우터 모드</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server 라우터 모드(--models-dir)를 사용하여 모델 폴더의 여러 모델을 필요에 따라 제공합니다.</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server 라우터 모드(--models-dir)를 사용하여 모델 폴더의 여러 모델을 필요에 따라 제공합니다.</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>기본값은 꺼짐입니다. --models-dir, --models-max, --models-autoload를 사용해 설치된 모델 간에 자동으로 전환합니다.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>추측 디코딩</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>켜짐</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>꺼짐</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>추측 디코딩</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>활성 채팅 모델과 더 작은 초안 모델(--model-draft)을 짝지어 텍스트 생성 속도를 높입니다.</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>활성 채팅 모델과 더 작은 초안 모델(--model-draft)을 짝지어 텍스트 생성 속도를 높입니다.</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>기본값은 꺼짐입니다. 지원되는 경우 설치된 더 작은 채팅 모델을 초안 모델(--model-draft)로 사용해 토큰을 더 빠르게 제안합니다.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>초안 모델</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>초안 모델</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>추측 디코딩의 초안 모델로 사용할 설치된 채팅 모델을 선택하세요.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>추측 디코딩의 초안 모델로 사용할 설치된 채팅 모델을 선택하세요.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>자동(설치된 최소 모델)</value></data>
 </root>

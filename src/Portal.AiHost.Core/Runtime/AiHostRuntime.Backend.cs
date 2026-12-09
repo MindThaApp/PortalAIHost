@@ -300,6 +300,7 @@ public sealed partial class AiHostRuntime
                     InferenceRoute.Tokenize => runtime.TokenizeAsync(context),
                     InferenceRoute.ChatCompletions => runtime.ChatAsync(context),
                     InferenceRoute.Embeddings => runtime.EmbeddingsAsync(context),
+                    InferenceRoute.Rerank => runtime.RerankAsync(context),
                     _ => throw new ArgumentOutOfRangeException(nameof(route)),
                 }).ConfigureAwait(false);
             }

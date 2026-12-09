@@ -70,6 +70,12 @@ public sealed partial class SettingsViewModel
                     new(nameof(GenerationBackendIndex), "SettingsGenerationBackend", GenerationBackendIndex == 0),
                     new(nameof(ContextChoiceIndex), "SettingsContextLength", s.ContextTokensOverride is null),
                     new(nameof(ParallelChoiceIndex), "SettingsParallelRequests", s.ParallelSlotsOverride is null),
+                    new(nameof(LlamaVisionEnabled), "SettingsLlamaVision", LlamaVisionEnabled),
+                    new(nameof(LlamaToolsGrammarEnabled), "SettingsLlamaToolsGrammar", LlamaToolsGrammarEnabled),
+                    new(nameof(LlamaEmbeddingsRerankEnabled), "SettingsLlamaEmbeddingsRerank", LlamaEmbeddingsRerankEnabled),
+                    new(nameof(LlamaRouterModeEnabled), "SettingsLlamaRouterMode", !LlamaRouterModeEnabled),
+                    new(nameof(LlamaSpeculativeEnabled), "SettingsLlamaSpeculative", !LlamaSpeculativeEnabled),
+                    new(nameof(DraftModelIndex), "SettingsLlamaDraftModel", DraftModelIndex == 0),
                 ];
 
             case SettingsSections.Models:
@@ -190,6 +196,7 @@ public sealed partial class SettingsViewModel
                     GenerationBackendIndex = 0;
                 }
 
+                await ResetLlamaFeaturesAsync();
                 break;
             case SettingsSections.Models:
                 await ResetFolderAsync();

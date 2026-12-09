@@ -2017,4 +2017,49 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modele używają {2} jako powiązane ({0}). Wolne na tym dysku: {1}.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modele zajmują {2} w {0} ({3} powiązane). Wolne na tym dysku: {1}.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Sterownik grafiki nadal zwalnia pamięć; uruchom ponownie system Windows, jeśli problem nie ustąpi</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Mało wolnego miejsca na dysku Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Dysk {0} ma {1} wolnego miejsca (mniej niż {2}). Ładowanie dużego modelu Vulkan w pamięci zunifikowanej może znacznie powiększyć plik stronicowania Windows; zwolnij miejsce na {0}, aby uniknąć błędów ładowania.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Funkcje silnika</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Włącz lub wyłącz wbudowane możliwości serwera llama-server. Opcje nieobsługiwane przez zainstalowaną kompilację silnika są wyłączane automatycznie.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Niektóre funkcje są wyłączone, ponieważ zainstalowana kompilacja silnika ich nie obsługuje.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Projektor wizji</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Projektor wizji</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dołącz towarzyszące projektory multimodalne (--mmproj), aby modele wizyjne mogły odczytywać obrazy.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dołącz towarzyszące projektory multimodalne (--mmproj), aby modele wizyjne mogły odczytywać obrazy.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Domyślnie włączone. Łączy towarzyszące pliki mmproj GGUF przez --mmproj podczas ładowania modeli wizyjnych. Wyłącz, aby używać samego tekstu i oszczędzać pamięć.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Wywołania narzędzi i schemat JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wywołania narzędzi i schemat JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Włącz szablony czatu Jinja (--jinja), wywołania narzędzi, schemat JSON oraz wyjście ograniczone gramatyką.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Włącz szablony czatu Jinja (--jinja), wywołania narzędzi, schemat JSON oraz wyjście ograniczone gramatyką.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Domyślnie włączone. Przekazuje --jinja i obsługuje narzędzia OpenAI, schematy JSON response_format oraz gramatyki GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Osadzanie i ponowne rankowanie</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Osadzanie i ponowne rankowanie</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Udostępniaj /v1/embeddings i /v1/rerank przy użyciu --embeddings oraz --reranking, gdy są obsługiwane.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Udostępniaj /v1/embeddings i /v1/rerank przy użyciu --embeddings oraz --reranking, gdy są obsługiwane.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Domyślnie włączone. Włącza punkty końcowe osadzania tekstu i ponownego rankowania dokumentów dla lokalnych aplikacji.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Tryb routera wielu modeli</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tryb routera wielu modeli</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Udostępniaj wiele modeli z folderu modeli na żądanie w trybie routera llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Udostępniaj wiele modeli z folderu modeli na żądanie w trybie routera llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Domyślnie wyłączone. Używa --models-dir, --models-max i --models-autoload do automatycznego przełączania zainstalowanych modeli.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Dekodowanie spekulatywne</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dekodowanie spekulatywne</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Przyspiesz generowanie tekstu, łącząc aktywny model czatu z mniejszym modelem roboczym (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Przyspiesz generowanie tekstu, łącząc aktywny model czatu z mniejszym modelem roboczym (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Domyślnie wyłączone. Wykorzystuje mniejszy zainstalowany model czatu jako model roboczy (--model-draft) do szybszego proponowania tokenów.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Model roboczy</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model roboczy</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wybierz zainstalowany model czatu pełniący rolę modelu roboczego dla dekodowania spekulatywnego.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wybierz zainstalowany model czatu pełniący rolę modelu roboczego dla dekodowania spekulatywnego.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatycznie (najmniejszy zainstalowany)</value></data>
 </root>

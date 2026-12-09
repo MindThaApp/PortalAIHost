@@ -11,6 +11,9 @@ public sealed record LlamaServerArgsOptions
     /// <summary>Value for --override-tensor (for example "exps=CPU"), for MoE models on small GPUs.</summary>
     public string? OverrideTensor { get; init; }
 
+    /// <summary>Optional BNF/GBNF grammar passed via --grammar when supported.</summary>
+    public string? Grammar { get; init; }
+
     /// <summary>Extra flags appended last. They may not change the bind address or the key.</summary>
     public IReadOnlyList<string> ExtraArgs { get; init; } = Array.Empty<string>();
 }
@@ -31,6 +34,7 @@ public sealed class LlamaServerAdapter : IEngineAdapter
     public string HealthPath => "/health";
     public string ChatPath => "/v1/chat/completions";
     public string EmbeddingsPath => "/v1/embeddings";
+    public string RerankPath => "/v1/rerank";
     public string TokenizePath => "/tokenize";
     public string ApplyTemplatePath => "/apply-template";
 
@@ -57,7 +61,7 @@ public static class LlamaServerArgs
     public const int MaxDefaultContextTokens = 524_288;
 
     private static readonly string[] ForbiddenValues = { "0.0.0.0", "::", "[::]", "*" };
-    private static readonly string[] ProtectedFlags = { "--host", "--port", "-m", "--model", "--mmproj", "-mm" };
+    private static readonly string[] ProtectedFlags = { "--host", "--port", "-m", "--model", "--mmproj", "-mm", "--models-dir", "--model-draft", "--spec-draft-model", "-md" };
     private static readonly string[] ForbiddenFlags = { "--api-key", "--api-key-file" };
 
     public static IReadOnlyDictionary<string, string> BuildEnvironment(EngineEndpoint endpoint) =>
@@ -79,7 +83,10 @@ public static class LlamaServerArgs
         LlamaEngineCapabilities? capabilities)
     {
         options ??= new LlamaServerArgsOptions();
-        if (spec.ModelFiles.Count == 0)
+        var useRouterMode = spec.RouterMode
+            && !string.IsNullOrWhiteSpace(spec.ModelsDirectory)
+            && (capabilities is null || capabilities.SupportsRouterMode);
+        if (spec.ModelFiles.Count == 0 && !useRouterMode)
         {
             throw new ArgumentException("A model file is required.", nameof(spec));
         }
@@ -115,9 +122,35 @@ public static class LlamaServerArgs
             args.Add(noWebUiFlag);
         }
 
-        // Only the first part of a split GGUF is passed; llama.cpp finds the other parts itself.
-        args.Add(modelFlag);
-        args.Add(SplitGguf.SelectPrimaryModelFile(spec.ModelFiles));
+        if (useRouterMode)
+        {
+            args.Add("--models-dir");
+            args.Add(spec.ModelsDirectory!);
+            if (spec.RouterMaxModels is int maxModels && maxModels >= 0
+                && (capabilities is null || capabilities.Supports("--models-max")))
+            {
+                args.Add("--models-max");
+                args.Add(maxModels.ToString(CultureInfo.InvariantCulture));
+            }
+
+            if (spec.RouterMemoryMarginMb is int marginMb && marginMb > 0
+                && (capabilities is null || capabilities.Supports("--models-memory-margin")))
+            {
+                args.Add("--models-memory-margin");
+                args.Add(marginMb.ToString(CultureInfo.InvariantCulture));
+            }
+
+            if (capabilities is null || capabilities.Supports("--models-autoload"))
+            {
+                args.Add("--models-autoload");
+            }
+        }
+        else
+        {
+            // Only the first part of a split GGUF is passed; llama.cpp finds the other parts itself.
+            args.Add(modelFlag);
+            args.Add(SplitGguf.SelectPrimaryModelFile(spec.ModelFiles));
+        }
 
         if (capabilities is null || capabilities.FirstSupported("--ctx-size", "-c") is not null)
         {
@@ -207,13 +240,24 @@ public static class LlamaServerArgs
             }
         }
 
-        if (spec.Kind == ModelKinds.Embedding
-            && (capabilities is null || capabilities.SupportsAny("--embeddings", "--embedding")))
+        if (spec.Kind == ModelKinds.Embedding)
         {
-            args.Add(capabilities?.FirstSupported("--embeddings", "--embedding") ?? "--embeddings");
+            if (spec.EnableEmbeddings
+                && (capabilities is null || capabilities.SupportsAny("--embeddings", "--embedding")))
+            {
+                args.Add(capabilities?.FirstSupported("--embeddings", "--embedding") ?? "--embeddings");
+            }
+
+            if (spec.EnableRerank
+                && (capabilities is null || capabilities.SupportsAny("--reranking", "--rerank")))
+            {
+                args.Add(capabilities?.FirstSupported("--reranking", "--rerank") ?? "--reranking");
+            }
         }
 
-        if (!string.IsNullOrWhiteSpace(spec.MmprojFile)
+        if (spec.EnableVisionMmproj
+            && !useRouterMode
+            && !string.IsNullOrWhiteSpace(spec.MmprojFile)
             && (capabilities is null || capabilities.SupportsAny("--mmproj", "-mm")))
         {
             // A vision model: the projector turns pictures into tokens. Pictures only ever arrive as base64 in the request;
@@ -222,10 +266,29 @@ public static class LlamaServerArgs
             args.Add(spec.MmprojFile!);
         }
 
-        if ((spec.SupportsTools || spec.SupportsReasoning)
+        if (spec.EnableToolCalling
+            && (spec.SupportsTools || spec.SupportsReasoning)
             && (capabilities is null || capabilities.Supports("--jinja")))
         {
             args.Add("--jinja");
+        }
+
+        var grammar = !string.IsNullOrWhiteSpace(spec.Grammar) ? spec.Grammar : options.Grammar;
+        if (spec.EnableToolCalling
+            && !string.IsNullOrWhiteSpace(grammar)
+            && (capabilities is null || capabilities.Supports("--grammar")))
+        {
+            args.Add("--grammar");
+            args.Add(grammar!);
+        }
+
+        if (!useRouterMode
+            && !string.IsNullOrWhiteSpace(spec.DraftModelFile)
+            && !IsSameModelPath(spec.DraftModelFile!, spec.ModelFiles)
+            && (capabilities is null || capabilities.SupportsAny("--model-draft", "--spec-draft-model", "-md")))
+        {
+            args.Add(capabilities?.FirstSupported("--model-draft", "--spec-draft-model", "-md") ?? "--model-draft");
+            args.Add(spec.DraftModelFile!);
         }
 
         foreach (var extra in options.ExtraArgs)
@@ -235,6 +298,25 @@ public static class LlamaServerArgs
 
         AssertLoopbackOnly(args);
         return args;
+    }
+
+    private static bool IsSameModelPath(string candidate, IReadOnlyList<string> modelFiles)
+    {
+        if (modelFiles.Count == 0)
+        {
+            return false;
+        }
+
+        try
+        {
+            var fullCandidate = Path.GetFullPath(candidate);
+            var fullPrimary = Path.GetFullPath(SplitGguf.SelectPrimaryModelFile(modelFiles));
+            return string.Equals(fullCandidate, fullPrimary, StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return string.Equals(candidate, modelFiles[0], StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     internal static bool IsNetworkModelPath(IReadOnlyList<string> modelFiles)

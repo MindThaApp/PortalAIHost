@@ -560,10 +560,11 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     private readonly HashSet<string> _reactivate = new(StringComparer.Ordinal);
 
     private readonly SuiteAppService _suiteApps;
+    private readonly ISystemDriveSpaceProbe _systemDriveSpace;
 
     public ModelsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
         IFolderOpener? folders = null, Func<DateTimeOffset>? clock = null, IModelFilePicker? picker = null,
-        bool? isStoreBuild = null, SuiteAppService? suiteApps = null)
+        bool? isStoreBuild = null, SuiteAppService? suiteApps = null, ISystemDriveSpaceProbe? systemDriveSpace = null)
     {
         _shell = shell;
         _ui = ui;
@@ -574,6 +575,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
         _isStoreBuild = isStoreBuild ?? BuildFlavour.IsStoreBuild;
         _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        _systemDriveSpace = systemDriveSpace ?? new WindowsSystemDriveSpaceProbe();
         ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, MapCategoryToTrigger(ModelGrouping.All));
         _ = _suiteApps.EnsureDetectedAsync();
         shell.Host.DownloadProgress += OnProgress;
@@ -683,6 +685,11 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     /// <summary>Inline Warning InfoBar when the Pre-Load Guard refuses a plan below desktop reserve.</summary>
     [ObservableProperty] private bool _hasDesktopReserveWarning;
     [ObservableProperty] private string _desktopReserveWarningMessage = "";
+
+    /// <summary>Non-modal Warning InfoBar when loading a large Vulkan UMA model while system drive has &lt; 20 GiB free (pagefile commit risk).</summary>
+    [ObservableProperty] private bool _hasSystemDrivePagefileWarning;
+    [ObservableProperty] private string _systemDrivePagefileWarningTitle = "";
+    [ObservableProperty] private string _systemDrivePagefileWarningMessage = "";
 
     public Action<string>? CopyToClipboard { get; set; }
 
@@ -969,6 +976,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
     public async Task ActivateAsync(ModelRowViewModel row)
     {
+        EvaluateSystemDrivePagefileWarning(row.SizeBytes);
+
         if (!row.FitsThisPc && row.UsesSharedMemory && row.SharedSpillBytes > 0)
         {
             var memStatus = CurrentMemoryStatus;
@@ -989,6 +998,35 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         await LoadAsync();
     }
 
+    /// <summary>
+    /// Probes the Windows system drive before loading a large Vulkan UMA model (DEVICE_LOCAL allocation &gt; OS RAM)
+    /// and opens a non-modal inline warning InfoBar if free space is below 20 GiB.
+    /// </summary>
+    public void EvaluateSystemDrivePagefileWarning(long modelSizeBytes)
+    {
+        var status = _shell.Snapshot.Status;
+        var mem = CurrentMemoryStatus;
+        var isUnified = mem?.IsUnifiedMemory == true
+            || (status?.Hardware?.Gpus.Any(g => g.IsUnifiedMemory) ?? false);
+        var osRamBytes = status?.Hardware?.RamBytes ?? 0;
+        var isCpuOnly = status?.Hardware?.Gpus is { Count: 0 };
+        var space = _systemDriveSpace.TryGetSystemDriveFreeBytes();
+
+        if (SystemDrivePagefileWarningPolicy.ShouldWarn(isUnified, isCpuOnly, osRamBytes, modelSizeBytes, space))
+        {
+            var freeText = Fmt.Bytes(space!.AvailableFreeBytes);
+            SystemDrivePagefileWarningTitle = _s.Get("Vm_SystemDrivePagefileTitle");
+            SystemDrivePagefileWarningMessage = _s.Format("Vm_SystemDrivePagefileBody", space.DriveRoot, freeText, "20 GB");
+            HasSystemDrivePagefileWarning = true;
+        }
+        else
+        {
+            HasSystemDrivePagefileWarning = false;
+            SystemDrivePagefileWarningTitle = "";
+            SystemDrivePagefileWarningMessage = "";
+        }
+    }
+
     /// <summary>Explicit user opt-in ("Load anyway"): opts in to shared-memory spill for the prompted model and activates it.</summary>
     [RelayCommand]
     private async Task LoadWithSpillAnywayAsync()
@@ -998,6 +1036,12 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         {
             HasSpillPrompt = false;
             return;
+        }
+
+        var row = Models.FirstOrDefault(m => string.Equals(m.Id, id, StringComparison.Ordinal));
+        if (row is not null)
+        {
+            EvaluateSystemDrivePagefileWarning(row.SizeBytes);
         }
 
         HasSpillPrompt = false;

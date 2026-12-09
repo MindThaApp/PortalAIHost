@@ -2020,4 +2020,49 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Model menggunakan {2} tertaut ({0}). {1} kosong di drive itu.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Model menggunakan {2} di {0} ({3} tertaut). {1} kosong di drive itu.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Driver grafis masih membebaskan memori; mulai ulang Windows jika tidak kunjung selesai</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Ruang kosong rendah pada drive Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Drive {0} memiliki {1} ruang kosong (kurang dari {2}). Memuat model memori terpadu Vulkan besar dapat memperluas pagefile Windows secara signifikan; kosongkan ruang di {0} untuk menghindari kegagalan pemuatan.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Fitur mesin</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Aktifkan atau nonaktifkan kemampuan bawaan llama-server. Opsi yang tidak didukung oleh build mesin yang terpasang akan dinonaktifkan otomatis.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Beberapa fitur dinonaktifkan karena build mesin yang terpasang tidak mendukungnya.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Proyektor visi</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proyektor visi</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pasang proyektor multimodal pendamping (--mmproj) agar model visi dapat membaca gambar.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pasang proyektor multimodal pendamping (--mmproj) agar model visi dapat membaca gambar.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Aktif secara default. Menghubungkan file mmproj GGUF pendamping melalui --mmproj saat memuat model visi. Matikan untuk menjalankan teks saja dan menghemat memori.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Pemanggilan alat dan skema JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemanggilan alat dan skema JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Aktifkan templat obrolan Jinja (--jinja), pemanggilan alat, skema JSON, dan keluaran berbatas tata bahasa.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aktifkan templat obrolan Jinja (--jinja), pemanggilan alat, skema JSON, dan keluaran berbatas tata bahasa.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Aktif secara default. Meneruskan --jinja dan mendukung alat OpenAI, skema JSON response_format, serta tata bahasa GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embedding dan pemeringkatan ulang</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embedding dan pemeringkatan ulang</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sediakan /v1/embeddings dan /v1/rerank memakai --embeddings dan --reranking bila didukung.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sediakan /v1/embeddings dan /v1/rerank memakai --embeddings dan --reranking bila didukung.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Aktif secara default. Mengaktifkan endpoint embedding teks dan pemeringkatan ulang dokumen bagi aplikasi lokal bila didukung build mesin.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Mode router multi-model</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mode router multi-model</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Layani beberapa model dari folder model Anda sesuai permintaan menggunakan mode router llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Layani beberapa model dari folder model Anda sesuai permintaan menggunakan mode router llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Menggunakan --models-dir, --models-max, dan --models-autoload agar llama-server dapat beralih model terpasang otomatis.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Dekoding spekulatif</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dekoding spekulatif</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Percepat pembuatan teks dengan memasangkan model obrolan aktif bersama model draf yang lebih kecil (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Percepat pembuatan teks dengan memasangkan model obrolan aktif bersama model draf yang lebih kecil (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Menggunakan model obrolan terpasang yang lebih kecil sebagai model draf (--model-draft) untuk mengusulkan token lebih cepat.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Model draf</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model draf</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih model obrolan terpasang yang bertindak sebagai model draf untuk dekoding spekulatif.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pilih model obrolan terpasang yang bertindak sebagai model draf untuk dekoding spekulatif.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Otomatis (terkecil yang terpasang)</value></data>
 </root>

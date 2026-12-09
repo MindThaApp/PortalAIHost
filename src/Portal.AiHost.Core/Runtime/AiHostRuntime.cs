@@ -110,6 +110,15 @@ public sealed class AiHostRuntimeOptions
 
     /// <summary>Paired Portal AI Host peer backends on the LAN (all job types). Null when peer backends are not enabled.</summary>
     public Portal.AiHost.Core.Remote.Peers.PeerHostHub? PeerHosts { get; init; }
+
+    /// <summary>Probed capabilities of the bundled/active llama-server binary (used to gate exposed features).</summary>
+    public Func<LlamaEngineFeatureCapabilities?>? LlamaEngineCapabilitiesProvider { get; init; }
+
+    /// <summary>Directory containing installed models for llama-server router mode (--models-dir).</summary>
+    public Func<string?>? ModelsDirectoryProvider { get; init; }
+
+    /// <summary>Resolves the draft GGUF model path for speculative decoding (--model-draft) given the primary model and settings.</summary>
+    public Func<ActiveModel, HostSettings?, CancellationToken, Task<string?>>? DraftModelResolver { get; init; }
 }
 
 /// <summary>
@@ -656,10 +665,24 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         var placement = chatSup?.Current?.Placement;
         var generation = WithMusic(GenerationInfo?.Invoke(), deviceId);
         var vision = VisionInfoSafe(deviceId);
+        var llama = _o.Settings?.Invoke()?.Llama ?? new LlamaFeatureSettings();
+        var engineCaps = _o.LlamaEngineCapabilitiesProvider?.Invoke();
+        var visionEnabled = llama.VisionProjector && (engineCaps?.VisionMmproj ?? true);
+        var toolsGrammarEnabled = llama.ToolCallingAndGrammar && (engineCaps?.ToolCallingAndGrammar ?? true);
+        var embeddingsEnabled = llama.EmbeddingsAndRerank && (engineCaps?.Embeddings ?? true);
+        var rerankEnabled = llama.EmbeddingsAndRerank && (engineCaps?.Rerank ?? true);
+        var routerActive = llama.RouterMode && (engineCaps?.RouterMode ?? false);
+        var speculativeActive = llama.SpeculativeDecoding && (engineCaps?.SpeculativeDecoding ?? false);
+        var hostFeatures = new List<string>(HostFeatureList);
+        if (visionEnabled) hostFeatures.Add(HostFeatureNames.VisionProjector);
+        if (toolsGrammarEnabled) hostFeatures.Add(HostFeatureNames.ToolCallingGrammar);
+        if (rerankEnabled) hostFeatures.Add(HostFeatureNames.Rerank);
+        if (routerActive) hostFeatures.Add(HostFeatureNames.RouterMode);
+        if (speculativeActive) hostFeatures.Add(HostFeatureNames.SpeculativeDecoding);
         return new HostCapabilities
         {
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
-            HostFeatures = [.. HostFeatureList],
+            HostFeatures = hostFeatures,
             Generation = generation,
             Vision = vision,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
@@ -687,8 +710,16 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     ParallelSlots = placement?.ParallelSlots ?? chat.ParallelSlots,
                     Features = new ChatFeatures
                     {
-                        Streaming = true, SystemPrompt = true, JsonObject = true, JsonSchema = true,
-                        Tools = chat.SupportsTools, Reasoning = chat.SupportsReasoning, Vision = VisionOf(chat).Mmproj is not null,
+                        Streaming = true,
+                        SystemPrompt = true,
+                        JsonObject = llama.ToolCallingAndGrammar,
+                        JsonSchema = toolsGrammarEnabled,
+                        Tools = chat.SupportsTools && toolsGrammarEnabled,
+                        Reasoning = chat.SupportsReasoning,
+                        Vision = visionEnabled && VisionOf(chat).Mmproj is not null,
+                        Grammar = toolsGrammarEnabled,
+                        RouterMode = routerActive,
+                        SpeculativeDecoding = speculativeActive,
                     },
                     Placement = placement is null ? null : new PlacementInfo
                     {
@@ -700,17 +731,20 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                         MoeExpertLayersOnCpu = placement.CpuMoeLayers,
                     },
                 },
-            Embeddings = emb is null || Supervisor(ModelKinds.Embedding) is null
-                ? new EmbeddingCapabilities { Available = false, Reason = UnavailableReasons.NoModel }
-                : new EmbeddingCapabilities
-                {
-                    Available = true,
-                    Model = new EmbeddingModelInfo { Id = emb.ModelId, DisplayName = emb.DisplayName },
-                    Dimensions = emb.EmbeddingDimensions,
-                    MaxInputTokens = _o.MaxInputTokens,
-                    MaxBatchInputs = _o.MaxBatchInputs,
-                    Normalized = true,
-                },
+            Embeddings = !embeddingsEnabled
+                ? new EmbeddingCapabilities { Available = false, Reason = UnavailableReasons.Disabled }
+                : emb is null || Supervisor(ModelKinds.Embedding) is null
+                    ? new EmbeddingCapabilities { Available = false, Reason = UnavailableReasons.NoModel }
+                    : new EmbeddingCapabilities
+                    {
+                        Available = true,
+                        Model = new EmbeddingModelInfo { Id = emb.ModelId, DisplayName = emb.DisplayName },
+                        Dimensions = emb.EmbeddingDimensions,
+                        MaxInputTokens = _o.MaxInputTokens,
+                        MaxBatchInputs = _o.MaxBatchInputs,
+                        Normalized = true,
+                        Rerank = rerankEnabled,
+                    },
             Limits = new CapabilityLimits
             {
                 MaxRequestBytes = _o.Pipeline.MaxRequestBytes,
@@ -721,7 +755,10 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             },
             Endpoints =
             [
-                EndpointNames.ChatCompletions, EndpointNames.Embeddings, EndpointNames.Models,
+                EndpointNames.ChatCompletions,
+                .. embeddingsEnabled ? [EndpointNames.Embeddings] : Array.Empty<string>(),
+                .. rerankEnabled ? [EndpointNames.Rerank] : Array.Empty<string>(),
+                EndpointNames.Models,
                 EndpointNames.Tokenize, EndpointNames.Warmup, EndpointNames.Performance,
                 EndpointNames.EaseOff, EndpointNames.Health,
                 .. generation is { Image: true } ? [EndpointNames.ImageJobs] : Array.Empty<string>(),
@@ -1145,13 +1182,30 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ks.Progress = 0;
                 ks.BytesRead = 0;
                 ks.BytesTotal = modelBytes;
+                var settings = _o.Settings?.Invoke();
+                var llama = settings?.Llama ?? new LlamaFeatureSettings();
+                var engineCaps = _o.LlamaEngineCapabilitiesProvider?.Invoke();
+                var isChatSlot = ModelSlots.KindOf(kind) == ModelKinds.Chat;
+                var routerActive = isChatSlot && llama.RouterMode && (engineCaps?.RouterMode ?? false);
+                var modelsDir = routerActive ? _o.ModelsDirectoryProvider?.Invoke() : null;
+                var draftFile = isChatSlot && llama.SpeculativeDecoding && (engineCaps?.SpeculativeDecoding ?? true) && _o.DraftModelResolver is { } resolveDraft
+                    ? await resolveDraft(model, settings, loadToken).ConfigureAwait(false)
+                    : null;
                 await StartWithCapFallbackAsync(sup, new EngineLaunchSpec
                 {
                     Kind = kind,
                     ModelId = model.ModelId,
                     DisplayName = model.DisplayName,
                     ModelFiles = vision.Weights,
-                    MmprojFile = vision.Mmproj,
+                    MmprojFile = llama.VisionProjector ? vision.Mmproj : null,
+                    EnableVisionMmproj = llama.VisionProjector,
+                    EnableToolCalling = llama.ToolCallingAndGrammar,
+                    EnableEmbeddings = llama.EmbeddingsAndRerank,
+                    EnableRerank = llama.EmbeddingsAndRerank,
+                    RouterMode = routerActive && !string.IsNullOrWhiteSpace(modelsDir),
+                    ModelsDirectory = modelsDir,
+                    RouterMaxModels = Math.Clamp(llama.RouterMaxModels, 1, 8),
+                    DraftModelFile = draftFile,
                     Placement = placement,
                     SupportsTools = model.SupportsTools,
                     SupportsReasoning = model.SupportsReasoning,
@@ -1577,6 +1631,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         p.Map("POST", Routes.Tokenize, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Tokenize, c)));
         p.Map("POST", Routes.ChatCompletions, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.ChatCompletions, c)));
         p.Map("POST", Routes.Embeddings, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.Embeddings, c)));
+        p.Map("POST", Routes.Rerank, ctx => Tracked(ctx, c => RouteModelAsync(InferenceRoute.Rerank, c)));
         _o.Voice?.MapRoutes(p);
         MapPeerFallbackRoutes();
     }
@@ -1734,6 +1789,12 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
     private async Task EmbeddingsAsync(ApiContext ctx)
     {
+        var llama = _o.Settings?.Invoke()?.Llama ?? new LlamaFeatureSettings();
+        if (!llama.EmbeddingsAndRerank)
+        {
+            throw new ApiException(ErrorCodes.FeatureDisabled, "Embeddings and rerank are turned off in Settings.");
+        }
+
         var body = ctx.ReadJson(AiHostJsonContext.Default.EmbeddingsRequest);
         RequestValidator.ValidateEmbeddings(body, _o.MaxBatchInputs);
         await AutoLoadNamedModelAsync(ctx, ModelKinds.Embedding, body.Model).ConfigureAwait(false);
@@ -1749,6 +1810,35 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.EmbeddingsResponse).ConfigureAwait(false);
     }
 
+    private async Task RerankAsync(ApiContext ctx)
+    {
+        var llama = _o.Settings?.Invoke()?.Llama ?? new LlamaFeatureSettings();
+        if (!llama.EmbeddingsAndRerank)
+        {
+            throw new ApiException(ErrorCodes.FeatureDisabled, "Embeddings and rerank are turned off in Settings.");
+        }
+
+        var engineCaps = _o.LlamaEngineCapabilitiesProvider?.Invoke();
+        if (engineCaps is { Rerank: false })
+        {
+            throw new ApiException(ErrorCodes.FeatureDisabled, "The installed engine binary does not support document reranking.");
+        }
+
+        var body = ctx.ReadJson(AiHostJsonContext.Default.RerankRequest);
+        RequestValidator.ValidateRerank(body, _o.MaxBatchInputs);
+        await AutoLoadNamedModelAsync(ctx, ModelKinds.Embedding, body.Model).ConfigureAwait(false);
+        var (model, sup) = Require(ModelKinds.Embedding);
+        ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
+        using var deadline = DeadlineToken(ctx);
+        using var activity = BeginActivity(ctx);
+        await using var lease = await AcquireAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+        ctx.SetQueueWait(lease.QueueWait);
+        await LoadForRequestAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+        activity?.StartGeneration();
+        var result = await Generate(ctx, deadline, () => sup.RerankAsync(body, deadline.Token)).ConfigureAwait(false);
+        await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.RerankResponse).ConfigureAwait(false);
+    }
+
     /// <summary>
     /// Splits an active model's files into the weights and the picture projector (catalogue role "mmproj", matched by
     /// file name). Mmproj is null for a text model, for a model with no catalogue entry, or when the projector file is missing.
@@ -1759,12 +1849,49 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         return VisionFiles.Split(model.Files, entry);
     }
 
-    private void RejectPicturesForTextModel(ChatCompletionRequest body, ActiveModel model)
+    private void RejectPicturesForTextModel(ChatCompletionRequest body, ActiveModel model, LlamaFeatureSettings llama)
     {
-        if (body.Messages.Any(m => m.Content?.ImageCount > 0) && VisionOf(model).Mmproj is null)
+        if (!body.Messages.Any(m => m.Content?.ImageCount > 0))
+        {
+            return;
+        }
+
+        if (!llama.VisionProjector)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                "Vision projector support is turned off in Settings.", "messages");
+        }
+
+        if (VisionOf(model).Mmproj is null)
         {
             throw new ApiException(ErrorCodes.UnsupportedParameter,
                 $"{model.DisplayName} cannot read pictures. Load a vision model, or send text only.", "messages");
+        }
+    }
+
+    private static void RejectDisabledToolOrStructuredOutput(ChatCompletionRequest body, LlamaFeatureSettings llama)
+    {
+        if (llama.ToolCallingAndGrammar)
+        {
+            return;
+        }
+
+        if (body.Tools is { Count: > 0 })
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                "Tool calling is turned off in Settings.", "tools");
+        }
+
+        if (body.ResponseFormat is { Type: var rfType } && !string.Equals(rfType, "text", StringComparison.Ordinal))
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                "JSON schema and structured output are turned off in Settings.", "response_format");
+        }
+
+        if (!string.IsNullOrWhiteSpace(body.Grammar))
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                "Grammar-constrained output is turned off in Settings.", "grammar");
         }
     }
 
@@ -1772,9 +1899,11 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     {
         var body = ctx.ReadJson(AiHostJsonContext.Default.ChatCompletionRequest);
         RequestValidator.ValidateChat(body);
+        var llama = _o.Settings?.Invoke()?.Llama ?? new LlamaFeatureSettings();
+        RejectDisabledToolOrStructuredOutput(body, llama);
         await AutoLoadNamedModelAsync(ctx, ModelKinds.Chat, body.Model).ConfigureAwait(false);
         var (slot, model, sup) = ResolveSlot(ModelKinds.Chat, body.Model);
-        RejectPicturesForTextModel(body, model);
+        RejectPicturesForTextModel(body, model, llama);
         ApplyContextLimit(ctx, body, model);
         ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
         using var deadline = DeadlineToken(ctx);

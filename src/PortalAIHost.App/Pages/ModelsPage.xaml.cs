@@ -12,7 +12,7 @@ public sealed partial class ModelsPage : Page
 {
     public ModelsPage()
     {
-        ViewModel = new ModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Folders, picker: AppServices.FilePicker, suiteApps: AppServices.SuiteApps);
+        ViewModel = new ModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Folders, picker: AppServices.FilePicker, suiteApps: AppServices.SuiteApps, systemDriveSpace: AppServices.SystemDriveSpace);
         ViewModel.CopyToClipboard = CopyText;
         Remote = new RemoteModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Budget = new MemoryBudgetViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
