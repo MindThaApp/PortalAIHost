@@ -54,6 +54,43 @@ public sealed class LlamaEngineCapabilities
     public bool SupportsLoadMode(string mode) =>
         Supports("--load-mode")
         && (SupportedLoadModes.Count == 0 || SupportedLoadModes.Contains(mode));
+
+    /// <summary>
+    /// Selects the <c>--load-mode</c> value to pass to <c>llama-server</c>.
+    /// Defaults to <c>dio</c> -> <c>none</c> -> <c>mmap</c> -> <c>auto</c> (skipping <c>dio</c> when <paramref name="allowDirectIo"/> is false),
+    /// while honouring an explicit non-default <paramref name="requestedMode"/> (such as <c>mmap</c>) when supported.
+    /// </summary>
+    public string? SelectLoadMode(string? requestedMode, bool allowDirectIo = true)
+    {
+        if (!Supports("--load-mode"))
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrWhiteSpace(requestedMode)
+            && !string.Equals(requestedMode, "dio", StringComparison.OrdinalIgnoreCase)
+            && SupportsLoadMode(requestedMode))
+        {
+            return requestedMode;
+        }
+
+        if (allowDirectIo && SupportsLoadMode("dio"))
+        {
+            return "dio";
+        }
+
+        if (SupportsLoadMode("none"))
+        {
+            return "none";
+        }
+
+        if (SupportsLoadMode("mmap"))
+        {
+            return "mmap";
+        }
+
+        return SupportsLoadMode("auto") ? "auto" : null;
+    }
 }
 
 /// <summary>Parses <c>llama-server --help</c> output into <see cref="LlamaEngineCapabilities"/>.</summary>
@@ -281,9 +318,9 @@ public sealed class LlamaCapabilitiesCache : ILlamaCapabilitiesProvider
                 var caps = await GetCapabilitiesAsync(exe, ct).ConfigureAwait(false);
                 if (caps is not null)
                 {
-                    var loadMode = caps.SupportsLoadMode("none") ? "--load-mode none"
+                    var loadMode = caps.SelectLoadMode(null) is { } mode ? $"--load-mode {mode}"
                         : caps.Supports("--no-mmap") ? "--no-mmap"
-                        : "none";
+                        : "default";
                     log?.WriteLine("capabilities",
                         $"exe={Path.GetFileName(Path.GetDirectoryName(exe) ?? "")}/{Path.GetFileName(exe)} flags={caps.SupportedFlags.Count} loadMode={loadMode}");
                 }

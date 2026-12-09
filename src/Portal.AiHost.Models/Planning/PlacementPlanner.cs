@@ -79,8 +79,8 @@ public sealed record PlannerSettings
     /// <summary>Explicit parallel slots override chosen by the user; null uses safe auto defaults (1, or 2 at >=20% spare).</summary>
     public int? ExplicitParallelSlots { get; init; }
 
-    /// <summary>Measured UMA shared-memory slowdown factor (heap1 tok/s divided by partial-spill tok/s), or null if unmeasured.</summary>
-    public double? UmaSpillSlowdownFactor { get; init; }
+    /// <summary>Measured UMA shared-memory slowdown factor (heap1 tok/s divided by partial-spill tok/s; measured default 1.89x), or null if explicitly unmeasured.</summary>
+    public double? UmaSpillSlowdownFactor { get; init; } = SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor;
 
     /// <summary>Effective memory bandwidth of system RAM for generation.</summary>
     public double CpuBandwidthBytesPerSecond { get; init; } = 60e9;
@@ -618,11 +618,10 @@ public static class PlacementPlanner
             var cpuNeeded = spill + hostBuffer;
             if ((spill == 0 || s.AllowSharedMemorySpill) && need <= b.VramBudgetBytes && cpuNeeded <= b.RamBudgetBytes)
             {
-                // Prefer --load-mode mmap by default on UMA: llama.cpp maps GGUF weights virtually and streams tensors
-                // directly into Vulkan DEVICE_LOCAL allocations without allocating a synchronous 70+ GB host-heap copy
-                // (which caused >180s cold read stalls and paging thrash under --load-mode none).
+                // Prefer --load-mode dio (falling back to none -> mmap -> auto in LlamaServerArgs) on b12600+ UMA/discrete builds:
+                // measured b12600 UMA loads took 28.3s (dio, 1.15 GB WS) and 34.3s (none, 0.96 GB WS) vs 116.9-127.7s (mmap, 21.9 GB WS).
                 return Result(model, "vulkan", b.Gpu, n, n, null, ctxTotal, slots, kvType, need, cpuNeeded,
-                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: false, loadMode: "mmap",
+                    perToken.Total / (b.GpuBandwidth * s.GpuEfficiency), noMmap: false, loadMode: "dio",
                     usesSharedMemory: spill > 0, sharedSpillBytes: spill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
             }
 
@@ -644,7 +643,7 @@ public static class PlacementPlanner
                             var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
                                 + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
                             return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds,
-                                loadMode: "mmap", usesSharedMemory: moeSpill > 0, sharedSpillBytes: moeSpill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
+                                loadMode: "dio", usesSharedMemory: moeSpill > 0, sharedSpillBytes: moeSpill, umaMeasuredFactor: s.UmaSpillSlowdownFactor);
                         }
                     }
                 }
@@ -672,7 +671,7 @@ public static class PlacementPlanner
                     var gpuBytes = gpuBase + (long)(onGpu * perLayer);
                     var seconds = (perToken.NonExpert + perToken.Expert * onGpu / n) / (b.GpuBandwidth * s.GpuEfficiency)
                         + perToken.Expert * k / n / s.CpuBandwidthBytesPerSecond;
-                    return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "mmap");
+                    return Result(model, "vulkan", b.Gpu, n, n, k, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "dio");
                 }
             }
 
@@ -692,7 +691,7 @@ public static class PlacementPlanner
                 var gpuBytes = embedOut + m.ComputeOverheadBytes + (long)(g * (layerBytes + kvPerLayer));
                 var seconds = perToken.Total * ((double)g / n) / (b.GpuBandwidth * s.GpuEfficiency)
                     + perToken.Total * ((double)(n - g) / n) / s.CpuBandwidthBytesPerSecond;
-                return Result(model, "vulkan", b.Gpu, g, n, null, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "mmap");
+                return Result(model, "vulkan", b.Gpu, g, n, null, ctxTotal, slots, kvType, gpuBytes, cpu, seconds, loadMode: "dio");
             }
         }
 

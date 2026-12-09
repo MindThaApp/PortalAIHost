@@ -96,11 +96,44 @@ function Get-FreeLoopbackPort {
     }
 }
 
+function Format-WindowsArguments([string[]]$argList) {
+    $quoted = foreach ($a in $argList) {
+        $s = [string]$a
+        if ($s.Length -eq 0) {
+            '""'
+        }
+        elseif ($s -match '[\s"]') {
+            '"' + ($s -replace '(\\*)"', '$1$1\"' -replace '(\\+)$', '$1$1') + '"'
+        }
+        else {
+            $s
+        }
+    }
+    return ($quoted -join ' ')
+}
+
+function Stop-ProcessTree([System.Diagnostics.Process]$proc) {
+    if ($null -eq $proc) { return }
+    try {
+        if ($proc.HasExited) { return }
+        $pidToKill = $proc.Id
+        try {
+            $null = & taskkill.exe /T /F /PID $pidToKill 2>&1
+        }
+        catch {}
+        if (-not $proc.HasExited) {
+            try { $proc.Kill() } catch {}
+        }
+        $null = $proc.WaitForExit(15000)
+    }
+    catch {}
+}
+
 function Invoke-ModePass([string]$mode, [string]$passLabel) {
     $port = Get-FreeLoopbackPort
     $stdoutLog = Join-Path $outDir "$mode-$passLabel.stdout.log"
     $stderrLog = Join-Path $outDir "$mode-$passLabel.stderr.log"
-    $args = @(
+    $argList = @(
         '--host', '127.0.0.1',
         '--port', "$port",
         '--no-webui',
@@ -111,8 +144,10 @@ function Invoke-ModePass([string]$mode, [string]$passLabel) {
         '--load-mode', $mode
     )
 
-    $psi = [System.Diagnostics.ProcessStartInfo]::new($LlamaExe)
-    foreach ($a in $args) { $psi.ArgumentList.Add([string]$a) }
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $LlamaExe
+    $psi.Arguments = Format-WindowsArguments $argList
+    $psi.WorkingDirectory = Split-Path -Parent $LlamaExe
     $psi.UseShellExecute = $false
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
@@ -183,10 +218,7 @@ function Invoke-ModePass([string]$mode, [string]$passLabel) {
         }
     }
     finally {
-        if (-not $proc.HasExited) {
-            try { $proc.Kill($true) } catch {}
-            $null = $proc.WaitForExit(15000)
-        }
+        Stop-ProcessTree $proc
         try { [IO.File]::WriteAllText($stdoutLog, $outTask.GetAwaiter().GetResult()) } catch {}
         try { [IO.File]::WriteAllText($stderrLog, $errTask.GetAwaiter().GetResult()) } catch {}
         $proc.Dispose()

@@ -42,8 +42,8 @@ public sealed record Placement
     public bool NoMmap { get; init; }
 
     /// <summary>
-    /// Explicit <c>llama-server --load-mode</c> selection (for example <c>"mmap"</c>, <c>"auto"</c>, <c>"dio"</c>, or <c>"none"</c>).
-    /// When null and <see cref="NoMmap"/> is false, the engine adapter picks <c>mmap</c>/<c>auto</c> when supported.
+    /// Explicit <c>llama-server --load-mode</c> selection (for example <c>"dio"</c>, <c>"none"</c>, <c>"mmap"</c>, or <c>"auto"</c>).
+    /// When null and <see cref="NoMmap"/> is false, the engine adapter prefers <c>dio</c>, then <c>none</c>, then <c>mmap</c>/<c>auto</c> when supported.
     /// </summary>
     public string? LoadMode { get; init; }
 }

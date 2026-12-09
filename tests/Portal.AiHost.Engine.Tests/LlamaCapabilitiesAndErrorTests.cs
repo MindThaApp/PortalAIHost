@@ -126,6 +126,130 @@ public class LlamaCapabilitiesAndErrorTests
     }
 
     [Fact]
+    public void LlamaServerArgs_prefers_dio_when_supported_falls_back_to_none_and_honours_explicit_mmap()
+    {
+        const string helpWithDio = """
+            --host HOST
+            --port PORT
+            -m, --model FNAME
+            -c, --ctx-size N
+            -np, --parallel N
+            -ngl, --n-gpu-layers N
+            -ot, --override-tensor <tensor>=<buf>
+            -ncmoe, --n-cpu-moe N
+            -ctk, --cache-type-k TYPE
+            -ctv, --cache-type-v TYPE
+            -t, --threads N
+            -mm, --mmproj FILE
+            --no-webui
+            --jinja
+            -lm, --load-mode MODE
+                                    - auto: mmap
+                                    - none: no special loading mode
+                                    - mmap: memory-map model
+                                    - dio: use DirectIO if available
+            """;
+
+        var capsWithDio = LlamaHelpParser.Parse(helpWithDio);
+        Assert.True(capsWithDio.SupportsLoadMode("dio"));
+        Assert.True(capsWithDio.SupportsLoadMode("none"));
+        Assert.True(capsWithDio.SupportsLoadMode("mmap"));
+
+        // 1. Default placement (LoadMode = null or "dio", NoMmap = false) prefers dio when advertised.
+        var baseSpec = RichGpuSpec();
+        var dioSpec = baseSpec with { Placement = baseSpec.Placement with { NoMmap = false, LoadMode = null } };
+        var dioArgs = LlamaServerArgs.Build(dioSpec, new EngineEndpoint(45004, "k"), options: null, capabilities: capsWithDio).ToList();
+        Assert.Equal("dio", dioArgs[dioArgs.IndexOf("--load-mode") + 1]);
+        AssertAllEmittedFlagsSupported(dioArgs, capsWithDio);
+
+        // 2. When dio is absent from --help, falls back cleanly to --load-mode none instead of mmap.
+        var capsWithoutDio = LlamaHelpParser.Parse(HelpBuild12600);
+        Assert.False(capsWithoutDio.SupportsLoadMode("dio"));
+        var noDioArgs = LlamaServerArgs.Build(dioSpec, new EngineEndpoint(45005, "k"), options: null, capabilities: capsWithoutDio).ToList();
+        Assert.Equal("none", noDioArgs[noDioArgs.IndexOf("--load-mode") + 1]);
+        AssertAllEmittedFlagsSupported(noDioArgs, capsWithoutDio);
+
+        // 3. Network/UNC model paths skip dio and fall back cleanly to --load-mode none.
+        var uncSpec = dioSpec with { ModelFiles = [@"\\fileserver\models\qwen.gguf"] };
+        var uncArgs = LlamaServerArgs.Build(uncSpec, new EngineEndpoint(45006, "k"), options: null, capabilities: capsWithDio).ToList();
+        Assert.Equal("none", uncArgs[uncArgs.IndexOf("--load-mode") + 1]);
+
+        // 4. Explicit LoadMode = "mmap" is honoured when supported.
+        var explicitMmapSpec = baseSpec with { Placement = baseSpec.Placement with { NoMmap = false, LoadMode = "mmap" } };
+        var mmapArgs = LlamaServerArgs.Build(explicitMmapSpec, new EngineEndpoint(45007, "k"), options: null, capabilities: capsWithDio).ToList();
+        Assert.Equal("mmap", mmapArgs[mmapArgs.IndexOf("--load-mode") + 1]);
+
+        // 5. Legacy builds without --load-mode use --no-mmap when NoMmap = true.
+        var legacyCaps = LlamaHelpParser.Parse(HelpLegacyNoMmap);
+        var legacyArgs = LlamaServerArgs.Build(baseSpec, new EngineEndpoint(45008, "k"), options: null, capabilities: legacyCaps).ToList();
+        Assert.Contains("--no-mmap", legacyArgs);
+        Assert.DoesNotContain("--load-mode", legacyArgs);
+    }
+
+    [Fact]
+    public async Task EngineSupervisor_falls_back_from_load_mode_dio_to_none_when_dio_open_fails()
+    {
+        var launches = new List<IReadOnlyList<string>>();
+        var adapter = new RecordingLoadModeAdapter(launches);
+        var opts = Stub.Options((_, _) => new EngineBinary(RuntimeProbe.Vulkan, Stub.Exe));
+        await using var supervisor = new EngineSupervisor(ModelKinds.Chat, adapter, opts);
+        var spec = Stub.Spec("vulkan") with
+        {
+            PreferredBackend = "vulkan",
+            AllowCpuFallback = false,
+            Placement = new Placement
+            {
+                Backend = "vulkan",
+                GpuLayers = 32,
+                TotalLayers = 32,
+                ContextTokens = 4096,
+                ParallelSlots = 1,
+                NoMmap = false,
+                LoadMode = "dio",
+            },
+        };
+
+        await supervisor.StartAsync(spec, CancellationToken.None);
+
+        Assert.Equal(EngineState.Ready, supervisor.State);
+        Assert.Equal(2, launches.Count);
+        Assert.Equal("dio", launches[0][launches[0].ToList().IndexOf("--load-mode") + 1]);
+        Assert.Equal("none", launches[1][launches[1].ToList().IndexOf("--load-mode") + 1]);
+    }
+
+    private sealed class RecordingLoadModeAdapter(List<IReadOnlyList<string>> launches) : IEngineAdapter
+    {
+        public string EngineKind => EngineKinds.LlamaServer;
+        public string HealthPath => "/health";
+        public string ChatPath => "/v1/chat/completions";
+        public string EmbeddingsPath => "/v1/embeddings";
+        public string TokenizePath => "/tokenize";
+        public string ApplyTemplatePath => "/apply-template";
+
+        public IReadOnlyList<string> BuildArgs(EngineLaunchSpec spec, EngineEndpoint endpoint)
+        {
+            var mode = string.IsNullOrWhiteSpace(spec.Placement.LoadMode) ? "dio" : spec.Placement.LoadMode!;
+            var args = new List<string>
+            {
+                "--host", EngineEndpoint.Host,
+                "--port", endpoint.Port.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                "--load-mode", mode,
+            };
+            if (string.Equals(mode, "dio", StringComparison.OrdinalIgnoreCase))
+            {
+                args.Add("--fail-stderr");
+                args.Add("llama_model_load: error: DirectIO open failed on volume");
+            }
+
+            launches.Add(args);
+            return args;
+        }
+
+        public IReadOnlyDictionary<string, string>? BuildEnvironment(EngineLaunchSpec spec, EngineEndpoint endpoint) =>
+            LlamaServerArgs.BuildEnvironment(endpoint);
+    }
+
+    [Fact]
     public void LlamaServerArgs_guards_every_optional_flag_when_help_omits_it()
     {
         const string minimalHelp = """
@@ -233,7 +357,7 @@ public class LlamaCapabilitiesAndErrorTests
     public async Task Bundled_engines_help_accepts_every_flag_Host_emits()
     {
         var engineRoot = FindRepoEngineRoot();
-        Assert.True(engineRoot is not null, $"Could not find repo engine root from '{AppContext.BaseDirectory}'.");
+        Assert.SkipWhen(engineRoot is null, $"Could not find repo engine root from '{AppContext.BaseDirectory}' (run scripts\\fetch-engine.ps1 to enable).");
 
         var arch = RuntimeInformation.ProcessArchitecture;
         var flavours = arch == Architecture.Arm64
@@ -293,7 +417,7 @@ public class LlamaCapabilitiesAndErrorTests
             }
         }
 
-        Assert.True(tested > 0, $"No runnable bundled llama-server.exe found under {engineRoot}");
+        Assert.SkipWhen(tested == 0, $"No runnable bundled {RuntimeProbe.ExeName} found under {engineRoot} (run scripts\\fetch-engine.ps1 to enable).");
     }
 
     private static void AssertAllEmittedFlagsSupported(IReadOnlyList<string> args, LlamaEngineCapabilities caps)

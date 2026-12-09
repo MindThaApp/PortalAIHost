@@ -1284,7 +1284,10 @@ public sealed class HostSettings
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? SharedMemoryOptInModels { get; set; }
 
-    /// <summary>Measured UMA shared-memory slowdown factor (heap1 tok/s divided by partial-spill tok/s), or null if unmeasured.</summary>
+    /// <summary>Default measured UMA shared-memory generation slowdown factor (partial layer spill vs all-in-DEVICE_LOCAL).</summary>
+    public const double DefaultUmaSpillSlowdownFactor = 1.89;
+
+    /// <summary>Measured UMA shared-memory slowdown factor override (heap1 tok/s divided by partial-spill tok/s), or null to use <see cref="DefaultUmaSpillSlowdownFactor"/> (1.89x).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? UmaSpillSlowdownFactor { get; set; }
 }

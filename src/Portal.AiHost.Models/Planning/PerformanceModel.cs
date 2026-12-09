@@ -244,7 +244,8 @@ public static class PerformanceModel
         var parallelOverride = s.ParallelSlotsOverride is > 0 ? Math.Clamp(s.ParallelSlotsOverride.Value, 1, 8) : (int?)null;
         return new PerformanceLimits(preset, memory, keepFree, compute, gpuLimit, threads, priority, gpuAvailable, ram,
             logical, vram, ClampCeiling(s.CpuCeilingPercent), EaseOffReasons.Normalize(s.EaseOff),
-            chatBackend, genBackend, ctxOverride, parallelOverride, s.AllowSharedMemorySpill, s.UmaSpillSlowdownFactor);
+            chatBackend, genBackend, ctxOverride, parallelOverride, s.AllowSharedMemorySpill,
+            s.UmaSpillSlowdownFactor ?? SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor);
     }
 
     private static string NormalizeBackend(string? value) =>

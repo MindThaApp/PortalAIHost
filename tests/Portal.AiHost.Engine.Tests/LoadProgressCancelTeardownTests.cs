@@ -180,7 +180,7 @@ public sealed class LoadProgressCancelTeardownTests
     }
 
     [Fact]
-    public void LlamaServerArgs_defaults_to_load_mode_mmap_when_supported_and_MeasureLoadModes_dryrun_passes()
+    public void LlamaServerArgs_defaults_to_load_mode_dio_when_supported_and_MeasureLoadModes_dryrun_passes()
     {
         const string helpText = """
             --host HOST
@@ -208,14 +208,14 @@ public sealed class LoadProgressCancelTeardownTests
                 ParallelSlots = 1,
                 ContextIsTotal = true,
                 NoMmap = false,
-                LoadMode = "mmap",
+                LoadMode = "dio",
             },
         };
 
         var args = LlamaServerArgs.Build(spec, new EngineEndpoint(45099, "k"), options: null, capabilities: caps);
         var lmIdx = args.ToList().IndexOf("--load-mode");
         Assert.True(lmIdx >= 0);
-        Assert.Equal("mmap", args[lmIdx + 1]);
+        Assert.Equal("dio", args[lmIdx + 1]);
         Assert.DoesNotContain("--no-mmap", args);
 
         var script = FindMeasureLoadModesScript();

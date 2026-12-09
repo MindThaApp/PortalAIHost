@@ -61,9 +61,25 @@ $appDir = Join-Path $repo 'src\PortalAIHost.App'
 $svcDir = Join-Path $repo 'src\PortalAIHost.Service'
 $manifestSrc = Join-Path $appDir 'Package.appxmanifest'
 $sdkBin = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64'
+if (-not (Test-Path (Join-Path $sdkBin 'makeappx.exe'))) {
+    $kitsRoot = 'C:\Program Files (x86)\Windows Kits\10\bin'
+    if (Test-Path $kitsRoot) {
+        $foundSdk = Get-ChildItem -LiteralPath $kitsRoot -Directory -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending |
+            ForEach-Object { Join-Path $_.FullName 'x64' } |
+            Where-Object { (Test-Path (Join-Path $_ 'makeappx.exe')) -and (Test-Path (Join-Path $_ 'signtool.exe')) } |
+            Select-Object -First 1
+        if ($foundSdk) { $sdkBin = $foundSdk }
+    }
+}
 $makeappx = Join-Path $sdkBin 'makeappx.exe'
 $signtool = Join-Path $sdkBin 'signtool.exe'
-foreach ($t in $makeappx, $signtool) { if (-not (Test-Path $t)) { throw "Windows SDK tool not found: $t" } }
+foreach ($t in $makeappx, $signtool) {
+    if (-not (Test-Path $t)) {
+        if ($DryRun) { Write-Warning "Windows SDK tool not found (ignored in -DryRun): $t" }
+        else { throw "Windows SDK tool not found: $t" }
+    }
+}
 # NativeAOT's linker discovery needs vswhere on PATH.
 $vswhereDir = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
 if (Test-Path $vswhereDir) { $env:PATH = "$env:PATH;$vswhereDir" }
