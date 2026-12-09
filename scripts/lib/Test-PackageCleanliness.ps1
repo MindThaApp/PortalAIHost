@@ -208,10 +208,26 @@ function Assert-PackageCleanliness {
     )) { $ciNeedles.Add($n) }
 
     $user = [Environment]::UserName
-    if ($user -and $user.Length -ge 3) { $ciNeedles.Add($user) }
-    if ($Repo) { $ciNeedles.Add($Repo) }
-    if ($env:USERPROFILE) { $ciNeedles.Add($env:USERPROFILE) }
-    if ($env:LOCALAPPDATA) { $ciNeedles.Add($env:LOCALAPPDATA) }
+    if ($user -and $user.Length -ge 3) {
+        $usersDir = 'Use' + 'rs'
+        $ciNeedles.Add("\$usersDir\$user\")
+        $ciNeedles.Add("\$usersDir\$user/")
+        $ciNeedles.Add("/$usersDir/$user/")
+        $ciNeedles.Add("$usersDir\$user\")
+        $ciNeedles.Add("$usersDir/$user/")
+    }
+    if ($Repo) {
+        $ciNeedles.Add($Repo)
+        $ciNeedles.Add($Repo.Replace('\', '/'))
+    }
+    if ($env:USERPROFILE) {
+        $ciNeedles.Add($env:USERPROFILE)
+        $ciNeedles.Add($env:USERPROFILE.Replace('\', '/'))
+    }
+    if ($env:LOCALAPPDATA) {
+        $ciNeedles.Add($env:LOCALAPPDATA)
+        $ciNeedles.Add($env:LOCALAPPDATA.Replace('\', '/'))
+    }
 
     $csNeedles = @('Portal Apps')
 

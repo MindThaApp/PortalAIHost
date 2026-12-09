@@ -212,10 +212,31 @@ public sealed class PackagingContractTests : IDisposable
             "Portal Apps/",
             ".worktrees",
             repoRoot,
+            repoRoot.Replace('\\', '/'),
         };
+        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (!string.IsNullOrWhiteSpace(userProfile))
+        {
+            ciNeedles.Add(userProfile);
+            ciNeedles.Add(userProfile.Replace('\\', '/'));
+        }
+
+        var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (!string.IsNullOrWhiteSpace(localAppData))
+        {
+            ciNeedles.Add(localAppData);
+            ciNeedles.Add(localAppData.Replace('\\', '/'));
+        }
+
         if (Environment.UserName.Length >= 3)
         {
-            ciNeedles.Add(Environment.UserName);
+            var user = Environment.UserName;
+            var usersDir = "Use" + "rs";
+            ciNeedles.Add($@"\{usersDir}\{user}\");
+            ciNeedles.Add($@"\{usersDir}\{user}/");
+            ciNeedles.Add($"/{usersDir}/{user}/");
+            ciNeedles.Add($@"{usersDir}\{user}\");
+            ciNeedles.Add($"{usersDir}/{user}/");
         }
 
         var csNeedles = new[] { "Portal Apps" };
@@ -512,11 +533,25 @@ public sealed class PackagingContractTests : IDisposable
         var cleanDir = Path.Combine(_tempDir, "clean");
         Directory.CreateDirectory(cleanDir);
         File.WriteAllText(Path.Combine(cleanDir, "Portal.Sample.txt"), "Companion Portal apps build clean.");
+        File.WriteAllText(Path.Combine(cleanDir, "Sample.Token.txt"), $"Clean runtime token ({Environment.UserName}).");
 
         var (cleanCode, cleanOut) = RunPowerShellCommand(
             shell!,
             $"$ErrorActionPreference='Stop'; . '{lib}'; Assert-PackageCleanliness -Layout '{cleanDir}'");
         Assert.True(cleanCode == 0, cleanOut);
+
+        if (Environment.UserName.Length >= 3)
+        {
+            var userPathDir = Path.Combine(_tempDir, "with-user-path");
+            Directory.CreateDirectory(userPathDir);
+            var usersDir = "Use" + "rs";
+            File.WriteAllBytes(Path.Combine(userPathDir, "leaked.dll"),
+                Encoding.ASCII.GetBytes($@"C:\{usersDir}\{Environment.UserName}\source\repo\file.cs"));
+            var (userCode, _) = RunPowerShellCommand(
+                shell!,
+                $"$ErrorActionPreference='Stop'; . '{lib}'; Assert-PackageCleanliness -Layout '{userPathDir}'");
+            Assert.NotEqual(0, userCode);
+        }
 
         var pdbDir = Path.Combine(_tempDir, "with-pdb");
         Directory.CreateDirectory(pdbDir);

@@ -158,14 +158,11 @@ public static class LlamaServerArgs
             }
             else if (capabilities is not null && capabilities.Supports("--load-mode"))
             {
-                // On UMA and discrete Vulkan builds supporting --load-mode, prefer mmap (or auto) over none
-                // to avoid synchronous 70+ GB host-heap copy traps during cold model loads.
-                var requestedMode = !string.IsNullOrWhiteSpace(p.LoadMode) ? p.LoadMode : "mmap";
-                var selectedMode = capabilities.SupportsLoadMode(requestedMode)
-                    ? requestedMode
-                    : capabilities.SupportsLoadMode("mmap")
-                        ? "mmap"
-                        : capabilities.SupportsLoadMode("auto") ? "auto" : null;
+                // On b12600+ UMA systems (e.g. 32 GB OS RAM + 96 GB DEVICE_LOCAL), dio (28.3s, 1.15 GB WS) and
+                // none (34.3s, 0.96 GB WS) load 3.4x-4.5x faster than mmap (117-128s, 21.9 GB WS) with clean teardown.
+                // Prefer dio -> none -> mmap -> auto, skipping dio on network/UNC paths, while honoring explicit modes like mmap.
+                var allowDirectIo = !IsNetworkModelPath(spec.ModelFiles);
+                var selectedMode = capabilities.SelectLoadMode(p.LoadMode, allowDirectIo);
                 if (selectedMode is not null)
                 {
                     args.Add(capabilities.FirstSupported("--load-mode", "-lm") ?? "--load-mode");
@@ -238,6 +235,44 @@ public static class LlamaServerArgs
 
         AssertLoopbackOnly(args);
         return args;
+    }
+
+    internal static bool IsNetworkModelPath(IReadOnlyList<string> modelFiles)
+    {
+        foreach (var file in modelFiles)
+        {
+            if (string.IsNullOrWhiteSpace(file))
+            {
+                continue;
+            }
+
+            if (file.StartsWith(@"\\", StringComparison.Ordinal) || file.StartsWith("//", StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            if (Uri.TryCreate(file, UriKind.Absolute, out var uri) && uri.IsUnc)
+            {
+                return true;
+            }
+
+            try
+            {
+                var root = Path.GetPathRoot(file);
+                if (!string.IsNullOrWhiteSpace(root)
+                    && root.Length >= 2
+                    && root[1] == ':'
+                    && new DriveInfo(root).DriveType == DriveType.Network)
+                {
+                    return true;
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

@@ -29,12 +29,13 @@ public sealed record SpillGuidance(
 
 /// <summary>
 /// Per-device-class shared-memory slowdown wording and classification.
-/// Never hard-codes "much slower" for an unmeasured UMA device: discrete PCIe devices always warn "much slower",
-/// while UMA devices use the stored/measured slowdown ratio (&gt;1.5x, &lt;=1.5x, or &lt;10% info note) or an honest
-/// unmeasured notice until benchmarked.
+/// Discrete PCIe devices always warn "will be much slower", while UMA devices default to the measured partial-spill
+/// baseline (<see cref="DefaultMeasuredUmaSlowdownFactor"/> = 1.89x -> "will be about 1.9x slower") or use a stored
+/// measured ratio (&gt;1.5x, &lt;=1.5x, or &lt;10% info note), falling back to an unmeasured notice if explicitly null.
 /// </summary>
 public static class SpillSpeedModel
 {
+    public const double DefaultMeasuredUmaSlowdownFactor = 1.89;
     public const double SignificantSlowdownThreshold = 1.5;
     public const double NoticeableSlowdownThreshold = 1.10;
 

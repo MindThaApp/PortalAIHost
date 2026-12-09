@@ -77,11 +77,16 @@ seen as used RAM.
 **Tuning for Pro 1.1 (host only, not offered in apps):** context length, the number of graphics-card layers, batch
 size, memory locking, and several models loaded at once.
 
-### `--load-mode` Default & UMA Benchmark Plan
+### `--load-mode` Default, UMA Commit Sizing & Measured Spill Ratios
 
-- On builds supporting `llama-server --load-mode` (`mmap`, `none`, `dio`, `auto`), Portal AI Host defaults GPU and UMA Vulkan placements to `--load-mode mmap` (`NoMmap = false`) rather than `--load-mode none`.
-- **Why not `none` by default on UMA:** On a UMA device with smaller OS-visible RAM than dedicated GPU carve-out (for example, 32 GB OS RAM with 96 GB GPU carve-out), `--load-mode none` performs full synchronous buffered host-heap `fread` + staging copies before Vulkan upload. On 70+ GB models this caused >180 s cold load stalls and heavy pagefile thrashing with only ~4 GB initially resident on GPU, whereas `--load-mode mmap` maps GGUF weights virtually and uploads tensors without a synchronous host-heap double-buffer.
-- **Benchmarking on UMA:** Use `scripts/Measure-LoadModes.ps1` to measure cold and warm `mmap`, `none`, and `dio` runs (`LoadSeconds`, `TokensPerSecond`, `WorkingSetGb`, `PrivateMemoryGb`, `IoReadGb`).
+- On builds supporting `llama-server --load-mode`, Portal AI Host selects `--load-mode dio` by default, falling back cleanly to `--load-mode none`, then `--load-mode mmap` / `auto` when `dio` is absent from `--help`, when loading from a network/UNC path, or when a `dio` file open fails on a non-direct-IO volume. Explicit `NoMmap` overrides emit `--load-mode none` (or `--no-mmap` on legacy builds), and explicit `LoadMode = "mmap"` selections are preserved when supported.
+- **Measured UMA load-mode tradeoffs (`llama.cpp b12600`, `71.28 GiB` Q4 split GGUF at `-c 32768 --parallel 1` on a `32 GB` OS RAM / `96 GB DEVICE_LOCAL` UMA device):**
+  - `--load-mode dio`: **`28.3–28.4 s`** cold/warm load, `1.15–1.22 GB` process WorkingSet (`~19.7 GB` OS RAM kept free), `1.77–1.99 s` teardown, `58.3–59.0` prompt / `23.1–23.5` gen tok/s.
+  - `--load-mode none`: **`34.3–36.4 s`** load, `0.96 GB` WorkingSet, `1.87–1.91 s` teardown, `56.4–57.8` prompt / `23.2–23.4` gen tok/s (earlier >180 s stalls on older builds are resolved on `b12600`).
+  - `--load-mode mmap`: **`116.9–127.7 s`** load (`3.4x–4.5x` slower), `21.2–21.9 GB` WorkingSet, OS `Available MBytes` pinned down to `0.09 GB` during working-set trimming, `4.71–4.77 s` teardown.
+- **Commit-charge and Windows pagefile sizing on UMA:** Across all load modes, `vkAllocateMemory` on `DEVICE_LOCAL` increases process `PrivateMemorySize64` (~`73–74 GB` for a `71.28 GiB` model). Windows systems with `32 GB` OS RAM and large `DEVICE_LOCAL` carve-outs rely on system-managed `pagefile.sys` commit expansion (expanding total commit limit toward `~97 GB` in that run); manually capping `pagefile.sys` too small will fail virtual commit even when Vulkan `DEVICE_LOCAL` budget is free.
+- **Measured UMA spill slowdown factor (`1.89x`):** Partial layer spill (`-ngl 42` of `48` layers, `~9.86 GB` spilled off `DEVICE_LOCAL`) measured **`1.89x`** generation slowdown (`23.21` -> `12.26 tok/s`, and `4.06x` prompt slowdown); partial MoE expert spill (`--n-cpu-moe 6`) measured **`1.49x`** generation slowdown (`15.58 tok/s`, `8.69x` prompt slowdown). `HostSettings.UmaSpillSlowdownFactor` and `PlannerSettings.UmaSpillSlowdownFactor` default to `1.89` (`SpillSpeedModel` reports `"will be about 1.9× slower"` on UMA spill while keeping discrete PCIe GPUs at `"will be much slower"`).
+- **Benchmarking on UMA:** Use `scripts/Measure-LoadModes.ps1` (cold and warm `mmap`, `none`, and `dio`) and `scripts/Measure-UmaSpillRatio.ps1` (baseline `heap1` vs safe partial spill) — both scripts support Windows PowerShell 5.1 and PowerShell 7.
 
 ## 3. Hardware limits on what's offered
 

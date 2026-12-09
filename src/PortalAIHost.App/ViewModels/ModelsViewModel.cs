@@ -77,7 +77,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         if (m.UsesSharedMemory || m.SharedSpillBytes > 0)
         {
             var isUnified = memStatus?.IsUnifiedMemory ?? true;
-            var spillGuidance = SpillSpeedModel.Evaluate(isUnified, memStatus?.UmaSpillSlowdownFactor,
+            var spillGuidance = SpillSpeedModel.Evaluate(isUnified,
+                memStatus?.UmaSpillSlowdownFactor ?? SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor,
                 m.SharedSpillBytes > 0 ? m.SharedSpillBytes : 1L << 30);
             SharedMemoryWarningText = _s.Get("Vm_UsesSharedMemoryWarning");
             FitBadgeTooltip = m.SharedSpillBytes > 0
@@ -972,7 +973,9 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         {
             var memStatus = CurrentMemoryStatus;
             var isUnified = memStatus?.IsUnifiedMemory ?? true;
-            var guidance = SpillSpeedModel.Evaluate(isUnified, memStatus?.UmaSpillSlowdownFactor, row.SharedSpillBytes);
+            var guidance = SpillSpeedModel.Evaluate(isUnified,
+                memStatus?.UmaSpillSlowdownFactor ?? SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor,
+                row.SharedSpillBytes);
             SpillPromptModelId = row.Id;
             SpillPromptTitle = _s.Get("Vm_SpillWarnTitle");
             var spillGb = Math.Max(0.1, row.SharedSpillBytes / (double)(1L << 30)).ToString("0.#", CultureInfo.InvariantCulture);

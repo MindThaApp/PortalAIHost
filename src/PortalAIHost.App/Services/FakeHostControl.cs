@@ -1119,7 +1119,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         };
         view.Info.ContextTokensOverride = s.ContextTokensOverride;
         view.Info.ParallelSlotsOverride = s.ParallelSlotsOverride;
-        view.Info.UmaSpillSlowdownFactor = s.UmaSpillSlowdownFactor;
+        view.Info.UmaSpillSlowdownFactor = s.UmaSpillSlowdownFactor ?? HostSettings.DefaultUmaSpillSlowdownFactor;
         for (var b = 2; b <= 56; b++)
         {
             view.MemoryStops.Add(new MemoryStop

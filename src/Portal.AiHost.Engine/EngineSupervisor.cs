@@ -360,13 +360,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             {
                 try
                 {
-                    run = await LaunchCoreAsync(spec, useCpu, ct).ConfigureAwait(false);
+                    run = await LaunchWithLoadModeFallbackAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
                 catch (EngineException ex) when (IsCudaAttempt(spec) && ex.ErrorCode != ErrorCodes.InsufficientMemory)
                 {
                     // The CUDA build died while loading: mark it bad and retry on the next build (Vulkan, then CPU).
                     MarkCudaBad("CUDA engine failed to load; using the Vulkan engine.");
-                    run = await LaunchCoreAsync(spec, useCpu, ct).ConfigureAwait(false);
+                    run = await LaunchWithLoadModeFallbackAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
             }
             catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec) && allowCpuFallback
@@ -440,7 +440,53 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         },
     };
 
-    private async Task<Run> LaunchCoreAsync(EngineLaunchSpec requested, bool forceCpu, CancellationToken ct, bool keepIdleClock = false)
+    private async Task<Run> LaunchWithLoadModeFallbackAsync(EngineLaunchSpec spec, bool forceCpu, CancellationToken ct)
+    {
+        var usedDio = new StrongBox<bool>(false);
+        try
+        {
+            return await LaunchCoreAsync(spec, forceCpu, ct, usedDioOut: usedDio).ConfigureAwait(false);
+        }
+        catch (EngineException ex) when (!ct.IsCancellationRequested && ShouldFallbackFromDio(spec, usedDio.Value, ex))
+        {
+            // DirectIO (--load-mode dio) can fail on volumes/filesystems without unbuffered I/O support;
+            // fall back cleanly to --load-mode none.
+            _o.EngineLog?.WriteLine("fallback", $"Load with --load-mode dio failed ({ex.Message}); retrying with --load-mode none.");
+            var fallbackSpec = spec with { Placement = spec.Placement with { LoadMode = "none" } };
+            return await LaunchCoreAsync(fallbackSpec, forceCpu, ct).ConfigureAwait(false);
+        }
+    }
+
+    private static bool ShouldFallbackFromDio(EngineLaunchSpec spec, bool usedDio, EngineException ex) =>
+        usedDio
+        && !spec.Placement.NoMmap
+        && (string.IsNullOrWhiteSpace(spec.Placement.LoadMode)
+            || string.Equals(spec.Placement.LoadMode, "dio", StringComparison.OrdinalIgnoreCase))
+        && ex.ErrorCode == ErrorCodes.EngineError
+        && !ex.Message.Contains("doesn't support", StringComparison.OrdinalIgnoreCase)
+        && !ex.Message.Contains("timed out", StringComparison.OrdinalIgnoreCase)
+        && !ex.Message.Contains("executable not found", StringComparison.OrdinalIgnoreCase);
+
+    private static bool ContainsLoadMode(IReadOnlyList<string> args, string mode)
+    {
+        for (var i = 0; i < args.Count - 1; i++)
+        {
+            if ((args[i] == "--load-mode" || args[i] == "-lm")
+                && string.Equals(args[i + 1], mode, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private async Task<Run> LaunchCoreAsync(
+        EngineLaunchSpec requested,
+        bool forceCpu,
+        CancellationToken ct,
+        bool keepIdleClock = false,
+        StrongBox<bool>? usedDioOut = null)
     {
         var binary = _o.ResolveBinary(requested, forceCpu);
         var spec = binary.Flavour == RuntimeProbe.Cpu ? ToCpu(requested) : requested;
@@ -452,6 +498,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         var capabilities = await _adapter.ResolveCapabilitiesAsync(binary.ExePath, ct).ConfigureAwait(false);
         var endpoint = new EngineEndpoint(GetFreeLoopbackPort(), Convert.ToHexString(RandomNumberGenerator.GetBytes(24)));
         var args = _adapter.BuildArgs(spec, endpoint, capabilities);
+        if (usedDioOut is not null)
+        {
+            usedDioOut.Value = ContainsLoadMode(args, "dio");
+        }
+
         LlamaServerArgs.AssertLoopbackOnly(args);
 
         var psi = new ProcessStartInfo(binary.ExePath)
