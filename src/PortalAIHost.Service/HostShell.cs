@@ -149,6 +149,9 @@ public sealed class HostShellOptions
 
     /// <summary>Optional roots override for deep drive scans (used in tests).</summary>
     public IReadOnlyList<string>? DiscoveryScanRoots { get; init; }
+
+    /// <summary>Optional probed llama-server CLI capabilities provider.</summary>
+    public Func<LlamaEngineFeatureCapabilities?>? LlamaFeatures { get; init; }
 }
 
 /// <summary>Test hooks for the LAN listener.</summary>
@@ -497,6 +500,9 @@ public sealed class HostShell : IAsyncDisposable
             Voice = _voice,
             ExternalBackends = _externalBackends,
             PeerHosts = _peerHosts,
+            LlamaEngineCapabilitiesProvider = _o.LlamaFeatures,
+            ModelsDirectoryProvider = () => _store?.Location.Path,
+            DraftModelResolver = ResolveDraftModelFileAsync,
             Health = new HealthSources
             {
                 EngineFiles = _o.EngineFiles,
@@ -1832,6 +1838,60 @@ public sealed class HostShell : IAsyncDisposable
         {
             RequestShow("approvals");
         }
+    }
+
+    internal LlamaEngineFeatureCapabilities? GetLlamaFeatureCapabilities() => _o.LlamaFeatures?.Invoke();
+
+    private async Task<string?> ResolveDraftModelFileAsync(ActiveModel primary, HostSettings? settings, CancellationToken ct)
+    {
+        if (_store is null)
+        {
+            return null;
+        }
+
+        var records = await _store.ListAsync(ct).ConfigureAwait(false);
+        var installed = records
+            .Where(m => m.Kind == ModelKinds.Chat
+                && m.IsComplete
+                && m.UnsupportedReason is null
+                && !string.Equals(m.Id, primary.ModelId, StringComparison.Ordinal)
+                && m.Files.Count > 0
+                && _notes?.DamagedReason(m.Id) is null)
+            .ToList();
+        if (installed.Count == 0)
+        {
+            return null;
+        }
+
+        StoredModel? chosen = null;
+        var requestedId = settings?.Llama?.DraftModelId;
+        if (!string.IsNullOrWhiteSpace(requestedId))
+        {
+            chosen = installed.FirstOrDefault(m => string.Equals(m.Id, requestedId, StringComparison.Ordinal));
+        }
+
+        chosen ??= installed
+            .Select(m => (Model: m, Bytes: m.Files.Sum(f => f.SizeBytes > 0 ? f.SizeBytes : (File.Exists(f.Path) ? new FileInfo(f.Path).Length : 0L))))
+            .Where(x => x.Bytes > 0)
+            .OrderBy(x => x.Bytes)
+            .Select(x => x.Model)
+            .FirstOrDefault();
+
+        if (chosen is null)
+        {
+            return null;
+        }
+
+        var entry = _o.Catalogue?.FirstOrDefault(e => string.Equals(e.Id, chosen.Id, StringComparison.Ordinal));
+        var filePaths = chosen.Files.Select(f => f.Path).ToList();
+        var weights = VisionFiles.Split(filePaths, entry).Weights;
+        if (weights.Count == 0)
+        {
+            return null;
+        }
+
+        var primaryDraft = SplitGguf.SelectPrimaryModelFile(weights);
+        return File.Exists(primaryDraft) ? primaryDraft : null;
     }
 
     private void OnSettingsChanged(object? sender, HostSettings settings)

@@ -26,6 +26,7 @@ public interface IEngineAdapter
     string HealthPath { get; }
     string ChatPath { get; }
     string EmbeddingsPath { get; }
+    string RerankPath => "/v1/rerank";
     string TokenizePath { get; }
     string ApplyTemplatePath { get; }
 

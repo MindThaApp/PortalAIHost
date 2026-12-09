@@ -2017,4 +2017,49 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Mô hình dùng {2} đã liên kết ({0}). Còn trống {1} trên ổ đĩa đó.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Mô hình dùng {2} trong {0} ({3} đã liên kết). Còn trống {1} trên ổ đĩa đó.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Trình điều khiển đồ họa vẫn đang giải phóng bộ nhớ; hãy khởi động lại Windows nếu không hết</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Ổ đĩa Windows còn ít dung lượng trống</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Ổ đĩa {0} còn {1} trống (ít hơn {2}). Tải mô hình Vulkan bộ nhớ hợp nhất lớn có thể làm tệp phân trang Windows tăng mạnh; hãy giải phóng dung lượng trên {0} để tránh lỗi tải.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Tính năng động cơ</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Bật hoặc tắt các khả năng tích hợp của llama-server. Các tùy chọn không được bản dựng động cơ đã cài hỗ trợ sẽ tự động bị vô hiệu hóa.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Một số tính năng bị vô hiệu hóa vì bản dựng động cơ đã cài không hỗ trợ chúng.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Bộ chiếu thị giác</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bộ chiếu thị giác</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gắn bộ chiếu đa phương thức đi kèm (--mmproj) để mô hình thị giác có thể đọc hình ảnh.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gắn bộ chiếu đa phương thức đi kèm (--mmproj) để mô hình thị giác có thể đọc hình ảnh.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Bật theo mặc định. Kết nối tệp mmproj GGUF đi kèm qua --mmproj khi tải mô hình thị giác. Tắt để chỉ chạy văn bản và tiết kiệm bộ nhớ.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Gọi công cụ và lược đồ JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gọi công cụ và lược đồ JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bật mẫu trò chuyện Jinja (--jinja), gọi công cụ, lược đồ JSON và đầu ra ràng buộc ngữ pháp.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật mẫu trò chuyện Jinja (--jinja), gọi công cụ, lược đồ JSON và đầu ra ràng buộc ngữ pháp.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Bật theo mặc định. Truyền --jinja và hỗ trợ công cụ OpenAI, lược đồ JSON response_format cùng ngữ pháp GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Nhúng và xếp hạng lại</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nhúng và xếp hạng lại</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mở /v1/embeddings và /v1/rerank bằng --embeddings và --reranking khi được hỗ trợ.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mở /v1/embeddings và /v1/rerank bằng --embeddings và --reranking khi được hỗ trợ.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Bật theo mặc định. Kích hoạt điểm cuối nhúng văn bản và xếp hạng lại tài liệu cho ứng dụng cục bộ khi bản dựng động cơ hỗ trợ.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Chế độ bộ định tuyến đa mô hình</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Chế độ bộ định tuyến đa mô hình</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Phục vụ nhiều mô hình từ thư mục mô hình theo yêu cầu bằng chế độ bộ định tuyến của llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Phục vụ nhiều mô hình từ thư mục mô hình theo yêu cầu bằng chế độ bộ định tuyến của llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Tắt theo mặc định. Dùng --models-dir, --models-max và --models-autoload để llama-server tự động chuyển đổi giữa các mô hình đã cài.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Giải mã suy đoán</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Giải mã suy đoán</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tăng tốc tạo văn bản bằng cách ghép mô hình trò chuyện đang hoạt động với mô hình nháp nhỏ hơn (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tăng tốc tạo văn bản bằng cách ghép mô hình trò chuyện đang hoạt động với mô hình nháp nhỏ hơn (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Tắt theo mặc định. Dùng mô hình trò chuyện đã cài nhỏ hơn làm mô hình nháp (--model-draft) để đề xuất token nhanh hơn.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Mô hình nháp</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mô hình nháp</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn mô hình trò chuyện đã cài đóng vai trò mô hình nháp cho giải mã suy đoán.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn mô hình trò chuyện đã cài đóng vai trò mô hình nháp cho giải mã suy đoán.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Tự động (nhỏ nhất đã cài)</value></data>
 </root>

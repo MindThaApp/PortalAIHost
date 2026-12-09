@@ -2016,4 +2016,49 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Models use {2} linked ({0}). {1} free on that drive.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Models use {2} in {0} ({3} linked). {1} free on that drive.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>The graphics driver is still freeing memory; restart Windows if it doesn't clear</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Low free space on Windows drive</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Drive {0} has {1} free (less than {2}). Loading a large Vulkan unified-memory model can expand the Windows pagefile heavily; free space on {0} to avoid load failures.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Engine features</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Turn bundled llama-server capabilities on or off. Options not supported by the installed engine binary are disabled automatically.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Some features are disabled because the installed engine build does not advertise them.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Vision projector</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vision projector</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Attach companion multimodal projectors (--mmproj) so vision models can read pictures.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Attach companion multimodal projectors (--mmproj) so vision models can read pictures.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>On by default. Wires companion mmproj GGUF files via --mmproj when loading vision models. Turn off to run vision models text-only and save memory.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Tool calling and JSON schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tool calling and JSON schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Enable Jinja chat templates (--jinja), tool calling, JSON schema, and grammar-constrained output.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enable Jinja chat templates (--jinja), tool calling, JSON schema, and grammar-constrained output.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>On by default. Passes --jinja and supports OpenAI tools, response_format JSON schemas, and GBNF grammars (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embeddings and reranking</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embeddings and reranking</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Expose /v1/embeddings and /v1/rerank using --embeddings and --reranking when supported.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Expose /v1/embeddings and /v1/rerank using --embeddings and --reranking when supported.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>On by default. Enables text embeddings and document reranking endpoints for local apps when supported by the engine build.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Multi-model router mode</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Multi-model router mode</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Serve multiple models from your models folder on demand using llama-server router mode (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Serve multiple models from your models folder on demand using llama-server router mode (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Off by default. Uses --models-dir, --models-max, and --models-autoload so llama-server can switch between installed models automatically.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Speculative decoding</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Speculative decoding</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Speed up text generation by pairing the active chat model with a smaller draft model (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Speed up text generation by pairing the active chat model with a smaller draft model (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Off by default. Uses a smaller installed chat model as a draft model (--model-draft) to propose tokens faster when supported.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Draft model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Draft model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatic (smallest installed)</value></data>
 </root>

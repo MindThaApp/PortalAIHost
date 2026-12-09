@@ -473,6 +473,13 @@
                 </InfoBar.Content>
             </InfoBar>
             <InfoBar
+                x:Name="ModelsSystemDrivePagefileBar"
+                Title="{x:Bind ViewModel.SystemDrivePagefileWarningTitle, Mode=OneWay}"
+                Message="{x:Bind ViewModel.SystemDrivePagefileWarningMessage, Mode=OneWay}"
+                Severity="Warning"
+                IsClosable="True"
+                IsOpen="{x:Bind ViewModel.HasSystemDrivePagefileWarning, Mode=TwoWay}" />
+            <InfoBar
                 x:Name="ModelsDesktopReserveBar"
                 x:Uid="DesktopReserveBar"
                 Severity="Warning"

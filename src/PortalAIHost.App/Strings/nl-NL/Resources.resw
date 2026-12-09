@@ -2017,4 +2017,49 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modellen gebruiken {2} gekoppeld ({0}). {1} vrij op die schijf.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modellen gebruiken {2} in {0} ({3} gekoppeld). {1} vrij op die schijf.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Het grafische stuurprogramma maakt nog geheugen vrij; start Windows opnieuw als dit niet verdwijnt</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Weinig vrije ruimte op Windows-schijf</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Schijf {0} heeft {1} vrij (minder dan {2}). Het laden van een groot Vulkan unified-memory-model kan het Windows-wisselbestand sterk vergroten; maak ruimte vrij op {0} om laadfouten te voorkomen.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Enginefuncties</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Schakel ingebouwde llama-server-mogelijkheden in of uit. Opties die niet door de geïnstalleerde engine-build worden ondersteund, worden automatisch uitgeschakeld.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Sommige functies zijn uitgeschakeld omdat de geïnstalleerde engine-build ze niet ondersteunt.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Visieprojector</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visieprojector</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Koppel bijbehorende multimodale projectoren (--mmproj) zodat visiemodellen afbeeldingen kunnen lezen.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Koppel bijbehorende multimodale projectoren (--mmproj) zodat visiemodellen afbeeldingen kunnen lezen.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Standaard aan. Koppelt bijbehorende mmproj-GGUF-bestanden via --mmproj bij het laden van visiemodellen. Zet uit om alleen tekst te draaien en geheugen te besparen.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Toolaanroepen en JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Toolaanroepen en JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schakel Jinja-chatsjablonen (--jinja), toolaanroepen, JSON-schema en door grammatica begrensde uitvoer in.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Schakel Jinja-chatsjablonen (--jinja), toolaanroepen, JSON-schema en door grammatica begrensde uitvoer in.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Standaard aan. Geeft --jinja door en ondersteunt OpenAI-tools, response_format-JSON-schema's en GBNF-grammatica's (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embeddings en herordenen</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embeddings en herordenen</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stel /v1/embeddings en /v1/rerank beschikbaar via --embeddings en --reranking indien ondersteund.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stel /v1/embeddings en /v1/rerank beschikbaar via --embeddings en --reranking indien ondersteund.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Standaard aan. Activeert tekst-embeddings en documentherordening voor lokale apps wanneer de engine-build dit ondersteunt.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Multi-model routermodus</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Multi-model routermodus</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bedien meerdere modellen uit uw modellenmap op aanvraag via de llama-server-routermodus (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bedien meerdere modellen uit uw modellenmap op aanvraag via de llama-server-routermodus (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Standaard uit. Gebruikt --models-dir, --models-max en --models-autoload zodat llama-server automatisch tussen geïnstalleerde modellen kan wisselen.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Speculatief decoderen</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Speculatief decoderen</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Versnel tekstgeneratie door het actieve chatmodel te koppelen aan een kleiner conceptmodel (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Versnel tekstgeneratie door het actieve chatmodel te koppelen aan een kleiner conceptmodel (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Standaard uit. Gebruikt een kleiner geïnstalleerd chatmodel als conceptmodel (--model-draft) om tokens sneller voor te stellen.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Conceptmodel</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Conceptmodel</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisch (kleinste geïnstalleerde)</value></data>
 </root>

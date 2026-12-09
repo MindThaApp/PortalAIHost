@@ -2017,4 +2017,49 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller använder {2} länkat ({0}). {1} är ledigt på den enheten.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller använder {2} i {0} ({3} länkade). {1} är ledigt på den enheten.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafikdrivrutinen frigör fortfarande minne; starta om Windows om det inte släpper</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Lite ledigt utrymme på Windows-enheten</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Enheten {0} har {1} ledigt (mindre än {2}). Att läsa in en stor Vulkan-modell med enhetligt minne kan utöka Windows växlingsfil kraftigt; frigör utrymme på {0} för att undvika inläsningsfel.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Motorfunktioner</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Slå på eller av medföljande llama-server-funktioner. Alternativ som inte stöds av den installerade motorversionen inaktiveras automatiskt.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Vissa funktioner är inaktiverade eftersom den installerade motorversionen inte annonserar dem.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Bildprojektor</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bildprojektor</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Anslut tillhörande multimodala projektorer (--mmproj) så att bildmodeller kan läsa bilder.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anslut tillhörande multimodala projektorer (--mmproj) så att bildmodeller kan läsa bilder.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>På som standard. Kopplar tillhörande mmproj GGUF-filer via --mmproj när bildmodeller laddas. Stäng av för att köra enbart text och spara minne.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Verktygsanrop och JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Verktygsanrop och JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Aktivera Jinja-chattmallar (--jinja), verktygsanrop, JSON-schema och grammatikstyrd utdata.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aktivera Jinja-chattmallar (--jinja), verktygsanrop, JSON-schema och grammatikstyrd utdata.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>På som standard. Skickar --jinja och stöder OpenAI-verktyg, response_format JSON-scheman och GBNF-grammatik (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Inbäddningar och omrankning</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Inbäddningar och omrankning</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Exponera /v1/embeddings och /v1/rerank med --embeddings och --reranking när det stöds.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Exponera /v1/embeddings och /v1/rerank med --embeddings och --reranking när det stöds.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>På som standard. Aktiverar textinbäddningar och dokumentomrankning för lokala appar när motorversionen stöder det.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Routerläge för flera modeller</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Routerläge för flera modeller</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Betjäna flera modeller från din modellmapp vid behov med llama-server-routerläge (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Betjäna flera modeller från din modellmapp vid behov med llama-server-routerläge (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Av som standard. Använder --models-dir, --models-max och --models-autoload så att llama-server automatiskt växlar mellan installerade modeller.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Spekulativ avkodning</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Spekulativ avkodning</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Snabba upp textgenerering genom att para den aktiva chattmodellen med en mindre utkastmodell (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Snabba upp textgenerering genom att para den aktiva chattmodellen med en mindre utkastmodell (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Av som standard. Använder en mindre installerad chattmodell som utkastmodell (--model-draft) för att föreslå token snabbare.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Utkastmodell</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Utkastmodell</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj vilken installerad chattmodell som fungerar som utkastmodell för spekulativ avkodning.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Välj vilken installerad chattmodell som fungerar som utkastmodell för spekulativ avkodning.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisk (minsta installerade)</value></data>
 </root>

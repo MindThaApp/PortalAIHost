@@ -55,6 +55,28 @@ public sealed class LlamaEngineCapabilities
         Supports("--load-mode")
         && (SupportedLoadModes.Count == 0 || SupportedLoadModes.Contains(mode));
 
+    public bool SupportsVisionMmproj => SupportsAny("--mmproj", "-mm");
+    public bool SupportsJinja => Supports("--jinja");
+    public bool SupportsGrammar => SupportsAny("--grammar", "--grammar-file");
+    public bool SupportsJsonSchema => SupportsAny("--json-schema", "-j");
+    public bool SupportsToolCallingAndGrammar => SupportsJinja && (SupportsGrammar || SupportsJsonSchema);
+    public bool SupportsEmbeddings => SupportsAny("--embeddings", "--embedding");
+    public bool SupportsRerank => SupportsAny("--rerank", "--reranking");
+    public bool SupportsRouterMode => Supports("--models-dir") && Supports("--models-max");
+    public bool SupportsSpeculativeDraft => SupportsAny("--model-draft", "--spec-draft-model", "-md");
+
+    public Portal.AiHost.Contracts.LlamaEngineFeatureCapabilities ToFeatureCapabilities() => new()
+    {
+        Probed = SupportedFlags.Count > 0,
+        VisionMmproj = SupportsVisionMmproj,
+        ToolCallingAndGrammar = SupportsToolCallingAndGrammar,
+        Embeddings = SupportsEmbeddings,
+        Rerank = SupportsRerank,
+        EmbeddingsAndRerank = SupportsEmbeddings && SupportsRerank,
+        RouterMode = SupportsRouterMode,
+        SpeculativeDecoding = SupportsSpeculativeDraft,
+    };
+
     /// <summary>
     /// Selects the <c>--load-mode</c> value to pass to <c>llama-server</c>.
     /// Defaults to <c>dio</c> -> <c>none</c> -> <c>mmap</c> -> <c>auto</c> (skipping <c>dio</c> when <paramref name="allowDirectIo"/> is false),

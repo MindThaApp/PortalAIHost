@@ -2231,11 +2231,18 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             if (!_connected) throw new HostUnavailableException();
     }
 
+    /// <summary>Custom host status snapshot for UI tests (null builds the default fake status).</summary>
+    public HostStatus? StatusOverride { get; set; }
+
     private HostSnapshot Snapshot()
     {
         lock (_gate)
         {
             if (!_connected) return HostSnapshot.NoHost;
+            if (StatusOverride is { } statusOverride)
+            {
+                return new HostSnapshot(true, statusOverride, _safeMode);
+            }
             var active = _models.FirstOrDefault(m => m.Id == _activeId);
             var downloading = _downloads.Values.Any(d => d.State == "downloading");
             var loaded = _loadedNow ?? Scenario is FakeScenario.Loaded or FakeScenario.ApprovalPending or FakeScenario.PausedForGpu;
@@ -2279,6 +2286,19 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     /// <summary>Custom hardware view for Settings tests. Null returns a sample with an AMD RX 6600 and probed encoders.</summary>
     public HardwareView? HardwareOverride { get; set; }
 
+    /// <summary>Probed llama-server capabilities returned in <see cref="GetHardwareAsync"/> when <see cref="HardwareOverride"/> is null.</summary>
+    public LlamaEngineFeatureCapabilities? LlamaFeatures { get; set; } = new()
+    {
+        Probed = true,
+        VisionMmproj = true,
+        ToolCallingAndGrammar = true,
+        Embeddings = true,
+        Rerank = true,
+        EmbeddingsAndRerank = true,
+        RouterMode = true,
+        SpeculativeDecoding = true,
+    };
+
     public int HardwareProbeCalls { get; private set; }
     public List<string> FlavourDownloads { get; } = new();
     public List<string> FlavourCancels { get; } = new();
@@ -2315,6 +2335,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             ],
             NvidiaCudaOffer = false,
             SmartAppControlState = "off",
+            LlamaFeatures = LlamaFeatures,
             Encoders = new MediaEncoderList
             {
                 Data =

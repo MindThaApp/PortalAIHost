@@ -112,6 +112,7 @@ internal static class Program
                     smartAppControl: SmartAppControl),
                 FaceAnalyser = vision.Faces,
                 VisionEmbedder = vision.Embedder,
+                LlamaFeatures = () => ResolveLlamaFeatures(bundledEngineExes),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -355,6 +356,25 @@ internal static class Program
                 return new EngineBinary(RuntimeProbe.Vulkan, Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName));
             },
         });
+
+    private static LlamaEngineFeatureCapabilities? ResolveLlamaFeatures(IReadOnlyList<string> engineExes)
+    {
+        foreach (var exe in engineExes)
+        {
+            if (string.IsNullOrWhiteSpace(exe) || !File.Exists(exe))
+            {
+                continue;
+            }
+
+            var caps = LlamaCapabilitiesCache.Shared.GetCapabilitiesAsync(exe, CancellationToken.None).GetAwaiter().GetResult();
+            if (caps is not null)
+            {
+                return caps.ToFeatureCapabilities();
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>Folder name the host creates (and marks) inside a models folder the user picked.</summary>
     public const string StoreFolderName = ModelStore.UserFolderName;

@@ -2020,4 +2020,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>मॉडल {2} लिंक किए गए उपयोग करते हैं ({0})। उस ड्राइव पर {1} खाली है।</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>मॉडल {0} में {2} उपयोग करते हैं ({3} लिंक किए गए)। उस ड्राइव पर {1} खाली है।</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>ग्राफ़िक्स ड्राइवर अभी भी मेमोरी खाली कर रहा है; यदि यह साफ़ न हो तो Windows को पुनः प्रारंभ करें</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows ड्राइव पर कम खाली स्थान</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>ड्राइव {0} पर {1} खाली है ({2} से कम)। बड़ा Vulkan यूनिफ़ाइड-मेमोरी मॉडल लोड करने से Windows पेजफ़ाइल काफ़ी बढ़ सकती है; लोड विफलता से बचने के लिए {0} पर स्थान खाली करें।</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>इंजन सुविधाएँ</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>बंडल की गई llama-server क्षमताओं को चालू या बंद करें। इंस्टॉल किए गए इंजन बिल्ड द्वारा समर्थित न होने वाले विकल्प अपने आप अक्षम हो जाते हैं।</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>कुछ सुविधाएँ अक्षम हैं क्योंकि इंस्टॉल किया गया इंजन बिल्ड उनका समर्थन नहीं दर्शाता।</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>विज़न प्रोजेक्टर</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>विज़न प्रोजेक्टर</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>साथी मल्टीमॉडल प्रोजेक्टर (--mmproj) जोड़ें ताकि विज़न मॉडल चित्र पढ़ सकें।</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>साथी मल्टीमॉडल प्रोजेक्टर (--mmproj) जोड़ें ताकि विज़न मॉडल चित्र पढ़ सकें।</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से चालू। विज़न मॉडल लोड करते समय --mmproj के माध्यम से साथी mmproj GGUF फ़ाइलें जोड़ता है। केवल टेक्स्ट और कम मेमोरी के लिए बंद करें।</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>टूल कॉलिंग और JSON स्कीमा</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>टूल कॉलिंग और JSON स्कीमा</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja चैट टेम्पलेट (--jinja), टूल कॉलिंग, JSON स्कीमा और व्याकरण-सीमित आउटपुट सक्षम करें।</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja चैट टेम्पलेट (--jinja), टूल कॉलिंग, JSON स्कीमा और व्याकरण-सीमित आउटपुट सक्षम करें।</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से चालू। --jinja पास करता है और OpenAI टूल्स, response_format JSON स्कीमा व GBNF व्याकरण (--grammar) का समर्थन करता है।</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>एम्बेडिंग और रीरैंकिंग</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>एम्बेडिंग और रीरैंकिंग</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>समर्थित होने पर --embeddings और --reranking का उपयोग करके /v1/embeddings और /v1/rerank उपलब्ध कराएँ।</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>समर्थित होने पर --embeddings और --reranking का उपयोग करके /v1/embeddings और /v1/rerank उपलब्ध कराएँ।</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से चालू। इंजन बिल्ड द्वारा समर्थित होने पर स्थानीय ऐप्स के लिए टेक्स्ट एम्बेडिंग और दस्तावेज़ रीरैंकिंग सक्षम करता है।</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>मल्टी-मॉडल राउटर मोड</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>मल्टी-मॉडल राउटर मोड</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server राउटर मोड (--models-dir) का उपयोग करके मॉडल फ़ोल्डर से माँग पर अनेक मॉडल चलाएँ।</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server राउटर मोड (--models-dir) का उपयोग करके मॉडल फ़ोल्डर से माँग पर अनेक मॉडल चलाएँ।</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद। इंस्टॉल किए गए मॉडलों के बीच स्वतः स्विच करने के लिए --models-dir, --models-max और --models-autoload का उपयोग करता है।</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>स्पेक्युलेटिव डिकोडिंग</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>स्पेक्युलेटिव डिकोडिंग</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सक्रिय चैट मॉडल के साथ छोटे ड्राफ़्ट मॉडल (--model-draft) को जोड़कर टेक्स्ट निर्माण तेज़ करें।</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सक्रिय चैट मॉडल के साथ छोटे ड्राफ़्ट मॉडल (--model-draft) को जोड़कर टेक्स्ट निर्माण तेज़ करें।</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>डिफ़ॉल्ट रूप से बंद। समर्थित होने पर तेज़ टोकन प्रस्ताव के लिए छोटे इंस्टॉल किए गए चैट मॉडल को ड्राफ़्ट मॉडल (--model-draft) के रूप में उपयोग करता है।</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>ड्राफ़्ट मॉडल</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ड्राफ़्ट मॉडल</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>चुनें कि स्पेक्युलेटिव डिकोडिंग के लिए कौन सा इंस्टॉल किया गया चैट मॉडल ड्राफ़्ट मॉडल बनेगा।</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>चुनें कि स्पेक्युलेटिव डिकोडिंग के लिए कौन सा इंस्टॉल किया गया चैट मॉडल ड्राफ़्ट मॉडल बनेगा।</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>स्वचालित (सबसे छोटा इंस्टॉल किया गया)</value></data>
 </root>

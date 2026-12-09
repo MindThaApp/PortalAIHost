@@ -2017,4 +2017,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>โมเดลใช้พื้นที่ {2} แบบเชื่อมโยง ({0}) ไดรฟ์นั้นว่าง {1}</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>โมเดลใช้พื้นที่ {2} ใน {0} (เชื่อมโยง {3}) ไดรฟ์นั้นว่าง {1}</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>ไดรเวอร์กราฟิกยังคงคืนหน่วยความจำอยู่ โปรดรีสตาร์ท Windows หากไม่หาย</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>พื้นที่ว่างบนไดรฟ์ Windows เหลือน้อย</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>ไดรฟ์ {0} มีพื้นที่ว่าง {1} (น้อยกว่า {2}) การโหลดโมเดล Vulkan แบบหน่วยความจำรวมขนาดใหญ่อาจขยายไฟล์เพจของ Windows อย่างมาก โปรดเพิ่มพื้นที่ว่างบน {0} เพื่อหลีกเลี่ยงความล้มเหลวในการโหลด</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>ฟีเจอร์ของเอนจิน</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>เปิดหรือปิดความสามารถที่มากับ llama-server ตัวเลือกที่เอนจินที่ติดตั้งไม่รองรับจะถูกปิดใช้งานโดยอัตโนมัติ</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>บางฟีเจอร์ถูกปิดใช้งานเนื่องจากบิลด์เอนจินที่ติดตั้งไม่ได้ระบุการรองรับ</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>โปรเจกเตอร์การมองเห็น</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โปรเจกเตอร์การมองเห็น</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แนบโปรเจกเตอร์มัลติโมดอลคู่กัน (--mmproj) เพื่อให้โมเดลวิชันอ่านรูปภาพได้</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แนบโปรเจกเตอร์มัลติโมดอลคู่กัน (--mmproj) เพื่อให้โมเดลวิชันอ่านรูปภาพได้</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>เปิดเป็นค่าเริ่มต้น เชื่อมต่อไฟล์ mmproj GGUF คู่กันผ่าน --mmproj เมื่อโหลดโมเดลวิชัน ปิดเพื่อใช้เฉพาะข้อความและประหยัดหน่วยความจำ</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>การเรียกใช้เครื่องมือและสคีมา JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การเรียกใช้เครื่องมือและสคีมา JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดใช้เทมเพลตแชต Jinja (--jinja) การเรียกเครื่องมือ สคีมา JSON และเอาต์พุตที่จำกัดด้วยไวยากรณ์</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดใช้เทมเพลตแชต Jinja (--jinja) การเรียกเครื่องมือ สคีมา JSON และเอาต์พุตที่จำกัดด้วยไวยากรณ์</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>เปิดเป็นค่าเริ่มต้น ส่งค่า --jinja และรองรับเครื่องมือ OpenAI สคีมา JSON response_format และไวยากรณ์ GBNF (--grammar)</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>เอ็มเบ็ดดิงและการจัดอันดับใหม่</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เอ็มเบ็ดดิงและการจัดอันดับใหม่</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดปลายทาง /v1/embeddings และ /v1/rerank ด้วย --embeddings และ --reranking เมื่อรองรับ</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดปลายทาง /v1/embeddings และ /v1/rerank ด้วย --embeddings และ --reranking เมื่อรองรับ</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>เปิดเป็นค่าเริ่มต้น เปิดใช้เอ็มเบ็ดดิงข้อความและการจัดอันดับเอกสารใหม่สำหรับแอปในเครื่องเมื่อเอนจินรองรับ</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>โหมดเราเตอร์หลายโมเดล</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โหมดเราเตอร์หลายโมเดล</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ให้บริการหลายโมเดลจากโฟลเดอร์โมเดลตามต้องการด้วยโหมดเราเตอร์ของ llama-server (--models-dir)</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ให้บริการหลายโมเดลจากโฟลเดอร์โมเดลตามต้องการด้วยโหมดเราเตอร์ของ llama-server (--models-dir)</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>ปิดเป็นค่าเริ่มต้น ใช้ --models-dir, --models-max และ --models-autoload เพื่อให้ llama-server สลับระหว่างโมเดลที่ติดตั้งโดยอัตโนมัติ</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>การถอดรหัสเชิงคาดการณ์</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การถอดรหัสเชิงคาดการณ์</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เร่งการสร้างข้อความโดยจับคู่โมเดลแชตที่ใช้งานอยู่กับโมเดลร่างขนาดเล็กกว่า (--model-draft)</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เร่งการสร้างข้อความโดยจับคู่โมเดลแชตที่ใช้งานอยู่กับโมเดลร่างขนาดเล็กกว่า (--model-draft)</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>ปิดเป็นค่าเริ่มต้น ใช้โมเดลแชตที่ติดตั้งขนาดเล็กกว่าเป็นโมเดลร่าง (--model-draft) เพื่อเสนอโทเค็นเร็วขึ้น</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>โมเดลร่าง</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โมเดลร่าง</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกโมเดลแชตที่ติดตั้งซึ่งทำหน้าที่เป็นโมเดลร่างสำหรับการถอดรหัสเชิงคาดการณ์</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกโมเดลแชตที่ติดตั้งซึ่งทำหน้าที่เป็นโมเดลร่างสำหรับการถอดรหัสเชิงคาดการณ์</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>อัตโนมัติ (ขนาดเล็กที่สุดที่ติดตั้ง)</value></data>
 </root>

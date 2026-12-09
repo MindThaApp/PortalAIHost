@@ -219,6 +219,19 @@ public static class RequestValidator
             }
         }
 
+        if (request.Grammar is { } grammar)
+        {
+            if (string.IsNullOrWhiteSpace(grammar))
+            {
+                throw Invalid("grammar must not be empty.", "grammar");
+            }
+
+            if (System.Text.Encoding.UTF8.GetByteCount(grammar) > 128 * 1024)
+            {
+                throw Invalid("grammar must be at most 128 KB.", "grammar");
+            }
+        }
+
         ValidateTools(request.Tools);
 
         if (request.ReasoningEffort is { } effort && Array.IndexOf(ReasoningEfforts, effort) < 0)
@@ -309,6 +322,36 @@ public static class RequestValidator
         {
             throw Invalid("encoding_format must be float or base64.", "encoding_format");
         }
+    }
+
+    /// <summary>Checks a rerank request (query, documents count, empty items, top_n).</summary>
+    public static void ValidateRerank(RerankRequest request, int maxBatchInputs)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (string.IsNullOrWhiteSpace(request.Query))
+        {
+            throw Invalid("query must not be empty.", "query");
+        }
+
+        if (request.Documents is not { Count: > 0 })
+        {
+            throw Invalid("documents must contain at least one document.", "documents");
+        }
+
+        if (request.Documents.Count > maxBatchInputs)
+        {
+            throw Invalid($"documents allows at most {maxBatchInputs} items.", "documents");
+        }
+
+        for (var i = 0; i < request.Documents.Count; i++)
+        {
+            if (string.IsNullOrEmpty(request.Documents[i]))
+            {
+                throw Invalid("documents items must not be empty.", $"documents[{i}]");
+            }
+        }
+
+        Positive(request.TopN, "top_n");
     }
 
     private static void Positive(int? value, string param)

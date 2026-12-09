@@ -2017,4 +2017,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Модели используют {2} по ссылке ({0}). На этом диске свободно {1}.</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Модели занимают {2} в {0} ({3} по ссылке). На этом диске свободно {1}.</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>Графический драйвер всё ещё освобождает память; перезагрузите Windows, если это не пройдёт</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Мало свободного места на диске Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>На диске {0} свободно {1} (меньше {2}). Загрузка крупной модели Vulkan в объединённую память может сильно увеличить файл подкачки Windows; освободите место на {0}, чтобы избежать ошибок загрузки.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Возможности движка</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Включайте и отключайте встроенные функции llama-server. Параметры, не поддерживаемые установленной сборкой движка, отключаются автоматически.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Некоторые функции отключены, так как установленная сборка движка не поддерживает их.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Проектор зрения</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Проектор зрения</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Подключать сопутствующие мультимодальные проекторы (--mmproj), чтобы модели зрения могли читать изображения.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Подключать сопутствующие мультимодальные проекторы (--mmproj), чтобы модели зрения могли читать изображения.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Включено по умолчанию. Подключает сопутствующие файлы mmproj GGUF через --mmproj при загрузке моделей зрения. Отключите для работы только с текстом и экономии памяти.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Вызов инструментов и JSON-схема</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вызов инструментов и JSON-схема</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Включить шаблоны чата Jinja (--jinja), вызов инструментов, JSON-схему и вывод по грамматике.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Включить шаблоны чата Jinja (--jinja), вызов инструментов, JSON-схему и вывод по грамматике.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Включено по умолчанию. Передаёт --jinja и поддерживает инструменты OpenAI, схемы JSON response_format и грамматики GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Эмбеддинги и переранжирование</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Эмбеддинги и переранжирование</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Предоставлять /v1/embeddings и /v1/rerank с помощью --embeddings и --reranking при поддержке.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Предоставлять /v1/embeddings и /v1/rerank с помощью --embeddings и --reranking при поддержке.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Включено по умолчанию. Включает конечные точки текстовых эмбеддингов и переранжирования документов для локальных приложений.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Многомодельный режим маршрутизатора</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Многомодельный режим маршрутизатора</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Обслуживать несколько моделей из папки моделей по запросу в режиме маршрутизатора llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Обслуживать несколько моделей из папки моделей по запросу в режиме маршрутизатора llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Отключено по умолчанию. Использует --models-dir, --models-max и --models-autoload для автоматического переключения между установленными моделями.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Спекулятивное декодирование</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Спекулятивное декодирование</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ускорить генерацию текста, объединяя активную модель чата с меньшей черновой моделью (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ускорить генерацию текста, объединяя активную модель чата с меньшей черновой моделью (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Отключено по умолчанию. Использует меньшую установленную модель чата в качестве черновой модели (--model-draft) для более быстрого подбора токенов.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Черновая модель</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Черновая модель</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Выберите установленную модель чата, используемую как черновую модель при спекулятивном декодировании.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Выберите установленную модель чата, используемую как черновую модель при спекулятивном декодировании.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Автоматически (наименьшая установленная)</value></data>
 </root>

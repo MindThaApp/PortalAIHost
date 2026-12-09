@@ -89,7 +89,10 @@ public sealed class TestHost : IAsyncDisposable
         bool withModels = true, int parallelSlots = 1, HostSettings? settings = null, IEaseOffSensors? sensors = null,
         bool secondSlot = false, FakeEngineOptions? chat2 = null, IHardwareProbe? hardware = null,
         Portal.AiHost.Core.Voice.VoiceService? voice = null, Portal.AiHost.Core.Backends.ExternalBackendHub? external = null,
-        Portal.AiHost.Core.Remote.Peers.PeerHostHub? peerHosts = null, GpuPressureTracker? gpuPressure = null)
+        Portal.AiHost.Core.Remote.Peers.PeerHostHub? peerHosts = null, GpuPressureTracker? gpuPressure = null,
+        Func<LlamaEngineFeatureCapabilities?>? llamaCapabilities = null,
+        Func<string?>? modelsDirectory = null,
+        Func<ActiveModel, HostSettings?, CancellationToken, Task<string?>>? draftModelResolver = null)
     {
         var host = new TestHost();
         host.Voice = voice;
@@ -123,6 +126,9 @@ public sealed class TestHost : IAsyncDisposable
             ExternalBackends = external,
             PeerHosts = peerHosts,
             GpuPressure = gpuPressure,
+            LlamaEngineCapabilitiesProvider = llamaCapabilities,
+            ModelsDirectoryProvider = modelsDirectory,
+            DraftModelResolver = draftModelResolver,
             AppControls = (external is null && peerHosts is null) ? null : host.Registry,
         });
         if (settings is not null)

@@ -19,6 +19,7 @@ public static class AppServices
     public static WinUiDialogService Dialogs { get; private set; } = null!;
     public static IHostControl Host { get; private set; } = null!;
     public static IFolderOpener Folders { get; } = new ExplorerFolderOpener();
+    public static ISystemDriveSpaceProbe SystemDriveSpace { get; set; } = new WindowsSystemDriveSpaceProbe();
     public static WinUiModelFilePicker FilePicker { get; } = new();
     public static ShellViewModel Shell { get; private set; } = null!;
     /// <summary>Decides whether the "update available" bar shows. A no-op outside a packaged install.</summary>

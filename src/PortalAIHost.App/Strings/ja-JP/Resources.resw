@@ -2002,4 +2002,49 @@
   <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>モデルはリンク済みの {2} を使用します（{0}）。そのドライブの空き容量は {1} です。</value></data>
   <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>モデルは {0} の {2} を使用します（リンク済み {3}）。そのドライブの空き容量は {1} です。</value></data>
   <data name="Vm_TeardownStalled" xml:space="preserve"><value>グラフィックスドライバーがまだメモリを解放しています。解消しない場合は Windows を再起動してください</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows ドライブの空き容量不足</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>ドライブ {0} の空き容量は {1} です（{2} 未満）。大容量の Vulkan ユニファイドメモリモデルを読み込むと Windows のページファイルが大きく拡張される可能性があるため、読み込み失敗を防ぐには {0} の空き容量を増やしてください。</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>エンジン機能</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>同梱の llama-server の機能を有効または無効にします。インストール済みエンジンビルドで未対応の項目は自動的に無効になります。</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>インストール済みのエンジンビルドが対応していないため、一部の機能は無効になっています。</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>ビジョンプロジェクター</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ビジョンプロジェクター</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>対応するマルチモーダルプロジェクター（--mmproj）を接続し、ビジョンモデルが画像を読み取れるようにします。</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>対応するマルチモーダルプロジェクター（--mmproj）を接続し、ビジョンモデルが画像を読み取れるようにします。</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>既定でオンです。ビジョンモデルの読み込み時に対応 mmproj GGUF ファイルを --mmproj で接続します。テキストのみにしてメモリを節約する場合はオフにしてください。</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>ツール呼び出しと JSON スキーマ</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ツール呼び出しと JSON スキーマ</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja チャットテンプレート（--jinja）、ツール呼び出し、JSON スキーマ、文法制約出力を有効にします。</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja チャットテンプレート（--jinja）、ツール呼び出し、JSON スキーマ、文法制約出力を有効にします。</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>既定でオンです。--jinja を渡し、OpenAI ツール、response_format JSON スキーマ、GBNF 文法（--grammar）に対応します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>埋め込みとリランキング</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>埋め込みとリランキング</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>対応時に --embeddings と --reranking を使用して /v1/embeddings と /v1/rerank を公開します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>対応時に --embeddings と --reranking を使用して /v1/embeddings と /v1/rerank を公開します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>既定でオンです。エンジンビルドが対応している場合、ローカルアプリ向けにテキスト埋め込みとドキュメントリランキングを有効にします。</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>マルチモデル ルーターモード</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>マルチモデル ルーターモード</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server のルーターモード（--models-dir）を使い、モデルフォルダー内の複数モデルをオンデマンドで提供します。</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server のルーターモード（--models-dir）を使い、モデルフォルダー内の複数モデルをオンデマンドで提供します。</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>既定でオフです。--models-dir、--models-max、--models-autoload を使用してインストール済みモデルを自動で切り替えます。</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>投機的デコーディング</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>投機的デコーディング</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アクティブなチャットモデルとより小さなドラフトモデル（--model-draft）を組み合わせてテキスト生成を高速化します。</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アクティブなチャットモデルとより小さなドラフトモデル（--model-draft）を組み合わせてテキスト生成を高速化します。</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>既定でオフです。対応時に小さなインストール済みチャットモデルをドラフトモデル（--model-draft）として使い、トークン提案を高速化します。</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>ドラフトモデル</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ドラフトモデル</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自動（インストール済みの最小モデル）</value></data>
 </root>

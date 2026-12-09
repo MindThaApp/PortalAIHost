@@ -27,7 +27,7 @@ public static class ToolRouteScopes
             return Has(ToolScopes.Chat);
         }
 
-        if (method == "POST" && path == Routes.Embeddings)
+        if (method == "POST" && path is Routes.Embeddings or Routes.Rerank)
         {
             return Has(ToolScopes.Embeddings);
         }
