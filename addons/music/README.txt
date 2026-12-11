@@ -17,3 +17,11 @@ Events: ready, probe, progress, output, done, cancelled, unloaded, error.
 The worker reads sources only from the work folder the Host names, and writes only new 32-bit float WAV files there.
 
 Tests: python -I -m unittest discover -s tests   (uses the built-in self-test backend, no torch needed)
+
+KNOWN-UNVERIFIED (not run on real hardware yet)
+- The real ACE-Step and Demucs weights have never been loaded by this worker. Everything above was tested with the
+  built-in self-test backend only (no torch). Real generation, stem separation, timings and memory use are unmeasured.
+- The arguments the ACE-Step backend passes for extend (and loop) were written from the model's documentation and
+  memory, not checked against a running model. Expect to adjust them on first real use.
+- The model.json hashes, the installer's pinned requirements and the idle-unload behaviour with a real GPU model
+  are untested outside the self-test backend.
