@@ -19,6 +19,8 @@ public sealed class ControlPipeClient : IAsyncDisposable
     private readonly CancellationTokenSource _stop = new();
     private Task _reader = Task.CompletedTask;
     private long _nextId;
+    private int _ended;
+    private int _disposed;
 
     private ControlPipeClient(NamedPipeClientStream pipe) => _pipe = pipe;
 
@@ -193,7 +195,7 @@ public sealed class ControlPipeClient : IAsyncDisposable
         EventReceived += Handler;
         try
         {
-            using var stopper = ct.Register(() => ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None).Observe("pipe.try_it_cancel"));
+            using var stopper = ct.Register(() => _ = TryCancelQuietlyAsync());
             var answer = await ExchangeAsync(ControlTypes.TryItStream,
                 JsonSerializer.SerializeToElement(new TryItRequest { Request = request, RunId = runId }, AiHostJsonContext.Default.TryItRequest),
                 CancellationToken.None).ConfigureAwait(false);
@@ -234,12 +236,36 @@ public sealed class ControlPipeClient : IAsyncDisposable
         answer.Payload is { } p ? p.Deserialize(info) ?? throw new InvalidDataException("Empty answer.")
             : throw new InvalidDataException("The host sent no payload.");
 
+    private async Task TryCancelQuietlyAsync()
+    {
+        try
+        {
+            await ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException
+            or OperationCanceledException or ControlPipeException)
+        {
+        }
+    }
+
     /// <summary>Sends any envelope type and waits for the matching answer. Error answers throw.</summary>
     public async Task<ControlEnvelope> ExchangeAsync(string type, JsonElement? payload, CancellationToken ct = default)
     {
+        if (Volatile.Read(ref _ended) != 0)
+        {
+            throw new IOException("The connection to Portal AI Host ended.");
+        }
+
         var id = "c" + Interlocked.Increment(ref _nextId).ToString(System.Globalization.CultureInfo.InvariantCulture);
         var tcs = new TaskCompletionSource<ControlEnvelope>(TaskCreationOptions.RunContinuationsAsynchronously);
         _waiting[id] = tcs;
+        if (Volatile.Read(ref _ended) != 0)
+        {
+            _waiting.TryRemove(id, out _);
+            tcs.TrySetCanceled();
+            throw new IOException("The connection to Portal AI Host ended.");
+        }
+
         try
         {
             await ControlPipe.WriteAsync(_pipe, new ControlEnvelope { Id = id, Type = type, Payload = payload }, _writeGate, ct)
@@ -256,6 +282,12 @@ public sealed class ControlPipeClient : IAsyncDisposable
         finally
         {
             _waiting.TryRemove(id, out _);
+            // Cancel if still pending and observe any exception set concurrently by ReadLoopAsync so GC never sees an UnobservedTaskException.
+            tcs.TrySetCanceled();
+            if (tcs.Task.IsFaulted)
+            {
+                _ = tcs.Task.Exception;
+            }
         }
     }
 
@@ -286,15 +318,19 @@ public sealed class ControlPipeClient : IAsyncDisposable
                 Dispatch(envelope);
             }
         }
-        catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException)
+        catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException or InvalidOperationException)
         {
         }
         finally
         {
+            Volatile.Write(ref _ended, 1);
             await pending.DisposeAsync().ConfigureAwait(false);
-            foreach (var tcs in _waiting.Values)
+            foreach (var key in _waiting.Keys)
             {
-                tcs.TrySetException(new IOException("The connection to Portal AI Host ended."));
+                if (_waiting.TryRemove(key, out var tcs))
+                {
+                    tcs.TrySetException(new IOException("The connection to Portal AI Host ended."));
+                }
             }
 
             Disconnected?.Invoke(this, EventArgs.Empty);
@@ -344,14 +380,35 @@ public sealed class ControlPipeClient : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        if (_stop.IsCancellationRequested)
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
         {
             return;
         }
 
-        await _stop.CancelAsync().ConfigureAwait(false);
-        await _pipe.DisposeAsync().ConfigureAwait(false);
-        await _reader.ConfigureAwait(false);
+        try
+        {
+            await _stop.CancelAsync().ConfigureAwait(false);
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+
+        try
+        {
+            await _pipe.DisposeAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException)
+        {
+        }
+
+        try
+        {
+            await _reader.ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
+
         _stop.Dispose();
         _writeGate.Dispose();
     }
