@@ -87,6 +87,12 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         }
     }
 
+    private async void OnA1111Save(object sender, RoutedEventArgs e) =>
+        await WorksWith.A1111.SaveCommand.ExecuteAsync(null);
+
+    private async void OnA1111Test(object sender, RoutedEventArgs e) =>
+        await WorksWith.A1111.TestConnectionCommand.ExecuteAsync(null);
+
     private async void OnAddDetected(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: string address }) return;

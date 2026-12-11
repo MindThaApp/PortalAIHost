@@ -1127,6 +1127,30 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Créer un code pour associer un nouvel appareil</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Envoyer les rapports d’incident pour aider à corriger les problèmes</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser un appareil à décharger un modèle utilisé par vos propres applications</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Utilisez un serveur Automatic1111 ou Forge WebUI en cours d'exécution sur ce PC ou votre réseau local comme moteur de génération. Portal AI Host ne le lance ni ne l'installe jamais.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Activé</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Activer Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Activez cette option pour exposer les modèles Automatic1111 ou Forge installés comme moteurs de génération d'images.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Modèles disponibles</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Aucun modèle chargé pour le moment. Cliquez sur Tester la connexion pendant qu'Automatic1111 / Forge est en cours d'exécution.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enregistrer les paramètres Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Tester la connexion</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tester la connexion et lister les modèles disponibles.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL du serveur</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL du serveur Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Saisissez une adresse de bouclage (http://127.0.0.1:7860) ou du réseau local.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge a renvoyé une erreur ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge a renvoyé une réponse inattendue.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Saisissez une adresse http:// locale ou de réseau local valide (par exemple http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Pas encore testé</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Hors ligne</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>En ligne (1 modèle)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>En ligne ({0} modèles)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quantité d’animations utilisées</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Autoriser l’accès au PC à la maison via le relais lorsque vous êtes absent</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Réessayer de charger la liste des modèles</value></data>

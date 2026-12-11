@@ -184,6 +184,7 @@ public sealed class HostShell : IAsyncDisposable
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
     private Portal.AiHost.Core.Remote.Peers.PeerHostHub? _peerHosts;
     public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
+    public Portal.AiHost.Core.Backends.A1111.A1111Backend? A1111 { get; private set; }
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
     private readonly Lock _showGate = new();
@@ -482,6 +483,12 @@ public sealed class HostShell : IAsyncDisposable
         ComfyUi = new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend(
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore(root),
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackendOptions
+            {
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            });
+        A1111 = new Portal.AiHost.Core.Backends.A1111.A1111Backend(
+            new Portal.AiHost.Core.Backends.A1111.A1111Store(root),
+            new Portal.AiHost.Core.Backends.A1111.A1111BackendOptions
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
@@ -897,6 +904,8 @@ public sealed class HostShell : IAsyncDisposable
         Guard(() => _scheduler?.Dispose());
         Guard(() => _externalBackends?.Dispose());
         Guard(() => _peerHosts?.Dispose());
+        Guard(() => ComfyUi?.Dispose());
+        Guard(() => A1111?.Dispose());
 
         // The store lock goes first and the control pipe last: a new host can only start once the pipe is free, so
         // it never meets a store that the old host still holds.
@@ -1655,6 +1664,8 @@ public sealed class HostShell : IAsyncDisposable
                 : null,
             UpscaleJobsFolder = Path.Combine(root, "jobs", "upscale"),
             ComfyUi = ComfyUi,
+            A1111 = A1111,
+            FallbackToLocal = () => _externalBackends?.FallbackToLocal == true,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         service.MapRoutes(Runtime.Pipeline);

@@ -480,6 +480,17 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         Read(await CallAsync(ControlTypes.ComfyUiRemove, JsonSerializer.SerializeToElement(new ComfyUiRemoveCommand { Id = id }, AiHostJsonContext.Default.ComfyUiRemoveCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.ComfyUiConfig);
 
+    public Task<A1111Config> GetA1111Async(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.A1111Get, AiHostJsonContext.Default.A1111Config, ct);
+
+    public async Task<A1111Config> SaveA1111Async(A1111SaveCommand command, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.A1111Save, JsonSerializer.SerializeToElement(command, AiHostJsonContext.Default.A1111SaveCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.A1111Config);
+
+    public async Task<A1111TestResult> TestA1111Async(string? url = null, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.A1111Test, JsonSerializer.SerializeToElement(new A1111TestCommand { Url = url }, AiHostJsonContext.Default.A1111TestCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.A1111TestResult);
+
     public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.BackendsProbe, AiHostJsonContext.Default.BackendProbeListing, ct);
 

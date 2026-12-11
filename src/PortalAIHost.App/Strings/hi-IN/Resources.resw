@@ -1127,6 +1127,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>नया डिवाइस पेयर करने के लिए कोड बनाएँ</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>समस्याएँ ठीक करने में मदद के लिए क्रैश रिपोर्ट भेजें</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>किसी डिवाइस को वह मॉडल अनलोड करने दें जिसे आपके अपने ऐप इस्तेमाल कर रहे हैं</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>इस पीसी या आपके स्थानीय नेटवर्क पर चल रहे Automatic1111 या Forge WebUI सर्वर को जनरेशन बैकएंड के रूप में उपयोग करें। Portal AI Host इसे कभी शुरू या इंस्टॉल नहीं करता है।</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge सक्षम करें</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इंस्टॉल किए गए Automatic1111 या Forge मॉडल को इमेज जनरेशन इंजन के रूप में दिखाने के लिए चालू करें।</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>उपलब्ध मॉडल</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>अभी तक कोई मॉडल लोड नहीं हुआ है। Automatic1111 / Forge चलते समय कनेक्शन जांचें पर क्लिक करें।</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Automatic1111 / Forge सेटिंग्स सहेजें।</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>कनेक्शन जांचें</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>कनेक्शन जांचें और उपलब्ध मॉडल सूचीबद्ध करें।</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>सर्वर URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge सर्वर URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>लूपबैक (http://127.0.0.1:7860) या स्थानीय नेटवर्क पता दर्ज करें।</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge ने एक त्रुटि लौटाई ({0})।</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge ने अप्रत्याशित उत्तर दिया।</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>एक मान्य लूपबैक या स्थानीय नेटवर्क http:// पता दर्ज करें (उदाहरण के लिए http://127.0.0.1:7860)।</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>बंद है</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>अभी तक जांचा नहीं गया</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>ऑफ़लाइन</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>ऑनलाइन (1 मॉडल)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>ऑनलाइन ({0} मॉडल)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>कितने एनिमेशन उपयोग हों</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>बाहर होने पर रिले के ज़रिए होम पीसी तक पहुँचने दें</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>मॉडल सूची फिर से लोड करके देखें</value></data>

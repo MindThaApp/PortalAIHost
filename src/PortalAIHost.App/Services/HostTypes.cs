@@ -299,6 +299,10 @@ public interface IHostControl
     Task<ComfyUiConfig> ImportComfyUiWorkflowAsync(ComfyUiImportCommand command, CancellationToken ct = default);
     Task<ComfyUiConfig> RemoveComfyUiWorkflowAsync(string id, CancellationToken ct = default);
 
+    Task<A1111Config> GetA1111Async(CancellationToken ct = default);
+    Task<A1111Config> SaveA1111Async(A1111SaveCommand command, CancellationToken ct = default);
+    Task<A1111TestResult> TestA1111Async(string? url = null, CancellationToken ct = default);
+
     /// <summary>Asks each built-in profile's own port on 127.0.0.1 once. Saves nothing.</summary>
     Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default);
 

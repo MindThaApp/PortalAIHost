@@ -469,6 +469,60 @@
                 </StackPanel>
             </Border>
 
+            <!-- Automatic1111 / Forge generation backend card -->
+            <Border x:Name="Anchor_a1111" Style="{StaticResource SettingsCard}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE91B;" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock x:Uid="SettingsA1111Header" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
+                            <Border Padding="8,2" CornerRadius="8" VerticalAlignment="Center" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind WorksWith.A1111.IsOffline, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind WorksWith.A1111.OfflineChipText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                            </Border>
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="2" x:Uid="SettingsA1111Enable" IsOn="{x:Bind WorksWith.A1111.Enabled, Mode=TwoWay}" />
+                    </Grid>
+                    <TextBlock x:Uid="SettingsA1111Description" Style="{StaticResource SettingsCardDescription}" />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Uid="SettingsA1111Url" Text="{x:Bind WorksWith.A1111.Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="1" x:Uid="SettingsA1111Save" Click="OnA1111Save" VerticalAlignment="Bottom" />
+                        <Button Grid.Column="2" x:Uid="SettingsA1111Test" Click="OnA1111Test" IsEnabled="{x:Bind WorksWith.A1111.CanTest, Mode=OneWay}" VerticalAlignment="Bottom" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Padding="10,3" CornerRadius="10" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}" Visibility="{x:Bind WorksWith.A1111.StatusIsGood, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </Border>
+                        <Border Padding="10,3" CornerRadius="10" Background="{ThemeResource SystemFillColorNeutralBackgroundBrush}" Visibility="{x:Bind WorksWith.A1111.StatusIsQuiet, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind WorksWith.A1111.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        </Border>
+                    </StackPanel>
+                    <InfoBar IsOpen="{x:Bind WorksWith.A1111.HasError, Mode=OneWay}" Message="{x:Bind WorksWith.A1111.ErrorMessage, Mode=OneWay}" Severity="Error" IsClosable="False" />
+
+                    <TextBlock x:Uid="SettingsA1111ModelsLabel" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level3" />
+                    <TextBlock x:Uid="SettingsA1111NoModels" Visibility="{x:Bind WorksWith.A1111.ShowNoModels, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{x:Bind WorksWith.A1111.Models}" Visibility="{x:Bind WorksWith.A1111.HasModels, Mode=OneWay}" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:A1111ModelRow">
+                                <StackPanel Spacing="2" Padding="0,4">
+                                    <TextBlock Text="{x:Bind ModelName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{x:Bind EngineId}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
             <TextBlock x:Uid="SettingsWwFooter" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         </ContentControl>
