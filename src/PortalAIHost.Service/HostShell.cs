@@ -126,6 +126,12 @@ public sealed class HostShellOptions
     /// <summary>Picture and text embedding (POST /host/vision/embed). Null: the route answers engine_missing.</summary>
     public IVisionEmbedder? VisionEmbedder { get; init; }
 
+    /// <summary>Picture captions (POST /host/vision/caption). Null: the route answers model_not_installed.</summary>
+    public Portal.AiHost.Core.Vision.ICaptionWorker? Captioner { get; init; }
+
+    /// <summary>Text recognition (POST /host/vision/ocr). Null: the route answers model_not_installed.</summary>
+    public Portal.AiHost.Core.Vision.IOcrWorker? Ocr { get; init; }
+
     /// <summary>
     /// The music and stems engine (docs/design/music-stems.md). Null: music reports no_engine in a personal build and
     /// no_model in a packaged one. A packaged Host ignores an add-on worker whatever is set here.
@@ -869,6 +875,8 @@ public sealed class HostShell : IAsyncDisposable
             _uploads?.Dispose();
             (_o.FaceAnalyser as IDisposable)?.Dispose();
             (_o.VisionEmbedder as IDisposable)?.Dispose();
+            (_o.Captioner as IDisposable)?.Dispose();
+            (_o.Ocr as IDisposable)?.Dispose();
             return Task.CompletedTask;
         }).ConfigureAwait(false);
         await GuardAsync(() => Runtime?.StopAsync(grace) ?? Task.CompletedTask).ConfigureAwait(false);
@@ -1615,6 +1623,8 @@ public sealed class HostShell : IAsyncDisposable
         {
             Faces = _o.FaceAnalyser,
             Embedder = _o.VisionEmbedder,
+            Captioner = _o.Captioner,
+            Ocr = _o.Ocr,
             Uploads = uploads,
         });
         vision.MapRoutes(Runtime.Pipeline);
