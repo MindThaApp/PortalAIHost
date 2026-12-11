@@ -2124,4 +2124,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>另一个应用正在使用显卡，因此主机正在放缓运行。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>另一个应用正在使用显卡，因此主机正在放缓运行。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>另一个应用正在使用显卡，因此主机正在放缓运行。</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>原地使用模型与分片文件</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>无需复制即可链接现有模型文件，在商店版和便携版之间发现共享模型，并将多部分拆分的 GGUF 模型合并加载。</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>更准确的 GPU 分配与引擎日志</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>在共享内存的 AMD GPU 上，主机读取真实的显存预算，使大模型通过 Vulkan 加载而不是回退到处理器，并保留清晰的引擎日志。</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>“下载”标签页与 Portal 应用</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>下载任务现位于“模型”页面的独立标签页中，主页保持简洁；新的 Portal 应用页面可帮助你找到兼容的配套应用。</value></data>
 </root>

@@ -134,7 +134,7 @@
                         <ctl:ChipWrap Grid.Column="1" Spacing="4">
                             <TextBlock x:Name="Anchor_music" x:Uid="SettingsMusicHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsMusicHelp" SubjectKey="SettingsMusicHeader" />
-                            <ctl:NewBadge Since="1.0.11" />
+                            <ctl:NewBadge Since="1.0.12" />
                         </ctl:ChipWrap>
                     </Grid>
                 </ctl:SettingRow>

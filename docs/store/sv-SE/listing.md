@@ -76,9 +76,9 @@ Modellerna laddas ner från utgivarnas sidor på Hugging Face. Varje modell har 
 
 Inga andra produkters namn som sökord (butikspolicy 10.1.3).
 
-## Nytt i den här versionen (1.0.11)
+## Nytt i den här versionen (1.0.12)
 
-Värden kan nu också använda modeller från andra AI-appar som redan körs på den här datorn. Det är avstängt som standard, når bara appar på den här datorn och du tillåter det för varje app. Inställningar öppnas nu på en startsida med statuskort i realtid och en sökruta, och varje sida kan återställas med Återställ standardvärden.
+Du kan nu länka befintliga modellfiler på den här datorn utan att kopiera dem, ladda flerdels GGUF-modeller tillsammans och hantera hämtningar på en egen flik på sidan Modeller. AMD-grafikprocessorer med delat minne läser nu sin verkliga Vulkan-minnesbudget för snabbare GPU-laddning med tydliga loggar, och en ny Appsida hjälper dig att hitta kompatibla Portal-appar.
 
 Röster, bildskapande och videoverktyg kräver en Intel- eller AMD-dator. De är ännu inte tillgängliga på Arm-datorer.
 

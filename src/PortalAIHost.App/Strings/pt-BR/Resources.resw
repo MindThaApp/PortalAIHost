@@ -2121,4 +2121,10 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Outro app está usando a placa de vídeo, então o host está reduzindo o ritmo.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Outro app está usando a placa de vídeo, então o host está reduzindo o ritmo.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Outro app está usando a placa de vídeo, então o host está reduzindo o ritmo.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Modelos no local e arquivos divididos</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Vincule arquivos de modelos existentes sem copiá-los, descubra modelos compartilhados entre a versão da Store e a portátil e carregue modelos GGUF divididos em várias partes juntos.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Melhor uso de GPU e registros do motor</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Em GPUs AMD com memória compartilhada, o Host lê o orçamento real de memória gráfica para carregar modelos grandes via Vulkan em vez do processador, e mantém registros claros do motor.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Aba Downloads e aplicativos Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Os downloads agora ficam em uma aba própria na página Modelos enquanto o Início fica limpo, e uma nova página de aplicativos Portal ajuda a encontrar apps compatíveis.</value></data>
 </root>

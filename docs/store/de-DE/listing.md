@@ -76,9 +76,9 @@ Modelle werden von den Seiten ihrer Herausgeber auf Hugging Face heruntergeladen
 
 Keine Namen fremder Produkte als Schlüsselwörter (Store-Richtlinie 10.1.3).
 
-## Neu in dieser Version (1.0.11)
+## Neu in dieser Version (1.0.12)
 
-Der Host kann jetzt auch Modelle anderer KI-Apps nutzen, die bereits auf diesem PC laufen. Die Funktion ist standardmäßig aus, erreicht nur Apps auf diesem PC, und Sie erlauben sie für jede App einzeln. Die Einstellungen öffnen sich jetzt mit einer Startseite mit Live-Statuskarten und einem Suchfeld, und jede Seite lässt sich mit Standardwerte wiederherstellen zurücksetzen.
+Sie können vorhandene Modelldateien auf diesem PC jetzt ohne Kopie verknüpfen, mehrteilige GGUF-Modelle zusammen laden und Downloads in einem eigenen Tab auf der Seite Modelle verwalten. AMD-GPUs mit gemeinsamem Speicher lesen nun ihr echtes Vulkan-Speicherbudget für schnelleres Laden auf der GPU samt klaren Engine-Protokollen, und eine neue Apps-Seite zeigt kompatible Portal-Apps.
 
 Stimmen, Bilderstellung und Video-Tools erfordern einen Intel- oder AMD-PC. Sie sind auf Arm-PCs noch nicht verfügbar.
 

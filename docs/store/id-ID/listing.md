@@ -86,9 +86,9 @@ yang lisensinya mengizinkan penggunaan komersial (Apache 2.0 atau MIT).
 
 Tidak ada nama produk pihak lain dalam kata kunci (kebijakan Store 10.1.3).
 
-## Yang baru di versi ini (1.0.11)
+## Yang baru di versi ini (1.0.12)
 
-Host kini juga dapat memakai model dari aplikasi AI lain yang sudah berjalan di PC ini. Fitur ini nonaktif secara default, hanya menjangkau aplikasi di PC ini, dan Anda mengizinkannya untuk setiap aplikasi. Pengaturan kini terbuka di halaman beranda dengan kartu status langsung dan kotak pencarian, dan setiap halaman dapat direset dengan Pulihkan default.
+Anda kini dapat menautkan file model yang ada di PC ini tanpa menyalinnya, memuat model GGUF multi-bagian bersama-sama, dan mengatur unduhan di tab khusus pada halaman Model. GPU AMD dengan memori bersama kini membaca anggaran memori Vulkan sebenarnya untuk pemuatan GPU dengan log mesin yang jelas, dan halaman Aplikasi baru membantu Anda menemukan aplikasi Portal yang kompatibel.
 
 Alat suara, pembuatan gambar, dan video memerlukan PC Intel atau AMD. Alat tersebut belum tersedia di PC Arm.
 

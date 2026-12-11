@@ -2121,4 +2121,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Модели на месте и составные файлы</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Подключайте существующие файлы моделей без копирования, находите модели между версией из Store и портативной версией и загружайте многочастные файлы GGUF вместе.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Улучшенное размещение на GPU и журналы движка</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>На графических процессорах AMD с общей памятью узел считывает реальный бюджет видеопамяти, чтобы загружать крупные модели через Vulkan вместо процессора, и ведёт понятные журналы.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Вкладка Загрузки и приложения Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Загрузки теперь находятся на отдельной вкладке на странице Модели, а Главная остаётся компактной. Новая страница приложений Portal помогает найти совместимые приложения.</value></data>
 </root>
