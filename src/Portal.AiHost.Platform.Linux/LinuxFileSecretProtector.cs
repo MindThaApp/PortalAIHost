@@ -119,7 +119,8 @@ public sealed class LinuxFileSecretProtector : IHostKeyProtector, ISecretProtect
         }
     }
 
-    internal static void CreateOwnerOnlyFolder(string folder)
+    /// <summary>Creates the folder with mode <c>0700</c> when it is missing; an existing folder is left as it is.</summary>
+    public static void CreateOwnerOnlyFolder(string folder)
     {
         if (!Directory.Exists(folder))
         {
