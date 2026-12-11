@@ -1840,6 +1840,7 @@ public sealed partial class HostShell : IAsyncDisposable
         var service = new GenerationService(new GenerationServiceOptions
         {
             MediaPause = _mediaPause,
+            Dashboard = _dashboard?.Store,
             Uploads = uploads,
             Runtime = Runtime,
             Scheduler = _scheduler!,

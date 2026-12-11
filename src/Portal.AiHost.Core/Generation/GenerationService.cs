@@ -38,6 +38,9 @@ public interface IGenerationModelSource
 public sealed class GenerationServiceOptions
 {
     public required AiHostRuntime Runtime { get; init; }
+
+    /// <summary>Local dashboard numbers (counts and times only). Null: none are collected.</summary>
+    public Dashboard.DashboardStore? Dashboard { get; init; }
     public required IScheduler Scheduler { get; init; }
     public required IGenerationEngine Engine { get; init; }
     public required IGenerationModelSource Models { get; init; }
@@ -1202,15 +1205,30 @@ public sealed partial class GenerationService : IAsyncDisposable
                 Threads = _o.Runtime.EngineThreads,
                 MemoryLimitBytes = _o.Runtime.EngineMemoryCap,
             };
-            var progress = new SyncProgress<GenerationProgress>(p => job.Update(j =>
+            DateTimeOffset? samplingFrom = null;
+            var progress = new SyncProgress<GenerationProgress>(p =>
             {
-                j.Stage = p.Stage;
-                j.Fraction = Math.Max(j.Fraction, p.Fraction);
-                j.Step = p.Steps > 0 ? p.Step : null;
-                j.Steps = p.Steps > 0 ? p.Steps : null;
-            }));
+                if (p.Stage == GenerationStages.Sampling && samplingFrom is null)
+                {
+                    samplingFrom = _o.Time.GetUtcNow();
+                }
+
+                job.Update(j =>
+                {
+                    j.Stage = p.Stage;
+                    j.Fraction = Math.Max(j.Fraction, p.Fraction);
+                    j.Step = p.Steps > 0 ? p.Step : null;
+                    j.Steps = p.Steps > 0 ? p.Steps : null;
+                });
+            });
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
+            var renderStarted = _o.Time.GetUtcNow();
             await _o.Engine.RunAsync(launch, progress, ct).ConfigureAwait(false);
+            var renderEnded = _o.Time.GetUtcNow();
+            // Dashboard numbers: counts and times only. Sampling time runs from the first sampling progress to the end of the run.
+            _o.Dashboard?.RecordGenerationJob(job.Kind, activeModel.Id, s.Steps,
+                samplingFrom is { } from ? (long)(renderEnded - from).TotalMilliseconds : null,
+                (long)(renderEnded - renderStarted).TotalMilliseconds, video ? 0 : 1, video ? (s.Fps > 0 ? s.Frames / (double)s.Fps : 0) : 0);
 
             // From here the output is complete: a crash before the move leaves it to the start sweep to publish.
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
@@ -1241,15 +1259,18 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
         catch (ApiException e)
         {
+            _o.Dashboard?.RecordError(job.Kind, job.Model.Id, e.Code);
             publish = () => Fail(job, e.Code, e.Message);
         }
         catch (EngineException e)
         {
+            _o.Dashboard?.RecordError(job.Kind, job.Model.Id, e.ErrorCode);
             publish = () => Fail(job, e.ErrorCode, e.Message);
         }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
             _o.Log?.Invoke("Generation job failed: " + e.GetType().Name);
+            _o.Dashboard?.RecordError(job.Kind, job.Model.Id, ErrorCodes.InternalError);
             publish = () => Fail(job, ErrorCodes.InternalError, "The job failed on this PC.");
         }
         finally
