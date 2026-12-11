@@ -145,7 +145,13 @@ public sealed partial class MusicService
                 Roles = t.Roles,
             };
             var progress = new SyncProgress<MusicWorkerProgress>(p => Report(job, p.Stage, p.Fraction, p.Output));
+            var workStart = System.Diagnostics.Stopwatch.GetTimestamp();
             var outputs = await worker.RunAsync(request, progress, ct).ConfigureAwait(false);
+            if (job.Prepared.NewSeconds > 0)
+            {
+                _o.Rates?.Record(job.Prepared.Model.Id, System.Diagnostics.Stopwatch.GetElapsedTime(workStart).TotalSeconds / job.Prepared.NewSeconds);
+            }
+
             ct.ThrowIfCancellationRequested();
 
             // Every role asked for, each a plain file name of the job's own work folder.
@@ -167,12 +173,36 @@ public sealed partial class MusicService
             // Encoding: new files in the work folder only (a cancel here leaves nothing outside it).
             Report(job, MusicStages.Encoding, 0);
             var encoded = new List<string>(made.Count);
+            var measured = new List<(double DurationS, List<float> Peaks)>(made.Count);
+            var format = job.Prepared.Format;
             for (var i = 0; i < made.Count; i++)
             {
                 var src = made[i];
-                var dst = Path.Combine(job.WorkDir!, "enc_" + (i + 1).ToString(CultureInfo.InvariantCulture) + ".wav");
-                await Task.Run(() => MusicAudio.EncodePcm24(src, dst, -1.0, ct), ct).ConfigureAwait(false);
-                encoded.Add(dst);
+                var n = (i + 1).ToString(CultureInfo.InvariantCulture);
+                var dst = Path.Combine(job.WorkDir!, "enc_" + n + ".wav");
+                var wavInfo = await Task.Run(() => MusicAudio.EncodePcm24(src, dst, -1.0, ct), ct).ConfigureAwait(false);
+                var peaks = await Task.Run(() => MusicAudio.Peaks(dst, MusicAudio.PeakCount, ct), ct).ConfigureAwait(false);
+                measured.Add((wavInfo.DurationS, peaks));
+                if (format == MusicFormats.Wav)
+                {
+                    encoded.Add(dst);
+                }
+                else
+                {
+                    var media = _o.Media ?? throw new ApiException(ErrorCodes.AudioEncoderMissing, "The audio encoder for " + format + " is not installed.");
+                    var packed = Path.Combine(job.WorkDir!, "enc_" + n + "." + format);
+                    try
+                    {
+                        await media.EncodeAudioAsync(dst, packed, format, ct).ConfigureAwait(false);
+                    }
+                    catch (EngineException e) when (e.ErrorCode != ErrorCodes.EngineError)
+                    {
+                        throw new ApiException(e.ErrorCode, "The audio could not be encoded as " + format + ".");
+                    }
+
+                    encoded.Add(packed);
+                }
+
                 Report(job, MusicStages.Encoding, (double)(i + 1) / made.Count);
             }
 
@@ -192,8 +222,7 @@ public sealed partial class MusicService
             ct.ThrowIfCancellationRequested();
             var results = moved.Select((path, i) =>
             {
-                var info = MusicAudio.ReadWavInfo(path);
-                return new Saved(job.Prepared.Roles[i], path, info?.DurationS ?? 0, new FileInfo(path).Length, "audio/wav");
+                return new Saved(job.Prepared.Roles[i], path, measured[i].DurationS, new FileInfo(path).Length, ContentTypeOf(format), measured[i].Peaks);
             }).ToList();
             publish = () => job.Update(j =>
             {
@@ -347,7 +376,14 @@ public sealed partial class MusicService
         public void Report(T value) => report(value);
     }
 
-    private sealed record Saved(string Role, string Path, double DurationS, long Bytes, string ContentType);
+    private sealed record Saved(string Role, string Path, double DurationS, long Bytes, string ContentType, List<float>? Peaks = null);
+
+    private static string ContentTypeOf(string format) => format switch
+    {
+        MusicFormats.Flac => "audio/flac",
+        MusicFormats.Mp3 => "audio/mpeg",
+        _ => "audio/wav",
+    };
 
     private sealed class Job(string id, Prepared prepared, string appId, string deviceId, DateTimeOffset createdAt, int estimatedSeconds)
     {
@@ -449,6 +485,7 @@ public sealed partial class MusicService
                                 DurationS = Math.Round(o.DurationS, 3),
                                 Bytes = o.Bytes,
                                 FileName = System.IO.Path.GetFileName(o.Path),
+                                Peaks = o.Peaks,
                                 Path = o.Path,
                             };
                         })],

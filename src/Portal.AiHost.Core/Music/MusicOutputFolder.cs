@@ -164,6 +164,60 @@ public sealed partial class MusicOutputFolder
         return true;
     }
 
+    /// <summary>
+    /// "Clear music results": deletes the Host's own result files (names that match the result pattern, directly inside the music
+    /// and stems results folders; nothing in a sub folder, nothing else) that are older than <paramref name="olderThan"/> (null: all).
+    /// Links are skipped. A file that cannot be deleted is left. Returns how many files and bytes went.
+    /// </summary>
+    public (int Files, long Bytes) ClearResults(TimeSpan? olderThan, DateTimeOffset now)
+    {
+        var files = 0;
+        long bytes = 0;
+        foreach (var folder in new[] { MusicFolder, StemsFolder })
+        {
+            if (!Directory.Exists(folder))
+            {
+                continue;
+            }
+
+            IEnumerable<string> names;
+            try
+            {
+                names = Directory.EnumerateFiles(folder).ToList();
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
+            foreach (var path in names)
+            {
+                try
+                {
+                    var info = new FileInfo(path);
+                    if (!ResultPattern().IsMatch(info.Name) || info.Attributes.HasFlag(FileAttributes.ReparsePoint)
+                        || (olderThan is { } age && now - new DateTimeOffset(info.LastWriteTimeUtc, TimeSpan.Zero) < age))
+                    {
+                        continue;
+                    }
+
+                    var length = info.Length;
+                    if (DeleteResult(path))
+                    {
+                        files++;
+                        bytes += length;
+                    }
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    // In use or protected: left alone.
+                }
+            }
+        }
+
+        return (files, bytes);
+    }
+
     /// <summary>True when the name is one the Host gives its music and stems results.</summary>
     public static bool IsResultName(string fileName) => ResultPattern().IsMatch(fileName);
 }

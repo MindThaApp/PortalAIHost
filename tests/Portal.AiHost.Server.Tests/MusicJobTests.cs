@@ -87,6 +87,48 @@ public sealed class MusicJobTests : IAsyncLifetime
         return JsonDocument.Parse(text).RootElement.GetProperty("id").GetString()!;
     }
 
+    [Fact]
+    public async Task A_flac_job_is_encoded_by_ffmpeg_gets_its_type_and_peaks_and_the_rate_is_learned()
+    {
+        var media = new FakeMediaTools();
+        var rates = new MusicRateStore(_host.RootPath);
+        await using var service = new MusicService(new MusicServiceOptions
+        {
+            Scheduler = _host.Scheduler, Output = _output, Worker = _worker, Uploads = _uploads, FreeSpace = _ => 1L << 40,
+            Media = media, Formats = ["wav", "flac"], Rates = rates,
+        });
+        var owner = (App, ClientPrincipal.LocalDevice);
+        var created = await service.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "calm", DurationS = 6, Format = "flac", Seed = 1 }, default);
+        MusicJob job;
+        var until = DateTime.UtcNow.AddSeconds(20);
+        while ((job = service.Get(false, owner, created.Id)).State is "queued" or "running")
+        {
+            Assert.True(DateTime.UtcNow < until, "Timed out");
+            await Task.Delay(30);
+        }
+
+        Assert.Equal("succeeded", job.State);
+        var o = Assert.Single(job.Result!.Outputs);
+        Assert.Equal("audio/flac", o.ContentType);
+        Assert.EndsWith(".flac", o.Path, StringComparison.Ordinal);
+        Assert.Equal(["flac"], media.AudioEncoded);
+        Assert.InRange(o.DurationS, 5.9, 6.1);
+        Assert.Equal(MusicAudio.PeakCount, o.Peaks!.Count);
+        Assert.All(o.Peaks, p => Assert.InRange(p, 0f, 1f));
+        Assert.Contains(o.Peaks, p => p > 0.1f);
+        Assert.Null(rates.Median("ace-step-v1")); // one sample is not enough yet
+        var again = await service.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "calm", DurationS = 6, Format = "wav" }, default);
+        while (service.Get(false, owner, again.Id).State is "queued" or "running")
+        {
+            await Task.Delay(30);
+        }
+
+        Assert.All(service.Get(false, owner, again.Id).Result!.Outputs, x => Assert.Equal("audio/wav", x.ContentType));
+        // A flac job without ffmpeg is refused before anything runs.
+        await using var bare = new MusicService(new MusicServiceOptions { Scheduler = _host.Scheduler, Output = _output, Worker = _worker, Formats = ["wav"] });
+        await Assert.ThrowsAsync<ApiException>(() => bare.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "x", DurationS = 6, Format = "flac" }, default));
+    }
+
     private async Task<string> CreateAsync(string root, string json)
     {
         var (status, body, headers) = await SendAsync(HttpMethod.Post, root, json);

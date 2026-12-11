@@ -31,8 +31,20 @@ public sealed class MusicServiceOptions
     /// <summary>True once the Host started quitting (new jobs answer host_stopping).</summary>
     public Func<bool>? Stopping { get; init; }
 
+    /// <summary>ffmpeg for flac and mp3 files. Null: only wav is made.</summary>
+    public IMediaTools? Media { get; init; }
+
     /// <summary>Output types offered (music; stems never offer mp3). wav needs nothing; flac and mp3 come with ffmpeg (phase 4).</summary>
     public IReadOnlyList<string> Formats { get; init; } = [MusicFormats.Wav];
+
+    /// <summary>The formats offered now (read at each capabilities call, so mp3 can appear once ffmpeg has been probed). Null: <see cref="Formats"/>.</summary>
+    public Func<IReadOnlyList<string>>? FormatSource { get; init; }
+
+    /// <summary>Called when what capabilities say about music or stems changed (the Host bumps the capabilities revision).</summary>
+    public Action? AvailabilityChanged { get; init; }
+
+    /// <summary>Learned seconds-per-output-second of each model (estimates become "measured" after five jobs). Null: the model's own rate.</summary>
+    public MusicRateStore? Rates { get; init; }
 
     /// <summary>Free bytes on the drive of a folder. Null: the drive's own answer.</summary>
     public Func<string, long?>? FreeSpace { get; init; }
@@ -137,6 +149,26 @@ public sealed partial class MusicService : IAsyncDisposable
         }
     }
 
+    private string? _lastShape;
+
+    /// <summary>
+    /// Tells the Host when the models, the engine state or the formats changed (not when a job merely makes the state busy), so
+    /// apps that cache capabilities read them again.
+    /// </summary>
+    private void NotifyIfChanged(WorkerState state)
+    {
+        var shape = string.Join('|', state.Models.Select(m => m.Kind + ":" + m.Id)) + "/" + state.Failed + "/" + (state.Worker is null) + "/"
+            + string.Join(',', FormatsOf(false)) + "/" + string.Join(',', FormatsOf(true));
+        var previous = Interlocked.Exchange(ref _lastShape, shape);
+        if (previous is not null && previous != shape)
+        {
+            _o.AvailabilityChanged?.Invoke();
+        }
+    }
+
+    /// <summary>"Clear music results" (Settings): deletes the Host's own finished result files, or those older than a time. Never anything else.</summary>
+    public (int Files, long Bytes) ClearResults(TimeSpan? olderThan = null) => _o.Output.ClearResults(olderThan, _o.Time.GetUtcNow());
+
     /// <summary>generation.music and generation.stems of capabilities. The worker is asked once per call; never throws.</summary>
     public MusicAvailability Availability()
     {
@@ -153,6 +185,8 @@ public sealed partial class MusicService : IAsyncDisposable
             state = new(null, null, [], true);
             running = false;
         }
+
+        NotifyIfChanged(state);
 
         MusicCapability Cap(string kind, double max)
         {
@@ -175,7 +209,7 @@ public sealed partial class MusicService : IAsyncDisposable
         return new MusicAvailability(Cap(MusicModelKinds.Music, MusicLimits.MaxDurationS), Cap(MusicModelKinds.Stems, MusicLimits.MaxStemsSourceS));
     }
 
-    private List<string> FormatsOf(bool stems) => [.. _o.Formats.Where(f => MusicFormats.IsKnown(f) && !(stems && f == MusicFormats.Mp3)).Distinct()];
+    private List<string> FormatsOf(bool stems) => [.. (_o.FormatSource?.Invoke() ?? _o.Formats).Where(f => MusicFormats.IsKnown(f) && !(stems && f == MusicFormats.Mp3)).Distinct()];
 
     private static MusicModelInfo Info(MusicModel m, bool extras, bool isDefault = false) => new()
     {
@@ -749,8 +783,21 @@ public sealed partial class MusicService : IAsyncDisposable
         }
     }
 
-    private static int EstimateSeconds(Prepared p) =>
-        (int)Math.Ceiling(5 + (p.NewSeconds * Math.Max(0.01, p.Model.SecondsPerOutputSecond)));
+    private double RateOf(Prepared p, out string source)
+    {
+        var measured = _o.Rates?.Median(p.Model.Id);
+        source = measured is null ? "hardware" : "measured";
+        return measured ?? p.Model.SecondsPerOutputSecond;
+    }
+
+    private string SourceOf(Prepared p)
+    {
+        _ = RateOf(p, out var source);
+        return source;
+    }
+
+    private int EstimateSeconds(Prepared p) =>
+        (int)Math.Ceiling(5 + (p.NewSeconds * Math.Max(0.01, RateOf(p, out _))));
 
     /// <summary>POST /host/music/jobs/estimate: every check of create, nothing queued, no model loaded.</summary>
     public Task<MusicEstimate> EstimateAsync((string AppId, string DeviceId) owner, MusicJobRequest request, CancellationToken ct)
@@ -761,6 +808,7 @@ public sealed partial class MusicService : IAsyncDisposable
         {
             Model = p.Model.Id,
             EstimatedSeconds = EstimateSeconds(p),
+            EstimateSource = SourceOf(p),
             FitsThisPc = true,
             OutputBytes = OutputBytes(p),
         });
