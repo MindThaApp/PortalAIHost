@@ -98,6 +98,26 @@ public sealed class EventsFeedRouteTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Status_QueuePausedForGpu_FollowsTheGpuPause()
+    {
+        var token = await _host.GetTokenAsync();
+
+        async Task<bool> PausedAsync()
+        {
+            using var resp = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, Routes.Status, token));
+            Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+            using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+            return doc.RootElement.GetProperty("queue").GetProperty("paused_for_gpu").GetBoolean();
+        }
+
+        Assert.False(await PausedAsync());
+        _host.Runtime.BatchScheduler.UpdateInteractiveGpuState(true);
+        Assert.True(await PausedAsync());
+        _host.Runtime.BatchScheduler.UpdateInteractiveGpuState(false);
+        Assert.False(await PausedAsync());
+    }
+
+    [Fact]
     public async Task ControlPipe_GetEventsFeed_ExposesBatchSchedulerFeedAndPausedState()
     {
         using var root = new TestRoot();
