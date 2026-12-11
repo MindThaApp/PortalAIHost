@@ -163,6 +163,12 @@ public sealed class QueueStatus
     public int WaitingInteractive { get; init; }
     public int WaitingBatch { get; init; }
     public int YoursWaiting { get; init; }
+
+    /// <summary>
+    /// True while batch-priority requests (<c>X-Portal-Priority: batch</c>) wait because the PC's graphics card is
+    /// busy (a game or another heavy program). They start on their own when it ends. False on older hosts.
+    /// </summary>
+    public bool PausedForGpu { get; init; }
 }
 
 public sealed class HardwareInfo

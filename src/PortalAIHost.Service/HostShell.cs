@@ -442,7 +442,13 @@ public sealed class HostShell : IAsyncDisposable
             },
         };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
-        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry, BatchGate = EvaluateBatchSchedule });
+        _scheduler = new FairScheduler(new FairSchedulerOptions
+        {
+            AppControls = _registry,
+            BatchGate = EvaluateBatchSchedule,
+            // Held batch work may run again: warm its model up in the background, once per resume.
+            BatchResumed = kind => Runtime?.WarmUpForBatch(kind),
+        });
         _settings.Changed += OnSettingsChanged;
         Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
         if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
@@ -527,6 +533,10 @@ public sealed class HostShell : IAsyncDisposable
                 },
             },
         }, ct).ConfigureAwait(false);
+        Runtime.BatchGate = EvaluateBatchSchedule;
+
+        // A game or a busy graphics card ending lets held batch work go at once (the 15 second loop is the backstop).
+        Runtime.BatchScheduler.Changed += () => _scheduler?.NotifyScheduleChanged();
 
         if (_o.EngineManifest is { } manifest && _o.EngineHttp is { } engineHttp)
         {
@@ -1614,7 +1624,11 @@ public sealed class HostShell : IAsyncDisposable
             _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
                 () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
             Runtime.GamingPaused = () => _mediaPause.IsPaused;
-            _mediaPause.Changed += () => Runtime.RefreshInteractiveGpuState();
+            _mediaPause.Changed += () =>
+            {
+                Runtime.RefreshInteractiveGpuState();
+                _scheduler?.NotifyScheduleChanged(); // held batch work follows the game pause at once
+            };
             Runtime.RefreshInteractiveGpuState();
         }
 
@@ -1942,14 +1956,24 @@ public sealed class HostShell : IAsyncDisposable
         {
             gpuBusy = _gpuBusy?.IsBusy() == true
                 || _o.EaseOffSensors?.IsGpuBusy() == true
-                || _o.EaseOffSensors?.IsFullscreen() == true;
+                || _o.EaseOffSensors?.IsFullscreen() == true
+                || _gpuPressure?.Current.State == GpuPressureStates.Busy;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
         }
 
         var nowLocal = TimeOnly.FromDateTime(DateTime.Now);
-        return BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+        var decision = BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+
+        // "Pause video jobs while gaming" covers all unattended batch work too: chat, embeddings and rerank sent
+        // with batch priority wait while the game runs. Interactive requests are never held.
+        if (!decision.ShouldPause && _mediaPause?.IsPaused == true)
+        {
+            return new BatchScheduleDecision(ShouldPause: true, Reason: "Paused while a game is running", ForGpu: true);
+        }
+
+        return decision;
     }
 
     public async ValueTask DisposeAsync()
