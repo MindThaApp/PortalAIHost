@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>För lite diskutrymme</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Ändra mapp i Inställningar</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Hämta</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Visa alla modeller</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>AKTIV MODELL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>ANSLUTNA APPAR</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Visa enheter och appar</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>FÖRFRÅGNINGAR</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Laddad och klar</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Förbereder...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Inte laddad. Den laddas när en app begär den.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Inläst</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Läser in…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Vald — läses in vid behov</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Hålls laddad så att svaren kommer snabbt.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Frigör minne efter {0} minuter utan förfrågningar.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} appar kan använda den här modellen</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Ladda nu</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Det gick inte</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>IDAG</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Klar · {0} laddad</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Inläst · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Upptagen · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Upptagen</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laddar · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Klar · {0} laddas när den begärs</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Läser in… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Vald · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Ingen modell än</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Av</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Inga förfrågningar idag</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Detaljer</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Öppna mapp</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Lägg till din egen modell...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Välj en .gguf-fil du redan har. Värden gör sin egen kopia i modellmappen. Det görs en kopia; din originalfil ändras eller flyttas inte.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Välj en .gguf-fil du redan har. Värden länkar den på plats utan att kopiera; din originalfil ändras, flyttas eller tas inte bort.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Tillagd av dig</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Okänd passform: värden kan inte avgöra hur mycket minne den här modellen behöver på din dator. Prova och se.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} tas bort från värdens modellmapp. Det är värdens egen kopia: filen du valde som original rörs inte.</value></data>
@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatisk</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manuell</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Koppla en dator först.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Ta bort från listan</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här delvis nedladdade filen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort delfil</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Flytta ned hämtning i kön</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Flytta ned</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Flytta upp hämtning i kön</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Flytta upp</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Försök hämta igen</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Bläddra bland modeller</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bläddra bland modeller</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna aktiva hämtningar på sidan Modeller</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna hämtningar</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Ladda ner modeller</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bläddra bland installerade och tillgängliga modeller</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Hämtningskö</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Inga aktiva, köade eller pausade hämtningar just nu.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hantera aktiva, köade, pausade och misslyckade hämtningar</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hämtningar</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Hämtningar</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Delfiler</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pausa alla aktiva och köade hämtningar</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pausa alla</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Pausa alla</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Återuppta alla pausade och misslyckade hämtningar</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återuppta alla</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Återuppta alla</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Ta bort delfil för {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Flytta ned {0} i kön</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Flytta upp {0} i kön</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Försök hämta {0} igen</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Ta bort den delvis nedladdade filen ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Behåll</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Ta bort delfilen?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} tim {1} min kvar</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} min kvar</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} s kvar</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Avbruten</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Hämtar</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Misslyckades</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Pausad</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>I kö</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Verifierar</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Inga aktiva eller pausade hämtningar.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} aktiva · {1} pausade · {2} misslyckade</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} hämtas · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} av {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Sluta använda</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra filen på disken</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra filen på disken</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj en mapp att bevaka för modellfiler. Hittade modeller används på plats utan att kopieras.</value></data>
@@ -870,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Modellsökningen slutfördes inte: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Söker efter modeller... {0} hittade hittills</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Söker efter modeller...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Saknas</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Modellfilen finns inte längre på sin ursprungliga sökväg. Välj Ta bort från listan för att glömma den.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Saknas, länka om eller ta bort</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Den här modellfilen finns inte längre på sin ursprungliga sökväg på disken. Välj Länka om för att ange en ny plats, eller Ta bort från listan för att glömma den.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Ta bort bevakad mapp {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Från ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Hittad på den här datorn</value></data>
@@ -881,11 +934,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Från LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Från Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Bevakad mapp</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra några filer på disken</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ta bort den här modellen från listan utan att ta bort eller ändra några filer på disken</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj den nya platsen på disken för den här länkade modellfilen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Välj den nya platsen på disken för den här länkade modellfilen</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Länka om...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Länka om {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Kopiera till värdens mapp</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Kopiera {0} ({1}) till Portal AI Hosts egen modellmapp? Originalfilen ligger kvar där den är.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Kopiera till värdens mapp ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Skapar en separat kopia i Portal AI Hosts egen modellmapp. Originalfilen förblir orörd.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Kopiera till värdens mapp?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>Länkade {0} på plats utan att kopiera.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Länkar din modell på plats...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Länkad</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Från Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Från Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Stöds inte</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Det gick inte att läsa den här GGUF-filen eller så använder den en version som inte stöds.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Den här GGUF-modellen är för bild- eller videodiffusion och kan inte köras i chattmotorn.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Det här modellformatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors-formatet stöds inte direkt av Portal AI Host (GGUF krävs).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>En del av den här delade modellen saknas. Behåll alla filer i samma mapp.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Delarna av den här delade modellen matchar inte varandra eller innehåller inga modelldata.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokal AI-motor och delad modellhanterare för din dator.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privat chatt- och dokumentassistent som drivs av din dator.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern filutforskare med direkt förhandsvisning och lokala AI-verktyg.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Skapa bilder, videoklipp och kortfilmer med lokal AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Spela in möten lokalt och gör transkriptioner till tydliga anteckningar.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Skapa och utforska musik lokalt på din dator.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Läs, kommentera, signera och redigera PDF-filer offline på din dator.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Markera och mät byggritningar i PDF på din dator.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Mät mängder och antal på byggritningar i PDF.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Snabb offlinediktering och transkribering i alla dina appar.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Visa alla appar</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visa alla appar</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna sidan Appar för att se alla följeslagarappar</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Fler Portal AI-appar</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Appar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Upptäck och öppna Portals följeslagarappar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Appar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Appar</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Kunde inte öppna appen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kontrollera igen vilka Portal-appar som är installerade på den här datorn</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kontrollera igen vilka Portal-appar som är installerade på den här datorn</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Återställ avvisade förslag</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Visa tidigare avvisade förslag på följeslagarappar igen</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Återställ avvisade förslag</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Följeslagarappar från Portal som fungerar med Portal AI Host på den här datorn.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Appar</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Appar</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, kontrollerar installationsstatus</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Stäng förslag för {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Hämta {0} gratis i Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Installerad · Öppna {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Kontrollerar...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Stäng förslag</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Hämta gratis i Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Installerad · Öppna</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Kunde inte öppna {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Hämta {0} gratis i Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Öppna {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Koppla bort den här datorn?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Den här bärbara datorn glömmer {0} och slutar använda den. Modeller och hämtningar berörs inte. Du kan koppla igen senare.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Koppla bort</value></data>
@@ -935,6 +1047,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Öppna sidan i Microsoft Store för att uppdatera Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Öppna sidan i Microsoft Store för att uppdatera Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Delade modelldelar hittades</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modeller grupperade</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Åtgärda: gruppera till en modell</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Åtgärda: gruppera till en modell</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} delade modelluppsättningar är registrerade som separata delar. Gruppering samlar dem i en modell utan att ta bort några filer.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>Grupperade {0} delade modeller till enskilda poster. Alla filer på disken lämnades orörda.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Kommer snart</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning; {1} GB rekommenderas.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Behöver {0} GB grafikminne med CPU-avlastning.</value></data>
@@ -1059,8 +1177,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kräv att reläet kontrollerar enheter innan de ansluter</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Frigör minnet som modellen använder. Modellfilen ligger kvar på disken.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bläddra bland alla modeller som kan hämtas</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bläddra bland alla modeller som kan hämtas</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Visa ett meddelande när en app begär tillstånd</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj när reläet används för att nå hemdatorn</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hälsokontroller</value></data>
@@ -1122,7 +1240,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Använd GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1161,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>För en modell i flera delar väljer du valfri del; resten hittas åt dig.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>För en modell i flera delar väljer du valfri del; resten hittas åt dig.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1199,7 +1317,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Ta bort modell</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1833,4 +1951,164 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>När en fjärrbackend i ditt lokala nätverk är offline körs jobbet på den här datorns lokala motor i stället för att returnera ett fel.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variabelt grafikminne: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Du kan öka variabelt grafikminne i AMD Adrenalin eller datorns BIOS för att köra större modeller på GPU:n.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Misslyckades: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Misslyckades · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Vald</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Inläst</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Läser in…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Misslyckades: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Det fungerade inte</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Modellen kunde inte läsas in</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Kopiera detaljer</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kopiera diagnostikdetaljer till urklipp</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Öppna</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Ladda modell</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Avlasta modell</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Stoppa värd (behåll fönstret öppet)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Avsluta</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafikminne: {0} dedikerat + {1} delat ({2} användbart)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedikerat + {1} delat ({2} användbart)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Använder delat minne; lämnar mindre RAM för Windows och appar</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI-motorn avvisade ett argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI-motorn stoppade med ett fel: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI-motorn stoppade oväntat (kod {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hitta en modell att ladda ner</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} delar, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Saknade delar: {0} av {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Hitta...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Leta upp modellens saknade delar på disken</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Leta upp modellens saknade delar på disken</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Hitta saknade delar för {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Länka om från mapp...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} tas bort från listan. Filerna saknas på disken, så inga filer tas bort.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} togs bort från listan (inga filer togs bort).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Borttagen från listan</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU-minne {0} ({1} ledigt) + delat {2} (långsammare)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-minne {0} ({1} ledigt)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} ledigt) + delat {2} (långsammare)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} ledigt)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Kontextlängd</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallella chattar</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Minnesreserv för skrivbordet</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Använd säkra inställningar</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Läs in ändå</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Välj ett mindre alternativ</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Detta nätverk är inställt på Offentligt i Windows, så andra enheter på det kan inte se eller nå denna dator.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Nätverksprofilen är Offentlig; Windows-brandväggen blockerar inkommande anslutningar från lokala enheter på offentliga nätverk.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows-brandväggen kan blockera inkommande anslutningar från privat nätverk på port {0}. Tillåt Portal AI Host när du tillfrågas eller i Windows-säkerhet.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows-brandväggen tillåter inkommande anslutningar från privat nätverk på port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k standard, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} token)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, eller 2 med 20 % marginal)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Använder säkra automatiska standardvärden (32k kontext, 1-2 parallella platser vid &gt;= 20 % fritt).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Beräknat GPU-minne: {0} (fri skrivbordsreserv: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Fri skrivbordsreserv: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Anpassat totalt kontext/parallell: {0} token, beräknat GPU-minne {1} (skrivbordsreserv: {2}). Större värden kräver mer VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Anpassat totalt kontext/parallell: {0} token (fri skrivbordsreserv: {1}). Större värden kräver mer VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Den här inställningen skulle lämna mindre än Windows bildskärms-/DWM-reserv på {0} fri och kan frysa skärmen. Använd säkra inställningar eller välj en mindre kontext eller modell.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Den här modellen och kontexten skulle lämna mindre än Windows bildskärms-/DWM-reserv fri. Använd säkra inställningar eller välj en mindre modell.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Modellen får inte plats i GPU-minnet</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ungefär {0} GB körs från delat minne, så svar {1}. Välj en mindre modell eller kortare kontext för att hålla den snabb.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Öppna nätverksinställningar</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kontextlängd</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallella chattar</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Använd säkra inställningar</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Läs in ändå</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Välj ett mindre alternativ</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Avbryt modellinläsning</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sluta läsa in den här modellen</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximalt antal konversationstoken i minnet per chattslot. Större värden kräver mer grafikminne.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Hur många chattar som kan köras samtidigt. Varje extra slot multiplicerar det kontextminne som behövs.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafikdrivrutinen frigör minne</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Modellinläsningen överskred tidsgränsen efter {0} s innan motorn blev redo.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Modellinläsningen överskred tidsgränsen innan motorn blev redo.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Läser in modell... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Läser in modell... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller använder {2} länkat ({0}). {1} är ledigt på den enheten.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller använder {2} i {0} ({3} länkade). {1} är ledigt på den enheten.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafikdrivrutinen frigör fortfarande minne; starta om Windows om det inte släpper</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Lite ledigt utrymme på Windows-enheten</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Enheten {0} har {1} ledigt (mindre än {2}). Att läsa in en stor Vulkan-modell med enhetligt minne kan utöka Windows växlingsfil kraftigt; frigör utrymme på {0} för att undvika inläsningsfel.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Motorfunktioner</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Slå på eller av medföljande llama-server-funktioner. Alternativ som inte stöds av den installerade motorversionen inaktiveras automatiskt.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Vissa funktioner är inaktiverade eftersom den installerade motorversionen inte annonserar dem.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Bildprojektor</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bildprojektor</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Anslut tillhörande multimodala projektorer (--mmproj) så att bildmodeller kan läsa bilder.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anslut tillhörande multimodala projektorer (--mmproj) så att bildmodeller kan läsa bilder.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>På som standard. Kopplar tillhörande mmproj GGUF-filer via --mmproj när bildmodeller laddas. Stäng av för att köra enbart text och spara minne.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Verktygsanrop och JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Verktygsanrop och JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Aktivera Jinja-chattmallar (--jinja), verktygsanrop, JSON-schema och grammatikstyrd utdata.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aktivera Jinja-chattmallar (--jinja), verktygsanrop, JSON-schema och grammatikstyrd utdata.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>På som standard. Skickar --jinja och stöder OpenAI-verktyg, response_format JSON-scheman och GBNF-grammatik (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Inbäddningar och omrankning</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Inbäddningar och omrankning</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Exponera /v1/embeddings och /v1/rerank med --embeddings och --reranking när det stöds.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Exponera /v1/embeddings och /v1/rerank med --embeddings och --reranking när det stöds.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>På som standard. Aktiverar textinbäddningar och dokumentomrankning för lokala appar när motorversionen stöder det.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Routerläge för flera modeller</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Routerläge för flera modeller</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Betjäna flera modeller från din modellmapp vid behov med llama-server-routerläge (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Betjäna flera modeller från din modellmapp vid behov med llama-server-routerläge (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Av som standard. Använder --models-dir, --models-max och --models-autoload så att llama-server automatiskt växlar mellan installerade modeller.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Spekulativ avkodning</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Spekulativ avkodning</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Snabba upp textgenerering genom att para den aktiva chattmodellen med en mindre utkastmodell (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Snabba upp textgenerering genom att para den aktiva chattmodellen med en mindre utkastmodell (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Av som standard. Använder en mindre installerad chattmodell som utkastmodell (--model-draft) för att föreslå token snabbare.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Utkastmodell</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Utkastmodell</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Välj vilken installerad chattmodell som fungerar som utkastmodell för spekulativ avkodning.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Välj vilken installerad chattmodell som fungerar som utkastmodell för spekulativ avkodning.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisk (minsta installerade)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Appmeny</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Stäng den här panelen</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Stäng den här panelen</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>En annan app använder grafikkortet, så värden drar ner på sin aktivitet.</value></data>
 </root>

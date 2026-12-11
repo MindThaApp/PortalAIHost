@@ -16,6 +16,9 @@ public sealed class HealthSources
 
     /// <summary>The reason a file check marked this model damaged, or null.</summary>
     public Func<string, string?>? DamagedReason { get; init; }
+
+    /// <summary>Optional read-only probe returning (RemoteEnabled, Port, Profile, AdapterKind, FirewallStatus).</summary>
+    public Func<(bool Enabled, int Port, string Profile, string AdapterKind, string FirewallStatus)>? LanNetwork { get; init; }
 }
 
 public sealed partial class AiHostRuntime
@@ -50,6 +53,8 @@ public sealed partial class AiHostRuntime
             // An unreadable drive or folder is reported as "could not be read", not as a failure of the host.
         }
 
+        var lan = src?.LanNetwork?.Invoke() ?? (false, RemoteApi.DefaultPort, NetworkProfileNames.Unknown, NetworkAdapterKinds.Unknown, FirewallRuleStatuses.Unknown);
+
         return HealthChecker.Evaluate(new HealthInputs
         {
             ApiListening = apiListening,
@@ -66,6 +71,11 @@ public sealed partial class AiHostRuntime
             EasedOffNow = view.Info.EasedOffNow,
             MemoryCapActive = view.Info.MemoryCapActive,
             MemoryCapReason = view.Info.MemoryCapReason,
+            RemoteEnabled = lan.Enabled,
+            LanPort = lan.Port,
+            LanNetworkProfile = lan.Profile,
+            LanAdapterKind = lan.AdapterKind,
+            LanFirewallStatus = lan.FirewallStatus,
             SettingsLink = view.Info.SettingsLink,
         });
     }

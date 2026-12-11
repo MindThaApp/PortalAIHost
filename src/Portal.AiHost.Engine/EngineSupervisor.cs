@@ -10,6 +10,7 @@ using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Planning;
+using Portal.AiHost.Core.Store;
 
 namespace Portal.AiHost.Engine;
 
@@ -60,8 +61,29 @@ public sealed class EngineSupervisorOptions
 
     public TimeSpan KillWait { get; init; } = TimeSpan.FromSeconds(10);
 
+    /// <summary>Clock used for load timeouts and stalled-teardown detection (injectable in tests).</summary>
+    public TimeProvider TimeProvider { get; init; } = TimeProvider.System;
+
+    /// <summary>Maximum time to wait for a terminated engine process to exit before flagging driver teardown as stalled.</summary>
+    public TimeSpan TeardownTimeout { get; init; } = TimeSpan.FromSeconds(30);
+
+    /// <summary>Grace period after kill before a process stuck with &lt;= 1 thread is flagged as stalled in driver teardown.</summary>
+    public TimeSpan TeardownStalledThreadGrace { get; init; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>Polling interval while waiting for engine teardown exit.</summary>
+    public TimeSpan TeardownPollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>Optional reader for process bytes read during load (defaults to Win32 GetProcessIoCounters).</summary>
+    public Func<Process, long?>? ReadProcessIoBytes { get; init; }
+
+    /// <summary>Optional process teardown inspector returning (HasExited, ThreadCount) for tests.</summary>
+    public Func<Process, (bool HasExited, int ThreadCount)>? InspectProcess { get; init; }
+
     /// <summary>Host log line sink (plain status lines only: never prompts, paths or keys).</summary>
     public Action<string>? Log { get; init; }
+
+    /// <summary>Optional rotating file log for engine pre-checks, commands, and stdout/stderr.</summary>
+    public EngineLogWriter? EngineLog { get; init; }
 }
 
 /// <summary>
@@ -71,7 +93,9 @@ public sealed class EngineSupervisorOptions
 /// </summary>
 public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 {
-    private static readonly string[] AllowedForwardPaths = { "/v1/chat/completions", "/v1/embeddings", "/tokenize", "/apply-template", "/v1/speech" };
+    public const string StalledTeardownMessage = EngineMessages.StalledTeardown;
+
+    private static readonly string[] AllowedForwardPaths = { "/v1/chat/completions", "/v1/embeddings", "/v1/rerank", "/tokenize", "/apply-template", "/v1/speech" };
 
     private readonly IEngineAdapter _adapter;
     private readonly EngineSupervisorOptions _o;
@@ -90,6 +114,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     private CancellationTokenSource? _restartCts;
     private bool _restarting;
     private bool _forceCpu;
+    private string? _lastErrorDetails;
+    private bool _teardownStalled;
+    private int? _stalledTeardownPid;
+    private long _loadBytesRead;
+    private long _loadBytesTotal;
     private int _active;
     private long _lastActivityTicks = Stopwatch.GetTimestamp();
     private int _disposed;
@@ -101,11 +130,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         _o = options;
         if (_o.IdleUnloadPolicy is { } policy)
         {
-            _ = Task.Run(() => IdleLoopAsync(policy, TimeSpan.FromSeconds(2)));
+            Task.Run(() => IdleLoopAsync(policy, TimeSpan.FromSeconds(2))).Observe("engine.idle_loop");
         }
         else if (_o.IdleUnloadAfter is { } idle)
         {
-            _ = Task.Run(() => IdleLoopAsync(() => idle, TimeSpan.FromMilliseconds(Math.Clamp(idle.TotalMilliseconds / 4, 20, 5000))));
+            Task.Run(() => IdleLoopAsync(() => idle, TimeSpan.FromMilliseconds(Math.Clamp(idle.TotalMilliseconds / 4, 20, 5000)))).Observe("engine.idle_loop");
         }
     }
 
@@ -136,6 +165,32 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     public IReadOnlyList<string> RecentOutput
     {
         get { lock (_sync) { return _run?.Ring.Snapshot() ?? Array.Empty<string>(); } }
+    }
+
+    /// <summary>Sanitized diagnostic details for the last failure (for Copy details).</summary>
+    public string? LastErrorDetails
+    {
+        get { lock (_sync) { return _lastErrorDetails; } }
+    }
+
+    public bool TeardownStalled
+    {
+        get { lock (_sync) { return _teardownStalled; } }
+    }
+
+    public int? StalledTeardownPid
+    {
+        get { lock (_sync) { return _stalledTeardownPid; } }
+    }
+
+    public long LoadBytesRead
+    {
+        get { lock (_sync) { return _loadBytesRead; } }
+    }
+
+    public long LoadBytesTotal
+    {
+        get { lock (_sync) { return _loadBytesTotal; } }
     }
 
     public int ActiveRequests => Volatile.Read(ref _active);
@@ -220,6 +275,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 _requested = spec;
                 _crashes.Clear();
                 _restarting = false;
+                _lastErrorDetails = null;
+                _teardownStalled = false;
+                _stalledTeardownPid = null;
+                _loadBytesRead = 0;
+                _loadBytesTotal = ComputeModelBytes(spec);
             }
 
             await LaunchWithFallbackAsync(spec, ct).ConfigureAwait(false);
@@ -287,21 +347,31 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     {
         try
         {
+            var verification = SplitGguf.VerifyShardsComplete(spec.ModelFiles);
+            if (!verification.IsComplete)
+            {
+                throw new EngineException(ErrorCodes.ModelNotInstalled, verification.ErrorMessage!);
+            }
+
             Run run;
+            var allowCpuFallback = CanFallbackToCpu(spec);
+            var useCpu = VulkanMarkedBad && allowCpuFallback;
             try
             {
                 try
                 {
-                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                    run = await LaunchWithLoadModeFallbackAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
-                catch (EngineException) when (IsCudaAttempt(spec))
+                catch (EngineException ex) when (IsCudaAttempt(spec) && ex.ErrorCode != ErrorCodes.InsufficientMemory)
                 {
                     // The CUDA build died while loading: mark it bad and retry on the next build (Vulkan, then CPU).
                     MarkCudaBad("CUDA engine failed to load; using the Vulkan engine.");
-                    run = await LaunchCoreAsync(spec, VulkanMarkedBad, ct).ConfigureAwait(false);
+                    run = await LaunchWithLoadModeFallbackAsync(spec, useCpu, ct).ConfigureAwait(false);
                 }
             }
-            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec))
+            catch (EngineException ex) when (!VulkanMarkedBad && IsVulkanAttempt(spec) && allowCpuFallback
+                && ex.ErrorCode is not (ErrorCodes.InsufficientMemory or ErrorCodes.ModelNotInstalled)
+                && !ex.Message.Contains("doesn't support", StringComparison.OrdinalIgnoreCase))
             {
                 // The Vulkan build died while loading (or was blocked by Windows): mark it bad and retry once on the CPU build.
                 var reason = ex.ErrorCode == ErrorCodes.EngineBlockedByWindows
@@ -320,11 +390,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
         catch (EngineException e)
         {
+            _o.EngineLog?.WriteLine("error", e.Message);
+            lock (_sync)
+            {
+                _lastErrorDetails = e.Details ?? e.Message;
+            }
+
             await CleanupFailedAsync().ConfigureAwait(false);
             SetState(EngineState.Failed, 0, e.Message);
             throw;
         }
     }
+
+    private static bool CanFallbackToCpu(EngineLaunchSpec spec) =>
+        spec.AllowCpuFallback
+        && !string.Equals(spec.PreferredBackend, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase);
 
     private bool IsVulkanAttempt(EngineLaunchSpec spec) =>
         _o.ResolveBinary(spec, false).Flavour == RuntimeProbe.Vulkan;
@@ -360,7 +440,53 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         },
     };
 
-    private async Task<Run> LaunchCoreAsync(EngineLaunchSpec requested, bool forceCpu, CancellationToken ct, bool keepIdleClock = false)
+    private async Task<Run> LaunchWithLoadModeFallbackAsync(EngineLaunchSpec spec, bool forceCpu, CancellationToken ct)
+    {
+        var usedDio = new StrongBox<bool>(false);
+        try
+        {
+            return await LaunchCoreAsync(spec, forceCpu, ct, usedDioOut: usedDio).ConfigureAwait(false);
+        }
+        catch (EngineException ex) when (!ct.IsCancellationRequested && ShouldFallbackFromDio(spec, usedDio.Value, ex))
+        {
+            // DirectIO (--load-mode dio) can fail on volumes/filesystems without unbuffered I/O support;
+            // fall back cleanly to --load-mode none.
+            _o.EngineLog?.WriteLine("fallback", $"Load with --load-mode dio failed ({ex.Message}); retrying with --load-mode none.");
+            var fallbackSpec = spec with { Placement = spec.Placement with { LoadMode = "none" } };
+            return await LaunchCoreAsync(fallbackSpec, forceCpu, ct).ConfigureAwait(false);
+        }
+    }
+
+    private static bool ShouldFallbackFromDio(EngineLaunchSpec spec, bool usedDio, EngineException ex) =>
+        usedDio
+        && !spec.Placement.NoMmap
+        && (string.IsNullOrWhiteSpace(spec.Placement.LoadMode)
+            || string.Equals(spec.Placement.LoadMode, "dio", StringComparison.OrdinalIgnoreCase))
+        && ex.ErrorCode == ErrorCodes.EngineError
+        && !ex.Message.Contains("doesn't support", StringComparison.OrdinalIgnoreCase)
+        && !ex.Message.Contains("timed out", StringComparison.OrdinalIgnoreCase)
+        && !ex.Message.Contains("executable not found", StringComparison.OrdinalIgnoreCase);
+
+    private static bool ContainsLoadMode(IReadOnlyList<string> args, string mode)
+    {
+        for (var i = 0; i < args.Count - 1; i++)
+        {
+            if ((args[i] == "--load-mode" || args[i] == "-lm")
+                && string.Equals(args[i + 1], mode, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private async Task<Run> LaunchCoreAsync(
+        EngineLaunchSpec requested,
+        bool forceCpu,
+        CancellationToken ct,
+        bool keepIdleClock = false,
+        StrongBox<bool>? usedDioOut = null)
     {
         var binary = _o.ResolveBinary(requested, forceCpu);
         var spec = binary.Flavour == RuntimeProbe.Cpu ? ToCpu(requested) : requested;
@@ -369,8 +495,14 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             throw new EngineException(ErrorCodes.EngineError, "Engine executable not found.");
         }
 
+        var capabilities = await _adapter.ResolveCapabilitiesAsync(binary.ExePath, ct).ConfigureAwait(false);
         var endpoint = new EngineEndpoint(GetFreeLoopbackPort(), Convert.ToHexString(RandomNumberGenerator.GetBytes(24)));
-        var args = _adapter.BuildArgs(spec, endpoint);
+        var args = _adapter.BuildArgs(spec, endpoint, capabilities);
+        if (usedDioOut is not null)
+        {
+            usedDioOut.Value = ContainsLoadMode(args, "dio");
+        }
+
         LlamaServerArgs.AssertLoopbackOnly(args);
 
         var psi = new ProcessStartInfo(binary.ExePath)
@@ -396,10 +528,29 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
 
         SetState(EngineState.Starting, 0, null, spec);
+        _o.EngineLog?.WriteCommand("launch", binary.ExePath, args);
         var ring = new OutputRing();
+        var totalModelBytes = ComputeModelBytes(spec);
+        var stdoutDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var stderrDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
-        proc.OutputDataReceived += (_, e) => ring.Add(e.Data);
-        proc.ErrorDataReceived += (_, e) => ring.Add(e.Data);
+        Run? runRef = null;
+        proc.OutputDataReceived += (_, e) =>
+        {
+            if (e.Data is null) { stdoutDone.TrySetResult(); return; }
+            ring.Add(e.Data);
+            _o.EngineLog?.WriteLine("stdout", e.Data);
+        };
+        proc.ErrorDataReceived += (_, e) =>
+        {
+            if (e.Data is null) { stderrDone.TrySetResult(); return; }
+            ring.Add(e.Data);
+            _o.EngineLog?.WriteLine("stderr", e.Data);
+            if (runRef is { } activeRun && LlamaLoadProgressParser.TryParseProgress(e.Data, totalModelBytes, out var frac, out var parsedBytes))
+            {
+                activeRun.UpdateStderrProgress(frac, parsedBytes);
+            }
+        };
         try
         {
             if (!proc.Start())
@@ -425,7 +576,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         try
         {
             _job ??= new JobObject();
-            _job.SetMemoryLimit(spec.MemoryLimitBytes);
+            _job.SetMemoryLimit(ResolveEffectiveJobMemoryLimit(spec, binary.Flavour, totalModelBytes));
             int? wantedCeiling;
             lock (_sync)
             {
@@ -451,7 +602,8 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Timeout = Timeout.InfiniteTimeSpan,
         };
         http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", endpoint.ApiKey);
-        var run = new Run(proc, http, ring, binary, spec, requested);
+        var run = new Run(proc, http, ring, binary, spec, requested, args, stdoutDone.Task, stderrDone.Task, totalModelBytes);
+        runRef = run;
         var wantedPriority = RequestedPriority;
         if (wantedPriority is { } wanted)
         {
@@ -462,9 +614,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         {
             _run = run;
             _current = spec;
+            _loadBytesRead = 0;
+            _loadBytesTotal = totalModelBytes;
         }
 
-        SetState(EngineState.Loading, 0, null, spec);
+        SetState(EngineState.Loading, 0, null, spec, bytesRead: 0, bytesTotal: totalModelBytes);
         try
         {
             await WaitReadyAsync(run, ComputeLoadTimeout(spec), ct).ConfigureAwait(false);
@@ -485,10 +639,82 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             }
         }
 
-        SetState(EngineState.Ready, 1, null, spec);
-        _ = Task.Run(() => WatchAsync(run));
-        _ = Task.Run(() => HeartbeatAsync(run));
+        SetState(EngineState.Ready, 1, null, spec, bytesRead: totalModelBytes, bytesTotal: totalModelBytes);
+        Task.Run(() => WatchAsync(run)).Observe("engine.watch");
+        Task.Run(() => HeartbeatAsync(run)).Observe("engine.heartbeat");
         return run;
+    }
+
+    private static long ComputeModelBytes(EngineLaunchSpec spec)
+    {
+        long bytes = 0;
+        foreach (var f in spec.ModelFiles)
+        {
+            try
+            {
+                if (File.Exists(f))
+                {
+                    bytes += new FileInfo(f).Length;
+                }
+            }
+            catch (IOException)
+            {
+            }
+        }
+
+        return bytes;
+    }
+
+    /// <summary>
+    /// Computes the effective Windows Job Object commit limit for an engine launch.
+    /// Ensures full-GPU Vulkan offload is never clamped below the model's weight allocation when a raw
+    /// OS-RAM-only cap was supplied (e.g. UMA systems where Vulkan <c>DEVICE_LOCAL</c> allocations charge process commit).
+    /// </summary>
+    internal static long? ResolveEffectiveJobMemoryLimit(EngineLaunchSpec spec, string flavour, long totalModelBytes)
+    {
+        if (spec.MemoryLimitBytes is not { } limit || limit <= 0)
+        {
+            return null;
+        }
+
+        var fullGpuVulkan = string.Equals(flavour, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase)
+            && spec.Placement.GpuLayers > 0
+            && (spec.Placement.TotalLayers <= 0 || spec.Placement.GpuLayers >= spec.Placement.TotalLayers)
+            && spec.Placement.CpuMoeLayers is null or <= 0;
+        if (!fullGpuVulkan || totalModelBytes <= 0)
+        {
+            return limit;
+        }
+
+        var minCommitForFullGpu = PerformanceModel.CapFor(totalModelBytes);
+        if (limit >= minCommitForFullGpu)
+        {
+            return limit;
+        }
+
+        return limit > long.MaxValue - minCommitForFullGpu
+            ? long.MaxValue
+            : limit + minCommitForFullGpu;
+    }
+
+    internal static bool DidJobMemoryCapRejectAllocation(
+        long? activeCapBytes,
+        long? peakJobMemoryBytes,
+        IReadOnlyList<string> stderrLines)
+    {
+        if (activeCapBytes is not > 0 || peakJobMemoryBytes is not >= 0)
+        {
+            return false;
+        }
+
+        var failedAllocBytes = LlamaLoadErrorParser.TryExtractFailedAllocationBytes(stderrLines) ?? 0L;
+        if (failedAllocBytes > 0 && peakJobMemoryBytes.Value + failedAllocBytes >= activeCapBytes.Value)
+        {
+            return true;
+        }
+
+        var headroomWindow = Math.Max(4L << 30, activeCapBytes.Value / 10);
+        return activeCapBytes.Value - peakJobMemoryBytes.Value <= headroomWindow;
     }
 
     private TimeSpan ComputeLoadTimeout(EngineLaunchSpec spec)
@@ -498,45 +724,74 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             return t;
         }
 
-        long bytes = 0;
-        foreach (var f in spec.ModelFiles)
-        {
-            try
-            {
-                bytes += new FileInfo(f).Length;
-            }
-            catch (IOException)
-            {
-            }
-        }
-
+        var bytes = ComputeModelBytes(spec);
         return TimeSpan.FromSeconds(60 + 10.0 * bytes / (1024.0 * 1024 * 1024));
     }
 
     private async Task WaitReadyAsync(Run run, TimeSpan timeout, CancellationToken ct)
     {
-        var sw = Stopwatch.StartNew();
+        var startTicks = _o.TimeProvider.GetTimestamp();
+        var readIo = _o.ReadProcessIoBytes ?? ProcessIoCounters.TryReadBytes;
+        long lastReportedBytes = 0;
+        double lastReportedProgress = 0;
         while (true)
         {
             ct.ThrowIfCancellationRequested();
             if (run.Proc.HasExited)
             {
+                await run.DrainOutputAsync().ConfigureAwait(false);
                 var exitCode = run.Proc.ExitCode;
+                var snapshot = run.Ring.Snapshot();
                 var sacState = _o.SmartAppControl?.GetState() ?? SmartAppControlState.Unknown;
                 if (SmartAppControlPolicy.IsBlockedByWindows(null, exitCode, sacState))
                 {
                     var hasFallback = run.Binary.Flavour != RuntimeProbe.Cpu;
+                    var blockedMsg = SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback);
+                    _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode}): {blockedMsg}");
+                    var blockedDetails = LlamaLoadErrorParser.BuildDetails(
+                        run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
+                        snapshot, exitCode, blockedMsg, _o.EngineLog?.CurrentLogPath);
                     _o.Marks?.Mark(run.Binary.Flavour, _o.EngineTag, _o.DriverVersion?.Invoke(), SmartAppControlPolicy.ShortBlockedReason);
-                    throw new EngineException(ErrorCodes.EngineBlockedByWindows,
-                        SmartAppControlPolicy.BlockedByWindowsGuidance($"The {run.Binary.Flavour} engine", hasFallback));
+                    throw new EngineException(ErrorCodes.EngineBlockedByWindows, blockedMsg, details: blockedDetails);
                 }
 
-                throw new EngineException(ClassifyExit(run), $"Engine exited during load (code {exitCode}).");
+                var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+                var memoryCapHit = classified.ErrorCode == ErrorCodes.InsufficientMemory
+                    && DidJobMemoryCapRejectAllocation(_job?.MemoryLimitBytes, _job?.TryGetPeakMemoryUsed(), snapshot);
+                _o.EngineLog?.WriteLine("exit", $"{run.Binary.Flavour} exited during load (code {exitCode}): {classified.UserMessage}");
+                var details = LlamaLoadErrorParser.BuildDetails(
+                    run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
+                    snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
+                throw new EngineException(classified.ErrorCode, classified.UserMessage, details: details, memoryCapHit: memoryCapHit);
             }
 
-            if (sw.Elapsed > timeout)
+            var ioBytes = readIo(run.Proc);
+            var (stderrFrac, stderrBytes) = run.GetStderrProgress();
+            var bestBytes = Math.Max(ioBytes ?? 0, stderrBytes);
+            if (run.TotalBytes > 0)
             {
-                throw new EngineException(ErrorCodes.EngineError, "Engine did not become ready in time.");
+                bestBytes = Math.Clamp(bestBytes, 0, run.TotalBytes);
+            }
+
+            var progress = run.TotalBytes > 0
+                ? Math.Clamp((double)bestBytes / run.TotalBytes, 0, 0.99)
+                : Math.Clamp(stderrFrac, 0, 0.99);
+            if ((run.TotalBytes > 0 && (bestBytes > lastReportedBytes || progress > lastReportedProgress + 0.005))
+                || (run.TotalBytes == 0 && stderrFrac > lastReportedProgress + 0.005))
+            {
+                lastReportedBytes = bestBytes;
+                lastReportedProgress = progress;
+                SetState(EngineState.Loading, progress, null, run.Spec, bestBytes, run.TotalBytes);
+            }
+
+            if (_o.TimeProvider.GetElapsedTime(startTicks) > timeout)
+            {
+                var secs = Math.Max(1, (int)Math.Round(timeout.TotalSeconds));
+                var timeoutMsg = $"Model load timed out after {secs}s before the engine became ready.";
+                var details = LlamaLoadErrorParser.BuildDetails(
+                    run.Spec.ModelId, run.Binary.Flavour, run.Binary.ExePath, run.Args,
+                    run.Ring.Snapshot(), -1, timeoutMsg, _o.EngineLog?.CurrentLogPath);
+                throw new EngineException(ErrorCodes.EngineError, timeoutMsg, details: details);
             }
 
             try
@@ -556,25 +811,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             {
             }
 
-            await Task.Delay(_o.HealthPollInterval, ct).ConfigureAwait(false);
+            await Task.Delay(_o.HealthPollInterval, _o.TimeProvider, ct).ConfigureAwait(false);
         }
     }
 
-    private static string ClassifyExit(Run run)
-    {
-        foreach (var line in run.Ring.Snapshot())
-        {
-            if (line.Contains("out of memory", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("failed to allocate", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("ErrorOutOfDeviceMemory", StringComparison.OrdinalIgnoreCase)
-                || line.Contains("unable to allocate", StringComparison.OrdinalIgnoreCase))
-            {
-                return ErrorCodes.InsufficientMemory;
-            }
-        }
-
-        return ErrorCodes.EngineError;
-    }
+    private static string ClassifyExit(Run run) =>
+        LlamaLoadErrorParser.Classify(run.Ring.Snapshot(), run.Proc.HasExited ? run.Proc.ExitCode : -1).ErrorCode;
 
     private static int GetFreeLoopbackPort()
     {
@@ -604,6 +846,29 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
     }
 
+    private static (bool HasExited, int ThreadCount) DefaultInspectProcess(Process p)
+    {
+        try
+        {
+            if (p.HasExited)
+            {
+                return (true, 0);
+            }
+
+            return (false, p.Threads.Count);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+        {
+            return (true, 0);
+        }
+    }
+
+    private static int? SafePid(Process p)
+    {
+        try { return p.Id; }
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException) { return null; }
+    }
+
     private async Task<TimeSpan?> TearDownRunAsync(Run run, Stopwatch? unloadWatch = null)
     {
         run.StopRequested = true;
@@ -616,16 +881,56 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
 
         KillQuietly(run.Proc);
-        try
+        var inspect = _o.InspectProcess ?? DefaultInspectProcess;
+        var startTicks = _o.TimeProvider.GetTimestamp();
+        var stalled = false;
+        var stalledThreads = 0;
+        var (exited, threadCount) = inspect(run.Proc);
+        while (!exited)
         {
-            using var cts = new CancellationTokenSource(_o.KillWait);
-            await run.Proc.WaitForExitAsync(cts.Token).ConfigureAwait(false);
+            var elapsed = _o.TimeProvider.GetElapsedTime(startTicks);
+            if (elapsed >= _o.TeardownTimeout
+                || (elapsed >= _o.TeardownStalledThreadGrace && threadCount <= 1))
+            {
+                stalled = true;
+                stalledThreads = threadCount;
+                break;
+            }
+
+            var remaining = _o.TeardownTimeout - elapsed;
+            var step = _o.TeardownPollInterval < remaining ? _o.TeardownPollInterval : remaining;
+            if (step <= TimeSpan.Zero)
+            {
+                stalled = true;
+                stalledThreads = threadCount;
+                break;
+            }
+
+            await Task.Delay(step, _o.TimeProvider).ConfigureAwait(false);
+            (exited, threadCount) = inspect(run.Proc);
         }
-        catch (OperationCanceledException)
+
+        if (stalled)
         {
+            var pid = SafePid(run.Proc);
+            var elapsed = _o.TimeProvider.GetElapsedTime(startTicks);
+            var msg = $"PID {pid?.ToString() ?? "?"} stalled in driver teardown after {elapsed.TotalSeconds:0.1}s (threads={stalledThreads}): {StalledTeardownMessage}";
+            _o.EngineLog?.WriteLine("teardown", msg);
+            _o.Log?.Invoke(msg);
+            lock (_sync)
+            {
+                _teardownStalled = true;
+                _stalledTeardownPid = pid;
+                _lastErrorDetails = msg;
+            }
         }
-        catch (InvalidOperationException)
+        else
         {
+            lock (_sync)
+            {
+                _teardownStalled = false;
+                _stalledTeardownPid = null;
+            }
         }
 
         TimeSpan? exitElapsed = unloadWatch?.Elapsed;
@@ -653,7 +958,11 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 
         if (run == null)
         {
-            if (State != EngineState.Stopped)
+            if (TeardownStalled)
+            {
+                SetState(EngineState.Failed, 0, StalledTeardownMessage, teardownStalled: true);
+            }
+            else if (State != EngineState.Stopped)
             {
                 lock (_sync)
                 {
@@ -672,7 +981,15 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
 
         var exitElapsed = await TearDownRunAsync(run, unloadWatch).ConfigureAwait(false);
-        SetState(EngineState.Stopped, 0, reason);
+        if (TeardownStalled)
+        {
+            SetState(EngineState.Failed, 0, StalledTeardownMessage, teardownStalled: true);
+        }
+        else
+        {
+            SetState(EngineState.Stopped, 0, reason);
+        }
+
         return exitElapsed;
     }
 
@@ -695,7 +1012,14 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
     }
 
-    private void SetState(EngineState state, double progress, string? message, EngineLaunchSpec? spec = null)
+    private void SetState(
+        EngineState state,
+        double progress,
+        string? message,
+        EngineLaunchSpec? spec = null,
+        long bytesRead = 0,
+        long bytesTotal = 0,
+        bool teardownStalled = false)
     {
         lock (_sync)
         {
@@ -704,9 +1028,22 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             {
                 _current = spec;
             }
+
+            if (state == EngineState.Loading)
+            {
+                _loadBytesRead = bytesRead;
+                if (bytesTotal > 0)
+                {
+                    _loadBytesTotal = bytesTotal;
+                }
+            }
+            else if (state is EngineState.Stopped or EngineState.Failed)
+            {
+                _loadBytesRead = 0;
+            }
         }
 
-        StateChanged?.Invoke(this, new EngineStateChange(_kind, state, progress, message));
+        StateChanged?.Invoke(this, new EngineStateChange(_kind, state, progress, message, bytesRead, bytesTotal, teardownStalled));
     }
 
     // ---- monitoring ---------------------------------------------------------------
@@ -811,6 +1148,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             }
 
             var spec = _requested!;
+            var allowCpuFallback = CanFallbackToCpu(spec);
+            var exitCode = crashed.Proc.HasExited ? crashed.Proc.ExitCode : -1;
+            await crashed.DrainOutputAsync().ConfigureAwait(false);
+            var snapshot = crashed.Ring.Snapshot();
+            var classified = LlamaLoadErrorParser.Classify(snapshot, exitCode);
+            _o.EngineLog?.WriteLine("exit", $"{crashed.Binary.Flavour} crashed (code {exitCode}): {classified.UserMessage}");
+
             if (crashed.Binary.Flavour == RuntimeProbe.Cuda)
             {
                 MarkCudaBad("CUDA engine crashed; restarting on the Vulkan engine.");
@@ -819,6 +1163,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             var wasVulkan = crashed.Binary.Flavour == RuntimeProbe.Vulkan;
             if (wasVulkan)
             {
+                if (!allowCpuFallback || classified.ErrorCode == ErrorCodes.InsufficientMemory)
+                {
+                    var details = LlamaLoadErrorParser.BuildDetails(
+                        spec.ModelId, crashed.Binary.Flavour, crashed.Binary.ExePath, crashed.Args,
+                        snapshot, exitCode, classified.UserMessage, _o.EngineLog?.CurrentLogPath);
+                    lock (_sync)
+                    {
+                        _lastErrorDetails = details;
+                    }
+
+                    await CleanupFailedAsync().ConfigureAwait(false);
+                    SetState(EngineState.Failed, 0, classified.UserMessage);
+                    return;
+                }
+
                 MarkVulkanBad("Vulkan engine crashed; restarting on the CPU engine.");
             }
 
@@ -846,7 +1205,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                 {
                     await Task.Delay(backoff, token).ConfigureAwait(false);
                     await TearDownRunAsync(crashed).ConfigureAwait(false);
-                    await LaunchCoreAsync(spec, VulkanMarkedBad, token, keepIdleClock: true).ConfigureAwait(false);
+                    await LaunchCoreAsync(spec, VulkanMarkedBad && allowCpuFallback, token, keepIdleClock: true).ConfigureAwait(false);
                     return;
                 }
                 catch (OperationCanceledException)
@@ -1200,6 +1559,32 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         }
     }
 
+    public async Task<RerankResponse> RerankAsync(RerankRequest request, CancellationToken ct)
+    {
+        var run = Acquire();
+        try
+        {
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, run.Dead.Token);
+            var node = JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.RerankRequest)!;
+            using var req = new HttpRequestMessage(HttpMethod.Post, _adapter.RerankPath) { Content = JsonBody(node) };
+            using var resp = await SendAsync(run, req, HttpCompletionOption.ResponseContentRead, linked.Token, ct).ConfigureAwait(false);
+            try
+            {
+                var text = await resp.Content.ReadAsStringAsync(linked.Token).ConfigureAwait(false);
+                return JsonSerializer.Deserialize(text, AiHostJsonContext.Default.RerankResponse)
+                    ?? throw new EngineException(ErrorCodes.EngineError, "Empty engine reply.");
+            }
+            catch (Exception e) when (e is OperationCanceledException or HttpRequestException or IOException)
+            {
+                throw Translate(run, ct, e);
+            }
+        }
+        finally
+        {
+            Release();
+        }
+    }
+
     public async Task<int> CountTokensAsync(TokenizeRequest request, CancellationToken ct)
     {
         var run = Acquire();
@@ -1302,7 +1687,21 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
 
     private sealed class Run
     {
-        public Run(Process proc, HttpClient http, OutputRing ring, EngineBinary binary, EngineLaunchSpec spec, EngineLaunchSpec requested)
+        private readonly object _progressSync = new();
+        private double _stderrFraction;
+        private long _stderrBytesRead;
+
+        public Run(
+            Process proc,
+            HttpClient http,
+            OutputRing ring,
+            EngineBinary binary,
+            EngineLaunchSpec spec,
+            EngineLaunchSpec requested,
+            IReadOnlyList<string> args,
+            Task stdoutDone,
+            Task stderrDone,
+            long totalBytes)
         {
             Proc = proc;
             Http = http;
@@ -1310,6 +1709,10 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             Binary = binary;
             Spec = spec;
             Requested = requested;
+            Args = args;
+            StdoutDone = stdoutDone;
+            StderrDone = stderrDone;
+            TotalBytes = totalBytes;
         }
 
         public Process Proc { get; }
@@ -1318,8 +1721,47 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
         public EngineBinary Binary { get; }
         public EngineLaunchSpec Spec { get; }
         public EngineLaunchSpec Requested { get; }
+        public IReadOnlyList<string> Args { get; }
+        public Task StdoutDone { get; }
+        public Task StderrDone { get; }
+        public long TotalBytes { get; }
         public CancellationTokenSource Dead { get; } = new();
         public volatile bool StopRequested;
+
+        public void UpdateStderrProgress(double fraction, long bytesRead)
+        {
+            lock (_progressSync)
+            {
+                if (fraction > _stderrFraction)
+                {
+                    _stderrFraction = fraction;
+                }
+
+                if (bytesRead > _stderrBytesRead)
+                {
+                    _stderrBytesRead = bytesRead;
+                }
+            }
+        }
+
+        public (double Fraction, long BytesRead) GetStderrProgress()
+        {
+            lock (_progressSync)
+            {
+                return (_stderrFraction, _stderrBytesRead);
+            }
+        }
+
+        public async Task DrainOutputAsync()
+        {
+            try
+            {
+                await Task.WhenAll(StdoutDone, StderrDone).WaitAsync(TimeSpan.FromMilliseconds(500)).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+            }
+        }
     }
 }
 

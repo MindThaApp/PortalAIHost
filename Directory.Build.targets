@@ -23,4 +23,23 @@
       <ProjectDir>$(_RealProjectDirB)</ProjectDir>
     </PropertyGroup>
   </Target>
+  <!-- In Release/NoPdb builds, omit Sentry.ProjectDirectory assembly metadata and strip any stray PDBs from build/publish outputs. -->
+  <Target Name="_ScrubSentryProjectDirectoryAttribute"
+          AfterTargets="WriteSentryAttributes"
+          BeforeTargets="CoreCompile"
+          Condition="'$(NoPdb)' == 'true' and '$(SentryAttributesFile)' != ''">
+    <ItemGroup>
+      <Compile Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
+      <CompileBefore Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_StripReleaseOutputSymbols"
+          AfterTargets="Build;Publish;_PublishOptimizedBuildAlternative"
+          Condition="'$(NoPdb)' == 'true'">
+    <ItemGroup>
+      <_StrayOutputPdb Include="$(TargetDir)**\*.pdb" Condition="'$(TargetDir)' != '' and Exists('$(TargetDir)')" />
+      <_StrayPublishPdb Include="$(PublishDir)**\*.pdb" Condition="'$(PublishDir)' != '' and Exists('$(PublishDir)')" />
+    </ItemGroup>
+    <Delete Files="@(_StrayOutputPdb);@(_StrayPublishPdb)" />
+  </Target>
 </Project>

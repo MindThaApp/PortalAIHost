@@ -34,14 +34,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private string _moveTarget = "";
     private readonly IAppearanceApplier? _applier;
     private readonly IModelFilePicker? _picker;
+    private readonly LanNetworkMonitor? _networkMonitor;
     private HostSettings _current = new();
     private bool _loading;
     private bool _appearanceLoading;
 
-    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null, IModelFilePicker? picker = null)
+    public SettingsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs, IStartupControl? startup = null, IAppearanceApplier? applier = null, IEngineTipState? engineTip = null, IModelFilePicker? picker = null, LanNetworkMonitor? networkMonitor = null)
     {
         _engineTip = engineTip;
         _picker = picker;
+        _networkMonitor = networkMonitor;
         _startup = startup ?? new UnavailableStartupControl();
         _applier = applier;
         _shell = shell;
@@ -50,6 +52,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _dialogs = dialogs;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.RemoteChanged += OnRemoteChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged += OnRemoteChanged;
+        }
         IdleChoices = new[] { _s.Get("Vm_Idle_Keep"), _s.Get("Vm_Idle_5"), _s.Get("Vm_Idle_10") };
         ThemeChoices = Names("Vm_Theme_", "System", "Light", "Dark");
         MaterialChoices = Names("Vm_Material_", "Mica", "Acrylic", "Solid");
@@ -60,6 +66,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowAppearance(shell.State.Appearance);
         InitPerformance();
         InitHardwareAndMedia();
+        InitLlamaFeatures();
         InitHomePc();
         InitEngines();
     }
@@ -68,6 +75,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.RemoteChanged -= OnRemoteChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged -= OnRemoteChanged;
+        }
         DisposeHomePc();
         DisposeEngines();
     }
@@ -322,10 +333,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             var s = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
             var startup = await _startup.GetStateAsync().ConfigureAwait(false);
             var shownFolder = "";
-            try { shownFolder = (await _shell.Host.ListModelsAsync().ConfigureAwait(false)).StorageFolder; }
+            IReadOnlyList<CatalogueModelSummary>? catalogModels = null;
+            try
+            {
+                var catalog = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
+                shownFolder = catalog.StorageFolder;
+                catalogModels = catalog.Models;
+            }
             catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
             await LoadPerformanceAsync().ConfigureAwait(false);
-            await LoadHardwareAsync(s).ConfigureAwait(false);
+            await LoadHardwareAsync(s, catalogModels: catalogModels).ConfigureAwait(false);
             _ui.Post(() =>
             {
                 _loading = true;
@@ -468,6 +485,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         };
         WritePerformance(next);
         WriteHardwareAndMedia(next);
+        WriteLlamaFeatures(next);
         return next;
     }
 

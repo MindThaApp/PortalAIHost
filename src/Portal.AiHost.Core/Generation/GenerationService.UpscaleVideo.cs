@@ -313,6 +313,7 @@ public sealed partial class GenerationService
                 throw new EngineException(ErrorCodes.EngineError, "The upscaler wrote no video.");
             }
 
+            Guard(() => DeleteVideoUpscaleRun(job)); // The segments are only needed until the result exists.
             job.Update(j =>
             {
                 j.State = GenerationJobStates.Succeeded;
@@ -321,7 +322,6 @@ public sealed partial class GenerationService
                 j.FinishedAt = _o.Time.GetUtcNow();
             });
             PersistVideoUpscale(job);
-            Guard(() => DeleteVideoUpscaleRun(job)); // The segments are only needed until the result exists.
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {

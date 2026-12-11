@@ -175,6 +175,9 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
     public int ConnectionCount => _connections.Count;
 
+    /// <summary>Connected clients that identified as an interactive UI window (via <see cref="ControlTypes.SetTrayLabels"/>).</summary>
+    public int UiConnectionCount => _connections.Keys.Count(c => c.IsUiClient);
+
     /// <summary>Number of connections refused because the caller failed process identity verification.</summary>
     public long RejectedConnectionCount => Volatile.Read(ref _rejectedConnections);
 
@@ -392,7 +395,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
                 var connection = new Connection(connected, ct, WriteTimeout);
                 _connections[connection] = 0;
-                _ = ServeAsync(connection);
+                ServeAsync(connection).Observe("pipe.serve");
             }
         }
         catch (OperationCanceledException)
@@ -424,7 +427,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
                     break;
                 }
 
-                _ = AnswerAsync(c, request);
+                AnswerAsync(c, request).Observe("pipe.answer");
             }
         }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or InvalidDataException or ObjectDisposedException)
@@ -452,6 +455,10 @@ public sealed class ControlPipeServer : IAsyncDisposable
             {
                 // The connection's token: a window that closes cancels its own work (for example Try it).
                 answer = await _handler(request, c.Token).ConfigureAwait(false);
+                if (request.Type == ControlTypes.SetTrayLabels && answer.Type == ControlTypes.Ok)
+                {
+                    c.IsUiClient = true;
+                }
                 answer = new ControlEnvelope { Id = request.Id, Type = answer.Type, Payload = answer.Payload };
             }
             catch (OperationCanceledException) when (c.Token.IsCancellationRequested)
@@ -473,8 +480,10 @@ public sealed class ControlPipeServer : IAsyncDisposable
         {
             while (true)
             {
-                var push = await c.NextPushAsync().ConfigureAwait(false);
-                if (!await c.WriteOrDropAsync(push).ConfigureAwait(false))
+                var (push, flushed) = await c.NextPushAsync().ConfigureAwait(false);
+                var ok = await c.WriteOrDropAsync(push).ConfigureAwait(false);
+                flushed?.TrySetResult(ok);
+                if (!ok)
                 {
                     return;
                 }
@@ -498,6 +507,34 @@ public sealed class ControlPipeServer : IAsyncDisposable
         }
 
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Queues a push for every connected client and waits up to <paramref name="timeout"/> for the pipe writes to finish.
+    /// </summary>
+    public async Task BroadcastAndFlushAsync(string type, System.Text.Json.JsonElement? payload, TimeSpan timeout)
+    {
+        var envelope = new ControlEnvelope { Type = type, Payload = payload };
+        var waiters = new List<Task>();
+        foreach (var c in _connections.Keys)
+        {
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            c.Enqueue(envelope, tcs);
+            waiters.Add(tcs.Task);
+        }
+
+        if (waiters.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            await Task.WhenAll(waiters).WaitAsync(timeout).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+        }
     }
 
     public async ValueTask DisposeAsync()
@@ -535,11 +572,13 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
     private sealed class Connection : IAsyncDisposable
     {
+        private readonly record struct QueuedPush(ControlEnvelope Envelope, TaskCompletionSource<bool>? Flushed);
+
         private readonly CancellationTokenSource _cts;
         private readonly TimeSpan _writeTimeout;
         private readonly SemaphoreSlim _writeGate = new(1, 1);
         private readonly SemaphoreSlim _pushSignal = new(0);
-        private readonly LinkedList<ControlEnvelope> _queue = new();
+        private readonly LinkedList<QueuedPush> _queue = new();
         private readonly Lock _queueGate = new();
         private int _disposed;
 
@@ -553,13 +592,16 @@ public sealed class ControlPipeServer : IAsyncDisposable
 
         public NamedPipeServerStream Pipe { get; }
 
+        public bool IsUiClient { get; set; }
+
         /// <summary>Cancelled when this connection ends or the server stops.</summary>
         public CancellationToken Token { get; }
 
-        public void Enqueue(ControlEnvelope push)
+        public void Enqueue(ControlEnvelope push, TaskCompletionSource<bool>? flushed = null)
         {
             if (Volatile.Read(ref _disposed) != 0)
             {
+                flushed?.TrySetResult(false);
                 return;
             }
 
@@ -568,7 +610,8 @@ public sealed class ControlPipeServer : IAsyncDisposable
             {
                 if (push.Type == ControlTypes.EventStatusChanged && Find(ControlTypes.EventStatusChanged) is { } old)
                 {
-                    old.Value = push; // Coalesce: only the newest status matters.
+                    old.Value.Flushed?.TrySetResult(false);
+                    old.Value = new QueuedPush(push, flushed); // Coalesce: only the newest status matters.
                     signal = false;
                 }
                 else
@@ -578,11 +621,12 @@ public sealed class ControlPipeServer : IAsyncDisposable
                         // Reply text of "Try it" is dropped last: losing it would leave a hole in the answer.
                         var drop = Find(ControlTypes.EventDownloadProgress) ?? Find(ControlTypes.EventEngineState) ??
                             FindNot(ControlTypes.EventTryItChunk) ?? _queue.First!;
+                        drop.Value.Flushed?.TrySetResult(false);
                         _queue.Remove(drop);
                         signal = false;
                     }
 
-                    _queue.AddLast(push);
+                    _queue.AddLast(new QueuedPush(push, flushed));
                 }
             }
 
@@ -592,11 +636,11 @@ public sealed class ControlPipeServer : IAsyncDisposable
             }
         }
 
-        private LinkedListNode<ControlEnvelope>? FindNot(string type)
+        private LinkedListNode<QueuedPush>? FindNot(string type)
         {
             for (var n = _queue.First; n is not null; n = n.Next)
             {
-                if (n.Value.Type != type)
+                if (n.Value.Envelope.Type != type)
                 {
                     return n;
                 }
@@ -605,11 +649,11 @@ public sealed class ControlPipeServer : IAsyncDisposable
             return null;
         }
 
-        private LinkedListNode<ControlEnvelope>? Find(string type)
+        private LinkedListNode<QueuedPush>? Find(string type)
         {
             for (var n = _queue.First; n is not null; n = n.Next)
             {
-                if (n.Value.Type == type)
+                if (n.Value.Envelope.Type == type)
                 {
                     return n;
                 }
@@ -618,7 +662,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
             return null;
         }
 
-        public async Task<ControlEnvelope> NextPushAsync()
+        public async Task<(ControlEnvelope Envelope, TaskCompletionSource<bool>? Flushed)> NextPushAsync()
         {
             while (true)
             {
@@ -628,7 +672,7 @@ public sealed class ControlPipeServer : IAsyncDisposable
                     if (_queue.First is { } first)
                     {
                         _queue.RemoveFirst();
-                        return first.Value;
+                        return (first.Value.Envelope, first.Value.Flushed);
                     }
                 }
             }
@@ -656,6 +700,16 @@ public sealed class ControlPipeServer : IAsyncDisposable
             if (Interlocked.Exchange(ref _disposed, 1) != 0)
             {
                 return;
+            }
+
+            lock (_queueGate)
+            {
+                for (var n = _queue.First; n is not null; n = n.Next)
+                {
+                    n.Value.Flushed?.TrySetResult(false);
+                }
+
+                _queue.Clear();
             }
 
             try

@@ -305,7 +305,7 @@ internal sealed class OwnedFolder
         }
 
         var target = new FileInfo(full);
-        if (target.Exists && target.LinkTarget is not null)
+        if (target.Exists && (target.LinkTarget is not null || target.Attributes.HasFlag(FileAttributes.ReparsePoint)))
         {
             throw new StoreSafetyException($"'{full}' is a link; links are never touched.");
         }
@@ -320,6 +320,26 @@ internal sealed class OwnedFolder
             if (IsLinkedDirectory(dir))
             {
                 throw new StoreSafetyException($"'{dir.FullName}' is a junction or link; refusing to follow it.");
+            }
+        }
+
+        if (FinalPath.Resolve(Root) is { } canonicalRoot)
+        {
+            for (var dir = target.Directory; dir is not null; dir = dir.Parent)
+            {
+                if (!dir.Exists)
+                {
+                    continue;
+                }
+
+                if (FinalPath.Resolve(dir.FullName) is { } canonicalDir
+                    && !string.Equals(canonicalDir, canonicalRoot, PathComparison)
+                    && !canonicalDir.StartsWith(canonicalRoot + Path.DirectorySeparatorChar, PathComparison))
+                {
+                    throw new StoreSafetyException($"'{full}' resolves outside the store.");
+                }
+
+                break;
             }
         }
     }

@@ -11,11 +11,13 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
     <ProjectReference Include="..\..\src\Portal.AiHost.Models\Portal.AiHost.Models.csproj" />
+    <ProjectReference Include="..\..\src\Portal.AppDirectory\Portal.AppDirectory.csproj" />
   </ItemGroup>
   <!-- The view models and host services contain no window types, so they are compiled straight into the tests. -->
   <ItemGroup>
     <Compile Include="..\..\src\PortalAIHost.App\ViewModels\*.cs" Link="App\ViewModels\%(Filename)%(Extension)" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\HostTypes.cs" Link="App\Services\HostTypes.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\HostErrorLocalizer.cs" Link="App\Services\HostErrorLocalizer.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\TryItText.cs" Link="App\Services\TryItText.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\MiniMarkdown.cs" Link="App\Services\MiniMarkdown.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\FakeHostControl.cs" Link="App\Services\FakeHostControl.cs" />
@@ -40,6 +42,12 @@
     <Compile Include="../../src/PortalAIHost.App/Services/EngineTipStore.cs" Link="App/Services/EngineTipStore.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ShellShortcuts.cs" Link="App\Services\ShellShortcuts.cs" />
     <Compile Include="..\..\src\PortalAIHost.App\Services\ModelProfiles.cs" Link="App\Services\ModelProfiles.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\SuiteAppService.cs" Link="App\Services\SuiteAppService.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\FakeSuiteAppPlatform.cs" Link="App\Services\FakeSuiteAppPlatform.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\LanNetworkMonitor.cs" Link="App\Services\LanNetworkMonitor.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\DialogQueueGuards.cs" Link="App\Services\DialogQueueGuards.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\SafeClipboardPolicy.cs" Link="App\Services\SafeClipboardPolicy.cs" />
+    <Compile Include="..\..\src\PortalAIHost.App\Services\SystemDriveSpaceProbe.cs" Link="App\Services\SystemDriveSpaceProbe.cs" />
     <Compile Include="..\..\src\Portal.AiHost.Core\Settings\AtomicFile.cs" Link="App\Services\AtomicFile.cs" />
   </ItemGroup>
 </Project>

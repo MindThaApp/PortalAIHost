@@ -38,6 +38,20 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private string _pairingAddressText = "";
     [ObservableProperty] private string _pairingExpiryText = "";
     [ObservableProperty] private string _pairingFingerprintText = "";
+    [ObservableProperty] private bool _hasPublicNetworkWarning;
+    [ObservableProperty] private string _publicNetworkWarningText = "";
+    [ObservableProperty] private string _networkAdapterKind = NetworkAdapterKinds.Unknown;
+    [ObservableProperty] private string _firewallStatusText = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasFirewallStatus))]
+    private bool _hasFirewallStatusBacking;
+
+    public bool HasFirewallStatus => FirewallStatusText.Length > 0;
+
+    partial void OnFirewallStatusTextChanged(string value) => OnPropertyChanged(nameof(HasFirewallStatus));
+
+    /// <summary>Optional URI launcher override for tests; defaults to <see cref="AppServices.UriLauncher"/>.</summary>
+    public Func<Uri, Task<bool>>? UriLauncher { get; set; }
 
     /// <summary>True while no device is paired (shows the hint).</summary>
     public bool NoDevices => !HasDevices;
@@ -139,6 +153,19 @@ public sealed partial class SettingsViewModel
             ? _s.Format("Vm_RemoteAddress", status.Addresses[0], status.Port)
             : "";
 
+        HasPublicNetworkWarning = status.Enabled && string.Equals(status.NetworkProfile, NetworkProfileNames.Public, StringComparison.OrdinalIgnoreCase);
+        PublicNetworkWarningText = HasPublicNetworkWarning ? _s.Get("Vm_LanPublicNetworkWarning") : "";
+        NetworkAdapterKind = status.NetworkAdapterKind != NetworkAdapterKinds.Unknown
+            ? status.NetworkAdapterKind
+            : LanNetworkMonitor.InferActiveAdapterKind();
+        FirewallStatusText = !status.Enabled ? ""
+            : HasPublicNetworkWarning ? _s.Get("Vm_RemoteFirewallPublic")
+            : string.Equals(status.FirewallStatus, FirewallRuleStatuses.Blocked, StringComparison.OrdinalIgnoreCase)
+                ? _s.Format("Vm_RemoteFirewallBlocked", status.Port)
+            : string.Equals(status.FirewallStatus, FirewallRuleStatuses.Allowed, StringComparison.OrdinalIgnoreCase)
+                ? _s.Format("Vm_RemoteFirewallAllowed", status.Port)
+            : "";
+
         Devices.Clear();
         foreach (var d in status.Devices)
         {
@@ -195,6 +222,14 @@ public sealed partial class SettingsViewModel
         {
             await RefreshRemoteAsync().ConfigureAwait(false);
         }
+    }
+
+    /// <summary>Opens Windows network settings (Ethernet or Wi-Fi) so the user can switch from Public to Private.</summary>
+    [RelayCommand]
+    private Task OpenNetworkSettingsAsync()
+    {
+        var uri = new Uri(LanNetworkMonitor.SettingsUriFor(NetworkAdapterKind));
+        return (UriLauncher ?? LanNetworkMonitor.DefaultUriLauncher)(uri);
     }
 
     [RelayCommand]

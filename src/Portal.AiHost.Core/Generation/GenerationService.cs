@@ -181,6 +181,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             VideoJoins = MediaAvailable,
             VideoFeatures = videoFeatures,
             MediaEncoders = MediaAvailable,
+            InitUpload = image,
+            Inpaint = image,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
             Detail = new GenerationDetail { Image = Detail(image), Video = Detail(video) },
@@ -470,7 +472,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         // Image jobs (edit and inpaint) read the start picture with its size; video jobs go through the director inputs.
-        var init = video ? null : ReadInput(request.InitImage, "init_image", owner);
+        var init = video ? null : request.InitUpload is not null
+            ? ReadInput(request.InitUpload, "init_upload", owner)
+            : ReadInput(request.InitImage, "init_image", owner);
         var mask = video ? null : ReadInput(request.MaskImage, "mask_image", owner);
         if (mask is not null)
         {
@@ -707,6 +711,25 @@ public sealed partial class GenerationService : IAsyncDisposable
     private static void ValidateShape(GenerationJobRequest r, bool video)
     {
         static ApiException Bad(string param, string message) => new(ErrorCodes.InvalidRequest, message, param);
+        if (r.InitUpload is not null)
+        {
+            if (r.InitImage is not null)
+            {
+                throw Bad("init_upload", "Send init_image or init_upload, not both.");
+            }
+
+            if (!UploadService.IsUploadId(r.InitUpload.Trim()))
+            {
+                throw Bad("init_upload", "init_upload is the id of one of this app's picture uploads (upl_...).");
+            }
+
+            if (video)
+            {
+                r.InitImage = r.InitUpload.Trim(); // Video start frames already take an upload id.
+                r.InitUpload = null;
+            }
+        }
+
         if (string.IsNullOrWhiteSpace(r.Prompt))
         {
             throw Bad("prompt", "prompt is required.");
@@ -755,13 +778,23 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw Bad("fps", $"fps must be 1-{GenerationLimits.MaxFps}.");
         }
 
-        if (r.MaskImage is not null && (video || r.InitImage is null))
+        if (r.MaskImage is not null && video)
         {
-            throw Bad("mask_image", "mask_image (inpaint) is for image jobs with an init_image.");
+            throw Bad("mask_image", "mask_image (inpaint) is for image jobs only.");
+        }
+
+        if (r.MaskImage is not null && r.InitImage is null && r.InitUpload is null)
+        {
+            throw Bad("mask_image", "mask_image requires init_image or init_upload.");
+        }
+
+        if (r.InpaintMode is not null && r.InpaintMode != "original")
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter, "inpaint_mode: this host supports original only.", "inpaint_mode");
         }
 
         ValidateDirectorInputs(r, video);
-        if (r.Strength is { } strength && (video || r.InitImage is null || strength < 0 || strength > 1 || double.IsNaN(strength)))
+        if (r.Strength is { } strength && (video || (r.InitImage is null && r.InitUpload is null) || strength < 0 || strength > 1 || double.IsNaN(strength)))
         {
             throw Bad("strength", "strength (0-1) is for image jobs with an init_image.");
         }

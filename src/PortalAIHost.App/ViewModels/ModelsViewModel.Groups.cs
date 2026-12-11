@@ -99,12 +99,19 @@ public sealed partial class ModelsViewModel
     [ObservableProperty] private bool _noMatches;
 
     /// <summary>
-    /// A portal-ai-host:models?category=&lt;id&gt; link: filter to that category. Null, empty or an unknown id shows
-    /// all models (the generic page).
+    /// A portal-ai-host:models?category=&lt;id&gt; or models/downloads link: opens the Downloads tab when
+    /// <paramref name="category"/> is "downloads", or filters the Browse tab to that category.
     /// </summary>
     public void ApplyCategoryLink(string? category)
     {
         var id = category?.Trim().ToLowerInvariant();
+        if (id == "downloads")
+        {
+            IsBrowseTab = false;
+            return;
+        }
+
+        IsBrowseTab = true;
         CategoryFilter = id is { Length: > 0 } && ModelCategories.Ordered.Contains(id) ? id : ModelGrouping.All;
     }
 
@@ -115,6 +122,7 @@ public sealed partial class ModelsViewModel
         _settingChips = true;
         foreach (var c in Chips) c.Selected = c.Id == value;
         _settingChips = false;
+        ContextualApps.SetTrigger(MapCategoryToTrigger(value));
         _ = RegroupAsync();
     }
 

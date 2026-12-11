@@ -35,26 +35,40 @@ public sealed partial class LanguagePicker : UserControl
     /// <summary>Applies the stored choice at startup, before any page loads its strings.</summary>
     public static void ApplyStored(string? stored)
     {
+        var tag = LanguageCatalog.Normalize(stored);
+        if (tag.Length == 0 && !string.IsNullOrWhiteSpace(stored))
+        {
+            tag = stored.Trim();
+        }
+        UiDirection.SetLanguageOverride(tag.Length > 0 ? tag : null);
         try
         {
-            var tag = LanguageCatalog.Normalize(stored);
             if (!string.Equals(ApplicationLanguages.PrimaryLanguageOverride ?? "", tag, StringComparison.OrdinalIgnoreCase))
                 ApplicationLanguages.PrimaryLanguageOverride = tag;
         }
         catch (Exception)
         {
-            // Unpackaged runs have no language override; Windows' own choice stays.
+            // Unpackaged runs have no package identity; UiDirection.SetLanguageOverride handles them.
         }
     }
 
     private static string CurrentOverride()
     {
+        if (UiDirection.LanguageOverride is { Length: > 0 } local) return LanguageCatalog.Normalize(local);
         try { return LanguageCatalog.Normalize(ApplicationLanguages.PrimaryLanguageOverride); }
         catch (Exception) { return ""; }
     }
 
     private static string Text(ResourceLoader loader, string key, string fallback)
     {
+        if (AppServices.Strings is { } strings)
+        {
+            var resolved = strings.Get(key);
+            if (!string.IsNullOrEmpty(resolved) && !string.Equals(resolved, key, StringComparison.Ordinal))
+            {
+                return resolved;
+            }
+        }
         try { var s = loader.GetString(key); return string.IsNullOrEmpty(s) ? fallback : s; }
         catch (Exception) { return fallback; }
     }
@@ -64,6 +78,7 @@ public sealed partial class LanguagePicker : UserControl
         if (_loading || Picker.SelectedItem is not LanguageOption option) return;
         ApplyStored(option.Tag);
         Persist?.Invoke(option.Tag);
+        AppServices.TrayLabelsChanged?.Invoke();
         RestartRow.Visibility = string.Equals(option.Tag, _startTag, StringComparison.OrdinalIgnoreCase) ? Visibility.Collapsed : Visibility.Visible;
     }
 

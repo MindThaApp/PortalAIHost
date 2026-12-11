@@ -15,10 +15,15 @@ public readonly record struct BatchRuntimeSignals(
     int GpuLoadPercent,
     TimeOnly LocalTime);
 
-/// <summary>Decision telling the host scheduler whether to defer background batch work.</summary>
+/// <summary>
+/// Decision telling the host scheduler whether to defer background batch work. <paramref name="ForGpu"/> is true when
+/// the pause is because the PC's graphics card is busy (a game or another heavy program), shown to apps as
+/// <c>paused_for_gpu</c>.
+/// </summary>
 public sealed record BatchScheduleDecision(
     bool ShouldPause,
-    string? Reason);
+    string? Reason,
+    bool ForGpu = false);
 
 /// <summary>Evaluates battery, GPU contention, and overnight quiet-window rules for batch AI workloads.</summary>
 public static class BatchSchedulePolicy
@@ -50,7 +55,7 @@ public static class BatchSchedulePolicy
         var threshold = Math.Clamp(settings.HighGpuLoadThresholdPercent, 10, 100);
         if (settings.PauseDuringHighGpuLoad && signals.GpuLoadPercent >= threshold)
         {
-            return new BatchScheduleDecision(ShouldPause: true, Reason: "Paused while GPU is busy");
+            return new BatchScheduleDecision(ShouldPause: true, Reason: "Paused while GPU is busy", ForGpu: true);
         }
 
         if (settings.OvernightOnly)

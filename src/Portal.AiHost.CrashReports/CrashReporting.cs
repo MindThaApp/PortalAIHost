@@ -58,6 +58,23 @@ public static class CrashReporting
         }
     }
 
+    /// <summary>Adds an operation-name breadcrumb (no file paths or PII). No-op when off.</summary>
+    public static void AddOperationBreadcrumb(string operation, string category = "host.op")
+    {
+        if (!_enabled || string.IsNullOrWhiteSpace(operation))
+        {
+            return;
+        }
+
+        var safe = CrashScrubber.ScrubOperationName(operation);
+        if (safe is null)
+        {
+            return;
+        }
+
+        SentrySdk.AddBreadcrumb(safe, category, level: BreadcrumbLevel.Info);
+    }
+
     /// <summary>Sends one handled error (for example a failure the app recovers from). No-op when off.</summary>
     public static void Report(Exception ex)
     {
@@ -65,6 +82,128 @@ public static class CrashReporting
         {
             SentrySdk.CaptureException(ex);
         }
+    }
+
+    /// <summary>Sends one unhandled error and waits briefly for delivery before the process may exit. No-op when off.</summary>
+    public static void CaptureAndFlush(Exception? ex, TimeSpan? timeout = null)
+    {
+        if (!_enabled || ex is null)
+        {
+            return;
+        }
+
+        try
+        {
+            SentrySdk.CaptureException(ex);
+            SentrySdk.Flush(timeout ?? TimeSpan.FromSeconds(2));
+        }
+        catch (Exception)
+        {
+            // Reporting on a crash path must never throw back into the runtime.
+        }
+    }
+
+    /// <summary>Sends one diagnostic message and waits briefly for delivery. No-op when off.</summary>
+    public static void CaptureMessageAndFlush(string? message, SentryLevel level = SentryLevel.Error, TimeSpan? timeout = null)
+    {
+        if (!_enabled || string.IsNullOrWhiteSpace(message))
+        {
+            return;
+        }
+
+        try
+        {
+            SentrySdk.CaptureMessage(message, level);
+            SentrySdk.Flush(timeout ?? TimeSpan.FromSeconds(2));
+        }
+        catch (Exception)
+        {
+            // Reporting on a crash path must never throw back into the runtime.
+        }
+    }
+
+    /// <summary>
+    /// Records an unhandled XAML exception to the local crash log and flushes it synchronously to Sentry.
+    /// Returns true when the process is shutting down so leftover UI callbacks do not crash a normal exit.
+    /// </summary>
+    public static bool HandleXamlUnhandledException(Exception? exception, string? message, bool isShuttingDown) =>
+        RouteXamlUnhandledException(
+            exception,
+            message,
+            isShuttingDown,
+            static (src, ex, msg) => CrashLog.Write(src, ex, msg),
+            static ex => CaptureAndFlush(ex),
+            static msg => CaptureMessageAndFlush(msg));
+
+    /// <summary>Records an AppDomain unhandled exception to the local crash log and flushes it synchronously to Sentry.</summary>
+    public static void HandleAppDomainUnhandledException(object? exceptionObject, bool isTerminating) =>
+        RouteAppDomainUnhandledException(
+            exceptionObject,
+            isTerminating,
+            static (src, ex, msg) => CrashLog.Write(src, ex, msg),
+            static ex => CaptureAndFlush(ex),
+            static msg => CaptureMessageAndFlush(msg));
+
+    /// <summary>Records an unobserved task exception to the local crash log and adds a safe operation breadcrumb.</summary>
+    public static void HandleUnobservedTaskException(AggregateException? exception) =>
+        RouteUnobservedTaskException(
+            exception,
+            static (src, ex, msg) => CrashLog.Write(src, ex, msg),
+            static op => AddOperationBreadcrumb(op));
+
+    internal static bool RouteXamlUnhandledException(
+        Exception? exception,
+        string? message,
+        bool isShuttingDown,
+        Action<string, Exception?, string?> writeLog,
+        Action<Exception?> captureAndFlush,
+        Action<string> captureMessageAndFlush)
+    {
+        writeLog("xaml-unhandled", exception, message);
+        if (exception is not null)
+        {
+            captureAndFlush(exception);
+        }
+        else if (!string.IsNullOrWhiteSpace(message))
+        {
+            captureMessageAndFlush(message);
+        }
+
+        return isShuttingDown;
+    }
+
+    internal static void RouteAppDomainUnhandledException(
+        object? exceptionObject,
+        bool isTerminating,
+        Action<string, Exception?, string?> writeLog,
+        Action<Exception?> captureAndFlush,
+        Action<string> captureMessageAndFlush)
+    {
+        var ex = exceptionObject as Exception;
+        writeLog("appdomain-unhandled", ex, $"terminating={isTerminating}");
+        if (ex is not null)
+        {
+            captureAndFlush(ex);
+        }
+        else if (exceptionObject is { } obj)
+        {
+            captureMessageAndFlush($"AppDomain unhandled {obj.GetType().Name} (terminating={isTerminating})");
+        }
+    }
+
+    internal static void RouteUnobservedTaskException(
+        AggregateException? exception,
+        Action<string, Exception?, string?> writeLog,
+        Action<string> addBreadcrumb)
+    {
+        if (exception is null)
+        {
+            return;
+        }
+
+        var inner = exception.Flatten().InnerException ?? exception;
+        writeLog("unobserved-task", inner, null);
+        addBreadcrumb("unobserved_task:" + inner.GetType().Name);
     }
 
     internal static void Configure(SentryOptions o)
@@ -75,13 +214,15 @@ public static class CrashReporting
         o.SendDefaultPii = false;
         o.ServerName = null;
         o.AutoSessionTracking = false;
-        o.MaxBreadcrumbs = 0;
+        o.MaxBreadcrumbs = 25;
         o.TracesSampleRate = 0;
         o.AttachStacktrace = true;
         o.IsGlobalModeEnabled = true;
         o.StackTraceMode = StackTraceMode.Original;
+        o.AddInAppInclude("Portal.AiHost");
+        o.AddInAppInclude("PortalAIHost");
         o.SetBeforeSend((e, _) => _enabled ? CrashScrubber.Scrub(Tag(e)) : null);
-        o.SetBeforeBreadcrumb((_, _) => null);
+        o.SetBeforeBreadcrumb((b, _) => CrashScrubber.ScrubBreadcrumb(b));
     }
 
     private static SentryEvent Tag(SentryEvent e)

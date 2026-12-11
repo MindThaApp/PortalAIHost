@@ -20,6 +20,11 @@ public sealed class HardwareGpu
     public string Name { get; set; } = "";
     public string Vendor { get; set; } = "";
     public long VramBytes { get; set; }
+    public long DedicatedVramBytes { get; set; }
+    public long DedicatedVramFreeBytes { get; set; }
+    public long SharedVramBytes { get; set; }
+    public long SharedVramFreeBytes { get; set; }
+    public bool IsUnifiedMemory { get; set; }
 
     /// <summary>Driver version. Left out for paired devices.</summary>
     public string? Driver { get; set; }
@@ -54,6 +59,22 @@ public sealed class HardwareView
     public string? SmartAppControlState { get; set; }
     public string? BlockedByWindowsReason { get; set; }
     public MediaEncoderList Encoders { get; set; } = new();
+
+    /// <summary>Optional llama-server CLI capabilities discovered via --help for capability-gated Settings toggles.</summary>
+    public LlamaEngineFeatureCapabilities? LlamaFeatures { get; set; }
+}
+
+/// <summary>Probed capabilities of the bundled/active llama-server binary (via <c>llama-server --help</c>).</summary>
+public sealed class LlamaEngineFeatureCapabilities
+{
+    public bool Probed { get; set; }
+    public bool VisionMmproj { get; set; }
+    public bool ToolCallingAndGrammar { get; set; }
+    public bool Embeddings { get; set; }
+    public bool Rerank { get; set; }
+    public bool EmbeddingsAndRerank { get; set; }
+    public bool RouterMode { get; set; }
+    public bool SpeculativeDecoding { get; set; }
 }
 
 /// <summary>Payload for flavour download, cancel, and remove actions.</summary>

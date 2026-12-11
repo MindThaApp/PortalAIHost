@@ -1,7 +1,7 @@
 # Local & Cloud Video Generation Spec — LTX Video, Happy Horse, HunyuanVideo 1.5, Local Video Tools & Google Veo
 
 **Status:** Research & design specification only (no implementation code in this change).  
-**Target:** PortalAIHost (post-1.0.x; ComfyUI external video backend, read-only local tool interop, and opt-in Veo cloud connector).  
+**Target:** PortalAIHost (`v1 = ComfyUI bridge + read-only external model folder reuse`; opt-in Veo cloud connector deferred post-v1).  
 **Research date:** 2026-12-07.  
 **Signed catalogue note:** This spec does **not** modify `catalogue/catalogue-gen.json` or its signature. Any proposed catalogue entries are provided as illustrative `*.proposed.json` schemas for owner review, hash pinning, and signing.
 
@@ -11,10 +11,17 @@
 
 | Subject | Latest Verified Release | Downloadable Local Weights? | Licence / Territory Verdict | Store Catalogue | Personal / Local Catalogue |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **LTX Video (Lightricks)** | **LTX-2.5** (22B, Aug 2026; predecessor LTX-2.3; legacy LTX-Video 0.9.x) | **Yes** (gated on Hugging Face; requires HF licence acceptance) | **LTX-2.x Community License**: free under **\$10M ARR**; paid commercial licence at **\$10M+ ARR**. Inference/desktop code is **Apache-2.0**. | **No (blocked without legal sign-off & gated HF flow)** — \$10M ARR cap excludes enterprise Store users; weights are HF-gated. | **Yes (ComfyUI backend / BYO weights)** with clear \$10M ARR licence notice. |
+| **LTX Video (Lightricks)** | **LTX-2.5** (22B, Aug 2026; predecessor LTX-2.3; legacy LTX-Video 0.9.x) | **Yes** (gated on Hugging Face; requires HF licence acceptance) | **LTX-2.x Community License** ([Section 2.1](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x)): free for entities with **less than \$10M in annual revenues**; paid Commercial Use Agreement required for entities with **annual revenues of \$10M or more** (aggregated across affiliates under Section 1.6). Inference/desktop code is **Apache-2.0**. | **No (blocked without legal sign-off & gated HF flow)** — the **annual revenues of \$10M or more** threshold excludes enterprise Store users; weights are HF-gated. | **Yes (ComfyUI backend / BYO weights)** with clear **annual revenues of \$10M or more** licence notice. |
 | **Happy Horse** (`happyhorse.com`) | **HappyHorse-1.0 / 1.1** (Alibaba) | **NO — closed / cloud-only** | **Unconfirmed / proprietary cloud ToS.** Marketing claimed open source / Apache-2.0, but no official weights or canonical repo exist on GitHub or Hugging Face. | **No** | **No** (revisit only if official weights + canonical `LICENSE` are published). |
 | **HunyuanVideo 1.5** (Tencent) | **HunyuanVideo 1.5** (~8.3B DiT, Nov 2025) | Yes (`tencent/HunyuanVideo-1.5`) | **CRITICAL — NOT LICENSED FOR UK USE.** Opening clause of Tencent Hunyuan Community License explicitly excludes the **European Union, United Kingdom, and South Korea**. | **NO — EXCLUDED** | **NO — EXCLUDED** (keep out of **both** Store and Personal catalogues). |
-| **Google Flow / Veo** | **Veo 3.1** (Lite / Fast / Standard) & Veo 2.0 | Cloud API only (Gemini API / Vertex AI; **no Flow API**) | Google Generative AI / Google Cloud Terms; per-second billing; mandatory **SynthID** watermark. | **Opt-in cloud connector only (off by default)**, BYO key in Windows Credential Manager, mandatory pre-render cost & upload confirmation. | Same as Store. |
+| **Google Flow / Veo** *(Deferred post-v1)* | **Veo 3.1** (Lite / Fast / Standard) & Veo 2.0 | Cloud API only (Gemini API / Vertex AI; **no Flow API**) | Google Generative AI / Google Cloud Terms; per-second billing; mandatory **SynthID** watermark. | **Deferred from v1.** Post-v1: opt-in cloud connector only (off by default), BYO key in Windows Credential Manager, mandatory pre-render cost & upload confirmation. | Same as Store (deferred from v1). |
+
+### v1 Scope Cut & Store vs Personal Summary
+
+- **Clean `v1` Scope Cut:** **`v1 = ComfyUI bridge + folder reuse`** (loopback ComfyUI workflow execution for LTX-2.x/video + passive, read-only model folder reuse for ComfyUI, Wan2GP, and LTX Desktop, plus Media Studio clip import). **Google Veo cloud connector is deferred post-v1.**
+- **Store vs Personal (`v1`):**
+  - **Microsoft Store build:** Ships the **ComfyUI bridge** and **read-only external folder reuse** (indexing only permissive/commercially clean models already placed on disk by the user; never bundles or auto-downloads LTX-2.x weights due to the **annual revenues of \$10M or more** commercial threshold and gated HF distribution, and always excludes HunyuanVideo 1.5).
+  - **Personal build:** Ships the same `v1` ComfyUI bridge + read-only folder reuse and additionally surfaces LTX-2.x Personal catalogue metadata/guidance with the explicit **annual revenues of \$10M or more** Commercial Entity notice and user-driven HF token flow. HunyuanVideo 1.5 remains **excluded from both Store and Personal**.
 
 ---
 
@@ -34,14 +41,16 @@
 
 ### 1.2 Commercial Licence Terms (Store vs. Personal)
 - **Software / inference code (`ltx-pipelines`, `LTX-Desktop`):** **Apache-2.0** (permissive, no revenue cap).
-- **LTX-2 / LTX-2.3 / LTX-2.5 model weights:** **LTX-2.x Community License Agreement** (custom open-weights licence, **not** OSI-approved):
-  - **Free tier:** Individuals and legal entities with **under \$10 million USD in annual revenue (ARR)** may download, modify, self-host, and use the weights commercially at no cost.
-  - **Commercial tier:** Entities with **\$10 million USD or more in annual revenue** must obtain a separate paid Commercial Use Agreement from Lightricks.
+- **LTX-2 / LTX-2.3 / LTX-2.5 model weights:** **LTX-2.x Community License Agreement** ([`LICENSE-2_x` in `Lightricks/LTX-2`](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x), custom open-weights licence, **not** OSI-approved):
+  - **Verbatim Section 2.1 clause (`Grant of License`):**
+    > *"Entities with annual revenues of at least \$10,000,000 (the 'Commercial Entities') are required to obtain a paid license for any use (excluding use solely for a Non-Commercial Purpose as set forth in Section 2.2) of LTX-2.x and Derivatives of LTX-2.x (such paid license referred to herein as a 'Commercial Use Agreement'), as will be provided by the Licensor."*
+  - **Entity aggregation (`Section 1.6`):** Annual revenues are calculated on an aggregative basis across all subsidiaries, affiliates, and companies under common Control.
+  - **Free tier (`Section 2.1` & `Section 2.2`):** Individuals and entities with **less than \$10M in annual revenues** may download, modify, self-host, and use LTX-2.x commercially at no cost; entities with **annual revenues of \$10M or more** must obtain a paid Commercial Use Agreement from `licensing@ltx.io` (unless use falls strictly within Section 2.2 Non-Commercial Purpose).
   - **Gated distribution:** Weights on Hugging Face require accepting the licence terms and authenticating with a Hugging Face read token.
-- **Legacy LTX-Video 0.9.7 / 0.9.8:** Code is **Apache-2.0**; earlier weights used permissive / OpenRAIL-style terms without the \$10M ARR revenue cap, but lack synchronized audio and lag significantly behind LTX-2.3 / LTX-2.5 in quality.
+- **Legacy LTX-Video 0.9.7 / 0.9.8:** Code is **Apache-2.0**; earlier weights used permissive / OpenRAIL-style terms without the annual revenues of \$10M or more restriction, but lack synchronized audio and lag significantly behind LTX-2.3 / LTX-2.5 in quality.
 - **PortalAIHost Catalogue Policy:**
-  - **Store catalogue:** **Exclude LTX-2.x weights by default.** Microsoft Store distribution reaches enterprise PCs that may exceed \$10M ARR, and PortalAIHost's Store downloader does not silently accept third-party gated HF licences on a user's behalf.
-  - **Personal / Local catalogue (and ComfyUI external backend):** **Eligible**, provided the UI displays the LTX-2.x Community License (\$10M ARR cap) and either reuses weights the user already downloaded via ComfyUI / LTX Desktop or guides the user through explicit Hugging Face authentication.
+  - **Store catalogue:** **Exclude LTX-2.x weights by default.** Microsoft Store distribution reaches enterprise PCs that may have **annual revenues of \$10M or more**, and PortalAIHost's Store downloader does not silently accept third-party gated HF licences on a user's behalf.
+  - **Personal / Local catalogue (and ComfyUI external backend):** **Eligible**, provided the UI displays the LTX-2.x Community License (noting the **annual revenues of \$10M or more** Commercial Entity requirement) and either reuses weights the user already downloaded via ComfyUI / LTX Desktop or guides the user through explicit Hugging Face authentication.
 
 ### 1.3 Weight Files, Sizes, VRAM & RAM Requirements
 Full-precision LTX-2.5 checkpoints plus text encoders, VAEs, and upscalers require substantial disk and GPU memory:
@@ -95,7 +104,7 @@ Matches the existing `docs/catalogue-gen-wan22.proposed.json` conventions, intro
       "gated": true,
       "licence": {
         "spdx": "LicenseRef-LTX-2.5-Community",
-        "url": "https://huggingface.co/Lightricks/LTX-2.5",
+        "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
         "commercial_ok": true,
         "commercial_revenue_cap_usd": 10000000
       },
@@ -258,7 +267,7 @@ Consistent with `docs/design/external-backends.md`, PortalAIHost operates under 
 ### 4.4 LTX Desktop (`Lightricks/LTX-Desktop`)
 - **Official repository:** <https://github.com/Lightricks/LTX-Desktop> (active beta; Windows, Linux CUDA, Apple Silicon macOS).
 - **Architecture:** Electron + React/TypeScript frontend managing a local Python/FastAPI backend.
-- **Licence:** Dual-layer — **Apache-2.0** for the application source code; **LTX-2.x Community License (\$10M ARR cap)** for the gated model weights downloaded during first-run Hugging Face setup.
+- **Licence:** Dual-layer — **Apache-2.0** for the application source code; **LTX-2.x Community License** (paid Commercial Use Agreement required for entities with **annual revenues of \$10M or more**, per [Section 2.1](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x)) for the gated model weights downloaded during first-run Hugging Face setup.
 - **Read-only model reuse:**
   - LTX Desktop stores ~100–160 GB of LTX-2.x transformers, Gemma 4 text encoders, VAEs, spatial upscalers, and IC-LoRAs in its local `models/` directory.
   - PortalAIHost can detect/accept the LTX Desktop `models/` path **read-only** so users who already authenticated with Hugging Face in LTX Desktop do not need a second 100 GB download.
@@ -272,13 +281,15 @@ Consistent with `docs/design/external-backends.md`, PortalAIHost operates under 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **ComfyUI** (Desktop & Portable) | <https://github.com/comfyanonymous/ComfyUI> <br> <https://www.comfy.org/> | **Yes** (loopback `:8188` probe + read-only YAML/folder inspect) | **Yes** (`diffusion_models`, `loras`, `vae`, `text_encoders`, `latent_upscale_models`) | **Yes — Primary** (HTTP/WS `/prompt` API; supports LTX-2.x, GGUF, FP8, ROCm/CUDA) | **Yes** (direct MP4 + audio clip handoff via Host job API) | User must start ComfyUI; custom nodes (`ComfyUI-GGUF`, `ComfyUI-LTXVideo`) managed by user. |
 | **Wan2GP** (`WanGP`) | <https://github.com/deepbeepmeep/WanGP> | **Manual / Opt-in folder** (`wgp.py` + `ckpts/`) | **Yes** (`ckpts/` & `models/` read-only index) | **No (Gradio unstable)**; headless `--process` deferred/experimental only | Indirect (via reused weights or imported output clips) | WanGP Community License 2.0 forbids bundling/white-labelling; Gradio API drifts. |
-| **LTX Desktop** | <https://github.com/Lightricks/LTX-Desktop> | **Manual / Opt-in folder** (`models/` directory) | **Yes** (avoids duplicate 100–160 GB LTX-2.x download) | **Deferred** (app is beta; internal FastAPI contract unversioned) | **Clip import (v1)**; project timeline import deferred | Weights remain subject to LTX-2.x Community License (\$10M ARR cap). |
+| **LTX Desktop** | <https://github.com/Lightricks/LTX-Desktop> | **Manual / Opt-in folder** (`models/` directory) | **Yes** (avoids duplicate 100–160 GB LTX-2.x download) | **Deferred** (app is beta; internal FastAPI contract unversioned) | **Clip import (v1)**; project timeline import deferred | Weights remain subject to LTX-2.x Community License (paid licence required at **annual revenues of \$10M or more**). |
 
 *Strict rule across every row: PortalAIHost never writes to, modifies, or manages files inside any external tool's directories.*
 
 ---
 
-## 5. Google Flow / Veo Optional Cloud Backend
+## 5. Google Flow / Veo Optional Cloud Backend *(Deferred Post-v1)*
+
+> **v1 Scope Cut:** The Google Veo cloud connector is **deferred out of `v1`**. `v1` ships only the **ComfyUI bridge + read-only external folder reuse**. The specification below governs the post-v1 Veo connector when implemented.
 
 ### 5.1 Official APIs Only (No Google Flow Scraping)
 - **Google Flow** is a consumer creative web application powered by Veo models and has **no official public developer API**. PortalAIHost must **never** scrape Flow, replay browser cookies, or call unofficial third-party Flow wrappers.
@@ -321,11 +332,32 @@ To improve local hardware matching and video workflow reliability without compro
 
 ---
 
-## 7. Open Assumptions & Verification Checklist (Before Implementation)
+## 7. Test Plan (Automated Offline & Integration Checks)
+
+All checks below run offline with mock HTTP/ComfyUI handlers and temporary fixture folders (no live downloads, no real Hugging Face tokens, and no real cloud Veo billing during tests):
+
+1. **Store & Licence Allow-List Gate Tests:**
+   - Assert Store build (`IsStoreBuild == true`) rejects `LTX-2.5` (`store_eligible: false`, `annual revenues of $10M or more` threshold) and never surfaces `HunyuanVideo-1.5` (`NOT LICENSED FOR UK USE`).
+   - Assert Personal build rejects `HunyuanVideo-1.5` in both catalogue loading and read-only external folder indexing (detecting `HunyuanVideo-1.5` path/repo metadata and excluding it from UK builds).
+   - Assert Personal build displays the LTX-2.x Community License notice (`annual revenues of $10M or more` per `LICENSE-2_x` Section 2.1) before activating LTX-2.x workflows.
+2. **`v1` Read-Only Folder Reuse & ComfyUI Bridge Tests:**
+   - Snapshot file timestamps, byte sizes, and directory listings across simulated ComfyUI (`extra_models_config.yaml` + `models/`), Wan2GP (`ckpts/`), and LTX Desktop (`models/`) fixtures; run discovery and indexing, then assert **zero files created, modified, renamed, or deleted** in any external folder.
+   - Assert ComfyUI bridge enforces strict loopback (`127.0.0.1` / `::1` only), rejects non-loopback hosts, and refuses HTTP redirects.
+   - Assert VRAM/RAM quantisation picker selects `GGUF Q4_K_M` (12–16 GB), `INT8/FP8` (16–24 GB), `BF16` (32 GB+), and steps down cleanly after a simulated OOM failure.
+3. **Storage & Download Budget Gate Tests:**
+   - Assert model/cache budget checks block a queued download when free disk space is below `required_bytes + safety_headroom_bytes`, returning a user-facing error without partial file corruption.
+4. **Veo Cost-Confirm & Spend-Budget Test *(Post-v1 Cloud Connector)*:**
+   - **Pre-render Cost-Confirm Gate:** Submit a Veo render job (e.g., 5 s Veo 3.1 Fast 720p with audio = `\$0.50` estimate) against a mock HTTP handler. Assert the confirmation modal is required with verbatim `"cloud: uploads your prompt and images"` and calculated cost (`duration_seconds × per_second_rate`).
+   - **Cancel Path:** Click **Cancel** in the confirmation modal and assert **0 outbound HTTP requests** were sent and **0 bytes** uploaded.
+   - **Confirm Path & Budget Cap:** Click **Confirm & Upload to Google** and assert **exactly 1** authenticated request is dispatched using the Credential Manager BYO key; also assert that a job exceeding the user's configured per-job or monthly spend budget cap is **blocked prior to network dispatch** and that Veo defaults to **OFF** on fresh install/upgrade.
+
+---
+
+## 8. Open Assumptions & Verification Checklist (Before Implementation)
 
 Items marked `ASSUMPTION` above must be pinned before writing implementation code or signing catalogue entries:
 1. Pin exact Hugging Face commit SHAs, file byte sizes, and SHA-256 checksums for `Lightricks/LTX-2.5` safetensors and community GGUF quantisations.
 2. Confirm default Windows install path of ComfyUI Desktop (`%LOCALAPPDATA%\Programs\@comfyorgcomfyui-electron`) across current releases.
 3. Confirm whether Lightricks publishes a stable local FastAPI or timeline project schema for `Lightricks/LTX-Desktop` when it exits beta.
-4. Confirm owner legal sign-off on Store vs. Personal catalogue treatment for LTX-2.x's \$10M ARR Community License.
-5. Re-verify current Gemini API vs. Vertex AI Veo model IDs and per-second rate table at implementation time.
+4. Confirm owner legal sign-off on Store vs. Personal catalogue treatment for LTX-2.x's **annual revenues of \$10M or more** Community License (`LICENSE-2_x` Section 2.1).
+5. Re-verify current Gemini API vs. Vertex AI Veo model IDs and per-second rate table at post-v1 implementation time.

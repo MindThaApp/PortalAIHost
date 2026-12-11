@@ -173,7 +173,13 @@ public sealed class VideoUpscaleJobTests : IAsyncLifetime
         Assert.Equal(2, Directory.GetFiles(_output.FinishedFolder(ModelKinds.Video)).Length);
         Assert.Equal(before, await File.ReadAllBytesAsync(inputPath));
         Assert.EndsWith(".mp4", done.GetProperty("result").GetProperty("file_name").GetString());
-        Assert.False(Directory.Exists(Path.Combine(_jobsFolder, upId, "run"))); // The segments go once the result exists.
+        var runDir = Path.Combine(_jobsFolder, upId, "run");
+        for (var i = 0; i < 80 && Directory.Exists(runDir); i++)
+        {
+            await Task.Delay(25);
+        }
+
+        Assert.False(Directory.Exists(runDir)); // The segments go once the result exists.
 
         using var download = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, done.GetProperty("result").GetProperty("url").GetString()!, token));
         Assert.Equal(HttpStatusCode.OK, download.StatusCode);

@@ -37,27 +37,85 @@ public sealed partial class AiHostRuntime
     private volatile string? _capDropReason;
 
     /// <summary>
-    /// Starts an engine under the memory cap. If that start fails while a cap was set, the same start is tried once
-    /// more without the cap, in case the cap is what stopped the engine from allocating. The retry is logged (no
-    /// content) and shown by GET /host/performance as memory_cap_active false with a reason, until the limits change.
+    /// Computes the Windows Job Object commit limit (<c>JOB_OBJECT_LIMIT_JOB_MEMORY</c>) for an engine launch.
+    /// On unified-memory (UMA) GPUs with dedicated <c>DEVICE_LOCAL</c> memory separate from OS RAM, Vulkan drivers
+    /// charge <c>vkAllocateMemory</c> allocations against the child process's virtual commit, so the job limit
+    /// must cover both the OS RAM cap and the planned <c>DEVICE_LOCAL</c> GPU allocation (plus headroom).
     /// </summary>
-    private async Task StartWithCapFallbackAsync(IEngineSupervisor sup, EngineLaunchSpec spec, string kind)
+    internal static long? ResolveJobMemoryLimitBytes(
+        PerformanceLimits? limits,
+        HardwareProfile? hardware,
+        Placement placement,
+        PlanResult? plan,
+        long modelBytes)
+    {
+        if (limits is null)
+        {
+            return null;
+        }
+
+        var osRamCap = PerformanceModel.CapFor(limits.MemoryLimitBytes);
+        var bestGpu = hardware is not null ? PerformanceModel.BestGpuProfile(hardware) : null;
+        var usesGpuOffload = !string.Equals(placement.Backend, "cpu", StringComparison.OrdinalIgnoreCase)
+            && (placement.GpuLayers > 0 || (plan?.GpuBytes ?? 0) > 0);
+        if (bestGpu is not { IsUnifiedMemory: true } || bestGpu.DedicatedVramBytes <= 0 || !usesGpuOffload)
+        {
+            return osRamCap;
+        }
+
+        var fallbackDeviceLocal = bestGpu.DedicatedBudgetBytes > 0 ? bestGpu.DedicatedBudgetBytes : bestGpu.DedicatedVramBytes;
+        var deviceLocalPlanned = plan is not null && plan.GpuBytes > 0
+            ? Math.Max(0, plan.GpuBytes - plan.SharedSpillBytes)
+            : (modelBytes > 0 ? Math.Min(modelBytes, fallbackDeviceLocal) : fallbackDeviceLocal);
+        if (deviceLocalPlanned <= 0)
+        {
+            return osRamCap;
+        }
+
+        var gpuCommitAllowance = PerformanceModel.CapFor(deviceLocalPlanned);
+        return osRamCap > long.MaxValue - gpuCommitAllowance
+            ? long.MaxValue
+            : osRamCap + gpuCommitAllowance;
+    }
+
+    /// <summary>
+    /// Starts an engine under the memory cap. If that start fails while a cap was set (including an OOM or
+    /// allocation failure caused by the Job Object commit cap itself), the same start is tried once more without
+    /// the cap. Plans that violate desktop reserve are already rejected before this point. The retry is logged
+    /// (no content) and shown by GET /host/performance as memory_cap_active false with a reason, until limits change.
+    /// </summary>
+    private async Task StartWithCapFallbackAsync(IEngineSupervisor sup, EngineLaunchSpec spec, string kind, CancellationToken ct)
     {
         try
         {
-            await sup.StartAsync(spec, _lifetime.Token).ConfigureAwait(false);
+            await sup.StartAsync(spec, ct).ConfigureAwait(false);
             if (spec.MemoryLimitBytes is not null)
             {
                 _capDropReason = null;
             }
         }
-        catch (EngineException ex) when (spec.MemoryLimitBytes is not null && ex.ErrorCode != ErrorCodes.InsufficientMemory)
+        catch (EngineException ex) when (!ct.IsCancellationRequested &&
+            spec.MemoryLimitBytes is not null &&
+            ShouldRetryWithoutMemoryCap(ex))
         {
-            _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
             _o.Log?.Invoke($"engine '{kind}' failed to start under the memory cap ({ex.ErrorCode}); retrying once without the cap");
-            await sup.StartAsync(spec with { MemoryLimitBytes = null }, _lifetime.Token).ConfigureAwait(false);
+            try
+            {
+                await sup.StartAsync(spec with { MemoryLimitBytes = null }, ct).ConfigureAwait(false);
+                _capDropReason = "The engine did not start under the memory cap, so it was started without the cap.";
+            }
+            catch
+            {
+                _capDropReason = null;
+                throw;
+            }
         }
     }
+
+    internal static bool ShouldRetryWithoutMemoryCap(EngineException ex) =>
+        ex.ErrorCode != ErrorCodes.ModelNotInstalled
+        && ex.ErrorCode != ErrorCodes.EngineBlockedByWindows
+        && (ex.ErrorCode != ErrorCodes.InsufficientMemory || ex.MemoryCapHit);
 
     private async Task<HardwareProfile> ProbeHardwareAsync(CancellationToken ct)
     {
@@ -102,8 +160,25 @@ public sealed partial class AiHostRuntime
             || old.MemoryLimitBytes != limits.MemoryLimitBytes
             || old.KeepFreeBytes != limits.KeepFreeBytes
             || old.Compute != limits.Compute
+            || old.ChatBackend != limits.ChatBackend
+            || old.GenerationBackend != limits.GenerationBackend
             || old.GpuMemoryLimitBytes != limits.GpuMemoryLimitBytes
-            || old.CpuThreads != limits.CpuThreads;
+            || old.CpuThreads != limits.CpuThreads
+            || old.ContextTokensOverride != limits.ContextTokensOverride
+            || old.ParallelSlotsOverride != limits.ParallelSlotsOverride
+            || old.AllowSharedMemorySpill != limits.AllowSharedMemorySpill;
+        if (placementChanged)
+        {
+            foreach (var ks in _kinds.Values)
+            {
+                ks.AutoLoadPaused = false;
+                ks.ResumeRetryUsed = false;
+                ks.LastFailureCode = null;
+                ks.LastFailureReason = null;
+                ks.LastFailureDetails = null;
+            }
+        }
+
         if (old is null || !placementChanged)
         {
             return PerformanceApplied.None;
@@ -121,9 +196,10 @@ public sealed partial class AiHostRuntime
 
             try
             {
-                var (placement, _) = await DecidePlacementAsync(model, ct).ConfigureAwait(false);
+                var (placement, plan) = await DecidePlacementAsync(model, ct).ConfigureAwait(false);
+                var expectedMemoryLimit = ResolveJobMemoryLimitBytes(limits, _hardwareProfile, placement, plan, EffectiveModelBytes(model));
                 if (SamePlacement(current.Placement, placement) && current.Threads == ThreadsFor(model)
-                    && current.MemoryLimitBytes == limits.MemoryLimitBytes)
+                    && current.MemoryLimitBytes == expectedMemoryLimit)
                 {
                     continue;
                 }
@@ -158,6 +234,12 @@ public sealed partial class AiHostRuntime
     private PlannerSettings PlannerFor(ActiveModel model)
     {
         var planner = CurrentPlanner;
+        var modelOptIn = _o.Settings?.Invoke().SharedMemoryOptInModels?.Contains(model.ModelId, StringComparer.Ordinal) == true;
+        if (modelOptIn && !planner.AllowSharedMemorySpill)
+        {
+            planner = planner with { AllowSharedMemorySpill = true };
+        }
+
         if (model.Override is not { } o)
         {
             return planner;
@@ -219,9 +301,13 @@ public sealed partial class AiHostRuntime
         string? fit = null;
         string? fitModel = null;
         string? smaller = null;
+        long weightsAndOverheadBytes = 0;
+        double kvBytesPer1kCtx = 0;
         if (GetActive(ModelKinds.Chat) is { Entry: { } entry })
         {
             fitModel = entry.DisplayName;
+            weightsAndOverheadBytes = entry.Memory.WeightsBytes + entry.Memory.ComputeOverheadBytes;
+            kvBytesPer1kCtx = entry.Memory.KvBytesPer1kCtx;
             plan = PlacementPlanner.Plan(entry, hw, mem, planner, CommittedExcept(ModelKinds.Chat));
             var smallerFit = plan.Fits || _o.Catalogue is null ? null
                 : PerformanceModel.BestFit(_o.Catalogue, hw, mem, planner);
@@ -229,7 +315,11 @@ public sealed partial class AiHostRuntime
             fit = PerformanceModel.Classify(plan, smaller is not null);
         }
 
+        var bestProfile = PerformanceModel.BestGpuProfile(hw);
         var (gpuName, vram) = PerformanceModel.BestGpu(hw);
+        var dedicatedVram = bestProfile?.DedicatedVramBytes > 0 ? bestProfile.DedicatedVramBytes : vram;
+        var rangeVram = bestProfile is { IsUnifiedMemory: true, DedicatedVramBytes: > 0 } ? bestProfile.DedicatedVramBytes : vram;
+        var memBudget = MemoryBudget.From(hw, mem, planner, CommittedExcept(ModelKinds.Chat));
         var presets = new Dictionary<string, PerformancePresetValues>();
         foreach (var name in new[] { PerformancePresets.Quiet, PerformancePresets.Balanced, PerformancePresets.Fast })
         {
@@ -256,11 +346,14 @@ public sealed partial class AiHostRuntime
                 MemoryCapReason = _capDropReason,
                 GpuPressure = _o.GpuPressure?.Current
                     ?? new GpuPressureInfo { State = GpuPressureStates.Unknown, Reason = GpuPressureReasons.NotMonitored },
+                ContextTokensOverride = limits.ContextTokensOverride,
+                ParallelSlotsOverride = limits.ParallelSlotsOverride,
+                UmaSpillSlowdownFactor = limits.UmaSpillSlowdownFactor,
                 Ranges = new PerformanceRanges
                 {
                     MemoryLimitBytes = PerformanceModel.MemoryRange(limits.RamBytes, limits.KeepFreeBytes),
                     KeepFreeBytes = PerformanceModel.KeepFreeRange(limits.RamBytes),
-                    GpuMemoryLimitBytes = PerformanceModel.GpuRange(vram),
+                    GpuMemoryLimitBytes = PerformanceModel.GpuRange(rangeVram),
                     CpuThreads = PerformanceModel.ThreadRange(limits.LogicalCores),
                     GpuAvailable = limits.GpuAvailable,
                 },
@@ -269,6 +362,14 @@ public sealed partial class AiHostRuntime
             LogicalCores = limits.LogicalCores,
             GpuName = gpuName,
             GpuVramBytes = vram,
+            DesktopReserveBytes = memBudget.DesktopReserveBytes,
+            DedicatedVramBytes = dedicatedVram,
+            IsUnifiedMemory = bestProfile?.IsUnifiedMemory == true,
+            EstimatedPlanGpuBytes = plan?.GpuBytes ?? 0,
+            EstimatedWeightsAndOverheadBytes = weightsAndOverheadBytes,
+            EstimatedKvBytesPer1kCtx = kvBytesPer1kCtx,
+            Q8KvAboveTokens = planner.Q8KvAboveTokens,
+            WouldExceedDesktopReserve = plan?.DesktopReserveExceeded == true,
             GpuUnavailableReason = limits.GpuAvailable ? null : "Processor only: no supported graphics card found",
             FitModel = fitModel,
             SmallerModel = smaller,

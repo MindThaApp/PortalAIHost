@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>ディスクの空き容量が不足しています</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>設定でフォルダーを変更</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>ダウンロード</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>すべてのモデルを見る</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>すべてのモデルを見る</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>モデルをダウンロード</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>モデルをダウンロード</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>アクティブなモデル</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>接続済みのアプリ</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>デバイスとアプリを見る</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>リクエスト</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>読み込み済みで使用可能</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>準備中...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>読み込まれていません。アプリが要求すると読み込まれます。</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>読み込み済み</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>選択済み — 必要なときに読み込まれます</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>応答がすばやく始まるように、読み込んだままにします。</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>リクエストがない状態が {0} 分続くと、メモリを解放します。</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} 個のアプリがこのモデルを使用できます</value></data>
@@ -430,11 +430,11 @@
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>今すぐ読み込む</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>失敗しました</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>今日</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>準備完了 · {0} を読み込み済み</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>読み込み済み · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>ビジー · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>ビジー</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>読み込み中 · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>準備完了 · {0} は要求時に読み込まれます</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>読み込み中… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>選択済み · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>モデルがまだありません</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>オフ</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>今日のリクエストはありません</value></data>
@@ -454,7 +454,7 @@
   <data name="ModelDetails.Header" xml:space="preserve"><value>詳細</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>フォルダーを開く</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>独自のモデルを追加...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>すでにお持ちの .gguf ファイルを選択します。ホストがモデル フォルダー内に独自のコピーを作成します。コピーが作成されるだけで、元のファイルは変更も移動もされません。</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>既存の .gguf ファイルを選択してください。ホストはコピーせずにその場でリンクします。元のファイルは変更・移動・削除されません。</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>ユーザーが追加</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>不明な適合性: ホストは、このモデルがお使いの PC でどれだけのメモリを必要とするか判断できません。実際に試してみてください。</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} をホストのモデル フォルダーから削除します。これはホスト自身のコピーであり、選択した元のファイルには影響しません。</value></data>
@@ -823,7 +823,60 @@
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>自動</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>手動</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>先に PC をペアリングしてください。</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>一覧から削除</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この部分的にダウンロードされたファイルを削除します</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>部分ファイルを削除</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードをキューの下へ移動</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>下へ移動</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードをキューの上へ移動</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>上へ移動</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>失敗したダウンロードを再試行します</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>再試行</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>再試行</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>モデルを参照</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデルを参照</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルページでアクティブなダウンロードを開きます</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロードを開く</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>モデルをダウンロード</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>インストール済みおよび利用可能なモデルを参照します</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデル</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>モデル</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>ダウンロード キュー</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>現在、実行中・待機中・一時停止中のダウンロードはありません。</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>実行中・待機中・一時停止中・失敗したダウンロードを管理します</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>部分ダウンロード ファイル</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>実行中および待機中のダウンロードをすべて一時停止</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すべて一時停止</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>すべて一時停止</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>一時停止中および失敗したダウンロードをすべて再開</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すべて再開</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>すべて再開</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>{0} の部分ファイルを削除</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>{0} をキューの下へ移動</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>{0} をキューの上へ移動</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>{0} のダウンロードを再試行</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>部分的にダウンロードされたファイル（{0}）を削除しますか？</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>残す</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>部分ファイルを削除しますか？</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>残り {0} 時間 {1} 分</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>残り {0} 分</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>残り {0} 秒</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>ダウンロード中</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>待機中</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>検証中</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>アクティブまたは一時停止中のダウンロードはありません。</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} 件進行中 · {1} 件一時停止 · {2} 件失敗</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} 件ダウンロード中 · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>使用を停止</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ディスク上のファイルを削除・変更せずにこのモデルを一覧から外します</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ディスク上のファイルを削除・変更せずにこのモデルを一覧から外します</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルファイルを監視するフォルダーを選択します。見つかったモデルはコピーせずにそのまま使用されます。</value></data>
@@ -855,8 +908,8 @@
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>モデルの検索を完了できませんでした: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>モデルを検索中... {0} 件見つかりました</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>モデルを検索中...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>見つかりません</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>このモデルファイルは元のパスに存在しません。一覧から外すには「一覧から削除」を選択してください。</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>見つかりません（再リンクまたは削除）</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>このモデルファイルはディスク上の元の場所にありません。「再リンク...」で新しい場所を選ぶか、「一覧から削除」で登録を解除してください。</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>監視フォルダー {0} を削除</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI から</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>この PC で検出</value></data>
@@ -866,11 +919,70 @@
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio から</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama から</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>監視フォルダー</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ディスク上のファイルを削除または変更せずに、このモデルを一覧から削除します</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ディスク上のファイルを削除または変更せずに、このモデルを一覧から削除します</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このリンクされたモデルファイルの新しい場所をディスクから選択します</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このリンクされたモデルファイルの新しい場所をディスクから選択します</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>再リンク...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} を再リンク</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>ホストのフォルダーにコピー</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>{0} ({1}) を Portal AI Host のモデルフォルダーにコピーしますか？元のファイルはそのまま残ります。</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>ホストのフォルダーにコピー ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Portal AI Host 専用のモデルフォルダーに別のコピーを作成します。元のファイルは変更されません。</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>ホストのフォルダーにコピーしますか？</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} をコピーせずにリンクしました。</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>モデルをその場でリンクしています...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>リンク済み</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>ポータブル版ホストから</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>ストア版ホストから</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>非対応</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>この GGUF ファイルを読み取れないか、非対応のバージョンです。</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>この GGUF モデルは画像・動画生成用であり、チャットエンジンでは実行できません。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>このモデル形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors 形式は Portal AI Host で直接サポートされていません（GGUF が必要です）。</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>この分割モデルのパートが見つかりません。すべてのファイルを同じフォルダーに置いてください。</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>この分割モデルのパートが互いに一致しないか、モデルデータが含まれていません。</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>PC 向けのローカル AI エンジンおよび共有モデルマネージャー。</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>PC 上でプライベートに動作するチャットとドキュメントのアシスタント。</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>即時プレビューとローカル AI ツールを備えたモダンなファイルエクスプローラー。</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>ローカル AI で画像、動画クリップ、ショートフィルムを生成します。</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>会議をローカルで録音し、文字起こしから分かりやすい議事録を作成します。</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>PC 上でローカルに音楽を作成・探索します。</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>PC 上でオフラインで PDF を閲覧、注釈付け、署名、編集します。</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>PC 上で建設 PDF 図面にマークアップと計測を行います。</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>建設 PDF 図面の数量と個数を計測します。</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>あらゆるアプリで使える高速なオフライン音声入力・文字起こし。</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>すべてのアプリを表示</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すべてのアプリを表示</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリページを開いてすべての連携アプリを表示します</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>その他の Portal AI アプリ</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>アプリ</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal 連携アプリを見つけて開く</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>アプリ</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アプリ</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>アプリを開けませんでした</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>この PC にインストールされている Portal アプリを再確認します</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>更新</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この PC にインストールされている Portal アプリを再確認します</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>非表示にした提案を復元</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>以前に非表示にした連携アプリの提案を再表示します</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>非表示にした提案を復元</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>この PC で Portal AI Host と連携して動作する Portal アプリです。</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}、インストール状態を確認中</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>{0} の提案を閉じる</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Microsoft Store で {0} を無料入手</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>インストール済み · {0} を開く</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>確認中...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>提案を閉じる</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Store で無料入手</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>インストール済み · 開く</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} を開けませんでした。</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Microsoft Store で {0} を無料入手: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} を開く: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>この PC のペアリングを解除しますか?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>このノート PC は {0} を削除し、使用を停止します。モデルとダウンロードには影響しません。後で再びペアリングできます。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>ペアリング解除</value></data>
@@ -920,6 +1032,12 @@
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Microsoft Store のページを開いて Portal AI Host を更新します</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Microsoft Store のページを開いて Portal AI Host を更新します</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>分割モデルのパーツが見つかりました</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>モデルをグループ化しました</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>修復: 1つのモデルにまとめる</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>修復: 1つのモデルにまとめる</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} 件の分割モデルセットが別々のパーツとして登録されています。グループ化すると、ファイルを削除せずに 1 つのモデルにまとめられます。</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} 件の分割モデルを 1 つのエントリにまとめました。ディスク上のすべてのファイルはそのまま保持されています。</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。推奨は {1} GB です。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>CPU オフロードを使用する場合、{0} GB のグラフィックス メモリが必要です。</value></data>
@@ -1044,8 +1162,8 @@
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが接続する前に、リレーによる確認を必須にします</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデルが使用しているメモリを解放します。モデル ファイルはディスクに残ります。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>モデルが使用しているメモリを解放します。モデル ファイルはディスクに残ります。</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロード可能なすべてのモデルを参照します</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロード可能なすべてのモデルを参照します</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アプリがアクセス許可を求めたときに通知を表示します</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>自宅の PC への接続にリレーを使用するタイミングを選択します</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>正常性チェック</value></data>
@@ -1107,7 +1225,7 @@
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU を使用 (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1146,8 +1264,8 @@
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>複数パートに分かれたモデルは、いずれか1つを選ぶと残りが自動的に見つかります。</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>複数パートに分かれたモデルは、いずれか1つを選ぶと残りが自動的に見つかります。</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1184,7 +1302,7 @@
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>モデルを削除</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1818,4 +1936,164 @@
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>ローカル ネットワーク上のリモート バックエンドがオフラインの場合、エラーを返す代わりにこの PC のローカル エンジンでジョブを実行します。</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>可変グラフィックスメモリ: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>AMD Adrenalin または PC の BIOS で可変グラフィックスメモリを増やすと、より大きなモデルを GPU で実行できます。</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>失敗 · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>選択済み</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>読み込み済み</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>うまくいきませんでした</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>モデルの読み込みに失敗しました</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>診断の詳細をクリップボードにコピー</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>開く</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>モデルを読み込む</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>モデルをアンロード</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>ホストを停止 (ウィンドウを開いたままにする)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>終了</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>グラフィックス メモリ: {0} 専用 + {1} 共有 ({2} 使用可能)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} 専用 + {1} 共有 ({2} 使用可能)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>共有メモリを使用するため、Windows やアプリ向けの RAM が少なくなります</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI エンジンが引数を拒否しました ({0})。</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI エンジンがエラーで停止しました: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI エンジンが予期せず停止しました (コード {0})。</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ダウンロードするモデルを探す</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} パート、{1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>不足しているパート: {1} 個中 {0}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>場所を指定...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ディスク上でこのモデルの不足パートを探します</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ディスク上でこのモデルの不足パートを探します</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>{0} の不足パートを探す</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>フォルダーから再リンク...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} を一覧から削除します。ディスク上にファイルが見つからないため、ファイルは削除されません。</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} を一覧から削除しました（ファイルは削除されていません）。</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>一覧から削除しました</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU メモリ {0}（空き {1}）+ 共有 {2}（低速）</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU メモリ {0}（空き {1}）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（空き {1}）+ 共有 {2}（低速）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（空き {1}）</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>コンテキスト長</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>並列チャット</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>デスクトップ メモリ予約領域</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>安全な設定を使用</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>このまま読み込む</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>小さいモデルを選ぶ</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>このネットワークは Windows で「パブリック」に設定されているため、同じネットワーク上の他のデバイスがこの PC を認識または接続できません。</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>ネットワーク プロファイルがパブリックです。Windows ファイアウォールはパブリック ネットワークでのローカル デバイスからの着信接続をブロックします。</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows ファイアウォールがポート {0} でのプライベート ネットワーク着信接続をブロックしている可能性があります。確認が表示されたとき、または Windows セキュリティで Portal AI Host を許可してください。</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows ファイアウォールはポート {0} でのプライベート ネットワーク着信接続を許可しています。</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>自動 (既定 32k、最大 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} トークン)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>自動 (1、または余裕 20% 以上で 2)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>安全な自動既定値を使用します (コンテキスト 32k、余裕 &gt;= 20% で並列 1-2 スロット)。</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>推定 GPU メモリ: {0} (デスクトップ予約空き領域: {1})。</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>デスクトップ予約空き領域: {0}。</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>カスタム コンテキスト/並列合計: {0} トークン、推定 GPU メモリ {1} (デスクトップ予約: {2})。値が大きいほど多くの VRAM が必要です。</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>カスタム コンテキスト/並列合計: {0} トークン (デスクトップ予約空き領域: {1})。値が大きいほど多くの VRAM が必要です。</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>この設定では Windows ディスプレイ/DWM 予約領域 {0} 未満しか残らず、画面がフリーズする可能性があります。安全な設定を使うか、小さいコンテキストまたはモデルを選択してください。</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>このモデルとコンテキストでは Windows ディスプレイ/DWM 予約領域を下回ります。安全な設定を使うか、小さいモデルを選択してください。</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>このモデルは GPU メモリに収まりません</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB が共有メモリから実行されるため、応答が{1}。速度を保つには、小さいモデルか短いコンテキストを選択してください。</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ネットワーク設定を開く</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コンテキスト長</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>並列チャット</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>安全な設定を使用</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このまま読み込む</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>小さいモデルを選ぶ</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>モデルの読み込みをキャンセル</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このモデルの読み込みを停止</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>チャットスロットごとにメモリへ保持する最大トークン数です。大きいほどグラフィックスメモリを多く消費します。</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>同時に実行できるチャット数です。スロットを増やすと必要なコンテキストメモリが倍増します。</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>グラフィックスドライバーがメモリを解放しています</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>エンジンが準備完了になる前にモデルの読み込みが {0} 秒でタイムアウトしました。</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>エンジンが準備完了になる前にモデルの読み込みがタイムアウトしました。</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>モデルを読み込み中... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>モデルを読み込み中... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>モデルはリンク済みの {2} を使用します（{0}）。そのドライブの空き容量は {1} です。</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>モデルは {0} の {2} を使用します（リンク済み {3}）。そのドライブの空き容量は {1} です。</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>グラフィックスドライバーがまだメモリを解放しています。解消しない場合は Windows を再起動してください</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows ドライブの空き容量不足</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>ドライブ {0} の空き容量は {1} です（{2} 未満）。大容量の Vulkan ユニファイドメモリモデルを読み込むと Windows のページファイルが大きく拡張される可能性があるため、読み込み失敗を防ぐには {0} の空き容量を増やしてください。</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>エンジン機能</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>同梱の llama-server の機能を有効または無効にします。インストール済みエンジンビルドで未対応の項目は自動的に無効になります。</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>インストール済みのエンジンビルドが対応していないため、一部の機能は無効になっています。</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>ビジョンプロジェクター</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ビジョンプロジェクター</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>対応するマルチモーダルプロジェクター（--mmproj）を接続し、ビジョンモデルが画像を読み取れるようにします。</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>対応するマルチモーダルプロジェクター（--mmproj）を接続し、ビジョンモデルが画像を読み取れるようにします。</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>既定でオンです。ビジョンモデルの読み込み時に対応 mmproj GGUF ファイルを --mmproj で接続します。テキストのみにしてメモリを節約する場合はオフにしてください。</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>ツール呼び出しと JSON スキーマ</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ツール呼び出しと JSON スキーマ</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja チャットテンプレート（--jinja）、ツール呼び出し、JSON スキーマ、文法制約出力を有効にします。</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja チャットテンプレート（--jinja）、ツール呼び出し、JSON スキーマ、文法制約出力を有効にします。</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>既定でオンです。--jinja を渡し、OpenAI ツール、response_format JSON スキーマ、GBNF 文法（--grammar）に対応します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>埋め込みとリランキング</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>埋め込みとリランキング</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>対応時に --embeddings と --reranking を使用して /v1/embeddings と /v1/rerank を公開します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>対応時に --embeddings と --reranking を使用して /v1/embeddings と /v1/rerank を公開します。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>既定でオンです。エンジンビルドが対応している場合、ローカルアプリ向けにテキスト埋め込みとドキュメントリランキングを有効にします。</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>マルチモデル ルーターモード</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>マルチモデル ルーターモード</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server のルーターモード（--models-dir）を使い、モデルフォルダー内の複数モデルをオンデマンドで提供します。</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server のルーターモード（--models-dir）を使い、モデルフォルダー内の複数モデルをオンデマンドで提供します。</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>既定でオフです。--models-dir、--models-max、--models-autoload を使用してインストール済みモデルを自動で切り替えます。</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>投機的デコーディング</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>投機的デコーディング</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アクティブなチャットモデルとより小さなドラフトモデル（--model-draft）を組み合わせてテキスト生成を高速化します。</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>アクティブなチャットモデルとより小さなドラフトモデル（--model-draft）を組み合わせてテキスト生成を高速化します。</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>既定でオフです。対応時に小さなインストール済みチャットモデルをドラフトモデル（--model-draft）として使い、トークン提案を高速化します。</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>ドラフトモデル</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ドラフトモデル</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自動（インストール済みの最小モデル）</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>アプリ メニュー</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>このパネルを閉じます</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>このパネルを閉じます</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
 </root>

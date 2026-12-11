@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Pages.Settings;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
@@ -19,11 +20,12 @@ public sealed partial class SettingsPage : Page
 {
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
     private readonly SettingsHome _homeControl;
+    private Storyboard? _drillInBoard;
     private string? _currentPage;
 
     public SettingsPage()
     {
-        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip, AppServices.FilePicker);
+        ViewModel = new SettingsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Startup, AppServices.Appearance, AppServices.EngineTip, AppServices.FilePicker, AppServices.NetworkMonitor);
         AppModels = new AppModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Tools = new ToolAccessViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
         WorksWith = new WorksWithViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.Dialogs);
@@ -76,6 +78,7 @@ public sealed partial class SettingsPage : Page
     /// <summary>Opens a topic page and brings the anchored part into view. The page is drawn first; the slide runs after.</summary>
     public void ShowTopic(string page, string? anchor = null)
     {
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(XamlRoot);
         var topic = CreateTopic(page);
         TopicHost.Content = topic;
         _currentPage = page;
@@ -97,6 +100,8 @@ public sealed partial class SettingsPage : Page
     /// <summary>Goes back to the topics and puts the focus on the topic just left.</summary>
     public void ShowHome()
     {
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(XamlRoot);
+        StopDrillInAnimation();
         var left = _currentPage;
         _currentPage = null;
         TopicHost.Content = null;
@@ -111,6 +116,7 @@ public sealed partial class SettingsPage : Page
 
     private void PlayDrillIn()
     {
+        StopDrillInAnimation();
         // The shared motion token; skipped when Windows animations are off or the user chose reduced motion.
         if (ReducedMotion)
         {
@@ -124,7 +130,26 @@ public sealed partial class SettingsPage : Page
         var board = new Storyboard();
         board.Children.Add(Animate(TopicHost, "Opacity", 0, 1));
         board.Children.Add(Animate(slide, "X", from, 0));
+        board.Completed += (_, _) =>
+        {
+            TopicHost.Opacity = 1;
+            slide.X = 0;
+            if (ReferenceEquals(_drillInBoard, board)) _drillInBoard = null;
+        };
+        _drillInBoard = board;
         board.Begin();
+    }
+
+    private void StopDrillInAnimation()
+    {
+        if (_drillInBoard is not null)
+        {
+            _drillInBoard.Stop();
+            _drillInBoard = null;
+        }
+
+        TopicHost.Opacity = 1;
+        if (TopicHost.RenderTransform is TranslateTransform slide) slide.X = 0;
     }
 
     private static DoubleAnimationUsingKeyFrames Animate(DependencyObject target, string property, double from, double to)

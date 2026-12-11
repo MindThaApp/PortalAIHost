@@ -3,7 +3,10 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Settings;
 using Portal.AiHost.CrashReports;
+using Portal.AppDirectory;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Services;
@@ -16,6 +19,7 @@ public static class AppServices
     public static WinUiDialogService Dialogs { get; private set; } = null!;
     public static IHostControl Host { get; private set; } = null!;
     public static IFolderOpener Folders { get; } = new ExplorerFolderOpener();
+    public static ISystemDriveSpaceProbe SystemDriveSpace { get; set; } = new WindowsSystemDriveSpaceProbe();
     public static WinUiModelFilePicker FilePicker { get; } = new();
     public static ShellViewModel Shell { get; private set; } = null!;
     /// <summary>Decides whether the "update available" bar shows. A no-op outside a packaged install.</summary>
@@ -33,9 +37,19 @@ public static class AppServices
 
     /// <summary>Raised when the main window is shown or hidden (minimized). Live pages stop reading while hidden.</summary>
     public static Action<bool>? MainVisibilityChanged { get; set; }
+    /// <summary>Notifies the app that a welcome window was created so Exit and activation can track it.</summary>
+    public static Action<WelcomeWindow>? WelcomeWindowOpened { get; set; }
+    /// <summary>Refreshes localized tray menu labels on the running host.</summary>
+    public static Action? TrayLabelsChanged { get; set; }
     public static IStartupControl Startup { get; private set; } = new UnavailableStartupControl();
+    /// <summary>Launches safe system settings URIs (such as ms-settings:network-wifi / network-ethernet).</summary>
+    public static Func<Uri, Task<bool>> UriLauncher { get; set; } = static async uri =>
+        await Windows.System.Launcher.LaunchUriAsync(uri);
+    /// <summary>Watches NetworkInformation.NetworkStatusChanged to re-evaluate LAN Public-network warnings.</summary>
+    public static LanNetworkMonitor NetworkMonitor { get; private set; } = new(subscribe: false);
     /// <summary>Applies appearance choices to the open window. Set by the window.</summary>
     public static IAppearanceApplier? Appearance { get; set; }
+    public static SuiteAppService SuiteApps { get; private set; } = SuiteAppService.CreateNoOp();
 
     public static void Build()
     {
@@ -44,13 +58,16 @@ public static class AppServices
         Dialogs = new WinUiDialogService(Strings);
         IHostLauncher launcher;
         string stateFolder;
+        var testRoot = TestDataRootIfMarked();
         if (AppOptions.Fake is { } scenario)
         {
             var fake = new FakeHostControl(scenario);
             Host = fake;
             launcher = new FakeHostLauncher(fake, succeeds: false);
             // A fake run never reads or writes the real app folder.
-            stateFolder = Path.Combine(Path.GetTempPath(), "PortalAIHost.fake-" + Environment.ProcessId);
+            stateFolder = AppOptions.StateFolder is { Length: > 0 } customFake
+                ? customFake
+                : Path.Combine(Path.GetTempPath(), "PortalAIHost.fake-" + Environment.ProcessId);
         }
         else
         {
@@ -60,22 +77,55 @@ public static class AppServices
                 async ct => (await pipe.GetStatusAsync(ct).ConfigureAwait(false)).Connected,
                 protocolStart: StartByProtocolAsync);
             Startup = new WindowsStartupControl();
-            stateFolder = Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
-                ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
+            stateFolder = testRoot is not null
+                ? Path.Combine(testRoot, "app")
+                : Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable
+                    ? Path.Combine(Portal.AiHost.Platform.Windows.Portable.PortableMode.DataRoot, "app")
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PortalAIHost", "app");
             if (AppOptions.StateFolder is { Length: > 0 } custom) stateFolder = custom;
         }
         EngineTip = new EngineTipStore(stateFolder);
         IAppState state = AppOptions.SkipFirstRun ? new FixedAppState(true) : new AppStateStore(stateFolder);
+        if (AppOptions.LanguageOverride is { Length: > 0 } langOverride)
+        {
+            Controls.LanguagePicker.ApplyStored(langOverride);
+        }
+        else if (state is AppStateStore appStore)
+        {
+            Controls.LanguagePicker.ApplyStored(appStore.Language);
+            Controls.LanguagePicker.Persist = appStore.SaveLanguage;
+        }
+        var embeddedCatalog = AppDirectoryCatalog.LoadEmbedded();
+        var useRealSuitePlatform = AppOptions.Fake is null && !AppOptions.OffScreen && AppOptions.ShotDir is null;
+        ISuiteAppPlatform suitePlatform = useRealSuitePlatform
+            ? new WindowsSuiteAppPlatform()
+            : new FakeSuiteAppPlatform("ai-portal");
+        IAppSuggestionDismissalStore dismissalStore = new FileAppSuggestionDismissalStore(stateFolder, (path, bytes) => AtomicFile.WriteAllBytes(path, bytes));
+        SuiteApps = new SuiteAppService(
+            embeddedCatalog,
+            suitePlatform,
+            dismissalStore,
+            useRealSuitePlatform ? new AppDirectoryRefreshService() : null,
+            enableBackgroundRefresh: useRealSuitePlatform);
         UpdateNudge = new UpdateNudgeService(new StoreUpdateSource(), new UpdateNudgeStore(stateFolder),
-            UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 }, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
+            UpdateNudgeGate.IsEnabled(IsPackaged(), AppOptions.Fake is not null, AppOptions.SkipFirstRun, AppOptions.StateFolder is { Length: > 0 } || testRoot is not null, AppOptions.OffScreen || AppOptions.ShotDir is { Length: > 0 }));
         Shell = new ShellViewModel(Host, launcher, Ui, Strings, state)
         {
             CrashReportsApplier = CrashReporting.SetEnabled,
         };
-        // Not for fake or check runs, which never send anything.
-        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun)
+        NetworkMonitor.Dispose();
+        NetworkMonitor = new LanNetworkMonitor(subscribe: AppOptions.Fake is null);
+        // Not for fake, test-root, or check runs, which never send anything.
+        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun && testRoot is null)
             CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+    }
+
+    private static string? TestDataRootIfMarked()
+    {
+        var root = Environment.GetEnvironmentVariable(HostPipeName.TestRootVariable);
+        if (string.IsNullOrWhiteSpace(root) || !Path.IsPathFullyQualified(root)) return null;
+        var full = Path.GetFullPath(root);
+        return Directory.Exists(full) && File.Exists(Path.Combine(full, HostPipeName.TestRootMarker)) ? full : null;
     }
 
     private static bool IsPackaged()
@@ -157,19 +207,48 @@ public sealed class WinUiDispatcher : IUiDispatcher
     }
 }
 
-/// <summary>Reads text from Strings\en-US\Resources.resw. With --pseudo-loc every value is made longer and accented.</summary>
+/// <summary>Reads text from Strings resources via MRT Core (honoring unpackaged language overrides). With --pseudo-loc every value is made longer and accented.</summary>
 public sealed class ResourceStrings : IStrings
 {
     private readonly ResourceLoader _loader = new();
+    private readonly ResourceManager? _manager;
     private readonly bool _pseudo;
 
-    public ResourceStrings(bool pseudo) => _pseudo = pseudo;
+    public ResourceStrings(bool pseudo)
+    {
+        _pseudo = pseudo;
+        try { _manager = new ResourceManager(); }
+        catch (Exception) { }
+    }
 
     public string Get(string key)
     {
-        var text = _loader.GetString(key);
+        var text = ReadString(key);
         if (string.IsNullOrEmpty(text)) return key;
         return _pseudo ? PseudoLoc.Convert(text) : text;
+    }
+
+    private string? ReadString(string key)
+    {
+        if (_manager is not null && UiDirection.LanguageOverride is { Length: > 0 } lang)
+        {
+            try
+            {
+                var ctx = _manager.CreateResourceContext();
+                ctx.QualifierValues["Language"] = lang;
+                var candidate = _manager.MainResourceMap.TryGetValue("Resources/" + key.Replace('.', '/'), ctx);
+                if (candidate is not null && !string.IsNullOrEmpty(candidate.ValueAsString))
+                {
+                    return candidate.ValueAsString;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        try { return _loader.GetString(key); }
+        catch (Exception) { return null; }
     }
 
     public string Format(string key, params object[] args)
@@ -206,132 +285,175 @@ public static class ClientFlows
     }
 }
 
-/// <summary>Shows confirmation and approval dialogs one at a time (WinUI allows only one open dialog).</summary>
+/// <summary>Shows KEEP confirmation and approval modal dialogs one at a time, and hosts non-modal panes/flyouts/InfoBars.</summary>
 public sealed partial class WinUiDialogService : IDialogService
 {
     private readonly IStrings _s;
-    private readonly SemaphoreSlim _one = new(1, 1);
+    private readonly DispatcherQueue? _uiQueue;
+    private readonly SerializedDialogGate _modalGate = new();
 
-    public WinUiDialogService(IStrings strings) => _s = strings;
+    public WinUiDialogService(IStrings strings)
+    {
+        _s = strings;
+        _uiQueue = DispatcherQueue.GetForCurrentThread();
+    }
 
-    /// <summary>The dialog on screen right now, if any (lets automated checks capture it).</summary>
+    /// <summary>The modal ContentDialog on screen right now, if any (lets automated checks capture it).</summary>
     public ContentDialog? Current { get; private set; }
 
     /// <summary>Set by the window once it has content.</summary>
     public XamlRoot? Root { get; set; }
 
+    private bool TryGetLiveRoot(out XamlRoot liveRoot)
+    {
+        var candidate = Root;
+        if (candidate is not null && candidate.Content is not null)
+        {
+            liveRoot = candidate;
+            return true;
+        }
+
+        liveRoot = null!;
+        return false;
+    }
+
     /// <summary>
     /// Dialogs live in their own popup layer and do not inherit the window's chosen theme, so they would follow
     /// Windows instead of the app. Reading the theme from the root element keeps them in step with Settings.
     /// </summary>
-    private ElementTheme ThemeOf() => Root?.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
+    private static ElementTheme ThemeOf(XamlRoot root) =>
+        root.Content is FrameworkElement fe ? fe.RequestedTheme : ElementTheme.Default;
 
-    public async Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText)
+    private Task<T> RunOnUiAsync<T>(Func<Task<T>> action)
     {
-        if (Root is null) return false;
-        await _one.WaitAsync();
-        try
+        var queue = _uiQueue;
+        if (queue is null || queue.HasThreadAccess)
         {
-            var dialog = new ContentDialog
+            return action();
+        }
+
+        var tcs = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (!queue.TryEnqueue(async () =>
+        {
+            try
             {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = title,
-                Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
-                PrimaryButtonText = confirmText,
-                CloseButtonText = cancelText,
-                DefaultButton = ContentDialogButton.Close,
-            };
-            Current = dialog;
-            return await dialog.ShowAsync() == ContentDialogResult.Primary;
-        }
-        finally
+                tcs.TrySetResult(await action());
+            }
+            catch (Exception ex)
+            {
+                tcs.TrySetException(ex);
+            }
+        }))
         {
-            Current = null;
-            _one.Release();
+            tcs.TrySetCanceled();
         }
+
+        return tcs.Task;
     }
 
-    /// <summary>A short information dialog with one Close button.</summary>
-    public async Task ShowInfoAsync(string title, string body, string closeText)
-    {
-        if (Root is null) return;
-        await _one.WaitAsync();
-        try
-        {
-            var dialog = new ContentDialog
+    private Task<T> ShowModalQueuedAsync<T>(
+        Func<XamlRoot, ContentDialog> buildDialog,
+        Func<ContentDialogResult, T> mapResult,
+        T fallback) =>
+        RunOnUiAsync(() => _modalGate.RunAsync(
+            () => TryGetLiveRoot(out _),
+            async () =>
             {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = title,
-                Content = new ScrollViewer { Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true } },
-                CloseButtonText = closeText,
-                DefaultButton = ContentDialogButton.Close,
-            };
-            Current = dialog;
-            await dialog.ShowAsync();
-        }
-        finally
-        {
-            Current = null;
-            _one.Release();
-        }
+                if (!TryGetLiveRoot(out var liveRoot)) return fallback;
+                var dialog = buildDialog(liveRoot);
+                dialog.XamlRoot = liveRoot;
+                dialog.FlowDirection = UiDirection.Current;
+                dialog.RequestedTheme = ThemeOf(liveRoot);
+                Current = dialog;
+                try
+                {
+                    var result = await dialog.ShowAsync();
+                    return mapResult(result);
+                }
+                finally
+                {
+                    Current = null;
+                }
+            },
+            fallback));
+
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText) =>
+        ConfirmAsync(title, body, confirmText, cancelText, defaultConfirm: false);
+
+    public Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm)
+    {
+        var safeTitle = string.IsNullOrWhiteSpace(title) ? _s.Get("Vm_AppTitle") : title;
+        var safeConfirm = string.IsNullOrWhiteSpace(confirmText) ? _s.Get("Vm_Close") : confirmText;
+        var safeCancel = string.IsNullOrWhiteSpace(cancelText) ? _s.Get("Vm_Cancel") : cancelText;
+        return ShowModalQueuedAsync(
+            _ =>
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = safeTitle,
+                    Content = new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
+                    PrimaryButtonText = safeConfirm,
+                    CloseButtonText = safeCancel,
+                    DefaultButton = defaultConfirm ? ContentDialogButton.Primary : ContentDialogButton.Close,
+                };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, safeTitle);
+                if (!string.IsNullOrWhiteSpace(body))
+                {
+                    Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(dialog, body);
+                }
+                return dialog;
+            },
+            result => result == ContentDialogResult.Primary,
+            fallback: false);
     }
+
+    /// <summary>Non-modal light-dismiss selectable-text information flyout with one Close button.</summary>
+    public Task ShowInfoAsync(string title, string body, string closeText) =>
+        ShowNonModalInfoAsync(title, body, closeText);
 
     /// <summary>The access prompt: app name, verified state, Allow or Deny. Closing it without a choice leaves the request waiting.</summary>
-    public async Task<bool?> ShowApprovalAsync(PendingApproval a)
-    {
-        if (Root is null) return null;
-        await _one.WaitAsync();
-        try
-        {
-            var panel = new StackPanel { Spacing = 10 };
-            panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap });
-            if (!string.IsNullOrWhiteSpace(a.Reason))
-                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap });
-            if (ApprovalText.PublisherLine(_s, a) is { Length: > 0 } publisher)
-                panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap });
-            panel.Children.Add(new TextBlock
+    public Task<bool?> ShowApprovalAsync(PendingApproval a) =>
+        ShowModalQueuedAsync(
+            _ =>
             {
-                Text = ApprovalText.IdentityShort(_s, a),
-                TextWrapping = TextWrapping.Wrap,
-                FontWeight = a.CallerVerified ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold,
-            });
-            if (ApprovalText.IsPortalApp(a) && !string.IsNullOrWhiteSpace(a.CallerIdentity))
-                panel.Children.Add(new Expander
+                var panel = new StackPanel { Spacing = 10 };
+                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)), TextWrapping = TextWrapping.Wrap });
+                if (!string.IsNullOrWhiteSpace(a.Reason))
+                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_ApprovalReason", a.Reason), TextWrapping = TextWrapping.Wrap });
+                if (ApprovalText.PublisherLine(_s, a) is { Length: > 0 } publisher)
+                    panel.Children.Add(new TextBlock { Text = publisher, TextWrapping = TextWrapping.Wrap });
+                panel.Children.Add(new TextBlock
                 {
-                    Header = _s.Get("Vm_ApprovalDetails"),
-                    Content = new TextBlock { Text = a.CallerIdentity, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Text = ApprovalText.IdentityShort(_s, a),
+                    TextWrapping = TextWrapping.Wrap,
+                    FontWeight = a.CallerVerified ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.SemiBold,
                 });
-            var dialog = new ContentDialog
+                if (ApprovalText.IsPortalApp(a) && !string.IsNullOrWhiteSpace(a.CallerIdentity))
+                    panel.Children.Add(new Expander
+                    {
+                        Header = _s.Get("Vm_ApprovalDetails"),
+                        Content = new TextBlock { Text = a.CallerIdentity, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                    });
+                var title = _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a));
+                var dialog = new ContentDialog
+                {
+                    Title = title,
+                    Content = panel,
+                    PrimaryButtonText = _s.Get("Vm_Allow"),
+                    SecondaryButtonText = _s.Get("Vm_Deny"),
+                    CloseButtonText = _s.Get("Vm_Later"),
+                    DefaultButton = ContentDialogButton.Secondary,
+                };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, title);
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(dialog, _s.Format("Vm_ApprovalBody", ApprovalText.DisplayName(_s, a)));
+                return dialog;
+            },
+            result => result switch
             {
-                XamlRoot = Root,
-                FlowDirection = UiDirection.Current,
-                RequestedTheme = ThemeOf(),
-                Title = _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a)),
-                Content = panel,
-                PrimaryButtonText = _s.Get("Vm_Allow"),
-                SecondaryButtonText = _s.Get("Vm_Deny"),
-                CloseButtonText = _s.Get("Vm_Later"),
-                DefaultButton = ContentDialogButton.Secondary,
-            };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, _s.Format("Vm_ApprovalTitle", ApprovalText.DisplayName(_s, a)));
-            Current = dialog;
-            var result = await dialog.ShowAsync();
-            return result switch
-            {
-                ContentDialogResult.Primary => true,
+                ContentDialogResult.Primary => (bool?)true,
                 ContentDialogResult.Secondary => false,
                 _ => null,
-            };
-        }
-        finally
-        {
-            Current = null;
-            _one.Release();
-        }
-    }
+            },
+            fallback: (bool?)null);
 }

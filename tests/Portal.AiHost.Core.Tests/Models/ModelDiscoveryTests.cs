@@ -261,4 +261,191 @@ public class ModelDiscoveryTests
         await store.RemoveAsync(id, Ct);
         Assert.Empty(await store.ListAsync(Ct));
     }
+
+    [Fact]
+    public void BidirectionalDefaultKnownLocationsIncludesStorePortableAndCustomSettingsFolders()
+    {
+        using var root = new TestRoot();
+        var userProfile = root.Sub("profile");
+        var localAppData = root.Sub("localappdata");
+        var appData = root.Sub("roaming");
+
+        // Store Host LocalState (real PFN) with a custom models_folder + previous + watched folders in settings.json
+        var storeLocalState = Path.Combine(localAppData, "Packages", "34458MindtheApp.PortalAIHost_24e29cj9741rt", "LocalState");
+        Directory.CreateDirectory(storeLocalState);
+        var storeCustomParent = root.Sub("StoreCustomDrive");
+        var storePrevious = root.Sub("StoreOldStore");
+        var storeWatched = root.Sub("StoreWatched");
+        File.WriteAllText(Path.Combine(storeLocalState, "settings.json"), $$"""
+        {
+          "schema_version": 1,
+          "settings": {
+            "models_folder": {{System.Text.Json.JsonSerializer.Serialize(storeCustomParent)}},
+            "previous_store_folders": [{{System.Text.Json.JsonSerializer.Serialize(storePrevious)}}],
+            "watched_model_folders": [{{System.Text.Json.JsonSerializer.Serialize(storeWatched)}}]
+          }
+        }
+        """);
+
+        // Portable Host LocalState with its own custom models_folder in settings.json
+        var portableLocalState = Path.Combine(localAppData, "PortalAIHost-portable", "LocalState");
+        Directory.CreateDirectory(portableLocalState);
+        var portableCustomParent = root.Sub("PortableCustomDrive");
+        File.WriteAllText(Path.Combine(portableLocalState, "settings.json"), $$"""
+        {
+          "schema_version": 1,
+          "settings": {
+            "models_folder": {{System.Text.Json.JsonSerializer.Serialize(portableCustomParent)}}
+          }
+        }
+        """);
+
+        string? FakeEnv(string name) => name switch
+        {
+            "USERPROFILE" => userProfile,
+            "LOCALAPPDATA" => localAppData,
+            "APPDATA" => appData,
+            _ => null,
+        };
+
+        var locations = ModelDiscoveryScanner.DefaultKnownLocations(FakeEnv);
+
+        // Store package private LocalState\models must NEVER be added as a discovery location,
+        // while user-configured folders outside Packages\*\LocalState (custom store / old store / watched) ARE discovered.
+        Assert.DoesNotContain(locations, l => string.Equals(l.Path, Path.Combine(storeLocalState, "models"), StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalStore
+            && string.Equals(l.Path, Path.Combine(storeCustomParent, HostFolders.ModelsSubfolder), StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalStore
+            && string.Equals(l.Path, storePrevious, StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.Watched
+            && string.Equals(l.Path, storeWatched, StringComparison.OrdinalIgnoreCase));
+
+        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalPortable
+            && string.Equals(l.Path, Path.Combine(portableLocalState, "models"), StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(locations, l => l.SourceApp == DiscoverySources.PortalPortable
+            && string.Equals(l.Path, Path.Combine(portableCustomParent, HostFolders.ModelsSubfolder), StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task BidirectionalDiscoveryScansStoreFromPortableAndPortableFromStoreWithoutCrashingOnCorruptSettings()
+    {
+        using var root = new TestRoot();
+        var localAppData = root.Sub("localappdata");
+
+        var storeModels = Path.Combine(localAppData, "Packages", "34458MindtheApp.PortalAIHost_24e29cj9741rt", "LocalState", "models", "qwen-store");
+        Directory.CreateDirectory(storeModels);
+        var storeModelFile = Path.Combine(storeModels, "qwen-store.gguf");
+        File.WriteAllBytes(storeModelFile, GgufImportTests.Gguf("Store Qwen"));
+
+        var storeCustomModels = Path.Combine(root.Sub("CustomStore", HostFolders.ModelsSubfolder), "llama-custom");
+        Directory.CreateDirectory(storeCustomModels);
+        var storeCustomFile = Path.Combine(storeCustomModels, "llama-custom.gguf");
+        File.WriteAllBytes(storeCustomFile, GgufImportTests.Gguf("Store Custom Llama"));
+        var storeLocalState = Path.Combine(localAppData, "Packages", "34458MindtheApp.PortalAIHost_24e29cj9741rt", "LocalState");
+        File.WriteAllText(Path.Combine(storeLocalState, "settings.json"),
+            $$"""
+            {"schema_version":1,"settings":{"models_folder":{{System.Text.Json.JsonSerializer.Serialize(Path.Combine(root.Path, "CustomStore"))}} } }
+            """);
+
+        var portableModels = Path.Combine(localAppData, "PortalAIHost-portable", "LocalState", "models", "phi-portable");
+        Directory.CreateDirectory(portableModels);
+        var portableModelFile = Path.Combine(portableModels, "phi-portable.gguf");
+        File.WriteAllBytes(portableModelFile, GgufImportTests.Gguf("Portable Phi"));
+
+        // Corrupt settings.json in unpackaged LocalState must never crash DefaultKnownLocations.
+        var unpackagedLocalState = Path.Combine(localAppData, "PortalAIHost", "LocalState");
+        Directory.CreateDirectory(unpackagedLocalState);
+        File.WriteAllText(Path.Combine(unpackagedLocalState, "settings.json"), "{not-json");
+
+        string? FakeEnv(string name) => name switch
+        {
+            "USERPROFILE" => root.Sub("empty-profile"),
+            "LOCALAPPDATA" => localAppData,
+            "APPDATA" => root.Sub("empty-roaming"),
+            _ => null,
+        };
+
+        var locs = ModelDiscoveryScanner.DefaultKnownLocations(FakeEnv);
+
+        // Portable scanning Store (excludes Portable's own store root).
+        var portableScan = await ModelDiscoveryScanner.ScanKnownLocationsAsync(new DiscoveryOptions
+        {
+            StartupTimeout = TimeSpan.FromSeconds(5),
+            ExcludeStoreRoot = Path.Combine(localAppData, "PortalAIHost-portable", "LocalState", "models"),
+            KnownLocationsOverride = locs,
+        }, ct: Ct);
+
+        // Portable scanning: Store package private LocalState\models MUST be ignored, while custom outside folder IS discovered.
+        Assert.DoesNotContain(portableScan.Models, m => string.Equals(m.FilePath, storeModelFile, StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(portableScan.Models, m => string.Equals(m.FilePath, storeCustomFile, StringComparison.OrdinalIgnoreCase) && m.SourceApp == DiscoverySources.PortalStore);
+        Assert.DoesNotContain(portableScan.Models, m => string.Equals(m.FilePath, portableModelFile, StringComparison.OrdinalIgnoreCase));
+
+        // Store scanning Portable (excludes Store's own store root).
+        var storeScan = await ModelDiscoveryScanner.ScanKnownLocationsAsync(new DiscoveryOptions
+        {
+            StartupTimeout = TimeSpan.FromSeconds(5),
+            ExcludeStoreRoot = Path.Combine(storeLocalState, "models"),
+            KnownLocationsOverride = locs,
+        }, ct: Ct);
+
+        Assert.Contains(storeScan.Models, m => string.Equals(m.FilePath, portableModelFile, StringComparison.OrdinalIgnoreCase) && m.SourceApp == DiscoverySources.PortalPortable);
+        Assert.DoesNotContain(storeScan.Models, m => string.Equals(m.FilePath, storeModelFile, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task DiscoveryAndGgufPeekSucceedWhileOtherAppHoldsConcurrentReadWriteOrDeleteShareLock()
+    {
+        using var root = new TestRoot();
+        var dir = root.Sub("locked-app");
+        var path = Path.Combine(dir, "locked-model.gguf");
+        var bytes = GgufImportTests.Gguf("Locked Model", filler: 2048);
+        File.WriteAllBytes(path, bytes);
+        var expectedHash = Convert.ToHexStringLower(SHA256.HashData(bytes));
+
+        // Simulate another app holding the file open with read+delete sharing (or read-write sharing read).
+        using (var holder = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+        {
+            var inspected = ModelDiscoveryScanner.InspectModelFile(path, bytes.Length, DiscoverySources.Ollama, null);
+            Assert.NotNull(inspected);
+            Assert.Equal("Locked Model", inspected!.DisplayName);
+
+            var actualHash = await ModelStore.HashFileAsync(path, Ct);
+            Assert.Equal(expectedHash, actualHash);
+        }
+
+        using (var writerHolder = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.Read | FileShare.Delete))
+        {
+            var info = GgufReader.Read(path);
+            Assert.Equal("Locked Model", info.Name);
+        }
+    }
+
+    [Fact]
+    public async Task RelinkAndRemoveOnLinkedModelNeverTouchAnyFileOnDisk()
+    {
+        using var root = new TestRoot();
+        var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "host-store"), new FakeDisk());
+        var externalDir = root.Sub("external");
+        var originalPath = Path.Combine(externalDir, "model-v1.gguf");
+        var movedPath = Path.Combine(externalDir, "model-v2.gguf");
+        var bytes = GgufImportTests.Gguf("Linked Model", filler: 512);
+        File.WriteAllBytes(originalPath, bytes);
+        var hashBefore = SHA256.HashData(bytes);
+
+        var reg = await store.RegisterDiscoveredAsync(
+            [new DiscoveredModelEntry(originalPath, "Linked Model", ModelKinds.Chat, EngineKinds.LlamaServer, bytes.Length, DiscoverySources.PortalStore)],
+            Ct);
+        var id = Assert.Single(reg).Id;
+
+        // Simulate user moving the file to a new path and relinking.
+        File.Move(originalPath, movedPath);
+        var relinked = await store.RelinkExternalAsync(id, movedPath, "Linked Model", ModelKinds.Chat, EngineKinds.LlamaServer, Ct);
+        Assert.Equal(movedPath, relinked.Files[0].Path);
+
+        // Removing the linked model from the store unregisters only and never touches movedPath on disk.
+        await store.RemoveAsync(id, Ct);
+        Assert.Empty(await store.ListAsync(Ct));
+        Assert.True(File.Exists(movedPath));
+        Assert.Equal(hashBefore, SHA256.HashData(File.ReadAllBytes(movedPath)));
+    }
 }

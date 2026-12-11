@@ -387,6 +387,27 @@ public class SupervisorTests
         await s.DisposeAsync();
         await Stub.WaitFor(() => !Stub.Alive(pid));
     }
+
+    [Fact]
+    public async Task VulkanFailureDoesNotFallBackToCpuWhenAllowCpuFallbackIsFalse()
+    {
+        var marks = new Hardware.FlavourMarks();
+        var missing = Path.Combine(Path.GetTempPath(), "pah-no-such-" + Guid.NewGuid().ToString("N") + ".exe");
+        var cpuRequested = false;
+        await using var s = Make(new StubAdapter(), Stub.Options(
+            (_, cpu) =>
+            {
+                if (cpu) cpuRequested = true;
+                return new EngineBinary("vulkan", missing);
+            },
+            marks: marks));
+
+        var spec = Stub.Spec("vulkan") with { PreferredBackend = "vulkan", AllowCpuFallback = false };
+        await Assert.ThrowsAsync<EngineException>(() => s.StartAsync(spec, CancellationToken.None));
+        Assert.False(cpuRequested);
+        Assert.False(s.VulkanMarkedBad);
+        Assert.Equal(EngineState.Failed, s.State);
+    }
 }
 
 public class JobObjectTests

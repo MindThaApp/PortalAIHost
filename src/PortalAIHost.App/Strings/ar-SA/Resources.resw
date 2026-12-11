@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>مساحة القرص غير كافية</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>تغيير المجلد في الإعدادات</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>تنزيل</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>عرض كل النماذج</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>عرض كل النماذج</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>تنزيل النماذج</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>تنزيل النماذج</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>النموذج النشط</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>التطبيقات المتصلة</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>عرض الأجهزة والتطبيقات</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>الطلبات</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>محمّل وجاهز</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>جارٍ التجهيز...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>غير محمّل. يُحمَّل عندما يطلبه تطبيق.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>تم التحميل</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>محدد — يُحمَّل عند الحاجة</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>يبقى محمّلًا لتبدأ الإجابات بسرعة.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>يحرّر الذاكرة بعد {0} دقيقة دون طلبات.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>يمكن لـ {0} تطبيقات استخدام هذا النموذج</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>تحميل الآن</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>لم تنجح العملية</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>اليوم</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>جاهز · تم تحميل {0}</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>تم التحميل · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>مشغول · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>مشغول</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>جارٍ التحميل · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>جاهز · يُحمَّل {0} عند الطلب</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>جارٍ التحميل… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>محدد · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>لا يوجد نموذج بعد</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>إيقاف</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>لا توجد طلبات اليوم</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>التفاصيل</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>فتح المجلد</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>إضافة نموذجك...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>اختر ملف .gguf لديك بالفعل. ينشئ المضيف نسخته الخاصة في مجلد النماذج. يتم عمل نسخة؛ ولا يتغير ملفك الأصلي ولا يُنقل.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>اختر ملف .gguf لديك بالفعل. يربطه المضيف في مكانه دون نسخ؛ ولن يتم تغيير ملفك الأصلي أو نقله أو حذفه.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>أضفته بنفسك</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>ملاءمة غير معروفة: لا يستطيع المضيف معرفة مقدار الذاكرة التي يحتاجها هذا النموذج على جهازك. جرّبه وشاهد النتيجة.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>ستتم إزالة {0} من مجلد نماذج المضيف. هذه نسخة المضيف الخاصة: الملف الأصلي الذي اخترته لا يُمس.</value></data>
@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>تلقائي</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>يدوي</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>اقرن كمبيوترًا أولًا.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>إزالة من القائمة</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>حذف هذا الملف المنزّل جزئيًا</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>حذف الملف الجزئي</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>حذف</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نقل التنزيل للأسفل في قائمة الانتظار</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نقل للأسفل</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نقل التنزيل للأعلى في قائمة الانتظار</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نقل للأعلى</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة محاولة هذا التنزيل الفاشل</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>استعراض النماذج</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استعراض النماذج</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح التنزيلات النشطة في صفحة النماذج</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح التنزيلات</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>تنزيل النماذج</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تصفح النماذج المثبتة والمتاحة</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>النماذج</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>النماذج</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>قائمة انتظار التنزيل</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>لا توجد تنزيلات نشطة أو في الانتظار أو متوقفة مؤقتًا حاليًا.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إدارة التنزيلات النشطة والمنتظرة والمتوقفة مؤقتًا والفاشلة</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التنزيلات</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>التنزيلات</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>الملفات الجزئية</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إيقاف كل التنزيلات النشطة والمنتظرة مؤقتًا</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إيقاف الكل مؤقتًا</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>إيقاف الكل مؤقتًا</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>استئناف كل التنزيلات المتوقفة مؤقتًا والفاشلة</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استئناف الكل</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>استئناف الكل</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>حذف الملف الجزئي لـ {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>نقل {0} للأسفل في قائمة الانتظار</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>نقل {0} للأعلى في قائمة الانتظار</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>إعادة محاولة تنزيل {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>هل تريد حذف الملف المنزّل جزئيًا ({0})؟</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>حذف</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>إبقاء</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>حذف الملف الجزئي؟</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>متبقي {0} س {1} د</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>متبقي {0} د</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>متبقي {0} ث</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>جارٍ التنزيل</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>فشل</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>في قائمة الانتظار</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>جارٍ التحقق</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>لا توجد تنزيلات نشطة أو متوقفة مؤقتًا.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} نشط · {1} متوقف مؤقتًا · {2} فشل</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} قيد التنزيل · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} من {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>إيقاف الاستخدام</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف على القرص أو تعديله</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف الملف على القرص أو تعديله</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر مجلدًا لمراقبة ملفات النماذج. تُستخدم النماذج المكتشفة في مكانها دون نسخ.</value></data>
@@ -870,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>لم يكتمل البحث عن النماذج: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>جارٍ البحث عن النماذج... تم العثور على {0}</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>جارٍ البحث عن النماذج...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>مفقود</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>ملف هذا النموذج لم يعد في مساره الأصلي على القرص. اختر إزالة من القائمة لنسيانه.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>مفقود، أعد الربط أو أزل</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>ملف هذا النموذج لم يعد في مساره الأصلي على القرص. اختر إعادة الربط لتحديد موقعه الجديد، أو إزالة من القائمة لنسيانه.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>إزالة المجلد المراقب {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>من ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>موجود على هذا الكمبيوتر</value></data>
@@ -881,11 +934,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>من LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>من Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>مجلد مراقب</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف أو تغيير أي ملف على القرص</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذا النموذج من القائمة دون حذف أو تغيير أي ملف على القرص</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر الموقع الجديد لملف النموذج المرتبط هذا على القرص</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر الموقع الجديد لملف النموذج المرتبط هذا على القرص</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>إعادة الربط...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>إعادة ربط {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>نسخ إلى مجلد المضيف</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>نسخ {0} ({1}) إلى مجلد نماذج Portal AI Host الخاص؟ يبقى الملف الأصلي في مكانه.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>نسخ إلى مجلد المضيف ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>إنشاء نسخة منفصلة داخل مجلد نماذج Portal AI Host الخاص. يظل الملف الأصلي دون مساس.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>النسخ إلى مجلد المضيف؟</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>تم ربط {0} في مكانه دون نسخ.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>جارٍ ربط النموذج في مكانه...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>مرتبط</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>من المضيف المحمول</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>من مضيف المتجر</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>غير مدعوم</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>تعذر قراءة ملف GGUF هذا أو أنه يستخدم إصدارًا غير مدعوم.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>نموذج GGUF هذا مخصص لتوليد الصور أو الفيديو ولا يمكن تشغيله في محرك المحادثة.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>تنسيق ملف النموذج هذا غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>تنسيق Safetensors غير مدعوم مباشرة في Portal AI Host (يتطلب GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>يوجد جزء مفقود من هذا النموذج المقسّم. احتفظ بجميع ملفاته في المجلد نفسه.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>أجزاء هذا النموذج المقسّم لا تتطابق مع بعضها أو لا تحتوي على بيانات النموذج.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>محرك ذكاء اصطناعي محلي ومدير نماذج مشترك لجهازك.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>مساعد خاص للدردشة والمستندات يعمل على جهازك.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>مستكشف ملفات حديث مع معاينة فورية وأدوات ذكاء اصطناعي محلية.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>أنشئ صوراً ومقاطع فيديو وأفلاماً قصيرة بالذكاء الاصطناعي المحلي.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>سجّل الاجتماعات محلياً وحوّل النصوص إلى ملاحظات واضحة.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>أنشئ الموسيقى واستكشفها محلياً على جهازك.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>اقرأ ملفات PDF وعلّق عليها ووقّعها وحرّرها دون اتصال على جهازك.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>أضف العلامات وقِس مخططات PDF الإنشائية على جهازك.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>احسب الكميات والأعداد على مخططات PDF الإنشائية.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>إملاء ونسخ صوتي سريع دون اتصال في جميع تطبيقاتك.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>عرض كل التطبيقات</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>عرض كل التطبيقات</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>افتح صفحة التطبيقات لعرض جميع التطبيقات المصاحبة</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>المزيد من تطبيقات Portal AI</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>التطبيقات</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اكتشف تطبيقات Portal المصاحبة وافتحها</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التطبيقات</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>التطبيقات</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>تعذر فتح التطبيق</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحقق مجدداً من تطبيقات Portal المثبتة على هذا الجهاز</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>تحديث</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تحقق مجدداً من تطبيقات Portal المثبتة على هذا الجهاز</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>تحديث</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استعادة الاقتراحات المخفية</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إظهار اقتراحات التطبيقات المصاحبة التي تم إخفاؤها مسبقاً</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>استعادة الاقتراحات المخفية</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>تطبيقات Portal المصاحبة التي تعمل مع Portal AI Host على هذا الجهاز.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>التطبيقات</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>التطبيقات</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}، جارٍ التحقق من حالة التثبيت</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>إخفاء اقتراح {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>احصل على {0} مجاناً من Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>مثبّت · فتح {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>جارٍ التحقق...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>إخفاء الاقتراح</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>احصل عليه مجاناً من المتجر</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>مثبّت · فتح</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>تعذر فتح {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>احصل على {0} مجاناً من Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>فتح {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>هل تريد إلغاء اقتران هذا الكمبيوتر؟</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>سينسى هذا الحاسوب المحمول {0} ويتوقف عن استخدامه. لا يتم المساس بالنماذج والتنزيلات. يمكنك الاقتران مجددًا لاحقًا.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>إلغاء الاقتران</value></data>
@@ -935,6 +1047,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>فتح صفحة Microsoft Store لتحديث Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>فتح صفحة Microsoft Store لتحديث Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>تحديث</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>تم العثور على أجزاء نموذج مقسّمة</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>تم تجميع النماذج</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>إصلاح: تجميع في نموذج واحد</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إصلاح: تجميع في نموذج واحد</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>تم تسجيل {0} من مجموعات النماذج المقسّمة كأجزاء منفصلة. يدمجها التجميع في نموذج واحد دون حذف أي ملفات.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>تم تجميع {0} من النماذج المقسّمة في إدخالات مفردة مع إبقاء جميع الملفات على القرص كما هي.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>قريبًا</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>يحتاج إلى {0} غيغابايت من ذاكرة الرسومات مع التفريغ إلى المعالج؛ يُوصى بـ {1} غيغابايت.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>يحتاج إلى {0} غيغابايت من ذاكرة الرسومات مع التفريغ إلى المعالج.</value></data>
@@ -1059,8 +1177,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اشتراط تحقق الوسيط من الأجهزة قبل اتصالها</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحرير الذاكرة التي يستخدمها النموذج. يبقى ملف النموذج على القرص.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تحرير الذاكرة التي يستخدمها النموذج. يبقى ملف النموذج على القرص.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تصفح كل نموذج يمكن تنزيله</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تصفح كل نموذج يمكن تنزيله</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>عرض إشعار عندما يطلب تطبيق إذنًا</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر متى يُستخدم الوسيط للوصول إلى كمبيوتر المنزل</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فحوصات الصحة</value></data>
@@ -1122,7 +1240,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>استخدام وحدة معالجة الرسومات (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1161,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>للنموذج المكوّن من عدة أجزاء، اختر أي جزء وسيتم العثور على الباقي تلقائياً.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>للنموذج المكوّن من عدة أجزاء، اختر أي جزء وسيتم العثور على الباقي تلقائياً.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1199,7 +1317,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>حذف النموذج</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1833,4 +1951,164 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>عندما يكون الخادم البعيد على شبكتك المحلية غير متصل، شغّل المهمة على المحرك المحلي لهذا الكمبيوتر بدلاً من إرجاع خطأ.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>ذاكرة الرسومات المتغيرة: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>يمكنك زيادة ذاكرة الرسومات المتغيرة في AMD Adrenalin أو BIOS الخاص بجهازك لتشغيل نماذج أكبر على وحدة معالجة الرسومات.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>فشل: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>فشل · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>محدد</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>تم التحميل</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>فشل: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>لم تنجح العملية</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>فشل تحميل النموذج</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>نسخ تفاصيل التشخيص إلى الحافظة</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>فتح</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>تحميل النموذج</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>إلغاء تحميل النموذج</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>إيقاف المضيف (إبقاء النافذة مفتوحة)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>خروج</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>ذاكرة الرسومات: {0} مخصصة + {1} مشتركة ({2} قابلة للاستخدام)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} مخصصة + {1} مشتركة ({2} قابلة للاستخدام)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>يستخدم الذاكرة المشتركة؛ مما يترك مساحة أقل من RAM لنظام Windows والتطبيقات</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>رفض محرك الذكاء الاصطناعي أحد الوسائط ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>توقف محرك الذكاء الاصطناعي بسبب خطأ: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>توقف محرك الذكاء الاصطناعي بشكل غير متوقع (الرمز {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ابحث عن نموذج لتنزيله</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} أجزاء، {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>أجزاء مفقودة: {0} من {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>العثور عليه...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تحديد موقع الأجزاء المفقودة من هذا النموذج على القرص</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تحديد موقع الأجزاء المفقودة من هذا النموذج على القرص</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>العثور على الأجزاء المفقودة لـ {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>إعادة الربط من مجلد...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>ستتم إزالة {0} من القائمة. ملفاته مفقودة على القرص، لذا لن يتم حذف أي ملفات.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>تمت إزالة {0} من القائمة (لم يتم حذف أي ملفات).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>تمت الإزالة من القائمة</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>ذاكرة الرسومات {0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>ذاكرة الرسومات {0} ({1} متاحة)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} متاحة) + مشتركة {2} (أبطأ)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} متاحة)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>طول السياق</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>المحادثات المتوازية</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>احتياطي ذاكرة سطح المكتب</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>التحميل على أي حال</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>اختيار خيار أصغر</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>هذه الشبكة مضبوطة على عام في Windows، لذا لا يمكن للأجهزة الأخرى عليها رؤية هذا الكمبيوتر أو الوصول إليه.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>ملف تعريف الشبكة عام؛ يحظر جدار حماية Windows اتصالات الأجهزة المحلية الواردة على الشبكات العامة.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>قد يحظر جدار حماية Windows اتصالات الشبكة الخاصة الواردة على المنفذ {0}. اسمح لـ Portal AI Host عند المطالبة أو في أمن Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>يسمح جدار حماية Windows باتصالات الشبكة الخاصة الواردة على المنفذ {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>تلقائي (32k افتراضي، 64k كحد أقصى)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} رمزًا)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>تلقائي (1، أو 2 مع هامش 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>يستخدم الإعدادات التلقائية الآمنة (سياق 32k، 1-2 خانات متوازية عندما يتوفر &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>ذاكرة GPU المقدرة: {0} (الاحتياطي المحفوظ لسطح المكتب: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>الاحتياطي المحفوظ لسطح المكتب: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>إجمالي السياق/التوازي المخصص: {0} رمزًا، ذاكرة GPU المقدرة {1} (احتياطي سطح المكتب: {2}). القيم الأكبر تحتاج VRAM أكثر.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>إجمالي السياق/التوازي المخصص: {0} رمزًا (الاحتياطي المحفوظ لسطح المكتب: {1}). القيم الأكبر تحتاج VRAM أكثر.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>سيترك هذا الإعداد أقل من {0} المخصصة لاحتياطي عرض Windows/DWM وقد يجمد الشاشة. استخدم الإعدادات الآمنة أو اختر سياقًا أو نموذجًا أصغر.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>سيترك هذا النموذج والسياق أقل من احتياطي عرض Windows/DWM. استخدم الإعدادات الآمنة أو اختر نموذجًا أصغر.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>هذا النموذج لا يتسع في ذاكرة GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>سيعمل حوالي {0} غيغابايت من الذاكرة المشتركة، لذا قد تكون الردود {1}. اختر نموذجًا أصغر أو سياقًا أقصر للحفاظ على السرعة.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فتح إعدادات الشبكة</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>طول السياق</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>المحادثات المتوازية</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استخدام الإعدادات الآمنة</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التحميل على أي حال</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>اختيار خيار أصغر</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إلغاء تحميل النموذج</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إيقاف تحميل هذا النموذج</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>الحد الأقصى لرموز المحادثة المحفوظة في الذاكرة لكل خانة. القيم الأكبر تستهلك ذاكرة رسوميات أكثر.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>عدد المحادثات التي يمكن تشغيلها في الوقت نفسه. كل خانة إضافية تضاعف ذاكرة السياق المطلوبة.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>يقوم برنامج تشغيل الرسوميات بتحرير الذاكرة</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>انتهت مهلة تحميل النموذج بعد {0} ث قبل أن يصبح المحرك جاهزًا.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>انتهت مهلة تحميل النموذج قبل أن يصبح المحرك جاهزًا.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>جارٍ تحميل النموذج... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>جارٍ تحميل النموذج... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>تستخدم النماذج {2} مرتبطة ({0}). المتاح {1} على ذلك المحرك.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>تستخدم النماذج {2} في {0} ({3} مرتبطة). المتاح {1} على ذلك المحرك.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>لا يزال برنامج تشغيل الرسوميات يحرر الذاكرة؛ أعد تشغيل Windows إذا لم تنتهِ العملية</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>مساحة حرة منخفضة على محرك Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>يحتوي محرك الأقراص {0} على {1} مساحة حرة (أقل من {2}). قد يؤدي تحميل نموذج Vulkan كبير على الذاكرة الموحدة إلى توسيع ملف الصفحة في Windows بشكل كبير؛ أفرغ مساحة على {0} لتجنب فشل التحميل.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>ميزات المحرك</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>تفعيل أو إيقاف قدرات llama-server المضمنة. يتم تعطيل الخيارات غير المدعومة في نسخة المحرك المثبتة تلقائيًا.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>تم تعطيل بعض الميزات لأن نسخة المحرك المثبتة لا تعلن عن دعمها.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>عارض الرؤية</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>عارض الرؤية</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إرفاق ملفات العرض متعدد الوسائط المصاحبة (--mmproj) لتتمكن نماذج الرؤية من قراءة الصور.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إرفاق ملفات العرض متعدد الوسائط المصاحبة (--mmproj) لتتمكن نماذج الرؤية من قراءة الصور.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يربط ملفات mmproj GGUF المصاحبة عبر --mmproj عند تحميل نماذج الرؤية. أوقفه لتشغيلها للنصوص فقط وتوفير الذاكرة.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>استدعاء الأدوات ومخطط JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>استدعاء الأدوات ومخطط JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تفعيل قوالب Jinja (--jinja) واستدعاء الأدوات ومخطط JSON والمخرجات المقيدة بالقواعد.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تفعيل قوالب Jinja (--jinja) واستدعاء الأدوات ومخطط JSON والمخرجات المقيدة بالقواعد.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يمرر --jinja ويدعم أدوات OpenAI ومخططات response_format JSON وقواعد GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>التضمينات وإعادة الترتيب</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>التضمينات وإعادة الترتيب</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إتاحة نقاط نهاية /v1/embeddings و/v1/rerank باستخدام --embeddings و--reranking عند دعمها.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إتاحة نقاط نهاية /v1/embeddings و/v1/rerank باستخدام --embeddings و--reranking عند دعمها.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>مفعل افتراضيًا. يتيح تضمينات النصوص وإعادة ترتيب المستندات للتطبيقات المحلية عند دعم نسخة المحرك لها.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>وضع الموجّه متعدد النماذج</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>وضع الموجّه متعدد النماذج</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تقديم عدة نماذج من مجلد النماذج عند الطلب باستخدام وضع الموجّه في llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تقديم عدة نماذج من مجلد النماذج عند الطلب باستخدام وضع الموجّه في llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يستخدم --models-dir و--models-max و--models-autoload لتبديل النماذج المثبتة تلقائيًا.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>فك الترميز التخميني</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>فك الترميز التخميني</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>تسريع توليد النصوص عبر إقران نموذج المحادثة النشط بنموذج مسودة أصغر (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>تسريع توليد النصوص عبر إقران نموذج المحادثة النشط بنموذج مسودة أصغر (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>متوقف افتراضيًا. يستخدم نموذج محادثة مثبتًا أصغر كنموذج مسودة (--model-draft) لاقتراح الرموز بشكل أسرع عند الدعم.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>نموذج المسودة</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>نموذج المسودة</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>تلقائي (الأصغر مثبتًا)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>قائمة التطبيق</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>إغلاق هذه اللوحة</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>إغلاق هذه اللوحة</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
 </root>

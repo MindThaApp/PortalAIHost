@@ -7,7 +7,7 @@ namespace Portal.AiHost.Core.Store;
 public sealed class GgufFormatException(string message) : IOException(message);
 
 /// <summary>What the header of a GGUF file says. Name, architecture and context length are null when the file does not state them.</summary>
-public sealed record GgufInfo(uint Version, ulong TensorCount, ulong MetadataCount, string? Name, string? Architecture, long? ContextLength);
+public sealed record GgufInfo(uint Version, ulong TensorCount, ulong MetadataCount, string? Name, string? Architecture, long? ContextLength, long? SplitCount = null, long? SplitNo = null);
 
 /// <summary>
 /// Reads the header and the few metadata values the host shows from a GGUF file (versions 2 and 3). Read-only: the
@@ -19,13 +19,22 @@ public static class GgufReader
     private const int MaxStringBytes = 1 << 20;
     private const ulong MaxMetadataCount = 1_000_000;
 
-    public static GgufInfo Read(string path)
+    public static GgufInfo Read(string path) => Read(path, allowEmptySplitPart: false);
+
+    /// <summary>
+    /// Reads a file's header. A header that states zero tensors is normally damaged, but the first file of a split model
+    /// (<c>split.count</c> above 1, <c>split.no</c> 0) may carry only metadata, so it is accepted for set validation.
+    /// With <paramref name="allowEmptySplitPart"/> any split part with zero tensors is returned instead of rejected.
+    /// </summary>
+    public static GgufInfo Read(string path, bool allowEmptySplitPart)
     {
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 16);
-        return Read(stream);
+        return Read(stream, allowEmptySplitPart);
     }
 
-    public static GgufInfo Read(Stream stream)
+    public static GgufInfo Read(Stream stream) => Read(stream, allowEmptySplitPart: false);
+
+    public static GgufInfo Read(Stream stream, bool allowEmptySplitPart)
     {
         var r = new Cursor(stream);
         Span<byte> magic = stackalloc byte[4];
@@ -42,13 +51,14 @@ public static class GgufReader
 
         var tensors = r.U64();
         var count = r.U64();
-        if (tensors == 0 || count > MaxMetadataCount)
+        if (count > MaxMetadataCount)
         {
             throw new GgufFormatException("The GGUF header looks damaged.");
         }
 
         string? name = null, arch = null;
-        long? context = null;
+        long? context = null, splitCount = null, splitNo = null;
+        var emptyHeader = tensors == 0;
         var candidates = new Dictionary<string, long>(StringComparer.Ordinal);
         for (ulong i = 0; i < count; i++)
         {
@@ -56,6 +66,7 @@ public static class GgufReader
             var type = r.U32();
             var wantsString = key is "general.name" or "general.architecture";
             var wantsNumber = key.EndsWith(".context_length", StringComparison.Ordinal);
+            var wantsSplit = emptyHeader && key is "split.count" or "split.no";
             if (wantsString && type == 8)
             {
                 var v = r.Str(MaxStringBytes);
@@ -66,6 +77,18 @@ public static class GgufReader
                 else
                 {
                     arch = v.Trim();
+                }
+            }
+            else if (wantsSplit && IsInteger(type))
+            {
+                var v = r.Integer(type);
+                if (key == "split.count")
+                {
+                    splitCount = v;
+                }
+                else
+                {
+                    splitNo = v;
                 }
             }
             else if (wantsNumber && IsInteger(type))
@@ -87,13 +110,22 @@ public static class GgufReader
                 context = found;
             }
 
-            if (name is not null && arch is not null && context is not null)
+            if (!emptyHeader && name is not null && arch is not null && context is not null)
             {
                 break;
             }
         }
 
-        return new GgufInfo(version, tensors, count, string.IsNullOrEmpty(name) ? null : name, string.IsNullOrEmpty(arch) ? null : arch, context);
+        if (emptyHeader)
+        {
+            var splitPart = splitCount is > 1 && splitNo is not null && (allowEmptySplitPart || splitNo == 0);
+            if (!splitPart)
+            {
+                throw new GgufFormatException("The GGUF header looks damaged.");
+            }
+        }
+
+        return new GgufInfo(version, tensors, count, string.IsNullOrEmpty(name) ? null : name, string.IsNullOrEmpty(arch) ? null : arch, context, splitCount, splitNo);
     }
 
     private static bool IsInteger(uint type) => type is <= 5 or 10 or 11;

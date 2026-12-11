@@ -176,6 +176,21 @@ id that served the request) and `X-Portal-Capabilities-Revision`. When the revis
     Their deadlines still apply. Pausing is not revoking: your token stays valid, so keep it.
   - Read your own state from `client.paused` and `client.priority` in `GET /host/status`.
 
+#### Batch work waits while the PC is busy
+
+- While a game or another program keeps the graphics card busy, the host holds **new batch-priority work**
+  (`X-Portal-Priority: batch`): chat, embeddings and rerank. The user's settings decide when this applies ("pause
+  video jobs while gaming" and "pause batch work while the GPU is busy"; battery and the overnight window hold batch
+  work in the same way).
+- Held requests stay in the queue and start on their own when the PC is free again, in the usual order (priority,
+  then apps take turns). The host then warms up the model the next held request needs, once, in the background.
+- Interactive requests are never held, and a request that is already running is never stopped.
+- A held request still honours its deadline (`504 deadline_exceeded`, `details.phase` `queued`), your cancel, and host
+  shutdown (`503 host_stopping`). There is no new error code. Batch requests held longer than 5 minutes are **not**
+  promoted to interactive while the hold lasts.
+- `queue.paused_for_gpu` in `GET /host/status` is `true` while the hold is because the PC is busy; `waiting_batch`
+  counts the held requests.
+
 ## 5. Errors
 
 All errors use the OpenAI shape, with two optional extras:
@@ -277,7 +292,8 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
     "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                    "load_progress": 0.0, "keep_loaded": false, "idle_unload_seconds": 600 }
   },
-  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+             "paused_for_gpu": false },
   "hardware": {
     "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
     "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ]
@@ -293,6 +309,9 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   next request loads it), `no_model`, `downloading` (no usable model yet) or `error`.
 - `client.paused` is `true` while the user has paused your app (new generation requests get `403 app_paused`).
   `client.priority` is `high`, `normal` or `low`.
+- `queue.paused_for_gpu` is `true` while batch-priority requests are held because the PC is busy: a game or another
+  program is using the graphics card. Missing (read as `false`) on older hosts. See
+  [Batch work waits while the PC is busy](#batch-work-waits-while-the-pc-is-busy).
 - `serves_from`, `route` and `paired_pc_name` say where chats are served from right now; see
   [Where chats are served from](#where-chats-are-served-from).
 - `models.<kind>.state` is one of `unloaded`, `loading`, `loaded`, `failed` or `not_installed`. The keys under
@@ -771,7 +790,14 @@ the engine's defaults for the model family.
   `404 not_found`). Video: the first frame (image to video), only for models that support it. Image: the picture to
   rework (image to image), with `strength` (0-1: how much of it is replaced; omitted is 0.75). Image jobs without a
   `width` and `height` keep the picture's size, rounded down to a multiple of 16.
-- `mask_image` (inpaint; image jobs with an `init_image` only): a PNG of exactly the same size as `init_image`, base64
+- `init_upload`: the id (`upl_...`) of this app's finished picture upload, as the start picture of an image job (the same
+  as `init_image` with an upload id; on a video job it is the first frame). Send `init_image` or `init_upload`, not both
+  (`400 invalid_request`, `param: "init_upload"`). A value that is not an upload id is `400 invalid_request`; an unknown,
+  expired or another app's upload is `404 not_found`, `param: "init_upload"`. `GET /host/capabilities` lists
+  `generation.init_upload: true` while images can run.
+- `inpaint_mode`: `original` (the default and the only value now: pixels outside the mask are kept). Any other value is
+  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported.
+- `mask_image` (inpaint; image jobs with an `init_image` or `init_upload` only): a PNG of exactly the same size as `init_image`, base64
   or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
   whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
   is `400 invalid_request` (`param: "mask_image"`).
@@ -960,16 +986,19 @@ clip is H.264 from the Windows encoder, exactly as before. Fields (all optional)
   needs WebM, which jobs do not offer). A codec this PC cannot encode is `400 unsupported_parameter` too.
 - `preset`: `fast`, `balanced` (default) or `best`.
 - `mode`: `quality` (default) or `bitrate`. `quality` is 0-100 (higher is better, omitted: the preset's own value);
-  `bitrate_kbps` (100-200000) is required, and only allowed, in mode `bitrate`.
+  `bitrate_kbps` (100-200000) is required, and only allowed, in mode `bitrate` (sending `quality` in `bitrate` mode or
+  `bitrate_kbps` in `quality` mode is `400 invalid_request`).
 - The host picks the encoder itself: the card's hardware encoder for the codec, then the Windows one, then software
   (`libsvtav1` for AV1). Unknown fields are ignored; a wrong value is `400 invalid_request` with `param`
-  (`encode.codec`, `encode.quality`, ...). `encode` needs `container: "mp4"` on a job.
+  (`encode.codec`, `encode.quality`, ...). `encode` needs `container: "mp4"` on a video job (`400 unsupported_parameter`
+  otherwise).
 
 `GET /host/media/encoders` returns `{ "object": "list", "data": [{ "id": "h264_amf", "codec": "h264", "hardware": true,
-"vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }`. The first call
+"vendor": "AMD", "modes": ["quality", "bitrate"] }], "auto": { "h264": "h264_amf", "av1": "libsvtav1" } }` (`vendor` is
+one of `AMD`, `NVIDIA`, `Intel`, `Windows` or `software`; `auto` lists only codecs this PC can encode). The first call
 runs a 0.1 s test encode per encoder of the bundled ffmpeg (it can take a few seconds); the answer is then cached
 until the host restarts. `generation.media_encoders` is true and the endpoint `media.encoders` is listed while
-ffmpeg is there.
+ffmpeg is there. Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
 
 ```json
 { "clips": ["gen_6f1c2a9e4b7d4c0f9a51d3e8b2c47a10", "gen_0a1b2c3d4e5f60718293a4b5c6d7e8f9"],
@@ -1006,14 +1035,15 @@ relay `POST /host/uploads` answers `404 feature_disabled`. Capabilities list the
 
 | Route | What it does |
 |---|---|
-| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
-| `GET /host/uploads/{id}` | The record of one upload (no content). |
+| `POST /host/uploads` | The raw file as the body (no JSON). `Content-Type` is `image/png`, `image/jpeg`, `image/webp`, `video/mp4`, `video/quicktime`, `video/webm`, `video/x-matroska`, or (music and stems sources) `audio/wav` (also `audio/x-wav`, `audio/wave`), `audio/mpeg`, `audio/flac`, `audio/ogg`, `audio/mp4` or `audio/aac`; any other type is `400 unsupported_media`, and an empty body is `400 invalid_request`. The host streams the body to its own `uploads\` folder under a new unique name. `201` with `{ "id": "upl_...", "object": "upload", "bytes", "content_type", "expires_at" }` (audio adds `duration_s`) and a `Location` header. |
+| `GET /host/uploads/{id}` | The record of one upload (`200` with the same JSON shape, no content; `404 not_found` for an unknown, unfinished, expired, or another app's id). |
 | `DELETE /host/uploads/{id}` | Deletes this app's upload (the host's copy only). `204`. |
 
+- Tool tokens require the `images` or `video` scope (`403 tool_scope_denied` otherwise).
 - A body over `limits.max_upload_bytes` (default 8 GiB) is `413 request_too_large`; a declared `Content-Length` over it is refused before any byte is read.
 - At most 4 uploads are open per app (`429 queue_full`); delete one to make room.
 - Pictures are checked by their first bytes. A video is checked with ffprobe in a child process before it is kept: `400 unsupported_media` when it cannot be read, `503 engine_missing` without ffmpeg. A WAV is checked and measured by the host itself; the other audio types must start like their type and are measured with ffprobe (`503 engine_missing` without ffmpeg). A refused or cancelled upload leaves no file.
-- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (a join that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
+- An upload belongs to the app that made it: another app's id is `404 not_found`. An upload expires 24 hours after it was last used (any job, join, upscale or vision call that takes it counts as use). The host removes expired files at start and every 30 minutes, and only files of its own `upl_` name pattern.
 - A join takes an upload id in `clips` like a job id: `{ "clips": ["upl_...", "gen_..."] }`. Only video uploads are clips; a picture is `404 not_found` there.
 
 ### Faces (apps on this PC only)

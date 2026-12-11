@@ -52,7 +52,7 @@ public sealed class DownloadOptions
 }
 
 /// <summary>Progress of one model (all parts). State: queued, downloading, verifying, done, paused, failed.</summary>
-public sealed record DownloadProgress(string ModelId, string State, long BytesDone, long BytesTotal, double? EtaSeconds, string? Message);
+public sealed record DownloadProgress(string ModelId, string State, long BytesDone, long BytesTotal, double? EtaSeconds, string? Message, double? SpeedBytesPerSecond = null);
 
 public class DownloadException(string message, Exception? inner = null) : IOException(message, inner);
 
@@ -145,9 +145,12 @@ public sealed class ModelDownloader
         using var session = _store.AcquireDownload(entry.Id);
         await _store.EnsureModelAsync(entry.Id, entry.DisplayName, entry.Kind, entry.Engine, ct).ConfigureAwait(false);
         var stored = await _store.GetAsync(entry.Id, ct).ConfigureAwait(false);
-        var pending = entry.Files
+        var rawPending = entry.Files
             .Where(f => stored?.Files.FirstOrDefault(s => s.Name == f.Name) is not { State: not StoredFileState.Partial })
             .ToList();
+        var pending = rawPending.Count > 1
+            ? SplitGguf.OrderFiles(rawPending, f => f.Name)
+            : rawPending;
 
         var total = entry.TotalBytes;
         long alreadyThere = total - pending.Sum(f => f.Size);
@@ -553,6 +556,9 @@ public sealed class ModelDownloader
         private readonly long _startDone = initial;
         private long _done = initial;
         private long _lastReportTicks;
+        private long _lastSpeedBytes = initial;
+        private double _lastSpeedSeconds;
+        private double _emaBytesPerSec;
 
         public long Total => total;
         public long Done => Interlocked.Read(ref _done);
@@ -572,9 +578,19 @@ public sealed class ModelDownloader
         {
             var done = Done;
             var seconds = _clock.Elapsed.TotalSeconds;
-            var rate = seconds > 1 ? (done - _startDone) / seconds : 0;
-            double? eta = rate > 0 ? (total - done) / rate : null;
-            progress?.Report(new DownloadProgress(modelId, state, done, total, eta, message));
+            var dt = seconds - _lastSpeedSeconds;
+            if (dt >= 0.5 && done >= _lastSpeedBytes)
+            {
+                var instant = (done - _lastSpeedBytes) / dt;
+                _emaBytesPerSec = _emaBytesPerSec <= 0 ? instant : (0.3 * instant) + (0.7 * _emaBytesPerSec);
+                _lastSpeedBytes = done;
+                _lastSpeedSeconds = seconds;
+            }
+
+            var rate = _emaBytesPerSec > 0 ? _emaBytesPerSec : (seconds > 0.5 && done > _startDone ? (done - _startDone) / seconds : 0);
+            double? eta = rate > 0 ? Math.Max(0, (total - done) / rate) : null;
+            double? speed = state is "downloading" && rate > 0 ? rate : null;
+            progress?.Report(new DownloadProgress(modelId, state, done, total, eta, message, speed));
         }
     }
 }

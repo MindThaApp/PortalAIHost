@@ -105,9 +105,13 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
             HostStates.Busy => busyApps.Length > 0 ? _s.Format("Vm_TrayBusy", busyApps) : _s.Get("Vm_TrayBusyOther"),
             HostStates.Ready => _s.Format("Vm_TrayReady", name),
             HostStates.Loading => _s.Format("Vm_TrayLoading", name),
-            HostStates.Idle => _s.Format("Vm_TrayIdle", name),
+            HostStates.Idle => chat?.State == ModelStates.Failed && !string.IsNullOrWhiteSpace(chat.Error)
+                ? _s.Format("Vm_TrayFailed", name, chat.Error)
+                : _s.Format("Vm_TrayIdle", name),
             HostStates.NoModel or HostStates.Downloading => _s.Get("Vm_TrayNoModel"),
-            _ => _s.Get("Vm_StateError"),
+            _ => chat is not null && !string.IsNullOrWhiteSpace(chat.Error)
+                ? _s.Format("Vm_TrayFailed", name, chat.Error)
+                : _s.Get("Vm_StateError"),
         };
         ModelName = name;
         MemoryLine = Live.HasMemory ? Live.RamLine : "";

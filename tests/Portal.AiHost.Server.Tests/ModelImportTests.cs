@@ -1,14 +1,19 @@
 using System.Collections.Concurrent;
+using System.Security.Cryptography;
 using System.Text;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Auth;
+using Portal.AiHost.Core.Runtime;
+using Portal.AiHost.Core.Scheduling;
 using Portal.AiHost.Core.Store;
+using Portal.AiHost.FakeEngine;
 using PortalAIHost.Service;
 
 namespace Portal.AiHost.Server.Tests;
 
-/// <summary>"Add your own model" through the model center: up-front refusals, progress events, cancel, listing.</summary>
+/// <summary>"Add your own model" through the model center: default in-place link, explicit copy, relink, cancel, listing.</summary>
 public sealed class ModelImportTests
 {
     private static byte[] Gguf(int filler)
@@ -36,13 +41,14 @@ public sealed class ModelImportTests
         };
 
     [Fact(Timeout = 30000)]
-    public async Task Import_copies_reports_progress_and_lists_the_model_as_user_added()
+    public async Task Default_import_links_in_place_without_copying_and_remove_leaves_disk_file_untouched()
     {
         using var root = new TestRoot();
         using var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"));
         var src = Path.Combine(root.Sub("in"), "mine.gguf");
         var data = Gguf(300_000);
         File.WriteAllBytes(src, data);
+        var hashBefore = SHA256.HashData(data);
         var events = new ConcurrentQueue<StoreProgressEvent>();
         var center = NewCenter(store, events);
 
@@ -52,11 +58,104 @@ public sealed class ModelImportTests
         Assert.Equal(StoreOperations.Import, done.Operation);
         Assert.Equal(StoreStates.Done, done.State);
         Assert.NotNull(done.CatalogueId);
+        // Zero bytes copied into Host's own folder.
+        Assert.Empty(Directory.EnumerateFiles(store.Location.Path, "*.gguf", SearchOption.AllDirectories));
+
         var listed = (await center.ListAsync(CancellationToken.None)).Models.Single();
-        Assert.True(listed.UserAdded);
+        Assert.True(listed.ExistingCopy);
+        Assert.False(listed.UserAdded);
         Assert.True(listed.Installed);
         Assert.Equal("Mine", listed.DisplayName);
-        Assert.Equal(data, File.ReadAllBytes(src));
+        Assert.Equal(src, listed.FilePath);
+
+        // Removing the linked model only unregisters it; the file on disk is 100% untouched.
+        await center.RemoveAsync(listed.Id, CancellationToken.None);
+        Assert.Empty((await center.ListAsync(CancellationToken.None)).Models);
+        Assert.True(File.Exists(src));
+        Assert.Equal(hashBefore, SHA256.HashData(File.ReadAllBytes(src)));
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task Explicit_copy_into_host_folder_copies_reports_progress_and_replaces_external_link()
+    {
+        using var root = new TestRoot();
+        using var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"));
+        var src = Path.Combine(root.Sub("in"), "mine.gguf");
+        var data = Gguf(300_000);
+        File.WriteAllBytes(src, data);
+        var hashBefore = SHA256.HashData(data);
+        var events = new ConcurrentQueue<StoreProgressEvent>();
+        var center = NewCenter(store, events);
+
+        // First link in place by default, then explicitly opt in to copying into Host's folder.
+        await await center.StartImportAsync(src, CancellationToken.None, copyIntoStore: false);
+        await await center.StartImportAsync(src, CancellationToken.None, copyIntoStore: true);
+
+        var done = events.Last();
+        Assert.Equal(StoreOperations.Import, done.Operation);
+        Assert.Equal(StoreStates.Done, done.State);
+        Assert.NotNull(done.CatalogueId);
+        var listed = (await center.ListAsync(CancellationToken.None)).Models.Single();
+        Assert.True(listed.UserAdded);
+        Assert.False(listed.ExistingCopy);
+        Assert.True(listed.Installed);
+        Assert.Equal("Mine", listed.DisplayName);
+        Assert.Single(Directory.EnumerateFiles(store.Location.Path, "*.gguf", SearchOption.AllDirectories));
+        // Original file stays intact.
+        Assert.True(File.Exists(src));
+        Assert.Equal(hashBefore, SHA256.HashData(File.ReadAllBytes(src)));
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task Missing_linked_file_reports_missing_and_relinks_without_copying()
+    {
+        using var root = new TestRoot();
+        using var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"));
+        var src = Path.Combine(root.Sub("in"), "mine.gguf");
+        var moved = Path.Combine(root.Sub("elsewhere"), "mine-moved.gguf");
+        var data = Gguf(16_000);
+        File.WriteAllBytes(src, data);
+        var events = new ConcurrentQueue<StoreProgressEvent>();
+        var center = NewCenter(store, events);
+
+        await await center.StartImportAsync(src, CancellationToken.None);
+        var linkedId = (await center.ListAsync(CancellationToken.None)).Models.Single().Id;
+
+        File.Move(src, moved);
+        var missingSummary = (await center.ListAsync(CancellationToken.None)).Models.Single();
+        Assert.True(missingSummary.Missing);
+        Assert.False(missingSummary.FitsThisPc);
+
+        var updated = await center.RelinkAsync(linkedId, moved, CancellationToken.None);
+        Assert.Equal(moved, updated.Files[0].Path);
+
+        var restored = (await center.ListAsync(CancellationToken.None)).Models.Single();
+        Assert.False(restored.Missing);
+        Assert.True(restored.ExistingCopy);
+        Assert.Equal(moved, restored.FilePath);
+        Assert.Empty(Directory.EnumerateFiles(store.Location.Path, "*.gguf", SearchOption.AllDirectories));
+    }
+
+    [Fact(Timeout = 30000)]
+    public async Task Loading_missing_linked_model_fails_cleanly_without_crashing_or_launching_engine()
+    {
+        using var root = new TestRoot();
+        using var reg = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root.Sub("reg") }, new TestKeyProtector());
+        using var sched = new FairScheduler(new FairSchedulerOptions());
+        var sup = new FakeEngineSupervisor(ModelKinds.Chat);
+        await using var runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
+        {
+            Registry = reg,
+            Scheduler = sched,
+            Supervisors = new Dictionary<string, IEngineSupervisor> { [ModelKinds.Chat] = sup },
+        });
+
+        var missingPath = Path.Combine(root.Path, "vanished.gguf");
+        await runtime.SetActiveAsync(ModelKinds.Chat, new ActiveModel(ModelKinds.Chat, "ext-vanished", "Vanished", [missingPath], CheckFilesExist: true), CancellationToken.None);
+
+        var ex = await Assert.ThrowsAsync<ApiException>(() => runtime.EnsureLoadedAsync(ModelKinds.Chat, CancellationToken.None));
+        Assert.Equal(ErrorCodes.NoModel, ex.Code);
+        Assert.Equal(EngineState.Stopped, sup.State);
     }
 
     [Fact(Timeout = 30000)]
@@ -99,7 +198,7 @@ public sealed class ModelImportTests
             }
         });
 
-        await await center.StartImportAsync(src, CancellationToken.None);
+        await await center.StartImportAsync(src, CancellationToken.None, copyIntoStore: true);
 
         Assert.Equal(StoreStates.Cancelled, events.Last().State);
         Assert.Empty(await store.ListAsync(CancellationToken.None));
@@ -134,10 +233,10 @@ public sealed class ModelImportTests
             Hooks = new ModelCenterHooks { PushStore = e => { events.Enqueue(e); return Task.CompletedTask; } },
         };
 
-        await await center.StartImportAsync(src, CancellationToken.None);
+        await await center.StartImportAsync(src, CancellationToken.None, copyIntoStore: true);
 
         Assert.Equal(StoreStates.Failed, events.Last().State);
         Assert.Equal(StoreOperations.Import, events.Last().Operation);
-        await await center.StartImportAsync(src, CancellationToken.None); // the operation was released
+        await await center.StartImportAsync(src, CancellationToken.None, copyIntoStore: true); // the operation was released
     }
 }

@@ -29,6 +29,15 @@ public static class ControlTypes
     /// <summary>Continues a paused or failed download from the partial file. downloads.start does the same for a paused model.</summary>
     public const string ResumeDownload = "downloads.resume";
 
+    /// <summary>Pauses all active and queued downloads, keeping partial files for resume.</summary>
+    public const string PauseAllDownloads = "downloads.pause_all";
+
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    public const string ResumeAllDownloads = "downloads.resume_all";
+
+    /// <summary>Moves a download to a new 0-based position in the queue. Payload <see cref="ReorderDownloadCommand"/>.</summary>
+    public const string ReorderDownload = "downloads.reorder";
+
     /// <summary>Removes an installed or unfinished model through the model store rules (host-created files only; external models are only forgotten).</summary>
     public const string RemoveModel = "models.remove";
     public const string ActivateModel = "models.activate";
@@ -37,11 +46,18 @@ public static class ControlTypes
     public const string VerifyModel = "models.verify";
 
     /// <summary>
-    /// "Add your own model": copies a GGUF file the user picked into the host's models folder. Payload
-    /// <see cref="ImportModelCommand"/>; answers once the copy has started, progress and the result arrive as
-    /// <see cref="EventStoreProgress"/> (operation "import"). The original file is only read. Cancel with <see cref="CancelStoreOperation"/>.
+    /// "Add your own model": by default links a GGUF file in place without copying (<see cref="ImportModelCommand.CopyIntoStore"/> = false);
+    /// when <c>CopyIntoStore</c> is true, copies the file into the host's models folder. Payload <see cref="ImportModelCommand"/>;
+    /// progress and the result arrive as <see cref="EventStoreProgress"/> (operation "import"). The original file is only read.
+    /// Cancel with <see cref="CancelStoreOperation"/>.
     /// </summary>
     public const string ImportModel = "models.import";
+
+    /// <summary>Merges broken orphan split-GGUF records in store.json into single model records without deleting any files.</summary>
+    public const string GroupSplitModels = "models.group_splits";
+
+    /// <summary>Updates the file path of a missing external/linked model in place without copying or deleting files. Payload <see cref="RelinkModelCommand"/>.</summary>
+    public const string RelinkModel = "models.relink";
 
     /// <summary>Answers <see cref="StoreFolderInfo"/>: the models folder the window may open in Explorer. The host changes nothing.</summary>
     public const string OpenStoreFolder = "store.open_folder";
@@ -114,8 +130,14 @@ public static class ControlTypes
     /// <summary>Per-app activity today and which apps generate now. Answers <see cref="ActivityReport"/>.</summary>
     public const string GetActivity = "activity.get";
 
+    /// <summary>Titles-only recent jobs feed and interactive GPU pause state. Answers <see cref="EventsFeedReport"/>.</summary>
+    public const string GetEventsFeed = "events.feed";
+
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
+
+    /// <summary>Cancels an in-progress model load and terminates the loading engine process cleanly. Payload <see cref="EngineCommand"/>.</summary>
+    public const string CancelLoadEngine = "engine.cancel_load";
 
     /// <summary>Unloads the engine of a kind now (stops the engine process; model files are never touched).</summary>
     public const string UnloadEngine = "engine.unload";
@@ -276,6 +298,15 @@ public static class ControlTypes
 
     /// <summary>The tray icon was clicked: show the small pop-up. Payload <see cref="TrayPopupEvent"/>.</summary>
     public const string EventTrayPopup = "event.tray_popup";
+
+    /// <summary>Updates the tray menu labels from the window's active language. Payload <see cref="TrayLabelsCommand"/>.</summary>
+    public const string SetTrayLabels = "tray.labels";
+
+    /// <summary>Asks a connected window to show and bring itself forward. Payload <see cref="ShowRequest"/>.</summary>
+    public const string EventShowWindow = "event.show_window";
+
+    /// <summary>The host is stopping from the tray menu. Payload <see cref="HostStoppingEvent"/>.</summary>
+    public const string EventHostStopping = "event.host_stopping";
 
     /// <summary>Paired devices, the pairing code or the listener changed: ask <see cref="RemoteGet"/> again. No payload.</summary>
     public const string EventRemoteChanged = "event.remote_changed";
@@ -692,6 +723,14 @@ public sealed class CatalogueModelSummary
     /// <summary><see cref="FitReasons"/> code for <see cref="FitsThisPcLevel"/>; null when it fits.</summary>
     public string? FitsThisPcReason { get; init; }
 
+    /// <summary>True when fitting this model on a unified-memory GPU spills into shared system memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UsesSharedMemory { get; init; }
+
+    /// <summary>Bytes that would spill into shared system memory on a unified-memory GPU when loaded; 0 when none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedSpillBytes { get; init; }
+
     /// <summary>Use-case category id (see ModelCategories). Null from an older host: the window derives it from the kind.</summary>
     public string? Category { get; init; }
 
@@ -712,8 +751,24 @@ public sealed class CatalogueModelSummary
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool UserAdded { get; init; }
 
-    /// <summary>Download state when not finished: "downloading", "paused", "failed", or null when there is no partial download.</summary>
+    /// <summary>Download state when not finished: "downloading", "queued", "paused", "cancelled", "failed", or null when there is no partial download.</summary>
     public string? DownloadState { get; init; }
+
+    /// <summary>0-based queue position for active/queued downloads, or null when not in the active queue.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? QueuePosition { get; init; }
+
+    /// <summary>Last error message for a failed download, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DownloadError { get; init; }
+
+    /// <summary>Current transfer speed in bytes/sec while downloading, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? SpeedBytesPerSecond { get; init; }
+
+    /// <summary>Estimated remaining time in seconds while downloading, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? EtaSeconds { get; init; }
 
     /// <summary>Bytes already on disk for an unfinished download (resume continues from here).</summary>
     public long BytesDone { get; init; }
@@ -767,7 +822,7 @@ public sealed class CatalogueModelSummary
     /// <summary>Reason code (<see cref="DiscoveryUnsupportedReasons"/>) when a discovered model format is not supported.</summary>
     public string? UnsupportedReason { get; init; }
     /// <summary>True when the licence permits commercial use (required for Store builds). Defaults to true for legacy hosts.</summary>
-    public bool CommercialOk { get; init; } = true;
+    public bool CommercialOk { get; set; } = true; // set, not init: generated readers would reset an init default
 
     /// <summary>Base-model family targeted by a LoRA entry (e.g. sdxl, qwen-image, wan2.1, wan2.2), or null.</summary>
     public string? BaseModelFamily { get; init; }
@@ -775,6 +830,14 @@ public sealed class CatalogueModelSummary
     /// <summary>True for read-only in-place discovered files (e.g. LoRAs in ComfyUI/watched folders) that the host never copies or deletes.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool ReadOnlyDiscovery { get; init; }
+
+    /// <summary>Total part count for split GGUF models (for example 3 for *-00001-of-00003.gguf), or 0/1 for single-file models.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int SplitPartCount { get; init; }
+
+    /// <summary>1-based missing part numbers when a split GGUF model is incomplete (for example [3] of 3).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<int>? MissingParts { get; init; }
 }
 
 public sealed class ModelListing
@@ -791,6 +854,10 @@ public sealed class ModelListing
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public long ModelsBytes { get; init; }
 
+    /// <summary>Disk space used by linked (external/in-place) models outside the host's downloaded store.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long LinkedModelsBytes { get; init; }
+
     /// <summary>Catalogue id of the recommended upgrade over the active chat model, or null.</summary>
     public string? UpgradeModelId { get; init; }
 
@@ -799,11 +866,25 @@ public sealed class ModelListing
     /// field is missing (an older host), so the window never shows a false "list unavailable".
     /// </summary>
     public bool CatalogueAvailable { get; set; } = true; // set, not init: generated readers would reset an init default
+
+    /// <summary>Number of split-GGUF sets registered as separate/incomplete orphan records in store.json.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int OrphanSplitCount { get; set; }
 }
 
 public sealed class DownloadCommand
 {
     public string CatalogueId { get; set; } = "";
+
+    /// <summary>For downloads.cancel: true (or null) deletes the partial file; false stops the download and keeps the partial file.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? DeletePartial { get; set; }
+}
+
+public sealed class ReorderDownloadCommand
+{
+    public string CatalogueId { get; set; } = "";
+    public int TargetIndex { get; set; }
 }
 
 public sealed class RemoveModelCommand
@@ -833,10 +914,36 @@ public sealed class VerifyModelCommand
     public string CatalogueId { get; set; } = "";
 }
 
-/// <summary>Payload of models.import: the full path of a .gguf file on this PC.</summary>
+/// <summary>Payload of models.import: the full path(s) of .gguf file(s) on this PC.</summary>
 public sealed class ImportModelCommand
 {
     public string Path { get; set; } = "";
+
+    /// <summary>Optional multi-file selection (for example multiple shards of a split GGUF).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Paths { get; set; }
+
+    /// <summary>When true and linking in place, registers an incomplete split set so missing parts can be shown and located.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AllowIncomplete { get; set; }
+
+    /// <summary>
+    /// False (default): register the external file in place without copying bytes.
+    /// True: explicitly copy the GGUF file into the host's own models folder.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool CopyIntoStore { get; set; }
+}
+
+/// <summary>Payload of models.relink: updates the file path(s) of a missing linked model in place.</summary>
+public sealed class RelinkModelCommand
+{
+    public string CatalogueId { get; set; } = "";
+    public string Path { get; set; } = "";
+
+    /// <summary>Optional multi-file or folder selection when relinking or locating missing split parts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? Paths { get; set; }
 }
 
 /// <summary>Payload of store.move: the folder that will hold the host's own "Portal AI Host Models" subfolder.</summary>
@@ -908,6 +1015,13 @@ public sealed class CleanupResult
     public long FreedBytes { get; init; }
     public List<string> Removed { get; init; } = new();
     public List<CleanupSkipped> Skipped { get; init; } = new();
+}
+
+/// <summary>Answer to models.group_splits.</summary>
+public sealed class GroupSplitModelsResult
+{
+    public int GroupedModelsCount { get; init; }
+    public int RemovedDuplicateRecordsCount { get; init; }
 }
 
 /// <summary>Operation names of <see cref="StoreProgressEvent"/>.</summary>
@@ -1011,12 +1125,16 @@ public sealed class DownloadProgressEvent
 {
     public string CatalogueId { get; set; } = "";
 
-    /// <summary>queued, downloading, paused, verifying, done, failed.</summary>
+    /// <summary>queued, downloading, paused, verifying, done, failed, cancelled.</summary>
     public string State { get; set; } = "queued";
 
     public long BytesDone { get; init; }
     public long BytesTotal { get; init; }
     public double? EtaSeconds { get; init; }
+    public double? SpeedBytesPerSecond { get; init; }
+    public int? QueuePosition { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PartialKept { get; init; }
     public string? Message { get; init; }
 }
 
@@ -1029,6 +1147,15 @@ public sealed class EngineStateEvent
 
     public double? Progress { get; init; }
     public string? Message { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? BytesRead { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? BytesTotal { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TeardownStalled { get; init; }
 }
 
 public sealed class HostSettings
@@ -1145,6 +1272,59 @@ public sealed class HostSettings
 
     /// <summary>Extra user-chosen folders watched for in-place model discovery (Settings &gt; Models &gt; Other model folders).</summary>
     public List<string>? WatchedModelFolders { get; set; }
+
+    /// <summary>Explicit per-slot context override chosen in Settings; null uses safe auto defaults (32k, 64k max).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ContextTokensOverride { get; set; }
+
+    /// <summary>Explicit parallel slots override chosen in Settings; null uses safe auto defaults (1, or 2 with >=20% spare).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ParallelSlotsOverride { get; set; }
+
+    /// <summary>Explicit user opt-in allowing models to spill into shared host memory. Off by default.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool AllowSharedMemorySpill { get; set; }
+
+    /// <summary>Catalogue or model ids for which the user explicitly clicked "Load anyway" to allow shared-memory spill.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? SharedMemoryOptInModels { get; set; }
+
+    /// <summary>Default measured UMA shared-memory generation slowdown factor (partial layer spill vs all-in-DEVICE_LOCAL).</summary>
+    public const double DefaultUmaSpillSlowdownFactor = 1.89;
+
+    /// <summary>Measured UMA shared-memory slowdown factor override (heap1 tok/s divided by partial-spill tok/s), or null to use <see cref="DefaultUmaSpillSlowdownFactor"/> (1.89x).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
+
+    /// <summary>Capability-gated llama-server engine feature toggles (null uses defaults).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LlamaFeatureSettings? Llama { get; set; }
+}
+
+/// <summary>User toggles for capability-gated llama-server features (vision mmproj, tools/grammar, embeddings/rerank, router, speculative decoding).</summary>
+public sealed class LlamaFeatureSettings
+{
+    /// <summary>Attach companion multimodal vision projector (--mmproj) for vision models.</summary>
+    public bool VisionProjector { get; set; } = true;
+
+    /// <summary>Enable Jinja tool calling and JSON schema / GBNF grammar constrained output (--jinja, --grammar).</summary>
+    public bool ToolCallingAndGrammar { get; set; } = true;
+
+    /// <summary>Enable embeddings and rerank endpoints (--embeddings, --reranking / /v1/embeddings &amp; /v1/rerank).</summary>
+    public bool EmbeddingsAndRerank { get; set; } = true;
+
+    /// <summary>Enable multi-model router mode (--models-dir, --models-max).</summary>
+    public bool RouterMode { get; set; }
+
+    /// <summary>Maximum simultaneous models in router mode (--models-max).</summary>
+    public int RouterMaxModels { get; set; } = 2;
+
+    /// <summary>Enable speculative decoding with a draft model (--model-draft / -md).</summary>
+    public bool SpeculativeDecoding { get; set; }
+
+    /// <summary>Optional installed chat model id used as draft model, or null to auto-pick.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DraftModelId { get; set; }
 }
 
 /// <summary>Kinds of Windows notification the host can raise while its window is closed (<see cref="HostSettings.MutedNotifications"/>).</summary>
@@ -1334,6 +1514,16 @@ public sealed class AppActivity
 public sealed class ActivityReport
 {
     public List<AppActivity> Apps { get; set; } = new();
+}
+
+/// <summary>Answer to <see cref="ControlTypes.GetEventsFeed"/>. Titles and GPU pause state only; never prompts or content.</summary>
+public sealed class EventsFeedReport
+{
+    [JsonPropertyName("paused_for_gpu")]
+    public bool PausedForGpu { get; set; }
+
+    [JsonPropertyName("titles")]
+    public List<string> Titles { get; set; } = new();
 }
 
 /// <summary>Where the tray icon was clicked, in screen pixels.</summary>
@@ -1600,4 +1790,21 @@ public sealed class PeerHostEnableCommand
 {
     public string Id { get; set; } = "";
     public bool Enabled { get; set; }
+}
+
+/// <summary>Localized labels for the tray right-click menu, sent by the window.</summary>
+public sealed class TrayLabelsCommand
+{
+    public string? Open { get; init; }
+    public string? LoadModel { get; init; }
+    public string? UnloadModel { get; init; }
+    public string? StopHost { get; init; }
+    public string? Exit { get; init; }
+}
+
+/// <summary>Broadcast to connected windows when the host is stopping from the tray menu.</summary>
+public sealed class HostStoppingEvent
+{
+    [JsonPropertyName("close_app")]
+    public bool CloseApp { get; init; }
 }

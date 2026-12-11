@@ -204,6 +204,40 @@ public sealed class RemoteStatus
 
     /// <summary>The models loaded right now and who loaded each (the PC or a device).</summary>
     public List<LoadedModelInfo> LoadedModels { get; set; } = [];
+
+    /// <summary>Serving adapter's Windows network profile (<see cref="NetworkProfileNames"/>).</summary>
+    public string NetworkProfile { get; set; } = NetworkProfileNames.Unknown;
+
+    /// <summary>Serving adapter kind (<see cref="NetworkAdapterKinds"/>).</summary>
+    public string NetworkAdapterKind { get; set; } = NetworkAdapterKinds.Unknown;
+
+    /// <summary>Read-only Windows Firewall inbound rule status for the Private profile (<see cref="FirewallRuleStatuses"/>).</summary>
+    public string FirewallStatus { get; set; } = FirewallRuleStatuses.Unknown;
+}
+
+/// <summary>Values of <see cref="RemoteStatus.NetworkProfile"/>.</summary>
+public static class NetworkProfileNames
+{
+    public const string Unknown = "unknown";
+    public const string Public = "public";
+    public const string Private = "private";
+    public const string Domain = "domain";
+}
+
+/// <summary>Values of <see cref="RemoteStatus.NetworkAdapterKind"/>.</summary>
+public static class NetworkAdapterKinds
+{
+    public const string Unknown = "unknown";
+    public const string Ethernet = "ethernet";
+    public const string Wifi = "wifi";
+}
+
+/// <summary>Values of <see cref="RemoteStatus.FirewallStatus"/> (read-only observation).</summary>
+public static class FirewallRuleStatuses
+{
+    public const string Unknown = "unknown";
+    public const string Allowed = "allowed";
+    public const string Blocked = "blocked";
 }
 
 /// <summary>One loaded model and who loaded it. Shown as "Loaded by &lt;device&gt;" with a Take back button.</summary>

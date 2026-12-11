@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Yeterli disk alanı yok</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Ayarlar'da klasörü değiştir</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>İndir</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Tüm modelleri gör</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Tüm modelleri gör</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Modelleri indir</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Modelleri indir</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>ETKİN MODEL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>BAĞLI UYGULAMALAR</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Cihazları ve uygulamaları gör</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>İSTEKLER</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Yüklü ve hazır</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Hazırlanıyor...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Yüklü değil. Bir uygulama istediğinde yüklenir.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Yüklendi</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Seçili — gerektiğinde yüklenir</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Yanıtların hızlı başlaması için yüklü kalır.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>{0} dakika istek gelmezse bellek boşaltılır.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} uygulama bu modeli kullanabilir</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Şimdi yükle</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Bu işe yaramadı</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>BUGÜN</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Hazır · {0} yüklü</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Yüklendi · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Meşgul · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Meşgul</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Yükleniyor · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Hazır · {0} istendiğinde yüklenir</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Yükleniyor… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Seçili · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Henüz model yok</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Kapalı</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Bugün istek yok</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Ayrıntılar</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Klasörü aç</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Kendi modelinizi ekleyin...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Zaten sahip olduğunuz bir .gguf dosyası seçin. Ana bilgisayar modeller klasöründe kendi kopyasını oluşturur. Bir kopya oluşturulur; özgün dosyanız değiştirilmez veya taşınmaz.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Zaten sahip olduğunuz bir .gguf dosyası seçin. Host bunu kopyalamadan yerinde bağlar; özgün dosyanız değiştirilmez, taşınmaz veya silinmez.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Sizin eklediğiniz</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Bilinmeyen uyum: ana bilgisayar bu modelin bilgisayarınızda ne kadar bellek isteyeceğini bilemiyor. Deneyip görün.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0}, ana bilgisayarın modeller klasöründen kaldırılacak. Bu, ana bilgisayarın kendi kopyasıdır: seçtiğiniz özgün dosyaya dokunulmaz.</value></data>
@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Otomatik</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Elle</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Önce bir PC eşleştirin.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Listeden kaldır</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu kısmen indirilen dosyayı sil</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kısmi dosyayı sil</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Sil</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirmeyi kuyrukta aşağı taşı</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aşağı taşı</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirmeyi kuyrukta yukarı taşı</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yukarı taşı</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Başarısız indirmeyi yeniden dene</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Modellere göz at</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellere göz at</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modeller sayfasında etkin indirmeleri aç</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirmeleri aç</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Modelleri indir</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Yüklü ve kullanılabilir modellere göz at</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modeller</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>İndirme kuyruğu</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Şu anda etkin, kuyrukta veya duraklatılmış indirme yok.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Etkin, kuyrukta, duraklatılmış ve başarısız indirmeleri yönet</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>İndirmeler</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>İndirmeler</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Kısmi dosyalar</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tüm etkin ve kuyruktaki indirmeleri duraklat</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tümünü duraklat</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Tümünü duraklat</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Duraklatılan ve başarısız olan tüm indirmeleri sürdür</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tümünü sürdür</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Tümünü sürdür</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>{0} için kısmi dosyayı sil</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>{0} öğesini kuyrukta aşağı taşı</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>{0} öğesini kuyrukta yukarı taşı</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>{0} indirmesini yeniden dene</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Kısmen indirilen dosya ({0}) silinsin mi?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Sil</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Sakla</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Kısmi dosya silinsin mi?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} sa {1} dk kaldı</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} dk kaldı</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} sn kaldı</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>İndiriliyor</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Başarısız</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Duraklatıldı</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>Kuyrukta</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Doğrulanıyor</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Etkin veya duraklatılmış indirme yok.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} etkin · {1} duraklatıldı · {2} başarısız</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} indiriliyor · %{1}</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Kullanmayı bırak</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diskteki dosyayı silmeden veya değiştirmeden bu modeli listeden unut</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diskteki dosyayı silmeden veya değiştirmeden bu modeli listeden unut</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model dosyaları için izlenecek bir klasör seçin. Bulunan modeller kopyalanmadan yerinde kullanılır.</value></data>
@@ -870,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Model araması tamamlanamadı: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Modeller aranıyor... {0} bulundu</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Modeller aranıyor...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Eksik</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Bu model dosyası artık diskteki özgün konumunda değil. Unutmak için Listeden kaldır seçeneğini seçin.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Eksik, yeniden bağla veya kaldır</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Bu model dosyası artık diskteki özgün yolunda değil. Yeni konumunu seçmek için Yeniden bağla&apos;yı veya unutmak için Listeden kaldır&apos;ı seçin.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>İzlenen klasörü kaldır {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>ComfyUI'dan</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Bu bilgisayarda bulundu</value></data>
@@ -881,11 +934,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>LM Studio'dan</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Ollama'dan</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>İzlenen klasör</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diskteki hiçbir dosyayı silmeden veya değiştirmeden bu modeli listeden kaldır</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diskteki hiçbir dosyayı silmeden veya değiştirmeden bu modeli listeden kaldır</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bağlı model dosyasının diskteki yeni konumunu seçin</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bağlı model dosyasının diskteki yeni konumunu seçin</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Yeniden bağla...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} modelini yeniden bağla</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Host klasörüne kopyala</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>{0} ({1}) Portal AI Host&apos;un kendi modeller klasörüne kopyalansın mı? Özgün dosya olduğu yerde kalır.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Host klasörüne kopyala ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Portal AI Host&apos;un kendi modeller klasöründe ayrı bir kopya oluşturur. Özgün dosyaya dokunulmaz.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Host klasörüne kopyalansın mı?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} kopyalanmadan yerinde bağlandı.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Modeliniz yerinde bağlanıyor...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Bağlı</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Taşınabilir Host&apos;tan</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Mağaza Host&apos;undan</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Desteklenmiyor</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Bu GGUF dosyası okunamadı veya desteklenmeyen bir sürüm kullanıyor.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Bu GGUF modeli görüntü veya video difüzyonu içindir ve sohbet motorunda çalışamaz.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Bu model dosya biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors biçimi Portal AI Host tarafından doğrudan desteklenmiyor (GGUF gerekir).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Bu bölünmüş modelin bir parçası eksik. Tüm dosyalarını aynı klasörde tutun.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Bu bölünmüş modelin parçaları birbiriyle uyuşmuyor veya model verisi içermiyor.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Bilgisayarınız için yerel yapay zeka motoru ve paylaşılan model yöneticisi.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Bilgisayarınızla çalışan gizli sohbet ve belge asistanı.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Anında önizleme ve yerel yapay zeka araçlarına sahip modern dosya gezgini.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Yerel yapay zeka ile görseller, video klipler ve kısa filmler oluşturun.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Toplantıları yerel olarak kaydedin ve dökümleri net notlara dönüştürün.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Bilgisayarınızda yerel olarak müzik oluşturun ve keşfedin.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Bilgisayarınızda PDF&apos;leri çevrimdışı okuyun, not ekleyin, imzalayın ve düzenleyin.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Bilgisayarınızda inşaat PDF çizimlerini işaretleyin ve ölçün.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>İnşaat PDF çizimlerinde metraj ve adet ölçümleri yapın.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Tüm uygulamalarınızda hızlı çevrimdışı dikte ve döküm.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Tüm uygulamaları gör</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tüm uygulamaları gör</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tüm yardımcı uygulamaları görmek için Uygulamalar sayfasını açın</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Diğer Portal AI uygulamaları</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal yardımcı uygulamalarını keşfedin ve açın</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Uygulama açılamadı</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu bilgisayarda hangi Portal uygulamalarının yüklü olduğunu yeniden denetleyin</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu bilgisayarda hangi Portal uygulamalarının yüklü olduğunu yeniden denetleyin</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kapatılan önerileri geri yükle</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Daha önce kapatılan yardımcı uygulama önerilerini yeniden göster</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Kapatılan önerileri geri yükle</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Bu bilgisayarda Portal AI Host ile birlikte çalışan Portal yardımcı uygulamaları.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Uygulamalar</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, yükleme durumu denetleniyor</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>{0} önerisini kapat</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>{0} uygulamasını Microsoft Store&apos;dan ücretsiz edin</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Yüklü · {0} aç</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Denetleniyor...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Öneriyi kapat</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Store&apos;dan ücretsiz edin</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Yüklü · Aç</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>{0} açılamadı.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>{0} uygulamasını Microsoft Store&apos;dan ücretsiz edin: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} aç: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Bu PC'nin eşleştirmesi kaldırılsın mı?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Bu dizüstü bilgisayar {0} PC'sini unutacak ve kullanmayı bırakacak. Modeller ve indirmelere dokunulmaz. Daha sonra yeniden eşleşebilirsiniz.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Eşleştirmeyi kaldır</value></data>
@@ -935,6 +1047,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Portal AI Host'u güncellemek için Microsoft Store sayfasını açın</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Portal AI Host'u güncellemek için Microsoft Store sayfasını açın</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Güncelle</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Bölünmüş model parçaları bulundu</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modeller gruplandı</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Düzelt: tek bir modelde grupla</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Düzelt: tek bir modelde grupla</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} bölünmüş model seti ayrı parçalar olarak kayıtlı. Gruplama, hiçbir dosyayı silmeden bunları tek bir modelde birleştirir.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} bölünmüş model tek kayıtlar hâlinde gruplandı. Diskteki tüm dosyalar dokunulmadan korundu.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Yakında</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister; {1} GB önerilir.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>İşlemci yardımıyla {0} GB grafik belleği ister.</value></data>
@@ -1059,8 +1177,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cihazlar bağlanmadan önce röleden denetlemesini isteyin</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Modelin kullandığı belleği boşaltın. Model dosyası diskte kalır.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilebilen tüm modellere göz atın</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilebilen tüm modellere göz atın</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir uygulama izin istediğinde bildirim gösterin</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ev PC'sine ulaşmak için rölenin ne zaman kullanılacağını seçin</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sağlık denetimleri</value></data>
@@ -1122,7 +1240,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU Kullan (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1161,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Birden çok parçalı bir modelde herhangi bir parçayı seçin; diğerleri sizin için bulunur.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Birden çok parçalı bir modelde herhangi bir parçayı seçin; diğerleri sizin için bulunur.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1199,7 +1317,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Modeli sil</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1833,4 +1951,164 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Yerel ağınızdaki uzak bir arka uç çevrimdışı olduğunda, hata döndürmek yerine işi bu bilgisayarın yerel motorunda çalıştırın.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Değişken Grafik Belleği: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Daha büyük modellerin GPU&apos;da çalışması için AMD Adrenalin&apos;de veya bilgisayarınızın BIOS&apos;unda Değişken Grafik Belleğini artırabilirsiniz.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Başarısız: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Başarısız · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Seçili</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Yüklendi</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Başarısız: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>İşlem başarısız oldu</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model yüklenemedi</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Ayrıntıları kopyala</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tanılama ayrıntılarını panoya kopyala</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Aç</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Modeli yükle</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Modeli boşalt</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Ana bilgisayarı durdur (pencereyi açık tut)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafik belleği: {0} ayrılmış + {1} paylaşılan ({2} kullanılabilir)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} ayrılmış + {1} paylaşılan ({2} kullanılabilir)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Paylaşılan bellek kullanır; Windows ve uygulamalar için daha az RAM bırakır</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Yapay zeka motoru bir bağımsız değişkeni reddetti ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Yapay zeka motoru bir hatayla durdu: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Yapay zeka motoru beklenmedik şekilde durdu (kod {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>İndirilecek bir model bulun</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} parça, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Eksik parçalar: {0} / {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Bul...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin eksik parçalarını diskte bulun</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu modelin eksik parçalarını diskte bulun</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>{0} için eksik parçaları bul</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Klasörden yeniden bağla...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} listeden kaldırılacak. Dosyaları diskte bulunmadığı için hiçbir dosya silinmeyecek.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} listeden kaldırıldı (hiçbir dosya silinmedi).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Listeden kaldırıldı</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU belleği {0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU belleği {0} ({1} boş)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} boş) + paylaşılan {2} (daha yavaş)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} boş)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Bağlam uzunluğu</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Paralel sohbetler</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Masaüstü bellek rezervi</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Yine de yükle</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Daha küçük bir seçenek seç</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Bu ağ Windows'ta Ortak olarak ayarlandığından, ağdaki diğer cihazlar bu bilgisayarı göremez veya ona ulaşamaz.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Ağ profili Ortak; Windows Güvenlik Duvarı ortak ağlarda gelen yerel cihaz bağlantılarını engeller.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Güvenlik Duvarı {0} bağlantı noktasında gelen Özel ağ bağlantılarını engelliyor olabilir. İstendiğinde veya Windows Güvenliği'nde Portal AI Host'a izin verin.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Güvenlik Duvarı {0} bağlantı noktasında gelen Özel ağ bağlantılarına izin veriyor.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Otomatik (32k varsayılan, 64k maks.)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} belirteç)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Otomatik (1 veya %20 boşlukla 2)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Güvenli otomatik varsayılanları kullanır (32k bağlam, &gt;= %20 boşlukta 1-2 paralel yuva).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Tahmini GPU belleği: {0} (boş tutulan masaüstü rezervi: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Boş tutulan masaüstü rezervi: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Özel bağlam/paralel toplamı: {0} belirteç, tahmini GPU belleği {1} (masaüstü rezervi: {2}). Daha büyük değerler daha fazla VRAM gerektirir.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Özel bağlam/paralel toplamı: {0} belirteç (boş tutulan masaüstü rezervi: {1}). Daha büyük değerler daha fazla VRAM gerektirir.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Bu ayar, {0} Windows ekran/DWM rezervinden daha az bellek boş bırakır ve ekranı dondurabilir. Güvenli ayarları kullanın veya daha küçük bir bağlam ya da model seçin.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Bu model ve bağlam, Windows ekran/DWM rezervinden daha az bellek boş bırakır. Güvenli ayarları kullanın veya daha küçük bir model seçin.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Bu model GPU belleğine sığmıyor</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Yaklaşık {0} GB paylaşımlı bellekten çalışacaktır, bu yüzden yanıtlar {1}. Hızlı kalması için daha küçük bir model veya daha kısa bir bağlam seçin.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ağ ayarlarını aç</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bağlam uzunluğu</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paralel sohbetler</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Güvenli ayarları kullan</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yine de yükle</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Daha küçük bir seçenek seç</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model yüklemeyi iptal et</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu modelin yüklenmesini durdur</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>İptal</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Sohbet yuvası başına bellekte tutulan en fazla konuşma belirteci. Daha büyük değerler daha fazla grafik belleği kullanır.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Aynı anda kaç sohbetin çalışabileceği. Her ek yuva gereken bağlam belleğini katlar.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafik sürücüsü belleği boşaltıyor</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Motor hazır olmadan önce model yükleme {0} sn sonra zaman aşımına uğradı.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Motor hazır olmadan önce model yükleme zaman aşımına uğradı.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Model yükleniyor... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Model yükleniyor... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modeller {2} bağlantılı kullanır ({0}). Bu sürücüde {1} boş alan var.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modeller {0} sürücüsünde {2} yer kaplar ({3} bağlantılı). Bu sürücüde {1} boş alan var.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Grafik sürücüsü hâlâ belleği boşaltıyor; düzelmezse Windows'u yeniden başlatın</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows sürücüsünde boş alan az</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>{0} sürücüsünde {1} boş alan var ({2} değerinden az). Büyük bir Vulkan birleşik bellek modeli yüklemek Windows disk belleği dosyasını ciddi ölçüde büyütebilir; yükleme hatalarını önlemek için {0} üzerinde yer açın.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Motor özellikleri</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Yerleşik llama-server özelliklerini açın veya kapatın. Yüklü motor derlemesi tarafından desteklenmeyen seçenekler otomatik olarak devre dışı bırakılır.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Yüklü motor derlemesi desteklemediği için bazı özellikler devre dışı bırakıldı.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Görüş projektörü</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Görüş projektörü</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Görüş modellerinin resimleri okuyabilmesi için eşlik eden çok kipli projektörleri (--mmproj) bağlayın.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Görüş modellerinin resimleri okuyabilmesi için eşlik eden çok kipli projektörleri (--mmproj) bağlayın.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. Görüş modelleri yüklenirken eşlik eden mmproj GGUF dosyalarını --mmproj ile bağlar. Yalnızca metin çalıştırıp bellek tasarrufu yapmak için kapatın.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Araç çağırma ve JSON şeması</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Araç çağırma ve JSON şeması</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jinja sohbet şablonlarını (--jinja), araç çağırmayı, JSON şemasını ve dilbilgisi kısıtlı çıktıyı etkinleştirin.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jinja sohbet şablonlarını (--jinja), araç çağırmayı, JSON şemasını ve dilbilgisi kısıtlı çıktıyı etkinleştirin.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. --jinja parametresini iletir ve OpenAI araçlarını, response_format JSON şemalarını ve GBNF dilbilgilerini (--grammar) destekler.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Yerleştirmeler ve yeniden sıralama</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yerleştirmeler ve yeniden sıralama</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Desteklendiğinde --embeddings ve --reranking kullanarak /v1/embeddings ve /v1/rerank uç noktalarını açın.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Desteklendiğinde --embeddings ve --reranking kullanarak /v1/embeddings ve /v1/rerank uç noktalarını açın.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Varsayılan olarak açık. Motor derlemesi desteklediğinde yerel uygulamalar için metin yerleştirmelerini ve belge yeniden sıralamasını etkinleştirir.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Çoklu model yönlendirici modu</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Çoklu model yönlendirici modu</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>llama-server yönlendirici modunu (--models-dir) kullanarak modeller klasörünüzdeki birden fazla modeli isteğe bağlı sunun.</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>llama-server yönlendirici modunu (--models-dir) kullanarak modeller klasörünüzdeki birden fazla modeli isteğe bağlı sunun.</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalı. llama-server'ın yüklü modeller arasında otomatik geçiş yapması için --models-dir, --models-max ve --models-autoload kullanır.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Kurgusal kod çözme</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kurgusal kod çözme</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Etkin sohbet modelini daha küçük bir taslak modelle (--model-draft) eşleştirerek metin üretimini hızlandırın.</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Etkin sohbet modelini daha küçük bir taslak modelle (--model-draft) eşleştirerek metin üretimini hızlandırın.</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Varsayılan olarak kapalı. Desteklendiğinde belirteçleri daha hızlı önermek için daha küçük bir yüklü sohbet modelini taslak model (--model-draft) olarak kullanır.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Taslak model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Taslak model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kurgusal kod çözmede taslak model olarak görev yapacak yüklü sohbet modelini seçin.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kurgusal kod çözmede taslak model olarak görev yapacak yüklü sohbet modelini seçin.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Otomatik (en küçük yüklü)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Uygulama menüsü</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bu paneli kapat</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bu paneli kapat</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
 </root>

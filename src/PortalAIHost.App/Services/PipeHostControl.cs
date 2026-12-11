@@ -16,6 +16,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     private readonly SemaphoreSlim _connectGate = new(1, 1);
     private IControlChannel? _channel;
     private bool _disposed;
+    private volatile bool _hostStoppingExit;
 
     public PipeHostControl(IControlChannelFactory factory) => _factory = factory;
 
@@ -24,6 +25,8 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public event Action<DownloadProgressEvent>? DownloadProgress;
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
+    public event Action<bool>? HostStopping;
+    public event Action<string?>? ShowWindowRequested;
     public event Action<StoreProgressEvent>? StoreProgress;
     public event Action<EngineDownloadEvent>? EngineDownload;
     public event Action? RemoteChanged;
@@ -32,6 +35,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     /// <summary>True while a connection is open.</summary>
     public bool IsConnected => Volatile.Read(ref _channel) is not null;
+
+    public Task SetTrayLabelsAsync(TrayLabelsCommand labels, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.SetTrayLabels, labels, AiHostJsonContext.Default.TrayLabelsCommand, ct);
 
     public async Task<HostSnapshot> GetStatusAsync(CancellationToken ct = default)
     {
@@ -51,6 +57,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public Task LoadEngineAsync(CancellationToken ct = default) =>
         SendAsync(ControlTypes.LoadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
+
+    public Task CancelLoadEngineAsync(CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelLoadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
 
     public Task UnloadEngineAsync(CancellationToken ct = default) =>
         SendAsync(ControlTypes.UnloadEngine, new EngineCommand { Kind = ModelKinds.Chat }, AiHostJsonContext.Default.EngineCommand, ct);
@@ -88,7 +97,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         listing.UpgradeModelId)
     {
         ModelsBytes = listing.ModelsBytes,
+        LinkedModelsBytes = listing.LinkedModelsBytes,
         CatalogueAvailable = listing.CatalogueAvailable,
+        OrphanSplitCount = listing.OrphanSplitCount,
     };
 
     public Task StartDownloadAsync(string catalogueId, CancellationToken ct = default) => Download(ControlTypes.StartDownload, catalogueId, ct);
@@ -98,6 +109,20 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public Task ResumeDownloadAsync(string catalogueId, CancellationToken ct = default) => Download(ControlTypes.ResumeDownload, catalogueId, ct);
 
     public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default) => Download(ControlTypes.CancelDownload, catalogueId, ct);
+
+    public Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelDownload, new DownloadCommand { CatalogueId = catalogueId, DeletePartial = deletePartial },
+            AiHostJsonContext.Default.DownloadCommand, ct);
+
+    public Task PauseAllDownloadsAsync(CancellationToken ct = default) =>
+        CallAsync(ControlTypes.PauseAllDownloads, null, ct);
+
+    public Task ResumeAllDownloadsAsync(CancellationToken ct = default) =>
+        CallAsync(ControlTypes.ResumeAllDownloads, null, ct);
+
+    public Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ReorderDownload, new ReorderDownloadCommand { CatalogueId = catalogueId, TargetIndex = targetIndex },
+            AiHostJsonContext.Default.ReorderDownloadCommand, ct);
 
     public Task RemoveModelAsync(string catalogueId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.RemoveModel, new RemoveModelCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.RemoveModelCommand, ct);
@@ -114,36 +139,46 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         SendAsync(ControlTypes.VerifyModel, new VerifyModelCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.VerifyModelCommand, ct);
 
     public Task ImportModelAsync(string path, CancellationToken ct = default) =>
-        SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path }, AiHostJsonContext.Default.ImportModelCommand, ct);
+        ImportModelAsync(path, copyIntoStore: false, ct);
+
+    public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path, CopyIntoStore = copyIntoStore }, AiHostJsonContext.Default.ImportModelCommand, ct);
+
+    public Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default) =>
+        paths.Count == 0
+            ? Task.CompletedTask
+            : SendAsync(ControlTypes.ImportModel, new ImportModelCommand
+            {
+                Path = paths[0],
+                Paths = paths.ToList(),
+                CopyIntoStore = copyIntoStore,
+                AllowIncomplete = !copyIntoStore,
+            }, AiHostJsonContext.Default.ImportModelCommand, ct);
+
+    public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.RelinkModel, new RelinkModelCommand { CatalogueId = catalogueId, Path = newPath }, AiHostJsonContext.Default.RelinkModelCommand, ct);
+
+    public Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default) =>
+        paths.Count == 0
+            ? Task.CompletedTask
+            : SendAsync(ControlTypes.RelinkModel, new RelinkModelCommand
+            {
+                CatalogueId = catalogueId,
+                Path = paths[0],
+                Paths = paths.ToList(),
+            }, AiHostJsonContext.Default.RelinkModelCommand, ct);
+
+    public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.GroupSplitModels, AiHostJsonContext.Default.GroupSplitModelsResult, ct);
 
     public async Task<string> GetStoreFolderAsync(CancellationToken ct = default) =>
         (await RequestAsync(ControlTypes.OpenStoreFolder, AiHostJsonContext.Default.StoreFolderInfo, ct).ConfigureAwait(false)).Path;
 
     public async Task<EventsFeedSnapshot> GetEventsFeedAsync(CancellationToken ct = default)
     {
-        bool pausedForGpu = false;
-        try
-        {
-            var status = await GetStatusAsync(ct).ConfigureAwait(false);
-            pausedForGpu = status.Status?.State == HostStates.Busy;
-        }
-        catch (Exception)
-        {
-            // Keep default false if status is unavailable.
-        }
-
-        IReadOnlyList<string> titles = [];
-        try
-        {
-            var activity = await GetActivityAsync(ct).ConfigureAwait(false);
-            titles = activity.Select(a => string.IsNullOrWhiteSpace(a.AppName) ? a.AppId : a.AppName).ToList();
-        }
-        catch (Exception)
-        {
-            // Keep empty list if activity is unavailable.
-        }
-
-        return new EventsFeedSnapshot(pausedForGpu, titles);
+        var report = await RequestAsync(ControlTypes.GetEventsFeed, AiHostJsonContext.Default.EventsFeedReport, ct)
+            .ConfigureAwait(false);
+        return new EventsFeedSnapshot(report.PausedForGpu, report.Titles);
     }
 
     public Task MoveStoreAsync(string parentFolder, CancellationToken ct = default) =>
@@ -602,7 +637,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         }
 
         channel.EventReceived -= OnEvent;
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -611,8 +646,11 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
             {
             }
-        });
-        StatusChanged?.Invoke(HostSnapshot.NoHost);
+        }).Observe("pipe.drop_channel");
+        if (!_hostStoppingExit)
+        {
+            StatusChanged?.Invoke(HostSnapshot.NoHost);
+        }
     }
 
     private void OnEvent(ControlEnvelope e)
@@ -649,6 +687,13 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     break;
                 case ControlTypes.EventTrayPopup when p.Deserialize(AiHostJsonContext.Default.TrayPopupEvent) is { } tp:
                     TrayPopup?.Invoke(tp);
+                    break;
+                case ControlTypes.EventShowWindow when p.Deserialize(AiHostJsonContext.Default.ShowRequest) is { } sw:
+                    ShowWindowRequested?.Invoke(sw.Page);
+                    break;
+                case ControlTypes.EventHostStopping when p.Deserialize(AiHostJsonContext.Default.HostStoppingEvent) is { } hs:
+                    if (hs.CloseApp) _hostStoppingExit = true;
+                    HostStopping?.Invoke(hs.CloseApp);
                     break;
                 case ControlTypes.EventDeviceAlert when p.Deserialize(AiHostJsonContext.Default.DeviceAlert) is { } alert:
                     DeviceAlerted?.Invoke(alert);

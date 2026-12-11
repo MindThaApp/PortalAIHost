@@ -36,6 +36,9 @@ public sealed class HostShellOptions
     /// <summary>Reports which engine program files are present, for the health checks. Null: not checked.</summary>
     public Func<IReadOnlyList<EngineFileStatus>>? EngineFiles { get; init; }
 
+    /// <summary>Optional rotating log writer for engine pre-checks and diagnostics.</summary>
+    public Action<string, string>? EngineLog { get; init; }
+
     public required IHostKeyProtector KeyProtector { get; init; }
 
     /// <summary>Protects the client-mode device key and token (docs/client-mode-v1.md section 3). Null: client mode is not available.</summary>
@@ -146,6 +149,9 @@ public sealed class HostShellOptions
 
     /// <summary>Optional roots override for deep drive scans (used in tests).</summary>
     public IReadOnlyList<string>? DiscoveryScanRoots { get; init; }
+
+    /// <summary>Optional probed llama-server CLI capabilities provider.</summary>
+    public Func<LlamaEngineFeatureCapabilities?>? LlamaFeatures { get; init; }
 }
 
 /// <summary>Test hooks for the LAN listener.</summary>
@@ -193,6 +199,8 @@ public sealed class HostShell : IAsyncDisposable
     private readonly List<(IEngineSupervisor Supervisor, EventHandler<EngineStateChange> Handler)> _inUseHandlers = [];
     private int _quitting;
     private volatile bool _sessionEnding;
+    private volatile string _loadModelTrayLabel = "Load model";
+    private volatile string _unloadModelTrayLabel = "Unload model";
 
     private readonly NotificationCenter _notifyCenter;
     private readonly NotificationEvents _notify;
@@ -417,6 +425,7 @@ public sealed class HostShell : IAsyncDisposable
         {
             ImageVideoEnginePresent = _o.GenerationEngine is { } generation ? () => generation.Check().Present : null,
             DismissedPathsFile = Path.Combine(root, "dismissed-models.json"),
+            StartupDiscoveryOptions = _o.DiscoveryOptions,
             PushDiscovery = PushDiscoveryAsync,
             Hooks = new ModelCenterHooks
             {
@@ -425,6 +434,7 @@ public sealed class HostShell : IAsyncDisposable
                 Activate = ActivateAsync,
                 StopEngines = StopEnginesAsync,
                 RefreshActive = RefreshActiveAsync,
+                ReconcileActive = ReconcileActiveModelsAsync,
                 ApplyMovedFolder = ApplyMovedFolder,
                 PushStore = PushStoreAsync,
                 SetMaintenance = msg => { if (Runtime is { } r) r.MaintenanceMessage = msg; },
@@ -433,7 +443,13 @@ public sealed class HostShell : IAsyncDisposable
             },
         };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
-        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry, BatchGate = EvaluateBatchSchedule });
+        _scheduler = new FairScheduler(new FairSchedulerOptions
+        {
+            AppControls = _registry,
+            BatchGate = EvaluateBatchSchedule,
+            // Held batch work may run again: warm its model up in the background, once per resume.
+            BatchResumed = kind => Runtime?.WarmUpForBatch(kind),
+        });
         _settings.Changed += OnSettingsChanged;
         Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
         if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
@@ -487,6 +503,7 @@ public sealed class HostShell : IAsyncDisposable
             Settings = () => _settings.Current,
             Catalogue = _o.Catalogue,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            EngineLog = _o.EngineLog,
             HostVersion = _o.HostVersion,
             SafeMode = _marker.SafeMode,
             IdlePolicy = IdlePolicyFor,
@@ -496,13 +513,37 @@ public sealed class HostShell : IAsyncDisposable
             Voice = _voice,
             ExternalBackends = _externalBackends,
             PeerHosts = _peerHosts,
+            LlamaEngineCapabilitiesProvider = _o.LlamaFeatures,
+            ModelsDirectoryProvider = () => _store?.Location.Path,
+            DraftModelResolver = ResolveDraftModelFileAsync,
             Health = new HealthSources
             {
                 EngineFiles = _o.EngineFiles,
                 StoreFreeBytes = () => _store?.Location.FreeBytes,
                 DamagedReason = id => _notes?.DamagedReason(id),
+                LanNetwork = () =>
+                {
+                    var s = _settings.Current.Remote;
+                    if (!s.Enabled)
+                    {
+                        return (false, s.Port, NetworkProfileNames.Unknown, NetworkAdapterKinds.Unknown, FirewallRuleStatuses.Unknown);
+                    }
+
+                    var snap = Remote?.Snapshot();
+                    if (snap is not null)
+                    {
+                        return (snap.Enabled, snap.Port, snap.NetworkProfile, snap.NetworkAdapterKind, snap.FirewallStatus);
+                    }
+
+                    var p = Portal.AiHost.Platform.Windows.Security.WindowsLanNetworkProbe.Inspect(s.Port);
+                    return (true, s.Port, p.Profile, p.AdapterKind, p.FirewallStatus);
+                },
             },
         }, ct).ConfigureAwait(false);
+        Runtime.BatchGate = EvaluateBatchSchedule;
+
+        // A game or a busy graphics card ending lets held batch work go at once (the 15 second loop is the backstop).
+        Runtime.BatchScheduler.Changed += () => _scheduler?.NotifyScheduleChanged();
 
         if (_o.EngineManifest is { } manifest && _o.EngineHttp is { } engineHttp)
         {
@@ -519,7 +560,7 @@ public sealed class HostShell : IAsyncDisposable
         Generation = CreateGeneration(root);
 
         // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -529,9 +570,9 @@ public sealed class HostShell : IAsyncDisposable
             {
                 // Retried at the next start; the folder stays listed under earlier folders.
             }
-        });
-        Runtime.EngineStateChanged += (_, change) => { _ = PushEngineStateAsync(change); _notify.OnEngineState(change); };
-        _registry.RequestPending += (_, info) => _ = PushApprovalAsync(info);
+        }).Observe("model.reconcile_move");
+        Runtime.EngineStateChanged += (_, change) => { PushEngineStateAsync(change).Observe("pipe.engine_state"); _notify.OnEngineState(change); };
+        _registry.RequestPending += (_, info) => PushApprovalAsync(info).Observe("pipe.approval");
 
         await LoadActiveModelsAsync(ct).ConfigureAwait(false);
         Server = await AiHostServer.StartAsync(Runtime, new AiHostServerOptions
@@ -558,11 +599,16 @@ public sealed class HostShell : IAsyncDisposable
             RelayMaxDelay = _o.RemoteTest?.RelayMaxDelay,
             BusyDetector = _o.Paths.TestMode ? null : (_gpuBusy = new Portal.AiHost.Core.Remote.CompositeBusyDetector(new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector(), new Portal.AiHost.Platform.Windows.Usage.GpuLoadDetector(log: line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
                 pressure: _gpuPressure, totalVram: GpuTotalVram))),
+            NetworkPostureProbe = port =>
+            {
+                var p = Portal.AiHost.Platform.Windows.Security.WindowsLanNetworkProbe.Inspect(port);
+                return (p.Profile, p.AdapterKind, p.FirewallStatus);
+            },
         });
-        Remote.Changed += () => _ = PushRemoteChangedAsync();
+        Remote.Changed += () => PushRemoteChangedAsync().Observe("pipe.remote_changed");
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
             d.AllowedModels.Contains(model, StringComparer.Ordinal);
-        Remote.Alert += a => _ = PushDeviceAlertAsync(a);
+        Remote.Alert += a => PushDeviceAlertAsync(a).Observe("pipe.device_alert");
         // Client mode never listens: the suspension is in place before the first Apply, so nothing opens even briefly.
         if (settings.Mode == HostModes.Client)
         {
@@ -588,19 +634,19 @@ public sealed class HostShell : IAsyncDisposable
             AppModels = _o.SecretProtector is null ? null : new Portal.AiHost.Core.Remote.Client.AppModelStore(new Portal.AiHost.Core.Remote.Client.ClientStateStore(root, _o.SecretProtector).Directory),
         });
         Runtime.ClientStatus = () => ClientMode.StatusRemote();
-        ClientMode.Changed += () => _ = PushRemoteChangedAsync();
+        ClientMode.Changed += () => PushRemoteChangedAsync().Observe("pipe.client_changed");
         await ClientMode.RestoreAsync(settings.Mode, ct).ConfigureAwait(false);
 
         var keepLoaded = settings.Kinds.Where(k => k.Value.KeepLoaded).Select(k => k.Key).ToList();
-        _ = Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None);
+        Runtime.AutoLoadAsync(keepLoaded, CancellationToken.None).Observe("host.auto_load");
         if (!_o.Paths.TestMode || _o.DiscoveryOptions is not null)
         {
-            _ = Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions);
+            Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions).Observe("model.startup_discovery");
         }
-        _ = Task.Run(() => NotificationLoopAsync(_notifyStop.Token));
+        Task.Run(() => NotificationLoopAsync(_notifyStop.Token)).Observe("host.notifications");
         if (_mediaPause is { } mediaPause)
         {
-            _ = Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token));
+            Task.Run(() => MediaPauseLoopAsync(mediaPause, _notifyStop.Token)).Observe("host.media_pause");
         }
     }
 
@@ -680,13 +726,36 @@ public sealed class HostShell : IAsyncDisposable
             return false;
         }
 
-        _ = _pipe.BroadcastAsync(ControlTypes.EventTrayPopup,
-            JsonSerializer.SerializeToElement(new TrayPopupEvent { X = x, Y = y }, AiHostJsonContext.Default.TrayPopupEvent));
+        _pipe.BroadcastAsync(ControlTypes.EventTrayPopup,
+            JsonSerializer.SerializeToElement(new TrayPopupEvent { X = x, Y = y }, AiHostJsonContext.Default.TrayPopupEvent))
+            .Observe("pipe.tray_popup");
         return true;
+    }
+
+    /// <summary>Localized tray menu labels received from the window.</summary>
+    public event EventHandler<TrayLabelsCommand>? TrayLabelsUpdated;
+
+    public string LoadModelTrayLabel => _loadModelTrayLabel;
+
+    public string UnloadModelTrayLabel => _unloadModelTrayLabel;
+
+    internal void UpdateTrayLabels(TrayLabelsCommand labels)
+    {
+        if (!string.IsNullOrWhiteSpace(labels.LoadModel)) _loadModelTrayLabel = labels.LoadModel;
+        if (!string.IsNullOrWhiteSpace(labels.UnloadModel)) _unloadModelTrayLabel = labels.UnloadModel;
+        TrayLabelsUpdated?.Invoke(this, labels);
     }
 
     public void RequestShow(string? page)
     {
+        if (_pipe is { UiConnectionCount: > 0 })
+        {
+            _pipe.BroadcastAsync(ControlTypes.EventShowWindow,
+                JsonSerializer.SerializeToElement(new ShowRequest { Page = page }, AiHostJsonContext.Default.ShowRequest))
+                .Observe("pipe.show_window");
+            return;
+        }
+
         EventHandler<string?>? handler;
         lock (_showGate)
         {
@@ -702,15 +771,25 @@ public sealed class HostShell : IAsyncDisposable
         handler?.Invoke(this, page);
     }
 
-    /// <summary>Starts a clean quit (tray Quit or pipe <c>quit</c>); safe to call more than once.</summary>
-    public void RequestQuit() => _ = QuitAsync();
+    /// <summary>Starts a clean quit (tray Exit, tray Stop host, or pipe <c>quit</c>); safe to call more than once.</summary>
+    public void RequestQuit(bool closeApp = false) => QuitAsync(closeApp).Observe("host.quit");
 
-    public async Task QuitAsync()
+    public Task QuitAsync() => QuitAsync(closeApp: false);
+
+    public async Task QuitAsync(bool closeApp)
     {
         if (Interlocked.Exchange(ref _quitting, 1) != 0)
         {
             await _done.Task.ConfigureAwait(false);
             return;
+        }
+
+        if (_pipe is { ConnectionCount: > 0 })
+        {
+            await GuardAsync(() => _pipe.BroadcastAndFlushAsync(
+                ControlTypes.EventHostStopping,
+                JsonSerializer.SerializeToElement(new HostStoppingEvent { CloseApp = closeApp }, AiHostJsonContext.Default.HostStoppingEvent),
+                TimeSpan.FromMilliseconds(500))).ConfigureAwait(false);
         }
 
         _quit.TrySetResult();
@@ -1064,11 +1143,29 @@ public sealed class HostShell : IAsyncDisposable
 
     private string ActiveModelsPath => Path.Combine(_o.Paths.DataRoot, "active-models.json");
 
+    private static bool IsHealthyStoredModel(StoredModel stored) =>
+        stored.IsComplete
+        && stored.UnsupportedReason is null
+        && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path)));
+
     private async Task LoadActiveModelsAsync(CancellationToken ct)
     {
         if (_store is null || !File.Exists(ActiveModelsPath))
         {
             return;
+        }
+
+        var allStored = await _store.ListAsync(ct).ConfigureAwait(false);
+        var knownIds = allStored.Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+        var healthy = allStored.Where(IsHealthyStoredModel).ToList();
+        lock (_activeWriteLock)
+        {
+            ActiveModelsReconciler.TryReconcileFile(
+                ActiveModelsPath,
+                new Dictionary<string, string>(StringComparer.Ordinal),
+                knownIds,
+                healthy,
+                out _);
         }
 
         Dictionary<string, string>? map;
@@ -1109,7 +1206,16 @@ public sealed class HostShell : IAsyncDisposable
 
         if (stored.Origin == ModelOrigin.External && stored.Files.Any(f => !File.Exists(f.Path)))
         {
-            throw new ControlPipeException(ErrorCodes.NotFound, "This model file is missing from disk.");
+            var splitCheck = SplitGguf.VerifyShardsComplete(stored.Files.Select(f => f.Path).ToList());
+            throw new ControlPipeException(
+                ErrorCodes.NotFound,
+                !splitCheck.IsComplete ? splitCheck.ErrorMessage! : "This model file is missing from disk.");
+        }
+
+        var splitVerification = SplitGguf.VerifyShardsComplete(stored.Files.Select(f => f.Path).ToList());
+        if (!splitVerification.IsComplete)
+        {
+            throw new ControlPipeException(ErrorCodes.NotFound, splitVerification.ErrorMessage!);
         }
 
         // The owner's choice wins over a device's: the device's claim on this kind ends first.
@@ -1208,24 +1314,89 @@ public sealed class HostShell : IAsyncDisposable
     }
 
     /// <summary>After a move the active models live in the new store: point them there (engines are stopped).</summary>
-    private async Task RefreshActiveAsync(CancellationToken ct)
+    private Task RefreshActiveAsync(CancellationToken ct) =>
+        ReconcileActiveModelsAsync(new Dictionary<string, string>(StringComparer.Ordinal), ct);
+
+    /// <summary>
+    /// Re-points active models in memory and in <c>active-models.json</c> after startup reconciliation or split
+    /// grouping merges or renames entry IDs (chat, embedding, etc.).
+    /// </summary>
+    internal async Task ReconcileActiveModelsAsync(IReadOnlyDictionary<string, string> idRedirects, CancellationToken ct)
     {
         if (_store is null)
         {
             return;
         }
 
-        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding })
+        // 1. Compute re-pointed active-models.json map, update Runtime in memory first, then persist atomically
+        // so observers polling active-models.json never see updated IDs before Runtime.GetActive reflects them.
+        var allStored = await _store.ListAsync(ct).ConfigureAwait(false);
+        var knownIds = allStored.Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+        var healthy = allStored.Where(IsHealthyStoredModel).ToList();
+        Dictionary<string, string>? updatedMap = null;
+        lock (_activeWriteLock)
         {
-            if (Remote is { } remote)
+            if (ActiveModelsReconciler.TryComputeReconciledMap(ActiveModelsPath, idRedirects, knownIds, healthy, out var map))
             {
-                await remote.ModelControl.OwnerChangedAsync(kind, ct).ConfigureAwait(false); // the owner's action wins
+                updatedMap = map;
+            }
+        }
+
+        if (updatedMap is not null)
+        {
+            foreach (var (kind, targetId) in updatedMap)
+            {
+                if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                    && stored.Kind == kind
+                    && stored.UnsupportedReason is null
+                    && (stored.Origin != ModelOrigin.External || stored.Files.All(f => File.Exists(f.Path))))
+                {
+                    if (Remote is { } remote)
+                    {
+                        await remote.ModelControl.OwnerChangedAsync(kind, ct, stored.Id).ConfigureAwait(false);
+                    }
+
+                    await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
+                }
             }
 
-            if (Runtime.GetActive(kind) is { } m && await _store.GetAsync(m.ModelId, ct).ConfigureAwait(false) is { IsComplete: true } stored)
+            lock (_activeWriteLock)
+            {
+                ActiveModelsReconciler.TryReconcileFile(ActiveModelsPath, idRedirects, knownIds, healthy, out _);
+            }
+        }
+
+        // 2. Also refresh any currently active runtime model against the store (redirecting if needed).
+        var runtimeChanged = false;
+        foreach (var kind in new[] { ModelKinds.Chat, ModelKinds.Embedding })
+        {
+            if (Runtime.GetActive(kind) is not { } m)
+            {
+                continue;
+            }
+
+            var targetId = ActiveModelsReconciler.ResolveRedirect(m.ModelId, idRedirects);
+            if (!string.Equals(targetId, m.ModelId, StringComparison.Ordinal))
+            {
+                runtimeChanged = true;
+            }
+
+            if (Remote is { } remote)
+            {
+                await remote.ModelControl.OwnerChangedAsync(kind, ct, targetId).ConfigureAwait(false); // the owner's action wins
+            }
+
+            if (await _store.GetAsync(targetId, ct).ConfigureAwait(false) is { IsComplete: true } stored
+                && stored.Kind == kind
+                && stored.UnsupportedReason is null)
             {
                 await Runtime.SetActiveAsync(kind, ToActive(stored), ct).ConfigureAwait(false);
             }
+        }
+
+        if (runtimeChanged)
+        {
+            WriteActiveModels();
         }
 
         await PushStatusAsync().ConfigureAwait(false);
@@ -1385,8 +1556,14 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
-    private static ActiveModel ToActive(StoredModel m) =>
-        new(m.Kind, m.Id, m.DisplayName, m.Files.Select(f => f.Path).ToList());
+    private ActiveModel ToActive(StoredModel m) =>
+        new(
+            m.Kind,
+            m.Id,
+            m.DisplayName,
+            SplitGguf.OrderFiles(m.Files, f => f.Path).Select(f => f.Path).ToList(),
+            CatalogueEntry(m.Id),
+            CheckFilesExist: m.Origin == ModelOrigin.External);
 
     internal ActiveModel ToActiveModel(StoredModel m) => ToActive(m);
 
@@ -1455,6 +1632,13 @@ public sealed class HostShell : IAsyncDisposable
             var game = new Portal.AiHost.Platform.Windows.Usage.FullScreenGameDetector();
             _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
                 () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
+            Runtime.GamingPaused = () => _mediaPause.IsPaused;
+            _mediaPause.Changed += () =>
+            {
+                Runtime.RefreshInteractiveGpuState();
+                _scheduler?.NotifyScheduleChanged(); // held batch work follows the game pause at once
+            };
+            Runtime.RefreshInteractiveGpuState();
         }
 
         var service = new GenerationService(new GenerationServiceOptions
@@ -1553,6 +1737,10 @@ public sealed class HostShell : IAsyncDisposable
                 Kind = change.Kind,
                 State = change.State.ToString().ToLowerInvariant(),
                 Progress = change.Progress,
+                Message = change.Message,
+                BytesRead = change.BytesTotal > 0 ? change.BytesRead : null,
+                BytesTotal = change.BytesTotal > 0 ? change.BytesTotal : null,
+                TeardownStalled = change.TeardownStalled,
             }, AiHostJsonContext.Default.EngineStateEvent)).ConfigureAwait(false);
             await PushStatusAsync().ConfigureAwait(false);
         }
@@ -1677,6 +1865,60 @@ public sealed class HostShell : IAsyncDisposable
         }
     }
 
+    internal LlamaEngineFeatureCapabilities? GetLlamaFeatureCapabilities() => _o.LlamaFeatures?.Invoke();
+
+    private async Task<string?> ResolveDraftModelFileAsync(ActiveModel primary, HostSettings? settings, CancellationToken ct)
+    {
+        if (_store is null)
+        {
+            return null;
+        }
+
+        var records = await _store.ListAsync(ct).ConfigureAwait(false);
+        var installed = records
+            .Where(m => m.Kind == ModelKinds.Chat
+                && m.IsComplete
+                && m.UnsupportedReason is null
+                && !string.Equals(m.Id, primary.ModelId, StringComparison.Ordinal)
+                && m.Files.Count > 0
+                && _notes?.DamagedReason(m.Id) is null)
+            .ToList();
+        if (installed.Count == 0)
+        {
+            return null;
+        }
+
+        StoredModel? chosen = null;
+        var requestedId = settings?.Llama?.DraftModelId;
+        if (!string.IsNullOrWhiteSpace(requestedId))
+        {
+            chosen = installed.FirstOrDefault(m => string.Equals(m.Id, requestedId, StringComparison.Ordinal));
+        }
+
+        chosen ??= installed
+            .Select(m => (Model: m, Bytes: m.Files.Sum(f => f.SizeBytes > 0 ? f.SizeBytes : (File.Exists(f.Path) ? new FileInfo(f.Path).Length : 0L))))
+            .Where(x => x.Bytes > 0)
+            .OrderBy(x => x.Bytes)
+            .Select(x => x.Model)
+            .FirstOrDefault();
+
+        if (chosen is null)
+        {
+            return null;
+        }
+
+        var entry = _o.Catalogue?.FirstOrDefault(e => string.Equals(e.Id, chosen.Id, StringComparison.Ordinal));
+        var filePaths = chosen.Files.Select(f => f.Path).ToList();
+        var weights = VisionFiles.Split(filePaths, entry).Weights;
+        if (weights.Count == 0)
+        {
+            return null;
+        }
+
+        var primaryDraft = SplitGguf.SelectPrimaryModelFile(weights);
+        return File.Exists(primaryDraft) ? primaryDraft : null;
+    }
+
     private void OnSettingsChanged(object? sender, HostSettings settings)
     {
         _scheduler?.NotifyScheduleChanged();
@@ -1725,14 +1967,24 @@ public sealed class HostShell : IAsyncDisposable
         {
             gpuBusy = _gpuBusy?.IsBusy() == true
                 || _o.EaseOffSensors?.IsGpuBusy() == true
-                || _o.EaseOffSensors?.IsFullscreen() == true;
+                || _o.EaseOffSensors?.IsFullscreen() == true
+                || _gpuPressure?.Current.State == GpuPressureStates.Busy;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
         }
 
         var nowLocal = TimeOnly.FromDateTime(DateTime.Now);
-        return BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+        var decision = BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+
+        // "Pause video jobs while gaming" covers all unattended batch work too: chat, embeddings and rerank sent
+        // with batch priority wait while the game runs. Interactive requests are never held.
+        if (!decision.ShouldPause && _mediaPause?.IsPaused == true)
+        {
+            return new BatchScheduleDecision(ShouldPause: true, Reason: "Paused while a game is running", ForGpu: true);
+        }
+
+        return decision;
     }
 
     public async ValueTask DisposeAsync()

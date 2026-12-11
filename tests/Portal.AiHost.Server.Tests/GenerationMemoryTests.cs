@@ -52,9 +52,9 @@ public sealed class GenerationMemoryTests
         var engine = new FakeGenerationEngine { Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously) };
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         engine.Started += _ => started.TrySetResult();
-        // 16 GB of diffusion weights and an 18 GB text encoder: streamed to the card with offload they need about 35 GB
-        // of RAM, which fits the 40 GB budget only without the director's share.
-        var models = new FakeGenerationModels(Path.Combine(root.Path, "models")) { VideoDiffusionBytes = 16 * GiB, VideoEncoderBytes = 18 * GiB };
+        // 12 GB of diffusion weights and a 22 GB text encoder: streamed to the card with offload they need ~35 GB
+        // of RAM (fitting the 40 GB budget only when the director yields) while keeping 1.5 GB discrete desktop reserve free.
+        var models = new FakeGenerationModels(Path.Combine(root.Path, "models")) { VideoDiffusionBytes = 12 * GiB, VideoEncoderBytes = 22 * GiB };
         await using var service = new GenerationService(new GenerationServiceOptions
         {
             Runtime = runtime,

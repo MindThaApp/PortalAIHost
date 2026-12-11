@@ -140,8 +140,20 @@ public sealed class ModelStatus
     public string State { get; set; } = ModelStates.NotInstalled;
     public DateTimeOffset? LoadedSince { get; init; }
     public double LoadProgress { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LoadBytesRead { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LoadBytesTotal { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TeardownStalled { get; init; }
+
     public bool KeepLoaded { get; init; }
     public int IdleUnloadSeconds { get; init; }
+    public string? Error { get; init; }
+    public string? ErrorDetails { get; init; }
 }
 
 public sealed class QueueStatus
@@ -151,6 +163,12 @@ public sealed class QueueStatus
     public int WaitingInteractive { get; init; }
     public int WaitingBatch { get; init; }
     public int YoursWaiting { get; init; }
+
+    /// <summary>
+    /// True while batch-priority requests (<c>X-Portal-Priority: batch</c>) wait because the PC's graphics card is
+    /// busy (a game or another heavy program). They start on their own when it ends. False on older hosts.
+    /// </summary>
+    public bool PausedForGpu { get; init; }
 }
 
 public sealed class HardwareInfo
@@ -168,6 +186,26 @@ public sealed class GpuInfo
     public string Vendor { get; set; } = "";
     public long VramBytes { get; init; }
     public string Backend { get; set; } = "";
+
+    /// <summary>Dedicated GPU memory (DXGI DedicatedVideoMemory / Variable Graphics Memory) in bytes. 0 on older hosts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; init; }
+
+    /// <summary>Live free/budget bytes for dedicated GPU memory (<c>DEVICE_LOCAL</c> heap or DXGI budget). 0 when unknown.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramFreeBytes { get; init; }
+
+    /// <summary>Shared system memory usable by a unified/integrated GPU (DXGI SharedSystemMemory) in bytes. 0 on discrete GPUs or older hosts.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramBytes { get; init; }
+
+    /// <summary>Live free/budget bytes for shared GPU memory on unified-memory GPUs. 0 on discrete GPUs or when unknown.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramFreeBytes { get; init; }
+
+    /// <summary>True when this adapter is an integrated / unified-memory GPU.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsUnifiedMemory { get; init; }
 }
 
 public sealed class SharingStatus
@@ -282,6 +320,15 @@ public sealed class ChatFeatures
 
     /// <summary>The loaded model reads pictures (image_url parts with base64 data URLs). Additive.</summary>
     public bool? Vision { get; init; }
+
+    /// <summary>GBNF grammar constraint is accepted on chat completions. Additive.</summary>
+    public bool? Grammar { get; init; }
+
+    /// <summary>Multi-model router mode (--models-dir) is active. Additive.</summary>
+    public bool? RouterMode { get; init; }
+
+    /// <summary>Speculative decoding with a draft model (--model-draft) is active. Additive.</summary>
+    public bool? SpeculativeDecoding { get; init; }
 }
 
 public sealed class PlacementInfo
@@ -308,6 +355,9 @@ public sealed class EmbeddingCapabilities
     public int? MaxInputTokens { get; init; }
     public int? MaxBatchInputs { get; init; }
     public bool? Normalized { get; init; }
+
+    /// <summary>Document reranking endpoint (/v1/rerank) is supported. Additive.</summary>
+    public bool? Rerank { get; init; }
 }
 
 public sealed class EmbeddingModelInfo
@@ -619,7 +669,7 @@ public sealed class MemoryBudgetStatus
 
     public long VramFreeBytes { get; set; }
 
-    /// <summary>True when the active GPU uses unified/shared system memory (e.g. AMD Ryzen AI Max / iGPU).</summary>
+    /// <summary>True when the active GPU uses unified/shared system memory (integrated GPU / APU).</summary>
     public bool IsUnifiedMemory { get; set; }
 
     /// <summary>
@@ -627,6 +677,38 @@ public sealed class MemoryBudgetStatus
     /// 0 on discrete GPUs or when unknown.
     /// </summary>
     public long VariableGraphicsMemoryBytes { get; set; }
+
+    /// <summary>Real dedicated GPU memory in bytes (<c>DEVICE_LOCAL</c> heap / DXGI DedicatedVideoMemory).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; set; }
+
+    /// <summary>Live free/budget bytes for dedicated GPU memory (<c>DEVICE_LOCAL</c> heap / DXGI QueryVideoMemoryInfo).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramFreeBytes { get; set; }
+
+    /// <summary>Real shared GPU memory in bytes (non-<c>DEVICE_LOCAL</c> heap / DXGI SharedSystemMemory) on unified-memory GPUs.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramBytes { get; set; }
+
+    /// <summary>Live free/budget bytes for shared GPU memory on unified-memory GPUs.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long SharedVramFreeBytes { get; set; }
+
+    /// <summary>True when any running or loading engine spills into shared GPU memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UsesSharedMemory { get; set; }
+
+    /// <summary>Desktop / DWM reserve kept free on DEVICE_LOCAL GPU memory in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DesktopReserveBytes { get; set; }
+
+    /// <summary>Fit budget on DEVICE_LOCAL GPU memory after desktop reserve and 10% headroom, in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedFitBudgetBytes { get; set; }
+
+    /// <summary>Measured UMA shared-memory slowdown factor if calibrated on this PC, or null.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
 
     /// <summary>Per engine split. Engines of other kinds and apps' own reservations use their own names.</summary>
     public List<EngineMemoryStatus> Engines { get; set; } = [];
@@ -710,6 +792,18 @@ public sealed class PerformanceInfo
 
     public PerformanceRanges Ranges { get; set; } = new();
     public string SettingsLink { get; set; } = "portal-ai-host:settings/performance";
+
+    /// <summary>Explicit per-slot context override from settings, or null for safe auto.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ContextTokensOverride { get; set; }
+
+    /// <summary>Explicit parallel slots override from settings, or null for safe auto.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ParallelSlotsOverride { get; set; }
+
+    /// <summary>Measured UMA spill slowdown factor, or null if unmeasured.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? UmaSpillSlowdownFactor { get; set; }
 }
 
 /// <summary>The <c>gpu_pressure</c> object of GET /host/performance. Counts and fixed codes only: never a program name or path.</summary>
@@ -799,6 +893,38 @@ public sealed class PerformanceView
 
     /// <summary>The values of each preset on this PC, so the window shows them at once.</summary>
     public Dictionary<string, PerformancePresetValues> Presets { get; set; } = new();
+
+    /// <summary>Desktop reserve kept free on the active GPU in bytes.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DesktopReserveBytes { get; set; }
+
+    /// <summary>Dedicated DEVICE_LOCAL GPU memory in bytes (without adding shared host RAM).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long DedicatedVramBytes { get; set; }
+
+    /// <summary>True when the best GPU is a unified-memory adapter.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsUnifiedMemory { get; set; }
+
+    /// <summary>Estimated GPU memory (bytes) for the active chat model under candidate settings.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long EstimatedPlanGpuBytes { get; set; }
+
+    /// <summary>Weights + compute overhead bytes of the active chat model for live client-side context cost preview.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long EstimatedWeightsAndOverheadBytes { get; set; }
+
+    /// <summary>KV cache bytes per 1k context tokens of the active chat model for live client-side context cost preview.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public double EstimatedKvBytesPer1kCtx { get; set; }
+
+    /// <summary>Per-slot token threshold above which KV cache switches from f16 to q8_0.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int Q8KvAboveTokens { get; set; } = 16_384;
+
+    /// <summary>True when candidate settings would leave less than <see cref="DesktopReserveBytes"/> free on GPU.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WouldExceedDesktopReserve { get; set; }
 }
 
 public sealed class PerformancePresetValues
@@ -829,6 +955,7 @@ public static class HealthIds
     public const string Memory = "memory";
     public const string EaseOff = "ease_off";
     public const string MemoryCap = "memory_cap";
+    public const string LanNetwork = "lan_network";
 }
 
 /// <summary>
@@ -851,6 +978,9 @@ public static class HealthFixes
 
     /// <summary>Open the Models page.</summary>
     public const string OpenModels = "open_models";
+
+    /// <summary>Open Windows network settings (ms-settings:network-ethernet or ms-settings:network-wifi) for Public profile warning.</summary>
+    public const string OpenNetworkSettings = "open_network_settings";
 }
 
 /// <summary>One line of the health report.</summary>

@@ -118,6 +118,18 @@ public sealed class ControlPipeClient : IAsyncDisposable
     public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.CancelDownload, new DownloadCommand { CatalogueId = catalogueId }, AiHostJsonContext.Default.DownloadCommand, ct);
 
+    public Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.CancelDownload, new DownloadCommand { CatalogueId = catalogueId, DeletePartial = deletePartial }, AiHostJsonContext.Default.DownloadCommand, ct);
+
+    public Task PauseAllDownloadsAsync(CancellationToken ct = default) =>
+        ExchangeAsync(ControlTypes.PauseAllDownloads, null, ct);
+
+    public Task ResumeAllDownloadsAsync(CancellationToken ct = default) =>
+        ExchangeAsync(ControlTypes.ResumeAllDownloads, null, ct);
+
+    public Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ReorderDownload, new ReorderDownloadCommand { CatalogueId = catalogueId, TargetIndex = targetIndex }, AiHostJsonContext.Default.ReorderDownloadCommand, ct);
+
     public Task ImportModelAsync(string path, CancellationToken ct = default) =>
         SendAsync(ControlTypes.ImportModel, new ImportModelCommand { Path = path }, AiHostJsonContext.Default.ImportModelCommand, ct);
 
@@ -181,7 +193,7 @@ public sealed class ControlPipeClient : IAsyncDisposable
         EventReceived += Handler;
         try
         {
-            using var stopper = ct.Register(() => _ = ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None));
+            using var stopper = ct.Register(() => ExchangeAsync(ControlTypes.TryItCancel, null, CancellationToken.None).Observe("pipe.try_it_cancel"));
             var answer = await ExchangeAsync(ControlTypes.TryItStream,
                 JsonSerializer.SerializeToElement(new TryItRequest { Request = request, RunId = runId }, AiHostJsonContext.Default.TryItRequest),
                 CancellationToken.None).ConfigureAwait(false);

@@ -157,10 +157,22 @@ public sealed class GenerationJobRequest
     public string? InitImage { get; set; }
 
     /// <summary>
+    /// The id (<c>upl_...</c>) of this app's finished picture upload, as the start picture. The same as <see cref="InitImage"/> with
+    /// an upload id; it is for pictures over the request size limit. Cannot be combined with <see cref="InitImage"/>.
+    /// </summary>
+    public string? InitUpload { get; set; }
+
+    /// <summary>
     /// Inpaint (image jobs with an <see cref="InitImage"/> only): a PNG of the same size as the start picture, base64 or a
     /// picture upload id. White pixels are repainted, black pixels are kept.
     /// </summary>
     public string? MaskImage { get; set; }
+
+    /// <summary>
+    /// With <see cref="MaskImage"/>: <c>original</c> keeps the pixels outside the mask as they are (the default and the only value
+    /// this host supports now). Any other value is <c>400 unsupported_parameter</c>.
+    /// </summary>
+    public string? InpaintMode { get; set; }
 
     /// <summary>
     /// Video only: the last frame, base64 PNG or JPEG or the id of a picture upload. Needs <see cref="InitImage"/> (or
@@ -320,6 +332,12 @@ public sealed class GenerationAvailability
     /// video.flf2v, video.extend, video.reference). Present while a video model can run.
     /// </summary>
     public List<string>? VideoFeatures { get; init; }
+
+    /// <summary>True when image jobs take <c>init_upload</c> (additive; older hosts leave it out). Set while the image kind can run.</summary>
+    public bool InitUpload { get; init; }
+
+    /// <summary>True when image jobs take <c>mask_image</c> with <c>inpaint_mode</c> (additive).</summary>
+    public bool Inpaint { get; init; }
 
     /// <summary>True when GET /host/media/encoders and the <c>encode</c> object are available (ffmpeg is installed).</summary>
     public bool MediaEncoders { get; init; }

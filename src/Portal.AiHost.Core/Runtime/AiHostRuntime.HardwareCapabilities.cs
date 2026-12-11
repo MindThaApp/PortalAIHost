@@ -27,7 +27,17 @@ public sealed partial class AiHostRuntime
 
         return new HardwareCapabilities
         {
-            Gpus = hw.Gpus.Select(g => new HardwareGpu { Name = g.Name, Vendor = g.Vendor, VramBytes = g.VramBytes }).ToList(),
+            Gpus = hw.Gpus.Select(g => new HardwareGpu
+            {
+                Name = g.Name,
+                Vendor = g.Vendor,
+                VramBytes = g.VramBytes,
+                DedicatedVramBytes = g.DedicatedVramBytes,
+                DedicatedVramFreeBytes = g.DedicatedVramFreeBytes,
+                SharedVramBytes = g.SharedVramBytes,
+                SharedVramFreeBytes = g.SharedVramFreeBytes,
+                IsUnifiedMemory = g.IsUnifiedMemory,
+            }).ToList(),
             Backends = hw.Backends,
             AvailableFlavours = hw.AvailableFlavours,
             DownloadableFlavours = hw.DownloadableFlavours,

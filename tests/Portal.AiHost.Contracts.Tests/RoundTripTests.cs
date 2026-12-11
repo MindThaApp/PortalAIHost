@@ -69,7 +69,8 @@ public class RoundTripTests
             "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                            "load_progress": 0, "keep_loaded": false, "idle_unload_seconds": 600 }
           },
-          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+                     "paused_for_gpu": false },
           "hardware": { "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
             "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ] },
           "upgrade_available": false,
@@ -341,7 +342,8 @@ public class RoundTripTests
         RoundTrip("""
             { "models": [ { "id": "m", "display_name": "M", "kind": "chat", "engine": "llama-server", "size_bytes": 10,
               "quality": 4.5, "recommended": true, "installed": false, "active": false, "fits_this_pc": true,
-              "existing_copy": false, "download_state": "paused", "bytes_done": 4, "reason": "fits" } ],
+              "existing_copy": false, "download_state": "paused", "bytes_done": 4, "reason": "fits",
+              "commercial_ok": true } ],
               "models_folder": "D:/Models/Portal AI Host Models", "free_bytes": 1000, "catalogue_available": true }
             """, Ctx.ModelListing);
         // A listing without the field (an older host) reads as "catalogue available".
@@ -356,7 +358,7 @@ public class RoundTripTests
               "media": { "encoder": "auto", "codec": "h264", "preset": "balanced", "mode": "quality", "quality": 75, "bitrate_kbps": 12000 },
               "kinds": { "chat": { "keep_loaded": false, "idle_unload_seconds": 600 } } }
             """, Ctx.HostSettings);
-        RoundTrip("""{ "enabled": true, "listening": true, "port": 48123, "host_name": "Desk PC", "addresses": ["192.168.1.20"], "devices": [ { "device_id": "dev_a", "name": "Laptop", "created_at": "2026-11-24T10:00:00+00:00", "model_control": false, "paused": false, "paused_apps": [], "priority_equal": false, "allowed_models": [], "status": "offline", "apps": [] } ], "relay": "off", "allow_replace_models": false, "relay_admission": false, "gaming_busy": false, "loaded_models": [] }""", Ctx.RemoteStatus);
+        RoundTrip("""{ "enabled": true, "listening": true, "port": 48123, "host_name": "Desk PC", "addresses": ["192.168.1.20"], "devices": [ { "device_id": "dev_a", "name": "Laptop", "created_at": "2026-11-24T10:00:00+00:00", "model_control": false, "paused": false, "paused_apps": [], "priority_equal": false, "allowed_models": [], "status": "offline", "apps": [] } ], "relay": "off", "allow_replace_models": false, "relay_admission": false, "gaming_busy": false, "loaded_models": [], "network_profile": "unknown", "network_adapter_kind": "unknown", "firewall_status": "unknown" }""", Ctx.RemoteStatus);
         RoundTrip("""{ "code": "042917", "expires_at": "2026-11-24T10:05:00+00:00", "qr_text": "portalai://pair?h=1", "link_text": "", "host_name": "Desk PC", "address": "192.168.1.20", "port": 48123, "fingerprint": "abc" }""", Ctx.PairingOfferInfo);
         RoundTrip("""{ "client_nonce": "a", "device_name": "Laptop", "device_public_key": "b", "mac": "c" }""", Ctx.PairStartRequest);
         RoundTrip("""{ "host_nonce": "a", "fingerprint": "b", "host_name": "Desk PC", "mac": "c" }""", Ctx.PairStartResponse);
@@ -391,7 +393,7 @@ public class RoundTripTests
               "existing_copy": false, "bytes_done": 0, "last_used_at": "2026-11-20T10:00:00+00:00", "damaged": true,
               "damaged_reason": "m.gguf does not match the model list.", "advice_summary": "Good all-rounder.",
               "good_for": [ "everyday chat" ], "caveats": [ "slow without a graphics card" ], "memory_needed_bytes": 5000,
-              "licence_name": "apache-2.0", "licence_url": "https://example.invalid/licence" } ],
+              "licence_name": "apache-2.0", "licence_url": "https://example.invalid/licence", "commercial_ok": true } ],
               "models_folder": "D:/Models", "free_bytes": 1000, "models_bytes": 10, "catalogue_available": true }
             """, Ctx.ModelListing);
         Assert.Equal("store.open_folder", ControlTypes.OpenStoreFolder);
@@ -413,6 +415,8 @@ public class RoundTripTests
         Assert.Equal(600, k.IdleUnloadSeconds);
         var l = JsonSerializer.Deserialize("""{ }""", Ctx.ModelListing)!;
         Assert.NotNull(l.Models);
+        var legacyListing = JsonSerializer.Deserialize("""{ "models": [ { "id": "m", "display_name": "M" } ] }""", Ctx.ModelListing)!;
+        Assert.True(legacyListing.Models[0].CommercialOk);
     }
 
     [Fact]

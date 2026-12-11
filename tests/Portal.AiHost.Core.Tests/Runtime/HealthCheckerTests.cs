@@ -158,14 +158,49 @@ public sealed class HealthCheckerTests
         string[] allowed =
         [
             HealthFixes.LoadModel, HealthFixes.RestartEngine, HealthFixes.CheckFiles, HealthFixes.OpenPerformance,
-            HealthFixes.OpenModels,
+            HealthFixes.OpenModels, HealthFixes.OpenNetworkSettings,
         ];
         var worst = HealthChecker.Evaluate(new HealthInputs
         {
             ApiListening = false, EngineFiles = [new("cpu", true), new("vulkan", false)], GpuAvailable = true,
             ComputeEffective = "cpu", Model = Ready with { DamagedReason = "x", EngineState = EngineState.Failed },
             StoreFreeBytes = 1, Fit = PerformanceFits.TooBig, EasedOffNow = "gpu_busy", MemoryCapActive = false,
+            RemoteEnabled = true, LanNetworkProfile = NetworkProfileNames.Public, LanAdapterKind = NetworkAdapterKinds.Wifi,
         });
         Assert.All(worst.Checks.Where(c => c.FixAction is not null), c => Assert.Contains(c.FixAction!, allowed));
+    }
+
+    [Fact]
+    public void Lan_network_warns_only_when_remote_enabled_on_public_network()
+    {
+        var offOnPublic = HealthChecker.Evaluate(Good() with
+        {
+            RemoteEnabled = false,
+            LanNetworkProfile = NetworkProfileNames.Public,
+            LanAdapterKind = NetworkAdapterKinds.Wifi,
+        });
+        Assert.DoesNotContain(offOnPublic.Checks, c => c.Id == HealthIds.LanNetwork);
+
+        var onPublic = HealthChecker.Evaluate(Good() with
+        {
+            RemoteEnabled = true,
+            LanNetworkProfile = NetworkProfileNames.Public,
+            LanAdapterKind = NetworkAdapterKinds.Wifi,
+        });
+        var check = Assert.Single(onPublic.Checks, c => c.Id == HealthIds.LanNetwork);
+        Assert.Equal(HealthStatuses.Warn, check.Status);
+        Assert.Contains("Public in Windows", check.Detail);
+        Assert.Equal(HealthFixes.OpenNetworkSettings, check.FixAction);
+        Assert.Equal("ms-settings:network-wifi", check.FixTarget);
+
+        var onPrivate = HealthChecker.Evaluate(Good() with
+        {
+            RemoteEnabled = true,
+            LanNetworkProfile = NetworkProfileNames.Private,
+            LanAdapterKind = NetworkAdapterKinds.Ethernet,
+        });
+        var okCheck = Assert.Single(onPrivate.Checks, c => c.Id == HealthIds.LanNetwork);
+        Assert.Equal(HealthStatuses.Ok, okCheck.Status);
+        Assert.Null(okCheck.FixAction);
     }
 }

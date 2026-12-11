@@ -327,6 +327,39 @@ public sealed class FakeEngineSupervisor : IEngineSupervisor
         });
     }
 
+    public RerankRequest? LastRerankRequest { get; private set; }
+
+    public Task<RerankResponse> RerankAsync(RerankRequest request, CancellationToken ct)
+    {
+        LastRerankRequest = request;
+        EnsureReady();
+        ct.ThrowIfCancellationRequested();
+        var scored = request.Documents
+            .Select((doc, idx) =>
+            {
+                var qWords = request.Query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                var hits = qWords.Count(w => doc.Contains(w, StringComparison.OrdinalIgnoreCase));
+                var score = Math.Round((hits + 1.0) / (qWords.Length + idx + 2.0), 4);
+                return new RerankResult
+                {
+                    Index = idx,
+                    RelevanceScore = score,
+                    Document = request.ReturnDocuments == false ? null : new RerankDocument { Text = doc },
+                };
+            })
+            .OrderByDescending(r => r.RelevanceScore)
+            .Take(request.TopN is > 0 ? request.TopN.Value : request.Documents.Count)
+            .ToList();
+        var tokens = CountWords(request.Query) + request.Documents.Sum(CountWords);
+        return Task.FromResult(new RerankResponse
+        {
+            Id = "rerank-" + Guid.NewGuid().ToString("N")[..12],
+            Model = ModelId,
+            Results = scored,
+            Usage = new EmbeddingsUsage { PromptTokens = tokens, TotalTokens = tokens },
+        });
+    }
+
     public Task<int> CountTokensAsync(TokenizeRequest request, CancellationToken ct)
     {
         EnsureReady();

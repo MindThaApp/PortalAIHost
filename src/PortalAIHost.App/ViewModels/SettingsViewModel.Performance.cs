@@ -21,6 +21,8 @@ public sealed partial class SettingsViewModel
     private const long Gb = 1L << 30;
     private static readonly string[] PresetNames = [PerformancePresets.Quiet, PerformancePresets.Balanced, PerformancePresets.Fast, PerformancePresets.Custom];
     private static readonly string[] ComputeNames = ["auto", "gpu", "cpu"];
+    private static readonly int?[] ContextOverrideValues = [null, 8192, 16384, 32768, 65536, 131072, 262144];
+    private static readonly int?[] ParallelOverrideValues = [null, 1, 2, 4];
 
     /// <summary>How long the controls rest before the host is asked (milliseconds).</summary>
     public int PerformanceApplyDelayMs { get; set; } = 400;
@@ -33,6 +35,14 @@ public sealed partial class SettingsViewModel
     public IReadOnlyList<string> PresetChoices { get; private set; } = [];
     public IReadOnlyList<string> RunOnChoices { get; private set; } = [];
     public IReadOnlyList<string> PriorityChoices { get; private set; } = [];
+    public IReadOnlyList<string> ContextChoices { get; private set; } = [];
+    public IReadOnlyList<string> ParallelChoices { get; private set; } = [];
+
+    [ObservableProperty] private int _contextChoiceIndex;
+    [ObservableProperty] private int _parallelChoiceIndex;
+    [ObservableProperty] private string _contextMemoryCostText = "";
+    [ObservableProperty] private bool _hasDesktopReserveWarning;
+    [ObservableProperty] private string _desktopReserveWarningText = "";
 
     [ObservableProperty] private bool _performanceAvailable;
     [ObservableProperty] private int _presetIndex = BalancedIndex;
@@ -51,6 +61,7 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private string _runOnHelp = "";
     [ObservableProperty] private string _gpuNote = "";
     [ObservableProperty] private bool _hasGpuNote;
+    [ObservableProperty] private bool _hasGpuBusyNote;
     [ObservableProperty] private bool _gpuMemoryVisible;
     [ObservableProperty] private double _gpuMemoryGb = 7.5;
     [ObservableProperty] private double _gpuMemoryMinGb = 1;
@@ -76,6 +87,9 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private int _batchOvernightStartHour = 22;
     [ObservableProperty] private int _batchOvernightEndHour = 7;
 
+    /// <summary>Calm note shown only while another program is using the graphics card.</summary>
+    public string GpuBusyNote => _s.Get("Vm_Perf_GpuBusy");
+
     public IReadOnlyList<string> BatchHourChoices { get; } =
         Enumerable.Range(0, 24).Select(h => $"{h:D2}:00").ToArray();
     [ObservableProperty] private string _fitText = "";
@@ -93,6 +107,23 @@ public sealed partial class SettingsViewModel
         PresetChoices = Names("Vm_Perf_", "Quiet", "Balanced", "Fast", "Custom");
         RunOnChoices = Names("Vm_Perf_Run_", "Auto", "Gpu", "Cpu");
         PriorityChoices = Names("Vm_Perf_Prio_", "Low", "Normal");
+        ContextChoices =
+        [
+            _s.Get("Vm_Perf_Ctx_Auto"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "8k", "8,192"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "16k", "16,384"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "32k", "32,768"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "64k", "65,536"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "128k", "131,072"),
+            _s.Format("Vm_Perf_Ctx_Tokens", "256k", "262,144"),
+        ];
+        ParallelChoices =
+        [
+            _s.Get("Vm_Perf_Par_Auto"),
+            _s.Format("Vm_Perf_Par_Slots", 1),
+            _s.Format("Vm_Perf_Par_Slots", 2),
+            _s.Format("Vm_Perf_Par_Slots", 4),
+        ];
         RefreshPerformanceLabels();
     }
 
@@ -142,7 +173,10 @@ public sealed partial class SettingsViewModel
         EaseOffBattery = info.EaseOff.Contains(EaseOffReasons.Battery);
         EaseOffAppBusy = info.EaseOff.Contains(EaseOffReasons.AppBusy);
         _easeOffGpuBusy = info.EaseOff.Contains(EaseOffReasons.GpuBusy);
+        ContextChoiceIndex = Math.Max(0, Array.IndexOf(ContextOverrideValues, info.ContextTokensOverride));
+        ParallelChoiceIndex = Math.Max(0, Array.IndexOf(ParallelOverrideValues, info.ParallelSlotsOverride));
         RunOnEnabled = r.GpuAvailable;
+        HasGpuBusyNote = info.GpuPressure?.State == GpuPressureStates.Busy;
         GpuNote = r.GpuAvailable ? "" : view.GpuUnavailableReason ?? _s.Get("Vm_Perf_NoGpu");
         PerformanceAvailable = true;
         _perfTouched = false;
@@ -165,6 +199,72 @@ public sealed partial class SettingsViewModel
         PriorityHelp = _s.Get(PriorityIndex == 1 ? "Vm_Perf_PrioHelp_Normal" : "Vm_Perf_PrioHelp_Low");
         CeilingLabel = CeilingValue >= 100 ? _s.Get("Vm_Perf_CeilingNone") : _s.Format("Vm_Perf_Percent", (int)Math.Round(CeilingValue));
         GpuMemoryVisible = (_perf?.Info.Ranges.GpuAvailable ?? false) && RunOnIndex != 2;
+        RefreshContextCostLabel(_perf);
+    }
+
+    /// <summary>
+    /// Computes the live estimated GPU memory cost (bytes) for the given <paramref name="ctxOverride"/> and
+    /// <paramref name="parallelOverride"/> using the active model's weights and per-1k KV cache rate.
+    /// </summary>
+    public static long EstimateGpuBytesFor(PerformanceView view, int? ctxOverride, int? parallelOverride)
+    {
+        if (view.EstimatedWeightsAndOverheadBytes <= 0 || view.EstimatedKvBytesPer1kCtx <= 0)
+        {
+            return view.EstimatedPlanGpuBytes;
+        }
+
+        var perSlotCtx = ctxOverride ?? 32_768;
+        var slots = parallelOverride ?? 1;
+        var totalTokens = perSlotCtx * slots;
+        var q8Threshold = view.Q8KvAboveTokens > 0 ? view.Q8KvAboveTokens : 16_384;
+        var q8 = perSlotCtx > q8Threshold;
+        var kvBytes = (long)(view.EstimatedKvBytesPer1kCtx * (totalTokens / 1024.0) * (q8 ? 8.5 / 16 : 1));
+        return view.EstimatedWeightsAndOverheadBytes + kvBytes;
+    }
+
+    private void RefreshContextCostLabel(PerformanceView? view)
+    {
+        var ctx = ContextOverrideValues[Math.Clamp(ContextChoiceIndex, 0, ContextOverrideValues.Length - 1)];
+        var slots = ParallelOverrideValues[Math.Clamp(ParallelChoiceIndex, 0, ParallelOverrideValues.Length - 1)];
+        if (view is null)
+        {
+            ContextMemoryCostText = _s.Get("Vm_Perf_CtxCostAuto");
+            return;
+        }
+
+        var reserveText = view.DesktopReserveBytes > 0 ? Fmt.Bytes(view.DesktopReserveBytes) : Fmt.Bytes(0);
+        var estimatedGpu = EstimateGpuBytesFor(view, ctx, slots);
+        var serverMatchesCurrent = ctx == view.Info.ContextTokensOverride && slots == view.Info.ParallelSlotsOverride;
+        if (serverMatchesCurrent && view.EstimatedPlanGpuBytes > 0)
+        {
+            estimatedGpu = view.EstimatedPlanGpuBytes;
+        }
+
+        if (!serverMatchesCurrent && view.DedicatedVramBytes > 0 && view.DesktopReserveBytes > 0)
+        {
+            var safeLimit = Math.Max(0, view.DedicatedVramBytes - view.DesktopReserveBytes);
+            var wouldExceed = estimatedGpu > safeLimit;
+            HasDesktopReserveWarning = wouldExceed;
+            DesktopReserveWarningText = wouldExceed
+                ? _s.Format("Vm_DesktopReserveWarning", reserveText)
+                : "";
+        }
+
+        if (ctx is null && slots is null)
+        {
+            ContextMemoryCostText = estimatedGpu > 0
+                ? _s.Format("Vm_Perf_CtxCostEstimate", Fmt.Bytes(estimatedGpu), reserveText)
+                : _s.Format("Vm_Perf_CtxCostReserveOnly", reserveText);
+        }
+        else
+        {
+            var effectiveCtx = ctx ?? 32_768;
+            var effectiveSlots = slots ?? 1;
+            var totalTokens = effectiveCtx * effectiveSlots;
+            ContextMemoryCostText = estimatedGpu > 0
+                ? _s.Format("Vm_Perf_CtxCostExplicit", totalTokens.ToString("N0"), Fmt.Bytes(estimatedGpu), reserveText)
+                : _s.Format("Vm_Perf_CtxCostExplicitNoEst", totalTokens.ToString("N0"), reserveText);
+        }
     }
 
     /// <summary>"16 GB · fits Qwen3 14B fully", from the stop the host worked out for this size.</summary>
@@ -196,6 +296,11 @@ public sealed partial class SettingsViewModel
             PerformanceFits.TooBig => _s.Get("Vm_Perf_Fit_TooBig"),
             _ => "",
         };
+        HasDesktopReserveWarning = view.WouldExceedDesktopReserve;
+        DesktopReserveWarningText = view.WouldExceedDesktopReserve
+            ? _s.Format("Vm_DesktopReserveWarning", Fmt.Bytes(view.DesktopReserveBytes))
+            : "";
+        RefreshContextCostLabel(view);
     }
 
     // ---- edits --------------------------------------------------------------------------------
@@ -219,6 +324,8 @@ public sealed partial class SettingsViewModel
     partial void OnGpuMemoryGbChanged(double value) => PerformanceEdited();
     partial void OnCoresValueChanged(double value) => PerformanceEdited();
     partial void OnPriorityIndexChanged(int value) => PerformanceEdited();
+    partial void OnContextChoiceIndexChanged(int value) => PerformanceEdited(toCustom: false);
+    partial void OnParallelChoiceIndexChanged(int value) => PerformanceEdited(toCustom: false);
 
     // The ceiling and the ease-off rules are not part of any preset, so they do not switch it to Custom.
     partial void OnCeilingValueChanged(double value) => PerformanceEdited(toCustom: false);
@@ -291,6 +398,8 @@ public sealed partial class SettingsViewModel
         s.PauseMediaJobsWhileGaming = PauseMediaWhileGaming;
         s.BatchOvernightStartHour = Math.Clamp(BatchOvernightStartHour, 0, 23);
         s.BatchOvernightEndHour = Math.Clamp(BatchOvernightEndHour, 0, 23);
+        s.ContextTokensOverride = ContextOverrideValues[Math.Clamp(ContextChoiceIndex, 0, ContextOverrideValues.Length - 1)];
+        s.ParallelSlotsOverride = ParallelOverrideValues[Math.Clamp(ParallelChoiceIndex, 0, ParallelOverrideValues.Length - 1)];
     }
 
     private List<string> EaseOffFlagsOnScreen()
@@ -381,6 +490,10 @@ public sealed partial class SettingsViewModel
         defaults.PauseMediaJobsWhileGaming = false;
         defaults.BatchOvernightStartHour = 22;
         defaults.BatchOvernightEndHour = 7;
+        defaults.ContextTokensOverride = null;
+        defaults.ParallelSlotsOverride = null;
+        defaults.AllowSharedMemorySpill = false;
+        defaults.SharedMemoryOptInModels = null;
         try
         {
             var saved = await _shell.Host.SetSettingsAsync(defaults).ConfigureAwait(false);
@@ -398,6 +511,40 @@ public sealed partial class SettingsViewModel
                 _loading = false;
                 ShowPerformance(view);
                 CaptureAutoBaseline();
+                SayPerformance(ResultText(saved, view), MessageSuccess);
+            });
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => SayPerformance(_s.Get("Vm_SaveFailed"), MessageError));
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() => SayPerformance(ex.Message, MessageError));
+        }
+    }
+
+    /// <summary>Resets context size and parallel slots back to safe auto defaults (32k / 1 slot).</summary>
+    [RelayCommand]
+    public async Task UseSafeSettingsAsync()
+    {
+        if (_perf is null) return;
+        Interlocked.Increment(ref _perfVersion);
+        _perfLoading = true;
+        ContextChoiceIndex = 0;
+        ParallelChoiceIndex = 0;
+        _perfLoading = false;
+        var next = Build();
+        next.ContextTokensOverride = null;
+        next.ParallelSlotsOverride = null;
+        try
+        {
+            var saved = await _shell.Host.SetSettingsAsync(next).ConfigureAwait(false);
+            var view = await _shell.Host.GetPerformanceAsync().ConfigureAwait(false);
+            _ui.Post(() =>
+            {
+                _current = next;
+                ShowPerformance(view);
                 SayPerformance(ResultText(saved, view), MessageSuccess);
             });
         }

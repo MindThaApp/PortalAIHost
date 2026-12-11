@@ -59,4 +59,16 @@ public class LocalizationResourceTests
             Assert.True(Placeholders(en[key]) == Placeholders(value), lang + ": placeholders differ for " + key);
         }
     }
+
+    [Fact]
+    public void HomeDownloadModelsAndSplitPickerTooltipsMatchSpecInAllLocales()
+    {
+        var en = Load("en-US");
+        Assert.Equal("Download models", en["HomeSeeAllModelsBtn.Content"]);
+        Assert.Equal("Find a model to download", en["HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"]);
+        Assert.Equal("For a model in several parts, pick any part; the rest are found for you.", en["ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"]);
+        Assert.Equal("{0} parts, {1}", en["Vm_SplitPartsSize"]);
+        Assert.Equal("Parts missing: {0} of {1}", en["Vm_PartsMissing"]);
+        Assert.Equal("Find it...", en["ModelFindItLabel.Text"]);
+    }
 }

@@ -188,7 +188,7 @@ public sealed class PerformanceTests
     [Fact]
     public async Task Performance_view_reports_fit_stops_and_ranges()
     {
-        await using var rig = await Rig.StartAsync("qwen3-8b-q4km");
+        await using var rig = await Rig.StartAsync("qwen3-8b-q4km", new Probe(vramGb: 12));
         var view = await rig.Runtime.BuildPerformanceViewAsync(null, withStops: true, default);
         Assert.Equal("balanced", view.Info.Preset);
         Assert.Equal(PerformanceFits.FitsFully, view.Info.Fit);
@@ -198,6 +198,11 @@ public sealed class PerformanceTests
         Assert.Equal(2 * GiB, view.MemoryStops[0].Bytes);
         Assert.Equal(56, view.MemoryStops.Count - 1 + 2);   // 2 GB up to RAM minus 8 GB
         Assert.Equal(rig.Model.DisplayName, view.FitModel);
+
+        // On an 8 GiB card with 1.5 GiB desktop reserve + 10% headroom, qwen3-8b fits partially rather than exceeding reserve.
+        await using var rig8 = await Rig.StartAsync("qwen3-8b-q4km", new Probe(vramGb: 8));
+        var view8 = await rig8.Runtime.BuildPerformanceViewAsync(null, withStops: false, default);
+        Assert.Equal(PerformanceFits.FitsPartial, view8.Info.Fit);
 
         // A candidate previews without saving.
         var preview = await rig.Runtime.BuildPerformanceViewAsync(

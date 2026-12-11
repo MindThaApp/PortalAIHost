@@ -21,15 +21,15 @@
                 <Button x:Name="BackButton" x:Uid="SettingsBack" Click="OnBack" Visibility="Collapsed" VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE72B;" FontSize="14" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
                 </Button>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                    <TextBlock x:Name="HomeTitle" x:Uid="SettingsTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                <ctl:ChipWrap Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock x:Name="HomeTitle" x:Uid="SettingsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
                     <HyperlinkButton x:Name="CrumbRoot" x:Uid="SettingsCrumbRoot" Click="OnBack" Visibility="Collapsed" VerticalAlignment="Center" />
                     <FontIcon x:Name="CrumbChevron" Glyph="&#xE76C;" FontSize="12" Visibility="Collapsed" MirroredWhenRightToLeft="True"
                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="TopicTitle" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="Collapsed" VerticalAlignment="Center" TextWrapping="Wrap"
                                AutomationProperties.HeadingLevel="Level1" />
                     <ctl:NewBadge x:Name="TopicNew" />
-                </StackPanel>
+                </ctl:ChipWrap>
             </Grid>
             <StackPanel Spacing="4">
                 <Grid>

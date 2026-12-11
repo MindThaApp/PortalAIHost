@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
@@ -8,12 +9,21 @@ namespace PortalAIHost.App;
 public static class Program
 {
     public const string InstanceKey = "main";
+    private const uint AsfwAny = unchecked((uint)-1);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool AllowSetForegroundWindow(uint dwProcessId);
 
     [STAThread]
     private static int Main(string[] args)
     {
         WinRT.ComWrappersSupport.InitializeComWrappers();
         AppOptions.Parse(args);
+        if (AppOptions.LanguageOverride is { Length: > 0 } langOverride)
+        {
+            Services.UiDirection.SetLanguageOverride(langOverride);
+        }
         if (RedirectToRunningInstance())
             return 0;
 
@@ -26,12 +36,23 @@ public static class Program
         return 0;
     }
 
+    internal static string ComputeInstanceKey(string? testDataRoot = null, string? stateFolder = null)
+    {
+#if DEBUG
+        return Services.SingleInstanceKey.Compute(testDataRoot, stateFolder ?? AppOptions.StateFolder);
+#else
+        return Services.SingleInstanceKey.Compute(testDataRoot, null);
+#endif
+    }
+
     private static bool RedirectToRunningInstance()
     {
-        var keyInstance = AppInstance.FindOrRegisterForKey(InstanceKey);
+        var instanceKey = ComputeInstanceKey();
+        var keyInstance = AppInstance.FindOrRegisterForKey(instanceKey);
         if (keyInstance.IsCurrent)
             return false;
 
+        _ = AllowSetForegroundWindow(AsfwAny);
         var activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         // Redirect off the STA thread; the wait keeps pumping COM so the call can complete.
         try
@@ -92,6 +113,18 @@ public static class AppOptions
     /// <summary>Test runs: show windows without activating them, so a check never takes the keyboard (debug builds only).</summary>
     public static bool NoActivate { get; private set; }
 
+    /// <summary>Check-only: force a UI language tag (e.g. ar-SA, de-DE, ru-RU) without saving it (debug builds only).</summary>
+    public static string? LanguageOverride { get; private set; }
+
+    /// <summary>Check-only: initial MainWindow width in DIPs/pixels (debug builds only).</summary>
+    public static int? WindowWidth { get; private set; }
+
+    /// <summary>Check-only: initial MainWindow height in DIPs/pixels (debug builds only).</summary>
+    public static int? WindowHeight { get; private set; }
+
+    /// <summary>Check-only: trigger the client-mode fallback prompt InfoBar in fake host mode (debug builds only).</summary>
+    public static bool FallbackPrompt { get; private set; }
+
     public static void Parse(string[] args)
     {
         foreach (var a in args)
@@ -108,10 +141,22 @@ public static class AppOptions
             else if (a.Equals("--pseudo-loc", StringComparison.OrdinalIgnoreCase)) PseudoLoc = true;
             else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) OffScreen = true;
             else if (a.Equals("--skip-first-run", StringComparison.OrdinalIgnoreCase)) SkipFirstRun = true;
+            else if (a.Equals("--fallback-prompt", StringComparison.OrdinalIgnoreCase)) FallbackPrompt = true;
             else if (a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)) NoActivate = true;
             else if (a.StartsWith("--state-dir=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
             else if (a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)) ShotDir = a[11..];
             else if (a.StartsWith("--theme=", StringComparison.OrdinalIgnoreCase)) ThemeOverride = a[8..].ToLowerInvariant();
+            else if (a.StartsWith("--lang=", StringComparison.OrdinalIgnoreCase))
+            {
+                var normalized = Services.LanguageCatalog.Normalize(a[7..]);
+                LanguageOverride = normalized.Length > 0 ? normalized : a[7..].Trim();
+            }
+            else if (a.StartsWith("--width=", StringComparison.OrdinalIgnoreCase)
+                     && int.TryParse(a[8..], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var w))
+                WindowWidth = Math.Clamp(w, 320, 3840);
+            else if (a.StartsWith("--height=", StringComparison.OrdinalIgnoreCase)
+                     && int.TryParse(a[9..], System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var h))
+                WindowHeight = Math.Clamp(h, 320, 2160);
             else if (a.StartsWith("--text-scale=", StringComparison.OrdinalIgnoreCase)
                      && double.TryParse(a[13..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k))
                 TextScale = Math.Clamp(k, 1, 3);

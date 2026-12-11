@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Not enough disk space</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Change folder in Settings</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Download</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>See all models</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>See all models</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Download models</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Download models</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>ACTIVE MODEL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>CONNECTED APPS</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>See devices and apps</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>REQUESTS</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Loaded and ready</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Getting ready...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Not loaded. It loads when an app asks.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Loaded</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Selected — loads when needed</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Stays loaded so answers start fast.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Frees up memory after {0} minutes without requests.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} apps can use this model</value></data>
@@ -446,11 +446,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Load now</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>That did not work</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>TODAY</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Ready · {0} loaded</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Loaded · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Busy · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Busy</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Loading · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Ready · {0} loads when asked</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Loading… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Selected · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>No model yet</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Off</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>No requests today</value></data>
@@ -470,7 +470,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Details</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Open folder</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Add your own model...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pick a .gguf file you already have. The host makes its own copy in the models folder. Makes a copy; your original file is not changed or moved.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pick a .gguf file you already have. The host links it in place without copying; your original file is not changed, moved, or deleted.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Added by you</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Unknown fit: the host cannot tell how much memory this model needs on your PC. Try it and see.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} will be removed from the host's models folder. That is the host's own copy: the original file you picked is not touched.</value></data>
@@ -848,7 +848,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manual</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Pair a PC first.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Remove from list</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Delete this partly downloaded file</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Delete partial file</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Delete</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Move download down in queue</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Move down</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Move download up in queue</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Move up</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Retry this failed download</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Retry</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Retry</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Browse models</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Browse models</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open active downloads on the Models page</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open Downloads</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Download models</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Browse installed and available models</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Models</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Models</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Download queue</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>No active, queued, or paused downloads right now.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Manage active, queued, paused, and failed downloads</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Partial files</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pause all active and queued downloads</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pause all</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Pause all</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Resume all paused and failed downloads</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resume all</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Resume all</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Delete partial file for {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Move {0} down in queue</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Move {0} up in queue</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Retry downloading {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Delete the partly downloaded file ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Delete</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Keep</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Delete partial file?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>{0} h {1} min left</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>{0} min left</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>{0} s left</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Downloading</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Verifying</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>No active or paused downloads.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} active · {1} paused · {2} failed</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} downloading · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} of {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Forget this model from the list without deleting or changing the file on disk</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Forget this model from the list without deleting or changing the file on disk</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pick a folder to watch for model files. Found models are used in place without copying.</value></data>
@@ -880,8 +933,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Model search did not finish: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Searching for models... {0} found so far</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Searching for models...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Missing</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>This model file is no longer at its original path on disk. Choose Remove from list to forget it.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Missing, relink or remove</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>This model file is no longer at its original path on disk. Choose Relink to pick its new location, or Remove from list to forget it.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Remove watched folder {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>From ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Found on this PC</value></data>
@@ -891,11 +944,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>From LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>From Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Watched folder</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting or changing any file on disk</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting or changing any file on disk</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pick the new location of this linked model file on disk</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pick the new location of this linked model file on disk</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Relink...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Relink {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copy into Host&apos;s folder</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copy {0} ({1}) into Portal AI Host&apos;s own models folder? The original file stays where it is.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copy into Host&apos;s folder ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Make a separate copy inside Portal AI Host&apos;s own models folder. The original file stays untouched.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copy into Host&apos;s folder?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>Linked {0} in place without copying.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Linking your model in place...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Linked</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>From Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>From Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Unsupported</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>This GGUF file could not be read or uses an unsupported version.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>This GGUF model is for image or video diffusion and cannot run in the chat engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>This model file format is not supported directly by Portal AI Host (GGUF is required).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Safetensors format is not supported directly by Portal AI Host (GGUF is required).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>A part of this split model is missing. Keep all of its files in the same folder.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>The parts of this split model do not match each other or contain no model data.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Local AI engine and shared model manager for your PC.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Private chat and document assistant powered by your PC.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Modern file explorer with instant preview and local AI tools.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Generate images, video clips, and short films with local AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Record meetings locally and turn transcripts into clear notes.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Create and explore music locally on your PC.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Read, annotate, sign, and edit PDFs offline on your PC.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Mark up and measure construction PDF drawings on your PC.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Measure quantities and counts on construction PDF drawings.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Fast offline dictation and transcription across your apps.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>See all apps</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>See all apps</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the Apps page to view all companion apps</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>More Portal AI apps</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Discover and open Portal companion apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Could not open app</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check again which Portal apps are installed on this PC</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check again which Portal apps are installed on this PC</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Restore dismissed suggestions</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Show previously dismissed companion app suggestions again</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Restore dismissed suggestions</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Companion Portal apps that work with Portal AI Host on this PC.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, checking install status</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Dismiss suggestion for {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Get {0} free in the Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Installed · Open {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Checking...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Dismiss suggestion</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Get it free in the Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Installed · Open</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Could not open {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Get {0} free in the Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Open {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Unpair this PC?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>This laptop will forget {0} and stop using it. Models and downloads are not touched. You can pair again later.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Unpair</value></data>
@@ -945,6 +1057,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open the Microsoft Store page to update Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the Microsoft Store page to update Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Update</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Split model parts found</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Models grouped</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Fix: group into one model</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fix: group into one model</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} split model set(s) are registered as separate parts. Grouping combines them into one model without deleting any files.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>Grouped {0} split model(s) into single entries. Every file on disk was kept untouched.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Needs {0} GB of graphics memory with CPU offload; {1} GB recommended.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Needs {0} GB of graphics memory with CPU offload.</value></data>
@@ -1069,8 +1187,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Require the relay to check devices before they connect</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Free the memory used by the model. The model file stays on disk.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Free the memory used by the model. The model file stays on disk.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Browse every model that can be downloaded</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Browse every model that can be downloaded</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Find a model to download</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Find a model to download</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Show a notice when an app asks for permission</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose when the relay is used to reach the home PC</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Health checks</value></data>
@@ -1148,7 +1266,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Use GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1187,8 +1305,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>For a model in several parts, pick any part; the rest are found for you.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>For a model in several parts, pick any part; the rest are found for you.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1225,7 +1343,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Delete model</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1832,4 +1950,164 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variable Graphics Memory: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>You can raise Variable Graphics Memory in AMD Adrenalin or your PC&apos;s BIOS to let larger models run on the GPU.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Failed: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Failed · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Selected</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Loaded</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Failed: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Copy details</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Copy details</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>That did not work</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model failed to load</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Copy details</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy diagnostic details to the clipboard</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Load model</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Unload model</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Stop host (keep window open)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Graphics memory: {0} dedicated + {1} shared ({2} usable)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} dedicated + {1} shared ({2} usable)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Uses shared memory; leaves less RAM for Windows/apps</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>The AI engine rejected an argument ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>The AI engine stopped with an error: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>The AI engine stopped unexpectedly (code {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Find a model to download</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Find a model to download</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Find a model to download</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Find a model to download</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} parts, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Parts missing: {0} of {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Find it...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Locate the missing parts of this model on disk</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Locate the missing parts of this model on disk</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Find missing parts for {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Relink from folder...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} will be taken off the list. Its files are missing on disk, so no files are deleted.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} removed from the list (no files deleted).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Removed from list</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU memory {0} ({1} free) + shared {2} (slower)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU memory {0} ({1} free)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} free) + shared {2} (slower)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} free)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Context length</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallel chats</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Desktop memory reserve</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Use safe settings</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Load anyway</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Pick a smaller option</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>This network is set to Public in Windows, so other devices on it can't see or reach this PC.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Network profile is Public; Windows Firewall blocks incoming local device connections on Public networks.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Firewall may be blocking incoming Private-network connections on port {0}. Allow Portal AI Host when prompted or in Windows Security.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Firewall allows incoming Private-network connections on port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k default, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} tokens)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, or 2 with 20% headroom)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Uses safe auto defaults (32k context, 1-2 parallel slots when spare &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Estimated GPU memory: {0} (desktop reserve kept free: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Desktop reserve kept free: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Custom context/parallel total: {0} tokens, estimated GPU memory {1} (desktop reserve: {2}). Larger values need more VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Custom context/parallel total: {0} tokens (desktop reserve kept free: {1}). Larger values need more VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>This setting would leave less than the {0} Windows display/DWM reserve free and could freeze the screen. Use safe settings or choose a smaller context or model.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>This model and context would leave less than the Windows display/DWM reserve free. Use safe settings or choose a smaller model.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>This model won't fit in GPU memory</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>About {0} GB will run from shared memory, so replies {1}. Choose a smaller model or a shorter context to keep it fast.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Open network settings</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Context length</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallel chats</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Use safe settings</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Load anyway</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pick a smaller option</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancel model load</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop loading this model</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximum conversation tokens kept in memory per chat slot. Larger values use more graphics memory.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>How many chats can run at the same time. Each extra slot multiplies the context memory needed.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Graphics driver is freeing memory</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Model load timed out after {0}s before the engine became ready.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Model load timed out before the engine became ready.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Loading model... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Loading model... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Models use {2} linked ({0}). {1} free on that drive.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Models use {2} in {0} ({3} linked). {1} free on that drive.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>The graphics driver is still freeing memory; restart Windows if it doesn't clear</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Low free space on Windows drive</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Drive {0} has {1} free (less than {2}). Loading a large Vulkan unified-memory model can expand the Windows pagefile heavily; free space on {0} to avoid load failures.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Engine features</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Turn bundled llama-server capabilities on or off. Options not supported by the installed engine binary are disabled automatically.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Some features are disabled because the installed engine build does not advertise them.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Vision projector</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vision projector</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Attach companion multimodal projectors (--mmproj) so vision models can read pictures.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Attach companion multimodal projectors (--mmproj) so vision models can read pictures.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>On by default. Wires companion mmproj GGUF files via --mmproj when loading vision models. Turn off to run vision models text-only and save memory.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Tool calling and JSON schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tool calling and JSON schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Enable Jinja chat templates (--jinja), tool calling, JSON schema, and grammar-constrained output.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enable Jinja chat templates (--jinja), tool calling, JSON schema, and grammar-constrained output.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>On by default. Passes --jinja and supports OpenAI tools, response_format JSON schemas, and GBNF grammars (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embeddings and reranking</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embeddings and reranking</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Expose /v1/embeddings and /v1/rerank using --embeddings and --reranking when supported.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Expose /v1/embeddings and /v1/rerank using --embeddings and --reranking when supported.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>On by default. Enables text embeddings and document reranking endpoints for local apps when supported by the engine build.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Multi-model router mode</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Multi-model router mode</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Serve multiple models from your models folder on demand using llama-server router mode (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Serve multiple models from your models folder on demand using llama-server router mode (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Off by default. Uses --models-dir, --models-max, and --models-autoload so llama-server can switch between installed models automatically.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Speculative decoding</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Speculative decoding</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Speed up text generation by pairing the active chat model with a smaller draft model (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Speed up text generation by pairing the active chat model with a smaller draft model (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Off by default. Uses a smaller installed chat model as a draft model (--model-draft) to propose tokens faster when supported.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Draft model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Draft model</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatic (smallest installed)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>App menu</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Close this panel</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Close this panel</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
 </root>

@@ -37,8 +37,14 @@ public sealed record ModelCatalogView(
     /// <summary>Disk space the models in the current folder use.</summary>
     public long ModelsBytes { get; init; }
 
+    /// <summary>Disk space used by linked (external/in-place) models outside the host's downloaded store.</summary>
+    public long LinkedModelsBytes { get; init; }
+
     /// <summary>False when the host has no trusted model list: only installed models are shown.</summary>
     public bool CatalogueAvailable { get; init; } = true;
+
+    /// <summary>Number of split-GGUF sequences registered as separate orphan entries in store.json.</summary>
+    public int OrphanSplitCount { get; init; }
 }
 
 /// <summary>Raised by a host control when the host cannot be reached.</summary>
@@ -67,6 +73,15 @@ public interface IHostControl
     /// <summary>The host says the tray icon was clicked: show the small status pop-up.</summary>
     event Action<TrayPopupEvent>? TrayPopup;
 
+    /// <summary>The host is stopping from the tray menu (true = Exit all, false = Stop host and keep window open).</summary>
+    event Action<bool>? HostStopping;
+
+    /// <summary>The host asks the connected window to show and bring itself forward (optional page tag).</summary>
+    event Action<string?>? ShowWindowRequested;
+
+    /// <summary>Sends localized tray menu labels to the host.</summary>
+    Task SetTrayLabelsAsync(TrayLabelsCommand labels, CancellationToken ct = default) => Task.CompletedTask;
+
     /// <summary>Paired devices, the pairing code or the network listener changed on the host: read <see cref="GetRemoteAsync"/> again.</summary>
     event Action? RemoteChanged;
 
@@ -93,6 +108,9 @@ public interface IHostControl
     /// <summary>Loads the active chat model now.</summary>
     Task LoadEngineAsync(CancellationToken ct = default);
 
+    /// <summary>Cancels an in-progress chat model load and terminates the loading engine process cleanly.</summary>
+    Task CancelLoadEngineAsync(CancellationToken ct = default) => UnloadEngineAsync(ct);
+
     /// <summary>Unloads the chat model now (stops the engine; model files are never touched).</summary>
     Task UnloadEngineAsync(CancellationToken ct = default);
     Task<IReadOnlyList<PendingApproval>> ListApprovalsAsync(CancellationToken ct = default);
@@ -110,6 +128,14 @@ public interface IHostControl
     Task ResumeDownloadAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>Stops a download and has the host remove the partial files it made.</summary>
     Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default);
+    /// <summary>Stops a download and optionally deletes or keeps the partial files it made.</summary>
+    Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default) => CancelDownloadAsync(catalogueId, ct);
+    /// <summary>Pauses all active and queued downloads, keeping partial files.</summary>
+    Task PauseAllDownloadsAsync(CancellationToken ct = default) => Task.CompletedTask;
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    Task ResumeAllDownloadsAsync(CancellationToken ct = default) => Task.CompletedTask;
+    /// <summary>Moves an active or queued download to <paramref name="targetIndex"/> (0-based).</summary>
+    Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default) => Task.CompletedTask;
     /// <summary>Has the host remove a model (its own files only; a file added in place is only forgotten).</summary>
     Task RemoveModelAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>
@@ -124,8 +150,19 @@ public interface IHostControl
     Task RemoveDamagedModelAsync(string catalogueId, CancellationToken ct = default);
     /// <summary>Has the host re-hash an installed model against the model list. Read-only; progress arrives as <see cref="StoreProgress"/>.</summary>
     Task VerifyModelAsync(string catalogueId, CancellationToken ct = default);
-    /// <summary>"Add your own model": has the host copy a .gguf file into its models folder. Progress and the result arrive as <see cref="StoreProgress"/> (operation import). The original is only read.</summary>
+    /// <summary>
+    /// "Add your own model": by default links a .gguf file in place without copying (<see cref="ImportModelAsync(string, bool, CancellationToken)"/> with <c>copyIntoStore = false</c>);
+    /// when <c>copyIntoStore</c> is true, copies it into the host's models folder. Progress and the result arrive as <see cref="StoreProgress"/> (operation import). The original is only read.
+    /// </summary>
     Task ImportModelAsync(string path, CancellationToken ct = default);
+    Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default) => ImportModelAsync(path, ct);
+    Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default) =>
+        paths.Count > 0 ? ImportModelAsync(paths[0], copyIntoStore, ct) : Task.CompletedTask;
+
+    /// <summary>Updates the file path(s) of a missing linked model in place without copying or deleting files.</summary>
+    Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default) => Task.CompletedTask;
+    Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default) =>
+        paths.Count > 0 ? RelinkModelAsync(catalogueId, paths[0], ct) : Task.CompletedTask;
     /// <summary>The models folder, to open in Explorer. The host changes nothing.</summary>
     Task<string> GetStoreFolderAsync(CancellationToken ct = default);
     /// <summary>Moves the models to a folder (the host adds its own "Portal AI Host Models" subfolder); progress arrives as <see cref="StoreProgress"/>.</summary>
@@ -302,6 +339,10 @@ public interface IHostControl
 
     /// <summary>Removes a watched model folder from Settings without touching any files on disk.</summary>
     Task<IReadOnlyList<string>> RemoveWatchedFolderAsync(string path, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<string>>([]);
+
+    /// <summary>Merges broken orphan split-GGUF records in store.json into single models without deleting any files.</summary>
+    Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default) =>
+        Task.FromResult(new GroupSplitModelsResult());
     /// <summary>Paired Portal AI Host peer backends on the LAN.</summary>
     Task<PeerHostListing> GetPeerHostsAsync(CancellationToken ct = default);
 
@@ -331,6 +372,11 @@ public sealed record TryItStats(long? FirstTokenMs, long TotalMs, long Tokens, d
 public interface IModelFilePicker
 {
     Task<string?> PickModelFileAsync();
+    async Task<IReadOnlyList<string>> PickModelFilesAsync()
+    {
+        var single = await PickModelFileAsync().ConfigureAwait(false);
+        return string.IsNullOrEmpty(single) ? [] : [single];
+    }
     Task<string?> PickFolderAsync() => Task.FromResult<string?>(null);
 }
 
@@ -398,6 +444,8 @@ public interface IStrings
 public interface IDialogService
 {
     Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText);
+    Task<bool> ConfirmAsync(string title, string body, string confirmText, string cancelText, bool defaultConfirm) =>
+        ConfirmAsync(title, body, confirmText, cancelText);
 }
 
 /// <summary>Small values the window remembers between runs (for example that first-run setup is done).</summary>

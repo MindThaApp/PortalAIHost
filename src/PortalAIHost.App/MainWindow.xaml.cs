@@ -1,9 +1,12 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Portal.AiHost.Contracts;
+using Portal.Shell.Flyouts;
 using PortalAIHost.App.Pages;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
+using WinRT.Interop;
 
 namespace PortalAIHost.App;
 
@@ -12,10 +15,15 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     private readonly ShellViewModel _shell = AppServices.Shell;
     private readonly Windows.UI.ViewManagement.UISettings _uiSettings = new();
     private readonly Windows.UI.ViewManagement.AccessibilitySettings _access = new();
+    private readonly IntPtr _hwnd;
+    private WindowLifecycleSubclass? _lifecycle;
     private bool _firstRunShown;
     private readonly CancellationTokenSource _updateCts = new();
     private bool _updateStarted;
     private string? _updateVersion;
+    private bool _closed;
+    private bool _allowClose;
+    private bool _initializing = true;
     private AppearancePrefs _prefs = AppearancePrefs.Default;
 
     public CommandPaletteViewModel Palette { get; }
@@ -25,6 +33,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Palette = new CommandPaletteViewModel(AppServices.Strings, BuildPaletteItems);
         Palette.Closed += () => ContentFrame.Focus(FocusState.Programmatic);
         InitializeComponent();
+        Bindings?.Initialize();
+        _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
         AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
         Title = AppServices.Strings.Get("Vm_AppTitle");
@@ -33,8 +43,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
         Root.ActualThemeChanged += (_, _) => ApplyTitleBarColours();
-        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateCaptionRegions(); };
-        Root.SizeChanged += (_, _) => UpdateCaptionRegions();
+        Root.Loaded += (_, _) => { ApplyTitleBarColours(); UpdateTitleBarLayout(); UpdateCaptionRegions(); };
+        Root.SizeChanged += (_, _) => { UpdateTitleBarLayout(); UpdateCaptionRegions(); };
         AppMenuButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         PaletteButton.SizeChanged += (_, _) => UpdateCaptionRegions();
         AppServices.Appearance = this;
@@ -48,16 +58,52 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         // (AccessibilitySettings.HighContrastChanged cannot be subscribed to in an unpackaged run; UISettings can.)
         try { _uiSettings.ColorValuesChanged += (_, _) => AppServices.Ui.Post(() => Apply(_prefs)); }
         catch (System.Runtime.InteropServices.COMException) { }
+        _lifecycle = new WindowLifecycleSubclass(_hwnd, subclassId: 100);
+        _lifecycle.ActivateChanged += (active, otherHwnd) => FlyoutWindowTeardown.RunSafe("main-wm-activate", () =>
+        {
+            if (active || _closed) return;
+            var fg = otherHwnd != IntPtr.Zero ? otherHwnd : FlyoutWindowTeardown.GetForegroundNative();
+            if (!FlyoutWindowTeardown.IsOwnedPopup(fg, _hwnd) && fg != _hwnd)
+            {
+                DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.Deactivated);
+            }
+        });
+        _lifecycle.SystemLifecycleEvent += reason => FlyoutWindowTeardown.RunSafe("main-sys-event", () =>
+        {
+            if (!_closed)
+            {
+                DismissMainTransientPopups(dismissTrayFlyouts: true, reason);
+            }
+        });
+        AppWindow.Closing += (_, e) =>
+        {
+            if (ShouldHideOnClose())
+            {
+                e.Cancel = true;
+                AppServices.Ui.Post(HideToTray);
+            }
+        };
         AddShortcuts();
+        Root.AddHandler(UIElement.PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(OnRootPointerPressedForNonModal), handledEventsToo: true);
         Closed += (_, _) =>
         {
+            _closed = true;
+            DismissAll();
+            AppServices.Dialogs.NonModalHost = null;
+            AppServices.Dialogs.Root = null;
+            DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.WindowClosing);
+            FlyoutWindowTeardown.ClearBackdropAndShadow(this, _hwnd);
+            _lifecycle?.Dispose();
+            _lifecycle = null;
             // A removal of app access still waiting out its undo time is sent now, so it is never lost.
             try { Task.Run(_shell.FlushAsync).Wait(TimeSpan.FromSeconds(3)); }
             catch (AggregateException) { }
             _updateCts.Cancel();
             _shell.Dispose();
         };
-        AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(
+            AppOptions.WindowWidth ?? 1100,
+            AppOptions.WindowHeight ?? 760));
         if (AppOptions.OffScreen)
             AppWindow.Move(new Windows.Graphics.PointInt32(-3000, 100));
         if (AppOptions.ShotDir is { Length: > 0 } shotDir) StartShotWatcher(shotDir);
@@ -75,7 +121,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         if (_updateStarted || _shell.ShowFirstRun) return;
         _updateStarted = true;
-        _ = Task.Run(async () =>
+        Task.Run(async () =>
         {
             try
             {
@@ -91,7 +137,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             catch (OperationCanceledException)
             {
             }
-        });
+        }).Observe("app.update_check");
     }
 
     private void OnUpdateClick(object sender, RoutedEventArgs e)
@@ -105,7 +151,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         if (_updateVersion is not { } version) return;
         _updateVersion = null;
-        _ = Task.Run(() => AppServices.UpdateNudge.Dismiss(version));
+        Task.Run(() => AppServices.UpdateNudge.Dismiss(version)).Observe("app.update_dismiss");
     }
 
     /// <summary>Makes the caption buttons match the app theme (and follow it when it changes).</summary>
@@ -141,10 +187,27 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         tb.ButtonPressedForegroundColor = fg;
     }
 
+    private void DismissMainTransientPopups(bool dismissTrayFlyouts, FlyoutDismissReason reason)
+    {
+        if (dismissTrayFlyouts)
+        {
+            FlyoutInstanceRegistry.Shared.DismissAll(reason);
+        }
+
+        if (Palette.IsOpen)
+        {
+            Palette.Close();
+        }
+
+        DismissTransientFlyouts();
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
+    }
+
     /// <summary>Applies theme, material, corners, density, text size and motion to the window. Called live from Settings.</summary>
     public void Apply(AppearancePrefs prefs)
     {
         _prefs = prefs;
+        if (_closed || FlyoutWindowTeardown.IsBackdropSuspended(this)) return;
         Root.RequestedTheme = prefs.Theme switch
         {
             ThemeChoice.Light => ElementTheme.Light,
@@ -161,6 +224,43 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AppearanceMetrics.Instance.Set(prefs);
         ContentFrame.FontSize = AppearanceMath.BodyFontSize(prefs.TextStep);
         ApplyTitleBarColours();
+    }
+
+    private void UpdateTitleBarLayout()
+    {
+        var width = Root.ActualWidth;
+        if (width <= 0) return;
+        UpdateNonModalLayout(width);
+
+        // Compact the title bar search pill at narrow widths so it never collides with TitleText or caption buttons.
+        PaletteShortcutBadge.Visibility = width >= 580 ? Visibility.Visible : Visibility.Collapsed;
+        PaletteTriggerLabel.Visibility = width >= 440 ? Visibility.Visible : Visibility.Collapsed;
+        PaletteTriggerLabel.MaxWidth = width < 580 ? 110 : 180;
+        TitleText.Visibility = width >= 400 ? Visibility.Visible : Visibility.Collapsed;
+
+        if (AppWindowTitleBar.IsCustomizationSupported() && Root.XamlRoot is { } xr)
+        {
+            var scale = Math.Max(1.0, xr.RasterizationScale);
+            var leftDip = AppWindow.TitleBar.LeftInset / scale;
+            var rightDip = AppWindow.TitleBar.RightInset / scale;
+            var rtl = Root.FlowDirection == FlowDirection.RightToLeft;
+            TitleLeadingInset.Width = new GridLength(rtl ? rightDip : leftDip);
+            TitleTrailingInset.Width = new GridLength(rtl ? leftDip : rightDip);
+        }
+    }
+
+    private void OnAppMenuFlyoutOpening(object? sender, object e)
+    {
+        UiDirection.ApplyToFlyout(sender as Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase);
+    }
+
+    private void OnPaletteContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        if (args.Item is CommandPaletteItem item && args.ItemContainer is not null)
+        {
+            var label = item.HasShortcut ? $"{item.Title}, {item.Group}, {item.Shortcut}" : $"{item.Title}, {item.Group}";
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(args.ItemContainer, label);
+        }
     }
 
     private bool ReducedMotion => AppearanceMath.ReducedMotion(_prefs.Motion, _uiSettings.AnimationsEnabled);
@@ -231,6 +331,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private void TogglePalette()
     {
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
         Palette.Toggle();
         if (Palette.IsOpen)
         {
@@ -337,19 +438,42 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
     {
         while (Root.XamlRoot is null) await Task.Delay(20);
         AppServices.Dialogs.Root = Root.XamlRoot;
+        AppServices.Dialogs.NonModalHost = this;
         AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
-        _shell.ClientLink.FallbackPromptRequested += () => _ = ClientFlows.ShowFallbackPromptAsync();
+        _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
+#if DEBUG
+        if (AppOptions.FallbackPrompt && AppServices.Host is FakeHostControl fake)
+        {
+            fake.ClientMode = true;
+            fake.SavedPairing = true;
+            fake.ClientLinkState = "unreachable";
+            fake.FallbackPromptPending = true;
+        }
+#endif
         Nav.SelectedItem = Nav.MenuItems[0];
         AppServices.NavigateTo = SelectPage;
-        await _shell.InitializeAsync();
+        try
+        {
+            await _shell.InitializeAsync();
+#if DEBUG
+            if (AppOptions.FallbackPrompt)
+            {
+                await _shell.ClientLink.RefreshAsync();
+            }
+#endif
+        }
+        finally
+        {
+            _initializing = false;
+        }
         AppServices.Ui.Post(ApplyFirstRun);
         AppServices.Ui.Post(() => OpenStartPage());
         AppServices.Ui.Post(() =>
         {
             if (!_shell.PairOnStart || _shell.ShowFirstRun) return;
             _shell.PairOnStart = false;
-            _ = ClientFlows.PairHomePcAsync();
+            ClientFlows.PairHomePcAsync().Observe("app.pair_home_pc");
         });
         await _shell.PumpApprovalsAsync();
     }
@@ -371,9 +495,9 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         if (ContentFrame.Content is SettingsPage settings) settings.ShowPendingSection();
 
         // Already on Models: the page does not reload, so filter it now.
-        if (tag == "models" && ContentFrame.Content is ModelsPage models)
+        if (tag == "models" && AppServices.PendingModelsCategory is { } pendingCat && ContentFrame.Content is ModelsPage models)
         {
-            models.ViewModel.ApplyCategoryLink(AppServices.PendingModelsCategory);
+            models.ViewModel.ApplyCategoryLink(pendingCat);
             AppServices.PendingModelsCategory = null;
         }
     }
@@ -394,12 +518,15 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private void ApplyFirstRun()
     {
+        if (_closed || _allowClose) return;
         if (_shell.ShowFirstRun && !_firstRunShown)
         {
             // The welcome is its own window; the main window stays out of sight until it closes.
             _firstRunShown = true;
             HideForWelcome();
-            WindowShow.Open(new WelcomeWindow());
+            var welcome = new WelcomeWindow();
+            AppServices.WelcomeWindowOpened?.Invoke(welcome);
+            WindowShow.Open(welcome);
         }
         else if (!_shell.ShowFirstRun && _firstRunShown)
         {
@@ -417,23 +544,82 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
 
     private bool _hidden;
 
+    /// <summary>True while the main window is hidden in the tray (or hidden for welcome).</summary>
+    public bool IsHiddenToTray => _hidden && !_closed;
+
+    private bool ShouldHideOnClose() => !_allowClose && !_closed && (_shell.Connected || _shell.Starting || _initializing);
+
+    /// <summary>Hides the main window to the tray while keeping the host and tray icon alive.</summary>
+    public void HideToTray()
+    {
+        if (_closed || _hidden) return;
+        AppServices.Dialogs.Current?.Hide();
+        HideWindowCore(clearBackdrop: false);
+    }
+
     /// <summary>Hides the main window while the welcome is open (also used at launch on a new install, so it never flashes).</summary>
-    public void HideForWelcome()
+    public void HideForWelcome() => HideWindowCore(clearBackdrop: true);
+
+    private void HideWindowCore(bool clearBackdrop)
     {
         _hidden = true;
-        AppWindow.Hide();
+        DismissMainTransientPopups(dismissTrayFlyouts: false, FlyoutDismissReason.ProgrammaticHide);
+        FlyoutWindowTeardown.SafeHide(this, _hwnd, clearBackdrop: clearBackdrop);
+    }
+
+    /// <summary>Shows and restores the main window from the tray or minimized state.</summary>
+    public void ShowFromTray(bool activate = true)
+    {
+        if (_closed) return;
+        if (_hidden)
+        {
+            _hidden = false;
+            FlyoutWindowTeardown.PrepareShow(this, _hwnd);
+            Apply(_prefs);
+        }
+
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+        {
+            presenter.Restore();
+        }
+
+        var shouldActivate = activate && !AppOptions.NoActivate;
+        FlyoutWindowTeardown.RestoreAndShow(_hwnd, shouldActivate);
+        if (!shouldActivate)
+        {
+            AppWindow.Show(false);
+        }
+        else
+        {
+            AppWindow.Show();
+            Activate();
+            _ = FlyoutWindowTeardown.TryForceForeground(_hwnd);
+        }
+    }
+
+    /// <summary>Permits closing (bypasses close-to-tray) and closes the window cleanly for full app exit.</summary>
+    public void AllowCloseAndClose()
+    {
+        if (_closed) return;
+        _allowClose = true;
+        AppServices.Dialogs.Current?.Hide();
+        DismissAll();
+        if (_hidden)
+        {
+            FlyoutWindowTeardown.PrepareShow(this, _hwnd);
+        }
+        try { SystemBackdrop = null; }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException) { }
+        if (!FlyoutWindowTeardown.PostCloseNative(_hwnd))
+        {
+            Close();
+        }
     }
 
     private void ShowAgain()
     {
         if (!_hidden) return;
-        _hidden = false;
-        if (AppOptions.NoActivate) AppWindow.Show(false);
-        else
-        {
-            AppWindow.Show();
-            Activate();
-        }
+        ShowFromTray(activate: !AppOptions.NoActivate);
     }
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
@@ -450,6 +636,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         {
             "models" => typeof(ModelsPage),
             "apps" => typeof(AppsPage),
+            "suiteapps" => typeof(SuiteAppsPage),
             "devices" => typeof(DevicesPage),
             "tryit" => typeof(TryItPage),
             "settings" => typeof(SettingsPage),
@@ -458,6 +645,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             _ => typeof(HomePage),
         };
         if (ContentFrame.CurrentSourcePageType == page) return;
+        DismissTransientFlyouts();
+        FlyoutWindowTeardown.DismissOpenLightDismissPopups(Content?.XamlRoot);
         // Slides are skipped when Windows animations are off or the user chose reduced motion.
         Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo info = ReducedMotion
             ? new Microsoft.UI.Xaml.Media.Animation.SuppressNavigationTransitionInfo()

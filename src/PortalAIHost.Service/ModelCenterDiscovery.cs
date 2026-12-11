@@ -24,6 +24,69 @@ internal sealed partial class ModelCenter
     /// <summary>Optional path to persist dismissed external model paths so startup auto-detect does not re-add removed items.</summary>
     public string? DismissedPathsFile { get; init; }
 
+    /// <summary>Startup discovery options passed by HostShell, used to bound split-set search roots (and test overrides).</summary>
+    public DiscoveryOptions? StartupDiscoveryOptions { get; set; }
+
+    internal IReadOnlyList<string> SearchRootsForSplitDiscovery(DiscoveryOptions? options = null)
+    {
+        var effective = options ?? StartupDiscoveryOptions;
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var roots = new List<string>();
+        void Add(string? p)
+        {
+            if (string.IsNullOrWhiteSpace(p))
+            {
+                return;
+            }
+
+            try
+            {
+                var full = Path.GetFullPath(p);
+                if (seen.Add(full) && Directory.Exists(full))
+                {
+                    roots.Add(full);
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
+            {
+            }
+        }
+
+        // Prefer user-watched folders first, then our own models folder, then other known locations.
+        foreach (var w in _settings().WatchedModelFolders ?? [])
+        {
+            Add(w);
+        }
+
+        if (effective is not null)
+        {
+            foreach (var w in effective.WatchedFolders)
+            {
+                Add(w);
+            }
+        }
+
+        Add(_store?.Location.Path);
+        Add(effective?.ExcludeStoreRoot);
+
+        if (effective?.KnownLocationsOverride is { } overrides)
+        {
+            foreach (var loc in overrides)
+            {
+                Add(loc.Path);
+            }
+        }
+        else
+        {
+            foreach (var loc in ModelDiscoveryScanner.DefaultKnownLocations())
+            {
+                Add(loc.Path);
+            }
+        }
+
+        return roots;
+    }
+
     internal void LoadDismissedPaths()
     {
         if (string.IsNullOrEmpty(DismissedPathsFile) || !File.Exists(DismissedPathsFile))
@@ -71,6 +134,24 @@ internal sealed partial class ModelCenter
         }
 
         SaveDismissedPaths(snapshot);
+    }
+
+    private void ClearDismissedPath(string filePath)
+    {
+        List<string>? snapshot = null;
+        var full = Path.GetFullPath(filePath);
+        lock (_discoverySync)
+        {
+            if (_dismissedPaths.Remove(full))
+            {
+                snapshot = [.. _dismissedPaths];
+            }
+        }
+
+        if (snapshot is not null)
+        {
+            SaveDismissedPaths(snapshot);
+        }
     }
 
     private void ClearDismissedUnder(string? folder)
@@ -148,8 +229,10 @@ internal sealed partial class ModelCenter
 
         LoadDismissedPaths();
         var effective = BuildOptions(options);
+        StartupDiscoveryOptions = effective;
         var token = _discoveryLifetime.Token;
         var task = Task.Run(() => RunStartupDiscoveryAsync(effective, token), CancellationToken.None);
+        task.Observe("model.startup_discovery");
         lock (_discoverySync)
         {
             _startupDiscoveryTask = task;
@@ -162,6 +245,52 @@ internal sealed partial class ModelCenter
     {
         try
         {
+            var searchRoots = SearchRootsForSplitDiscovery(options);
+            var watchedFolders = (_settings().WatchedModelFolders ?? [])
+                .Concat(options.WatchedFolders)
+                .Where(w => !string.IsNullOrWhiteSpace(w))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (_store is IModelStoreDiscovery reconcile)
+            {
+                var reconciled = await reconcile.ReconcileStartupAsync(searchRoots, watchedFolders, ct).ConfigureAwait(false);
+                if (reconciled.ChangedModels.Count > 0 || reconciled.IdRedirects.Count > 0)
+                {
+                    _lastStored = null;
+                    if (Hooks?.ReconcileActive is { } reconcileActive)
+                    {
+                        await reconcileActive(reconciled.IdRedirects, ct).ConfigureAwait(false);
+                    }
+                    else if (Hooks?.RefreshActive is { } refreshActive)
+                    {
+                        await refreshActive(ct).ConfigureAwait(false);
+                    }
+
+                    await PushDiscoveryAsync(new DiscoveryProgressEvent
+                    {
+                        State = StoreStates.Done,
+                        Fraction = 1,
+                        FoundCount = reconciled.ChangedModels.Count,
+                    }).ConfigureAwait(false);
+                }
+            }
+
+            if (_store is IModelStoreDiscovery revalidate)
+            {
+                // Entries marked unsupported by an older, stricter check may be usable now; no user action needed.
+                var fixedModels = await revalidate.RevalidateUnsupportedAsync(ct).ConfigureAwait(false);
+                if (fixedModels.Count > 0)
+                {
+                    _lastStored = null;
+                    await PushDiscoveryAsync(new DiscoveryProgressEvent
+                    {
+                        State = StoreStates.Done,
+                        Fraction = 1,
+                        FoundCount = fixedModels.Count,
+                    }).ConfigureAwait(false);
+                }
+            }
+
             var result = await ModelDiscoveryScanner.ScanKnownLocationsAsync(options, progress: null, ct).ConfigureAwait(false);
             if (_disposed || ct.IsCancellationRequested)
             {
@@ -174,6 +303,18 @@ internal sealed partial class ModelCenter
                 var registered = await discovery.RegisterDiscoveredAsync(filtered, ct).ConfigureAwait(false);
                 if (registered.Count > 0)
                 {
+                    // Run reconciliation once more in case a freshly discovered entry can complete/merge an existing set.
+                    var postReconcile = await discovery.ReconcileStartupAsync(searchRoots, watchedFolders, ct).ConfigureAwait(false);
+                    if (Hooks?.ReconcileActive is { } reconcileActive)
+                    {
+                        await reconcileActive(postReconcile.IdRedirects, ct).ConfigureAwait(false);
+                    }
+                    else if (Hooks?.RefreshActive is { } refreshActive
+                        && (postReconcile.IdRedirects.Count > 0 || postReconcile.ChangedModels.Count > 0))
+                    {
+                        await refreshActive(ct).ConfigureAwait(false);
+                    }
+
                     _lastStored = null;
                     await PushDiscoveryAsync(new DiscoveryProgressEvent
                     {
@@ -189,6 +330,7 @@ internal sealed partial class ModelCenter
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
+            BackgroundTasks.Breadcrumb("model.startup_discovery_error");
         }
     }
 
@@ -256,14 +398,14 @@ internal sealed partial class ModelCenter
     {
         try
         {
-            var progress = new SyncDiscoveryProgress(p => _ = PushDiscoveryAsync(new DiscoveryProgressEvent
+            var progress = new SyncDiscoveryProgress(p => PushDiscoveryAsync(new DiscoveryProgressEvent
             {
                 State = StoreStates.Running,
                 Fraction = p.Fraction,
                 ScannedDirectories = p.ScannedDirectories,
                 FoundCount = p.FoundCount,
                 CurrentLocation = p.CurrentLocation,
-            }));
+            }).Observe("model.discovery_progress"));
 
             var result = deepDriveScan
                 ? await ModelDiscoveryScanner.ScanDrivesAsync(options, rootsOverride, progress, cts.Token).ConfigureAwait(false)

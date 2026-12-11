@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Niet genoeg schijfruimte</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Map wijzigen in Instellingen</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Downloaden</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Alle modellen bekijken</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Alle modellen bekijken</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Modellen downloaden</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Modellen downloaden</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>ACTIEF MODEL</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>VERBONDEN APPS</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Apparaten en apps bekijken</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>VERZOEKEN</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Geladen en gereed</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Wordt klaargemaakt...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Niet geladen. Het wordt geladen wanneer een app erom vraagt.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Geladen</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Laden…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Geselecteerd — wordt geladen wanneer nodig</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Blijft geladen, zodat antwoorden snel beginnen.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Maakt geheugen vrij na {0} minuten zonder verzoeken.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} apps kunnen dit model gebruiken</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Nu laden</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Dat is niet gelukt</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>VANDAAG</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Gereed · {0} geladen</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Geladen · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Bezig · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Bezig</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laden · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Gereed · {0} laadt wanneer erom wordt gevraagd</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Laden… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Geselecteerd · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Nog geen model</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Uit</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Vandaag geen verzoeken</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Details</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Map openen</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Eigen model toevoegen...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Kies een .gguf-bestand dat je al hebt. De host maakt een eigen kopie in de modellenmap. Er wordt een kopie gemaakt; je oorspronkelijke bestand wordt niet gewijzigd of verplaatst.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Kies een .gguf-bestand dat je al hebt. De host koppelt het ter plaatse zonder te kopiëren; je oorspronkelijke bestand wordt niet gewijzigd, verplaatst of verwijderd.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Door jou toegevoegd</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Onbekende geschiktheid: de host kan niet bepalen hoeveel geheugen dit model op je pc nodig heeft. Probeer het en kijk wat er gebeurt.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} wordt uit de modellenmap van de host verwijderd. Dat is de eigen kopie van de host: het oorspronkelijke bestand dat je koos, wordt niet aangeraakt.</value></data>
@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatisch</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Handmatig</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Koppel eerst een pc.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Uit lijst verwijderen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dit gedeeltelijk gedownloade bestand verwijderen</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deelbestand verwijderen</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download omlaag verplaatsen in wachtrij</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download omhoog verplaatsen in wachtrij</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mislukte download opnieuw proberen</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opnieuw</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Opnieuw</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Modellen bekijken</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellen bekijken</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Actieve downloads openen op de pagina Modellen</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Downloads openen</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Modellen downloaden</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geïnstalleerde en beschikbare modellen bekijken</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modellen</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Modellen</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Downloadwachtrij</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Momenteel geen actieve, wachtende of gepauzeerde downloads.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Actieve, wachtende, gepauzeerde en mislukte downloads beheren</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>Onvolledige bestanden</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alle actieve en wachtende downloads pauzeren</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alles pauzeren</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Alles pauzeren</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alle gepauzeerde en mislukte downloads hervatten</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alles hervatten</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Alles hervatten</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Deelbestand voor {0} verwijderen</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>{0} omlaag verplaatsen in wachtrij</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>{0} omhoog verplaatsen in wachtrij</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Downloaden van {0} opnieuw proberen</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Het gedeeltelijk gedownloade bestand ({0}) verwijderen?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Bewaren</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Deelbestand verwijderen?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>nog {0} u {1} min</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>nog {0} min</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>nog {0} s</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Geannuleerd</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Downloaden</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Mislukt</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Gepauzeerd</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>In wachtrij</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Controleren</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Geen actieve of gepauzeerde downloads.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} actief · {1} gepauzeerd · {2} mislukt</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} aan het downloaden · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} van {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Niet meer gebruiken</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder het bestand op schijf te verwijderen of te wijzigen</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies een map om op modelbestanden te controleren. Gevonden modellen worden ter plekke gebruikt zonder te kopiëren.</value></data>
@@ -870,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Zoeken naar modellen is niet voltooid: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Zoeken naar modellen... {0} gevonden</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Zoeken naar modellen...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Ontbreekt</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Dit modelbestand staat niet meer op het oorspronkelijke pad. Kies Uit lijst verwijderen om het te vergeten.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Ontbreekt, opnieuw koppelen of verwijderen</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Dit modelbestand staat niet meer op het oorspronkelijke pad op schijf. Kies Opnieuw koppelen om de nieuwe locatie te kiezen of Uit lijst verwijderen om het te vergeten.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Gevolgde map {0} verwijderen</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Van ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Gevonden op deze pc</value></data>
@@ -881,11 +934,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Van LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Van Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Gevolgde map</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder bestanden op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijder dit model uit de lijst zonder bestanden op schijf te verwijderen of te wijzigen</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies de nieuwe locatie van dit gekoppelde modelbestand op schijf</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies de nieuwe locatie van dit gekoppelde modelbestand op schijf</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Opnieuw koppelen...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>{0} opnieuw koppelen</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Kopiëren naar Host-map</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>{0} ({1}) kopiëren naar de eigen modellenmap van Portal AI Host? Het oorspronkelijke bestand blijft staan waar het staat.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Kopiëren naar Host-map ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Maakt een afzonderlijke kopie in de eigen modellenmap van Portal AI Host. Het oorspronkelijke bestand blijft onaangeroerd.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Kopiëren naar Host-map?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} ter plaatse gekoppeld zonder te kopiëren.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Model ter plaatse koppelen...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Gekoppeld</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Van Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Van Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Niet ondersteund</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>Dit GGUF-bestand kon niet worden gelezen of gebruikt een niet-ondersteunde versie.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Dit GGUF-model is voor beeld- of videodiffusie en werkt niet in de chat-engine.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Dit modelformaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Het Safetensors-formaat wordt niet rechtstreeks ondersteund door Portal AI Host (GGUF vereist).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Een deel van dit gesplitste model ontbreekt. Bewaar alle bestanden in dezelfde map.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>De delen van dit gesplitste model komen niet overeen of bevatten geen modelgegevens.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Lokale AI-engine en gedeeld modelbeheer voor uw pc.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Privéchat- en documentassistent aangedreven door uw pc.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Moderne verkenner met directe voorvertoning en lokale AI-tools.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Genereer afbeeldingen, videoclips en korte films met lokale AI.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Neem vergaderingen lokaal op en zet transcripties om in heldere notities.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Maak en verken muziek lokaal op uw pc.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Lees, annoteer, onderteken en bewerk PDF&apos;s offline op uw pc.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Annoteer en meet bouwtekeningen in PDF op uw pc.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Meet hoeveelheden en aantallen op bouwtekeningen in PDF.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Snel offline dicteren en transcriberen in al uw apps.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Alle apps bekijken</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alle apps bekijken</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de pagina Apps om alle bijbehorende apps te bekijken</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Meer Portal AI-apps</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ontdek en open bijbehorende Portal-apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apps</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Kan app niet openen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Controleer opnieuw welke Portal-apps op deze pc zijn geïnstalleerd</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Controleer opnieuw welke Portal-apps op deze pc zijn geïnstalleerd</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Genegeerde suggesties herstellen</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eerder gesloten suggesties voor bijbehorende apps opnieuw tonen</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Genegeerde suggesties herstellen</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Bijbehorende Portal-apps die op deze pc samenwerken met Portal AI Host.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, installatiestatus controleren</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Suggestie voor {0} sluiten</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Download {0} gratis in de Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Geïnstalleerd · {0} openen</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Controleren...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Suggestie sluiten</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Gratis downloaden in de Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Geïnstalleerd · Openen</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Kan {0} niet openen.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Download {0} gratis in de Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>{0} openen: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Deze pc ontkoppelen?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Deze laptop vergeet {0} en gebruikt hem niet meer. Modellen en downloads worden niet aangeraakt. Je kunt later opnieuw koppelen.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Ontkoppelen</value></data>
@@ -935,6 +1047,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open de pagina van Portal AI Host in de Microsoft Store om bij te werken</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open de pagina van Portal AI Host in de Microsoft Store om bij te werken</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Bijwerken</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Gesplitste modelonderdelen gevonden</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Modellen gegroepeerd</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Herstellen: groeperen tot één model</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Herstellen: groeperen tot één model</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} gesplitste modelset(s) zijn als afzonderlijke delen geregistreerd. Groeperen voegt ze samen tot één model zonder bestanden te verwijderen.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} gesplitste model(len) gegroepeerd tot afzonderlijke vermeldingen. Alle bestanden op schijf zijn ongewijzigd gebleven.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Binnenkort</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Heeft {0} GB videogeheugen nodig met CPU-ondersteuning; {1} GB wordt aanbevolen.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Heeft {0} GB videogeheugen nodig met CPU-ondersteuning.</value></data>
@@ -1059,8 +1177,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Vereis dat de relay apparaten controleert voordat ze verbinden</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Geef het geheugen vrij dat het model gebruikt. Het modelbestand blijft op schijf.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Blader door alle modellen die gedownload kunnen worden</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Blader door alle modellen die gedownload kunnen worden</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Toon een melding wanneer een app om toestemming vraagt</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies wanneer de relay wordt gebruikt om de thuis-pc te bereiken</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gezondheidscontroles</value></data>
@@ -1122,7 +1240,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>GPU gebruiken (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1161,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies bij een model in meerdere delen een willekeurig deel; de rest wordt automatisch gevonden.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies bij een model in meerdere delen een willekeurig deel; de rest wordt automatisch gevonden.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1199,7 +1317,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Model verwijderen</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1833,4 +1951,164 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Wanneer een externe backend in uw lokale netwerk offline is, wordt de taak uitgevoerd op de lokale engine van deze pc in plaats van een fout terug te geven.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variabel grafisch geheugen: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Je kunt het variabele grafische geheugen verhogen in AMD Adrenalin of het BIOS van je pc om grotere modellen op de GPU te draaien.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Mislukt: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Mislukt · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Geselecteerd</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Geladen</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Laden…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Mislukt: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Dat is niet gelukt</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model kan niet worden geladen</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diagnosegegevens naar het klembord kopiëren</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Openen</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Model laden</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Model uitladen</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Host stoppen (venster openhouden)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Grafisch geheugen: {0} toegewezen + {1} gedeeld ({2} bruikbaar)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} toegewezen + {1} gedeeld ({2} bruikbaar)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Gebruikt gedeeld geheugen; laat minder RAM over voor Windows en apps</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>De AI-engine heeft een argument geweigerd ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>De AI-engine is gestopt met een fout: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>De AI-engine is onverwacht gestopt (code {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek een model om te downloaden</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} delen, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Ontbrekende delen: {0} van {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Zoeken...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoek de ontbrekende delen van dit model op schijf</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek de ontbrekende delen van dit model op schijf</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Ontbrekende delen zoeken voor {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Opnieuw koppelen uit map...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} wordt uit de lijst verwijderd. De bestanden ontbreken op schijf, dus er worden geen bestanden verwijderd.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} uit de lijst verwijderd (geen bestanden verwijderd).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Uit lijst verwijderd</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU-geheugen {0} ({1} vrij) + gedeeld {2} (trager)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU-geheugen {0} ({1} vrij)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} vrij) + gedeeld {2} (trager)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} vrij)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Contextlengte</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Parallelle chats</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Bureaubladgeheugenreserve</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Toch laden</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Kleinere optie kiezen</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Dit netwerk is in Windows ingesteld als Openbaar, waardoor andere apparaten erop deze pc niet kunnen zien of bereiken.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Netwerkprofiel is Openbaar; Windows Firewall blokkeert inkomende verbindingen van lokale apparaten op openbare netwerken.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows Firewall blokkeert mogelijk inkomende verbindingen van het particuliere netwerk op poort {0}. Sta Portal AI Host toe wanneer gevraagd of in Windows-beveiliging.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows Firewall staat inkomende verbindingen van het particuliere netwerk op poort {0} toe.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Auto (32k standaard, 64k max)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} tokens)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Auto (1, of 2 bij 20% ruimte)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Gebruikt veilige automatische standaardwaarden (32k context, 1-2 parallelle slots bij &gt;= 20% ruimte).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Geschat GPU-geheugen: {0} (vrije bureaubladreserve: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Vrije bureaubladreserve: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Aangepast totaal context/parallel: {0} tokens, geschat GPU-geheugen {1} (bureaubladreserve: {2}). Grotere waarden vereisen meer VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Aangepast totaal context/parallel: {0} tokens (vrije bureaubladreserve: {1}). Grotere waarden vereisen meer VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Deze instelling zou minder dan de {0} Windows-weergave/DWM-reserve vrij laten en kan het scherm bevriezen. Gebruik veilige instellingen of kies een kleinere context of model.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Dit model en deze context zouden minder dan de Windows-weergave/DWM-reserve vrij laten. Gebruik veilige instellingen of kies een kleiner model.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Dit model past niet in GPU-geheugen</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Ongeveer {0} GB draait vanuit gedeeld geheugen, dus antwoorden {1}. Kies een kleiner model of kortere context om het snel te houden.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Netwerkinstellingen openen</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Contextlengte</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Parallelle chats</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Veilige instellingen gebruiken</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Toch laden</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kleinere optie kiezen</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Laden van model annuleren</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop het laden van dit model</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maximaal aantal gesprekstokens in het geheugen per chatslot. Grotere waarden gebruiken meer grafisch geheugen.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Hoeveel chats tegelijk kunnen draaien. Elk extra slot vermenigvuldigt het benodigde contextgeheugen.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Grafisch stuurprogramma maakt geheugen vrij</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Time-out bij laden van model na {0} s voordat de engine gereed was.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Time-out bij laden van model voordat de engine gereed was.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Model laden... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Model laden... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Modellen gebruiken {2} gekoppeld ({0}). {1} vrij op die schijf.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Modellen gebruiken {2} in {0} ({3} gekoppeld). {1} vrij op die schijf.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Het grafische stuurprogramma maakt nog geheugen vrij; start Windows opnieuw als dit niet verdwijnt</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Weinig vrije ruimte op Windows-schijf</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Schijf {0} heeft {1} vrij (minder dan {2}). Het laden van een groot Vulkan unified-memory-model kan het Windows-wisselbestand sterk vergroten; maak ruimte vrij op {0} om laadfouten te voorkomen.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Enginefuncties</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Schakel ingebouwde llama-server-mogelijkheden in of uit. Opties die niet door de geïnstalleerde engine-build worden ondersteund, worden automatisch uitgeschakeld.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Sommige functies zijn uitgeschakeld omdat de geïnstalleerde engine-build ze niet ondersteunt.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Visieprojector</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Visieprojector</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Koppel bijbehorende multimodale projectoren (--mmproj) zodat visiemodellen afbeeldingen kunnen lezen.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Koppel bijbehorende multimodale projectoren (--mmproj) zodat visiemodellen afbeeldingen kunnen lezen.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Standaard aan. Koppelt bijbehorende mmproj-GGUF-bestanden via --mmproj bij het laden van visiemodellen. Zet uit om alleen tekst te draaien en geheugen te besparen.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Toolaanroepen en JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Toolaanroepen en JSON-schema</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schakel Jinja-chatsjablonen (--jinja), toolaanroepen, JSON-schema en door grammatica begrensde uitvoer in.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Schakel Jinja-chatsjablonen (--jinja), toolaanroepen, JSON-schema en door grammatica begrensde uitvoer in.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Standaard aan. Geeft --jinja door en ondersteunt OpenAI-tools, response_format-JSON-schema's en GBNF-grammatica's (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embeddings en herordenen</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embeddings en herordenen</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stel /v1/embeddings en /v1/rerank beschikbaar via --embeddings en --reranking indien ondersteund.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stel /v1/embeddings en /v1/rerank beschikbaar via --embeddings en --reranking indien ondersteund.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Standaard aan. Activeert tekst-embeddings en documentherordening voor lokale apps wanneer de engine-build dit ondersteunt.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Multi-model routermodus</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Multi-model routermodus</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bedien meerdere modellen uit uw modellenmap op aanvraag via de llama-server-routermodus (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bedien meerdere modellen uit uw modellenmap op aanvraag via de llama-server-routermodus (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Standaard uit. Gebruikt --models-dir, --models-max en --models-autoload zodat llama-server automatisch tussen geïnstalleerde modellen kan wisselen.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Speculatief decoderen</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Speculatief decoderen</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Versnel tekstgeneratie door het actieve chatmodel te koppelen aan een kleiner conceptmodel (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Versnel tekstgeneratie door het actieve chatmodel te koppelen aan een kleiner conceptmodel (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Standaard uit. Gebruikt een kleiner geïnstalleerd chatmodel als conceptmodel (--model-draft) om tokens sneller voor te stellen.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Conceptmodel</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Conceptmodel</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisch (kleinste geïnstalleerde)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Appmenu</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Dit paneel sluiten</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Dit paneel sluiten</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Een andere app gebruikt de grafische kaart, dus de host houdt zich in.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Een andere app gebruikt de grafische kaart, dus de host houdt zich in.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Een andere app gebruikt de grafische kaart, dus de host houdt zich in.</value></data>
 </root>

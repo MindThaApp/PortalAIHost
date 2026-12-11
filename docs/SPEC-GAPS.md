@@ -28,7 +28,7 @@ Demucs from an owner-only folder. Store phase waits on the owner.
 |---|---|---|---|
 | 2a Helper, image and video upscale routes, jobs, client methods | DONE | Image route is wired to the helper (`Program.cs` 101, `UpscaleHelperRunner`); video via `VideoUpscaleRunner`; `UpscaleJobTests`, `VideoUpscaleJobTests`; `AiHostClient.Upscale.cs` has image and video methods | The Host window has no upscale screen; the UI is AI Portal's |
 | 2b Auto-call `build-upscale.ps1` from `build-msix.ps1` | TODO | The `-Store` build now fails when an x64 helper or model is missing (`3e49558`, merge `c05bd28`; see the shipped list), but the script still copies `engine\upscale` only if it is already built and never calls `build-upscale.ps1` (or `build-vision.ps1`). `engine/upscale` is not in git | Make the script build the helpers for x64. UNVERIFIED: open the submitted 1.0.10 package and look for `engine\upscale\portal-upscale.exe` |
-| 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 212 | - |
+| 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 226 | - |
 | 2d Real model run through helper and signed list | UNVERIFIED | Tests use fakes | On a PC: download an upscale model, run an image and a video job from the built package |
 | 2e Best tier add-on (Python, `addons/best-upscale`) | UNVERIFIED | `BestTierHardware.cs`, `abff6b4`; personal only | Owner: 12 GB+ NVIDIA test (section 7) |
 
@@ -70,7 +70,7 @@ apps' models" switch on the Apps page. Not built: the music Settings action (see
 
 | Row | Status | Evidence / next |
 |---|---|---|
-| Benchmark and learned rates | TODO | `measure-upscale.ps1` never run against a real model; only `DefaultUpscaleRate` exists (`HostShell.cs` 1274) |
+| Benchmark and learned rates | PARTLY | `scripts/measure-upscale.ps1` exists (supports `-DryRun` / `-SelfTest` and synthetic PNG input, verified by `MeasureUpscaleScriptTests`; never run against a real model on hardware); learned-rate persistence not built — only `DefaultUpscaleRate` / `DefaultRate` exist (`HostShell.cs` 1514, `GenerationService.Upscale.cs` 19) |
 | `lang-runtime` merge | DONE (branch obsolete) | The picker is in main (`9d90b0a`, `Controls/LanguagePicker`, Look page); the branch tip only carries older version bumps. Delete the branch when convenient |
 | Music extras: "Clear music results" Settings action, `CapabilitiesRevision` bump for music, separate `app_paused` reporting, real music `insufficient_memory` and a real music `FitsThisPc` | TODO | `fits_this_pc` is DONE for model lists (`2e27399`) and the Music Settings card shows status (`e05857e`), but the music estimate still sets `FitsThisPc` to a constant `true` (`MusicService.cs` 190, 764); the clear action, revision bump and `app_paused` reporting are not in source |
 | Detect-only face route | TODO | Only if a measurement shows analyse is too slow |
@@ -199,7 +199,7 @@ A compact routing table/card grid answering "which machine is serving each engin
 |---|---|---|---|
 | `homelab.get` | UI -> Host | Request: none; Answer: `HomeLabSnapshot` | Returns this PC telemetry + ease-off, drive/store summary, engine routing map, paired Host status, and LAN backend statuses. Fast, non-blocking (uses cached probe data; no network scan). |
 | `homelab.refresh` | UI -> Host | Request: optional `{ "target_id": "..." }`; Answer: `HomeLabSnapshot` | Runs on-demand reachability checks for paired Host / LAN backends and refreshes local hardware/usage snapshot. |
-| `homelab.storage_scan` | UI -> Host | Request: optional `{ "include_external_folders": true }`; Answer: `HomeLabStorageReport` | Computes per-kind Portal store sizes and read-only external model folder totals on demand (never automatic on background timer). |
+| `homelab.storage_scan` | UI -> Host | Request: optional `{ "include_external_folders": true }`; Answer: `HomeLabStorageReport` | Computes per-kind Portal store sizes and read-only external model folder totals on demand (never automatic on background timer; nothing persisted to disk without a user click). |
 | `homelab.wol_set_mac` | UI -> Host | Request: `{ "target_kind": "paired_host" \| "backend", "target_id": "...", "mac": "AA:BB:CC:DD:EE:FF" \| null }`; Answer: `HomeLabSnapshot` | Validates and atomically saves (or clears when `null`) the opt-in MAC address in `client\remote.json` or `backends.json`. |
 | `homelab.wol_wake` | UI -> Host | Request: `{ "target_kind": "paired_host" \| "backend", "target_id": "..." }`; Answer: `{ "wake_id": "...", "status": "sent", "timeout_seconds": 90 }` | Validates private-LAN target + rate limit, sends UDP port 9 magic packet on local subnet, starts bounded readiness polling. |
 | `homelab.wol_cancel` | UI -> Host | Request: `{ "wake_id": "..." }`; Answer: `ok` | Stops readiness polling early. |
@@ -258,6 +258,104 @@ A compact routing table/card grid answering "which machine is serving each engin
   - Light, Dark, and High Contrast themes; 100%, 150%, and 200% scale; 200% text size; narrow window wrapping; `ar-SA` RTL; `de-DE` long strings; keyboard-only + Narrator; Reduced Motion.
   - Real unified-memory APU PC (verify VGM + shared pool display) and discrete NVIDIA/AMD PC (verify VRAM + `GpuPressure` + optional temperature).
   - Real LAN Wake-on-LAN test against a sleeping paired workstation (verify UDP port 9 magic packet wakes target and polling flips to `Online`).
+
+### 8.10 What "Scan" probes, Feedback & learning, and Store vs Personal
+
+- **What "Scan" (`Scan folders` / `homelab.storage_scan`) probes — and nothing stored without a user click:**
+  - Triggered strictly by an explicit user click on **Scan folders** (never on startup or a background timer).
+  - Probes **only** (1) Host's own model and output stores (`ModelStore`, `EngineCenter`, `GenerationOutputFolder`, `MusicOutputFolder`), (2) user-adopted `ModelOrigin.External` directories, and (3) user-approved local or already-mounted external model folders (never unmounted/sleeping network shares, never symlinks/junctions, and never an ARP/port/subnet network sweep).
+  - **Nothing is stored without a user click:** `homelab.storage_scan` returns an ephemeral in-memory `HomeLabStorageReport` of folder names, file counts, and byte totals to the UI. Zero folder paths, file lists, or scan snapshots are written to disk, settings, or `ModelStore` unless the user explicitly clicks a subsequent action (such as adopting a model or clearing a cache).
+- **Feedback & learning:** HomeLab cards include Host's standard lightweight feedback controls (window-only `PrintWindow` screenshot option and scrubbed preview via Settings > Send feedback respecting telemetry opt-out) plus local-only UI preference memory (last expanded topology card / refresh preference stored in Host settings and resettable in Settings > Feedback & learning — zero network transmission).
+- **Store vs Personal:** The HomeLab tab ships in **both** Microsoft Store (`STORE_BUILD`) and Personal builds with identical read-only telemetry, storage breakdown, engine routing visibility, and explicit user-triggered Wake-on-LAN; each build displays only the engines and model folders available to that build (e.g., Personal-only custom model folders appear only in Personal builds).
+
+## 9. Prioritized item: `fleet/host-restore-models` (`PhotoRestorePortal`)
+
+Status: **TODO (Priority Host dependency — blocks `PhotoRestorePortal` v1 GO).**
+Companion app spec: `PhotoRestorePortal/docs/SPEC.md` (§2.3.3 Host Contract Requests H2 & H3).
+Signed-catalogue guardrail: **`catalogue/catalogue-gen.json` and `catalogue/catalogue-gen.json.sig` are NEVER edited by hand**; proposed entries live in a draft file (`docs/catalogue-restore.proposed.json`) until pinned commits/SHA-256 digests and legal review are signed by the owner.
+
+### 9.1 Restoration model entries (`GFPGAN` & `DDColor`) and verified licence nuances
+
+| Model ID (proposed) | Task | Upstream & Licence | Exact Licence Nuance & Store Status |
+|---|---|---|---|
+| `ddcolor-artistic` / `ddcolor-modelscope` | B&W / faded photo colourisation | `piddnad/DDColor` (`https://github.com/piddnad/DDColor`), weights `piddnad/DDColor-models` / `piddnad/ddcolor_modelscope` — **Apache-2.0** | **Store-safe (`commercial_ok: true`):** Both codebase and published weights carry **Apache-2.0** with standard copyright/NOTICE attribution. Ready to pin ONNX export + SHA-256 for Store and Personal builds. |
+| `gfpgan-v1.4` | Portrait face restoration | `TencentARC/GFPGAN` (`https://github.com/TencentARC/GFPGAN`) — core repository **Apache-2.0** | **NUANCE — Legal / Owner Clearance Required before `commercial_ok: true`:** While GFPGAN's own repository code is **Apache-2.0**, the upstream `LICENSE` explicitly excludes third-party components (`StyleGAN2` referencing **NVIDIA Source Code License-NC** non-commercial, and `DFDNet` under **CC BY-NC-SA 4.0**), and pre-trained `GFPGANv1.4` weights inherit StyleGAN2 priors / FFHQ research terms. **Rule:** Ship in `docs/catalogue-restore.proposed.json` with `licence_review: "pending"` (and `PLACEHOLDER-SHA256` until pinned). For **Store (`commercial_ok: true`)**, either obtain owner/legal sign-off for isolated clean-room ONNX inference without StyleGAN2-NC/DFDNet code OR replace with a clean Apache-2.0/MIT-trained face restorer; if un-cleared, keep `gfpgan-v1.4` **`commercial_ok: false` (Personal-only)**. |
+
+*(Note: Super-resolution models `Real-ESRGAN` `BSD-3-Clause` and `SwinIR` `Apache-2.0` are already covered in signed `catalogue/catalogue-upscale.json`; scratch/tear inpainting candidate `LaMa` `https://github.com/advimman/lama` is **Apache-2.0**.)*
+
+**Proposed draft schema (`docs/catalogue-restore.proposed.json` — unsigned draft only, never `catalogue/catalogue-gen.json*`):**
+```json
+{
+  "schema_version": 1,
+  "catalogue_version": 1,
+  "notes": "PROPOSED DRAFT ONLY — DO NOT SHIP UNSIGNED. Never edit catalogue/catalogue-gen.json*. SHA-256 digests remain PLACEHOLDER until pinned and owner-signed.",
+  "models": [
+    {
+      "id": "ddcolor-v1",
+      "display_name": "DDColor Photo Colourisation",
+      "maker": "piddnad / Alibaba DAMO",
+      "family": "ddcolor",
+      "engine": "portal-restore",
+      "kind": "restore_colorize",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/piddnad/DDColor/blob/master/LICENSE",
+        "commercial_ok": true
+      },
+      "files": [
+        { "name": "ddcolor_modelscope.onnx", "size": 0, "sha256": "PLACEHOLDER-SHA256", "placeholder": true }
+      ]
+    },
+    {
+      "id": "gfpgan-v1.4",
+      "display_name": "GFPGAN Face Restoration (v1.4)",
+      "maker": "TencentARC",
+      "family": "gfpgan",
+      "engine": "portal-restore",
+      "kind": "restore_face",
+      "category": "image",
+      "available": true,
+      "licence": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/TencentARC/GFPGAN/blob/master/LICENSE",
+        "commercial_ok": false,
+        "licence_review": "pending",
+        "notes": "Core repo Apache-2.0; upstream LICENSE excludes StyleGAN2 (NVIDIA-NC) and DFDNet (CC-BY-NC-SA-4.0). Keep commercial_ok=false until owner legal sign-off on clean-room ONNX weights."
+      },
+      "files": [
+        { "name": "GFPGANv1.4.onnx", "size": 0, "sha256": "PLACEHOLDER-SHA256", "placeholder": true }
+      ]
+    }
+  ]
+}
+```
+
+### 9.2 Host `init_upload` and `mask_image` API contract (`POST /host/image/jobs`)
+
+Grounded in current `src/Portal.AiHost.Contracts/GenerationDtos.cs` (`GenerationJobRequest`), `src/Portal.AiHost.Core/Generation/GenerationService.cs` (lines 434–448, 831–840), and `docs/api-v1.md`:
+- **Current gap on `main`:**
+  1. `init_image` and `mask_image` already accept `upl_...` upload IDs via `ReadInput` / `UploadService.ResolveImage`, **but** `GenerationJobRequest` has no explicit `init_upload` field (causing clients like `PhotoRestorePortal` targeting `init_upload` to get ignored/rejected), and `GenerationService.cs:444` checks `mask.Width != init!.Width` without first checking `init is null` when `mask_image` is supplied without a start picture.
+- **Required contract on `fleet/host-restore-models`:**
+  1. **Upload step (`POST /host/uploads`, existing):** Caller streams full-resolution PNG/JPEG/WebP scan (and optionally a matching PNG mask) to `POST /host/uploads` (`upl_...`, max 4 open uploads per app, loopback-only, deleted by caller after job completion).
+  2. **Additive `POST /host/image/jobs` request fields (`GenerationJobRequest`):**
+     - `init_upload` (`string?`): ID (`upl_...`) of this app's finished picture upload (`POST /host/uploads`), bypassing the 4 MiB JSON body cap on `init_image`. Mutually exclusive with `init_image`: sending both returns `400 invalid_request` (`param: "init_upload"`). Unknown, unfinished, video, or another app's upload returns `404 not_found` (`param: "init_upload"`).
+     - `mask_image` (`string?`, and optional `mask_upload` alias if needed): PNG base64 **or** `upl_...` picture upload ID of the exact same pixel `width` × `height` as the start picture (`init_image` / `init_upload`). White pixels (`255`) are repainted/restored; black pixels (`0`) are preserved unchanged; intermediate greys blend proportionally.
+     - `inpaint_mode` (`string?`, optional, default `"original"`): `"original"` (preserve untouched pixels outside mask) or `"fill"`.
+  3. **Strict validation & error codes (`api-v1.md` §5):**
+     - `mask_image` supplied without either `init_image` or `init_upload` → `400 invalid_request` (`param: "mask_image"`, message `"mask_image requires init_image or init_upload."`).
+     - `mask_image` is not PNG (checked by magic bytes) or dimensions != start picture → `400 invalid_request` (`param: "mask_image"`).
+     - `mask_image` on a video job → `400 invalid_request` (`param: "mask_image"`).
+     - Both `init_image` and `init_upload` supplied → `400 invalid_request` (`param: "init_upload"`).
+     - Oversized/corrupt image → `413 request_too_large` / `400 unsupported_media` / `400 decode_failed`.
+  4. **Capabilities & Store gate:**
+     - `GET /host/capabilities` advertises `"init_upload": true` and `"inpaint": true` under `generation` once shipped.
+     - Store builds filter out any restoration entry where `licence.commercial_ok != true`.
+  5. **Required tests (`Portal.AiHost.Core.Tests` / `Portal.AiHost.Server.Tests`):**
+     - `init_upload` round-trip via `POST /host/uploads` + `POST /host/image/jobs` (including rejecting both `init_image` + `init_upload`, and rejecting another app's `upl_...` with `404 not_found`).
+     - `mask_image` without `init_image`/`init_upload` returns `400 invalid_request` (no `NullReferenceException`), non-PNG mask returns `400 invalid_request`, mismatched dimensions return `400 invalid_request`, and valid `init_upload` + PNG `mask_image` writes both inputs into the job's `.work\<jobId>\` folder without modifying any external file.
+     - Store catalogue gate test confirming `ddcolor-v1` (`Apache-2.0`, `commercial_ok: true`) is allowed in Store builds while any un-cleared `commercial_ok: false` entry (e.g. pending `gfpgan-v1.4`) is rejected in Store mode.
 
 ## Shipped, no action
 

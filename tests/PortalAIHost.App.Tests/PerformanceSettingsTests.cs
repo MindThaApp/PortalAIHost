@@ -41,6 +41,21 @@ public class PerformanceSettingsTests
         Assert.Equal("Vm_Perf_Fit_Full", vm.FitText);
     }
 
+    [Theory]
+    [InlineData("busy", true)]
+    [InlineData("none", false)]
+    [InlineData("unknown", false)]
+    public async Task Graphics_card_note_shows_only_when_busy(string state, bool visible)
+    {
+        var rig = new Rig(FakeScenario.Loaded);
+        using var _ = rig;
+        rig.Host.GpuPressureState = state;
+        var vm = new SettingsViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs) { PerformanceApplyDelayMs = 0 };
+        await vm.LoadAsync();
+        Assert.Equal(visible, vm.HasGpuBusyNote);
+        Assert.Equal("Vm_Perf_GpuBusy", vm.GpuBusyNote);
+    }
+
     [Fact]
     public async Task Moving_a_slider_updates_the_label_at_once_switches_to_custom_then_applies()
     {

@@ -14,6 +14,10 @@ public enum FakeScenario
     ApprovalPending,
     NoCatalogue,
     LowDisk,
+    DownloadsQueue,
+    Linked,
+    PausedForGpu,
+    LoraLightning,
 }
 
 /// <summary>A host stand-in with scripted state. Nothing here touches disk or the network.</summary>
@@ -24,6 +28,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     private readonly List<ClientSummary> _clients = new();
     private readonly List<PendingApproval> _pending = new();
     private readonly Dictionary<string, DownloadProgressEvent> _downloads = new();
+    private readonly List<string> _downloadOrder = new();
+    private readonly Dictionary<string, string> _downloadErrors = new();
     private readonly Timer? _timer;
     private HostSettings _settings = new()
     {
@@ -53,14 +59,138 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         {
             case FakeScenario.Downloading:
                 SetDownload("chat-14b", "downloading", 3_150_000_000, 9_000_000_000);
+                _downloadOrder.Add("chat-14b");
+                break;
+            case FakeScenario.DownloadsQueue:
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-ollama-llama3",
+                    DisplayName = "llama3.2:latest (external)",
+                    Kind = ModelKinds.Chat,
+                    SizeBytes = 2_200_000_000,
+                    Quality = 70,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    SourceApp = DiscoverySources.Ollama,
+                    FilePath = @"C:\Users\You\.ollama\models\blobs\sha256-sample",
+                });
+                Install("chat-3b");
+                _activeId = "chat-3b";
+                SetDownload("chat-14b", "downloading", 4_050_000_000, 9_000_000_000, queuePosition: 0);
+                _downloadOrder.Add("chat-14b");
+                SetDownload("chat-8b", "queued", 1_000_000_000, 5_000_000_000, queuePosition: 1);
+                _downloadOrder.Add("chat-8b");
+                SetDownload("qwen3-30b", "paused", 6_000_000_000, 18_000_000_000);
+                _models.Add(Model("embed-small", "Embedding model (small)", 1_200_000_000, 50, fits: true, "Compact embeddings model."));
+                SetDownload("embed-small", "failed", 400_000_000, 1_200_000_000, message: "Connection timed out.");
+                _downloadErrors["embed-small"] = "Connection timed out.";
+                _models.Add(Model("vision-7b", "Vision 7B", 4_500_000_000, 75, fits: true, "Captions and OCR."));
+                SetDownload("vision-7b", "cancelled", 1_500_000_000, 4_500_000_000);
                 break;
             case FakeScenario.Loaded:
             case FakeScenario.SafeMode:
             case FakeScenario.ApprovalPending:
+            case FakeScenario.PausedForGpu:
                 Install("chat-14b");
                 _activeId = "chat-14b";
                 _clients.Add(new ClientSummary { TokenId = "t1", AppId = "voice-portal", AppName = "Voice Portal", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-3), LastUsedAt = DateTimeOffset.Now.AddMinutes(-12), Priority = AppPriorities.High });
                 _clients.Add(new ClientSummary { TokenId = "t2", AppId = "pdf-portal", AppName = "PDF Portal Editor", DeviceId = "local", CreatedAt = DateTimeOffset.Now.AddDays(-1), Paused = true });
+                if (scenario == FakeScenario.PausedForGpu)
+                    EventsFeed = new EventsFeedSnapshot(true, ["chat engine", "Voice Portal job"]);
+                break;
+            case FakeScenario.Linked:
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-store-qwen-72b",
+                    DisplayName = "Qwen 2.5 72B Linked",
+                    Kind = ModelKinds.Chat,
+                    Engine = EngineKinds.LlamaServer,
+                    SizeBytes = 42_800_000_000,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    SourceApp = DiscoverySources.PortalStore,
+                    FilePath = @"C:\Users\Demo\AppData\Local\Packages\34458MindtheApp.PortalAIHost_24e29cj9741rt\LocalState\models\qwen2.5-72b.gguf",
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "ext-jan-missing",
+                    DisplayName = "Missing Linked Model",
+                    Kind = ModelKinds.Chat,
+                    Engine = EngineKinds.LlamaServer,
+                    SizeBytes = 4_500_000_000,
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = false,
+                    SourceApp = DiscoverySources.Jan,
+                    Missing = true,
+                    FilePath = @"C:\Users\Demo\jan\models\vanished.gguf",
+                });
+                break;
+            case FakeScenario.LoraLightning:
+                Install("chat-14b");
+                _activeId = "chat-14b";
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "sdxl-base",
+                    DisplayName = "SDXL Base 1.0",
+                    Kind = ModelKinds.Image,
+                    Category = ModelCategories.Image,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 6_900_000_000,
+                    Quality = 82,
+                    Installed = true,
+                    FitsThisPc = true,
+                    BaseModelFamily = "sdxl",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "wan2.2-a14b-q4",
+                    DisplayName = "Wan 2.2 A14B (Q4)",
+                    Kind = ModelKinds.Video,
+                    Category = ModelCategories.Video,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 12_500_000_000,
+                    Quality = 88,
+                    FitsThisPc = true,
+                    MinVramGb = 12,
+                    BaseModelFamily = "wan2.2",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "lora:sdxl-lightning",
+                    DisplayName = "sdxl_lightning_4step_lora",
+                    Kind = ModelKinds.Lora,
+                    Category = ModelCategories.Lora,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 393_855_608,
+                    Quality = 70,
+                    Installed = true,
+                    ExistingCopy = true,
+                    ReadOnlyDiscovery = true,
+                    FitsThisPc = true,
+                    FilePath = @"C:\ComfyUI\models\loras\sdxl_lightning_4step_lora.safetensors",
+                    BaseModelFamily = "sdxl",
+                    CommercialOk = true,
+                });
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = "qwen-image-lightning-4step-lora",
+                    DisplayName = "Qwen-Image Lightning 4-Step LoRA",
+                    Kind = ModelKinds.Lora,
+                    Category = ModelCategories.Lora,
+                    Engine = EngineKinds.StableDiffusionCpp,
+                    SizeBytes = 410_000_000,
+                    Quality = 72,
+                    FitsThisPc = true,
+                    LicenceName = "Qwen-Research",
+                    LicenceUrl = "https://huggingface.co/lightx2v/Qwen-Image-Lightning",
+                    BaseModelFamily = "qwen-image",
+                    CommercialOk = false,
+                });
                 break;
         }
         if (scenario == FakeScenario.ApprovalPending)
@@ -89,6 +219,8 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 #pragma warning disable CS0067 // the fake never reports engine state changes
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
+    public event Action<bool>? HostStopping;
+    public event Action<string?>? ShowWindowRequested;
 #pragma warning restore CS0067
     public event Action<StoreProgressEvent>? StoreProgress;
     public event Action<EngineDownloadEvent>? EngineDownload;
@@ -150,6 +282,16 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) _models.Add(model);
     }
 
+    /// <summary>Replaces the fake model catalogue list (tests).</summary>
+    public void SeedModels(IEnumerable<CatalogueModelSummary> models)
+    {
+        lock (_gate)
+        {
+            _models.Clear();
+            _models.AddRange(models);
+        }
+    }
+
     /// <summary>Marks a model as installed without a download (tests).</summary>
     public void MarkInstalled(string id)
     {
@@ -171,6 +313,28 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         StatusChanged?.Invoke(Snapshot());
     }
 
+    /// <summary>Seeds a download state for tests.</summary>
+    public void SeedDownload(string id, string state, long bytesDone, long totalBytes, string? error = null)
+    {
+        lock (_gate)
+        {
+            if (state is "downloading" or "queued")
+            {
+                if (!_downloadOrder.Contains(id)) _downloadOrder.Add(id);
+            }
+            else
+            {
+                _downloadOrder.Remove(id);
+            }
+
+            if (error is { Length: > 0 }) _downloadErrors[id] = error;
+            else _downloadErrors.Remove(id);
+
+            var pos = _downloadOrder.IndexOf(id);
+            _downloads[id] = Make(id, state, bytesDone, totalBytes, pos >= 0 ? pos : null, error);
+        }
+    }
+
     /// <summary>Advances every running download by one step. Public so tests can drive time.</summary>
     public void Tick()
     {
@@ -183,8 +347,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 var d = _downloads[key];
                 if (d.State != "downloading") continue;
                 var done = Math.Min(d.BytesTotal, d.BytesDone + d.BytesTotal / 20);
-                var next = done >= d.BytesTotal ? Done(key, d.BytesTotal) : Make(key, "downloading", done, d.BytesTotal);
-                if (next.State == "done") finished = true;
+                var next = done >= d.BytesTotal ? Done(key, d.BytesTotal) : Make(key, "downloading", done, d.BytesTotal, 0);
+                if (next.State == "done")
+                {
+                    finished = true;
+                    _downloadOrder.Remove(key);
+                    if (_downloadOrder.Count > 0)
+                    {
+                        var nextId = _downloadOrder[0];
+                        if (_downloads.TryGetValue(nextId, out var qd))
+                        {
+                            var promoted = Make(nextId, "downloading", qd.BytesDone, qd.BytesTotal, 0);
+                            _downloads[nextId] = promoted;
+                            events.Add(promoted);
+                        }
+                    }
+                }
                 _downloads[key] = next;
                 events.Add(next);
             }
@@ -282,8 +460,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 return Task.FromResult(new ModelCatalogView(_models.Where(m => m.Installed).Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade) { CatalogueAvailable = false });
             return Task.FromResult(new ModelCatalogView(_models.Select(Copy).ToList(), existing, _settings.ModelsFolder ?? "", FreeBytes, upgrade)
             {
-                ModelsBytes = _models.Where(m => m.Installed).Sum(m => m.SizeBytes),
+                ModelsBytes = _models.Where(m => m.Installed && !m.ExistingCopy).Sum(m => m.SizeBytes),
+                LinkedModelsBytes = _models.Where(m => m.Installed && m.ExistingCopy).Sum(m => m.SizeBytes),
+                OrphanSplitCount = FakeOrphanSplitCount,
             });
+        }
+    }
+
+    public int FakeOrphanSplitCount { get; set; }
+
+    public Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            var grouped = FakeOrphanSplitCount;
+            FakeOrphanSplitCount = 0;
+            return Task.FromResult(new GroupSplitModelsResult { GroupedModelsCount = grouped, RemovedDuplicateRecordsCount = grouped });
         }
     }
 
@@ -294,8 +486,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         {
             var total = _models.First(m => m.Id == catalogueId).SizeBytes;
             var done = _downloads.TryGetValue(catalogueId, out var old) ? old.BytesDone : 0;
-            _downloads[catalogueId] = Make(catalogueId, "downloading", done, total);
-            ev = _downloads[catalogueId];
+            _downloadErrors.Remove(catalogueId);
+            if (_downloads.TryGetValue(catalogueId, out var cur) && cur.State is "downloading" or "queued")
+            {
+                return Task.CompletedTask;
+            }
+
+            var hasActive = _downloads.Values.Any(d => d.State == "downloading");
+            if (!_downloadOrder.Contains(catalogueId))
+            {
+                if (hasActive) _downloadOrder.Add(catalogueId);
+                else _downloadOrder.Insert(0, catalogueId);
+            }
+
+            var state = hasActive ? "queued" : "downloading";
+            var pos = _downloadOrder.IndexOf(catalogueId);
+            _downloads[catalogueId] = ev = Make(catalogueId, state, done, total, pos);
         }
         DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
@@ -303,11 +509,30 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public Task PauseDownloadAsync(string catalogueId, CancellationToken ct = default)
     {
-        DownloadProgressEvent? ev = null;
+        List<DownloadProgressEvent> events = new();
         lock (_gate)
+        {
+            _downloadOrder.Remove(catalogueId);
             if (_downloads.TryGetValue(catalogueId, out var d))
-                _downloads[catalogueId] = ev = Make(catalogueId, "paused", d.BytesDone, d.BytesTotal);
-        if (ev is not null) DownloadProgress?.Invoke(ev);
+            {
+                var ev = Make(catalogueId, "paused", d.BytesDone, d.BytesTotal);
+                _downloads[catalogueId] = ev;
+                events.Add(ev);
+            }
+
+            if (!_downloads.Values.Any(x => x.State == "downloading") && _downloadOrder.Count > 0)
+            {
+                var nextId = _downloadOrder[0];
+                if (_downloads.TryGetValue(nextId, out var next))
+                {
+                    var promoted = Make(nextId, "downloading", next.BytesDone, next.BytesTotal, 0);
+                    _downloads[nextId] = promoted;
+                    events.Add(promoted);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
     }
 
@@ -344,6 +569,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             _downloads.Remove(catalogueId);
             DamagedIds.Remove(catalogueId);
             var i = _models.FindIndex(m => m.Id == catalogueId);
+            var wasMissing = i >= 0 && _models[i].Missing;
             if (i >= 0) _models[i] = With(_models[i], installed: false, active: false);
             if (wasActive) _activeId = switchToId;
         }
@@ -416,8 +642,12 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.CompletedTask;
     }
 
-    /// <summary>Paths passed to "Add your own model".</summary>
+    /// <summary>Paths passed to "Add your own model" (path, copyIntoStore).</summary>
     public List<string> Imports { get; } = new();
+    public List<(string Path, bool CopyIntoStore)> ImportCalls { get; } = new();
+    public List<IReadOnlyList<string>> ImportBatches { get; } = new();
+    public List<(string Id, string Path)> Relinks { get; } = new();
+    public List<(string Id, IReadOnlyList<string> Paths)> RelinkBatches { get; } = new();
 
     /// <summary>When set, the next import is refused up front with this message.</summary>
     public string? RefuseImport { get; set; }
@@ -425,16 +655,150 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     /// <summary>Keeps an import running (no done event) so a test can cancel it.</summary>
     public bool HoldImport { get; set; }
 
-    public Task ImportModelAsync(string path, CancellationToken ct = default)
+    public Task ImportModelAsync(string path, CancellationToken ct = default) =>
+        ImportModelAsync(path, copyIntoStore: false, ct);
+
+    public Task ImportModelAsync(IReadOnlyList<string> paths, bool copyIntoStore, CancellationToken ct = default)
+    {
+        if (paths.Count == 0) return Task.CompletedTask;
+        ImportBatches.Add(paths.ToArray());
+        if (!copyIntoStore && Portal.AiHost.Core.Store.SplitGguf.TryParse(paths[0], out var anchor))
+        {
+            if (RefuseImport is { } why) throw new HostRequestException(ErrorCodes.InvalidRequest, why);
+            foreach (var p in paths)
+            {
+                Imports.Add(p);
+                ImportCalls.Add((p, copyIntoStore));
+            }
+
+            if (HoldImport)
+            {
+                StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
+                return Task.CompletedTask;
+            }
+
+            var part1 = Path.Combine(
+                anchor.Directory,
+                $"{anchor.Prefix}-00001-of-{anchor.TotalParts:00000}{Path.GetExtension(paths[0])}");
+            var id = "external-" + Path.GetFileNameWithoutExtension(part1).ToLowerInvariant();
+            var presentParts = new HashSet<int>();
+            foreach (var p in paths)
+            {
+                if (Portal.AiHost.Core.Store.SplitGguf.TryParse(p, out var parsed) && string.Equals(parsed.SequenceKey, anchor.SequenceKey, StringComparison.Ordinal))
+                {
+                    presentParts.Add(parsed.PartIndex);
+                }
+            }
+
+            var missing = Enumerable.Range(1, anchor.TotalParts).Where(n => !presentParts.Contains(n)).ToList();
+            lock (_gate)
+            {
+                _models.RemoveAll(m => m.Id == id);
+                _models.Add(new CatalogueModelSummary
+                {
+                    Id = id,
+                    DisplayName = anchor.Prefix,
+                    SizeBytes = 100L * Math.Max(1, presentParts.Count),
+                    Installed = true,
+                    ExistingCopy = true,
+                    FitsThisPc = true,
+                    FilePath = part1,
+                    SplitPartCount = anchor.TotalParts,
+                    MissingParts = missing.Count > 0 ? missing : null,
+                });
+            }
+
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, BytesDone = 0, BytesTotal = 100, Message = $"Linked {anchor.Prefix} in place." });
+            return Task.CompletedTask;
+        }
+
+        return ImportModelAsync(paths[0], copyIntoStore, ct);
+    }
+
+    public Task ImportModelAsync(string path, bool copyIntoStore, CancellationToken ct = default)
     {
         if (RefuseImport is { } why) throw new HostRequestException(ErrorCodes.InvalidRequest, why);
         Imports.Add(path);
+        ImportCalls.Add((path, copyIntoStore));
+        if (!copyIntoStore)
+        {
+            if (HoldImport)
+            {
+                StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
+                return Task.CompletedTask;
+            }
+
+            var name = Path.GetFileNameWithoutExtension(path);
+            var id = "external-" + name.ToLowerInvariant();
+            lock (_gate)
+            {
+                if (_models.All(m => m.Id != id))
+                {
+                    _models.Add(new CatalogueModelSummary
+                    {
+                        Id = id,
+                        DisplayName = name,
+                        SizeBytes = 100,
+                        Installed = true,
+                        ExistingCopy = true,
+                        FitsThisPc = true,
+                        FilePath = path,
+                    });
+                }
+            }
+
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, BytesDone = 0, BytesTotal = 100, Message = $"Linked {name} in place." });
+            return Task.CompletedTask;
+        }
+
         StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Running, Fraction = 0.5, BytesDone = 50, BytesTotal = 100 });
         if (!HoldImport)
         {
-            var id = "user-" + Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
-            _models.Add(new CatalogueModelSummary { Id = id, DisplayName = Path.GetFileNameWithoutExtension(path), SizeBytes = 100, Installed = true, UserAdded = true, FitsThisPc = true });
-            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + Path.GetFileNameWithoutExtension(path) + "." });
+            var name = Path.GetFileNameWithoutExtension(path);
+            var id = "user-" + name.ToLowerInvariant();
+            lock (_gate)
+            {
+                _models.RemoveAll(m => m.ExistingCopy && string.Equals(m.FilePath, path, StringComparison.OrdinalIgnoreCase));
+                _models.Add(new CatalogueModelSummary { Id = id, DisplayName = name, SizeBytes = 100, Installed = true, UserAdded = true, FitsThisPc = true, FilePath = path });
+            }
+            StoreProgress?.Invoke(new StoreProgressEvent { Operation = StoreOperations.Import, State = StoreStates.Done, CatalogueId = id, Fraction = 1, Message = "Added " + name + "." });
+        }
+        return Task.CompletedTask;
+    }
+
+    public Task RelinkModelAsync(string catalogueId, IReadOnlyList<string> paths, CancellationToken ct = default)
+    {
+        if (paths.Count == 0) return Task.CompletedTask;
+        RelinkBatches.Add((catalogueId, paths.ToArray()));
+        return RelinkModelAsync(catalogueId, paths[0], ct);
+    }
+
+    public Task RelinkModelAsync(string catalogueId, string newPath, CancellationToken ct = default)
+    {
+        Require();
+        Relinks.Add((catalogueId, newPath));
+        lock (_gate)
+        {
+            var i = _models.FindIndex(m => m.Id == catalogueId);
+            if (i >= 0)
+            {
+                var old = _models[i];
+                _models[i] = new CatalogueModelSummary
+                {
+                    Id = old.Id,
+                    DisplayName = old.DisplayName,
+                    Kind = old.Kind,
+                    Engine = old.Engine,
+                    SizeBytes = old.SizeBytes,
+                    Installed = true,
+                    Active = old.Active,
+                    ExistingCopy = old.ExistingCopy,
+                    FitsThisPc = true,
+                    SourceApp = old.SourceApp,
+                    Missing = false,
+                    FilePath = newPath,
+                };
+            }
         }
         return Task.CompletedTask;
     }
@@ -564,9 +928,118 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Recommended = m.Recommended, Installed = installed, Active = active, FitsThisPc = m.FitsThisPc, Reason = m.Reason,
     };
 
-    public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default)
+    public Task CancelDownloadAsync(string catalogueId, CancellationToken ct = default) =>
+        CancelDownloadAsync(catalogueId, deletePartial: true, ct);
+
+    public Task CancelDownloadAsync(string catalogueId, bool deletePartial, CancellationToken ct = default)
     {
-        lock (_gate) _downloads.Remove(catalogueId);
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            _downloadOrder.Remove(catalogueId);
+            _downloadErrors.Remove(catalogueId);
+            if (deletePartial)
+            {
+                _downloads.Remove(catalogueId);
+                events.Add(new DownloadProgressEvent { CatalogueId = catalogueId, State = "cancelled", PartialKept = false });
+            }
+            else if (_downloads.TryGetValue(catalogueId, out var cur))
+            {
+                var kept = cur.BytesDone > 0;
+                if (kept)
+                {
+                    var ev = new DownloadProgressEvent
+                    {
+                        CatalogueId = catalogueId, State = "cancelled", PartialKept = true,
+                        BytesDone = cur.BytesDone, BytesTotal = cur.BytesTotal,
+                    };
+                    _downloads[catalogueId] = ev;
+                    events.Add(ev);
+                }
+                else
+                {
+                    _downloads.Remove(catalogueId);
+                    events.Add(new DownloadProgressEvent { CatalogueId = catalogueId, State = "cancelled", PartialKept = false });
+                }
+            }
+
+            if (!_downloads.Values.Any(x => x.State == "downloading") && _downloadOrder.Count > 0)
+            {
+                var nextId = _downloadOrder[0];
+                if (_downloads.TryGetValue(nextId, out var next))
+                {
+                    var promoted = Make(nextId, "downloading", next.BytesDone, next.BytesTotal, 0);
+                    _downloads[nextId] = promoted;
+                    events.Add(promoted);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
+        return Task.CompletedTask;
+    }
+
+    public Task PauseAllDownloadsAsync(CancellationToken ct = default)
+    {
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            foreach (var id in _downloadOrder.ToList())
+            {
+                if (_downloads.TryGetValue(id, out var d))
+                {
+                    var ev = Make(id, "paused", d.BytesDone, d.BytesTotal);
+                    _downloads[id] = ev;
+                    events.Add(ev);
+                }
+            }
+
+            _downloadOrder.Clear();
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
+        return Task.CompletedTask;
+    }
+
+    public async Task ResumeAllDownloadsAsync(CancellationToken ct = default)
+    {
+        List<string> ids;
+        lock (_gate)
+        {
+            ids = _downloads.Where(kv => kv.Value.State is "paused" or "failed").Select(kv => kv.Key).ToList();
+        }
+
+        foreach (var id in ids)
+        {
+            await StartDownloadAsync(id, ct).ConfigureAwait(false);
+        }
+    }
+
+    public Task ReorderDownloadAsync(string catalogueId, int targetIndex, CancellationToken ct = default)
+    {
+        List<DownloadProgressEvent> events = new();
+        lock (_gate)
+        {
+            var oldIndex = _downloadOrder.IndexOf(catalogueId);
+            if (oldIndex < 0) return Task.CompletedTask;
+            targetIndex = Math.Clamp(targetIndex, 0, _downloadOrder.Count - 1);
+            if (oldIndex == targetIndex) return Task.CompletedTask;
+            _downloadOrder.RemoveAt(oldIndex);
+            _downloadOrder.Insert(targetIndex, catalogueId);
+            for (var i = 0; i < _downloadOrder.Count; i++)
+            {
+                var id = _downloadOrder[i];
+                if (_downloads.TryGetValue(id, out var d))
+                {
+                    var state = i == 0 ? "downloading" : "queued";
+                    var ev = Make(id, state, d.BytesDone, d.BytesTotal, i);
+                    _downloads[id] = ev;
+                    events.Add(ev);
+                }
+            }
+        }
+
+        foreach (var ev in events) DownloadProgress?.Invoke(ev);
         return Task.CompletedTask;
     }
 
@@ -585,6 +1058,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Require();
         lock (_gate) return Task.FromResult(_settings);
     }
+
+    /// <summary>Demo graphics card pressure reported by the performance status (none, busy or unknown).</summary>
+    public string GpuPressureState { get; set; } = GpuPressureStates.None;
 
     /// <summary>Settings sent to <see cref="SetSettingsAsync"/>, oldest first (checks read them).</summary>
     public List<HostSettings> SavedSettings { get; } = new();
@@ -636,7 +1112,18 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 ["balanced"] = new PerformancePresetValues { MemoryLimitBytes = 51 * gb, CpuThreads = 10, Priority = "low" },
                 ["fast"] = new PerformancePresetValues { MemoryLimitBytes = 56 * gb, CpuThreads = 11, Priority = "normal" },
             },
+            DesktopReserveBytes = (long)(1.5 * gb),
+            DedicatedVramBytes = 8 * gb,
+            EstimatedWeightsAndOverheadBytes = 4 * gb,
+            EstimatedKvBytesPer1kCtx = 32L << 20,
+            Q8KvAboveTokens = 16_384,
+            EstimatedPlanGpuBytes = (s.ContextTokensOverride ?? 32768) >= 131072 ? 8 * gb : 5 * gb,
+            WouldExceedDesktopReserve = (s.ContextTokensOverride ?? 0) >= 131072 || (s.ParallelSlotsOverride ?? 0) >= 4,
         };
+        view.Info.GpuPressure = new GpuPressureInfo { State = GpuPressureState, Reason = GpuPressureState == GpuPressureStates.Busy ? GpuPressureReasons.OtherAppLoad : null };
+        view.Info.ContextTokensOverride = s.ContextTokensOverride;
+        view.Info.ParallelSlotsOverride = s.ParallelSlotsOverride;
+        view.Info.UmaSpillSlowdownFactor = s.UmaSpillSlowdownFactor ?? HostSettings.DefaultUmaSpillSlowdownFactor;
         for (var b = 2; b <= 56; b++)
         {
             view.MemoryStops.Add(new MemoryStop
@@ -709,6 +1196,11 @@ public sealed class FakeHostControl : IHostControl, IDisposable
 
     public int TakeBacks { get; private set; }
 
+    /// <summary>Network posture reported by <see cref="GetRemoteAsync"/> in tests.</summary>
+    public string RemoteNetworkProfile { get; set; } = NetworkProfileNames.Private;
+    public string RemoteNetworkAdapterKind { get; set; } = NetworkAdapterKinds.Ethernet;
+    public string RemoteFirewallStatus { get; set; } = FirewallRuleStatuses.Allowed;
+
     public Task<RemoteStatus> GetRemoteAsync(CancellationToken ct = default)
     {
         Require();
@@ -728,6 +1220,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
                 LoadedModels = [.. LoadedModels],
                 Pairing = _settings.Remote.Enabled ? Pairing : null,
                 Relay = _settings.Remote.Enabled && _settings.Remote.Relay ? RelayStates.Connected : RelayStates.Off,
+                NetworkProfile = RemoteNetworkProfile,
+                NetworkAdapterKind = RemoteNetworkAdapterKind,
+                FirewallStatus = RemoteFirewallStatus,
             });
         }
     }
@@ -1251,7 +1746,28 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.FromResult<IReadOnlyList<AppActivity>>(Activity.ToList());
     }
 
+    public int CancelLoadCalls { get; private set; }
+    public bool SimulateTeardownStalledOnCancel { get; set; }
+
     public Task LoadEngineAsync(CancellationToken ct = default) => EngineAsync(true);
+
+    public Task CancelLoadEngineAsync(CancellationToken ct = default)
+    {
+        Require();
+        CancelLoadCalls++;
+        lock (_gate)
+        {
+            _loadedNow = false;
+        }
+
+        if (SimulateTeardownStalledOnCancel)
+        {
+            EngineFailure = "The graphics driver is still freeing memory; restart Windows if it doesn't clear";
+        }
+
+        StatusChanged?.Invoke(Snapshot());
+        return Task.CompletedTask;
+    }
 
     public Task UnloadEngineAsync(CancellationToken ct = default) => EngineAsync(false);
 
@@ -1794,14 +2310,21 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             if (!_connected) throw new HostUnavailableException();
     }
 
+    /// <summary>Custom host status snapshot for UI tests (null builds the default fake status).</summary>
+    public HostStatus? StatusOverride { get; set; }
+
     private HostSnapshot Snapshot()
     {
         lock (_gate)
         {
             if (!_connected) return HostSnapshot.NoHost;
+            if (StatusOverride is { } statusOverride)
+            {
+                return new HostSnapshot(true, statusOverride, _safeMode);
+            }
             var active = _models.FirstOrDefault(m => m.Id == _activeId);
             var downloading = _downloads.Values.Any(d => d.State == "downloading");
-            var loaded = _loadedNow ?? Scenario is FakeScenario.Loaded or FakeScenario.ApprovalPending;
+            var loaded = _loadedNow ?? Scenario is FakeScenario.Loaded or FakeScenario.ApprovalPending or FakeScenario.PausedForGpu;
             var chat = new ModelStatus
             {
                 Id = active?.Id,
@@ -1836,10 +2359,24 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         }
     }
 
-    private void SetDownload(string id, string state, long done, long total) => _downloads[id] = Make(id, state, done, total);
+    private void SetDownload(string id, string state, long done, long total, int? queuePosition = null, string? message = null) =>
+        _downloads[id] = Make(id, state, done, total, queuePosition, message);
 
     /// <summary>Custom hardware view for Settings tests. Null returns a sample with an AMD RX 6600 and probed encoders.</summary>
     public HardwareView? HardwareOverride { get; set; }
+
+    /// <summary>Probed llama-server capabilities returned in <see cref="GetHardwareAsync"/> when <see cref="HardwareOverride"/> is null.</summary>
+    public LlamaEngineFeatureCapabilities? LlamaFeatures { get; set; } = new()
+    {
+        Probed = true,
+        VisionMmproj = true,
+        ToolCallingAndGrammar = true,
+        Embeddings = true,
+        Rerank = true,
+        EmbeddingsAndRerank = true,
+        RouterMode = true,
+        SpeculativeDecoding = true,
+    };
 
     public int HardwareProbeCalls { get; private set; }
     public List<string> FlavourDownloads { get; } = new();
@@ -1877,6 +2414,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             ],
             NvidiaCudaOffer = false,
             SmartAppControlState = "off",
+            LlamaFeatures = LlamaFeatures,
             Encoders = new MediaEncoderList
             {
                 Data =
@@ -1974,21 +2512,33 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         FitsThisPc = m.FitsThisPc, Reason = m.Reason, UserAdded = m.UserAdded,
         ExistingCopy = m.ExistingCopy, FilePath = m.FilePath,
         SourceApp = m.SourceApp, Missing = m.Missing, UnsupportedReason = m.UnsupportedReason,
+        SplitPartCount = m.SplitPartCount, MissingParts = m.MissingParts,
         Category = m.Category, ComingSoon = m.ComingSoon, MinVramGb = m.MinVramGb, RecommendedVramGb = m.RecommendedVramGb,
         Damaged = m.Installed && DamagedIds.Contains(m.Id),
         LastUsedAt = m.Installed ? DateTimeOffset.UtcNow.AddDays(-2) : null,
         MemoryNeededBytes = m.SizeBytes + 1_000_000_000,
-        LicenceName = "apache-2.0", LicenceUrl = "https://www.apache.org/licenses/LICENSE-2.0",
+        LicenceName = m.LicenceName ?? "apache-2.0",
+        LicenceUrl = m.LicenceUrl ?? "https://www.apache.org/licenses/LICENSE-2.0",
+        CommercialOk = m.CommercialOk,
+        BaseModelFamily = m.BaseModelFamily,
+        ReadOnlyDiscovery = m.ReadOnlyDiscovery,
         AdviceSummary = m.Id == "chat-14b" ? "A good all-rounder for writing and questions." : null,
         GoodFor = m.Id == "chat-14b" ? ["everyday chat", "writing"] : null,
         DownloadState = !m.Installed && _downloads.TryGetValue(m.Id, out var d) && d.State != "done" ? d.State : null,
+        QueuePosition = !m.Installed && _downloadOrder.IndexOf(m.Id) is >= 0 and var qp ? qp : null,
+        DownloadError = !m.Installed && _downloadErrors.TryGetValue(m.Id, out var derr) ? derr : null,
+        SpeedBytesPerSecond = !m.Installed && _downloads.TryGetValue(m.Id, out var dSpd) ? dSpd.SpeedBytesPerSecond : null,
+        EtaSeconds = !m.Installed && _downloads.TryGetValue(m.Id, out var dEta) ? dEta.EtaSeconds : null,
         BytesDone = !m.Installed && _downloads.TryGetValue(m.Id, out var d2) ? d2.BytesDone : 0,
     };
 
-    private static DownloadProgressEvent Make(string id, string state, long done, long total) => new()
+    private static DownloadProgressEvent Make(string id, string state, long done, long total, int? queuePosition = null, string? message = null) => new()
     {
         CatalogueId = id, State = state, BytesDone = done, BytesTotal = total,
+        QueuePosition = queuePosition,
+        SpeedBytesPerSecond = state == "downloading" ? 50_000_000.0 : null,
         EtaSeconds = state == "downloading" ? Math.Max(1, (total - done) / 50_000_000.0) : null,
+        Message = message,
     };
 
     private static CatalogueModelSummary Model(string id, string name, long size, double quality, bool fits, string reason, bool recommended = false) => new()

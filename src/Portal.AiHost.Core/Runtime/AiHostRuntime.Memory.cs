@@ -55,6 +55,7 @@ public sealed partial class AiHostRuntime
         var engines = new List<EngineMemoryStatus>();
         long ram = 0;
         long vram = 0;
+        var anyUsesShared = false;
         foreach (var (kind, ks) in _kinds)
         {
             var sup = Supervisor(kind);
@@ -67,6 +68,7 @@ public sealed partial class AiHostRuntime
 
             ram += plan.CpuBytes;
             vram += plan.GpuBytes;
+            anyUsesShared |= plan.UsesSharedMemory;
             engines.Add(new EngineMemoryStatus
             {
                 Slot = kind,
@@ -100,17 +102,41 @@ public sealed partial class AiHostRuntime
         var bestGpu = PerformanceModel.BestGpuProfile(hw);
         var (_, vramTotal) = PerformanceModel.BestGpu(hw);
         var isUnified = bestGpu is { IsUnifiedMemory: true };
-        var vgmBytes = isUnified && bestGpu is not null ? bestGpu.VramBytes : 0;
+        var dedicatedVram = bestGpu?.DedicatedVramBytes ?? 0;
+        var dedicatedBudgetBase = bestGpu?.DedicatedBudgetBytes ?? 0;
+        var sharedVram = isUnified && bestGpu is not null
+            ? (hw.RamBytes > 0 ? Math.Min(bestGpu.EffectiveSharedMemoryBytes, hw.RamBytes) : bestGpu.EffectiveSharedMemoryBytes)
+            : 0;
+        var sharedBudgetBase = isUnified && bestGpu is not null
+            ? Math.Min(sharedVram > 0 ? sharedVram : long.MaxValue, bestGpu.EffectiveSharedBudgetBytes)
+            : 0;
+        var displayVramTotal = dedicatedVram > 0 ? dedicatedVram : vramTotal;
+        var displayVramFreeBase = dedicatedBudgetBase > 0 ? dedicatedBudgetBase : displayVramTotal;
+        var dedicatedFree = Math.Max(0, displayVramFreeBase - Math.Min(vram, displayVramFreeBase));
+        var sharedSpill = Math.Max(0, vram - displayVramFreeBase);
+        var sharedFree = isUnified ? Math.Max(0, sharedBudgetBase - sharedSpill) : 0;
+        var vgmBytes = isUnified ? dedicatedVram : 0;
+        var usesShared = isUnified && (anyUsesShared || (dedicatedVram > 0 && vram > dedicatedVram));
+        var planner = CurrentPlanner;
+        var memBudget = MemoryBudget.From(hw, _o.Hardware?.GetMemory() ?? new MemorySnapshot(hw.RamBytes, 0, []), planner);
         return new MemoryBudgetStatus
         {
             RamLimitBytes = limit,
             RamPlannedBytes = ram,
             RamFreeBytes = Math.Max(0, limit - ram),
-            VramTotalBytes = vramTotal,
+            VramTotalBytes = displayVramTotal,
             VramPlannedBytes = vram,
-            VramFreeBytes = Math.Max(0, vramTotal - vram),
+            VramFreeBytes = dedicatedFree,
             IsUnifiedMemory = isUnified,
             VariableGraphicsMemoryBytes = vgmBytes,
+            DedicatedVramBytes = dedicatedVram,
+            DedicatedVramFreeBytes = dedicatedFree,
+            SharedVramBytes = sharedVram,
+            SharedVramFreeBytes = sharedFree,
+            UsesSharedMemory = usesShared,
+            DesktopReserveBytes = memBudget.DesktopReserveBytes,
+            DedicatedFitBudgetBytes = memBudget.DedicatedVramBudgetBytes,
+            UmaSpillSlowdownFactor = _o.Settings?.Invoke().UmaSpillSlowdownFactor ?? planner.UmaSpillSlowdownFactor,
             Engines = engines,
         };
     }
@@ -130,7 +156,9 @@ public sealed partial class AiHostRuntime
         }
 
         var ram = budget.RamFreeBytes;
-        var vram = budget.VramFreeBytes;
+        var vram = budget.IsUnifiedMemory && budget.SharedVramFreeBytes > 0
+            ? budget.VramFreeBytes + budget.SharedVramFreeBytes
+            : budget.VramFreeBytes;
         if (ignoreSecondSlot && budget.Engines.FirstOrDefault(e => ModelSlots.IsSecond(e.Slot)) is { } second)
         {
             ram += second.RamBytes;
@@ -193,22 +221,42 @@ public sealed partial class AiHostRuntime
     private ApiException InsufficientMemory(ActiveModel model, PlanResult plan)
     {
         var budget = BuildMemoryBudget(_hardwareProfile);
-        if (budget is null)
+        var need = plan.GpuBytes + plan.CpuBytes > 0
+            ? plan.GpuBytes + plan.CpuBytes
+            : model.Entry?.TotalBytes ?? 0;
+        var (_, bestGpuVram) = _hardwareProfile is not null ? PerformanceModel.BestGpu(_hardwareProfile) : (null, 0L);
+        var ramTotal = _hardwareProfile?.RamBytes ?? budget?.RamLimitBytes ?? 0;
+        var ramLimitNote = budget is not null ? $" (RAM limit {Gb(budget.RamLimitBytes)} GB)" : "";
+        var reason = !string.IsNullOrWhiteSpace(plan.Reason) && (plan.DesktopReserveExceeded || plan.RequiresSharedMemoryOptIn)
+            ? plan.Reason
+            : need > 0 && (_hardwareProfile is not null || budget is not null)
+                ? $"Not enough memory for {model.DisplayName}: needs {Gb(need)} GB, GPU has {Gb(bestGpuVram)} GB, RAM {Gb(ramTotal)} GB{ramLimitNote}. Unload a model or raise the memory limit."
+                : "The model cannot load in the memory available now.";
+        var details = new Dictionary<string, JsonElement>
         {
-            return new ApiException(ErrorCodes.InsufficientMemory, "The model cannot load in the memory available now.");
+            ["need_bytes"] = Num(need),
+            ["gpu_bytes"] = Num(bestGpuVram),
+            ["ram_bytes"] = Num(ramTotal),
+        };
+        if (plan.DesktopReserveExceeded)
+        {
+            details["desktop_reserve_violation"] = JsonDocument.Parse("true").RootElement.Clone();
+            details["desktop_reserve_bytes"] = Num(plan.DesktopReserveBytes);
+        }
+        if (plan.RequiresSharedMemoryOptIn)
+        {
+            details["requires_shared_memory_opt_in"] = JsonDocument.Parse("true").RootElement.Clone();
+            details["shared_spill_bytes"] = Num(plan.SharedSpillBytes);
+        }
+        if (budget is not null)
+        {
+            details["ram_limit_bytes"] = Num(budget.RamLimitBytes);
+            details["ram_planned_bytes"] = Num(budget.RamPlannedBytes);
         }
 
-        var need = plan.CpuBytes > 0 ? plan.CpuBytes : model.Entry?.TotalBytes ?? 0;
-        var reason = $"{model.DisplayName} does not fit: other models already use about {Gb(budget.RamPlannedBytes)} GB " +
-            $"of the {Gb(budget.RamLimitBytes)} GB RAM limit" + (need > 0 ? $" and this one needs about {Gb(need)} GB more." : ".") +
-            " Unload a model or raise the memory limit.";
         return new ApiException(ErrorCodes.InsufficientMemory, reason)
         {
-            Details = new()
-            {
-                ["ram_limit_bytes"] = Num(budget.RamLimitBytes),
-                ["ram_planned_bytes"] = Num(budget.RamPlannedBytes),
-            },
+            Details = details,
         };
     }
 

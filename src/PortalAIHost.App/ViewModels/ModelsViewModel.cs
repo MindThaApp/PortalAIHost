@@ -5,6 +5,8 @@ using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Planning;
+using Portal.AiHost.Core.Store;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -45,8 +47,16 @@ public sealed partial class ModelRowViewModel : ObservableObject
         VramHintText = NeedsHighVram ? strings.Get("Vm_VramNeeds12Plus") : "";
         Name = m.DisplayName;
         SizeBytes = m.SizeBytes;
+        SplitPartCount = m.SplitPartCount;
+        MissingParts = m.MissingParts ?? [];
+        HasMissingParts = MissingParts.Count > 0;
+        MissingPartsText = HasMissingParts
+            ? strings.Format("Vm_PartsMissing", string.Join(", ", MissingParts), SplitPartCount > 0 ? SplitPartCount : MissingParts[^1])
+            : "";
         RequiredDiskBytes = m.SizeBytes > 0 ? m.SizeBytes + (long)(m.SizeBytes * 0.02) + (2L << 30) : 0;
-        SizeText = Fmt.Bytes(m.SizeBytes);
+        SizeText = m.SplitPartCount > 1
+            ? strings.Format("Vm_SplitPartsSize", m.SplitPartCount, Fmt.Bytes(m.SizeBytes))
+            : Fmt.Bytes(m.SizeBytes);
         var stars = Fmt.StarScale(m.Quality);
         QualityScore = m.Quality;
         QualityText = Fmt.Stars(stars);
@@ -61,16 +71,43 @@ public sealed partial class ModelRowViewModel : ObservableObject
         FitsThisPc = m.FitsThisPc;
         FitLevel = m.FitsThisPcLevel ?? FitLevels.Unknown;
         FitReason = m.FitsThisPcReason;
+        UsesSharedMemory = m.UsesSharedMemory;
+        SharedSpillBytes = m.SharedSpillBytes;
+        var memStatus = owner.CurrentMemoryStatus;
+        if (m.UsesSharedMemory || m.SharedSpillBytes > 0)
+        {
+            var isUnified = memStatus?.IsUnifiedMemory ?? true;
+            var spillGuidance = SpillSpeedModel.Evaluate(isUnified,
+                memStatus?.UmaSpillSlowdownFactor ?? SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor,
+                m.SharedSpillBytes > 0 ? m.SharedSpillBytes : 1L << 30);
+            SharedMemoryWarningText = _s.Get("Vm_UsesSharedMemoryWarning");
+            FitBadgeTooltip = m.SharedSpillBytes > 0
+                ? spillGuidance.BadgeTooltip
+                : SharedMemoryWarningText;
+        }
+        else
+        {
+            SharedMemoryWarningText = "";
+            FitBadgeTooltip = "";
+        }
         ExistingCopy = existingCopy;
         UserAdded = m.UserAdded;
         StoreFolder = m.StoreFolder;
         FilePath = m.FilePath;
         LocationText = m.FilePath is { Length: > 0 } fp ? Fmt.PrivatePath(Path.GetDirectoryName(fp) ?? fp) : "";
         State = m.Installed ? "done" : m.DownloadState ?? "none";
+        QueuePosition = m.QueuePosition;
+        DownloadError = m.DownloadError;
+        SpeedBytesPerSecond = m.SpeedBytesPerSecond;
+        EtaSeconds = m.EtaSeconds;
+        BytesDone = m.Installed ? 0 : m.BytesDone;
         if (!m.Installed && m.DownloadState is not null && m.SizeBytes > 0)
         {
             Percent = 100.0 * m.BytesDone / m.SizeBytes;
-            ProgressText = m.DownloadState == "paused" ? _s.Format("Vm_Paused", (int)Percent) : "";
+            ProgressText = m.DownloadState == "paused" ? _s.Format("Vm_Paused", (int)Percent)
+                : m.DownloadState == "failed" ? _s.Format("Vm_DownloadFailed", m.DownloadError ?? "")
+                : m.DownloadState == "queued" ? _s.Get("Vm_Queued")
+                : "";
         }
 
         LastUsedText = !m.Installed || m.StoreFolder is not null ? ""
@@ -81,6 +118,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(m.AdviceSummary)) details.Add(m.AdviceSummary);
         if (m.GoodFor is { Count: > 0 }) details.Add(_s.Format("Vm_GoodFor", string.Join(", ", m.GoodFor)));
         if (m.Caveats is { Count: > 0 }) details.Add(_s.Format("Vm_Caveats", string.Join(", ", m.Caveats)));
+        UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
+        if (!m.Missing && !string.IsNullOrEmpty(UnsupportedTooltip)) details.Add(UnsupportedTooltip);
         AdviceText = string.Join("\n", details);
         MemoryText = m.MemoryNeededBytes > 0 ? _s.Format("Vm_MemoryNeeded", Fmt.Bytes(m.MemoryNeededBytes)) : "";
         LicenceName = m.LicenceName ?? "";
@@ -89,7 +128,6 @@ public sealed partial class ModelRowViewModel : ObservableObject
         SourceBadge = FormatSourceBadge(strings, m.SourceApp);
         Missing = m.Missing;
         UnsupportedReason = m.UnsupportedReason;
-        UnsupportedTooltip = FormatUnsupportedTooltip(strings, m.Missing, m.UnsupportedReason);
         Refresh();
     }
 
@@ -151,6 +189,10 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string Name { get; }
     public long SizeBytes { get; }
     public string SizeText { get; }
+    public int SplitPartCount { get; }
+    public IReadOnlyList<int> MissingParts { get; }
+    public bool HasMissingParts { get; }
+    public string MissingPartsText { get; }
     public double QualityScore { get; }
 
     /// <summary>"Last used 3 days ago" or "Not used yet". Empty for models that are not installed.</summary>
@@ -185,6 +227,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
         DiscoverySources.ComfyUi => s.Get("Vm_Source_ComfyUi"),
         DiscoverySources.Watched => s.Get("Vm_Source_Watched"),
         DiscoverySources.DriveScan => s.Get("Vm_Source_DriveScan"),
+        DiscoverySources.PortalStore => s.Get("Vm_Source_PortalStore"),
+        DiscoverySources.PortalPortable => s.Get("Vm_Source_PortalPortable"),
         _ => "",
     };
 
@@ -198,6 +242,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
             DiscoveryUnsupportedReasons.CorruptGguf => s.Get("Vm_Unsupported_CorruptGguf"),
             DiscoveryUnsupportedReasons.DiffusionGguf => s.Get("Vm_Unsupported_DiffusionGguf"),
             DiscoveryUnsupportedReasons.UnsupportedFormat => s.Get("Vm_Unsupported_Format"),
+            DiscoveryUnsupportedReasons.SplitIncomplete => s.Get("Vm_Unsupported_SplitIncomplete"),
+            DiscoveryUnsupportedReasons.SplitInvalid => s.Get("Vm_Unsupported_SplitInvalid"),
             _ => reason,
         };
     }
@@ -205,8 +251,8 @@ public sealed partial class ModelRowViewModel : ObservableObject
     /// <summary>The licence name shown as the link text.</summary>
     public string LicenceText => _s.Format("Vm_Licence", LicenceName);
 
-    /// <summary>"This frees 4.2 GB." from the listing's file size. Empty for a model added in place or when unknown.</summary>
-    public string FreesText => ExistingCopy || SizeBytes <= 0 ? "" : _s.Format("Vm_RemoveFrees", Fmt.Bytes(SizeBytes));
+    /// <summary>"This frees 4.2 GB." from the listing's file size. Empty for a model added in place, a missing model, or when unknown.</summary>
+    public string FreesText => ExistingCopy || Missing || SizeBytes <= 0 ? "" : _s.Format("Vm_RemoveFrees", Fmt.Bytes(SizeBytes));
 
     /// <summary>Body of the remove confirmation: what is removed (and that the model in use is unloaded first), then the space it frees.</summary>
     public string RemoveBody
@@ -214,6 +260,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         get
         {
             if (ExistingCopy) return _s.Format("Vm_StopUsingBody", Name, FilePath ?? "");
+            if (Missing) return _s.Format("Vm_RemoveMissingBody", Name);
             var body = _s.Format(UserAdded ? "Vm_RemoveUserBody" : Active ? "Vm_RemoveActiveBody" : "Vm_RemoveBody", Name);
             body += "\n\n" + _s.Get("Vm_RemoveRecycleNote");
             return FreesText.Length == 0 ? body : body + "\n\n" + FreesText;
@@ -234,7 +281,18 @@ public sealed partial class ModelRowViewModel : ObservableObject
 
     /// <summary>Fixed reason code (<see cref="FitReasons"/>), or null when the model fits.</summary>
     public string? FitReason { get; }
+    public bool UsesSharedMemory { get; }
+    public long SharedSpillBytes { get; }
+    public string SharedMemoryWarningText { get; }
+    public string FitBadgeTooltip { get; }
+    public bool HasFitBadgeTooltip => FitBadgeTooltip.Length > 0;
     public bool ExistingCopy { get; }
+    public bool IsLinked => ExistingCopy && !InOldFolder && !Missing && !ReadOnlyDiscovery;
+    public string LinkedBadgeText => _s.Get("Vm_LinkedBadge");
+    public string CopyIntoHostText => SizeBytes > 0 ? _s.Format("Vm_CopyIntoHostFormat", SizeText) : _s.Get("Vm_CopyIntoHost");
+    public string CopyIntoHostTip => _s.Get("Vm_CopyIntoHostTip");
+    internal bool HasEnoughSpaceForCopy => _freeDiskBytes <= 0 || RequiredDiskBytes <= 0 || _freeDiskBytes >= RequiredDiskBytes;
+    internal long FreeDiskBytes => _freeDiskBytes;
 
     /// <summary>A model file the user added ("Add your own model"): the host holds its own copy; fit is not estimated.</summary>
     public bool UserAdded { get; }
@@ -260,13 +318,20 @@ public sealed partial class ModelRowViewModel : ObservableObject
     public string AutoRemove => _s.Format("Vm_AutoRemove", Name);
     public string AutoCheck => _s.Format("Vm_AutoCheck", Name);
     public string AutoRedownload => _s.Format("Vm_AutoRedownload", Name);
+    public string AutoRelink => _s.Format("Vm_AutoRelink", Name);
+    public string AutoFindIt => _s.Format("Vm_AutoFindIt", Name);
 
     [ObservableProperty] private bool _installed;
     [ObservableProperty] private bool _active;
     [ObservableProperty] private string _state = "none";
+    [ObservableProperty] private long _bytesDone;
     [ObservableProperty] private double _percent;
     [ObservableProperty] private string _progressText = "";
     [ObservableProperty] private string _badge = "";
+    public int? QueuePosition { get; set; }
+    public string? DownloadError { get; set; }
+    public double? SpeedBytesPerSecond { get; set; }
+    public double? EtaSeconds { get; set; }
     [ObservableProperty] private bool _canDownload;
     [ObservableProperty] private bool _canPause;
     [ObservableProperty] private bool _canResume;
@@ -286,6 +351,11 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [ObservableProperty] private bool _damaged;
     [ObservableProperty] private bool _canCheck;
     [ObservableProperty] private bool _canRedownload;
+    [ObservableProperty] private bool _canRelink;
+    [ObservableProperty] private bool _canFindMissingParts;
+    [ObservableProperty] private bool _canRemoveMissing;
+    [ObservableProperty] private bool _canRelinkFromFolder;
+    [ObservableProperty] private bool _canCopyIntoStore;
     [ObservableProperty] private bool _hasSecondaryActions;
 
     public bool HasCheckText => CheckText.Length > 0;
@@ -294,10 +364,30 @@ public sealed partial class ModelRowViewModel : ObservableObject
     {
         if (e.State == "removing") { Removing = true; Refresh(); return; }
         if (e.State == "remove_failed") { Removing = false; Refresh(); return; }
+        if (e.State == "cancelled")
+        {
+            State = e.PartialKept ? "cancelled" : "none";
+            BytesDone = e.PartialKept ? e.BytesDone : 0;
+            Percent = e.PartialKept && e.BytesTotal > 0 ? 100.0 * e.BytesDone / e.BytesTotal : 0;
+            SpeedBytesPerSecond = null;
+            EtaSeconds = null;
+            QueuePosition = null;
+            DownloadError = null;
+            ProgressText = "";
+            Refresh();
+            return;
+        }
+
         State = e.State;
+        BytesDone = e.BytesDone;
+        SpeedBytesPerSecond = e.SpeedBytesPerSecond;
+        EtaSeconds = e.EtaSeconds;
+        QueuePosition = e.QueuePosition;
+        if (e.State == "failed") DownloadError = e.Message;
+        else if (e.State is "downloading" or "done") DownloadError = null;
         Percent = e.BytesTotal > 0 ? 100.0 * e.BytesDone / e.BytesTotal : 0;
-        if (e.State == "done") Installed = true;
-        if (e.State == "removed") { Installed = false; State = "none"; Percent = 0; Removing = false; }
+        if (e.State == "done") { Installed = true; QueuePosition = null; SpeedBytesPerSecond = null; EtaSeconds = null; }
+        if (e.State == "removed") { Installed = false; State = "none"; BytesDone = 0; Percent = 0; Removing = false; }
         ProgressText = e.State switch
         {
             "downloading" => e.EtaSeconds is { } eta
@@ -350,10 +440,10 @@ public sealed partial class ModelRowViewModel : ObservableObject
     {
         var busy = State is "downloading" or "queued" or "verifying";
         ShowProgress = busy || State == "paused";
-        CanPause = State == "downloading";
-        CanResume = State is "paused" or "failed";
-        CanCancel = State is "downloading" or "paused" or "queued";
-        CanDownload = !InOldFolder && !Installed && !ComingSoon && !NotEnoughDiskSpace && State == "none";
+        CanPause = State is "downloading" or "queued";
+        CanResume = State is "paused" or "failed" or "cancelled";
+        CanCancel = State is "downloading" or "paused" or "queued" or "failed";
+        CanDownload = !InOldFolder && !Installed && !ComingSoon && !NotEnoughDiskSpace && State is "none" or "cancelled";
         CanActivate = !InOldFolder && Installed && !Active && !Removing && !Damaged && !Missing && !IsUnsupported;
         // The model in use can be removed too: the host unloads it first.
         CanRemove = InOldFolder || (Installed && !ExistingCopy && !busy && !Removing && !Checking);
@@ -362,10 +452,16 @@ public sealed partial class ModelRowViewModel : ObservableObject
         CanShowInFolder = FilePath is { Length: > 0 } fp && !Missing && File.Exists(fp);
         CanCheck = !InOldFolder && Installed && !ExistingCopy && !UserAdded && !Checking && !Removing;
         CanRedownload = !InOldFolder && Installed && Damaged && !Checking && !Removing && !ExistingCopy && !UserAdded;
-        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanStopUsing || CanRemove;
+        CanRelink = !InOldFolder && Missing && !HasMissingParts && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanFindMissingParts = !InOldFolder && HasMissingParts && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanRemoveMissing = CanRelink || CanFindMissingParts;
+        CanRelinkFromFolder = !InOldFolder && (Missing || HasMissingParts) && !Removing && !Checking && !ReadOnlyDiscovery;
+        CanCopyIntoStore = !InOldFolder && Installed && ExistingCopy && !Missing && !IsUnsupported && !ReadOnlyDiscovery && !Removing && !Checking
+            && FilePath is { Length: > 0 } fpCopy && fpCopy.EndsWith(".gguf", StringComparison.OrdinalIgnoreCase);
+        HasSecondaryActions = CanCheck || (HasLocation && !Missing) || CanCopyIntoStore || CanStopUsing || CanRemove || CanRelinkFromFolder;
         if (ReadOnlyDiscovery)
         {
-            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = ShowProgress = false;
+            CanDownload = CanPause = CanResume = CanCancel = CanActivate = CanRemove = CanStopUsing = CanCheck = CanRedownload = CanRelink = CanFindMissingParts = CanRemoveMissing = CanRelinkFromFolder = CanCopyIntoStore = ShowProgress = false;
             CanShowInFolder = FilePath is { Length: > 0 } fp2 && File.Exists(fp2);
             HasSecondaryActions = HasLocation;
             TooBig = false;
@@ -382,7 +478,7 @@ public sealed partial class ModelRowViewModel : ObservableObject
         {
             ShowProgress = true;
             ProgressText = _s.Get("Vm_Removing");
-            CanPause = CanResume = CanCancel = CanDownload = false;
+            CanPause = CanResume = CanCancel = CanDownload = CanRelink = CanFindMissingParts = CanRemoveMissing = CanRelinkFromFolder = CanCopyIntoStore = false;
         }
 
         TooBig = !FitsThisPc && !Installed && !ComingSoon;
@@ -391,7 +487,26 @@ public sealed partial class ModelRowViewModel : ObservableObject
             : Missing ? _s.Get("Vm_MissingBadge")
             : IsUnsupported ? _s.Get("Vm_UnsupportedBadge")
             : Damaged ? _s.Get("Vm_DamagedBadge")
-            : Active ? _s.Get("Vm_InUse") : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
+            : Active ? FormatActiveStateBadge()
+            : ExistingCopy ? ""
+            : Installed ? _s.Get(UserAdded ? "Vm_UserAddedBadge" : "Vm_Installed") : ComingSoon && !Installed ? _s.Get("Vm_ComingSoon") : Recommended ? _s.Get("Vm_BestForYou") : "";
+    }
+
+    private string FormatActiveStateBadge()
+    {
+        var live = _owner.HostModelStatus(Id, Kind);
+        if (live is null)
+        {
+            return _s.Get("Vm_ModelState_Selected");
+        }
+
+        return live.State switch
+        {
+            ModelStates.Loaded => _s.Get("Vm_ModelState_Loaded"),
+            ModelStates.Loading => _s.Get("Vm_ModelState_Loading"),
+            ModelStates.Failed => HostErrorLocalizer.FormatLoadFailure(_s, live.Error, "Vm_ModelState_Failed"),
+            _ => _s.Get("Vm_ModelState_Selected"),
+        };
     }
 
     partial void OnActiveChanged(bool value) => Refresh();
@@ -423,6 +538,9 @@ public sealed partial class ModelRowViewModel : ObservableObject
     [RelayCommand] private Task CheckAsync() => _owner.CheckAsync(this);
     [RelayCommand] private Task CancelCheckAsync() => _owner.CancelStoreOperationAsync();
     [RelayCommand] private Task RedownloadAsync() => _owner.RedownloadAsync(this);
+    [RelayCommand] private Task RelinkAsync() => _owner.RelinkAsync(this);
+    [RelayCommand] private Task RelinkFromFolderAsync() => _owner.RelinkFromFolderAsync(this);
+    [RelayCommand] private Task CopyIntoHostAsync() => _owner.CopyIntoHostAsync(this);
 }
 
 /// <summary>Models page: what suits this PC, downloads, where files go.</summary>
@@ -441,9 +559,12 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     /// <summary>Models that were in use when "Download again" removed them: chosen again when the download is done.</summary>
     private readonly HashSet<string> _reactivate = new(StringComparer.Ordinal);
 
+    private readonly SuiteAppService _suiteApps;
+    private readonly ISystemDriveSpaceProbe _systemDriveSpace;
+
     public ModelsViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
         IFolderOpener? folders = null, Func<DateTimeOffset>? clock = null, IModelFilePicker? picker = null,
-        bool? isStoreBuild = null)
+        bool? isStoreBuild = null, SuiteAppService? suiteApps = null, ISystemDriveSpaceProbe? systemDriveSpace = null)
     {
         _shell = shell;
         _ui = ui;
@@ -453,11 +574,27 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _picker = picker;
         _clock = clock ?? (() => DateTimeOffset.UtcNow);
         _isStoreBuild = isStoreBuild ?? BuildFlavour.IsStoreBuild;
+        _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        _systemDriveSpace = systemDriveSpace ?? new WindowsSystemDriveSpaceProbe();
+        ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, MapCategoryToTrigger(ModelGrouping.All));
+        _ = _suiteApps.EnsureDetectedAsync();
         shell.Host.DownloadProgress += OnProgress;
         shell.Host.StoreProgress += OnStoreProgress;
         shell.Host.DiscoveryProgress += OnDiscoveryProgress;
+        shell.SnapshotChanged += OnSnapshotChanged;
         InitProfiles();
     }
+
+    /// <summary>Contextual dismissible Portal app suggestion matching the active model category.</summary>
+    public ContextualSuggestionsViewModel ContextualApps { get; }
+
+    public static string MapCategoryToTrigger(string? category) => category?.Trim().ToLowerInvariant() switch
+    {
+        ModelCategories.Image => "image",
+        ModelCategories.Video => "video",
+        ModelCategories.Search or ModelCategories.Vision => "files",
+        _ => "chat",
+    };
 
     internal void SetLightningPreset(string modelId, bool enabled)
     {
@@ -528,6 +665,103 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     /// <summary>Why the last removal failed; the row was put back as it was.</summary>
     [ObservableProperty] private string _removeFailure = "";
     [ObservableProperty] private bool _hasRemoveFailure;
+    [ObservableProperty] private string _removeNotice = "";
+    [ObservableProperty] private bool _hasRemoveNotice;
+
+    internal MemoryBudgetStatus? CurrentMemoryStatus => _shell.Snapshot.Status?.Memory;
+
+    /// <summary>Active model load failure and diagnostic details (for Copy details).</summary>
+    [ObservableProperty] private string _loadFailureMessage = "";
+    [ObservableProperty] private bool _hasLoadFailure;
+    [ObservableProperty] private string _loadFailureDetails = "";
+    [ObservableProperty] private bool _hasLoadFailureDetails;
+
+    /// <summary>Inline Warning InfoBar when a model requires explicit shared-memory spill opt-in.</summary>
+    [ObservableProperty] private bool _hasSpillPrompt;
+    [ObservableProperty] private string _spillPromptTitle = "";
+    [ObservableProperty] private string _spillPromptMessage = "";
+    [ObservableProperty] private string _spillPromptModelId = "";
+
+    /// <summary>Inline Warning InfoBar when the Pre-Load Guard refuses a plan below desktop reserve.</summary>
+    [ObservableProperty] private bool _hasDesktopReserveWarning;
+    [ObservableProperty] private string _desktopReserveWarningMessage = "";
+
+    /// <summary>Non-modal Warning InfoBar when loading a large Vulkan UMA model while system drive has &lt; 20 GiB free (pagefile commit risk).</summary>
+    [ObservableProperty] private bool _hasSystemDrivePagefileWarning;
+    [ObservableProperty] private string _systemDrivePagefileWarningTitle = "";
+    [ObservableProperty] private string _systemDrivePagefileWarningMessage = "";
+
+    public Action<string>? CopyToClipboard { get; set; }
+
+    [RelayCommand]
+    private void CopyLoadDetails()
+    {
+        if (!string.IsNullOrWhiteSpace(LoadFailureDetails))
+        {
+            CopyToClipboard?.Invoke(LoadFailureDetails);
+        }
+    }
+
+    internal ModelStatus? HostModelStatus(string modelId, string kind)
+    {
+        var models = _shell.Snapshot.Status?.Models;
+        if (models is null)
+        {
+            return null;
+        }
+
+        if (models.TryGetValue(kind, out var byKind) && string.Equals(byKind.Id, modelId, StringComparison.Ordinal))
+        {
+            return byKind;
+        }
+
+        return models.Values.FirstOrDefault(m => string.Equals(m.Id, modelId, StringComparison.Ordinal));
+    }
+
+    private void OnSnapshotChanged() => _ui.Post(SyncHostStates);
+
+    private void SyncHostStates()
+    {
+        foreach (var row in Models)
+        {
+            row.Refresh();
+        }
+
+        var failed = _shell.Snapshot.Status?.Models.Values
+            .FirstOrDefault(m => m.State == ModelStates.Failed && !string.IsNullOrEmpty(m.Id));
+        if (failed is not null)
+        {
+            var isReserveFailure = (failed.Error?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true)
+                || (failed.Error?.Contains("desktop", StringComparison.OrdinalIgnoreCase) == true && failed.Error.Contains("reserve", StringComparison.OrdinalIgnoreCase))
+                || (failed.ErrorDetails?.Contains("DWM reserve", StringComparison.OrdinalIgnoreCase) == true);
+            if (isReserveFailure)
+            {
+                DesktopReserveWarningMessage = failed.Error ?? _s.Get("Vm_DesktopReserveWarningGeneric");
+                HasDesktopReserveWarning = true;
+            }
+            else
+            {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
+            }
+
+            LoadFailureMessage = HostErrorLocalizer.FormatLoadFailure(_s, failed.Error);
+            LoadFailureDetails = !string.IsNullOrWhiteSpace(failed.ErrorDetails)
+                ? failed.ErrorDetails
+                : LoadFailureMessage;
+            HasLoadFailure = !isReserveFailure;
+            HasLoadFailureDetails = !string.IsNullOrWhiteSpace(LoadFailureDetails);
+        }
+        else
+        {
+            HasDesktopReserveWarning = false;
+            DesktopReserveWarningMessage = "";
+            LoadFailureMessage = "";
+            LoadFailureDetails = "";
+            HasLoadFailure = false;
+            HasLoadFailureDetails = false;
+        }
+    }
 
     /// <summary>A move of the models folder is running (or just ended): progress or result text.</summary>
     [ObservableProperty] private string _storeBusyLine = "";
@@ -556,6 +790,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Models.Clear();
         Downloaded.Clear();
         Catalogue.Clear();
+        RefreshDownloadsTab();
         _ = RegroupAsync();
     }
 
@@ -578,22 +813,30 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
         HasDownloaded = Downloaded.Count > 0;
         RefreshProfiles(view.Models);
+        RefreshDownloadsTab();
+        SyncHostStates();
         _ = RegroupAsync();
         CanOpenFolder = view.StorageFolder.Length > 0;
         Recommended = Models.FirstOrDefault(m => m.Recommended && !m.InOldFolder);
-        StorageLine = _s.Format("Vm_StorageLine", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes));
+        StorageLine = view.LinkedModelsBytes > 0
+            ? (view.ModelsBytes > 0
+                ? _s.Format("Vm_StorageLineWithLinked", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes), Fmt.Bytes(view.LinkedModelsBytes))
+                : _s.Format("Vm_StorageLineLinkedOnly", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.LinkedModelsBytes)))
+            : _s.Format("Vm_StorageLine", Fmt.PrivatePath(view.StorageFolder), Fmt.Bytes(view.FreeBytes), Fmt.Bytes(view.ModelsBytes));
         var existing = Models.FirstOrDefault(m => m.ExistingCopy);
         ExistingCopyLine = existing is null ? "" : _s.Format("Vm_ExistingCopy", existing.Name);
         var upgrade = view.UpgradeModelId is null ? null : Models.FirstOrDefault(m => m.Id == view.UpgradeModelId);
         UpgradeLine = upgrade is null ? "" : _s.Format("Vm_UpgradeOffer", upgrade.Name);
         HasExisting = ExistingCopyLine.Length > 0;
         HasUpgrade = UpgradeLine.Length > 0;
+        ApplyOrphanSplits(view.OrphanSplitCount);
     }
 
     private void OnProgress(DownloadProgressEvent e) => _ui.Post(() =>
     {
         var row = Models.FirstOrDefault(m => m.Id == e.CatalogueId && !m.InOldFolder);
         row?.Apply(e);
+        RefreshDownloadsTab();
         // A finished download or a removal moves the row between the two lists.
         if (e.State == "done" && _reactivate.Remove(e.CatalogueId))
         {
@@ -691,6 +934,9 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     {
         HasRemoveFailure = false;
         RemoveFailure = "";
+        HasRemoveNotice = false;
+        RemoveNotice = "";
+        var wasMissing = row.Missing;
         row.Removing = true; // same frame: "Removing..."
         var error = row.StoreFolder is { } old
             ? await TryAsync(() => _shell.Host.RemoveOldModelAsync(row.Id, old))
@@ -707,7 +953,15 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
             return false;
         }
 
-        _ui.Post(() => ErrorLine = "");
+        _ui.Post(() =>
+        {
+            ErrorLine = "";
+            if (wasMissing)
+            {
+                RemoveNotice = _s.Format("Vm_RemovedNoFilesDeleted", row.Name);
+                HasRemoveNotice = true;
+            }
+        });
         await LoadAsync();
         return true;
     }
@@ -717,19 +971,140 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         Models.Where(m => m.Installed && !m.InOldFolder && m.Id != row.Id && m.Kind == row.Kind && !m.Damaged)
             .OrderByDescending(m => m.Recommended).ThenByDescending(m => m.QualityScore).FirstOrDefault();
 
-    public async Task CancelAsync(ModelRowViewModel row)
-    {
-        // The host removes the partial download it made; the window only asks, after a confirmation.
-        var ok = await _dialogs.ConfirmAsync(_s.Get("Vm_CancelDlTitle"), _s.Get("Vm_CancelDlBody"), _s.Get("Vm_CancelDlYes"), _s.Get("Vm_CancelDlKeep"));
-        if (!ok) return;
-        await Run(() => _shell.Host.CancelDownloadAsync(row.Id));
-        _ui.Post(() => { row.State = "none"; row.Percent = 0; row.ProgressText = ""; row.Refresh(); });
-    }
+    public Task CancelAsync(ModelRowViewModel row) =>
+        CancelDownloadByIdAsync(row.Id, row.Name, row.BytesDone);
 
     public async Task ActivateAsync(ModelRowViewModel row)
     {
+        EvaluateSystemDrivePagefileWarning(row.SizeBytes);
+
+        if (!row.FitsThisPc && row.UsesSharedMemory && row.SharedSpillBytes > 0)
+        {
+            var memStatus = CurrentMemoryStatus;
+            var isUnified = memStatus?.IsUnifiedMemory ?? true;
+            var guidance = SpillSpeedModel.Evaluate(isUnified,
+                memStatus?.UmaSpillSlowdownFactor ?? SpillSpeedModel.DefaultMeasuredUmaSlowdownFactor,
+                row.SharedSpillBytes);
+            SpillPromptModelId = row.Id;
+            SpillPromptTitle = _s.Get("Vm_SpillWarnTitle");
+            var spillGb = Math.Max(0.1, row.SharedSpillBytes / (double)(1L << 30)).ToString("0.#", CultureInfo.InvariantCulture);
+            SpillPromptMessage = _s.Format("Vm_SpillWarnBody", spillGb, guidance.SlownessPhrase);
+            HasSpillPrompt = true;
+            return;
+        }
+
+        HasSpillPrompt = false;
         await Run(() => _shell.Host.ActivateModelAsync(row.Id));
         await LoadAsync();
+    }
+
+    /// <summary>
+    /// Probes the Windows system drive before loading a large Vulkan UMA model (DEVICE_LOCAL allocation &gt; OS RAM)
+    /// and opens a non-modal inline warning InfoBar if free space is below 20 GiB.
+    /// </summary>
+    public void EvaluateSystemDrivePagefileWarning(long modelSizeBytes)
+    {
+        var status = _shell.Snapshot.Status;
+        var mem = CurrentMemoryStatus;
+        var isUnified = mem?.IsUnifiedMemory == true
+            || (status?.Hardware?.Gpus.Any(g => g.IsUnifiedMemory) ?? false);
+        var osRamBytes = status?.Hardware?.RamBytes ?? 0;
+        var isCpuOnly = status?.Hardware?.Gpus is { Count: 0 };
+        var space = _systemDriveSpace.TryGetSystemDriveFreeBytes();
+
+        if (SystemDrivePagefileWarningPolicy.ShouldWarn(isUnified, isCpuOnly, osRamBytes, modelSizeBytes, space))
+        {
+            var freeText = Fmt.Bytes(space!.AvailableFreeBytes);
+            SystemDrivePagefileWarningTitle = _s.Get("Vm_SystemDrivePagefileTitle");
+            SystemDrivePagefileWarningMessage = _s.Format("Vm_SystemDrivePagefileBody", space.DriveRoot, freeText, "20 GB");
+            HasSystemDrivePagefileWarning = true;
+        }
+        else
+        {
+            HasSystemDrivePagefileWarning = false;
+            SystemDrivePagefileWarningTitle = "";
+            SystemDrivePagefileWarningMessage = "";
+        }
+    }
+
+    /// <summary>Explicit user opt-in ("Load anyway"): opts in to shared-memory spill for the prompted model and activates it.</summary>
+    [RelayCommand]
+    private async Task LoadWithSpillAnywayAsync()
+    {
+        var id = SpillPromptModelId;
+        if (string.IsNullOrEmpty(id))
+        {
+            HasSpillPrompt = false;
+            return;
+        }
+
+        var row = Models.FirstOrDefault(m => string.Equals(m.Id, id, StringComparison.Ordinal));
+        if (row is not null)
+        {
+            EvaluateSystemDrivePagefileWarning(row.SizeBytes);
+        }
+
+        HasSpillPrompt = false;
+        var error = await TryAsync(async () =>
+        {
+            var settings = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
+            settings.SharedMemoryOptInModels ??= [];
+            if (!settings.SharedMemoryOptInModels.Contains(id, StringComparer.Ordinal))
+            {
+                settings.SharedMemoryOptInModels.Add(id);
+                await _shell.Host.SetSettingsAsync(settings).ConfigureAwait(false);
+            }
+
+            await _shell.Host.ActivateModelAsync(id).ConfigureAwait(false);
+        });
+        _ui.Post(() => ErrorLine = error ?? "");
+        if (error is null)
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Dismisses the shared-memory spill prompt and selects a smaller model that fits in GPU memory.</summary>
+    [RelayCommand]
+    private void PickSmallerOption()
+    {
+        HasSpillPrompt = false;
+        SpillPromptModelId = "";
+        var smaller = Models.FirstOrDefault(m => !m.InOldFolder && m.Kind == ModelKinds.Chat && m.FitsThisPc && !m.UsesSharedMemory);
+        if (smaller is not null)
+        {
+            SearchText = smaller.Name;
+        }
+    }
+
+    /// <summary>Pre-load guard recovery ("Use safe settings"): resets explicit context/parallel overrides to safe auto defaults.</summary>
+    [RelayCommand]
+    private async Task UseSafeSettingsAsync()
+    {
+        var error = await TryAsync(async () =>
+        {
+            var settings = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
+            settings.ContextTokensOverride = null;
+            settings.ParallelSlotsOverride = null;
+            await _shell.Host.SetSettingsAsync(settings).ConfigureAwait(false);
+        });
+        _ui.Post(() =>
+        {
+            if (error is null)
+            {
+                HasDesktopReserveWarning = false;
+                DesktopReserveWarningMessage = "";
+                ErrorLine = "";
+            }
+            else
+            {
+                ErrorLine = error;
+            }
+        });
+        if (error is null)
+        {
+            await LoadAsync();
+        }
     }
 
     /// <summary>Has the host re-hash the model against the model list. Progress and the result arrive as events.</summary>
@@ -803,17 +1178,96 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>
-    /// "Add your own model": the only entry point. Asks for a .gguf file, then has the host copy it into its models
-    /// folder; progress and the result arrive as events. Pro gating, when it comes, goes at the top of this method.
+    /// "Add your own model": picks one or more .gguf files (including any part of a split set) and links in place
+    /// by default (zero copy, read-only). Progress and the result arrive as events.
     /// </summary>
     [RelayCommand]
     private async Task AddOwnModelAsync()
     {
         if (_picker is null || StoreBusy) return;
-        var path = await _picker.PickModelFileAsync();
-        if (string.IsNullOrEmpty(path)) return;
+        var picked = await _picker.PickModelFilesAsync();
+        if (picked.Count == 0) return;
+        var groups = GroupPickedSplitPaths(picked);
+        _ui.Post(() => { StoreBusy = true; StoreBusyPercent = 0; StoreBusyLine = _s.Get("Vm_LinkRunning"); });
+        foreach (var group in groups)
+        {
+            var error = await TryAsync(() => _shell.Host.ImportModelAsync(group, copyIntoStore: false));
+            if (error is not null)
+            {
+                _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });
+                return;
+            }
+        }
+    }
+
+    private static List<IReadOnlyList<string>> GroupPickedSplitPaths(IReadOnlyList<string> picked)
+    {
+        var result = new List<IReadOnlyList<string>>();
+        var splitBuckets = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in picked)
+        {
+            if (string.IsNullOrWhiteSpace(path)) continue;
+            if (SplitGguf.TryParse(path, out var split))
+            {
+                var key = split.SequenceKey;
+                if (!splitBuckets.TryGetValue(key, out var list))
+                {
+                    list = [];
+                    splitBuckets[key] = list;
+                    result.Add(list);
+                }
+
+                list.Add(path);
+            }
+            else
+            {
+                result.Add([path]);
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>Picks the new location(s) on disk for a missing model or incomplete split set and updates links in place.</summary>
+    public async Task RelinkAsync(ModelRowViewModel row)
+    {
+        if (_picker is null) return;
+        var picked = await _picker.PickModelFilesAsync();
+        if (picked.Count == 0) return;
+        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, picked)))
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Picks a folder containing a moved model (or missing split parts) and updates links in place.</summary>
+    public async Task RelinkFromFolderAsync(ModelRowViewModel row)
+    {
+        if (_picker is null) return;
+        var folder = await _picker.PickFolderAsync();
+        if (string.IsNullOrEmpty(folder)) return;
+        if (await Run(() => _shell.Host.RelinkModelAsync(row.Id, [folder])))
+        {
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>Explicit opt-in secondary action: copies a linked model file into the host's own models folder.</summary>
+    public async Task CopyIntoHostAsync(ModelRowViewModel row)
+    {
+        if (row.FilePath is not { Length: > 0 } path || StoreBusy) return;
+        if (!row.HasEnoughSpaceForCopy)
+        {
+            _ui.Post(() => ErrorLine = _s.Format("Vm_NotEnoughDiskSpace", Fmt.Bytes(row.RequiredDiskBytes), Fmt.Bytes(row.FreeDiskBytes)));
+            return;
+        }
+
+        var ok = await _dialogs.ConfirmAsync(_s.Get("Vm_CopyIntoHostTitle"),
+            _s.Format("Vm_CopyIntoHostBody", row.Name, row.SizeText),
+            row.CopyIntoHostText, _s.Get("Vm_Cancel"));
+        if (!ok) return;
         _ui.Post(() => { StoreBusy = true; StoreBusyPercent = 0; StoreBusyLine = _s.Format("Vm_ImportRunning", 0); });
-        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path));
+        var error = await TryAsync(() => _shell.Host.ImportModelAsync(path, copyIntoStore: true));
         if (error is not null)
         {
             _ui.Post(() => { StoreBusy = false; StoreBusyLine = _s.Format("Vm_ImportFailed", error); });
@@ -853,6 +1307,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         _shell.Host.DownloadProgress -= OnProgress;
         _shell.Host.StoreProgress -= OnStoreProgress;
         _shell.Host.DiscoveryProgress -= OnDiscoveryProgress;
+        _shell.SnapshotChanged -= OnSnapshotChanged;
         DisposeProfiles();
+        ContextualApps.Dispose();
     }
 }

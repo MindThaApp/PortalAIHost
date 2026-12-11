@@ -47,16 +47,24 @@ internal static class Program
         HostShell? shell = null;
         // The downloaded CUDA builds live in the host's own engines folder (the same one the Engine downloads card fills).
         var engineManifest = LoadEngineManifest();
+        var engineLog = new EngineLogWriter(Path.Combine(paths.DataRoot, "logs"));
         var cudaStore = new Portal.AiHost.Engine.Flavours.FlavourStore(Portal.AiHost.Engine.Flavours.FlavourStore.DefaultRoot(paths.DataRoot));
         var llamaCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "llama-cuda12", RuntimeProbe.ExeName);
         var sdCuda = new Portal.AiHost.Engine.Flavours.CudaFlavourResolver(engineManifest, cudaStore, "sd-cuda12", "sd-cli.exe");
+        var bundledEngineExes = new[]
+        {
+            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName),
+            Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Cpu, RuntimeProbe.ExeName),
+            llamaCuda.Resolve()?.ExePath ?? "",
+        };
+        await LlamaCapabilitiesCache.Shared.WarmUpAsync(bundledEngineExes, engineLog, CancellationToken.None).ConfigureAwait(false);
         var supervisors = new Dictionary<string, IEngineSupervisor>(StringComparer.Ordinal)
         {
-            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda),
-            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding), llamaCuda),
+            [ModelKinds.Chat] = CreateSupervisor(ModelKinds.Chat, () => shell?.IdleUnloadFor(ModelKinds.Chat), llamaCuda, engineLog),
+            [ModelKinds.Embedding] = CreateSupervisor(ModelKinds.Embedding, () => shell?.IdleUnloadFor(ModelKinds.Embedding), llamaCuda, engineLog),
             // The second chat engine: a second llama-server process (own port, own Job object) that only a device with Model control fills.
             [ModelSlots.Second(ModelKinds.Chat)] = CreateSupervisor(ModelSlots.Second(ModelKinds.Chat),
-                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda),
+                () => shell?.IdleUnloadFor(ModelSlots.Second(ModelKinds.Chat)), llamaCuda, engineLog),
         };
         var catalogue = CatalogueSource.Load(AppContext.BaseDirectory, Environment.GetEnvironmentVariable);
         var ffmpeg = new FfmpegRunner(new FfmpegRunnerOptions
@@ -78,6 +86,7 @@ internal static class Program
                 BackendKeyProtector = new DpapiBackendKeyProtector(),
                 CallerResolver = new WindowsCallerIdentityResolver(),
                 CreateVoice = CreateVoice,
+                EngineLog = engineLog.WriteLine,
                 Hardware = new WindowsHardwareProbe(),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
@@ -101,8 +110,11 @@ internal static class Program
                 Upscaler = new UpscaleHelperRunner(
                     Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
                     smartAppControl: SmartAppControl),
+                // Personal build only: the Python add-on named by PORTAL_MUSIC_ADDON. A packaged Host always gets null.
+                MusicWorker = CreateMusicWorker(),
                 FaceAnalyser = vision.Faces,
                 VisionEmbedder = vision.Embedder,
+                LlamaFeatures = () => ResolveLlamaFeatures(bundledEngineExes),
             }).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -148,6 +160,14 @@ internal static class Program
             shell.Settings.Changed += (_, s) => CrashReporting.SetEnabled(s.SendCrashReports);
         }
 
+        BackgroundTasks.OnBreadcrumb = static op => CrashReporting.AddOperationBreadcrumb(op);
+        TaskScheduler.UnobservedTaskException += static (_, e) =>
+        {
+            e.SetObserved();
+            var inner = e.Exception.Flatten().InnerException ?? e.Exception;
+            CrashReporting.AddOperationBreadcrumb("unobserved_task:" + inner.GetType().Name);
+        };
+
         shell.ShowRequested += (_, page) => OpenWindow(paths, page);
         if (launch == LaunchMode.Open && LaunchArgs.IsProtocol(args))
         {
@@ -156,11 +176,12 @@ internal static class Program
         // The hidden window always runs (test mode too) so shutdown, logoff, update and resume reach the host;
         // the icon itself only outside test mode unless asked for.
         var showIcon = !paths.TestMode || Environment.GetEnvironmentVariable(TrayInTestModeVariable) == "1";
+        var allowTestInvoke = paths.TestMode && Environment.GetEnvironmentVariable(TrayInTestModeVariable) == "1";
         TrayIcon? tray = null;
         try
         {
-            tray = TrayIcon.Start(showIcon: showIcon);
-            tray.OpenRequested += (_, _) => OpenWindow(paths, null);
+            tray = TrayIcon.Start(showIcon: showIcon, allowTestInvoke: allowTestInvoke);
+            tray.OpenRequested += (_, _) => shell.RequestShow(null);
             tray.PopupRequested += (_, at) =>
             {
                 if (!shell.RequestTrayPopup(at.X, at.Y))
@@ -168,12 +189,14 @@ internal static class Program
                     OpenWindow(paths, null, trayPopup: at);
                 }
             };
-            tray.QuitRequested += (_, _) => shell.RequestQuit();
-            // Right-click menu: Open, Load or Unload the chat model (as the window's button), Quit.
+            tray.StopHostRequested += (_, _) => shell.RequestQuit(closeApp: false);
+            tray.QuitRequested += (_, _) => shell.RequestQuit(closeApp: true);
+            shell.TrayLabelsUpdated += (_, labels) => tray.SetLabels(labels.Open, labels.StopHost, labels.Exit);
+            // Right-click menu: Open, Load or Unload the chat model (as the window's button), Stop host (keep window open), Exit.
             tray.ExtraMenu = () => shell.TrayModelActionNow() switch
             {
-                "load" => [new TrayMenuEntry("Load model", () => _ = shell.TrayLoadOrUnloadAsync("load"))],
-                "unload" => [new TrayMenuEntry("Unload model", () => _ = shell.TrayLoadOrUnloadAsync("unload"))],
+                "load" => [new TrayMenuEntry(shell.LoadModelTrayLabel, () => shell.TrayLoadOrUnloadAsync("load").Observe("tray.load"))],
+                "unload" => [new TrayMenuEntry(shell.UnloadModelTrayLabel, () => shell.TrayLoadOrUnloadAsync("unload").Observe("tray.unload"))],
                 _ => [],
             };
             if (!paths.TestMode)
@@ -184,7 +207,7 @@ internal static class Program
                 tray.BalloonClicked += (_, page) => shell.RequestShow(page);
             }
 
-            tray.Resumed += (_, _) => _ = shell.OnResumeAsync();
+            tray.Resumed += (_, _) => shell.OnResumeAsync().Observe("host.resume");
             tray.SessionEnding += (_, _) => shell.StopForSessionEnd(SessionEndBudget);
         }
         catch (InvalidOperationException)
@@ -232,6 +255,21 @@ internal static class Program
     /// owner's own models may sit in PORTAL_CUSTOM_MODELS. Without the helper, ffmpeg or the models the routes answer
     /// engine_missing or model_not_installed.
     /// </summary>
+    private static Portal.AiHost.Core.Music.IMusicWorker? CreateMusicWorker() =>
+        Portal.AiHost.Core.Music.MusicAddon.Resolve(HostPaths.IsPackaged, Environment.GetEnvironmentVariable, (root, custom) =>
+            new Portal.AiHost.Core.Music.AddonMusicWorker(
+                new Portal.AiHost.Core.Music.MusicAddonInstall(root, custom, line => Trace.WriteLine("Portal AI Host: " + line)),
+                new Portal.AiHost.Core.Music.AddonMusicWorkerOptions
+                {
+                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    Contain = process =>
+                    {
+                        var job = new JobObject();
+                        job.Assign(process);
+                        return job;
+                    },
+                }));
+
     private static (FaceAnalyser Faces, VisionEmbedder Embedder) CreateVision(FfmpegRunner ffmpeg)
     {
         var exe = Path.Combine(AppContext.BaseDirectory, "engine", "vision", "portal-vision.exe");
@@ -307,7 +345,7 @@ internal static class Program
     }
 
     private static EngineSupervisor CreateSupervisor(string kind, Func<TimeSpan?> idle,
-        Portal.AiHost.Engine.Flavours.CudaFlavourResolver cuda) => new(kind, new LlamaServerAdapter(),
+        Portal.AiHost.Engine.Flavours.CudaFlavourResolver cuda, EngineLogWriter engineLog) => new(kind, new LlamaServerAdapter(),
         new EngineSupervisorOptions
         {
             IdleUnloadPolicy = idle,
@@ -316,18 +354,44 @@ internal static class Program
             CudaDriverVersion = cuda.DriverVersion,
             SmartAppControl = SmartAppControl,
             Log = line => Trace.WriteLine("Portal AI Host: " + line),
+            EngineLog = engineLog,
             ResolveBinary = (spec, cpu) =>
             {
-                // CUDA first when it is downloaded, verified and the card and driver suit it; otherwise Vulkan, then the processor.
-                if (!cpu && spec.Placement.Backend != RuntimeProbe.Cpu && cuda.Resolve() is { } c)
+                var pref = spec.PreferredBackend;
+                if (cpu || string.Equals(pref, RuntimeProbe.Cpu, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(spec.Placement.Backend, RuntimeProbe.Cpu, StringComparison.OrdinalIgnoreCase))
+                {
+                    return new EngineBinary(RuntimeProbe.Cpu, Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Cpu, RuntimeProbe.ExeName));
+                }
+
+                // Explicit Vulkan override skips CUDA; auto/cuda uses CUDA first when available, else Vulkan.
+                if (!string.Equals(pref, RuntimeProbe.Vulkan, StringComparison.OrdinalIgnoreCase) && cuda.Resolve() is { } c)
                 {
                     return new EngineBinary(RuntimeProbe.Cuda, c.ExePath, c.CudartFolder);
                 }
 
-                var flavour = cpu || spec.Placement.Backend == RuntimeProbe.Cpu ? RuntimeProbe.Cpu : RuntimeProbe.Vulkan;
-                return new EngineBinary(flavour, Path.Combine(AppContext.BaseDirectory, "engine", flavour, RuntimeProbe.ExeName));
+                return new EngineBinary(RuntimeProbe.Vulkan, Path.Combine(AppContext.BaseDirectory, "engine", RuntimeProbe.Vulkan, RuntimeProbe.ExeName));
             },
         });
+
+    private static LlamaEngineFeatureCapabilities? ResolveLlamaFeatures(IReadOnlyList<string> engineExes)
+    {
+        foreach (var exe in engineExes)
+        {
+            if (string.IsNullOrWhiteSpace(exe) || !File.Exists(exe))
+            {
+                continue;
+            }
+
+            var caps = LlamaCapabilitiesCache.Shared.GetCapabilitiesAsync(exe, CancellationToken.None).GetAwaiter().GetResult();
+            if (caps is not null)
+            {
+                return caps.ToFeatureCapabilities();
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>Folder name the host creates (and marks) inside a models folder the user picked.</summary>
     public const string StoreFolderName = ModelStore.UserFolderName;

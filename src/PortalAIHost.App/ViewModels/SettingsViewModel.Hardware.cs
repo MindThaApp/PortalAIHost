@@ -97,7 +97,7 @@ public sealed partial class SettingsViewModel
         RefreshMediaLabels();
     }
 
-    private async Task LoadHardwareAsync(HostSettings settings, bool reprobe = false)
+    private async Task LoadHardwareAsync(HostSettings settings, bool reprobe = false, IReadOnlyList<CatalogueModelSummary>? catalogModels = null)
     {
         if (reprobe)
         {
@@ -107,7 +107,7 @@ public sealed partial class SettingsViewModel
         try
         {
             var view = await _shell.Host.GetHardwareAsync(reprobe).ConfigureAwait(false);
-            _ui.Post(() => ApplyHardwareView(view, settings));
+            _ui.Post(() => ApplyHardwareView(view, settings, catalogModels));
         }
         catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
         {
@@ -120,7 +120,7 @@ public sealed partial class SettingsViewModel
         }
     }
 
-    private void ApplyHardwareView(HardwareView view, HostSettings settings)
+    private void ApplyHardwareView(HardwareView view, HostSettings settings, IReadOnlyList<CatalogueModelSummary>? catalogModels = null)
     {
         _hwLoading = true;
         _mediaLoading = true;
@@ -129,7 +129,7 @@ public sealed partial class SettingsViewModel
         DetectedGpus.Clear();
         foreach (var g in view.Gpus)
         {
-            var vram = g.VramBytes > 0 ? Fmt.Bytes(g.VramBytes) : _s.Get("Vm_Hw_VramUnknown");
+            var vram = GpuMemorySummaryFormatter.FormatDetail(_s, g.IsUnifiedMemory, g.VramBytes, g.DedicatedVramBytes, g.DedicatedVramFreeBytes, g.SharedVramBytes);
             var detail = string.IsNullOrWhiteSpace(g.Driver)
                 ? vram
                 : _s.Format("Vm_Hw_GpuDetail", vram, g.Driver);
@@ -192,6 +192,7 @@ public sealed partial class SettingsViewModel
         _hwLoading = false;
         _mediaLoading = false;
         RefreshMediaLabels();
+        ApplyLlamaFeatures(settings, view.LlamaFeatures, catalogModels);
     }
 
     private void RebuildFlavourRows(IReadOnlyList<EngineFlavourStatus> flavours)

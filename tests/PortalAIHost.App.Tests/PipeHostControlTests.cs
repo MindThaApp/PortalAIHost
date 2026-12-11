@@ -192,6 +192,72 @@ public class PipeHostControlTests
         Assert.Equal([ControlTypes.RemoveModel, ControlTypes.ResumeDownload, ControlTypes.SetSettings], ch.Sent.Select(s => s.Type));
         Assert.Equal("a", ch.Sent[0].Payload!.Value.Deserialize(AiHostJsonContext.Default.RemoveModelCommand)!.CatalogueId);
     }
+
+    [Fact]
+    public async Task GetEventsFeed_sends_events_feed_command_and_maps_titles_and_gpu_pause()
+    {
+        var ch = new ScriptedChannel();
+        ch.Answers[ControlTypes.GetEventsFeed] = _ => ScriptedChannel.Ok(new EventsFeedReport
+        {
+            PausedForGpu = true,
+            Titles = ["chat engine", "Voice Portal job"],
+        }, AiHostJsonContext.Default.EventsFeedReport);
+        var factory = new ScriptedFactory();
+        factory.Next.Enqueue(ch);
+        await using var host = new PipeHostControl(factory);
+
+        var feed = await host.GetEventsFeedAsync();
+
+        Assert.True(feed.PausedForGpu);
+        Assert.Equal(["chat engine", "Voice Portal job"], feed.Titles);
+        Assert.Equal([ControlTypes.GetEventsFeed], ch.Sent.Select(s => s.Type));
+    }
+
+    [Fact]
+    public async Task Tray_lifecycle_events_and_labels_are_wired_over_control_pipe()
+    {
+        var ch = new ScriptedChannel();
+        ch.Answers[ControlTypes.GetStatus] = _ => ScriptedChannel.Ok(Status(), AiHostJsonContext.Default.ControlStatus);
+        var factory = new ScriptedFactory();
+        factory.Next.Enqueue(ch);
+        await using var host = new PipeHostControl(factory);
+        await host.GetStatusAsync();
+
+        var stoppingFlags = new List<bool>();
+        var showPages = new List<string?>();
+        host.HostStopping += stoppingFlags.Add;
+        host.ShowWindowRequested += showPages.Add;
+
+        await host.SetTrayLabelsAsync(new TrayLabelsCommand
+        {
+            Open = "Open",
+            LoadModel = "Load model",
+            UnloadModel = "Unload model",
+            StopHost = "Stop host (keep window open)",
+            Exit = "Exit",
+        });
+
+        ch.Push(ControlTypes.EventShowWindow, JsonSerializer.SerializeToElement(
+            new ShowRequest { Page = "models" }, AiHostJsonContext.Default.ShowRequest));
+        ch.Push(ControlTypes.EventHostStopping, JsonSerializer.SerializeToElement(
+            new HostStoppingEvent { CloseApp = false }, AiHostJsonContext.Default.HostStoppingEvent));
+        ch.Push(ControlTypes.EventHostStopping, JsonSerializer.SerializeToElement(
+            new HostStoppingEvent { CloseApp = true }, AiHostJsonContext.Default.HostStoppingEvent));
+
+        Assert.Contains(ch.Sent, s => s.Type == ControlTypes.SetTrayLabels);
+        Assert.Equal(["models"], showPages);
+        Assert.Equal([false, true], stoppingFlags);
+    }
+
+    [Fact]
+    public void ComputeInstanceKey_isolates_test_data_root()
+    {
+        var mainKey = SingleInstanceKey.Compute(testDataRoot: "", stateFolder: "");
+        var testKey = SingleInstanceKey.Compute(testDataRoot: @"C:\Temp\test-root-a", stateFolder: "");
+        Assert.Equal("main", mainKey);
+        Assert.StartsWith("main-test-", testKey);
+        Assert.NotEqual(mainKey, testKey);
+    }
 }
 
 public class ProcessHostLauncherTests

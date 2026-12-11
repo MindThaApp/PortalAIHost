@@ -8,7 +8,7 @@ public static class PageArgs
 {
     public const string Switch = "--page=";
 
-    private static readonly string[] Known = ["home", "models", "apps", "devices", "tryit", "settings", "about", "whatsnew", "approvals"];
+    private static readonly string[] Known = ["home", "models", "apps", "suiteapps", "devices", "tryit", "settings", "about", "whatsnew", "approvals"];
 
     /// <summary>The page text from a command line (or redirected activation text), or null.</summary>
     public static string? Find(string? commandLine)
@@ -34,5 +34,32 @@ public static class PageArgs
         var page = (slash < 0 ? tag : tag[..slash]).ToLowerInvariant();
         var section = slash < 0 || slash == tag.Length - 1 ? null : tag[(slash + 1)..].ToLowerInvariant();
         return Array.IndexOf(Known, page) >= 0 ? (page, section) : ("home", null);
+    }
+}
+
+/// <summary>Computes the single-instance registration key so isolated test roots never collide with the main desktop instance.</summary>
+public static class SingleInstanceKey
+{
+    public const string DefaultKey = "main";
+    public const string TestRootVariable = "PORTALAIHOST_TEST_DATA_ROOT";
+
+    public static string Compute(string? testDataRoot = null, string? stateFolder = null)
+    {
+        var root = testDataRoot ?? Environment.GetEnvironmentVariable(TestRootVariable);
+        if (!string.IsNullOrWhiteSpace(root))
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(root).ToUpperInvariant())));
+            return $"{DefaultKey}-test-{hash[..12]}";
+        }
+
+        if (!string.IsNullOrWhiteSpace(stateFolder))
+        {
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(stateFolder))));
+            return $"{DefaultKey}-{hash[..12]}";
+        }
+
+        return DefaultKey;
     }
 }

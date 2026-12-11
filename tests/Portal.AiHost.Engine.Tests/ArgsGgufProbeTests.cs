@@ -200,6 +200,32 @@ public class GgufTests
         Assert.Equal(32, info.BlockCount);
         Assert.Throws<InvalidDataException>(() => GgufReader.Read(new MemoryStream(new byte[16])));
     }
+
+    [Fact]
+    public void ReadsHeaderWhileOtherProcessHoldsReadWriteAndDeleteShare()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "portalaihost-gguf-lock-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var path = Path.Combine(dir, "locked.gguf");
+            using (var w = new BinaryWriter(File.Create(path), Encoding.UTF8))
+            {
+                w.Write(0x46554747u); w.Write(3u); w.Write(0UL); w.Write(2UL);
+                w.Write(Str("general.architecture")); w.Write(8u); w.Write(Str("llama"));
+                w.Write(Str("llama.block_count")); w.Write(4u); w.Write(32u);
+            }
+
+            using var holder = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.Read | FileShare.Delete);
+            var info = GgufReader.Read(path);
+            Assert.Equal("llama", info.Architecture);
+            Assert.Equal(32, info.BlockCount);
+        }
+        finally
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        }
+    }
 }
 
 public class ProbeTests : IDisposable
@@ -265,5 +291,78 @@ public class ProbeTests : IDisposable
         Assert.Equal("cpu", RuntimeProbe.Select(_root, BackendPreference.Auto, Good, false, Architecture.Arm64).Flavour);
         File.Delete(Path.Combine(_root, "vulkan", "llama-server.exe"));
         Assert.Equal("cpu", RuntimeProbe.Select(_root, BackendPreference.Auto, Good, false, Architecture.X64).Flavour);
+    }
+
+    [Fact]
+    public void LlamaServerArgs_emits_full_gpu_layers_and_no_mmap_when_planned()
+    {
+        var spec = new EngineLaunchSpec
+        {
+            Kind = "chat",
+            ModelId = "qwen3.5-122b-a10b-q4km",
+            DisplayName = "Qwen3.5-122B",
+            ModelFiles = [@"C:\models\qwen-00001-of-00003.gguf", @"C:\models\qwen-00002-of-00003.gguf"],
+            Placement = new Placement
+            {
+                Backend = "vulkan",
+                GpuLayers = 48,
+                TotalLayers = 48,
+                ContextTokens = 8192,
+                ParallelSlots = 1,
+                NoMmap = true,
+            },
+        };
+
+        var args = LlamaServerArgs.Build(spec, new EngineEndpoint(42100, "secret-key"));
+        var ngIdx = args.ToList().IndexOf("--n-gpu-layers");
+        Assert.True(ngIdx >= 0);
+        Assert.Equal("99", args[ngIdx + 1]);
+        Assert.Contains("--no-mmap", args);
+        Assert.DoesNotContain("secret-key", args);
+    }
+
+    [Fact]
+    public void EngineLogWriter_rotates_and_caps_at_five_files_without_writing_prompts()
+    {
+        var logsDir = Path.Combine(Path.GetTempPath(), "pah-logrot-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var writer = new EngineLogWriter(logsDir, maxFileBytes: 1024, maxFiles: 5);
+            writer.WriteLine("pre-check", "model=qwen gpu=96GB");
+            writer.WriteCommand("launch", "llama-server.exe", ["-m", "model.gguf", "--api-key", "supersecret", "--n-gpu-layers", "99"]);
+            writer.WriteLine("stderr", "\"content\": \"secret user message\"");
+
+            for (var i = 0; i < 120; i++)
+            {
+                writer.WriteLine("stderr", $"loading tensor {i} of model with padding {new string('a', 120)}");
+            }
+
+            var files = Directory.GetFiles(logsDir, "engine-*.log");
+            Assert.InRange(files.Length, 2, 5);
+            Assert.True(File.Exists(Path.Combine(logsDir, "engine-1.log")));
+            var allText = string.Join("\n", files.Select(File.ReadAllText));
+            Assert.DoesNotContain("supersecret", allText);
+            Assert.DoesNotContain("secret user message", allText);
+        }
+        finally
+        {
+            if (Directory.Exists(logsDir))
+            {
+                Directory.Delete(logsDir, true);
+            }
+        }
+    }
+
+    [Fact]
+    public void LlamaLoadErrorParser_maps_unknown_arch_missing_split_and_oom()
+    {
+        var arch = LlamaLoadErrorParser.Classify(["llama_model_load: error loading model: unknown model architecture: 'qwen35moe'"], 1);
+        Assert.Contains("doesn't support qwen35moe yet", arch.UserMessage);
+
+        var split = LlamaLoadErrorParser.Classify(["gguf_init_from_file: failed to open C:\\m\\model-00002-of-00003.gguf: no such file"], 1);
+        Assert.Contains("part 2 of 3", split.UserMessage);
+
+        var oom = LlamaLoadErrorParser.Classify(["ggml_vulkan: ErrorOutOfDeviceMemory"], 1);
+        Assert.Equal(Portal.AiHost.Contracts.ErrorCodes.InsufficientMemory, oom.ErrorCode);
     }
 }

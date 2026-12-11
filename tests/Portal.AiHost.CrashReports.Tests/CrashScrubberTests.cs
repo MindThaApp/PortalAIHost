@@ -35,7 +35,7 @@ public class CrashScrubberTests
     }
 
     [Fact]
-    public void Removes_user_machine_ip_request_and_message()
+    public void Removes_user_machine_ip_request_and_exception_event_message()
     {
         var e = CrashScrubber.Scrub(Event("boom"))!;
         Assert.Null(e.ServerName);
@@ -51,12 +51,12 @@ public class CrashScrubberTests
     }
 
     [Fact]
-    public void Removes_file_names_and_source_lines_from_frames()
+    public void Scrubs_paths_and_preserves_leaf_filename_on_frames()
     {
         var e = CrashScrubber.Scrub(Event("boom"))!;
         var f = e.SentryExceptions!.Single().Stacktrace!.Frames.Single();
         Assert.Null(f.AbsolutePath);
-        Assert.Null(f.FileName);
+        Assert.Equal("X.cs", f.FileName);
         Assert.Null(f.ContextLine);
         Assert.Equal("Run", f.Function);
     }
@@ -148,5 +148,39 @@ public class CrashScrubberTests
         CrashReporting.SetEnabled(false);
         Assert.False(CrashReporting.IsEnabled);
         CrashReporting.Report(new InvalidOperationException("x"));
+    }
+
+    [Fact]
+    public void ScrubBreadcrumb_AllowsSafeOperationNamesAndStripsPathsOrNonOpCategories()
+    {
+        var safe = CrashScrubber.ScrubBreadcrumb(new Breadcrumb(
+            "model.startup_discovery", "default", new Dictionary<string, string> { ["path"] = @"C:\Secret" }, "host.op", BreadcrumbLevel.Info));
+        Assert.NotNull(safe);
+        Assert.Equal("model.startup_discovery", safe!.Message);
+        Assert.True(safe.Data is null or { Count: 0 });
+
+        Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb("opened", "ui", category: "ui.lifecycle")));
+        Assert.Null(CrashScrubber.ScrubBreadcrumb(new Breadcrumb(@"C:\Users\Jane\model.gguf", "default", category: "host.op")));
+    }
+
+    [Fact]
+    public void Configure_enables_stacktrace_without_pii_and_preserves_clean_frames()
+    {
+        var opts = new SentryOptions();
+        CrashReporting.Configure(opts);
+
+        Assert.True(opts.AttachStacktrace);
+        Assert.False(opts.SendDefaultPii);
+        Assert.Equal(StackTraceMode.Original, opts.StackTraceMode);
+
+        var ev = Event("failed at C:\\Users\\owner\\secret.gguf");
+        ev.SentryExceptions!.Single().Module = "Portal.AiHost.Core";
+        var scrubbed = CrashScrubber.Scrub(ev)!;
+        var ex = Assert.Single(scrubbed.SentryExceptions!);
+        Assert.Equal("Portal.AiHost.Core", ex.Module);
+        var frame = Assert.Single(ex.Stacktrace!.Frames);
+        Assert.Equal("Run", frame.Function);
+        Assert.Null(frame.AbsolutePath);
+        Assert.Equal("X.cs", frame.FileName);
     }
 }

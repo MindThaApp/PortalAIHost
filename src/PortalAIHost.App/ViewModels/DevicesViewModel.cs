@@ -232,17 +232,26 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private readonly IDialogService _dialogs;
+    private readonly LanNetworkMonitor? _networkMonitor;
+    private readonly Func<Uri, Task<bool>>? _launchUri;
     private readonly CancellationTokenSource _cts = new();
     private int _refreshQueued;
     private bool _loading;
 
-    public DevicesViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs)
+    public DevicesViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
+        LanNetworkMonitor? networkMonitor = null, Func<Uri, Task<bool>>? launchUri = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
         _dialogs = dialogs;
+        _networkMonitor = networkMonitor;
+        _launchUri = launchUri;
         shell.Host.RemoteChanged += OnRemoteChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged += OnRemoteChanged;
+        }
     }
 
     public IHostControl Host => _shell.Host;
@@ -255,6 +264,9 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _gamingMode;
     [ObservableProperty] private string _gamingStatusText = "";
     [ObservableProperty] private string _message = "";
+    [ObservableProperty] private bool _hasPublicNetworkWarning;
+    [ObservableProperty] private string _publicNetworkWarningText = "";
+    [ObservableProperty] private string _networkAdapterKind = NetworkAdapterKinds.Unknown;
 
     public bool HasMessage => Message.Length > 0;
 
@@ -346,8 +358,21 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         }
 
         HasDevices = Cards.Count > 0;
+        HasPublicNetworkWarning = status.Enabled && string.Equals(status.NetworkProfile, NetworkProfileNames.Public, StringComparison.OrdinalIgnoreCase);
+        PublicNetworkWarningText = HasPublicNetworkWarning ? _s.Get("Vm_LanPublicNetworkWarning") : "";
+        NetworkAdapterKind = status.NetworkAdapterKind != NetworkAdapterKinds.Unknown
+            ? status.NetworkAdapterKind
+            : LanNetworkMonitor.InferActiveAdapterKind();
         Message = "";
         IsLoading = false;
+    }
+
+    /// <summary>Opens Windows network settings (Ethernet or Wi-Fi) so the user can switch the profile from Public to Private.</summary>
+    [RelayCommand]
+    private Task OpenNetworkSettingsAsync()
+    {
+        var uri = new Uri(LanNetworkMonitor.SettingsUriFor(NetworkAdapterKind));
+        return (_launchUri ?? LanNetworkMonitor.DefaultUriLauncher)(uri);
     }
 
     private async Task SaveGamingModeAsync(bool on)
@@ -406,6 +431,10 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     public void Dispose()
     {
         _shell.Host.RemoteChanged -= OnRemoteChanged;
+        if (_networkMonitor is not null)
+        {
+            _networkMonitor.NetworkChanged -= OnRemoteChanged;
+        }
         _cts.Cancel();
     }
 }

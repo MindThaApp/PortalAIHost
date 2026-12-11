@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Portal.AiHost.Core.Services;
@@ -18,6 +20,47 @@ public sealed class UnattendedBatchSchedulerTests
         Assert.False(scheduler.CanRunNextBatchJob());
 
         scheduler.UpdateInteractiveGpuState(false);
+        Assert.True(scheduler.CanRunNextBatchJob());
+    }
+
+    [Fact]
+    public void Changed_RaisedOnlyWhenThePauseFlips()
+    {
+        var scheduler = new UnattendedBatchScheduler();
+        var seen = new List<bool>();
+        scheduler.Changed += () => seen.Add(scheduler.IsPausedForInteractiveGpu);
+
+        scheduler.UpdateInteractiveGpuState(false); // no change
+        scheduler.UpdateInteractiveGpuState(true);
+        scheduler.UpdateInteractiveGpuState(true); // no change
+        scheduler.UpdateInteractiveGpuState(false);
+
+        // The handler sees the new value (raised after the flag is set, outside the lock).
+        Assert.Equal(new[] { true, false }, seen);
+    }
+
+    [Fact]
+    public async Task Changed_HandlerMayReadStateWithoutDeadlock()
+    {
+        var scheduler = new UnattendedBatchScheduler();
+        var reads = 0;
+        scheduler.Changed += () =>
+        {
+            _ = scheduler.CanRunNextBatchJob();
+            _ = scheduler.GetReadOnlyFeed();
+            reads++;
+        };
+
+        var done = Task.Run(() =>
+        {
+            for (var i = 0; i < 100; i++)
+            {
+                scheduler.UpdateInteractiveGpuState(i % 2 == 0);
+            }
+        });
+
+        await done.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(100, reads);
         Assert.True(scheduler.CanRunNextBatchJob());
     }
 

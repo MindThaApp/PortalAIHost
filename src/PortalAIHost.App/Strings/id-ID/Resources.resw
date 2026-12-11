@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>Ruang disk tidak cukup</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>Ubah folder di Pengaturan</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>Unduh</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Lihat semua model</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Lihat semua model</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>Unduh model</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>Unduh model</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>MODEL AKTIF</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>APLIKASI TERHUBUNG</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>Lihat perangkat dan aplikasi</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>PERMINTAAN</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Dimuat dan siap</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>Sedang bersiap...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Belum dimuat. Model dimuat saat aplikasi memintanya.</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>Dimuat</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>Dipilih — dimuat saat diperlukan</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>Tetap dimuat agar jawaban cepat dimulai.</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>Membebaskan memori setelah {0} menit tanpa permintaan.</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>{0} aplikasi dapat menggunakan model ini</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>Muat sekarang</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>Itu tidak berhasil</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>HARI INI</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>Siap · {0} dimuat</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>Dimuat · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>Sibuk · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>Sibuk</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>Memuat · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>Siap · {0} dimuat saat diminta</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>Memuat… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>Dipilih · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>Belum ada model</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>Belum ada permintaan hari ini</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Rincian</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Buka folder</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Tambahkan model sendiri...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pilih file .gguf yang sudah Anda miliki. Host membuat salinannya sendiri di folder model. Ini membuat salinan; file asli Anda tidak diubah atau dipindahkan.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Pilih file .gguf yang sudah Anda miliki. Host menautkannya di tempat tanpa menyalin; file asli Anda tidak diubah, dipindahkan, atau dihapus.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Ditambahkan oleh Anda</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Kecocokan tidak diketahui: host tidak dapat memastikan berapa banyak memori yang dibutuhkan model ini di PC Anda. Coba dan lihat sendiri.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} akan dihapus dari folder model host. Itu adalah salinan milik host: file asli yang Anda pilih tidak disentuh.</value></data>
@@ -841,7 +841,60 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Otomatis</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manual</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Pasangkan PC terlebih dahulu.</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Hapus dari daftar</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus file yang baru diunduh sebagian ini</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus file parsial</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Turunkan unduhan dalam antrean</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Turunkan</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Naikkan unduhan dalam antrean</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Naikkan</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Coba lagi unduhan yang gagal ini</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>Jelajahi model</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Jelajahi model</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka unduhan aktif di halaman Model</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka Unduhan</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>Unduh model</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jelajahi model yang terpasang dan tersedia</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>Model</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>Antrean unduhan</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>Tidak ada unduhan aktif, dalam antrean, atau dijeda saat ini.</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kelola unduhan aktif, dalam antrean, dijeda, dan gagal</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Unduhan</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>Unduhan</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>File parsial</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jeda semua unduhan aktif dan dalam antrean</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Jeda semua</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>Jeda semua</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lanjutkan semua unduhan yang dijeda dan gagal</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lanjutkan semua</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>Lanjutkan semua</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>Hapus file parsial untuk {0}</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>Turunkan {0} dalam antrean</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>Naikkan {0} dalam antrean</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>Coba lagi mengunduh {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>Hapus file yang baru diunduh sebagian ({0})?</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>Hapus file parsial?</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>tersisa {0} j {1} mnt</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>tersisa {0} mnt</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>tersisa {0} dtk</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>Dibatalkan</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>Mengunduh</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>Dalam antrean</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>Memverifikasi</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>Tidak ada unduhan aktif atau dijeda.</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} aktif · {1} dijeda · {2} gagal</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} mengunduh · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} dari {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>Berhenti menggunakan</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus atau mengubah file di disk</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus atau mengubah file di disk</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih folder untuk memantau file model. Model yang ditemukan digunakan di tempat tanpa disalin.</value></data>
@@ -873,8 +926,8 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>Pencarian model tidak selesai: {0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Mencari model... {0} ditemukan</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Mencari model...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>Hilang</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>File model ini tidak lagi berada di lokasi aslinya pada disk. Pilih Hapus dari daftar untuk melupakannya.</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>Hilang, tautkan ulang atau hapus</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>File model ini tidak lagi berada di jalur aslinya pada disk. Pilih Tautkan ulang untuk memilih lokasi baru, atau Hapus dari daftar untuk melupakannya.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Hapus folder terpantau {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Dari ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Ditemukan di PC ini</value></data>
@@ -884,11 +937,70 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Dari LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Dari Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Folder terpantau</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus atau mengubah file apa pun di disk</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hapus model ini dari daftar tanpa menghapus atau mengubah file apa pun di disk</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Hapus</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih lokasi baru file model tertaut ini pada disk</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pilih lokasi baru file model tertaut ini pada disk</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Tautkan ulang...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>Tautkan ulang {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Salin ke folder Host</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Salin {0} ({1}) ke folder model Portal AI Host sendiri? File asli tetap berada di tempatnya.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Salin ke folder Host ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Membuat salinan terpisah di dalam folder model milik Portal AI Host. File asli tetap tidak tersentuh.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Salin ke folder Host?</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>{0} ditautkan di tempat tanpa menyalin.</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>Menautkan model Anda di tempat...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>Tertaut</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>Dari Portable Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>Dari Store Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>Tidak didukung</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>File GGUF ini tidak dapat dibaca atau menggunakan versi yang tidak didukung.</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>Model GGUF ini untuk difusi gambar atau video dan tidak dapat berjalan di mesin obrolan.</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Format file model ini tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Format Safetensors tidak didukung langsung oleh Portal AI Host (memerlukan GGUF).</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>Satu bagian dari model terpisah ini hilang. Simpan semua filenya di folder yang sama.</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>Bagian-bagian model terpisah ini tidak cocok satu sama lain atau tidak berisi data model.</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Mesin AI lokal dan pengelola model bersama untuk PC Anda.</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Asisten obrolan dan dokumen pribadi yang berjalan di PC Anda.</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Penjelajah file modern dengan pratinjau instan dan alat AI lokal.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Buat gambar, klip video, dan film pendek dengan AI lokal.</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Rekam rapat secara lokal dan ubah transkrip menjadi catatan yang jelas.</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Buat dan jelajahi musik secara lokal di PC Anda.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Baca, beri anotasi, tanda tangani, dan edit PDF secara offline di PC Anda.</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Tandai dan ukur gambar PDF konstruksi di PC Anda.</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Ukur kuantitas dan hitungan pada gambar PDF konstruksi.</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Dikte dan transkripsi offline cepat di semua aplikasi Anda.</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>Lihat semua aplikasi</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lihat semua aplikasi</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka halaman Aplikasi untuk melihat semua aplikasi pendamping</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>Aplikasi Portal AI lainnya</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan dan buka aplikasi pendamping Portal</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Tidak dapat membuka aplikasi</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Periksa lagi aplikasi Portal mana yang terinstal di PC ini</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Muat ulang</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Periksa lagi aplikasi Portal mana yang terinstal di PC ini</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>Muat ulang</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pulihkan saran yang ditutup</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tampilkan lagi saran aplikasi pendamping yang sebelumnya ditutup</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>Pulihkan saran yang ditutup</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>Aplikasi pendamping Portal yang bekerja dengan Portal AI Host di PC ini.</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}, memeriksa status instalasi</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>Tutup saran untuk {0}</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>Dapatkan {0} gratis di Microsoft Store</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>Terinstal · Buka {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>Memeriksa...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>Tutup saran</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>Dapatkan gratis di Store</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>Terinstal · Buka</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>Tidak dapat membuka {0}.</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>Dapatkan {0} gratis di Microsoft Store: {1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>Buka {0}: {1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>Batalkan pemasangan PC ini?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>Laptop ini akan melupakan {0} dan berhenti menggunakannya. Model dan unduhan tidak disentuh. Anda bisa memasangkannya lagi nanti.</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>Batalkan pemasangan</value></data>
@@ -938,6 +1050,12 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Buka halaman Microsoft Store untuk memperbarui Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buka halaman Microsoft Store untuk memperbarui Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>Perbarui</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>Bagian model terpisah ditemukan</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>Model dikelompokkan</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>Perbaiki: kelompokkan menjadi satu model</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Perbaiki: kelompokkan menjadi satu model</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>{0} set model terpisah terdaftar sebagai bagian terpisah. Pengelompokan menggabungkannya menjadi satu model tanpa menghapus file apa pun.</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>{0} model terpisah telah dikelompokkan menjadi satu entri. Semua file di disk tetap utuh.</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>Segera hadir</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>Membutuhkan {0} GB memori grafis dengan offload CPU; {1} GB direkomendasikan.</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>Membutuhkan {0} GB memori grafis dengan offload CPU.</value></data>
@@ -1062,8 +1180,8 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wajibkan relay memeriksa perangkat sebelum terhubung</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bebaskan memori yang dipakai model. File model tetap tersimpan di disk.</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bebaskan memori yang dipakai model. File model tetap tersimpan di disk.</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Telusuri setiap model yang dapat diunduh</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Telusuri setiap model yang dapat diunduh</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tampilkan pemberitahuan saat aplikasi meminta izin</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih kapan relay digunakan untuk menjangkau PC rumah</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemeriksaan kesehatan</value></data>
@@ -1125,7 +1243,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Gunakan GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1164,8 +1282,8 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Untuk model dengan beberapa bagian, pilih bagian mana saja; sisanya akan ditemukan untuk Anda.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Untuk model dengan beberapa bagian, pilih bagian mana saja; sisanya akan ditemukan untuk Anda.</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1202,7 +1320,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Hapus model</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1836,4 +1954,164 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>Saat backend jarak jauh di jaringan lokal Anda sedang luring, jalankan tugas pada mesin lokal PC ini alih-alih mengembalikan kesalahan.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Memori Grafis Variabel: {0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>Anda dapat menaikkan Memori Grafis Variabel di AMD Adrenalin atau BIOS PC agar model yang lebih besar dapat berjalan di GPU.</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>Gagal: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>Gagal · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Dipilih</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>Dimuat</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>Gagal: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>Tidak berhasil</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>Model gagal dimuat</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>Salin detail</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Salin detail diagnostik ke papan klip</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Buka</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>Muat model</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>Bongkar model</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>Hentikan host (biarkan jendela terbuka)</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Keluar</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>Memori grafis: {0} khusus + {1} bersama ({2} dapat digunakan)</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} khusus + {1} bersama ({2} dapat digunakan)</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>Menggunakan memori bersama; menyisakan lebih sedikit RAM untuk Windows dan aplikasi</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>Mesin AI menolak argumen ({0}).</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>Mesin AI berhenti karena kesalahan: {0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>Mesin AI berhenti secara tidak terduga (kode {0}).</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan model untuk diunduh</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} bagian, {1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>Bagian hilang: {0} dari {1}</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>Cari...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Temukan bagian yang hilang dari model ini di disk</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Temukan bagian yang hilang dari model ini di disk</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>Temukan bagian yang hilang untuk {0}</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>Tautkan ulang dari folder...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>{0} akan dihapus dari daftar. File tidak ditemukan di disk, sehingga tidak ada file yang dihapus.</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>{0} dihapus dari daftar (tidak ada file yang dihapus).</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>Dihapus dari daftar</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>Memori GPU {0} ({1} tersedia) + bersama {2} (lebih lambat)</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>Memori GPU {0} ({1} tersedia)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0} ({1} tersedia) + bersama {2} (lebih lambat)</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0} ({1} tersedia)</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>Panjang konteks</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>Obrolan paralel</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>Cadangan memori desktop</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>Tetap muat</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>Pilih opsi lebih kecil</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>Jaringan ini diatur ke Publik di Windows, sehingga perangkat lain di jaringan tidak dapat melihat atau menjangkau PC ini.</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>Profil jaringan adalah Publik; Firewall Windows memblokir koneksi perangkat lokal masuk pada jaringan Publik.</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Firewall Windows mungkin memblokir koneksi masuk jaringan Privat pada port {0}. Izinkan Portal AI Host saat diminta atau di Keamanan Windows.</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Firewall Windows mengizinkan koneksi masuk jaringan Privat pada port {0}.</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>Otomatis (default 32k, maks 64k)</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0} ({1} token)</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>Otomatis (1, atau 2 dengan ruang 20%)</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>Menggunakan default otomatis yang aman (konteks 32k, 1-2 slot paralel bila cadangan &gt;= 20%).</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>Perkiraan memori GPU: {0} (cadangan desktop dijaga kosong: {1}).</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>Cadangan desktop dijaga kosong: {0}.</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>Total konteks/paralel kustom: {0} token, perkiraan memori GPU {1} (cadangan desktop: {2}). Nilai lebih besar butuh lebih banyak VRAM.</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>Total konteks/paralel kustom: {0} token (cadangan desktop dijaga kosong: {1}). Nilai lebih besar butuh lebih banyak VRAM.</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>Pengaturan ini akan menyisakan kurang dari cadangan tampilan/DWM Windows {0} dan dapat membekukan layar. Gunakan pengaturan aman atau pilih konteks atau model lebih kecil.</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>Model dan konteks ini akan menyisakan kurang dari cadangan tampilan/DWM Windows. Gunakan pengaturan aman atau pilih model lebih kecil.</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>Model ini tidak muat di memori GPU</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>Sekitar {0} GB akan berjalan dari memori bersama, sehingga balasan {1}. Pilih model lebih kecil atau konteks lebih pendek agar tetap cepat.</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buka pengaturan jaringan</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Panjang konteks</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Obrolan paralel</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gunakan pengaturan aman</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tetap muat</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pilih opsi lebih kecil</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Batalkan pemuatan model</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hentikan pemuatan model ini</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>Batal</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>Maksimum token percakapan di memori per slot obrolan. Nilai lebih besar memakai lebih banyak memori grafis.</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>Berapa banyak obrolan yang dapat berjalan bersamaan. Setiap slot tambahan mengalikan memori konteks yang dibutuhkan.</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>Driver grafis sedang membebaskan memori</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>Waktu pemuatan model habis setelah {0} dtk sebelum mesin siap.</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>Waktu pemuatan model habis sebelum mesin siap.</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>Memuat model... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>Memuat model... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>Model menggunakan {2} tertaut ({0}). {1} kosong di drive itu.</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>Model menggunakan {2} di {0} ({3} tertaut). {1} kosong di drive itu.</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>Driver grafis masih membebaskan memori; mulai ulang Windows jika tidak kunjung selesai</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Ruang kosong rendah pada drive Windows</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>Drive {0} memiliki {1} ruang kosong (kurang dari {2}). Memuat model memori terpadu Vulkan besar dapat memperluas pagefile Windows secara signifikan; kosongkan ruang di {0} untuk menghindari kegagalan pemuatan.</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>Fitur mesin</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>Aktifkan atau nonaktifkan kemampuan bawaan llama-server. Opsi yang tidak didukung oleh build mesin yang terpasang akan dinonaktifkan otomatis.</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>Beberapa fitur dinonaktifkan karena build mesin yang terpasang tidak mendukungnya.</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>Proyektor visi</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proyektor visi</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pasang proyektor multimodal pendamping (--mmproj) agar model visi dapat membaca gambar.</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pasang proyektor multimodal pendamping (--mmproj) agar model visi dapat membaca gambar.</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>Aktif secara default. Menghubungkan file mmproj GGUF pendamping melalui --mmproj saat memuat model visi. Matikan untuk menjalankan teks saja dan menghemat memori.</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>Pemanggilan alat dan skema JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pemanggilan alat dan skema JSON</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Aktifkan templat obrolan Jinja (--jinja), pemanggilan alat, skema JSON, dan keluaran berbatas tata bahasa.</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aktifkan templat obrolan Jinja (--jinja), pemanggilan alat, skema JSON, dan keluaran berbatas tata bahasa.</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>Aktif secara default. Meneruskan --jinja dan mendukung alat OpenAI, skema JSON response_format, serta tata bahasa GBNF (--grammar).</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>Embedding dan pemeringkatan ulang</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Embedding dan pemeringkatan ulang</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sediakan /v1/embeddings dan /v1/rerank memakai --embeddings dan --reranking bila didukung.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sediakan /v1/embeddings dan /v1/rerank memakai --embeddings dan --reranking bila didukung.</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>Aktif secara default. Mengaktifkan endpoint embedding teks dan pemeringkatan ulang dokumen bagi aplikasi lokal bila didukung build mesin.</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>Mode router multi-model</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mode router multi-model</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Layani beberapa model dari folder model Anda sesuai permintaan menggunakan mode router llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Layani beberapa model dari folder model Anda sesuai permintaan menggunakan mode router llama-server (--models-dir).</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Menggunakan --models-dir, --models-max, dan --models-autoload agar llama-server dapat beralih model terpasang otomatis.</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>Dekoding spekulatif</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>Aktif</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>Nonaktif</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dekoding spekulatif</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Percepat pembuatan teks dengan memasangkan model obrolan aktif bersama model draf yang lebih kecil (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Percepat pembuatan teks dengan memasangkan model obrolan aktif bersama model draf yang lebih kecil (--model-draft).</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>Nonaktif secara default. Menggunakan model obrolan terpasang yang lebih kecil sebagai model draf (--model-draft) untuk mengusulkan token lebih cepat.</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>Model draf</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Model draf</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pilih model obrolan terpasang yang bertindak sebagai model draf untuk dekoding spekulatif.</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pilih model obrolan terpasang yang bertindak sebagai model draf untuk dekoding spekulatif.</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Otomatis (terkecil yang terpasang)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu aplikasi</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tutup panel ini</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tutup panel ini</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
 </root>

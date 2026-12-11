@@ -25,6 +25,9 @@ internal sealed class ModelCenterHooks
     /// <summary>Points the active models at the current store after a move.</summary>
     public Func<CancellationToken, Task>? RefreshActive { get; init; }
 
+    /// <summary>Re-points active models (and active-models.json) after startup reconcile or split grouping merges/renames IDs.</summary>
+    public Func<IReadOnlyDictionary<string, string>, CancellationToken, Task>? ReconcileActive { get; init; }
+
     /// <summary>After a move: saves the new models folder and forgets the old store folder in settings.</summary>
     public Action<string, string?>? ApplyMovedFolder { get; init; }
 
@@ -67,6 +70,11 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     private readonly Func<DownloadProgressEvent, Task> _push;
     private readonly ConcurrentDictionary<string, Running> _running = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, string> _lastState = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, string> _lastErrors = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, (double? Speed, double? Eta)> _lastTelemetry = new(StringComparer.Ordinal);
+    private readonly List<string> _queued = new();
+    private readonly object _queueSync = new();
+    private string? _activeDownloadId;
     private readonly object _profileSync = new();
     private readonly object _opSync = new();
     private CancellationTokenSource? _op;
@@ -179,11 +187,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             plans.TryGetValue(e.Id, out var c);
             var installed = s is { IsComplete: true };
             var mainFile = MainFile(s);
-            var missing = s is { Origin: ModelOrigin.External } && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
+            var missing = IsMissingModelFiles(s, mainFile);
+            var splitInfo = s is null ? null : SplitGguf.SummarizeFiles(s.Files.Select(f => f.Path).ToList());
             var fit = FitOf(e.Kind, e.TotalBytes, e, e.MinVramGb);
             models.Add(new CatalogueModelSummary
             {
                 FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
+                UsesSharedMemory = fit.UsesSharedMemory || (c.Candidate?.Plan.UsesSharedMemory ?? false) || (c.Candidate?.Plan.RequiresSharedMemoryOptIn ?? false),
+                SharedSpillBytes = Math.Max(fit.SharedSpillBytes, c.Candidate?.Plan.SharedSpillBytes ?? 0),
                 Id = e.Id, DisplayName = e.DisplayName, Kind = e.Kind, Engine = e.Engine, SizeBytes = e.TotalBytes,
                 Quality = e.Quality, Installed = installed, Active = _activeId(e.Kind) == e.Id,
                 Category = e.EffectiveCategory, ComingSoon = !e.Available || !(CatalogueValidator.IsSupported(e) || IsGenerationModel(e))
@@ -192,6 +203,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 Recommended = c.Best, FitsThisPc = c.Candidate?.Plan.Fits ?? true, Reason = c.Candidate?.Reason,
                 ExistingCopy = s is { Origin: ModelOrigin.External }, UserAdded = s is { UserAdded: true },
                 DownloadState = installed ? null : DownloadStateFor(e.Id, s),
+                QueuePosition = installed ? null : QueuePositionFor(e.Id),
+                DownloadError = !installed && _lastErrors.TryGetValue(e.Id, out var dlErr) ? dlErr : null,
+                SpeedBytesPerSecond = !installed && _running.ContainsKey(e.Id) && _lastTelemetry.TryGetValue(e.Id, out var tel) ? tel.Speed : null,
+                EtaSeconds = !installed && _running.ContainsKey(e.Id) && _lastTelemetry.TryGetValue(e.Id, out var tel2) ? tel2.Eta : null,
                 BytesDone = installed || s is null ? 0 : s.Files.Sum(f => f.SizeBytes),
                 LastUsedAt = Hooks.Notes?.LastUsed(e.Id), FilePath = installed ? mainFile : null,
                 Damaged = installed && Hooks.Notes?.DamagedReason(e.Id) is not null,
@@ -207,6 +222,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 UnsupportedReason = s?.UnsupportedReason,
                 CommercialOk = e.Licence?.CommercialOk ?? false,
                 BaseModelFamily = e.BaseModelFamily,
+                SplitPartCount = splitInfo?.TotalParts ?? 0,
+                MissingParts = splitInfo is { MissingParts.Count: > 0 } ? [.. splitInfo.MissingParts] : null,
             });
         }
 
@@ -214,20 +231,27 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         foreach (var s in stored.Where(s => _catalogue?.Any(e => e.Id == s.Id) != true))
         {
             var mainFile = MainFile(s);
-            var missing = s.Origin == ModelOrigin.External && (string.IsNullOrEmpty(mainFile) || !File.Exists(mainFile));
+            var missing = IsMissingModelFiles(s, mainFile);
+            var splitInfo = SplitGguf.SummarizeFiles(s.Files.Select(f => f.Path).ToList());
             var fit = FitOf(s.Kind, s.TotalBytes);
             models.Add(new CatalogueModelSummary
             {
                 FitsThisPcLevel = fit.Level, FitsThisPcReason = fit.Reason,
+                UsesSharedMemory = fit.UsesSharedMemory,
+                SharedSpillBytes = fit.SharedSpillBytes,
                 Id = s.Id, DisplayName = s.DisplayName, Kind = s.Kind, Engine = s.Engine, SizeBytes = s.TotalBytes, Category = ModelCategories.FromKind(s.Kind),
                 Installed = s.IsComplete, Active = _activeId(s.Kind) == s.Id, FitsThisPc = !missing && s.UnsupportedReason is null,
                 ExistingCopy = s.Origin == ModelOrigin.External, UserAdded = s.UserAdded,
                 DownloadState = s.IsComplete ? null : DownloadStateFor(s.Id, s),
+                QueuePosition = s.IsComplete ? null : QueuePositionFor(s.Id),
+                DownloadError = !s.IsComplete && _lastErrors.TryGetValue(s.Id, out var sDlErr) ? sDlErr : null,
                 BytesDone = s.IsComplete ? 0 : s.Files.Sum(f => f.SizeBytes),
                 LastUsedAt = Hooks.Notes?.LastUsed(s.Id), FilePath = s.IsComplete ? mainFile : null,
                 SourceApp = s.SourceApp,
                 Missing = missing,
                 UnsupportedReason = s.UnsupportedReason,
+                SplitPartCount = splitInfo?.TotalParts ?? 0,
+                MissingParts = splitInfo is { MissingParts.Count: > 0 } ? [.. splitInfo.MissingParts] : null,
             });
         }
 
@@ -292,22 +316,98 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             });
         }
 
+        var orphanSplitCount = _store is IModelStoreSplitMigration splitMig
+            ? await splitMig.CountOrphanSplitGroupsAsync(ct).ConfigureAwait(false)
+            : 0;
+
+        var catalogueBytes = stored.Where(m => m.Origin == ModelOrigin.Catalogue).Sum(m => m.Files.Sum(f => f.SizeBytes));
+        var linkedBytes = stored.Where(m => m.Origin == ModelOrigin.External).Sum(m => m.Files.Sum(f => f.SizeBytes))
+            + models.Where(m => m.Installed && m.ExistingCopy && m.ReadOnlyDiscovery).Sum(m => m.SizeBytes);
+
         return new ModelListing
         {
             Models = models,
             ModelsFolder = _store?.Location.Path,
             FreeBytes = FreeBytes(),
-            ModelsBytes = stored.Where(m => m.Origin == ModelOrigin.Catalogue).Sum(m => m.Files.Sum(f => f.SizeBytes)),
+            ModelsBytes = catalogueBytes,
+            LinkedModelsBytes = linkedBytes,
             UpgradeModelId = UpgradeModelId,
             CatalogueAvailable = CatalogueAvailable,
+            OrphanSplitCount = orphanSplitCount,
         };
     }
 
-    private string? DownloadStateFor(string id, StoredModel? s) =>
-        _running.ContainsKey(id) ? "downloading"
-        : s is null ? null
-        : _lastState.TryGetValue(id, out var last) && last is "failed" or "paused" ? last
-        : "paused"; // a partial download left from an earlier run resumes from its .part files
+    public async Task<GroupSplitModelsResult> GroupSplitModelsAsync(CancellationToken ct)
+    {
+        if (_store is not IModelStoreSplitMigration migration)
+        {
+            return new GroupSplitModelsResult();
+        }
+
+        var result = await migration.GroupOrphanSplitModelsAsync(ct).ConfigureAwait(false);
+        _lastStored = null;
+        if (result.GroupedModelsCount > 0)
+        {
+            if (Hooks.ReconcileActive is not null)
+            {
+                await Hooks.ReconcileActive(result.IdRedirects, ct).ConfigureAwait(false);
+            }
+            else if (Hooks.RefreshActive is not null)
+            {
+                await Hooks.RefreshActive(ct).ConfigureAwait(false);
+            }
+        }
+
+        return new GroupSplitModelsResult
+        {
+            GroupedModelsCount = result.GroupedModelsCount,
+            RemovedDuplicateRecordsCount = result.RemovedDuplicateRecordsCount,
+        };
+    }
+
+    private string? DownloadStateFor(string id, StoredModel? s)
+    {
+        if (_running.ContainsKey(id))
+        {
+            return "downloading";
+        }
+
+        lock (_queueSync)
+        {
+            if (_queued.Contains(id))
+            {
+                return "queued";
+            }
+        }
+
+        if (s is null)
+        {
+            return _lastState.TryGetValue(id, out var cached) && cached is "failed" or "paused" or "cancelled" ? cached : null;
+        }
+
+        return _lastState.TryGetValue(id, out var last) && last is "failed" or "paused" or "cancelled"
+            ? last
+            : "paused"; // a partial download left from an earlier run resumes from its .part files
+    }
+
+    private int? QueuePositionFor(string id)
+    {
+        lock (_queueSync)
+        {
+            if (string.Equals(_activeDownloadId, id, StringComparison.Ordinal))
+            {
+                return 0;
+            }
+
+            var idx = _queued.IndexOf(id);
+            if (idx >= 0)
+            {
+                return _activeDownloadId is not null ? idx + 1 : idx;
+            }
+
+            return null;
+        }
+    }
 
     private long FreeBytes()
     {
@@ -337,8 +437,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         lock (_profileSync)
         {
             var hardware = _hardware;
-            var probe = _profile ??= Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
-            return probe.IsCompletedSuccessfully ? probe.Result : null;
+            if (_profile is null)
+            {
+                var task = Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+                task.Observe("hardware_probe");
+                _profile = task;
+            }
+
+            return _profile.IsCompletedSuccessfully ? _profile.Result : null;
         }
     }
 
@@ -361,7 +467,14 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         lock (_profileSync)
         {
             var hardware = _hardware;
-            probe = _profile ??= Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+            if (_profile is null)
+            {
+                var task = Task.Run(() => hardware.ProbeAsync(CancellationToken.None));
+                task.Observe("hardware_probe");
+                _profile = task;
+            }
+
+            probe = _profile;
         }
 
         try
@@ -412,8 +525,9 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     // ---- downloads ------------------------------------------------------------------------------
 
     /// <summary>
-    /// Starts a download, or resumes a paused or failed one from its partial file. Problems known up front (no
-    /// model list, not downloadable, a file the user added, not enough space) are answered as pipe errors.
+    /// Starts a download (or adds it to the download queue), or resumes a paused, cancelled or failed one from its
+    /// partial file. Problems known up front (no model list, not downloadable, a file the user added, not enough space)
+    /// are answered as pipe errors.
     /// </summary>
     public async Task StartAsync(string id, CancellationToken ct = default)
     {
@@ -435,12 +549,21 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             return; // already downloading
         }
 
+        lock (_queueSync)
+        {
+            if (_queued.Contains(id))
+            {
+                return; // already queued
+            }
+        }
+
         if (!entry.IsDownloadable)
         {
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "This model cannot be downloaded: the model list has no verified files for it.");
         }
 
-        if (_store is not null && await _store.GetAsync(id, ct).ConfigureAwait(false) is { Origin: ModelOrigin.External })
+        var stored = _store is not null ? await _store.GetAsync(id, ct).ConfigureAwait(false) : null;
+        if (stored is { Origin: ModelOrigin.External })
         {
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "This model is a file you added on this PC; it is not downloaded.");
         }
@@ -454,27 +577,74 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
         }
 
-        var run = new Running();
-        bool added;
+        var enqueued = false;
+        var queuePos = 0;
+        Running? startedRun = null;
         lock (_opSync)
         {
             // Taking the download slot and checking for a running move, check or clean is one step, so a clean cannot slip in between.
             if (_op is not null)
             {
-                run.Dispose();
                 AssertIdle();
             }
 
-            added = !_disposed && _running.TryAdd(id, run);
+            if (_disposed)
+            {
+                return;
+            }
+
+            lock (_queueSync)
+            {
+                if (_running.ContainsKey(id) || _queued.Contains(id))
+                {
+                    return;
+                }
+
+                _lastState.TryRemove(id, out _);
+                _lastErrors.TryRemove(id, out _);
+                if (_activeDownloadId is null)
+                {
+                    startedRun = StartDownloadLocked(entry, downloader);
+                }
+                else
+                {
+                    _queued.Add(id);
+                    enqueued = true;
+                    queuePos = _queued.Count; // 1-based after active at 0
+                }
+            }
         }
 
-        if (!added)
+        if (enqueued)
+        {
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "queued", BytesDone = done, BytesTotal = entry.TotalBytes, QueuePosition = queuePos,
+            }).ConfigureAwait(false);
+        }
+        else if (startedRun is not null)
+        {
+            LaunchRunTask(entry, downloader, startedRun);
+        }
+    }
+
+    private Running StartDownloadLocked(CatalogueEntry entry, ModelDownloader downloader)
+    {
+        var run = new Running();
+        if (!_running.TryAdd(entry.Id, run))
         {
             run.Dispose();
-            return; // already downloading, or the host started shutting down
+            throw new InvalidOperationException($"'{entry.Id}' is already downloading.");
         }
 
-        _lastState.TryRemove(id, out _);
+        _activeDownloadId = entry.Id;
+        return run;
+    }
+
+    private void LaunchRunTask(CatalogueEntry entry, ModelDownloader downloader, Running run)
+    {
+        var id = entry.Id;
         var progress = new Progress(this);
         var token = run.Token;
         run.Task = Task.Run(async () =>
@@ -497,17 +667,113 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             finally
             {
                 _running.TryRemove(new KeyValuePair<string, Running>(id, run));
+                var suppress = run.SuppressPump;
+                lock (_queueSync)
+                {
+                    if (string.Equals(_activeDownloadId, id, StringComparison.Ordinal))
+                    {
+                        _activeDownloadId = null;
+                    }
+                }
+
                 run.Dispose();
+                if (!suppress && !_disposed)
+                {
+                    await PumpQueueAsync().ConfigureAwait(false);
+                }
             }
         }, CancellationToken.None);
     }
 
-    /// <summary>Stops a download and keeps its partial file, so a resume continues from there.</summary>
-    public async Task PauseAsync(string id)
+    private async Task PumpQueueAsync()
     {
+        if (_disposed || _downloader is not { } downloader)
+        {
+            return;
+        }
+
+        List<(CatalogueEntry Entry, Running Run)> toStart = new();
+        List<DownloadProgressEvent> queuedUpdates = new();
+        lock (_opSync)
+        {
+            if (_op is not null || _disposed)
+            {
+                return;
+            }
+
+            lock (_queueSync)
+            {
+                while (_activeDownloadId is null && _queued.Count > 0)
+                {
+                    var nextId = _queued[0];
+                    _queued.RemoveAt(0);
+                    var entry = Find(nextId);
+                    if (entry is null || !entry.IsDownloadable || _running.ContainsKey(nextId))
+                    {
+                        continue;
+                    }
+
+                    _lastState.TryRemove(nextId, out _);
+                    _lastErrors.TryRemove(nextId, out _);
+                    toStart.Add((entry, StartDownloadLocked(entry, downloader)));
+                    for (var i = 0; i < _queued.Count; i++)
+                    {
+                        var qid = _queued[i];
+                        var qEntry = Find(qid);
+                        queuedUpdates.Add(new DownloadProgressEvent
+                        {
+                            CatalogueId = qid, State = "queued", BytesTotal = qEntry?.TotalBytes ?? 0, QueuePosition = i + 1,
+                        });
+                    }
+                }
+            }
+        }
+
+        foreach (var ev in queuedUpdates)
+        {
+            Push(ev);
+        }
+
+        foreach (var (entry, run) in toStart)
+        {
+            LaunchRunTask(entry, downloader, run);
+        }
+
+        await Task.CompletedTask;
+    }
+
+    /// <summary>Stops a download (or removes it from the queue) and keeps its partial file, so a resume continues from there.</summary>
+    public Task PauseAsync(string id) => PauseCoreAsync(id, suppressPump: false);
+
+    private async Task PauseCoreAsync(string id, bool suppressPump)
+    {
+        var removedFromQueue = false;
+        lock (_queueSync)
+        {
+            removedFromQueue = _queued.Remove(id);
+        }
+
+        if (removedFromQueue)
+        {
+            _lastState[id] = "paused";
+            var entry = Find(id);
+            var stored = _store is not null ? await _store.GetAsync(id, CancellationToken.None).ConfigureAwait(false) : null;
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "paused", BytesDone = done, BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
+            return;
+        }
+
         if (!_running.TryGetValue(id, out var run))
         {
             return;
+        }
+
+        if (suppressPump)
+        {
+            run.SuppressPump = true;
         }
 
         run.Cancel();
@@ -515,26 +781,203 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         _lastState[id] = "paused";
     }
 
-    /// <summary>Stops a download and has the downloader discard its unfinished files (finished models are refused).</summary>
-    public async Task CancelAsync(string id, CancellationToken ct)
+    /// <summary>Pauses all active and queued downloads, keeping partial files for later resume.</summary>
+    public async Task PauseAllAsync()
     {
-        await PauseAsync(id).ConfigureAwait(false);
+        List<string> pausedQueued;
+        string? activeId;
+        lock (_queueSync)
+        {
+            pausedQueued = [.. _queued];
+            _queued.Clear();
+            activeId = _activeDownloadId;
+        }
+
+        foreach (var qid in pausedQueued)
+        {
+            _lastState[qid] = "paused";
+            var entry = Find(qid);
+            var stored = _store is not null ? await _store.GetAsync(qid, CancellationToken.None).ConfigureAwait(false) : null;
+            var done = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = qid, State = "paused", BytesDone = done, BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
+        }
+
+        if (activeId is not null)
+        {
+            await PauseCoreAsync(activeId, suppressPump: true).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>Resumes all paused or failed downloads in the queue.</summary>
+    public async Task ResumeAllAsync(CancellationToken ct = default)
+    {
+        var ids = new List<string>();
+        if (_store is not null)
+        {
+            foreach (var m in await _store.ListAsync(ct).ConfigureAwait(false))
+            {
+                if (m.Origin == ModelOrigin.Catalogue && !m.IsComplete
+                    && (!_lastState.TryGetValue(m.Id, out var st) || st is "paused" or "failed"))
+                {
+                    ids.Add(m.Id);
+                }
+            }
+        }
+
+        foreach (var kvp in _lastState)
+        {
+            if (kvp.Value is "paused" or "failed" && !ids.Contains(kvp.Key))
+            {
+                ids.Add(kvp.Key);
+            }
+        }
+
+        foreach (var id in ids)
+        {
+            await StartAsync(id, ct).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>Moves an active or queued download to <paramref name="targetIndex"/> (0-based).</summary>
+    public async Task ReorderDownloadAsync(string id, int targetIndex, CancellationToken ct = default)
+    {
+        AssertIdle();
+        List<string> order;
+        string? currentActive;
+        lock (_queueSync)
+        {
+            order = new List<string>();
+            currentActive = _activeDownloadId;
+            if (currentActive is not null)
+            {
+                order.Add(currentActive);
+            }
+
+            order.AddRange(_queued);
+        }
+
+        var oldIndex = order.IndexOf(id);
+        if (oldIndex < 0)
+        {
+            return;
+        }
+
+        targetIndex = Math.Clamp(targetIndex, 0, order.Count - 1);
+        if (oldIndex == targetIndex)
+        {
+            return;
+        }
+
+        // If the active item stays at index 0, we only reorder _queued.
+        if (currentActive is not null && oldIndex > 0 && targetIndex > 0)
+        {
+            lock (_queueSync)
+            {
+                var qOld = _queued.IndexOf(id);
+                var qTarget = Math.Clamp(targetIndex - 1, 0, _queued.Count - 1);
+                if (qOld >= 0 && qOld != qTarget)
+                {
+                    _queued.RemoveAt(qOld);
+                    _queued.Insert(qTarget, id);
+                }
+
+                for (var i = 0; i < _queued.Count; i++)
+                {
+                    var qid = _queued[i];
+                    var entry = Find(qid);
+                    Push(new DownloadProgressEvent { CatalogueId = qid, State = "queued", BytesTotal = entry?.TotalBytes ?? 0, QueuePosition = i + 1 });
+                }
+            }
+
+            return;
+        }
+
+        // Active item is changing: pause current active cleanly, rebuild queue in new order, and pump.
+        if (currentActive is not null)
+        {
+            await PauseCoreAsync(currentActive, suppressPump: true).ConfigureAwait(false);
+        }
+
+        lock (_queueSync)
+        {
+            order.RemoveAt(oldIndex);
+            order.Insert(targetIndex, id);
+            _queued.Clear();
+            foreach (var item in order)
+            {
+                _lastState.TryRemove(item, out _);
+                _queued.Add(item);
+            }
+        }
+
+        await PumpQueueAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>Stops a download and optionally discards or keeps its unfinished files (finished/external models are refused).</summary>
+    public async Task CancelAsync(string id, CancellationToken ct, bool deletePartial = true)
+    {
+        lock (_queueSync)
+        {
+            _queued.Remove(id);
+        }
+
+        await PauseCoreAsync(id, suppressPump: true).ConfigureAwait(false);
         if (_downloader is null)
         {
             return;
         }
 
-        try
+        var entry = Find(id);
+        var stored = _store is not null ? await _store.GetAsync(id, ct).ConfigureAwait(false) : null;
+        if (deletePartial)
         {
-            await _downloader.CancelAsync(id, ct).ConfigureAwait(false);
+            try
+            {
+                await _downloader.CancelAsync(id, ct).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException ex)
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+            }
+
+            _lastState.TryRemove(id, out _);
+            _lastErrors.TryRemove(id, out _);
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "cancelled", PartialKept = false, BytesDone = 0, BytesTotal = entry?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
         }
-        catch (InvalidOperationException ex)
+        else
         {
-            throw new ControlPipeException(ErrorCodes.InvalidRequest, ex.Message);
+            if (stored is { IsComplete: true } || stored is { Origin: ModelOrigin.External })
+            {
+                throw new ControlPipeException(ErrorCodes.InvalidRequest, $"'{id}' is not an unfinished download; use Remove.");
+            }
+
+            var bytesDone = stored is null ? 0 : stored.Files.Sum(f => f.SizeBytes);
+            var hasPartial = stored is { Origin: ModelOrigin.Catalogue, IsComplete: false };
+            if (hasPartial)
+            {
+                _lastState[id] = "cancelled";
+                _lastErrors.TryRemove(id, out _);
+            }
+            else
+            {
+                _lastState.TryRemove(id, out _);
+                _lastErrors.TryRemove(id, out _);
+            }
+
+            await _push(new DownloadProgressEvent
+            {
+                CatalogueId = id, State = "cancelled", PartialKept = hasPartial, BytesDone = bytesDone,
+                BytesTotal = entry?.TotalBytes ?? stored?.TotalBytes ?? 0,
+            }).ConfigureAwait(false);
         }
 
-        _lastState.TryRemove(id, out _);
-        await _push(new DownloadProgressEvent { CatalogueId = id, State = "cancelled" }).ConfigureAwait(false);
+        await PumpQueueAsync().ConfigureAwait(false);
     }
 
     /// <summary>
@@ -634,15 +1077,23 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
 
         await _push(new DownloadProgressEvent { CatalogueId = id, State = "removing" }).ConfigureAwait(false);
+        var filesDeleted = false;
         try
         {
-            if (removeDamaged && Hooks.Notes?.DamagedReason(id) is not null && _store is IModelStoreRepair repair)
+            var isDamaged = removeDamaged && Hooks.Notes?.DamagedReason(id) is not null;
+            if (_store is ModelStore concreteStore)
             {
+                filesDeleted = await concreteStore.RemoveReportingAsync(id, skipIdentity: isDamaged, ct).ConfigureAwait(false);
+            }
+            else if (isDamaged && _store is IModelStoreRepair repair)
+            {
+                filesDeleted = model.Origin == ModelOrigin.Catalogue && model.Files.Any(f => File.Exists(f.Path));
                 // A check found this copy damaged and the user confirmed: size and file-ID checks are skipped, all others stay.
                 await repair.RemoveDamagedAsync(id, ct).ConfigureAwait(false);
             }
             else
             {
+                filesDeleted = model.Origin == ModelOrigin.Catalogue && model.Files.Any(f => File.Exists(f.Path));
                 await _store.RemoveAsync(id, ct).ConfigureAwait(false);
             }
         }
@@ -665,13 +1116,19 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             throw new ControlPipeException(ErrorCodes.InvalidRequest, "The model could not be removed: " + ex.Message);
         }
 
+        _lastStored = null;
         _lastState.TryRemove(id, out _);
         Hooks.Notes?.ClearDamaged(id, forgetUsage: true);
         if (model.Origin == ModelOrigin.External)
         {
             RememberDismissedExternal(model);
         }
-        await _push(new DownloadProgressEvent { CatalogueId = id, State = "removed" }).ConfigureAwait(false);
+        await _push(new DownloadProgressEvent
+        {
+            CatalogueId = id,
+            State = "removed",
+            Message = filesDeleted ? null : "Removed from list (no files deleted).",
+        }).ConfigureAwait(false);
     }
 
     /// <summary>A removal that failed after the model in use was set aside puts it back as the active model.</summary>
@@ -989,10 +1446,10 @@ internal sealed partial class ModelCenter : IAsyncDisposable
 
             // Persisted before anything is written there: a crash or a lost drive leaves a listed folder, never an orphan.
             Hooks.RememberFolder?.Invoke(target);
-            var progress = new SyncProgress(f => _ = PushStoreAsync(new StoreProgressEvent
+            var progress = new SyncProgress(f => PushStoreAsync(new StoreProgressEvent
             {
                 Operation = StoreOperations.Move, State = StoreStates.Running, Fraction = f,
-            }));
+            }).Observe("move_progress"));
             await mover.MoveStoreAsync(parent, progress, cts.Token).ConfigureAwait(false);
             switched = true;
             var oldRoot = mover.PreviousLocation;
@@ -1081,9 +1538,39 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
     }
 
-    /// <summary>The model's first finished file: the path "Show in folder" selects in Explorer.</summary>
-    private static string? MainFile(StoredModel? s) =>
-        s?.Files.FirstOrDefault(f => f.State != StoredFileState.Partial)?.Path;
+    /// <summary>The model's first finished file (part 1 for split GGUFs): the path "Show in folder" selects in Explorer.</summary>
+    private static string? MainFile(StoredModel? s)
+    {
+        if (s is null)
+        {
+            return null;
+        }
+
+        var completePaths = s.Files
+            .Where(f => f.State != StoredFileState.Partial)
+            .Select(f => f.Path)
+            .ToList();
+        return completePaths.Count == 0 ? null : SplitGguf.SelectPrimaryModelFile(completePaths);
+    }
+
+    private static bool IsMissingModelFiles(StoredModel? s, string? mainFile)
+    {
+        if (s is null)
+        {
+            return false;
+        }
+
+        var paths = s.Files.Select(f => f.Path).ToList();
+        if (s.Origin == ModelOrigin.External)
+        {
+            if (string.IsNullOrEmpty(mainFile) || paths.Any(p => !File.Exists(p)))
+            {
+                return true;
+            }
+        }
+
+        return paths.Count > 0 && !SplitGguf.VerifyShardsComplete(paths).IsComplete;
+    }
 
     private void ForgetIfGone(string folder)
     {
@@ -1154,11 +1641,11 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 var baseDone = done;
                 var hash = await HashAsync(stored.Path, read =>
                 {
-                    _ = PushStoreAsync(new StoreProgressEvent
+                    PushStoreAsync(new StoreProgressEvent
                     {
                         Operation = StoreOperations.Verify, State = StoreStates.Running, CatalogueId = id,
                         Fraction = Math.Min(1.0, (double)(baseDone + read) / total), BytesDone = baseDone + read, BytesTotal = model.TotalBytes,
-                    });
+                    }).Observe("verify_progress");
                 }, cts.Token).ConfigureAwait(false);
                 done = baseDone + stored.SizeBytes;
                 if (!string.Equals(hash, expected.Sha256, StringComparison.OrdinalIgnoreCase))
@@ -1206,15 +1693,36 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await PushStoreAsync(new StoreProgressEvent
+            BackgroundTasks.Breadcrumb("verify_model:" + ex.GetType().Name);
+            await PushStoreSafeAsync(new StoreProgressEvent
             {
                 Operation = StoreOperations.Verify, State = StoreStates.Failed, CatalogueId = id,
                 Message = "The check could not read the file: " + ex.Message,
             }).ConfigureAwait(false);
         }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            BackgroundTasks.Breadcrumb("verify_model:" + ex.GetType().Name);
+            await PushStoreSafeAsync(new StoreProgressEvent
+            {
+                Operation = StoreOperations.Verify, State = StoreStates.Failed, CatalogueId = id,
+                Message = "The check could not complete.",
+            }).ConfigureAwait(false);
+        }
         finally
         {
             EndOperation(cts);
+        }
+    }
+
+    private async Task PushStoreSafeAsync(StoreProgressEvent e)
+    {
+        try
+        {
+            await PushStoreAsync(e).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
         }
     }
 
@@ -1250,9 +1758,13 @@ internal sealed partial class ModelCenter : IAsyncDisposable
     {
         _disposed = true;
         await DisposeDiscoveryAsync().ConfigureAwait(false);
+        lock (_queueSync)
+        {
+            _queued.Clear();
+        }
         foreach (var id in _running.Keys.ToList())
         {
-            await PauseAsync(id).ConfigureAwait(false);
+            await PauseCoreAsync(id, suppressPump: true).ConfigureAwait(false);
         }
     }
 
@@ -1284,6 +1796,8 @@ internal sealed partial class ModelCenter : IAsyncDisposable
         public CancellationToken Token { get; }
 
         public Task Task { get; set; } = Task.CompletedTask;
+
+        public volatile bool SuppressPump;
 
         public void Cancel()
         {
@@ -1331,6 +1845,24 @@ internal sealed partial class ModelCenter : IAsyncDisposable
                 owner._lastState[p.ModelId] = p.State;
             }
 
+            if (p.State == "failed" && p.Message is { Length: > 0 } msg)
+            {
+                owner._lastErrors[p.ModelId] = msg;
+            }
+            else if (p.State is "downloading" or "done")
+            {
+                owner._lastErrors.TryRemove(p.ModelId, out _);
+            }
+
+            if (p.State is "downloading" or "verifying")
+            {
+                owner._lastTelemetry[p.ModelId] = (p.SpeedBytesPerSecond, p.EtaSeconds);
+            }
+            else
+            {
+                owner._lastTelemetry.TryRemove(p.ModelId, out _);
+            }
+
             if (p.State == "done")
             {
                 owner.Hooks.Notes?.ClearDamaged(p.ModelId); // a fresh download replaces a damaged copy
@@ -1339,7 +1871,9 @@ internal sealed partial class ModelCenter : IAsyncDisposable
             owner.Push(new DownloadProgressEvent
             {
                 CatalogueId = p.ModelId, State = p.State, BytesDone = p.BytesDone, BytesTotal = p.BytesTotal,
-                EtaSeconds = p.EtaSeconds, Message = p.Message,
+                EtaSeconds = p.EtaSeconds, SpeedBytesPerSecond = p.SpeedBytesPerSecond,
+                QueuePosition = p.State is "downloading" or "verifying" ? 0 : null,
+                Message = p.Message,
             });
         }
     }

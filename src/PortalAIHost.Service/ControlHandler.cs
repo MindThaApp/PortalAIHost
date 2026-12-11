@@ -287,8 +287,26 @@ internal sealed class ControlHandler(HostShell shell)
                 return ControlPipe.Ok(id);
 
             case ControlTypes.CancelDownload:
-                await shell.Models.CancelAsync(Payload(r, AiHostJsonContext.Default.DownloadCommand)!.CatalogueId, ct).ConfigureAwait(false);
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.DownloadCommand)!;
+                await shell.Models.CancelAsync(cmd.CatalogueId, ct, cmd.DeletePartial ?? true).ConfigureAwait(false);
                 return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.PauseAllDownloads:
+                await shell.Models.PauseAllAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+
+            case ControlTypes.ResumeAllDownloads:
+                await shell.Models.ResumeAllAsync(ct).ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+
+            case ControlTypes.ReorderDownload:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.ReorderDownloadCommand)!;
+                await shell.Models.ReorderDownloadAsync(cmd.CatalogueId, cmd.TargetIndex, ct).ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
 
             case ControlTypes.RemoveModel:
                 var remove = Payload(r, AiHostJsonContext.Default.RemoveModelCommand)!;
@@ -305,15 +323,40 @@ internal sealed class ControlHandler(HostShell shell)
 
             case ControlTypes.VerifyModel:
                 // Answers once the check has started; progress and the result arrive as event.store_progress.
-                _ = await shell.Models.StartVerifyAsync(Payload(r, AiHostJsonContext.Default.VerifyModelCommand)!.CatalogueId, ct)
-                    .ConfigureAwait(false);
+                (await shell.Models.StartVerifyAsync(Payload(r, AiHostJsonContext.Default.VerifyModelCommand)!.CatalogueId, ct)
+                    .ConfigureAwait(false)).Observe("model.verify");
                 return ControlPipe.Ok(id);
 
             case ControlTypes.ImportModel:
-                // Answers once the copy has started; progress and the result arrive as event.store_progress.
-                _ = await shell.Models.StartImportAsync(Payload(r, AiHostJsonContext.Default.ImportModelCommand)!.Path, ct)
-                    .ConfigureAwait(false);
+            {
+                // By default links the file(s) in place; copies into the store only when CopyIntoStore is true.
+                var cmd = Payload(r, AiHostJsonContext.Default.ImportModelCommand)!;
+                IReadOnlyList<string> paths = cmd.Paths is { Count: > 0 }
+                    ? cmd.Paths
+                    : string.IsNullOrWhiteSpace(cmd.Path) ? [] : [cmd.Path];
+                var allowIncomplete = cmd.AllowIncomplete || (cmd.Paths is { Count: > 0 });
+                (await shell.Models.StartImportAsync(paths, ct, cmd.CopyIntoStore, allowIncomplete)
+                    .ConfigureAwait(false)).Observe("model.import");
                 return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.RelinkModel:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.RelinkModelCommand)!;
+                IReadOnlyList<string> paths = cmd.Paths is { Count: > 0 }
+                    ? cmd.Paths
+                    : string.IsNullOrWhiteSpace(cmd.Path) ? [] : [cmd.Path];
+                await shell.Models.RelinkAsync(cmd.CatalogueId, paths, ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.GroupSplitModels:
+            {
+                var grouped = await shell.Models.GroupSplitModelsAsync(ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return Ok(id, grouped, AiHostJsonContext.Default.GroupSplitModelsResult);
+            }
 
             case ControlTypes.OpenStoreFolder:
                 return Ok(id, new StoreFolderInfo { Path = shell.Models.StoreFolder() }, AiHostJsonContext.Default.StoreFolderInfo);
@@ -330,8 +373,8 @@ internal sealed class ControlHandler(HostShell shell)
             }
 
             case ControlTypes.MoveStore:
-                _ = await shell.Models.StartMoveAsync(Payload(r, AiHostJsonContext.Default.MoveStoreCommand)!.ParentFolder, ct)
-                    .ConfigureAwait(false);
+                (await shell.Models.StartMoveAsync(Payload(r, AiHostJsonContext.Default.MoveStoreCommand)!.ParentFolder, ct)
+                    .ConfigureAwait(false)).Observe("model.move_store");
                 return ControlPipe.Ok(id);
 
             case ControlTypes.CancelStoreOperation:
@@ -375,6 +418,7 @@ internal sealed class ControlHandler(HostShell shell)
             {
                 var next = Payload(r, AiHostJsonContext.Default.HostSettings)!;
                 var saved = SaveSettings(next);
+                runtime.BumpRevision();
                 await shell.Remote.ApplyAsync(next.Remote, ct).ConfigureAwait(false);
                 // Performance limits apply at once: the planner re-plans and a loaded model reloads if it must.
                 var applied = await runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
@@ -416,12 +460,19 @@ internal sealed class ControlHandler(HostShell shell)
                 var encoders = shell.Generation is { } gen
                     ? await gen.ListEncodersAsync(ct).ConfigureAwait(false)
                     : new MediaEncoderList();
-                var gpus = hwCaps?.Gpus ?? status.Hardware.Gpus.Select(g => new HardwareGpu
-                {
-                    Name = g.Name,
-                    Vendor = g.Vendor,
-                    VramBytes = g.VramBytes,
-                }).ToList();
+                var gpus = hwCaps?.Gpus is { Count: > 0 } capsGpus
+                    ? capsGpus
+                    : status.Hardware.Gpus.Select(g => new HardwareGpu
+                    {
+                        Name = g.Name,
+                        Vendor = g.Vendor,
+                        VramBytes = g.VramBytes,
+                        DedicatedVramBytes = g.DedicatedVramBytes,
+                        DedicatedVramFreeBytes = g.DedicatedVramFreeBytes,
+                        SharedVramBytes = g.SharedVramBytes,
+                        SharedVramFreeBytes = g.SharedVramFreeBytes,
+                        IsUnifiedMemory = g.IsUnifiedMemory,
+                    }).ToList();
                 var hasNvidia = gpus.Any(g => string.Equals(g.Vendor, "nvidia", StringComparison.OrdinalIgnoreCase));
                 var hasCudaInstalled = hwCaps?.AvailableFlavours.Any(f => f.Contains("cuda", StringComparison.OrdinalIgnoreCase)) == true;
                 var sacEnforced = sacState == SmartAppControlState.Enforced;
@@ -433,6 +484,7 @@ internal sealed class ControlHandler(HostShell shell)
                     SmartAppControlState = sacState.ToString().ToLowerInvariant(),
                     BlockedByWindowsReason = sacEnforced ? SmartAppControlPolicy.ShortBlockedReason : null,
                     Encoders = encoders,
+                    LlamaFeatures = shell.GetLlamaFeatureCapabilities(),
                 };
                 return Ok(id, view, AiHostJsonContext.Default.HardwareView);
             }
@@ -490,11 +542,43 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, new ActivityReport { Apps = apps }, AiHostJsonContext.Default.ActivityReport);
             }
 
+            case ControlTypes.GetEventsFeed:
+            {
+                var items = runtime.BatchScheduler.GetReadOnlyFeed(50);
+                return Ok(id, new EventsFeedReport
+                {
+                    PausedForGpu = runtime.BatchScheduler.IsPausedForInteractiveGpu,
+                    Titles = items.Select(e => e.Title).ToList(),
+                }, AiHostJsonContext.Default.EventsFeedReport);
+            }
+
             case ControlTypes.LoadEngine:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
-                await runtime.EnsureLoadedAsync(kind, ct).ConfigureAwait(false);
-                await shell.PushStatusAsync().ConfigureAwait(false);
+                try
+                {
+                    await runtime.EnsureLoadedAsync(kind, ct, userInitiated: true).ConfigureAwait(false);
+                }
+                finally
+                {
+                    await shell.PushStatusAsync().ConfigureAwait(false);
+                }
+
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.CancelLoadEngine:
+            {
+                var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
+                try
+                {
+                    await runtime.CancelLoadAsync(kind, ct).ConfigureAwait(false);
+                }
+                finally
+                {
+                    await shell.PushStatusAsync().ConfigureAwait(false);
+                }
+
                 return ControlPipe.Ok(id);
             }
 
@@ -731,13 +815,17 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.AppModelList);
             }
 
+            case ControlTypes.SetTrayLabels:
+                shell.UpdateTrayLabels(Payload(r, AiHostJsonContext.Default.TrayLabelsCommand)!);
+                return ControlPipe.Ok(id);
+
             case ControlTypes.Quit:
                 // Answer first, then quit, so the window sees the acknowledgement.
-                _ = Task.Run(async () =>
+                Task.Run(async () =>
                 {
                     await Task.Delay(50, CancellationToken.None).ConfigureAwait(false);
                     shell.RequestQuit();
-                }, CancellationToken.None);
+                }, CancellationToken.None).Observe("host.quit");
                 return ControlPipe.Ok(id);
 
             default:
@@ -758,6 +846,8 @@ internal sealed class ControlHandler(HostShell shell)
         next.RelayMode = old.RelayMode; // Host-owned: client.setrelaymode.
         next.BatchOvernightStartHour = Math.Clamp(next.BatchOvernightStartHour, 0, 23);
         next.BatchOvernightEndHour = Math.Clamp(next.BatchOvernightEndHour, 0, 23);
+        next.Llama ??= new LlamaFeatureSettings();
+        next.Llama.RouterMaxModels = Math.Clamp(next.Llama.RouterMaxModels, 1, 8);
         var folderChanged = !string.Equals(old.ModelsFolder ?? "", next.ModelsFolder ?? "", StringComparison.OrdinalIgnoreCase);
         var refused = folderChanged ? CheckModelsFolder(next.ModelsFolder, shell.Store?.Location.Path) : null;
         if (refused is not null)

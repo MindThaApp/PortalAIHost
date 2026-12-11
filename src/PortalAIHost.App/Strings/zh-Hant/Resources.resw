@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -227,15 +227,15 @@
   <data name="HomeNoSpaceBar.Title" xml:space="preserve"><value>磁碟空間不足</value></data>
   <data name="HomeChangeFolderButton.Content" xml:space="preserve"><value>在「設定」中變更資料夾</value></data>
   <data name="HomeDownloadButton.Content" xml:space="preserve"><value>下載</value></data>
-  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>查看所有模型</value></data>
-  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>查看所有模型</value></data>
+  <data name="HomeSeeAllModelsLink.Content" xml:space="preserve"><value>下載模型</value></data>
+  <data name="HomeSeeAllModelsLink2.Content" xml:space="preserve"><value>下載模型</value></data>
   <data name="HomeActiveModelLabel.Text" xml:space="preserve"><value>使用中的模型</value></data>
   <data name="HomeAppsLabel.Text" xml:space="preserve"><value>已連線的應用程式</value></data>
   <data name="HomeSeeAppsLink.Content" xml:space="preserve"><value>查看裝置與應用程式</value></data>
   <data name="HomeRequestsLabel.Text" xml:space="preserve"><value>要求</value></data>
-  <data name="Vm_HomeLoaded" xml:space="preserve"><value>已載入並就緒</value></data>
-  <data name="Vm_HomeLoading" xml:space="preserve"><value>正在準備...</value></data>
-  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>未載入。應用程式要求時才會載入。</value></data>
+  <data name="Vm_HomeLoaded" xml:space="preserve"><value>已載入</value></data>
+  <data name="Vm_HomeLoading" xml:space="preserve"><value>正在載入…</value></data>
+  <data name="Vm_HomeUnloaded" xml:space="preserve"><value>已選取 — 需要時自動載入</value></data>
   <data name="Vm_HomeKeepLoaded" xml:space="preserve"><value>保持載入，讓回應快速開始。</value></data>
   <data name="Vm_HomeIdleUnload" xml:space="preserve"><value>在 {0} 分鐘沒有要求後釋放記憶體。</value></data>
   <data name="Vm_HomeApps" xml:space="preserve"><value>有 {0} 個應用程式可使用此模型</value></data>
@@ -445,11 +445,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="HomeLoadButton.Content" xml:space="preserve"><value>立即載入</value></data>
   <data name="HomeActionErrorBar.Title" xml:space="preserve"><value>沒有成功</value></data>
   <data name="HomeTodayLabel.Text" xml:space="preserve"><value>今天</value></data>
-  <data name="Vm_TrayReady" xml:space="preserve"><value>就緒 · 已載入 {0}</value></data>
+  <data name="Vm_TrayReady" xml:space="preserve"><value>已載入 · {0}</value></data>
   <data name="Vm_TrayBusy" xml:space="preserve"><value>忙碌 · {0}</value></data>
   <data name="Vm_TrayBusyOther" xml:space="preserve"><value>忙碌</value></data>
-  <data name="Vm_TrayLoading" xml:space="preserve"><value>載入中 · {0}</value></data>
-  <data name="Vm_TrayIdle" xml:space="preserve"><value>就緒 · 要求時載入 {0}</value></data>
+  <data name="Vm_TrayLoading" xml:space="preserve"><value>正在載入… · {0}</value></data>
+  <data name="Vm_TrayIdle" xml:space="preserve"><value>已選取 · {0}</value></data>
   <data name="Vm_TrayNoModel" xml:space="preserve"><value>尚無模型</value></data>
   <data name="Vm_TrayOff" xml:space="preserve"><value>關閉</value></data>
   <data name="Vm_TrayLastNone" xml:space="preserve"><value>今天沒有要求</value></data>
@@ -469,7 +469,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>詳細資料</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>開啟資料夾</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>新增您自己的模型...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>選擇您已有的 .gguf 檔案。主機會在模型資料夾中建立自己的複本。這會建立複本; 您的原始檔案不會被變更或移動。</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>選擇您已有的 .gguf 檔案。主機會就地連結而不複製；您的原始檔案不會被變更、移動或刪除。</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>由您新增</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>適用性未知: 主機無法判斷此模型在您的電腦上需要多少記憶體。請試試看。</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} 將從主機的模型資料夾中移除。那是主機自己的複本: 您選擇的原始檔案不會被動到。</value></data>
@@ -838,7 +838,60 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>自動</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>手動</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>請先配對電腦。</value></data>
-  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>從清單移除</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>刪除此已部分下載的檔案</value></data>
+  <data name="DownloadDeletePartialBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>刪除部分檔案</value></data>
+  <data name="DownloadDeletePartialLabel.Text" xml:space="preserve"><value>刪除</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在佇列中下移下載</value></data>
+  <data name="DownloadMoveDownBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>下移</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在佇列中上移下載</value></data>
+  <data name="DownloadMoveUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>上移</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>重試此失敗的下載</value></data>
+  <data name="DownloadRetryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重試</value></data>
+  <data name="DownloadRetryLabel.Text" xml:space="preserve"><value>重試</value></data>
+  <data name="DownloadsBrowseModelsBtn.Content" xml:space="preserve"><value>瀏覽模型</value></data>
+  <data name="DownloadsBrowseModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>瀏覽模型</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在「模型」頁面開啟目前的下載</value></data>
+  <data name="HomeDownloadsChip.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟下載</value></data>
+  <data name="HomeSeeAllModelsBtn.Content" xml:space="preserve"><value>下載模型</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>瀏覽已安裝與可用的模型</value></data>
+  <data name="ModelsBrowseTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>模型</value></data>
+  <data name="ModelsBrowseTabLabel.Text" xml:space="preserve"><value>模型</value></data>
+  <data name="ModelsDownloadQueueHeader.Text" xml:space="preserve"><value>下載佇列</value></data>
+  <data name="ModelsDownloadsEmptyText.Text" xml:space="preserve"><value>目前沒有正在進行、排隊或已暫停的下載。</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>管理正在進行、排隊、已暫停和失敗的下載</value></data>
+  <data name="ModelsDownloadsTab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>下載</value></data>
+  <data name="ModelsDownloadsTabLabel.Text" xml:space="preserve"><value>下載</value></data>
+  <data name="ModelsPartialFilesHeader.Text" xml:space="preserve"><value>部分檔案</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>暫停所有正在進行與排隊的下載</value></data>
+  <data name="ModelsPauseAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全部暫停</value></data>
+  <data name="ModelsPauseAllLabel.Text" xml:space="preserve"><value>全部暫停</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>繼續所有已暫停與失敗的下載</value></data>
+  <data name="ModelsResumeAllBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全部繼續</value></data>
+  <data name="ModelsResumeAllLabel.Text" xml:space="preserve"><value>全部繼續</value></data>
+  <data name="Vm_AutoDeletePartial" xml:space="preserve"><value>刪除 {0} 的部分檔案</value></data>
+  <data name="Vm_AutoMoveDownDownload" xml:space="preserve"><value>在佇列中下移 {0}</value></data>
+  <data name="Vm_AutoMoveUpDownload" xml:space="preserve"><value>在佇列中上移 {0}</value></data>
+  <data name="Vm_AutoRetryDownload" xml:space="preserve"><value>重試下載 {0}</value></data>
+  <data name="Vm_CancelDlDeleteBody" xml:space="preserve"><value>刪除已部分下載的檔案（{0}）？</value></data>
+  <data name="Vm_CancelDlDeleteVerb" xml:space="preserve"><value>刪除</value></data>
+  <data name="Vm_CancelDlKeepVerb" xml:space="preserve"><value>保留</value></data>
+  <data name="Vm_DeletePartialTitle" xml:space="preserve"><value>刪除部分檔案？</value></data>
+  <data name="Vm_DlEtaHours" xml:space="preserve"><value>剩餘 {0} 小時 {1} 分鐘</value></data>
+  <data name="Vm_DlEtaMinutes" xml:space="preserve"><value>剩餘 {0} 分鐘</value></data>
+  <data name="Vm_DlEtaSeconds" xml:space="preserve"><value>剩餘 {0} 秒</value></data>
+  <data name="Vm_DlStatusCancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Vm_DlStatusDownloading" xml:space="preserve"><value>正在下載</value></data>
+  <data name="Vm_DlStatusFailed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Vm_DlStatusPaused" xml:space="preserve"><value>已暫停</value></data>
+  <data name="Vm_DlStatusQueued" xml:space="preserve"><value>排隊中</value></data>
+  <data name="Vm_DlStatusVerifying" xml:space="preserve"><value>正在驗證</value></data>
+  <data name="Vm_DownloadSizePair" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Vm_DownloadsEmpty" xml:space="preserve"><value>沒有正在進行或已暫停的下載。</value></data>
+  <data name="Vm_DownloadsSummary" xml:space="preserve"><value>{0} 個進行中 · {1} 個已暫停 · {2} 個失敗</value></data>
+  <data name="Vm_HomeDownloadsChip" xml:space="preserve"><value>{0} 項下載中 · {1}%</value></data>
+  <data name="Vm_PartialFileDetail" xml:space="preserve"><value>{0} / {1} · {2}</value></data>
+  <data name="Vm_PartialFileDetailNoTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ModelRemoveFromListMenuItem.Text" xml:space="preserve"><value>停止使用</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>從清單中移除此模型，不會刪除或變更磁碟上的檔案</value></data>
   <data name="ModelRemoveFromListMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>從清單中移除此模型，不會刪除或變更磁碟上的檔案</value></data>
   <data name="ModelsBrowseForModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇要監視模型檔案的資料夾。找到的模型會就地使用，不會複製。</value></data>
@@ -870,8 +923,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryFailed" xml:space="preserve"><value>模型搜尋未完成：{0}</value></data>
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>正在搜尋模型... 已找到 {0} 個</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>正在搜尋模型...</value></data>
-  <data name="Vm_MissingBadge" xml:space="preserve"><value>遺失</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>此模型檔案已不在磁碟上的原始路徑中。請選擇「從清單移除」以忘記該路徑。</value></data>
+  <data name="Vm_MissingBadge" xml:space="preserve"><value>遺失，請重新連結或移除</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>此模型檔案已不在磁碟上的原始路徑。請選擇「重新連結...」指定新位置，或選擇「從清單移除」以忘記它。</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>移除監視的資料夾 {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>來自 ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>在此電腦上找到</value></data>
@@ -881,11 +934,70 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>來自 LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>來自 Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>監視的資料夾</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>從清單移除此模型，不會刪除或變更磁碟上的任何檔案</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>從清單移除此模型，不會刪除或變更磁碟上的任何檔案</value></data>
+  <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>移除</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在磁碟上選取此已連結模型檔案的新位置</value></data>
+  <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在磁碟上選取此已連結模型檔案的新位置</value></data>
+  <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>重新連結...</value></data>
+  <data name="Vm_AutoRelink" xml:space="preserve"><value>重新連結 {0}</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>複製到 Host 資料夾</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>要將 {0} ({1}) 複製到 Portal AI Host 自己的模型資料夾嗎？原始檔案會保留在原處。</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>複製到 Host 資料夾 ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>在 Portal AI Host 自己的模型資料夾中建立獨立複本。原始檔案保持不變。</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>複製到 Host 資料夾？</value></data>
+  <data name="Vm_LinkDone" xml:space="preserve"><value>已就地連結 {0}，未進行複製。</value></data>
+  <data name="Vm_LinkRunning" xml:space="preserve"><value>正在就地連結您的模型...</value></data>
+  <data name="Vm_LinkedBadge" xml:space="preserve"><value>已連結</value></data>
+  <data name="Vm_Source_PortalPortable" xml:space="preserve"><value>來自可攜版 Host</value></data>
+  <data name="Vm_Source_PortalStore" xml:space="preserve"><value>來自市集版 Host</value></data>
   <data name="Vm_UnsupportedBadge" xml:space="preserve"><value>不支援</value></data>
   <data name="Vm_Unsupported_CorruptGguf" xml:space="preserve"><value>無法讀取此 GGUF 檔案，或使用了不支援的版本。</value></data>
   <data name="Vm_Unsupported_DiffusionGguf" xml:space="preserve"><value>此 GGUF 模型用於影像或視訊擴散，無法在聊天引擎中執行。</value></data>
   <data name="Vm_Unsupported_Format" xml:space="preserve"><value>Portal AI Host 不直接支援此模型檔案格式（需要 GGUF）。</value></data>
   <data name="Vm_Unsupported_Safetensors" xml:space="preserve"><value>Portal AI Host 不直接支援 Safetensors 格式（需要 GGUF）。</value></data>
+  <data name="Vm_Unsupported_SplitIncomplete" xml:space="preserve"><value>此分割模型缺少一個部分。請將其所有檔案放在同一個資料夾中。</value></data>
+  <data name="Vm_Unsupported_SplitInvalid" xml:space="preserve"><value>此分割模型的各部分互不相符，或不包含模型資料。</value></data>
+  <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>適用於您電腦的本機 AI 引擎與共用模型管理員。</value></data>
+  <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>由您的電腦本機驅動的私密聊天與文件助理。</value></data>
+  <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>具備即時預覽與本機 AI 工具的現代檔案總管。</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>使用本機 AI 生成影像、影片片段與短片。</value></data>
+  <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>在本機錄製會議並將逐字稿整理成清晰筆記。</value></data>
+  <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>在您的電腦上本機創作與探索音樂。</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>在您的電腦上離線閱讀、標註、簽署與編輯 PDF。</value></data>
+  <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>在您的電腦上標記並測量施工 PDF 圖紙。</value></data>
+  <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>在施工 PDF 圖紙上測量數量與計數。</value></data>
+  <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>跨應用程式的快速離線聽寫與轉錄。</value></data>
+  <data name="HomeCompanionSeeAllLink.Content" xml:space="preserve"><value>查看所有應用程式</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>查看所有應用程式</value></data>
+  <data name="HomeCompanionSeeAllLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟「應用程式」頁面檢視所有配套應用程式</value></data>
+  <data name="HomeCompanionTitle.Text" xml:space="preserve"><value>更多 Portal AI 應用程式</value></data>
+  <data name="NavSuiteApps.Content" xml:space="preserve"><value>應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>探索並開啟 Portal 配套應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>應用程式</value></data>
+  <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>應用程式</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>無法開啟應用程式</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>重新檢查此電腦上已安裝的 Portal 應用程式</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新整理</value></data>
+  <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重新檢查此電腦上已安裝的 Portal 應用程式</value></data>
+  <data name="SuiteAppsRefreshLabel.Text" xml:space="preserve"><value>重新整理</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>還原已關閉的建議</value></data>
+  <data name="SuiteAppsResetDismissalsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重新顯示先前關閉的配套應用程式建議</value></data>
+  <data name="SuiteAppsResetDismissalsLabel.Text" xml:space="preserve"><value>還原已關閉的建議</value></data>
+  <data name="SuiteAppsSubtitle.Text" xml:space="preserve"><value>在此電腦上與 Portal AI Host 搭配運作的 Portal 配套應用程式。</value></data>
+  <data name="SuiteAppsTitle.Text" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Vm_PalettePageSuiteApps" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Vm_SuiteAppAutoChecking" xml:space="preserve"><value>{0}，正在檢查安裝狀態</value></data>
+  <data name="Vm_SuiteAppAutoDismiss" xml:space="preserve"><value>關閉 {0} 的建議</value></data>
+  <data name="Vm_SuiteAppAutoGet" xml:space="preserve"><value>在 Microsoft Store 免費取得 {0}</value></data>
+  <data name="Vm_SuiteAppAutoOpen" xml:space="preserve"><value>已安裝 · 開啟 {0}</value></data>
+  <data name="Vm_SuiteAppChecking" xml:space="preserve"><value>檢查中...</value></data>
+  <data name="Vm_SuiteAppDismiss" xml:space="preserve"><value>關閉建議</value></data>
+  <data name="Vm_SuiteAppGetInStore" xml:space="preserve"><value>在 Store 免費取得</value></data>
+  <data name="Vm_SuiteAppInstalledOpen" xml:space="preserve"><value>已安裝 · 開啟</value></data>
+  <data name="Vm_SuiteAppLaunchFailed" xml:space="preserve"><value>無法開啟 {0}。</value></data>
+  <data name="Vm_SuiteAppTipGet" xml:space="preserve"><value>在 Microsoft Store 免費取得 {0}：{1}</value></data>
+  <data name="Vm_SuiteAppTipOpen" xml:space="preserve"><value>開啟 {0}：{1}</value></data>
   <data name="Vm_UnpairTitle" xml:space="preserve"><value>要取消與此電腦的配對嗎?</value></data>
   <data name="Vm_UnpairBody" xml:space="preserve"><value>此筆記型電腦將忘記 {0} 並停止使用它。不會動到模型和下載內容。您之後可以再次配對。</value></data>
   <data name="Vm_UnpairConfirm" xml:space="preserve"><value>取消配對</value></data>
@@ -935,6 +1047,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>開啟 Microsoft Store 頁面以更新 Portal AI Host</value></data>
   <data name="UpdateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開啟 Microsoft Store 頁面以更新 Portal AI Host</value></data>
   <data name="UpdateButtonText.Text" xml:space="preserve"><value>更新</value></data>
+  <data name="ModelsOrphanSplitBar.Title" xml:space="preserve"><value>發現分割模型分片</value></data>
+  <data name="ModelsOrphanSplitFixedBar.Title" xml:space="preserve"><value>模型已分組</value></data>
+  <data name="ModelsFixOrphanSplitBtn.Content" xml:space="preserve"><value>修復：合併為一個模型</value></data>
+  <data name="ModelsFixOrphanSplitBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>修復：合併為一個模型</value></data>
+  <data name="Vm_OrphanSplitNotice" xml:space="preserve"><value>偵測到 {0} 組分割模型被分開註冊為多個分片。合併動作會將它們歸入同一個模型，不會刪除磁碟上的任何檔案。</value></data>
+  <data name="Vm_OrphanSplitFixed" xml:space="preserve"><value>已將 {0} 組分割模型合併為單一條目。磁碟上的所有檔案均保持原樣。</value></data>
   <data name="Vm_ComingSoon" xml:space="preserve"><value>即將推出</value></data>
   <data name="Vm_VramBoth" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體; 建議 {1} GB。</value></data>
   <data name="Vm_VramMin" xml:space="preserve"><value>搭配 CPU 卸載需要 {0} GB 的圖形記憶體。</value></data>
@@ -1059,8 +1177,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRelayAdmission.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>要求轉送在裝置連線前先檢查它們</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>釋放模型使用的記憶體。模型檔案會保留在磁碟上。</value></data>
   <data name="HomeUnloadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>釋放模型使用的記憶體。模型檔案會保留在磁碟上。</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>瀏覽所有可下載的模型</value></data>
-  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>瀏覽所有可下載的模型</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>尋找要下載的模型</value></data>
+  <data name="HomeSeeAllModelsLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>尋找要下載的模型</value></data>
   <data name="SettingsNotifyApprovals.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>當應用程式要求權限時顯示通知</value></data>
   <data name="SettingsHomeRelayMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇何時使用轉送連到家用電腦</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>健康檢查</value></data>
@@ -1122,7 +1240,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
   <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>Vulkan</value></data>
+  <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>使用 GPU (Vulkan)</value></data>
   <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
   <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
   <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
@@ -1161,8 +1279,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
   <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
-  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copy a .gguf file you already have into the models folder. Your original file is never changed or moved.</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>對於分多個部分的模型，選取任一部分即可；其餘部分會自動為您找到。</value></data>
+  <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>對於分多個部分的模型，選取任一部分即可；其餘部分會自動為您找到。</value></data>
   <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
   <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
@@ -1199,7 +1317,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>刪除模型</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
@@ -1833,4 +1951,164 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>當區域網路上的遠端後端離線時，在此電腦的本機引擎上執行工作，而不是傳回錯誤。</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>可變視訊記憶體：{0}</value></data>
   <data name="Vm_MemVgmHint" xml:space="preserve"><value>您可以在 AMD Adrenalin 或電腦的 BIOS 中提高可變視訊記憶體，以便在 GPU 上執行更大的模型。</value></data>
+  <data name="Vm_HomeFailed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="Vm_TrayFailed" xml:space="preserve"><value>失敗 · {0}: {1}</value></data>
+  <data name="Vm_ModelState_Selected" xml:space="preserve"><value>已選取</value></data>
+  <data name="Vm_ModelState_Loaded" xml:space="preserve"><value>已載入</value></data>
+  <data name="Vm_ModelState_Loading" xml:space="preserve"><value>正在載入…</value></data>
+  <data name="Vm_ModelState_Failed" xml:space="preserve"><value>失敗: {0}</value></data>
+  <data name="HomeCopyDetailsButton.Content" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="HomeCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="TrayCopyDetailsButton.Content" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="TrayCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="TrayActionErrorBar.Title" xml:space="preserve"><value>無法完成操作</value></data>
+  <data name="ModelsLoadFailedBar.Title" xml:space="preserve"><value>模型載入失敗</value></data>
+  <data name="ModelsCopyDetailsButton.Content" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="ModelsCopyDetailsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將診斷詳細資料複製到剪貼簿</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>開啟</value></data>
+  <data name="TrayMenuLoadModel" xml:space="preserve"><value>載入模型</value></data>
+  <data name="TrayMenuUnloadModel" xml:space="preserve"><value>卸載模型</value></data>
+  <data name="TrayMenuStopHost" xml:space="preserve"><value>停止主機（保持視窗開啟）</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>結束</value></data>
+  <data name="Vm_MemGraphicsBreakdown" xml:space="preserve"><value>圖形記憶體：{0} 專用 + {1} 共用（{2} 可用）</value></data>
+  <data name="Vm_Hw_GpuMemBreakdown" xml:space="preserve"><value>{0} 專用 + {1} 共用（{2} 可用）</value></data>
+  <data name="Vm_UsesSharedMemoryWarning" xml:space="preserve"><value>使用共用記憶體；留給 Windows 與應用程式的 RAM 會減少</value></data>
+  <data name="Vm_EngineInvalidArgument" xml:space="preserve"><value>AI 引擎拒絕了引數（{0}）。</value></data>
+  <data name="Vm_EngineErrorReason" xml:space="preserve"><value>AI 引擎因錯誤而停止：{0}</value></data>
+  <data name="Vm_EngineExitedCode" xml:space="preserve"><value>AI 引擎未預期停止（代碼 {0}）。</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>尋找要下載的模型</value></data>
+  <data name="HomeSeeAllModelsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>尋找要下載的模型</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>尋找要下載的模型</value></data>
+  <data name="HomeSeeAllModelsLink2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>尋找要下載的模型</value></data>
+  <data name="Vm_SplitPartsSize" xml:space="preserve"><value>{0} 個部分，{1}</value></data>
+  <data name="Vm_PartsMissing" xml:space="preserve"><value>缺少部分：第 {0} 部分（共 {1} 部分）</value></data>
+  <data name="ModelFindItLabel.Text" xml:space="preserve"><value>尋找...</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在磁碟上尋找此模型缺少的部分</value></data>
+  <data name="ModelFindItBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>在磁碟上尋找此模型缺少的部分</value></data>
+  <data name="Vm_AutoFindIt" xml:space="preserve"><value>尋找 {0} 缺少的部分</value></data>
+  <data name="ModelRelinkFolderMenuItem.Text" xml:space="preserve"><value>從資料夾重新連結...</value></data>
+  <data name="Vm_RemoveMissingBody" xml:space="preserve"><value>將從清單中移除 {0}。磁碟上已找不到其檔案，因此不會刪除任何檔案。</value></data>
+  <data name="Vm_RemovedNoFilesDeleted" xml:space="preserve"><value>已從清單中移除 {0}（未刪除任何檔案）。</value></data>
+  <data name="ModelsRemoveNoticeBar.Title" xml:space="preserve"><value>已從清單中移除</value></data>
+  <data name="Vm_MemGpuSummaryUma" xml:space="preserve"><value>GPU 記憶體 {0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
+  <data name="Vm_MemGpuSummaryDiscrete" xml:space="preserve"><value>GPU 記憶體 {0}（可用 {1}）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryUma" xml:space="preserve"><value>{0}（可用 {1}）+ 共用 {2}（較慢）</value></data>
+  <data name="Vm_Hw_GpuMemSummaryDiscrete" xml:space="preserve"><value>{0}（可用 {1}）</value></data>
+  <data name="OpenNetworkSettingsBtn.Content" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="SettingsContextLength.Header" xml:space="preserve"><value>上下文長度</value></data>
+  <data name="SettingsParallelRequests.Header" xml:space="preserve"><value>平行對話</value></data>
+  <data name="DesktopReserveBar.Title" xml:space="preserve"><value>桌面記憶體保留</value></data>
+  <data name="UseSafeSettingsBtn.Content" xml:space="preserve"><value>使用安全設定</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.Content" xml:space="preserve"><value>仍然載入</value></data>
+  <data name="ModelsSpillPickSmallerBtn.Content" xml:space="preserve"><value>選擇較小選項</value></data>
+  <data name="Vm_LanPublicNetworkWarning" xml:space="preserve"><value>此網路在 Windows 中設為「公用」，因此網路上的其他裝置無法看見或連線到此電腦。</value></data>
+  <data name="Vm_RemoteFirewallPublic" xml:space="preserve"><value>網路設定檔為「公用」；Windows 防火牆會封鎖公用網路上的連入本機裝置連線。</value></data>
+  <data name="Vm_RemoteFirewallBlocked" xml:space="preserve"><value>Windows 防火牆可能正封鎖連接埠 {0} 上的連入私人網路連線。請在提示時或於 Windows 安全性中允許 Portal AI Host。</value></data>
+  <data name="Vm_RemoteFirewallAllowed" xml:space="preserve"><value>Windows 防火牆允許連接埠 {0} 上的連入私人網路連線。</value></data>
+  <data name="Vm_HealthFixNetworkSettings" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="Vm_Perf_Ctx_Auto" xml:space="preserve"><value>自動（預設 32k，最高 64k）</value></data>
+  <data name="Vm_Perf_Ctx_Tokens" xml:space="preserve"><value>{0}（{1} 個權杖）</value></data>
+  <data name="Vm_Perf_Par_Auto" xml:space="preserve"><value>自動（1，或於餘量 &gt;= 20% 時為 2）</value></data>
+  <data name="Vm_Perf_Par_Slots" xml:space="preserve"><value>{0}</value></data>
+  <data name="Vm_Perf_CtxCostAuto" xml:space="preserve"><value>使用安全的自動預設值（32k 上下文，餘量 &gt;= 20% 時啟用 1-2 個平行槽）。</value></data>
+  <data name="Vm_Perf_CtxCostEstimate" xml:space="preserve"><value>預估 GPU 記憶體：{0}（保留的桌面可用記憶體：{1}）。</value></data>
+  <data name="Vm_Perf_CtxCostReserveOnly" xml:space="preserve"><value>保留的桌面可用記憶體：{0}。</value></data>
+  <data name="Vm_Perf_CtxCostExplicit" xml:space="preserve"><value>自訂上下文/平行總計：{0} 個權杖，預估 GPU 記憶體 {1}（桌面保留：{2}）。較大的值需要更多 VRAM。</value></data>
+  <data name="Vm_Perf_CtxCostExplicitNoEst" xml:space="preserve"><value>自訂上下文/平行總計：{0} 個權杖（保留的桌面可用記憶體：{1}）。較大的值需要更多 VRAM。</value></data>
+  <data name="Vm_DesktopReserveWarning" xml:space="preserve"><value>此設定保留的可用記憶體少於 Windows 顯示/DWM 保留的 {0}，可能會導致畫面凍結。請使用安全設定或選擇較小的上下文或模型。</value></data>
+  <data name="Vm_DesktopReserveWarningGeneric" xml:space="preserve"><value>此模型與上下文保留的可用記憶體少於 Windows 顯示/DWM 保留。請使用安全設定或選擇較小的模型。</value></data>
+  <data name="Vm_SpillWarnTitle" xml:space="preserve"><value>此模型無法放入 GPU 記憶體</value></data>
+  <data name="Vm_SpillWarnBody" xml:space="preserve"><value>約 {0} GB 將從共用記憶體執行，因此回覆{1}。請選擇較小的模型或較短的上下文以維持速度。</value></data>
+  <data name="OpenNetworkSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>開啟網路設定</value></data>
+  <data name="SettingsContextLength.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上下文長度</value></data>
+  <data name="SettingsParallelRequests.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>平行對話</value></data>
+  <data name="UseSafeSettingsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>使用安全設定</value></data>
+  <data name="ModelsSpillLoadAnywayBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>仍然載入</value></data>
+  <data name="ModelsSpillPickSmallerBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>選擇較小選項</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>取消載入模型</value></data>
+  <data name="HomeCancelLoadButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>停止載入此模型</value></data>
+  <data name="HomeCancelLoadButton.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="SettingsContextLengthHelp.Text" xml:space="preserve"><value>每個對話槽位在記憶體中保留的最大對話權杖數。數值越大，使用的圖形記憶體越多。</value></data>
+  <data name="SettingsParallelRequestsHelp.Text" xml:space="preserve"><value>可同時執行的對話數量。每增加一個槽位都會倍增所需的上下文記憶體。</value></data>
+  <data name="TeardownStalledBar.Title" xml:space="preserve"><value>圖形驅動程式正在釋放記憶體</value></data>
+  <data name="Vm_EngineLoadTimedOut" xml:space="preserve"><value>模型載入在 {0} 秒後逾時，引擎尚未就緒。</value></data>
+  <data name="Vm_EngineLoadTimedOutGeneric" xml:space="preserve"><value>模型載入逾時，引擎尚未就緒。</value></data>
+  <data name="Vm_LiveLoadingBytes" xml:space="preserve"><value>正在載入模型... {0} / {1} ({2}%)</value></data>
+  <data name="Vm_LiveLoadingPercent" xml:space="preserve"><value>正在載入模型... {0}%</value></data>
+  <data name="Vm_StorageLineLinkedOnly" xml:space="preserve"><value>模型已連結使用 {2}（{0}）。該磁碟機尚有 {1} 可用。</value></data>
+  <data name="Vm_StorageLineWithLinked" xml:space="preserve"><value>模型在 {0} 中使用 {2}（已連結 {3}）。該磁碟機尚有 {1} 可用。</value></data>
+  <data name="Vm_TeardownStalled" xml:space="preserve"><value>圖形驅動程式仍在釋放記憶體；若未清除，請重新啟動 Windows</value></data>
+  <data name="Vm_SystemDrivePagefileTitle" xml:space="preserve"><value>Windows 磁碟機可用空間不足</value></data>
+  <data name="Vm_SystemDrivePagefileBody" xml:space="preserve"><value>磁碟機 {0} 僅剩 {1} 可用空間（低於 {2}）。載入大型 Vulkan 統一記憶體模型可能會大幅擴展 Windows 分頁檔案；請先在 {0} 釋放空間以避免載入失敗。</value></data>
+  <data name="SettingsLlamaFeaturesHeader.Text" xml:space="preserve"><value>引擎功能</value></data>
+  <data name="SettingsLlamaFeaturesHelp.Text" xml:space="preserve"><value>開啟或關閉內建 llama-server 的各項能力。已安裝引擎版本不支援的選項會自動停用。</value></data>
+  <data name="Vm_LlamaFeaturesUnsupported" xml:space="preserve"><value>部分功能已停用，因為目前安裝的引擎建置版本未宣告支援它們。</value></data>
+  <data name="SettingsLlamaVision.Header" xml:space="preserve"><value>視覺投影器</value></data>
+  <data name="SettingsLlamaVision.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaVision.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>視覺投影器</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>掛載配套的多模態投影器（--mmproj），讓視覺模型能夠讀取圖片。</value></data>
+  <data name="SettingsLlamaVision.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>掛載配套的多模態投影器（--mmproj），讓視覺模型能夠讀取圖片。</value></data>
+  <data name="SettingsLlamaVisionHelp.Text" xml:space="preserve"><value>預設開啟。載入視覺模型時透過 --mmproj 連接配套的 mmproj GGUF 檔案。關閉後將以純文字方式執行以節省記憶體。</value></data>
+  <data name="SettingsLlamaToolsGrammar.Header" xml:space="preserve"><value>工具呼叫與 JSON 結構描述</value></data>
+  <data name="SettingsLlamaToolsGrammar.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaToolsGrammar.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>工具呼叫與 JSON 結構描述</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>啟用 Jinja 聊天範本（--jinja）、工具呼叫、JSON 結構描述及文法限制輸出。</value></data>
+  <data name="SettingsLlamaToolsGrammar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>啟用 Jinja 聊天範本（--jinja）、工具呼叫、JSON 結構描述及文法限制輸出。</value></data>
+  <data name="SettingsLlamaToolsGrammarHelp.Text" xml:space="preserve"><value>預設開啟。傳遞 --jinja 並支援 OpenAI 工具呼叫、response_format JSON 結構描述與 GBNF 文法（--grammar）。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.Header" xml:space="preserve"><value>嵌入向量與重新排序</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>嵌入向量與重新排序</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>支援時透過 --embeddings 與 --reranking 提供 /v1/embeddings 與 /v1/rerank 端點。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerank.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>支援時透過 --embeddings 與 --reranking 提供 /v1/embeddings 與 /v1/rerank 端點。</value></data>
+  <data name="SettingsLlamaEmbeddingsRerankHelp.Text" xml:space="preserve"><value>預設開啟。當引擎建置版本支援時，為本機應用程式啟用文字嵌入與文件重新排序端點。</value></data>
+  <data name="SettingsLlamaRouterMode.Header" xml:space="preserve"><value>多模型路由模式</value></data>
+  <data name="SettingsLlamaRouterMode.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaRouterMode.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>多模型路由模式</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用 llama-server 路由模式（--models-dir）依需求提供模型資料夾中的多個模型。</value></data>
+  <data name="SettingsLlamaRouterMode.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使用 llama-server 路由模式（--models-dir）依需求提供模型資料夾中的多個模型。</value></data>
+  <data name="SettingsLlamaRouterModeHelp.Text" xml:space="preserve"><value>預設關閉。使用 --models-dir、--models-max 與 --models-autoload，讓 llama-server 自動切換已安裝的模型。</value></data>
+  <data name="SettingsLlamaSpeculative.Header" xml:space="preserve"><value>推測解碼</value></data>
+  <data name="SettingsLlamaSpeculative.OnContent" xml:space="preserve"><value>開</value></data>
+  <data name="SettingsLlamaSpeculative.OffContent" xml:space="preserve"><value>關</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>推測解碼</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>將作用中的對話模型與較小的草稿模型（--model-draft）配對，加速文字生成。</value></data>
+  <data name="SettingsLlamaSpeculative.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>將作用中的對話模型與較小的草稿模型（--model-draft）配對，加速文字生成。</value></data>
+  <data name="SettingsLlamaSpeculativeHelp.Text" xml:space="preserve"><value>預設關閉。在支援時使用較小的已安裝對話模型作為草稿模型（--model-draft），更快提出候選權杖。</value></data>
+  <data name="SettingsLlamaDraftModel.Header" xml:space="preserve"><value>草稿模型</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>草稿模型</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>選擇作為推測解碼草稿模型的已安裝對話模型。</value></data>
+  <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選擇作為推測解碼草稿模型的已安裝對話模型。</value></data>
+  <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自動（已安裝的最小模型）</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>應用程式功能表</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="SidePaneCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>關閉此面板</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>關閉此面板</value>
+  </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
 </root>

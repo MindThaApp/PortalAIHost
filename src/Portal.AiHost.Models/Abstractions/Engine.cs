@@ -32,8 +32,20 @@ public sealed record Placement
     public int ContextTokens { get; init; }
     public int ParallelSlots { get; init; } = 1;
 
+    /// <summary>True when <see cref="ContextTokens"/> already holds the total context across all <see cref="ParallelSlots"/>.</summary>
+    public bool ContextIsTotal { get; init; }
+
     /// <summary>KV cache type, for example f16 or q8_0.</summary>
     public string KvType { get; init; } = "f16";
+
+    /// <summary>True when llama-server should disable mmap (emit <c>--load-mode none</c> or legacy <c>--no-mmap</c>).</summary>
+    public bool NoMmap { get; init; }
+
+    /// <summary>
+    /// Explicit <c>llama-server --load-mode</c> selection (for example <c>"dio"</c>, <c>"none"</c>, <c>"mmap"</c>, or <c>"auto"</c>).
+    /// When null and <see cref="NoMmap"/> is false, the engine adapter prefers <c>dio</c>, then <c>none</c>, then <c>mmap</c>/<c>auto</c> when supported.
+    /// </summary>
+    public string? LoadMode { get; init; }
 }
 
 public sealed record PlacementDevice(string Name, string Vendor, int Layers);
@@ -60,15 +72,60 @@ public sealed record EngineLaunchSpec
     /// <summary>Picture projector of a vision chat model (llama-server --mmproj), or null. Never listed in <see cref="ModelFiles"/>.</summary>
     public string? MmprojFile { get; init; }
 
+    /// <summary>True to emit --mmproj when <see cref="MmprojFile"/> is set and supported by the engine binary.</summary>
+    public bool EnableVisionMmproj { get; init; } = true;
+
+    /// <summary>True to enable Jinja tool calling and grammar/JSON-schema output (--jinja, --grammar).</summary>
+    public bool EnableToolCalling { get; init; } = true;
+
+    /// <summary>Optional BNF/GBNF grammar passed via --grammar when supported.</summary>
+    public string? Grammar { get; init; }
+
+    /// <summary>True to emit --embeddings for embedding-kind models when supported.</summary>
+    public bool EnableEmbeddings { get; init; } = true;
+
+    /// <summary>True to emit --reranking for embedding/rerank models when supported.</summary>
+    public bool EnableRerank { get; init; } = true;
+
+    /// <summary>True to launch llama-server in multi-model router mode (--models-dir, --models-max).</summary>
+    public bool RouterMode { get; init; }
+
+    /// <summary>Directory containing models when <see cref="RouterMode"/> is true.</summary>
+    public string? ModelsDirectory { get; init; }
+
+    /// <summary>Maximum simultaneous models in router mode (--models-max).</summary>
+    public int? RouterMaxModels { get; init; }
+
+    /// <summary>MiB of device memory to keep free per device in router mode (--models-memory-margin).</summary>
+    public int? RouterMemoryMarginMb { get; init; }
+
+    /// <summary>Optional draft model GGUF path for speculative decoding (--model-draft / -md).</summary>
+    public string? DraftModelFile { get; init; }
+
     /// <summary>Processor threads for generation (llama-server --threads), or null for the engine's own choice.</summary>
     public int? Threads { get; init; }
 
     /// <summary>Cap on the memory the engine process may commit (Windows job object), or null for none.</summary>
     public long? MemoryLimitBytes { get; init; }
+
+    /// <summary>Preferred backend override from Settings (auto, cuda, vulkan, cpu).</summary>
+    public string PreferredBackend { get; init; } = "auto";
+
+    /// <summary>
+    /// False when the model is larger than available system RAM or when the user explicitly chose GPU/Vulkan,
+    /// so the supervisor never falls back to <c>engine\cpu</c> into a CPU-OOM crash loop.
+    /// </summary>
+    public bool AllowCpuFallback { get; init; } = true;
 }
 
 public sealed record EngineStateChange(
-    string Kind, EngineState State, double Progress = 0, string? Message = null);
+    string Kind,
+    EngineState State,
+    double Progress = 0,
+    string? Message = null,
+    long BytesRead = 0,
+    long BytesTotal = 0,
+    bool TeardownStalled = false);
 
 /// <summary>Raised when the engine dies while serving. In-flight requests see engine_restarting.</summary>
 public sealed class EngineCrashedException : Exception
@@ -79,12 +136,21 @@ public sealed class EngineCrashedException : Exception
 /// <summary>An engine-side failure that maps to a stable API error code.</summary>
 public sealed class EngineException : Exception
 {
-    public EngineException(string errorCode, string message, Exception? inner = null) : base(message, inner)
+    public EngineException(string errorCode, string message, Exception? inner = null, string? details = null, bool memoryCapHit = false)
+        : base(message, inner)
     {
         ErrorCode = errorCode;
+        Details = details;
+        MemoryCapHit = memoryCapHit;
     }
 
     public string ErrorCode { get; }
+
+    /// <summary>Sanitized multi-line diagnostic details (command line, placement summary, stderr tail, log path).</summary>
+    public string? Details { get; }
+
+    /// <summary>True when a Windows Job Object memory cap was reached during a failed load.</summary>
+    public bool MemoryCapHit { get; }
 }
 
 /// <summary>
@@ -120,6 +186,10 @@ public interface IEngineSupervisor : IAsyncDisposable
 
     Task<EmbeddingsResponse> EmbedAsync(EmbeddingsRequest request, CancellationToken ct);
 
+    /// <summary>Reranks documents against a query (POST /v1/rerank).</summary>
+    Task<RerankResponse> RerankAsync(RerankRequest request, CancellationToken ct) =>
+        throw new NotSupportedException("Rerank is not supported by this engine supervisor.");
+
     /// <summary>Counts tokens exactly as the loaded model would.</summary>
     Task<int> CountTokensAsync(TokenizeRequest request, CancellationToken ct);
 
@@ -142,10 +212,26 @@ public interface IEngineSupervisor : IAsyncDisposable
 
     /// <summary>The priority last requested, or null when none was.</summary>
     System.Diagnostics.ProcessPriorityClass? RequestedPriority => null;
+
+    /// <summary>Sanitized multi-line diagnostic details for the last engine failure, if any.</summary>
+    string? LastErrorDetails => null;
+
+    /// <summary>True when a terminated engine process stalled in driver teardown (e.g. Threads.Count &lt;= 1 or exceeded 30s).</summary>
+    bool TeardownStalled => false;
+
+    /// <summary>PID of the engine process still stuck in kernel/driver teardown, if any.</summary>
+    int? StalledTeardownPid => null;
 }
 
 /// <summary>An engine supervisor that can say which process it runs.</summary>
 public interface IEngineProcess
 {
     int? ProcessId { get; }
+}
+
+/// <summary>Shared user-visible messages surfaced across supervisor, core runtime, and error localization.</summary>
+public static class EngineMessages
+{
+    public const string StalledTeardown =
+        "The graphics driver is still freeing memory; restart Windows if it doesn't clear";
 }
