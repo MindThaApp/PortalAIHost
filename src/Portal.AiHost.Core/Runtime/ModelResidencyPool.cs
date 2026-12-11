@@ -205,8 +205,8 @@ public sealed class ModelResidencyPool(TimeProvider time)
     /// <summary>Loads retried after an out-of-memory start since start.</summary>
     public long OomRetries => Interlocked.Read(ref _oomRetries);
 
-    /// <summary>Marks a slot used now (a load finished, a request started or ended).</summary>
-    public void Touch(string slot) => Use(slot).LastUsedTicks = Time.GetUtcNow().UtcTicks;
+    /// <summary>Marks a slot used at <paramref name="at"/>, or now (a load finished, a request started or ended).</summary>
+    public void Touch(string slot, DateTimeOffset? at = null) => Use(slot).LastUsedTicks = (at ?? Time.GetUtcNow()).UtcTicks;
 
     /// <summary>A request starts on <paramref name="slot"/>; dispose the result when it ends.</summary>
     public IDisposable BeginRequest(string slot)

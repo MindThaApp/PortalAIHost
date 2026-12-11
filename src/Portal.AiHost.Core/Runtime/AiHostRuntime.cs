@@ -1321,7 +1321,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 ks.LastPlan = plan;
                 ks.Reserved = null;
                 ks.LoadedSince = _o.Time.GetUtcNow();
-                _pool.Touch(kind);
+                _pool.Touch(kind, ks.LoadedSince);
                 ks.AutoLoadPaused = false;
                 ks.ResumeRetryUsed = false;
                 ks.LastFailureCode = null;
