@@ -2062,4 +2062,7 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kies welk geïnstalleerd chatmodel als conceptmodel dient voor speculatief decoderen.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisch (kleinste geïnstalleerde)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Appmenu</value>
+  </data>
 </root>

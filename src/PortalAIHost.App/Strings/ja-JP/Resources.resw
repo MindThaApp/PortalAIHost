@@ -2047,4 +2047,7 @@
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>投機的デコーディングのドラフトモデルとして使用するインストール済みチャットモデルを選択します。</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自動（インストール済みの最小モデル）</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>アプリ メニュー</value>
+  </data>
 </root>

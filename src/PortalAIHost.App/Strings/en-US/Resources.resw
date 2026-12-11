@@ -2061,4 +2061,7 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose which installed chat model acts as the draft model for speculative decoding.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatic (smallest installed)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>App menu</value>
+  </data>
 </root>

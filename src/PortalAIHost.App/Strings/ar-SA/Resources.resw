@@ -2062,4 +2062,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>اختر نموذج المحادثة المثبت الذي يعمل كنموذج مسودة لفك الترميز التخميني.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>تلقائي (الأصغر مثبتًا)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>قائمة التطبيق</value>
+  </data>
 </root>

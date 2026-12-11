@@ -2062,4 +2062,7 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Chọn mô hình trò chuyện đã cài đóng vai trò mô hình nháp cho giải mã suy đoán.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Chọn mô hình trò chuyện đã cài đóng vai trò mô hình nháp cho giải mã suy đoán.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Tự động (nhỏ nhất đã cài)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu ứng dụng</value>
+  </data>
 </root>

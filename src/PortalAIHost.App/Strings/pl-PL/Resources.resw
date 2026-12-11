@@ -2062,4 +2062,7 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wybierz zainstalowany model czatu pełniący rolę modelu roboczego dla dekodowania spekulatywnego.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wybierz zainstalowany model czatu pełniący rolę modelu roboczego dla dekodowania spekulatywnego.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatycznie (najmniejszy zainstalowany)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu aplikacji</value>
+  </data>
 </root>
