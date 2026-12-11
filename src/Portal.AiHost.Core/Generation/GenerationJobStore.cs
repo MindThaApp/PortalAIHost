@@ -97,13 +97,18 @@ public sealed class GenerationJobStore
     {
         lock (_lock)
         {
-            if (!_loaded)
-            {
-                _loaded = true;
-                LoadLocked();
-            }
-
+            EnsureLoadedLocked();
             return [.. _records.Values.Select(r => r.Clone())];
+        }
+    }
+
+    // A write never starts from an unread file: the records already on disk are kept.
+    private void EnsureLoadedLocked()
+    {
+        if (!_loaded)
+        {
+            _loaded = true;
+            LoadLocked();
         }
     }
 
@@ -187,7 +192,7 @@ public sealed class GenerationJobStore
         ArgumentNullException.ThrowIfNull(job);
         lock (_lock)
         {
-            _loaded = true;
+            EnsureLoadedLocked();
             var copy = job.Clone();
             if (copy.State != Contracts.GenerationJobStates.Queued)
             {
@@ -208,7 +213,7 @@ public sealed class GenerationJobStore
     {
         lock (_lock)
         {
-            _loaded = true;
+            EnsureLoadedLocked();
             foreach (var job in jobs)
             {
                 var copy = job.Clone();
@@ -233,29 +238,40 @@ public sealed class GenerationJobStore
             bytes = Serialize();
         }
 
-        try
+        var fault = WriteFault;
+        for (var attempt = 1; ; attempt++)
         {
-            var fault = WriteFault;
-            AtomicFile.Write(Path, stream =>
+            try
             {
-                if (fault is null)
+                AtomicFile.Write(Path, stream =>
                 {
-                    stream.Write(bytes);
-                    return;
+                    if (fault is null)
+                    {
+                        stream.Write(bytes);
+                        return;
+                    }
+
+                    stream.Write(bytes, 0, bytes.Length / 2);
+                    fault();
+                    stream.Write(bytes, bytes.Length / 2, bytes.Length - (bytes.Length / 2));
+                });
+                _writeFailureLogged = false;
+                return;
+            }
+            catch (IOException) when (attempt < 3)
+            {
+                Thread.Sleep(25 * attempt); // Briefly held open by a reader (for example a virus scanner): try again.
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                // The previous file stays whole; the next write carries every record.
+                if (!_writeFailureLogged)
+                {
+                    _writeFailureLogged = true;
+                    Log?.Invoke("Job store not written: " + e.GetType().Name);
                 }
 
-                stream.Write(bytes, 0, bytes.Length / 2);
-                fault();
-                stream.Write(bytes, bytes.Length / 2, bytes.Length - (bytes.Length / 2));
-            });
-            _writeFailureLogged = false;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
-        {
-            if (!_writeFailureLogged)
-            {
-                _writeFailureLogged = true;
-                Log?.Invoke("Job store not written: " + e.GetType().Name);
+                return;
             }
         }
     }

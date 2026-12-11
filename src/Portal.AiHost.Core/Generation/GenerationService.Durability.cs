@@ -18,6 +18,8 @@ public sealed partial class GenerationService
     /// <summary>The last state written per live job, so a repeated change of the same state is not written again.</summary>
     private readonly ConcurrentDictionary<string, string> _trackedState = new(StringComparer.Ordinal);
 
+    private readonly Lock _trackLock = new();
+
     /// <summary>Done once every job from before the restart has been queued again or failed (tests wait on it).</summary>
     public Task RestoreCompletion { get; private set; } = Task.CompletedTask;
 
@@ -208,14 +210,35 @@ public sealed partial class GenerationService
         }
     }
 
-    private void Track(Job job, GenerationJobRequest? request = null) =>
-        Track(job.Kind == ModelKinds.Video ? GenerationJobStore.KindVideo : GenerationJobStore.KindImage, job.Id, job.AppId, job.DeviceId,
-            job.CreatedAt, job.Snapshot(Routes.JobsFor(job.Kind)!), JobResults.ResultIfSucceeded(job),
-            request is null || _o.JobStore is null ? null : JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.GenerationJobRequest));
+    // The snapshot is taken under the lock, so an older state can never be written after a newer one.
+    private void Track(Job job, GenerationJobRequest? request = null)
+    {
+        if (_o.JobStore is null)
+        {
+            return;
+        }
 
-    private void Track(UpscaleJob job, UpscaleRequest? request = null) =>
-        Track(GenerationJobStore.KindImageUpscale, job.Id, job.AppId, job.DeviceId, job.CreatedAt, job.Snapshot(), job.ResultPathIfSucceeded(),
-            request is null || _o.JobStore is null ? null : JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.UpscaleRequest));
+        lock (_trackLock)
+        {
+            Track(job.Kind == ModelKinds.Video ? GenerationJobStore.KindVideo : GenerationJobStore.KindImage, job.Id, job.AppId, job.DeviceId,
+                job.CreatedAt, job.Snapshot(Routes.JobsFor(job.Kind)!), JobResults.ResultIfSucceeded(job),
+                request is null ? null : JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.GenerationJobRequest));
+        }
+    }
+
+    private void Track(UpscaleJob job, UpscaleRequest? request = null)
+    {
+        if (_o.JobStore is null)
+        {
+            return;
+        }
+
+        lock (_trackLock)
+        {
+            Track(GenerationJobStore.KindImageUpscale, job.Id, job.AppId, job.DeviceId, job.CreatedAt, job.Snapshot(), job.ResultPathIfSucceeded(),
+                request is null ? null : JsonSerializer.SerializeToNode(request, AiHostJsonContext.Default.UpscaleRequest));
+        }
+    }
 
     private static string StoreKindOf(string kind) => kind == ModelKinds.Video ? GenerationJobStore.KindVideo : GenerationJobStore.KindImage;
 
