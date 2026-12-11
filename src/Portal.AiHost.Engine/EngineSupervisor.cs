@@ -573,24 +573,29 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
             throw new EngineException(ErrorCodes.EngineError, "Engine did not start: " + e.Message, e);
         }
 
-        try
+        // Windows keeps every engine in a kill-on-close job. Elsewhere the service manager (systemd control group) ends
+        // the engine with the host; there is no job object, so the memory and CPU caps are not applied.
+        if (OperatingSystem.IsWindows())
         {
-            _job ??= new JobObject();
-            _job.SetMemoryLimit(ResolveEffectiveJobMemoryLimit(spec, binary.Flavour, totalModelBytes));
-            int? wantedCeiling;
-            lock (_sync)
+            try
             {
-                wantedCeiling = _cpuCeiling;
-            }
+                _job ??= new JobObject();
+                _job.SetMemoryLimit(ResolveEffectiveJobMemoryLimit(spec, binary.Flavour, totalModelBytes));
+                int? wantedCeiling;
+                lock (_sync)
+                {
+                    wantedCeiling = _cpuCeiling;
+                }
 
-            _job.SetCpuRate(wantedCeiling is { } c ? PerformanceModel.CpuRateFor(c) : null);
-            _job.Assign(proc);
-        }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or PlatformNotSupportedException)
-        {
-            KillQuietly(proc);
-            proc.Dispose();
-            throw new EngineException(ErrorCodes.EngineError, "Could not put the engine in a job object: " + e.Message, e);
+                _job.SetCpuRate(wantedCeiling is { } c ? PerformanceModel.CpuRateFor(c) : null);
+                _job.Assign(proc);
+            }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or PlatformNotSupportedException)
+            {
+                KillQuietly(proc);
+                proc.Dispose();
+                throw new EngineException(ErrorCodes.EngineError, "Could not put the engine in a job object: " + e.Message, e);
+            }
         }
 
         proc.BeginOutputReadLine();
