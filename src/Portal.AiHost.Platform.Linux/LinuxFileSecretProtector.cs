@@ -81,6 +81,36 @@ public sealed class LinuxFileSecretProtector : IHostKeyProtector, ISecretProtect
     private byte[] LoadOrCreateKey()
     {
         CreateOwnerOnlyFolder(_folder);
+        // File.Move without replace is not atomic on every platform (check, then rename), so two first starts could each
+        // "win" and leave blobs under a key that was then replaced. One creator at a time, across threads and processes.
+        using var gate = AcquireCreateLock(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(_folder))!, "secrets.create.lock"));
+        return LoadOrCreateKeyLocked();
+    }
+
+    private static FileStream AcquireCreateLock(string path)
+    {
+        var until = DateTime.UtcNow.AddSeconds(10);
+        while (true)
+        {
+            try
+            {
+                return new FileStream(path, new FileStreamOptions
+                {
+                    Mode = FileMode.OpenOrCreate,
+                    Access = FileAccess.ReadWrite,
+                    Share = FileShare.None,
+                    UnixCreateMode = OwnerOnlyFile,
+                });
+            }
+            catch (IOException) when (DateTime.UtcNow < until)
+            {
+                Thread.Sleep(5);
+            }
+        }
+    }
+
+    private byte[] LoadOrCreateKeyLocked()
+    {
         var path = MasterKeyPath;
         for (var attempt = 0; ; attempt++)
         {
