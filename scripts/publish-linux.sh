@@ -13,7 +13,10 @@ rids=()
 self_contained=true
 while [ $# -gt 0 ]; do
   case "$1" in
-    --rid) rids+=("${2:?--rid needs a value}"); shift 2 ;;
+    --rid)
+      # The rid becomes part of folder names that are removed and recreated below, so only these two are accepted.
+      [[ "${2:?--rid needs a value}" =~ ^linux-(x64|arm64)$ ]] || { echo "unknown rid: $2 (linux-x64 or linux-arm64)" >&2; exit 2; }
+      rids+=("$2"); shift 2 ;;
     --framework-dependent) self_contained=false; shift ;;
     -h|--help) sed -n '2,8p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;

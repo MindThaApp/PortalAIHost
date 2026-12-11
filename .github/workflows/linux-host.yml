@@ -32,6 +32,9 @@ jobs:
                    src/Portal.AiHost.Engine src/Portal.AiHost.Client src/Portal.AiHost.Platform.Linux src/PortalAIHost.LinuxService; do
             dotnet build "$p" -c Release --nologo -v q
           done
+      - name: Linux script input guards and unit hardening
+        if: matrix.os == 'ubuntu-latest'
+        run: bash scripts/check-linux-scripts.sh
       - name: Platform guard (shared libraries are plain net10.0, no unguarded Windows APIs)
         run: dotnet test --project tests/Portal.AiHost.PlatformGuard.Tests -c Release
       - name: Contracts tests

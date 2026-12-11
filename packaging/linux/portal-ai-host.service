@@ -16,10 +16,14 @@ EnvironmentFile=-/etc/portal-ai-host.env
 DynamicUser=yes
 StateDirectory=portal-ai-host
 StateDirectoryMode=0700
-# GPU access (AMD and Intel render nodes, ROCm compute node).
+# GPU access (AMD and Intel render nodes, ROCm compute node). DevicePolicy stays at its default (auto): with
+# DeviceAllow= set, only these devices plus the standard pseudo devices (/dev/null, /dev/urandom, ...) are usable.
 SupplementaryGroups=render video
-DeviceAllow=/dev/dri rw
+# Every DRM node (/dev/dri/card*, /dev/dri/renderD*) by device class; a folder such as /dev/dri is ignored here.
+DeviceAllow=char-drm rw
 DeviceAllow=/dev/kfd rw
+# NVIDIA's proprietary driver uses its own nodes (/dev/nvidia*); uncomment for a Vulkan engine on an NVIDIA card.
+#DeviceAllow=char-nvidia-frontend rw
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=30
@@ -35,6 +39,15 @@ ProtectControlGroups=yes
 RestrictSUIDSGID=yes
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
 LockPersonality=yes
+# The host and its engines need no capabilities at all (ports are above 1024, files are its own).
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+# The usual system-service syscalls (this set includes ioctl for the GPU drivers and the scheduling and memory
+# policy calls the runtimes use). Anything else fails with EPERM instead of killing the process.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
 # The .NET runtime needs executable memory, so MemoryDenyWriteExecute stays off.
 
 [Install]

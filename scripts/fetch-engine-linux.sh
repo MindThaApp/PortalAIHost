@@ -20,10 +20,22 @@ arch=""
 force=0
 print_hash=0
 
+# Flavour names become folder names under engine/, so only these exact names are accepted (here and in the lock file).
+valid_flavour() { [[ "$1" =~ ^(vulkan|rocm|cpu)$ ]]; }
+# Asset names and the tag become a URL path and a file name in the work folder: no folders, no "..".
+valid_name() { [ -n "$1" ] && [[ "$1" != */* ]] && [[ "$1" != *..* ]]; }
+# Downloads: HTTPS only, also after redirects, and TLS 1.2 or newer.
+fetch() { curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --location --silent --show-error --output "$1" "$2"; }
+
 while [ $# -gt 0 ]; do
   case "$1" in
-    --flavour) flavours+=("${2:?--flavour needs a value}"); shift 2 ;;
-    --arch) arch="${2:?--arch needs a value}"; shift 2 ;;
+    --flavour)
+      valid_flavour "${2:?--flavour needs a value}" || { echo "unknown flavour: $2 (vulkan, rocm or cpu)" >&2; exit 2; }
+      flavours+=("$2"); shift 2 ;;
+    --arch)
+      arch="${2:?--arch needs a value}"
+      [[ "$arch" =~ ^(x64|arm64)$ ]] || { echo "unknown arch: $arch (x64 or arm64)" >&2; exit 2; }
+      shift 2 ;;
     --force) force=1; shift ;;
     --print-hash) print_hash=1; shift ;;
     -h|--help) sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -59,6 +71,14 @@ jq -c --arg arch "$arch" '.builds[] | select(.arch == $arch)' "$lock" | while re
   flavour="$(jq -r '.flavour' <<<"$build")"
   asset="$(jq -r '.asset' <<<"$build")"
   sha="$(jq -r '.sha256' <<<"$build")"
+  if ! valid_flavour "$flavour"; then
+    echo "Lock file names an unknown flavour ($flavour); only vulkan, rocm and cpu are allowed." >&2
+    exit 1
+  fi
+  if ! valid_name "$asset" || ! valid_name "$tag"; then
+    echo "$flavour: the asset name or tag in the lock file contains '/' or '..'; refusing to use it." >&2
+    exit 1
+  fi
   if [ ${#flavours[@]} -gt 0 ] && ! printf '%s\n' "${flavours[@]}" | grep -qx "$flavour"; then continue; fi
 
   if is_placeholder "$tag" || is_placeholder "$asset"; then
@@ -69,7 +89,7 @@ jq -c --arg arch "$arch" '.builds[] | select(.arch == $arch)' "$lock" | while re
 
   if [ "$print_hash" -eq 1 ]; then
     echo "$flavour: downloading $asset to compute its SHA-256 (nothing is installed)"
-    curl --fail --location --silent --show-error --output "$work/$asset" "$url"
+    fetch "$work/$asset" "$url"
     echo "$flavour $asset $(sha256sum "$work/$asset" | cut -d' ' -f1)"
     continue
   fi
@@ -90,7 +110,7 @@ jq -c --arg arch "$arch" '.builds[] | select(.arch == $arch)' "$lock" | while re
   fi
 
   echo "$flavour: downloading $asset"
-  curl --fail --location --silent --show-error --output "$work/$asset" "$url"
+  fetch "$work/$asset" "$url"
   got="$(sha256sum "$work/$asset" | cut -d' ' -f1)"
   if [ "$got" != "$sha" ]; then
     echo "$asset: SHA-256 mismatch (got $got, expected $sha). Nothing was installed." >&2
@@ -99,8 +119,13 @@ jq -c --arg arch "$arch" '.builds[] | select(.arch == $arch)' "$lock" | while re
 
   stage="$work/stage-$flavour"
   mkdir -p "$stage"
-  # GNU tar refuses member names with .. and strips leading slashes; links outside the stage are not extracted.
+  # GNU tar strips leading slashes and skips members whose names contain "..", but it does extract symbolic links
+  # whatever they point at, so an archive with a link that leaves the stage (absolute or with "..") is refused.
   tar -xzf "$work/$asset" -C "$stage" --no-same-owner
+  if [ -n "$(find "$stage" -type l \( -lname '/*' -o -lname '*..*' \) -print -quit)" ]; then
+    echo "$asset: the archive holds a link that points outside it; nothing was installed." >&2
+    exit 1
+  fi
   exe="$(find "$stage" -type f -name llama-server | head -n 1)"
   if [ -z "$exe" ]; then
     echo "$asset: no llama-server in the archive; nothing was installed." >&2
