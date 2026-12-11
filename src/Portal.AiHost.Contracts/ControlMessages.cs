@@ -86,6 +86,11 @@ public static class ControlTypes
     public const string ComfyUiTest = "comfyui.test";
     public const string ComfyUiImport = "comfyui.import";
     public const string ComfyUiRemove = "comfyui.remove";
+
+    /// <summary>Automatic1111 / Forge generation backend: get config, save URL/switch, test connection / refresh models.</summary>
+    public const string A1111Get = "a1111.get";
+    public const string A1111Save = "a1111.save";
+    public const string A1111Test = "a1111.test";
     public const string GetSettings = "settings.get";
 
     /// <summary>
@@ -1661,6 +1666,46 @@ public sealed class ComfyUiImportCommand
 public sealed class ComfyUiRemoveCommand
 {
     public string Id { get; set; } = "";
+}
+
+// ---- Automatic1111 / Forge generation backend -----------------------------------------------------------------
+
+public sealed class A1111ModelSummary
+{
+    public string Title { get; init; } = "";
+    public string ModelName { get; init; } = "";
+    public string EngineId { get; init; } = "";
+}
+
+public sealed class A1111Config
+{
+    public bool Enabled { get; init; }
+    public string Url { get; init; } = "http://127.0.0.1:7860";
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public int ModelCount { get; init; }
+    public bool IsRemote { get; init; }
+    public List<A1111ModelSummary> Models { get; init; } = [];
+}
+
+public sealed class A1111SaveCommand
+{
+    public bool Enabled { get; set; }
+    public string Url { get; set; } = "http://127.0.0.1:7860";
+}
+
+public sealed class A1111TestCommand
+{
+    public string? Url { get; set; }
+}
+
+public sealed class A1111TestResult
+{
+    public bool Reachable { get; init; }
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public int ModelCount { get; init; }
+    public string? ErrorCode { get; init; }
+    public string? Message { get; init; }
+    public List<A1111ModelSummary> Models { get; init; } = [];
 }
 
 // ---- Model discovery -----------------------------------------------------------------------------------------

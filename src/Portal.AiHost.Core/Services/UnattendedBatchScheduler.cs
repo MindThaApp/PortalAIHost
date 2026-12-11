@@ -23,11 +23,24 @@ public sealed class UnattendedBatchScheduler
         get { lock (_gate) { return _pausedForInteractiveGpu; } }
     }
 
+    /// <summary>
+    /// Raised after <see cref="IsPausedForInteractiveGpu"/> changes, outside the lock and on the thread that changed it.
+    /// The host re-checks its held batch queue here, so work resumes as soon as the pause ends.
+    /// </summary>
+    public event Action? Changed;
+
     public void UpdateInteractiveGpuState(bool fullscreenOrGameActive)
     {
+        bool changed;
         lock (_gate)
         {
+            changed = _pausedForInteractiveGpu != fullscreenOrGameActive;
             _pausedForInteractiveGpu = fullscreenOrGameActive;
+        }
+
+        if (changed)
+        {
+            Changed?.Invoke();
         }
     }
 

@@ -115,9 +115,16 @@ public static class AppServices
         };
         NetworkMonitor.Dispose();
         NetworkMonitor = new LanNetworkMonitor(subscribe: AppOptions.Fake is null);
-        // Not for fake, test-root, or check runs, which never send anything.
-        if (AppOptions.Fake is null && !AppOptions.SkipFirstRun && testRoot is null)
+        // Not for fake, check, off-screen, or test-root runs, which never send anything to Sentry.
+        if (AppOptions.Fake is null
+            && !AppOptions.SkipFirstRun
+            && !AppOptions.OffScreen
+            && AppOptions.ShotDir is null
+            && AppOptions.StateFolder is null
+            && testRoot is null)
+        {
             CrashReporting.Start("app", typeof(AppServices).Assembly.GetName().Version?.ToString(3) ?? "1.0.0", state.SendCrashReports);
+        }
     }
 
     private static string? TestDataRootIfMarked()

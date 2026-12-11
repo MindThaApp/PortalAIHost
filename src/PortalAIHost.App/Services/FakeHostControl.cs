@@ -1966,6 +1966,81 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Workflows = _comfyWorkflows.ToList(),
     };
 
+    private bool _a1111Enabled;
+    private string _a1111Url = "http://127.0.0.1:7860";
+    private string _a1111Status = BackendStatuses.Disabled;
+
+    public bool A1111Reachable { get; set; } = true;
+    public string? A1111TestErrorCode { get; set; }
+    public string? A1111TestMessage { get; set; }
+    public List<A1111ModelSummary> A1111Models { get; } = [];
+
+    public Task<A1111Config> GetA1111Async(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(A1111ConfigNow());
+    }
+
+    public Task<A1111Config> SaveA1111Async(A1111SaveCommand command, CancellationToken ct = default)
+    {
+        Require();
+        var raw = string.IsNullOrWhiteSpace(command.Url) ? "http://127.0.0.1:7860" : command.Url.Trim();
+        if (!Uri.TryCreate(raw.Contains("://", StringComparison.Ordinal) ? raw : "http://" + raw, UriKind.Absolute, out var uri) ||
+            !string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new HostRequestException(ErrorCodes.InvalidRequest, "Enter the Automatic1111 / Forge address as http://127.0.0.1:7860 or a LAN address.");
+        }
+
+        lock (_gate)
+        {
+            _a1111Enabled = command.Enabled;
+            _a1111Url = uri.GetLeftPart(UriPartial.Authority);
+            _a1111Status = _a1111Enabled ? BackendStatuses.Unknown : BackendStatuses.Disabled;
+            return Task.FromResult(A1111ConfigNow());
+        }
+    }
+
+    public Task<A1111TestResult> TestA1111Async(string? url = null, CancellationToken ct = default)
+    {
+        Require();
+        var raw = string.IsNullOrWhiteSpace(url) ? _a1111Url : url.Trim();
+        if (!Uri.TryCreate(raw.Contains("://", StringComparison.Ordinal) ? raw : "http://" + raw, UriKind.Absolute, out var uri) ||
+            !string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase))
+        {
+            return Task.FromResult(new A1111TestResult
+            {
+                Reachable = false,
+                Status = BackendStatuses.Error,
+                ErrorCode = "invalid_url",
+                Message = "Enter the Automatic1111 / Forge address as http://127.0.0.1:7860 or a LAN address.",
+            });
+        }
+
+        lock (_gate)
+        {
+            _a1111Status = A1111Reachable ? BackendStatuses.Running : BackendStatuses.NotRunning;
+            var models = A1111Reachable ? A1111Models.ToList() : [];
+            return Task.FromResult(new A1111TestResult
+            {
+                Reachable = A1111Reachable,
+                Status = _a1111Status,
+                ModelCount = models.Count,
+                ErrorCode = A1111Reachable ? null : (A1111TestErrorCode ?? "offline"),
+                Message = A1111Reachable ? null : A1111TestMessage,
+                Models = models,
+            });
+        }
+    }
+
+    private A1111Config A1111ConfigNow() => new()
+    {
+        Enabled = _a1111Enabled,
+        Url = _a1111Url,
+        Status = _a1111Status,
+        ModelCount = _a1111Status == BackendStatuses.Running ? A1111Models.Count : 0,
+        Models = _a1111Status == BackendStatuses.Running ? A1111Models.ToList() : [],
+    };
+
     public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default)
     {
         Require();

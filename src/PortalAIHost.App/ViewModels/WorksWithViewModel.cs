@@ -46,9 +46,12 @@ public sealed partial class WorksWithViewModel : ObservableObject
         _titleText = strings.Get("Vm_WwTitlePlain");
         _detectedNote = strings.Get("Vm_WwProbeIdle");
         ComfyUi = new ComfyUiViewModel(shell, ui, strings);
+        A1111 = new A1111ViewModel(shell, ui, strings);
     }
 
     public ComfyUiViewModel ComfyUi { get; }
+
+    public A1111ViewModel A1111 { get; }
 
     public ObservableCollection<BackendRowViewModel> Backends { get; } = [];
 
@@ -127,6 +130,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
             Show(await _shell.Host.GetBackendsAsync().ConfigureAwait(false));
             ShowPeers(await _shell.Host.GetPeerHostsAsync().ConfigureAwait(false));
             await ComfyUi.LoadAsync().ConfigureAwait(false);
+            await A1111.LoadAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {

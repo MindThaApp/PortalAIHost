@@ -54,7 +54,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
             var settings = await _host.GetSettingsAsync(_cts.Token).ConfigureAwait(false);
             if (settings.MutedNotifications?.Contains(NotificationKinds.Devices) == true) return;
         }
-        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException)
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
         {
             return;
         }
@@ -114,7 +114,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
             s.SendCrashReports = State.SendCrashReports;
             await _host.SetSettingsAsync(s, _cts.Token).ConfigureAwait(false);
         }
-        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException)
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
         {
         }
     }
@@ -139,9 +139,13 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         {
             s = await _host.GetStatusAsync(_cts.Token).ConfigureAwait(false);
         }
-        catch (HostUnavailableException)
+        catch (Exception ex) when (ex is HostUnavailableException or IOException)
         {
             s = HostSnapshot.NoHost;
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or HostRequestException)
+        {
+            return;
         }
         _ui.Post(() => Apply(s));
     }
@@ -182,6 +186,11 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     private void Apply(HostSnapshot s)
     {
         var wasConnected = Snapshot.Connected;
+        if (!wasConnected && !s.Connected && Equals(Snapshot, s))
+        {
+            return;
+        }
+
         Snapshot = s;
         OnPropertyChanged(nameof(Connected));
         SnapshotChanged?.Invoke();
@@ -196,7 +205,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
             var list = await _host.ListApprovalsAsync(_cts.Token).ConfigureAwait(false);
             _ui.Post(() => { foreach (var a in list) Enqueue(a); });
         }
-        catch (HostUnavailableException)
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
         {
         }
     }
@@ -233,7 +242,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
                     if (answer == true) await _host.ApproveAsync(next.RequestId, _cts.Token);
                     else if (answer == false) await _host.DenyAsync(next.RequestId, _cts.Token);
                 }
-                catch (HostUnavailableException)
+                catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
                 {
                 }
             }

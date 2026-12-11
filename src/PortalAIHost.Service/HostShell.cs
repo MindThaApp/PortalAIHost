@@ -126,6 +126,12 @@ public sealed class HostShellOptions
     /// <summary>Picture and text embedding (POST /host/vision/embed). Null: the route answers engine_missing.</summary>
     public IVisionEmbedder? VisionEmbedder { get; init; }
 
+    /// <summary>Picture captions (POST /host/vision/caption). Null: the route answers model_not_installed.</summary>
+    public Portal.AiHost.Core.Vision.ICaptionWorker? Captioner { get; init; }
+
+    /// <summary>Text recognition (POST /host/vision/ocr). Null: the route answers model_not_installed.</summary>
+    public Portal.AiHost.Core.Vision.IOcrWorker? Ocr { get; init; }
+
     /// <summary>
     /// The music and stems engine (docs/design/music-stems.md). Null: music reports no_engine in a personal build and
     /// no_model in a packaged one. A packaged Host ignores an add-on worker whatever is set here.
@@ -184,6 +190,7 @@ public sealed class HostShell : IAsyncDisposable
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
     private Portal.AiHost.Core.Remote.Peers.PeerHostHub? _peerHosts;
     public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
+    public Portal.AiHost.Core.Backends.A1111.A1111Backend? A1111 { get; private set; }
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
     private readonly Lock _showGate = new();
@@ -442,7 +449,13 @@ public sealed class HostShell : IAsyncDisposable
             },
         };
         _registry = new ClientRegistry(new ClientRegistryOptions { DataDirectory = root }, _o.KeyProtector);
-        _scheduler = new FairScheduler(new FairSchedulerOptions { AppControls = _registry, BatchGate = EvaluateBatchSchedule });
+        _scheduler = new FairScheduler(new FairSchedulerOptions
+        {
+            AppControls = _registry,
+            BatchGate = EvaluateBatchSchedule,
+            // Held batch work may run again: warm its model up in the background, once per resume.
+            BatchResumed = kind => Runtime?.WarmUpForBatch(kind),
+        });
         _settings.Changed += OnSettingsChanged;
         Portal.AiHost.Core.Abstractions.HardwareProfile? voiceHardware = null;
         if (_o.CreateVoice is not null && _o.Hardware is { } voiceProbe)
@@ -458,6 +471,8 @@ public sealed class HostShell : IAsyncDisposable
         }
 
         _voice = _o.CreateVoice?.Invoke(root, voiceHardware);
+        Portal.AiHost.Core.Backends.BuiltInProfiles.UseCustom(Portal.AiHost.Core.Backends.CustomBackendProfiles.Load(root,
+            line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)));
         _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
             new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
             _o.ExternalBackendOptions ?? new Portal.AiHost.Core.Backends.ExternalBackendHubOptions
@@ -476,6 +491,12 @@ public sealed class HostShell : IAsyncDisposable
         ComfyUi = new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend(
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiStore(root),
             new Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackendOptions
+            {
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            });
+        A1111 = new Portal.AiHost.Core.Backends.A1111.A1111Backend(
+            new Portal.AiHost.Core.Backends.A1111.A1111Store(root),
+            new Portal.AiHost.Core.Backends.A1111.A1111BackendOptions
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
@@ -527,6 +548,10 @@ public sealed class HostShell : IAsyncDisposable
                 },
             },
         }, ct).ConfigureAwait(false);
+        Runtime.BatchGate = EvaluateBatchSchedule;
+
+        // A game or a busy graphics card ending lets held batch work go at once (the 15 second loop is the backstop).
+        Runtime.BatchScheduler.Changed += () => _scheduler?.NotifyScheduleChanged();
 
         if (_o.EngineManifest is { } manifest && _o.EngineHttp is { } engineHttp)
         {
@@ -850,6 +875,8 @@ public sealed class HostShell : IAsyncDisposable
             _uploads?.Dispose();
             (_o.FaceAnalyser as IDisposable)?.Dispose();
             (_o.VisionEmbedder as IDisposable)?.Dispose();
+            (_o.Captioner as IDisposable)?.Dispose();
+            (_o.Ocr as IDisposable)?.Dispose();
             return Task.CompletedTask;
         }).ConfigureAwait(false);
         await GuardAsync(() => Runtime?.StopAsync(grace) ?? Task.CompletedTask).ConfigureAwait(false);
@@ -887,6 +914,8 @@ public sealed class HostShell : IAsyncDisposable
         Guard(() => _scheduler?.Dispose());
         Guard(() => _externalBackends?.Dispose());
         Guard(() => _peerHosts?.Dispose());
+        Guard(() => ComfyUi?.Dispose());
+        Guard(() => A1111?.Dispose());
 
         // The store lock goes first and the control pipe last: a new host can only start once the pipe is free, so
         // it never meets a store that the old host still holds.
@@ -1594,6 +1623,8 @@ public sealed class HostShell : IAsyncDisposable
         {
             Faces = _o.FaceAnalyser,
             Embedder = _o.VisionEmbedder,
+            Captioner = _o.Captioner,
+            Ocr = _o.Ocr,
             Uploads = uploads,
         });
         vision.MapRoutes(Runtime.Pipeline);
@@ -1614,7 +1645,11 @@ public sealed class HostShell : IAsyncDisposable
             _mediaPause = new Portal.AiHost.Core.Generation.GamingPause(
                 () => _settings?.Current.PauseMediaJobsWhileGaming == true, game.IsBusy);
             Runtime.GamingPaused = () => _mediaPause.IsPaused;
-            _mediaPause.Changed += () => Runtime.RefreshInteractiveGpuState();
+            _mediaPause.Changed += () =>
+            {
+                Runtime.RefreshInteractiveGpuState();
+                _scheduler?.NotifyScheduleChanged(); // held batch work follows the game pause at once
+            };
             Runtime.RefreshInteractiveGpuState();
         }
 
@@ -1645,6 +1680,8 @@ public sealed class HostShell : IAsyncDisposable
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             },
             ComfyUi = ComfyUi,
+            A1111 = A1111,
+            FallbackToLocal = () => _externalBackends?.FallbackToLocal == true,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         service.MapRoutes(Runtime.Pipeline);
@@ -1677,12 +1714,31 @@ public sealed class HostShell : IAsyncDisposable
             Worker = _o.MusicWorker,
             IsPackaged = _o.IsPackaged ?? HostPaths.IsPackaged,
             Uploads = uploads,
+            Media = _o.MediaTools,
+            Rates = new Portal.AiHost.Core.Music.MusicRateStore(root),
+            FormatSource = AudioFormats,
+            AvailabilityChanged = Runtime.BumpRevision,
             Stopping = () => Runtime.IsStopping,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         music.MapRoutes(Runtime.Pipeline);
         Runtime.MusicInfo = music.Availability;
         _music = music;
+    }
+
+    private Task<IReadOnlyList<string>>? _audioFormats;
+
+    /// <summary>wav, plus flac and mp3 once ffmpeg has said it has those encoders (probed in the background once; never blocks a read).</summary>
+    private IReadOnlyList<string> AudioFormats()
+    {
+        string[] wav = [Portal.AiHost.Contracts.MusicFormats.Wav];
+        if (_o.MediaTools is not { Available: true } media)
+        {
+            return wav;
+        }
+
+        var task = _audioFormats ??= Task.Run(() => media.ListAudioFormatsAsync(CancellationToken.None));
+        return task.IsCompletedSuccessfully ? [.. wav, .. task.Result] : wav;
     }
 
     internal static double DefaultUpscaleRate(string tier, bool gpu) => (tier, gpu) switch
@@ -1946,14 +2002,24 @@ public sealed class HostShell : IAsyncDisposable
         {
             gpuBusy = _gpuBusy?.IsBusy() == true
                 || _o.EaseOffSensors?.IsGpuBusy() == true
-                || _o.EaseOffSensors?.IsFullscreen() == true;
+                || _o.EaseOffSensors?.IsFullscreen() == true
+                || _gpuPressure?.Current.State == GpuPressureStates.Busy;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
         }
 
         var nowLocal = TimeOnly.FromDateTime(DateTime.Now);
-        return BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+        var decision = BatchSchedulePolicy.Evaluate(policy, new BatchRuntimeSignals(onBattery, gpuBusy ? 100 : 0, nowLocal));
+
+        // "Pause video jobs while gaming" covers all unattended batch work too: chat, embeddings and rerank sent
+        // with batch priority wait while the game runs. Interactive requests are never held.
+        if (!decision.ShouldPause && _mediaPause?.IsPaused == true)
+        {
+            return new BatchScheduleDecision(ShouldPause: true, Reason: "Paused while a game is running", ForGpu: true);
+        }
+
+        return decision;
     }
 
     public async ValueTask DisposeAsync()

@@ -410,7 +410,10 @@ public sealed class SdCppArgsTests
         Assert.Equal(GenerationFamilies.Sdxl, GenerationFamilies.Normalize("SDXL"));
         Assert.Equal(GenerationFamilies.Sd15, GenerationFamilies.Normalize("stable-diffusion-1.5"));
         Assert.Equal(GenerationFamilies.Wan, GenerationFamilies.Normalize("wan2.1"));
-        Assert.Null(GenerationFamilies.Normalize("ltx-video"));
+        Assert.Equal(GenerationFamilies.Ltx, GenerationFamilies.Normalize("ltx-video"));
+        Assert.Equal(GenerationFamilies.ZImage, GenerationFamilies.Normalize("z-image-turbo"));
+        Assert.Equal(GenerationFamilies.Wan22_5B, GenerationFamilies.Normalize("wan2.2-ti2v-5b"));
+        Assert.Null(GenerationFamilies.Normalize("unknown-family-xyz"));
         Assert.Equal(GenerationFamilies.Sd15, GenerationFamilies.Normalize("stable-diffusion", "sd-1.5 Stable Diffusion 1.5"));
         Assert.Equal(GenerationFamilies.Sdxl, GenerationFamilies.Normalize("stable-diffusion", "sdxl-base"));
 
@@ -422,6 +425,23 @@ public sealed class SdCppArgsTests
         Assert.Equal(GenerationFileRoles.ClipL, GenerationFileRoles.FromCatalogue("text_encoder", "clip_l.safetensors", 4));
         Assert.Equal(GenerationFileRoles.Vae, GenerationFileRoles.FromCatalogue("vae", "wan_2.1_vae.safetensors", 3));
         Assert.Equal(GenerationFileRoles.Vae, GenerationFileRoles.FromCatalogue(null, "wan_2.1_vae.safetensors", 3));
+        Assert.Equal(GenerationFileRoles.Llm, GenerationFileRoles.FromCatalogue("text_encoder", "qwen3-4b-Q4_K_M.gguf", 3));
+        Assert.Equal(GenerationFileRoles.LlmVision, GenerationFileRoles.FromCatalogue("llm_vision", "qwen2vl_vision.gguf", 3));
+        Assert.Equal(GenerationFileRoles.AudioVae, GenerationFileRoles.Guess("ltx_audio_vae.safetensors", 3));
+        Assert.Equal(GenerationFileRoles.EmbeddingsConnectors, GenerationFileRoles.Guess("ltx_embeddings_connector.safetensors", 3));
+    }
+
+    [Fact]
+    public void Path1FamiliesAndLlmFlagsAreSupportedAndMapped()
+    {
+        Assert.True(SdCppArgs.Supports(GenerationFamilies.ZImage, "image"));
+        Assert.True(SdCppArgs.Supports(GenerationFamilies.Ltx, "video"));
+        Assert.True(SdCppArgs.Supports(GenerationFamilies.Wan22_5B, "video"));
+        Assert.Equal("--llm", SdCppFlags.Of(SdCppFlags.FilePrefix + GenerationFileRoles.Llm));
+        Assert.Equal("--llm_vision", SdCppFlags.Of(SdCppFlags.FilePrefix + GenerationFileRoles.LlmVision));
+        Assert.Equal("--audio-vae", SdCppFlags.Of(SdCppFlags.FilePrefix + GenerationFileRoles.AudioVae));
+        Assert.Equal("--embeddings-connectors", SdCppFlags.Of(SdCppFlags.FilePrefix + GenerationFileRoles.EmbeddingsConnectors));
+        Assert.Empty(SdCppFlags.Unverified);
     }
 }
 

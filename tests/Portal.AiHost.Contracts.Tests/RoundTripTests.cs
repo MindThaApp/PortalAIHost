@@ -69,7 +69,8 @@ public class RoundTripTests
             "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                            "load_progress": 0, "keep_loaded": false, "idle_unload_seconds": 600 }
           },
-          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+                     "paused_for_gpu": false },
           "hardware": { "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
             "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ] },
           "upgrade_available": false,

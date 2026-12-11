@@ -176,6 +176,21 @@ id that served the request) and `X-Portal-Capabilities-Revision`. When the revis
     Their deadlines still apply. Pausing is not revoking: your token stays valid, so keep it.
   - Read your own state from `client.paused` and `client.priority` in `GET /host/status`.
 
+#### Batch work waits while the PC is busy
+
+- While a game or another program keeps the graphics card busy, the host holds **new batch-priority work**
+  (`X-Portal-Priority: batch`): chat, embeddings and rerank. The user's settings decide when this applies ("pause
+  video jobs while gaming" and "pause batch work while the GPU is busy"; battery and the overnight window hold batch
+  work in the same way).
+- Held requests stay in the queue and start on their own when the PC is free again, in the usual order (priority,
+  then apps take turns). The host then warms up the model the next held request needs, once, in the background.
+- Interactive requests are never held, and a request that is already running is never stopped.
+- A held request still honours its deadline (`504 deadline_exceeded`, `details.phase` `queued`), your cancel, and host
+  shutdown (`503 host_stopping`). There is no new error code. Batch requests held longer than 5 minutes are **not**
+  promoted to interactive while the hold lasts.
+- `queue.paused_for_gpu` in `GET /host/status` is `true` while the hold is because the PC is busy; `waiting_batch`
+  counts the held requests.
+
 ## 5. Errors
 
 All errors use the OpenAI shape, with two optional extras:
@@ -278,7 +293,8 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
     "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                    "load_progress": 0.0, "keep_loaded": false, "idle_unload_seconds": 600 }
   },
-  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+             "paused_for_gpu": false },
   "hardware": {
     "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
     "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ]
@@ -294,6 +310,9 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   next request loads it), `no_model`, `downloading` (no usable model yet) or `error`.
 - `client.paused` is `true` while the user has paused your app (new generation requests get `403 app_paused`).
   `client.priority` is `high`, `normal` or `low`.
+- `queue.paused_for_gpu` is `true` while batch-priority requests are held because the PC is busy: a game or another
+  program is using the graphics card. Missing (read as `false`) on older hosts. See
+  [Batch work waits while the PC is busy](#batch-work-waits-while-the-pc-is-busy).
 - `serves_from`, `route` and `paired_pc_name` say where chats are served from right now; see
   [Where chats are served from](#where-chats-are-served-from).
 - `models.<kind>.state` is one of `unloaded`, `loading`, `loaded`, `failed` or `not_installed`. The keys under
@@ -772,7 +791,14 @@ the engine's defaults for the model family.
   `404 not_found`). Video: the first frame (image to video), only for models that support it. Image: the picture to
   rework (image to image), with `strength` (0-1: how much of it is replaced; omitted is 0.75). Image jobs without a
   `width` and `height` keep the picture's size, rounded down to a multiple of 16.
-- `mask_image` (inpaint; image jobs with an `init_image` only): a PNG of exactly the same size as `init_image`, base64
+- `init_upload`: the id (`upl_...`) of this app's finished picture upload, as the start picture of an image job (the same
+  as `init_image` with an upload id; on a video job it is the first frame). Send `init_image` or `init_upload`, not both
+  (`400 invalid_request`, `param: "init_upload"`). A value that is not an upload id is `400 invalid_request`; an unknown,
+  expired or another app's upload is `404 not_found`, `param: "init_upload"`. `GET /host/capabilities` lists
+  `generation.init_upload: true` while images can run.
+- `inpaint_mode`: `original` (the default and the only value now: pixels outside the mask are kept). Any other value is
+  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported; `generation.inpaint_fill: false` says `fill` is not available yet.
+- `mask_image` (inpaint; image jobs with an `init_image` or `init_upload` only): a PNG of exactly the same size as `init_image`, base64
   or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
   whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
   is `400 invalid_request` (`param: "mask_image"`).

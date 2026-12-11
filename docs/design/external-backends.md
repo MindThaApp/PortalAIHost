@@ -280,3 +280,12 @@ a check on a real install.
 2. A signed profile list delivered between releases, or profiles only inside the package at first? (Recommend
    package-only in the first release; add the signed list once the format has settled.)
 3. AnythingLLM: manual add only, with a label that it answers from its workspaces? (Recommended.)
+
+### 8.2 Custom profiles (shipped)
+
+A custom "Works with" profile is a JSON file in `works-with\` inside the Host's data folder (at most 32 files, 16 KB each).
+Fields: `id`, `name`, `probe_ports`, `fingerprint` (`path` plus `match_text` or `json_key`), `version` (`path`, `json_key`),
+`models_path`, `chat_path`, `embeddings_path`, `detail_kind` (`none`, `ollama_show`, `lmstudio_v0`), `detail_path`, `auth`
+(`none` or `bearer`), `embeddings`, `notes`, `gateway`. Unknown fields are refused. Each file goes through the same
+validator as a built-in profile (127.0.0.1 only, plain paths, no executable text). A profile that fails, or that reuses a
+built-in or earlier id, is skipped with a log line naming the file and field, never the content. Files are only read.
