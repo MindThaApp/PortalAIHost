@@ -183,6 +183,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             MediaEncoders = MediaAvailable,
             InitUpload = image,
             Inpaint = image,
+            InpaintFill = false,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
             Detail = new GenerationDetail { Image = Detail(image), Video = Detail(video) },

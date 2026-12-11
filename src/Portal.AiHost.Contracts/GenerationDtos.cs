@@ -339,6 +339,9 @@ public sealed class GenerationAvailability
     /// <summary>True when image jobs take <c>mask_image</c> with <c>inpaint_mode</c> (additive).</summary>
     public bool Inpaint { get; init; }
 
+    /// <summary>True when <c>inpaint_mode: "fill"</c> is accepted. Always false for now: only <c>original</c> works (additive).</summary>
+    public bool InpaintFill { get; init; }
+
     /// <summary>True when GET /host/media/encoders and the <c>encode</c> object are available (ffmpeg is installed).</summary>
     public bool MediaEncoders { get; init; }
 
