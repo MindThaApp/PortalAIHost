@@ -85,6 +85,12 @@ public static class NegotiationRefusalReasons
 
     /// <summary>The download stopped with an error.</summary>
     public const string DownloadFailed = "download_failed";
+
+    /// <summary>
+    /// Set by the client library, never by a host: the host is older and has no negotiation. Send requests without a
+    /// model name (or with an id from <c>GET /v1/models</c>) as before.
+    /// </summary>
+    public const string NotSupported = "not_supported";
 }
 
 /// <summary>Plain-language next steps a refusal may suggest.</summary>
