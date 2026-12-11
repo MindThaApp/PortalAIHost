@@ -663,6 +663,23 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
             }
 
+            case ControlTypes.RemoteSetDeviceCapability:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.SetDeviceCapabilityCommand)!;
+                if (!DeviceCapabilities.IsValid(cmd.Capability))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.InvalidRequest,
+                        "capability must be chat, embeddings, images, video or voice.");
+                }
+
+                if (!shell.Remote.SetDeviceCapability(cmd.DeviceId, cmd.Capability, cmd.Allowed))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown device.");
+                }
+
+                return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
+            }
+
             case ControlTypes.RemoteTakeBack:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.TakeBackCommand)!.Kind;

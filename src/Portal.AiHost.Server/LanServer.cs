@@ -342,16 +342,27 @@ public sealed class LanServer : IAsyncDisposable
             ? Core.Remote.Client.RemoteBackend.SanitizeAppName(label)
             : Core.Remote.Client.RemoteBackend.SanitizeAppName(null);
         var gate = _options.Gate;
+
+        // Read again: the owner may have changed the device since it signed in.
+        var current = gate?.Find(device.Id) ?? device;
+        gate?.NoteArrival(device, viaBridge);
+
+        // Every route: unlisted ones are refused (fail closed), and a capability the owner switched off is refused.
+        if (DeviceGate.CheckCapability(current, request.Method, path) is { } denied)
+        {
+            await AiHostServer.WriteErrorAsync(http, denied.Code, denied.Message,
+                denied.Capability is { } capability ? Detail("capability", capability) : null, denied.RetryAfterMs)
+                .ConfigureAwait(false);
+            return;
+        }
+
         DeviceGate.DeviceCall? call = null;
         IResponseSink sink = new KestrelResponseSink(http, link.Token);
         UsageCountingSink? counting = null;
         if (gate is not null)
         {
-            gate.NoteArrival(device, viaBridge);
             if (IsGated(request.Method, path))
             {
-                // Read again: the owner may have changed the device since it signed in.
-                var current = gate.Find(device.Id) ?? device;
                 if (gate.Check(current, app) is { } refusal)
                 {
                     await AiHostServer.WriteErrorAsync(http, refusal.Code, refusal.Message, retryAfterMs: refusal.RetryAfterMs)
@@ -389,7 +400,7 @@ public sealed class LanServer : IAsyncDisposable
             Headers = headers,
             Body = body,
             Caller = new CallerIdentity(0, null, null, Verified: false, SameUser: true,
-                Remote: new RemoteDevice(device.Id, device.Name)),
+                Remote: new RemoteDevice(device.Id, device.Name, [.. current.DeniedCapabilities ?? []])),
         };
         try
         {
@@ -517,6 +528,10 @@ public sealed class LanServer : IAsyncDisposable
         using var doc = JsonDocument.Parse($"\"{reason}\"");
         return new Dictionary<string, JsonElement> { ["reason"] = doc.RootElement.Clone() };
     }
+
+    /// <summary>One detail with a fixed identifier as its value (never request text).</summary>
+    private static Dictionary<string, JsonElement> Detail(string name, string value) =>
+        new() { [name] = JsonSerializer.SerializeToElement(value, AiHostJsonContext.Default.String) };
 
     public async Task StopAsync(CancellationToken ct = default)
     {

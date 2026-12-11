@@ -358,7 +358,9 @@ public class RoundTripTests
               "media": { "encoder": "auto", "codec": "h264", "preset": "balanced", "mode": "quality", "quality": 75, "bitrate_kbps": 12000 },
               "kinds": { "chat": { "keep_loaded": false, "idle_unload_seconds": 600 } } }
             """, Ctx.HostSettings);
-        RoundTrip("""{ "enabled": true, "listening": true, "port": 48123, "host_name": "Desk PC", "addresses": ["192.168.1.20"], "devices": [ { "device_id": "dev_a", "name": "Laptop", "created_at": "2026-11-24T10:00:00+00:00", "model_control": false, "paused": false, "paused_apps": [], "priority_equal": false, "allowed_models": [], "status": "offline", "apps": [] } ], "relay": "off", "allow_replace_models": false, "relay_admission": false, "gaming_busy": false, "loaded_models": [], "network_profile": "unknown", "network_adapter_kind": "unknown", "firewall_status": "unknown" }""", Ctx.RemoteStatus);
+        RoundTrip("""{ "enabled": true, "listening": true, "port": 48123, "host_name": "Desk PC", "addresses": ["192.168.1.20"], "devices": [ { "device_id": "dev_a", "name": "Laptop", "created_at": "2026-11-24T10:00:00+00:00", "model_control": false, "paused": false, "paused_apps": [], "priority_equal": false, "allowed_models": [], "denied_capabilities": ["images"], "status": "offline", "apps": [] } ], "relay": "off", "allow_replace_models": false, "relay_admission": false, "gaming_busy": false, "loaded_models": [], "network_profile": "unknown", "network_adapter_kind": "unknown", "firewall_status": "unknown" }""", Ctx.RemoteStatus);
+        RoundTrip("""{ "device_id": "dev_a", "capability": "images", "allowed": false }""", Ctx.SetDeviceCapabilityCommand);
+        RoundTrip("""{ "object": "list", "data": [ { "id": "job_1", "kind": "image", "title": "Picture", "status": "succeeded", "created_at": "2026-12-11T10:00:00+00:00", "finished_at": "2026-12-11T10:01:00+00:00", "result_url": "/host/image/jobs/job_1/result" }, { "id": "job_0", "kind": "video_join", "title": "Joined video", "status": "running", "created_at": "2026-12-11T09:00:00+00:00" } ], "next_before": "job_0" }""", Ctx.InboxList);
         RoundTrip("""{ "code": "042917", "expires_at": "2026-11-24T10:05:00+00:00", "qr_text": "portalai://pair?h=1", "link_text": "", "host_name": "Desk PC", "address": "192.168.1.20", "port": 48123, "fingerprint": "abc" }""", Ctx.PairingOfferInfo);
         RoundTrip("""{ "client_nonce": "a", "device_name": "Laptop", "device_public_key": "b", "mac": "c" }""", Ctx.PairStartRequest);
         RoundTrip("""{ "host_nonce": "a", "fingerprint": "b", "host_name": "Desk PC", "mac": "c" }""", Ctx.PairStartResponse);
@@ -429,7 +431,7 @@ public class RoundTripTests
             "queue_full", "rate_limited", "no_model", "model_loading", "engine_restarting", "insufficient_memory",
             "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "face_not_found", "tier_unavailable", "not_paused", "decode_failed", "audio_encoder_missing",
             "audio_too_long", "insufficient_storage",
-            "remote_route_refused", "token_expired", "tool_access_off", "tool_scope_denied", "tool_limit_reached",
+            "remote_route_refused", "token_expired", "tool_access_off", "tool_scope_denied", "capability_not_allowed", "tool_limit_reached",
             "backend_unavailable", "feature_not_supported", "external_models_not_allowed", "interrupted_by_restart",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());

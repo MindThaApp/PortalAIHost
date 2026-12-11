@@ -85,6 +85,9 @@ public static class ErrorCodes
     /// <summary>The tool token does not grant the endpoint that was called.</summary>
     public const string ToolScopeDenied = "tool_scope_denied";
 
+    /// <summary>Paired devices only: the owner switched off the capability this route needs; details.capability names it.</summary>
+    public const string CapabilityNotAllowed = "capability_not_allowed";
+
     /// <summary>The tool token's requests-per-minute or concurrency limit is used up; details.reason says which.</summary>
     public const string ToolLimitReached = "tool_limit_reached";
 
@@ -175,6 +178,7 @@ public static class ErrorCatalog
         [ErrorCodes.TokenExpired] = new(401, ErrorTypes.Authentication, false),
         [ErrorCodes.ToolAccessOff] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.ToolScopeDenied] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.CapabilityNotAllowed] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.ToolLimitReached] = new(429, ErrorTypes.RateLimit, true),
         [ErrorCodes.BackendUnavailable] = new(503, ErrorTypes.Unavailable, true),
         [ErrorCodes.FeatureNotSupported] = new(400, ErrorTypes.InvalidRequest, false),

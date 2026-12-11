@@ -538,6 +538,19 @@ access; the token is the device.
   unavailable only the full-screen check is used.
 - **Limits and quiet hours:** requests and tokens per day, and a quiet-hours window, per device.
 - **Allowed models:** which of the PC's models this device may use, per device.
+- **Capabilities:** what the device may use at all: `chat`, `embeddings`, `images`, `video` and `voice`. All are on
+  until the owner switches one off (stored as `denied_capabilities` in `devices.json`; a device paired before this
+  existed has none switched off and keeps working as before). Admin pipe: `remote.device_capability` with
+  `{ device_id, capability, allowed }`, answered with the fresh `RemoteStatus`; `PairedDeviceSummary` carries
+  `denied_capabilities`. Takes effect with the device's next request; calls already running finish. The Devices page
+  toggles come later (UI lane); this phase is host side only.
+  Which route needs which capability lives in one table (`RouteCapabilities`, shared with tool-token scopes):
+  chat (`/v1/chat/completions`, `/host/tokenize`, `/host/warmup`), embeddings (`/v1/embeddings`, `/v1/rerank`),
+  images (`/host/image/*`, and the vision and face routes), video (`/host/video/*`), images or video (uploads and
+  `/host/media/encoders`), voice (voices, speech jobs, `/v1/audio/transcriptions`, music and stems). Status routes,
+  `/host/inbox`, `/v1/events/feed`, ease-off, backends, Model control and the auth routes need none. A route that is
+  not in the table is refused for devices as unknown (`404 not_found`), so a new route stays closed until it is listed.
+  Apps on this PC are not affected.
 - **Model control:** the grant and `Take back` are the ones in 4.7 and 5.1a. The card links to them and adds no
   second set of rules.
 - **Rename** the device, and **Forget** it. Forget is the existing revoke (5.2).
@@ -551,6 +564,7 @@ access; the token is the device.
 | 503 | `device_quiet_hours` | Inside the device's quiet hours. | `remote_unreachable`, reason `quiet_hours` |
 | 503 | `host_busy_gaming` | Gaming mode is on and a game or heavy GPU use is detected. | `remote_unreachable`, reason `gaming_busy` |
 | 429 | `device_limit_reached` | Today's request or token limit is used up. | `remote_unreachable`, reason `limit_reached` |
+| 403 | `capability_not_allowed` | The owner switched off the capability this route needs (`details.capability`). | passed to the app as is (no fallback) |
 
 Each carries `retry_after_ms` (for quiet hours, the time until it ends; for limits, until midnight on the PC). The
 laptop applies its `client_fallback` setting exactly as for `offline`. A model the device may not use gets the
