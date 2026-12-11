@@ -92,7 +92,8 @@ public sealed class TestHost : IAsyncDisposable
         Portal.AiHost.Core.Remote.Peers.PeerHostHub? peerHosts = null, GpuPressureTracker? gpuPressure = null,
         Func<LlamaEngineFeatureCapabilities?>? llamaCapabilities = null,
         Func<string?>? modelsDirectory = null,
-        Func<ActiveModel, HostSettings?, CancellationToken, Task<string?>>? draftModelResolver = null)
+        Func<ActiveModel, HostSettings?, CancellationToken, Task<string?>>? draftModelResolver = null,
+        Portal.AiHost.Core.Dashboard.DashboardCollector? dashboard = null)
     {
         var host = new TestHost();
         host.Voice = voice;
@@ -110,6 +111,7 @@ public sealed class TestHost : IAsyncDisposable
         });
         host.Runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
         {
+            Dashboard = dashboard,
             Registry = host.Registry,
             Scheduler = host.Scheduler,
             Supervisors = new Dictionary<string, IEngineSupervisor>(
