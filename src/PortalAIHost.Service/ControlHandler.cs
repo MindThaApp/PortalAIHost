@@ -568,7 +568,7 @@ internal sealed class ControlHandler(HostShell shell)
                 return OvernightReport(id);
 
             case ControlTypes.OvernightEnqueue:
-                OvernightQueue().Enqueue(Payload(r, AiHostJsonContext.Default.OvernightEnqueueCommand)!);
+                OvernightRunner().Enqueue(Payload(r, AiHostJsonContext.Default.OvernightEnqueueCommand)!);
                 return OvernightReport(id);
 
             case ControlTypes.OvernightReorder:

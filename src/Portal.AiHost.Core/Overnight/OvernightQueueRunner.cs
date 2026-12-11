@@ -220,6 +220,15 @@ public sealed class OvernightQueueRunner : IAsyncDisposable
 
     // ---- user actions ----------------------------------------------------------------------------
 
+    /// <summary>Checks and adds a job (see <see cref="OvernightQueueService.Enqueue"/>), records "queued" and looks at the queue.</summary>
+    public OvernightQueueItem Enqueue(OvernightEnqueueCommand command)
+    {
+        var item = _queue.Enqueue(command);
+        Record(item, "queued");
+        Wake();
+        return item;
+    }
+
     /// <summary>Pauses the queue; <paramref name="stopCurrent"/> also stops the running job (it goes back to the front).</summary>
     public void Pause(bool stopCurrent)
     {
