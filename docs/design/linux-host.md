@@ -97,3 +97,13 @@ producing a tarball with the unit files and the install notes. No Windows depend
 
 The Windows projects are unchanged. Re-check on Windows: full solution build, the existing test suites, and a
 smoke run of the Windows host (the new projects only add files and solution entries).
+
+## 9. Notes from the security review
+
+- The admin CLI checks the listener's uid before it sends the token, so root cannot use it against the system unit
+  (see packaging/linux/README.md for the `sudo -u` form). Kept on purpose.
+- Linux caller keys keep the case of the executable path. A Linux client paired before this change under a mixed-case
+  path is asked to approve again once. No Linux clients exist yet, so this costs nothing. Windows keys are unchanged.
+- Owner check for the first Linux boot on the AI Max: run `systemd-analyze verify` on the unit, then run a GPU engine
+  under the hardened unit. If `SystemCallFilter=@system-service` or `ProtectClock=yes` blocks the engine, loosen only
+  that line.

@@ -35,3 +35,11 @@ portal-ai-host status                                # or open http://127.0.0.1:
 Data, config and state follow the XDG folders (`~/.local/share/portal-ai-host`, `~/.config/portal-ai-host`,
 `~/.local/state/portal-ai-host`), or one folder set with `PORTALAIHOST_DATA_ROOT`. Secrets (`state/secrets`) are
 owner-only (`0700` folder, `0600` files). The host never moves or deletes your model files.
+
+## Admin commands and the service user
+
+The command line admin commands (`pair`, `requests`, `approve`, `models`, `remote`) talk to the running host over
+loopback and refuse to send the admin token unless the listener belongs to the same user as the command. With the
+system unit the host runs as a dynamic service user, so root cannot drive them directly; run them as the service
+user (`sudo -u <service user> portal-ai-host status`) or manage the host with `systemctl`. This is deliberate and
+there is no opt-in to relax it.
