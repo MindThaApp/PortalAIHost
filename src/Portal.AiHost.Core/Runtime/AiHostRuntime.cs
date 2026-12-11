@@ -148,6 +148,62 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     public void RefreshInteractiveGpuState() =>
         BatchScheduler.UpdateInteractiveGpuState(_o.GpuPressure?.Current.State == GpuPressureStates.Busy || GamingPaused?.Invoke() == true);
 
+    /// <summary>
+    /// The host's batch gate (the same one the scheduler asks). Status reports <c>queue.paused_for_gpu</c> from it when
+    /// set; otherwise from <see cref="Services.UnattendedBatchScheduler.IsPausedForInteractiveGpu"/>.
+    /// </summary>
+    public Func<Scheduling.BatchScheduleDecision>? BatchGate { get; set; }
+
+    /// <summary>True while batch-priority work is held because the graphics card is busy or a game runs.</summary>
+    public bool BatchPausedForGpu()
+    {
+        if (BatchGate is not { } gate)
+        {
+            return BatchScheduler.IsPausedForInteractiveGpu;
+        }
+
+        try
+        {
+            return gate() is { ShouldPause: true, ForGpu: true };
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Held batch work of <paramref name="kind"/> may run again: starts loading that kind's active model in the
+    /// background, like <c>POST /host/warmup</c>. Never throws and never waits. Skipped while the host stops, when the
+    /// kind has no model, when it is already loaded or loading, and after a failed load (that waits for the user).
+    /// </summary>
+    public void WarmUpForBatch(string kind)
+    {
+        if (_stopping || !_kinds.TryGetValue(kind, out var ks) || !_o.Supervisors.TryGetValue(kind, out var sup)
+            || GetActive(kind) is not { } model || IsLoaded(sup, model))
+        {
+            return;
+        }
+
+        lock (ks)
+        {
+            if (ks.AutoLoadPaused || ks.Load is { IsCompleted: false })
+            {
+                return;
+            }
+        }
+
+        try
+        {
+            _ = EnsureLoadedAsync(kind, _lifetime.Token).ContinueWith(static t => _ = t.Exception,
+                CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+        }
+        catch (Exception ex) when (ex is ApiException or ObjectDisposedException or InvalidOperationException)
+        {
+            // Maintenance, no model or quitting: the job itself reports it when it runs.
+        }
+    }
+
     private AiHostRuntime(AiHostRuntimeOptions options)
     {
         _o = options;
@@ -611,6 +667,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 WaitingInteractive = snap.WaitingInteractive,
                 WaitingBatch = snap.WaitingBatch,
                 YoursWaiting = yours,
+                PausedForGpu = BatchPausedForGpu(),
             },
             Hardware = hardware is null ? new HardwareInfo { CpuCores = Environment.ProcessorCount } : new HardwareInfo
             {
