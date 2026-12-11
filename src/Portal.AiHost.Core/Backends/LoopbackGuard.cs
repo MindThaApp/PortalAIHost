@@ -61,6 +61,18 @@ public static class LoopbackGuard
         return address.Equals(IPAddress.Loopback) || address.Equals(IPAddress.IPv6Loopback);
     }
 
+    /// <summary>True for the well-known cloud instance-metadata endpoints: 169.254.169.254, 169.254.170.2 and fd00:ec2::254. These stay blocked even though the rest of link-local is allowed.</summary>
+    public static bool IsCloudMetadataAddress(IPAddress address)
+    {
+        ArgumentNullException.ThrowIfNull(address);
+        if (address.IsIPv4MappedToIPv6) address = address.MapToIPv4();
+        return address.Equals(MetadataV4A) || address.Equals(MetadataV4B) || address.Equals(MetadataV6);
+    }
+
+    private static readonly IPAddress MetadataV4A = IPAddress.Parse("169.254.169.254");
+    private static readonly IPAddress MetadataV4B = IPAddress.Parse("169.254.170.2");
+    private static readonly IPAddress MetadataV6 = IPAddress.Parse("fd00:ec2::254");
+
     /// <summary>True for RFC1918 private IPv4, IPv4/IPv6 link-local, and IPv6 unique-local (fc00::/7) LAN addresses.</summary>
     public static bool IsPrivateLanAddress(IPAddress address)
     {
@@ -69,6 +81,8 @@ public static class LoopbackGuard
         {
             address = address.MapToIPv4();
         }
+
+        if (IsCloudMetadataAddress(address)) return false;
 
         if (address.AddressFamily == AddressFamily.InterNetwork)
         {
