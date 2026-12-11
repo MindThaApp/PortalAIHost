@@ -117,6 +117,11 @@ public sealed partial class MusicService
 
             // The drive may have filled while the job waited: check again (every open job's claim, this one's included).
             EnsureFree(Interlocked.Read(ref _claimedBytes));
+            if (!FitsMemory(job.Prepared.Model))
+            {
+                throw InsufficientMemory(job.Prepared.Model);
+            }
+
             job.WorkDir = _o.Output.CreateWorkFolder(job.Id);
             if (job.Prepared.Source is { } source)
             {

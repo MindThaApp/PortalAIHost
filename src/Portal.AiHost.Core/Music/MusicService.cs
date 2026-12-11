@@ -52,6 +52,15 @@ public sealed class MusicServiceOptions
     /// <summary>Kept free on the data drive on top of the space every open job has claimed (see MusicService.DiskNeedBytes).</summary>
     public long DiskReserveBytes { get; init; } = 1L << 30;
 
+    /// <summary>
+    /// The most memory a model could use right now: the larger of the free RAM and the free VRAM of the first GPU, in
+    /// bytes. Null (or a null answer): unknown, and every model counts as fitting.
+    /// </summary>
+    public Func<long?>? FreeMemoryBytes { get; init; }
+
+    /// <summary>True while the user has paused the app with this id (its new jobs get app_paused). Null: never paused.</summary>
+    public Func<string, bool>? IsAppPaused { get; init; }
+
     public int MaxOpenJobsPerApp { get; init; } = MusicLimits.MaxOpenJobsPerApp;
     public TimeSpan QueueDeadline { get; init; } = TimeSpan.FromHours(12);
 
@@ -211,7 +220,26 @@ public sealed partial class MusicService : IAsyncDisposable
 
     private List<string> FormatsOf(bool stems) => [.. (_o.FormatSource?.Invoke() ?? _o.Formats).Where(f => MusicFormats.IsKnown(f) && !(stems && f == MusicFormats.Mp3)).Distinct()];
 
-    private static MusicModelInfo Info(MusicModel m, bool extras, bool isDefault = false) => new()
+    /// <summary>
+    /// What a model needs in memory while it runs: its files times 1.25 plus 1 GiB for activations (a rough rule, not
+    /// measured on real weights). Zero when the model's size is not known.
+    /// </summary>
+    internal static long MemoryNeedBytes(MusicModel m) => m.SizeBytes <= 0 ? 0 : (long)(m.SizeBytes * 1.25) + (1L << 30);
+
+    /// <summary>False only when the free memory is known and smaller than what the model needs.</summary>
+    private bool FitsMemory(MusicModel m)
+    {
+        var need = MemoryNeedBytes(m);
+        return need == 0 || _o.FreeMemoryBytes?.Invoke() is not { } free || free >= need;
+    }
+
+    private ApiException InsufficientMemory(MusicModel m) =>
+        new(ErrorCodes.InsufficientMemory, "This PC does not have enough free memory for this model now.")
+        {
+            Details = new() { ["needed_bytes"] = JsonSerializer.SerializeToElement(MemoryNeedBytes(m), AiHostJsonContext.Default.Int64) },
+        };
+
+    private MusicModelInfo Info(MusicModel m, bool extras, bool isDefault = false) => new()
     {
         Id = m.Id,
         Name = m.Name,
@@ -221,7 +249,7 @@ public sealed partial class MusicService : IAsyncDisposable
         MaxDurationS = m.MaxDurationS,
         Supports = new Dictionary<string, bool>(m.Supports, StringComparer.Ordinal),
         SizeBytes = extras ? m.SizeBytes : null,
-        FitsThisPc = extras ? true : null, // Memory planning comes with the real worker's probe (design phase 3).
+        FitsThisPc = extras ? FitsMemory(m) : null,
         Default = extras ? isDefault : null,
     };
 
@@ -717,6 +745,16 @@ public sealed partial class MusicService : IAsyncDisposable
     /// </summary>
     private long CheckCapacity((string AppId, string DeviceId) owner, Prepared p)
     {
+        if (_o.IsAppPaused?.Invoke(owner.AppId) == true)
+        {
+            throw new ApiException(ErrorCodes.AppPaused, "The user has paused this app in Portal AI Host. Ask them to resume it.");
+        }
+
+        if (!FitsMemory(p.Model))
+        {
+            throw InsufficientMemory(p.Model);
+        }
+
         var open = _jobs.Values.Count(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId && !j.IsFinal);
         if (open >= _o.MaxOpenJobsPerApp)
         {
@@ -809,7 +847,7 @@ public sealed partial class MusicService : IAsyncDisposable
             Model = p.Model.Id,
             EstimatedSeconds = EstimateSeconds(p),
             EstimateSource = SourceOf(p),
-            FitsThisPc = true,
+            FitsThisPc = FitsMemory(p.Model),
             OutputBytes = OutputBytes(p),
         });
     }

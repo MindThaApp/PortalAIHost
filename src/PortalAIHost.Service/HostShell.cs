@@ -1713,6 +1713,8 @@ public sealed class HostShell : IAsyncDisposable
             Media = _o.MediaTools,
             Rates = new Portal.AiHost.Core.Music.MusicRateStore(root),
             FormatSource = AudioFormats,
+            IsAppPaused = appId => _registry?.Get(appId).Paused == true,
+            FreeMemoryBytes = FreeMemoryForMusic,
             AvailabilityChanged = Runtime.BumpRevision,
             Stopping = () => Runtime.IsStopping,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
@@ -1720,6 +1722,24 @@ public sealed class HostShell : IAsyncDisposable
         music.MapRoutes(Runtime.Pipeline);
         Runtime.MusicInfo = music.Availability;
         _music = music;
+    }
+
+    /// <summary>The larger of the free RAM and the free VRAM of the first GPU, or null when the memory cannot be read.</summary>
+    private long? FreeMemoryForMusic()
+    {
+        try
+        {
+            if (_o.Hardware?.GetMemory() is not { } mem)
+            {
+                return null;
+            }
+
+            return Math.Max(mem.AvailableRamBytes, mem.FreeVramBytesPerGpu.Length > 0 ? mem.FreeVramBytesPerGpu[0] : 0);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or IOException)
+        {
+            return null;
+        }
     }
 
     private Task<IReadOnlyList<string>>? _audioFormats;
