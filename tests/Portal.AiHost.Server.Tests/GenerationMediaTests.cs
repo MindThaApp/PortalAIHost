@@ -391,6 +391,18 @@ public sealed class GenerationMediaTests : IAsyncLifetime
         Assert.Empty(Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories));
     }
 
+    private int WorkFilesLeft()
+    {
+        try
+        {
+            return Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories).Length;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return -1;
+        }
+    }
+
     [Fact]
     public async Task AJoinRunsToANewUniqueMp4AndOldFilesStayUntouched()
     {
@@ -433,9 +445,10 @@ public sealed class GenerationMediaTests : IAsyncLifetime
         Assert.Equal("joined 3", after[added]);
         Assert.All(before, kv => Assert.Equal(kv.Value, after[kv.Key]));
         // The work folder is cleaned just after the job reports success, so give it a moment under load.
-        for (var i = 0; i < 50 && Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories).Length > 0; i++)
+        // Listing a folder that is being deleted can throw on Windows (delete pending), so a failed listing counts as "not yet".
+        for (var i = 0; i < 50 && WorkFilesLeft() != 0; i++)
             await Task.Delay(100);
-        Assert.Empty(Directory.GetFiles(_output.WorkRoot, "*", SearchOption.AllDirectories));
+        Assert.Equal(0, WorkFilesLeft());
 
         using var download = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, result.GetProperty("url").GetString()!, token));
         Assert.Equal("joined 3", await download.Content.ReadAsStringAsync());
