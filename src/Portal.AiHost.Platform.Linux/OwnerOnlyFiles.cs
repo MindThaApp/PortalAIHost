@@ -46,12 +46,17 @@ public static class OwnerOnlyFiles
 
     /// <summary>
     /// Writes <paramref name="data"/> to <paramref name="path"/> through a temp file in the same folder (created new,
-    /// <c>0600</c>, flushed to disk) and a rename. With <paramref name="replace"/> false an existing file is never replaced:
-    /// the method returns false and leaves it as it is. The temp file is removed when anything fails.
+    /// <c>0600</c>, flushed to disk) and a rename. With <paramref name="replace"/> false the file is claimed with an exclusive create instead and an existing file is
+    /// never replaced: the method returns false and leaves it as it is. The temp file is removed when anything fails.
     /// </summary>
     public static bool WriteAtomically(string path, ReadOnlySpan<byte> data, bool replace)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
+        if (!replace)
+        {
+            return CreateExclusively(path, data);
+        }
+
         var temp = path + "." + Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant() + ".tmp";
         var created = false;
         var moved = false;
@@ -73,7 +78,7 @@ public static class OwnerOnlyFiles
 
             try
             {
-                // Without replace this is link + unlink on Linux, so an existing file is never overwritten.
+                // Replace is only used for the admin token, inside the host's own secrets folder.
                 File.Move(temp, path, overwrite: replace);
             }
             catch (IOException) when (!replace && File.Exists(path))
@@ -90,6 +95,51 @@ public static class OwnerOnlyFiles
             {
                 // Only the temp file this call created (random name, CreateNew) is removed.
                 TryDelete(temp);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Claims <paramref name="path"/> with an exclusive create (<c>O_EXCL</c>, mode <c>0600</c>): exactly one of several racing
+    /// callers wins and the others see false and read the winner's file. A reader that meets the file before the winner has
+    /// finished writing waits for the full length (see the master key reader), and a failed write removes the file this call created.
+    /// </summary>
+    private static bool CreateExclusively(string path, ReadOnlySpan<byte> data)
+    {
+        FileStream stream;
+        try
+        {
+            stream = new FileStream(path, new FileStreamOptions
+            {
+                Mode = System.IO.FileMode.CreateNew,
+                Access = FileAccess.Write,
+                Share = FileShare.None,
+                UnixCreateMode = FileMode,
+            });
+        }
+        catch (IOException) when (File.Exists(path))
+        {
+            return false;
+        }
+
+        var done = false;
+        try
+        {
+            using (stream)
+            {
+                stream.Write(data);
+                stream.Flush(flushToDisk: true);
+            }
+
+            done = true;
+            return true;
+        }
+        finally
+        {
+            if (!done)
+            {
+                // Only the file this call just created with CreateNew is removed.
+                TryDelete(path);
             }
         }
     }
