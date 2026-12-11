@@ -1,0 +1,94 @@
+name: Linux host
+
+on:
+  push:
+    branches: [main, 'host/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-host-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The cross-platform projects build and test on both systems: the shared libraries must stay free of Windows-only code.
+  cross-platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build the shared libraries and the Linux host
+        shell: bash
+        run: |
+          for p in src/Portal.AiHost.Contracts src/Portal.AiHost.Models src/Portal.AiHost.Core src/Portal.AiHost.Server \
+                   src/Portal.AiHost.Engine src/Portal.AiHost.Client src/Portal.AiHost.Platform.Linux src/PortalAIHost.LinuxService; do
+            dotnet build "$p" -c Release --nologo -v q
+          done
+      - name: Linux script input guards and unit hardening
+        if: matrix.os == 'ubuntu-latest'
+        run: bash scripts/check-linux-scripts.sh
+      - name: Platform guard (shared libraries are plain net10.0, no unguarded Windows APIs)
+        run: dotnet test --project tests/Portal.AiHost.PlatformGuard.Tests -c Release
+      - name: Contracts tests
+        run: dotnet test --project tests/Portal.AiHost.Contracts.Tests -c Release
+      - name: Linux platform and protocol compatibility tests (skipped on Windows)
+        shell: bash
+        run: |
+          # Exit code 8 means every test was skipped (all of them are Linux-only), which is expected on Windows.
+          dotnet test --project tests/Portal.AiHost.Platform.Linux.Tests -c Release --ignore-exit-code 8
+          dotnet test --project tests/Portal.AiHost.Compat.Tests -c Release --ignore-exit-code 8
+      - name: Core tests
+        # Some existing Core tests assume Windows paths and file semantics; they are reported but do not gate the Linux job.
+        continue-on-error: ${{ matrix.os == 'ubuntu-latest' }}
+        run: dotnet test --project tests/Portal.AiHost.Core.Tests -c Release
+      - name: Engine tests
+        continue-on-error: ${{ matrix.os == 'ubuntu-latest' }}
+        run: dotnet test --project tests/Portal.AiHost.Engine.Tests -c Release
+
+  # The Windows-only projects keep building and passing: the new projects only add files and solution entries.
+  windows-host:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build the Windows host and its tests
+        shell: bash
+        run: |
+          dotnet build src/PortalAIHost.Service -c Release --nologo -v q
+          dotnet build tests/Portal.AiHost.Server.Tests -c Release --nologo -v q
+      - name: Server tests (Windows host)
+        run: dotnet test --project tests/Portal.AiHost.Server.Tests -c Release
+
+  publish-linux:
+    needs: cross-platform
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [linux-x64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Publish ${{ matrix.rid }}
+        run: scripts/publish-linux.sh --rid ${{ matrix.rid }}
+      - name: Catalogue files are unchanged in the package
+        run: |
+          mkdir -p "$RUNNER_TEMP/pkg" && tar -xzf artifacts/portal-ai-host-*-${{ matrix.rid }}.tar.gz -C "$RUNNER_TEMP/pkg"
+          for f in catalogue/catalogue*.json catalogue/catalogue*.json.sig; do
+            cmp "$f" "$RUNNER_TEMP/pkg/portal-ai-host/catalogue/$(basename "$f")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-ai-host-${{ matrix.rid }}
+          path: artifacts/portal-ai-host-*-${{ matrix.rid }}.tar.gz

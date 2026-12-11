@@ -1,0 +1,54 @@
+# System service: runs as its own throw-away user with its data in /var/lib/portal-ai-host.
+# Install: copy the portal-ai-host folder to /opt/portal-ai-host, copy this file to /etc/systemd/system/,
+# then: systemctl daemon-reload && systemctl enable --now portal-ai-host
+# Models must be readable by this user (for example under /var/lib/portal-ai-host or /srv). For a personal
+# machine where the models sit in your home folder, use portal-ai-host.user.service instead.
+[Unit]
+Description=Portal AI Host (local AI models over HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/portal-ai-host/portal-ai-host run
+Environment=PORTALAIHOST_DATA_ROOT=/var/lib/portal-ai-host
+EnvironmentFile=-/etc/portal-ai-host.env
+DynamicUser=yes
+StateDirectory=portal-ai-host
+StateDirectoryMode=0700
+# GPU access (AMD and Intel render nodes, ROCm compute node). DevicePolicy stays at its default (auto): with
+# DeviceAllow= set, only these devices plus the standard pseudo devices (/dev/null, /dev/urandom, ...) are usable.
+SupplementaryGroups=render video
+# Every DRM node (/dev/dri/card*, /dev/dri/renderD*) by device class; a folder such as /dev/dri is ignored here.
+DeviceAllow=char-drm rw
+DeviceAllow=/dev/kfd rw
+# NVIDIA's proprietary driver uses its own nodes (/dev/nvidia*); uncomment for a Vulkan engine on an NVIDIA card.
+#DeviceAllow=char-nvidia-frontend rw
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Ending the service ends the engine processes with it (control-group kill is the default).
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=yes
+# The host and its engines need no capabilities at all (ports are above 1024, files are its own).
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+# The usual system-service syscalls (this set includes ioctl for the GPU drivers and the scheduling and memory
+# policy calls the runtimes use). Anything else fails with EPERM instead of killing the process.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# The .NET runtime needs executable memory, so MemoryDenyWriteExecute stays off.
+
+[Install]
+WantedBy=multi-user.target

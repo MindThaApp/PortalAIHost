@@ -21,7 +21,8 @@ public static partial class RuntimeProbe
     public const string Vulkan = "vulkan";
     public const string Cuda = "cuda";
     public const string Cpu = "cpu";
-    public const string ExeName = "llama-server.exe";
+    /// <summary>The engine file name: <c>llama-server.exe</c> on Windows, <c>llama-server</c> elsewhere.</summary>
+    public static readonly string ExeName = OperatingSystem.IsWindows() ? "llama-server.exe" : "llama-server";
 
     [GeneratedRegex(@"^\s*Vulkan\d+:\s*(?<name>.+?)\s*\((?<total>\d+)\s*MiB(?:,\s*(?<free>\d+)\s*MiB free)?\)", RegexOptions.Multiline | RegexOptions.CultureInvariant)]
     private static partial Regex DeviceLine();

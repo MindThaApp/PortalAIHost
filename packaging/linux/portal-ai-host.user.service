@@ -1,0 +1,22 @@
+# User service: runs as you, keeps its data under ~/.local/share/portal-ai-host (XDG folders) and can read
+# the models in your home folder.
+# Install: copy the portal-ai-host folder to ~/.local/opt/portal-ai-host, copy this file to
+# ~/.config/systemd/user/, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now portal-ai-host
+# To keep it running without a login session: loginctl enable-linger $USER
+[Unit]
+Description=Portal AI Host (local AI models over HTTP)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/opt/portal-ai-host/portal-ai-host run
+EnvironmentFile=-%E/portal-ai-host/portal-ai-host.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
