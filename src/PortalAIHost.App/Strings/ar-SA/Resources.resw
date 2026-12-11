@@ -2121,6 +2121,68 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>إضافة خدمة</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>أضف خدمة لمراقبتها. يفحصها HomeLab فقط ولا يغيّر أي شيء أبدًا.</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>أضف خدمة لمراقبتها. يفحصها HomeLab فقط ولا يغيّر أي شيء أبدًا.</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>افحص الآن</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إعادة فحص كل الخدمات فورًا</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إعادة فحص كل الخدمات فورًا</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>حفظ</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>حفظ هذه الخدمة</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>حفظ هذه الخدمة</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إغلاق دون حفظ</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إغلاق دون حفظ</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>إزالة</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>إزالة هذه الخدمة من القائمة. لا يتم المساس بالخدمة نفسها.</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>إزالة هذه الخدمة من القائمة. لا يتم المساس بالخدمة نفسها.</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>لا توجد خدمات بعد. أضف الخوادم والأجهزة التي تشغّلها في منزلك، مثل خادم وسائط أو جهاز NAS، وسيعرض HomeLab ما إذا كان كل منها يستجيب. هو يفحص فقط؛ ولا يبدأ شيئًا ولا يوقفه ولا يغيّره.</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>مثال: خادم وسائط، http://media.example.test:8096، يُفحص كصفحة ويب</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>مثال: تخزين شبكي، 192.0.2.10 المنفذ 445، يُفحص كمنفذ</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>الاسم</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>المجموعة (اختياري)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>نوع الفحص</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>صفحة ويب (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>منفذ (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>العنوان</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>المنفذ</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>نص يجب أن تحتويه الصفحة (اختياري)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>هذا العنوان خارج منزلي</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>بطيء</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>لا يستجيب</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>لم يُفحص بعد</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>تعذّر الوصول إليه. ربما يكون مطفأً.</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>استجاب خلال {0} مللي ثانية</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>فُحص في {0}</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>آخر مرة كان يعمل في {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}، {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>تعذّر على HomeLab تحميل القائمة. حاول مرة أخرى بعد قليل.</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>تعذّرت قراءة قائمة HomeLab المحفوظة لذلك لا تُعرض. تُرك الملف كما هو. لا يحفظ HomeLab كلمات مرور أو رموزًا.</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{0} من {1} تعمل.</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} لا تستجيب.</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>الفحص متوقف مؤقتًا أثناء تشغيل لعبة أو تطبيق بملء الشاشة.</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>جارٍ فحص خدماتك.</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>أعطِ الخدمة اسمًا.</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>اكتب عنوان الخدمة.</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>تحقق من العنوان. فحص صفحة الويب يحتاج إلى http:// أو https://؛ والفحوص الأخرى تحتاج إلى اسم مضيف أو عنوان.</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>اكتب منفذًا بين 1 و65535 (فحص المنفذ يحتاج إلى منفذ).</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>يجب ألا يحتوي العنوان على كلمة مرور أو رمز. لا يخزّن HomeLab الأسرار.</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>هذا العنوان ليس في شبكتك المنزلية. حدّد "هذا العنوان خارج منزلي" إذا كنت تقصد ذلك.</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>تعذّر حفظ هذه الخدمة. تحقق مما كتبته.</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>إزالة {0}؟</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>ستُزال من هذه القائمة فقط. لا يتم المساس بالخدمة نفسها.</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>إبقاء</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>تعذّر حفظ القائمة. حاول مرة أخرى.</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>استخدام النماذج في مكانها والملفات المقسّمة</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>اربط ملفات النماذج الموجودة دون نسخها، واكتشف النماذج المشتركة بين إصدار المتجر والإصدار المحمول، وحمّل ملفات GGUF المقسّمة إلى أجزاء معاً.</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>توزيع أفضل لمعالج الرسوميات وسجلات المحرك</value></data>

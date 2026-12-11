@@ -2106,6 +2106,68 @@
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>サービスを追加</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>監視するサービスを追加します。HomeLab は確認するだけで、何も変更しません。</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>監視するサービスを追加します。HomeLab は確認するだけで、何も変更しません。</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>すべてのサービスをすぐにもう一度確認します</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>すべてのサービスをすぐにもう一度確認します</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>保存</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このサービスを保存します</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このサービスを保存します</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存せずに閉じます</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>保存せずに閉じます</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>削除</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このサービスを一覧から削除します。サービス自体には触れません。</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このサービスを一覧から削除します。サービス自体には触れません。</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>サービスはまだありません。メディアサーバーや NAS など、自宅で動かしているサーバーや機器を追加すると、HomeLab がそれぞれの応答を表示します。確認するだけで、起動、停止、変更は一切行いません。</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>例: メディアサーバー、http://media.example.test:8096、Web ページとして確認</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>例: ネットワークストレージ、192.0.2.10 ポート 445、ポートとして確認</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>名前</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>グループ (省略可)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>確認の種類</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>Web ページ (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>ポート (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>アドレス</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>ポート</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>ページに含まれるべきテキスト (省略可)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>このアドレスは自宅の外にあります</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>稼働中</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>遅い</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>応答なし</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>未確認</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>接続できません。電源が切れているかもしれません。</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>{0} ミリ秒で応答</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>{0} に確認</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>最後に稼働していた時刻: {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab は一覧を読み込めませんでした。しばらくしてからもう一度お試しください。</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>保存された HomeLab の一覧を読み取れなかったため、表示していません。ファイルはそのままにしてあります。HomeLab はパスワードやトークンを保存しません。</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>その他</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{1} 件中 {0} 件が稼働中。</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} 件が応答していません。</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>ゲームまたは全画面アプリの実行中は、確認を一時停止します。</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>サービスを確認しています。</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>サービスの名前を入力してください。</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>サービスのアドレスを入力してください。</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>アドレスを確認してください。Web ページの確認には http:// または https:// が必要です。ほかの確認にはホスト名またはアドレスが必要です。</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>1 から 65535 までのポートを入力してください (ポートの確認には必要です)。</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>アドレスにパスワードやトークンを含めることはできません。HomeLab は秘密情報を保存しません。</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>このアドレスは自宅のネットワークにありません。意図したものであれば「このアドレスは自宅の外にあります」にチェックを入れてください。</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>このサービスを保存できませんでした。入力内容を確認してください。</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>{0} を削除しますか?</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>この一覧から削除されるだけです。サービス自体には触れません。</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>削除</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>残す</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>一覧を保存できませんでした。もう一度お試しください。</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>モデルのそのまま利用と分割ファイル</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>既存のモデルファイルをコピーせずにリンクし、Store 版とポータブル版の間でモデルを検出し、複数パートの分割 GGUF モデルをまとめて読み込めます。</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>GPU 配置の改善とエンジンログ</value></data>

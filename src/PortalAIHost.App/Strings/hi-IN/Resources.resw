@@ -2124,6 +2124,68 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>सेवा जोड़ें</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>देखरेख के लिए एक सेवा जोड़ें। HomeLab उसे सिर्फ़ जाँचता है और कभी कुछ नहीं बदलता।</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>देखरेख के लिए एक सेवा जोड़ें। HomeLab उसे सिर्फ़ जाँचता है और कभी कुछ नहीं बदलता।</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>अभी जाँचें</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>सभी सेवाओं को अभी दोबारा जाँचें</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सभी सेवाओं को अभी दोबारा जाँचें</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस सेवा को सहेजें</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस सेवा को सहेजें</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>बिना सहेजे बंद करें</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>बिना सहेजे बंद करें</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>इस सेवा को सूची से हटाएँ। सेवा को खुद छुआ नहीं जाता।</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>इस सेवा को सूची से हटाएँ। सेवा को खुद छुआ नहीं जाता।</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>अभी कोई सेवा नहीं है। घर पर चलने वाले सर्वर और डिवाइस जोड़ें, जैसे मीडिया सर्वर या NAS, और HomeLab दिखाएगा कि हर एक जवाब दे रहा है या नहीं। यह सिर्फ़ जाँचता है; कुछ शुरू, बंद या परिवर्तित नहीं करता।</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>उदाहरण: मीडिया सर्वर, http://media.example.test:8096, वेब पेज के रूप में जाँचा गया</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>उदाहरण: नेटवर्क स्टोरेज, 192.0.2.10 पोर्ट 445, पोर्ट के रूप में जाँचा गया</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>नाम</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>समूह (वैकल्पिक)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>जाँच का प्रकार</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>वेब पेज (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>पोर्ट (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>पता</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>पोर्ट</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>पेज में होना चाहिए ऐसा पाठ (वैकल्पिक)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>यह पता मेरे घर के बाहर है</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>चालू</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>धीमा</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>जवाब नहीं दे रहा</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>रुका हुआ</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>अभी जाँचा नहीं गया</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>पहुँच नहीं पा रहे। हो सकता है यह बंद हो।</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>{0} ms में जवाब दिया</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>{0} बजे जाँचा गया</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>आख़िरी बार {0} बजे चालू था</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab सूची लोड नहीं कर सका। थोड़ी देर बाद फिर कोशिश करें।</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>सहेजी गई HomeLab सूची पढ़ी नहीं जा सकी, इसलिए दिखाई नहीं जा रही। फ़ाइल को जैसा था वैसा ही छोड़ा गया। HomeLab पासवर्ड या टोकन नहीं रखता।</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>अन्य</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{1} में से {0} चालू हैं।</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} जवाब नहीं दे रहे।</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>गेम या फ़ुल-स्क्रीन ऐप चलने के दौरान जाँच रुकी रहती है।</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>आपकी सेवाएँ जाँची जा रही हैं।</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>सेवा को एक नाम दें।</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>सेवा का पता लिखें।</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>पता जाँचें। वेब पेज की जाँच के लिए http:// या https:// चाहिए; बाकी जाँचों के लिए होस्ट नाम या पता चाहिए।</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>1 से 65535 के बीच का पोर्ट लिखें (पोर्ट की जाँच के लिए यह ज़रूरी है)।</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>पते में पासवर्ड या टोकन नहीं होना चाहिए। HomeLab गोपनीय जानकारी नहीं रखता।</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>यह पता आपके घरेलू नेटवर्क में नहीं है। अगर आपका यही मतलब है तो "यह पता मेरे घर के बाहर है" पर टिक करें।</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>यह सेवा सहेजी नहीं जा सकी। जो लिखा है उसे जाँचें।</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>{0} हटाएँ?</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>यह सिर्फ़ इस सूची से हटेगी। सेवा को खुद छुआ नहीं जाता।</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>रखें</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>सूची सहेजी नहीं जा सकी। फिर कोशिश करें।</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>मॉडल को बिना कॉपी किए जोड़ें और विभाजित फ़ाइलें</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>मौजूदा मॉडल फ़ाइलों को कॉपी किए बिना लिंक करें, Store और पोर्टेबल होस्ट के बीच मॉडल खोजें, और कई भागों वाली विभाजित GGUF फ़ाइलों को एक साथ लोड करें।</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>बेहतर GPU उपयोग और इंजन लॉग</value></data>

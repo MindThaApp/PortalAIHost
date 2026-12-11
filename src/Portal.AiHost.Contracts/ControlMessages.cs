@@ -234,6 +234,17 @@ public static class ControlTypes
     /// <summary>Revokes one tool token at once. Payload <see cref="ClientRevoke"/>; answers <see cref="ToolTokenListing"/>.</summary>
     public const string ToolsRevoke = "tools.revoke";
 
+    // HomeLab tab (docs/design/homelab-tab.md): a read-only status board of the services the owner runs at home.
+
+    /// <summary>Answers <see cref="HomeLabListing"/>: the saved services and their last known state. No network call.</summary>
+    public const string HomeLabGet = "homelab.get";
+
+    /// <summary>Saves the whole list. Payload <see cref="HomeLabSaveCommand"/>; answers <see cref="HomeLabListing"/>. invalid_request when a service is not valid.</summary>
+    public const string HomeLabSave = "homelab.save";
+
+    /// <summary>Checks every service now. Answers <see cref="HomeLabListing"/>.</summary>
+    public const string HomeLabProbeNow = "homelab.probe_now";
+
     // "Works with": models of other local apps (docs/design/external-backends.md). No HTTP route adds or changes a
     // backend: only these messages. A saved API key is never sent back.
 
