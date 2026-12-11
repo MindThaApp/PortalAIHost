@@ -217,9 +217,9 @@ public sealed partial class GenerationOutputFolder
 
     /// <summary>
     /// At start, before any job runs: work folders left by a crash. Each leftover output is judged by the job's state
-    /// marker. Finished and not empty: moved to the finished folder under a unique name. Running or cancelled: clearly
-    /// partial, deleted. Anything else (no marker, failed, empty, unreadable): kept, moved to <c>recovered\</c> under a
-    /// unique name. Then the preview, start picture, marker and empty folder go. Folders whose name is not a job id are
+    /// marker. Finished and not empty: moved to the finished folder under a unique name. Cancelled (the app asked for it):
+    /// partial, deleted. Anything else (running when the Host stopped, no marker, failed, empty, unreadable): kept, moved
+    /// to <c>recovered\</c> under a unique name. Then the preview, start picture, marker and empty folder go. Folders whose name is not a job id are
     /// left alone.
     /// </summary>
     public SweepResult SweepStaleWork()
@@ -266,9 +266,9 @@ public sealed partial class GenerationOutputFolder
                     {
                         published.Add(Publish(partial, ext is ".avi" or ".mp4" ? "video" : "image", jobId, info.LastWriteTimeUtc));
                     }
-                    else if (state is StateRunning or StateCancelled)
+                    else if (state == StateCancelled)
                     {
-                        TryDelete(partial); // clearly partial
+                        TryDelete(partial); // cancelled by its app: clearly partial and unwanted
                         deleted++;
                     }
                     else

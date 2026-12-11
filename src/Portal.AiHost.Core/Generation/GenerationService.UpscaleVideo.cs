@@ -100,7 +100,7 @@ public sealed partial class GenerationService
 
         var path = _jobs.TryGetValue(jobId, out var j) && j.Kind == ModelKinds.Video && j.AppId == owner.AppId && j.DeviceId == owner.DeviceId
             ? JobResults.ResultIfSucceeded(j)
-            : null;
+            : RestoredResult(GenerationJobStore.KindVideo, owner, jobId);
         return path is not null && File.Exists(path)
             ? path
             : throw new ApiException(ErrorCodes.NotFound, "No finished video job with that id.", "source.job");

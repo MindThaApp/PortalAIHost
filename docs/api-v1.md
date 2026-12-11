@@ -262,6 +262,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 503 | `backend_unavailable` | `unavailable` | yes | Models from other apps only: the app that serves the model (for example Ollama or LM Studio) is not answering, needs a key, or answered in a way the host refuses. `details.backend` is the backend id, `details.reason` is `not_running`, `needs_key` or `error`; `retry_after_ms` is set. Nothing else was tried. Ask the user to start that app, or pick another model. |
 | 400 | `feature_not_supported` | `invalid_request_error` | no | Models from other apps only: the request needs something the app does not report for that model (`tools`, `json_schema` output, pictures, embeddings, or chat with an embedding model). `param` names the field. Unknown counts as not supported; the user can tick a feature in the host. |
 | 403 | `external_models_not_allowed` | `permission_error` | no | The request names a model from another app, and the user has not allowed your app to use them (off by default, per app). Tool tokens and paired devices never may. Use the host's own model (`default`). |
+| 500 | `interrupted_by_restart` | `server_error` | yes | Only in a job's `error`: the host stopped (crash or restart) while the job was running, or could not queue it again. Start the job again. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -864,6 +865,14 @@ the engine's defaults for the model family.
   folder) under new unique names; nothing is ever overwritten. A job's partial output stays in its own work folder
   until it finishes, and cancel or failure delete only that partial file. Model files are never touched.
 - Poll `GET /host/{kind}/jobs/{id}` every 1-2 seconds while a job runs, and less often while it is queued.
+- **Jobs across a restart.** Image, video and image upscale jobs are recorded in the host's data folder at each state
+  change. After the host restarts (or crashes), `GET` of a job from before still answers for 24 hours after it ended:
+  a finished job keeps its state and result; a job that was **running** is `failed` with `error.code`
+  `interrupted_by_restart` (its partial output is kept in `generated\recovered`, never deleted); a job that was
+  **queued** is queued again under the same id (also after a quit from the tray), or `failed` with the reason when
+  it cannot be (for example `model_not_installed`, or `interrupted_by_restart` when its request held an inline picture
+  too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales resume
+  from their last finished segment (see "Video upscales").
 
 ### Video director modes (start and end frames, extend, references)
 

@@ -1678,6 +1678,10 @@ public sealed class HostShell : IAsyncDisposable
                     line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line))
                 : null,
             UpscaleJobsFolder = Path.Combine(root, "jobs", "upscale"),
+            JobStore = new GenerationJobStore(Path.Combine(root, "jobs", GenerationJobStore.FileName))
+            {
+                Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
+            },
             ComfyUi = ComfyUi,
             A1111 = A1111,
             FallbackToLocal = () => _externalBackends?.FallbackToLocal == true,
