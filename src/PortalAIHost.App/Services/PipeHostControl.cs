@@ -448,6 +448,17 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
             new AppModelCommand { AppId = appId, ModelId = modelId }, AiHostJsonContext.Default.AppModelCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.AppModelList);
 
+    public Task<HomeLabListing> GetHomeLabAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.HomeLabGet, AiHostJsonContext.Default.HomeLabListing, ct);
+
+    public async Task<HomeLabListing> SaveHomeLabAsync(IReadOnlyList<HomeLabServiceInfo> services, CancellationToken ct = default) =>
+        Read(await CallAsync(ControlTypes.HomeLabSave, JsonSerializer.SerializeToElement(
+            new HomeLabSaveCommand { Services = [.. services] }, AiHostJsonContext.Default.HomeLabSaveCommand), ct)
+            .ConfigureAwait(false), AiHostJsonContext.Default.HomeLabListing);
+
+    public Task<HomeLabListing> ProbeHomeLabNowAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.HomeLabProbeNow, AiHostJsonContext.Default.HomeLabListing, ct);
+
     public Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.ToolsGet, AiHostJsonContext.Default.ToolTokenListing, ct);
 

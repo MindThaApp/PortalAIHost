@@ -2121,6 +2121,68 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>เพิ่มบริการ</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิ่มบริการที่ต้องการเฝ้าดู HomeLab แค่ตรวจสอบและไม่เปลี่ยนแปลงอะไรเลย</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มบริการที่ต้องการเฝ้าดู HomeLab แค่ตรวจสอบและไม่เปลี่ยนแปลงอะไรเลย</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>ตรวจสอบตอนนี้</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบบริการทั้งหมดอีกครั้งทันที</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบบริการทั้งหมดอีกครั้งทันที</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บันทึกบริการนี้</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>บันทึกบริการนี้</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ปิดโดยไม่บันทึก</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ปิดโดยไม่บันทึก</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>ลบ</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบบริการนี้ออกจากรายการ ตัวบริการเองจะไม่ถูกแตะต้อง</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบบริการนี้ออกจากรายการ ตัวบริการเองจะไม่ถูกแตะต้อง</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>ยังไม่มีบริการ เพิ่มเซิร์ฟเวอร์และอุปกรณ์ที่คุณใช้ที่บ้าน เช่น มีเดียเซิร์ฟเวอร์หรือ NAS แล้ว HomeLab จะแสดงว่าแต่ละตัวตอบสนองหรือไม่ มันแค่ตรวจสอบ ไม่เริ่ม หยุด หรือเปลี่ยนแปลงอะไรเลย</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>ตัวอย่าง: มีเดียเซิร์ฟเวอร์ http://media.example.test:8096 ตรวจสอบเป็นหน้าเว็บ</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>ตัวอย่าง: ที่เก็บข้อมูลเครือข่าย 192.0.2.10 พอร์ต 445 ตรวจสอบเป็นพอร์ต</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>ชื่อ</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>กลุ่ม (ไม่บังคับ)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>ประเภทการตรวจสอบ</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>หน้าเว็บ (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>พอร์ต (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>ที่อยู่</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>พอร์ต</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>ข้อความที่หน้าเว็บต้องมี (ไม่บังคับ)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>ที่อยู่นี้อยู่นอกบ้านของฉัน</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>ทำงานอยู่</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>ช้า</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>ไม่ตอบสนอง</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>ยังไม่ได้ตรวจสอบ</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>เชื่อมต่อไม่ได้ อาจปิดเครื่องอยู่</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>ตอบกลับใน {0} มิลลิวินาที</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>ตรวจสอบเมื่อ {0}</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>ทำงานล่าสุดเมื่อ {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab โหลดรายการไม่ได้ ลองอีกครั้งในอีกสักครู่</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>อ่านรายการ HomeLab ที่บันทึกไว้ไม่ได้ จึงไม่แสดง ไฟล์ถูกปล่อยไว้ตามเดิม HomeLab ไม่เก็บรหัสผ่านหรือโทเค็น</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>อื่น ๆ</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>ทำงานอยู่ {0} จาก {1}</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>ไม่ตอบสนอง {0}</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>การตรวจสอบจะหยุดชั่วคราวขณะที่มีเกมหรือแอปเต็มหน้าจอทำงานอยู่</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>กำลังตรวจสอบบริการของคุณ</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>ตั้งชื่อให้บริการ</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>พิมพ์ที่อยู่ของบริการ</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>ตรวจสอบที่อยู่ การตรวจสอบหน้าเว็บต้องใช้ http:// หรือ https:// ส่วนการตรวจสอบแบบอื่นต้องใช้ชื่อโฮสต์หรือที่อยู่</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>พิมพ์พอร์ตระหว่าง 1 ถึง 65535 (การตรวจสอบพอร์ตต้องมี)</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>ที่อยู่ต้องไม่มีรหัสผ่านหรือโทเค็น HomeLab ไม่เก็บความลับ</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>ที่อยู่นั้นไม่ได้อยู่ในเครือข่ายบ้านของคุณ ติ๊ก "ที่อยู่นี้อยู่นอกบ้านของฉัน" หากคุณตั้งใจ</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>บันทึกบริการนี้ไม่ได้ ตรวจสอบสิ่งที่คุณพิมพ์</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>ลบ {0} หรือไม่</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>จะลบออกจากรายการนี้เท่านั้น ตัวบริการเองจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>เก็บไว้</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>บันทึกรายการไม่ได้ ลองอีกครั้ง</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>ใช้โมเดลในตำแหน่งเดิมและไฟล์แบบแบ่งส่วน</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>เชื่อมโยงไฟล์โมเดลที่มีอยู่โดยไม่ต้องคัดลอก ค้นหาโมเดลที่ใช้ร่วมกันระหว่างเวอร์ชัน Store และแบบพกพา และโหลดโมเดล GGUF แบบหลายส่วนพร้อมกันได้</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>การจัดวาง GPU และบันทึกการทำงานที่ดีขึ้น</value></data>

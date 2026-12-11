@@ -232,6 +232,7 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
             new("page.home", strings.Get("Vm_PalettePageHome"), pagesGroup, "\uE80F", "Ctrl+1", "page", "home status overview", () => { navigate("home"); return Task.CompletedTask; }),
             new("page.models", strings.Get("Vm_PalettePageModels"), pagesGroup, "\uE896", "Ctrl+2", "page", "models download library", () => { navigate("models"); return Task.CompletedTask; }),
             new("page.apps", strings.Get("Vm_PalettePageApps"), pagesGroup, "\uE77B", "Ctrl+3", "page", "apps permissions connected", () => { navigate("apps"); return Task.CompletedTask; }),
+            new("page.homelab", strings.Get("Vm_PalettePageHomeLab"), pagesGroup, "\uE968", null, "page", "homelab home lab server nas services status up down", () => { navigate("homelab"); return Task.CompletedTask; }),
             new("page.suiteapps", strings.Get("Vm_PalettePageSuiteApps"), pagesGroup, "\uE71D", null, "page", "apps portal suite companion store", () => { navigate("suiteapps"); return Task.CompletedTask; }),
             new("page.devices", strings.Get("Vm_PalettePageDevices"), pagesGroup, "\uE7F8", "Ctrl+4", "page", "devices paired remote lan", () => { navigate("devices"); return Task.CompletedTask; }),
             new("page.tryit", strings.Get("Vm_PalettePageTryIt"), pagesGroup, "\uE8BD", "Ctrl+5", "page", "try it chat test prompt", () => { navigate("tryit"); return Task.CompletedTask; }),
