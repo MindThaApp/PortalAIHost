@@ -1803,6 +1803,47 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) _toolTokens.Add(token);
     }
 
+    private readonly List<HomeLabServiceInfo> _homeLab = new();
+
+    /// <summary>The saved HomeLab list, for tests.</summary>
+    public IReadOnlyList<HomeLabServiceInfo> HomeLabServices
+    {
+        get { lock (_gate) return _homeLab.ToList(); }
+    }
+
+    /// <summary>When set, the fake refuses the next save with this sentence (for tests).</summary>
+    public string? HomeLabSaveError { get; set; }
+
+    public Task<HomeLabListing> GetHomeLabAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(HomeLabListingNow());
+    }
+
+    public Task<HomeLabListing> SaveHomeLabAsync(IReadOnlyList<HomeLabServiceInfo> services, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (HomeLabSaveError is { } error) throw new HostRequestException(ErrorCodes.InvalidRequest, error);
+            _homeLab.Clear();
+            _homeLab.AddRange(services);
+            return Task.FromResult(HomeLabListingNow());
+        }
+    }
+
+    public Task<HomeLabListing> ProbeHomeLabNowAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(HomeLabListingNow());
+    }
+
+    // Documentation addresses only (RFC 5737, example.test); nothing is ever probed in a fake run.
+    private HomeLabListing HomeLabListingNow() => new()
+    {
+        Services = _homeLab.Select(s => new HomeLabServiceStatusInfo { Service = s, State = "up", RoundTripMs = 12, LastCheck = DateTimeOffset.UtcNow, LastUp = DateTimeOffset.UtcNow }).ToList(),
+    };
+
     public Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default)
     {
         Require();

@@ -34,6 +34,15 @@ public sealed class HomeLabCenter : IAsyncDisposable
     public HomeLabListing Save(IReadOnlyList<HomeLabServiceInfo> services)
     {
         var list = services.Select(FromInfo).ToList();
+        // The window never sees fields it does not know; they stay with the service they belong to.
+        var known = _monitor.Snapshot().ToDictionary(x => x.Service.Id, x => x.Service.Extra, StringComparer.Ordinal);
+        foreach (var s in list)
+        {
+            if (known.TryGetValue(s.Id, out var extra))
+            {
+                s.Extra = extra;
+            }
+        }
         _store.Save(list);
         _loadError = null;
         _monitor.SetServices(list);

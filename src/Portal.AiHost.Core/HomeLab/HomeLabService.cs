@@ -25,7 +25,29 @@ public enum HomeLabState
 }
 
 /// <summary>Thrown when a service or a saved file breaks a HomeLab rule. The message is one plain sentence.</summary>
-public sealed class HomeLabException(string message) : Exception(message);
+public sealed class HomeLabException(string message, HomeLabProblem problem = HomeLabProblem.Other) : Exception(message)
+{
+    /// <summary>Which rule was broken, so a window can say it in the person's own language.</summary>
+    public HomeLabProblem Problem { get; } = problem;
+}
+
+/// <summary>The rules a service can break.</summary>
+public enum HomeLabProblem
+{
+    Other,
+    NoId,
+    NoName,
+    GroupTooLong,
+    BadProbe,
+    NoAddress,
+    BadPort,
+    PortRequired,
+    BadHost,
+    AnyAddress,
+    SecretInAddress,
+    SecretField,
+    NotHome,
+}
 
 /// <summary>
 /// One monitored service: a name, a group label and one probe. It holds no secret, ever
@@ -84,37 +106,37 @@ public sealed class HomeLabService
     {
         if (string.IsNullOrWhiteSpace(Id) || Id.Length > 64)
         {
-            throw new HomeLabException("A service needs an id.");
+            throw new HomeLabException("A service needs an id.", HomeLabProblem.NoId);
         }
 
         if (string.IsNullOrWhiteSpace(Name) || Name.Length > MaxNameLength)
         {
-            throw new HomeLabException("Give the service a name of up to 64 characters.");
+            throw new HomeLabException("Give the service a name of up to 64 characters.", HomeLabProblem.NoName);
         }
 
         if (Group is { Length: > MaxGroupLength })
         {
-            throw new HomeLabException("The group name is too long.");
+            throw new HomeLabException("The group name is too long.", HomeLabProblem.GroupTooLong);
         }
 
         if (!HomeLabProbeKinds.IsKnown(Probe))
         {
-            throw new HomeLabException("Choose http, tcp or ping as the check.");
+            throw new HomeLabException("Choose http, tcp or ping as the check.", HomeLabProblem.BadProbe);
         }
 
         if (string.IsNullOrWhiteSpace(Address) || Address.Length > MaxAddressLength)
         {
-            throw new HomeLabException("Type the address of the service.");
+            throw new HomeLabException("Type the address of the service.", HomeLabProblem.NoAddress);
         }
 
         if (Port is { } port && (port < 1 || port > 65535))
         {
-            throw new HomeLabException("The port must be between 1 and 65535.");
+            throw new HomeLabException("The port must be between 1 and 65535.", HomeLabProblem.BadPort);
         }
 
         if (Probe == HomeLabProbeKinds.Tcp && Port is null)
         {
-            throw new HomeLabException("A port check needs a port.");
+            throw new HomeLabException("A port check needs a port.", HomeLabProblem.PortRequired);
         }
 
         var host = HomeLabAddress.HostOf(this);
@@ -122,27 +144,27 @@ public sealed class HomeLabService
         {
             throw new HomeLabException(Probe == HomeLabProbeKinds.Http
                 ? "Type a web address that starts with http:// or https://."
-                : "Type a host name or an address, without any path.");
+                : "Type a host name or an address, without any path.", HomeLabProblem.BadHost);
         }
 
         if (HomeLabAddress.IsAnyAddress(host))
         {
-            throw new HomeLabException("That address cannot be checked.");
+            throw new HomeLabException("That address cannot be checked.", HomeLabProblem.AnyAddress);
         }
 
         if (HomeLabSecrets.AddressCarriesSecret(Address))
         {
-            throw new HomeLabException("The address must not contain a password or token. HomeLab does not store secrets.");
+            throw new HomeLabException("The address must not contain a password or token. HomeLab does not store secrets.", HomeLabProblem.SecretInAddress);
         }
 
         if (HomeLabSecrets.FindSecretName(Extra) is { } bad)
         {
-            throw new HomeLabException($"The field \"{bad}\" looks like a secret. HomeLab does not store secrets.");
+            throw new HomeLabException($"The field \"{bad}\" looks like a secret. HomeLab does not store secrets.", HomeLabProblem.SecretField);
         }
 
         if (!OutsideHome && !HomeLabAddress.IsHomeAddress(host))
         {
-            throw new HomeLabException("That address is not on your home network. Tick \"outside my home\" if you really mean it.");
+            throw new HomeLabException("That address is not on your home network. Tick \"outside my home\" if you really mean it.", HomeLabProblem.NotHome);
         }
     }
 }

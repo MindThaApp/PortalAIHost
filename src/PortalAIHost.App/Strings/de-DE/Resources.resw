@@ -2087,4 +2087,66 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>Dienst hinzufügen</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Einen Dienst zur Überwachung hinzufügen. HomeLab prüft ihn nur und ändert nie etwas.</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Einen Dienst zur Überwachung hinzufügen. HomeLab prüft ihn nur und ändert nie etwas.</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alle Dienste sofort erneut prüfen</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Alle Dienste sofort erneut prüfen</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>Speichern</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diesen Dienst speichern</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diesen Dienst speichern</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Schließen, ohne zu speichern</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Schließen, ohne zu speichern</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Diesen Dienst aus der Liste entfernen. Der Dienst selbst wird nicht verändert.</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Diesen Dienst aus der Liste entfernen. Der Dienst selbst wird nicht verändert.</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>Noch keine Dienste. Füge die Server und Geräte hinzu, die du zu Hause betreibst, etwa einen Medienserver oder ein NAS, und HomeLab zeigt, ob sie antworten. Es prüft nur; es startet, stoppt oder ändert nichts.</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>Beispiel: Medienserver, http://media.example.test:8096, als Webseite geprüft</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>Beispiel: Netzwerkspeicher, 192.0.2.10 Port 445, als Port geprüft</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>Gruppe (optional)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>Art der Prüfung</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>Webseite (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>Port (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>Adresse</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>Port</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>Text, den die Seite enthalten muss (optional)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>Diese Adresse liegt außerhalb meines Zuhauses</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>Läuft</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>Langsam</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>Antwortet nicht</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>Pausiert</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>Noch nicht geprüft</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>Nicht erreichbar. Möglicherweise ist es ausgeschaltet.</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>Antwort in {0} ms</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>Geprüft um {0}</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>Zuletzt erreichbar um {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab konnte die Liste nicht laden. Versuche es gleich noch einmal.</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>Die gespeicherte HomeLab-Liste konnte nicht gelesen werden und wird deshalb nicht angezeigt. Die Datei blieb unverändert. HomeLab speichert keine Passwörter oder Token.</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>Sonstige</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{0} von {1} laufen.</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} antworten nicht.</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>Die Prüfungen pausieren, solange ein Spiel oder eine Vollbild-App läuft.</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>Deine Dienste werden geprüft.</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>Gib dem Dienst einen Namen.</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>Gib die Adresse des Dienstes ein.</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>Prüfe die Adresse. Eine Webseitenprüfung braucht http:// oder https://; die anderen Prüfungen brauchen einen Hostnamen oder eine Adresse.</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>Gib einen Port zwischen 1 und 65535 ein (eine Port-Prüfung braucht einen).</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>Die Adresse darf kein Passwort und kein Token enthalten. HomeLab speichert keine Geheimnisse.</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>Diese Adresse liegt nicht in deinem Heimnetz. Setze das Häkchen bei "Diese Adresse liegt außerhalb meines Zuhauses", wenn du das willst.</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>Dieser Dienst konnte nicht gespeichert werden. Prüfe deine Eingaben.</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>{0} entfernen?</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>Er wird nur aus dieser Liste entfernt. Der Dienst selbst wird nicht verändert.</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Behalten</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Die Liste konnte nicht gespeichert werden. Versuche es erneut.</value></data>
 </root>
