@@ -2083,4 +2083,8 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Dieses Fenster schließen</value>
   </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
 </root>

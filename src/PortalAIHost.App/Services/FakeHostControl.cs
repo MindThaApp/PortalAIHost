@@ -1059,6 +1059,9 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) return Task.FromResult(_settings);
     }
 
+    /// <summary>Demo graphics card pressure reported by the performance status (none, busy or unknown).</summary>
+    public string GpuPressureState { get; set; } = GpuPressureStates.None;
+
     /// <summary>Settings sent to <see cref="SetSettingsAsync"/>, oldest first (checks read them).</summary>
     public List<HostSettings> SavedSettings { get; } = new();
 
@@ -1117,6 +1120,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             EstimatedPlanGpuBytes = (s.ContextTokensOverride ?? 32768) >= 131072 ? 8 * gb : 5 * gb,
             WouldExceedDesktopReserve = (s.ContextTokensOverride ?? 0) >= 131072 || (s.ParallelSlotsOverride ?? 0) >= 4,
         };
+        view.Info.GpuPressure = new GpuPressureInfo { State = GpuPressureState, Reason = GpuPressureState == GpuPressureStates.Busy ? GpuPressureReasons.OtherAppLoad : null };
         view.Info.ContextTokensOverride = s.ContextTokensOverride;
         view.Info.ParallelSlotsOverride = s.ParallelSlotsOverride;
         view.Info.UmaSpillSlowdownFactor = s.UmaSpillSlowdownFactor ?? HostSettings.DefaultUmaSpillSlowdownFactor;

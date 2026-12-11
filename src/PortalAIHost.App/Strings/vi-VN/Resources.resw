@@ -2083,4 +2083,8 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Đóng bảng này</value>
   </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
 </root>

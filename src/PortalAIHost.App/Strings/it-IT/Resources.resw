@@ -2083,4 +2083,8 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Chiudi questo pannello</value>
   </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Un'altra app sta usando la scheda grafica, quindi l'host riduce la propria attività.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Un'altra app sta usando la scheda grafica, quindi l'host riduce la propria attività.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Un'altra app sta usando la scheda grafica, quindi l'host riduce la propria attività.</value></data>
 </root>

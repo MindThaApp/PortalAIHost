@@ -49,6 +49,11 @@
                             </ctl:ChipWrap>
                         </Grid>
                     </ctl:SettingRow>
+                    <InfoBar
+                        x:Name="GpuBusyBar" x:Uid="SettingsGpuBusyBar"
+                        Severity="Informational" IsClosable="False"
+                        IsOpen="{x:Bind ViewModel.HasGpuBusyNote, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.GpuBusyNote}" />
                     <CheckBox x:Uid="SettingsEaseOffFullscreen" IsChecked="{x:Bind ViewModel.EaseOffFullscreen, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffBattery" IsChecked="{x:Bind ViewModel.EaseOffBattery, Mode=TwoWay}" />
                     <CheckBox x:Uid="SettingsEaseOffAppBusy" IsChecked="{x:Bind ViewModel.EaseOffAppBusy, Mode=TwoWay}" />

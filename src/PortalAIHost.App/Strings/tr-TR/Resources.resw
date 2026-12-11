@@ -2083,4 +2083,8 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Bu paneli kapat</value>
   </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Başka bir uygulama ekran kartını kullanıyor, bu yüzden ana bilgisayar hızını düşürüyor.</value></data>
 </root>
