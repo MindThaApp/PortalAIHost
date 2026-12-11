@@ -564,6 +564,48 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.EventsFeedReport);
             }
 
+            case ControlTypes.OvernightGet:
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightEnqueue:
+                OvernightQueue().Enqueue(Payload(r, AiHostJsonContext.Default.OvernightEnqueueCommand)!);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightReorder:
+            {
+                var move = Payload(r, AiHostJsonContext.Default.OvernightReorderCommand)!;
+                OvernightQueue().Reorder(move.Id, move.ToIndex);
+                return OvernightReport(id);
+            }
+
+            case ControlTypes.OvernightRemove:
+                await OvernightRunner().RemoveAsync(Payload(r, AiHostJsonContext.Default.OvernightItemCommand)!.Id).ConfigureAwait(false);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightClearFinished:
+                OvernightQueue().ClearFinished();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightPause:
+                OvernightRunner().Pause(Payload(r, AiHostJsonContext.Default.OvernightPauseCommand, optional: true)?.StopCurrent == true);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightResume:
+                OvernightRunner().Resume();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightRunNow:
+                OvernightRunner().RunNow();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightSaveSchedule:
+                OvernightQueue().SaveSchedule(Payload(r, AiHostJsonContext.Default.OvernightSchedule)!);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightMarkReportRead:
+                OvernightQueue().MarkReportRead();
+                return OvernightReport(id);
+
             case ControlTypes.LoadEngine:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
@@ -960,6 +1002,15 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static ControlEnvelope Ok<T>(string? id, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info) =>
         ControlPipe.Ok(id, JsonSerializer.SerializeToElement(value, info));
+
+    private Portal.AiHost.Core.Overnight.OvernightQueueService OvernightQueue() =>
+        shell.OvernightQueue ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The overnight queue is not available.");
+
+    private Portal.AiHost.Core.Overnight.OvernightQueueRunner OvernightRunner() =>
+        shell.Overnight ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The overnight queue is not available.");
+
+    private ControlEnvelope OvernightReport(string? id) =>
+        Ok(id, OvernightRunner().Report(), AiHostJsonContext.Default.OvernightQueueReport);
 
     private static Portal.AiHost.Core.Auth.IToolTokens Tools(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.Registry as Portal.AiHost.Core.Auth.IToolTokens ??

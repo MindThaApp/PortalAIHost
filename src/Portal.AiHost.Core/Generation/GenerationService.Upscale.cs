@@ -314,6 +314,27 @@ public sealed partial class GenerationService
         }
     }
 
+    /// <summary>Cancels a queued or running upscale and waits (bounded) for it to end. A finished upscale is returned as it is.</summary>
+    public async Task<GenerationJob> CancelUpscaleAsync((string AppId, string DeviceId) owner, string id)
+    {
+        if (!_upscales.ContainsKey(id) && Restored(GenerationJobStore.KindImageUpscale, owner, id) is { } restored)
+        {
+            return CancelRestored(restored);
+        }
+
+        var job = FindUpscale(owner, id);
+        if (!job.IsFinal)
+        {
+            await job.Cancel.CancelAsync().ConfigureAwait(false);
+            if (job.Task is { } t)
+            {
+                await Task.WhenAny(t, Task.Delay(_o.CancelWait)).ConfigureAwait(false);
+            }
+        }
+
+        return job.Snapshot();
+    }
+
     private UpscaleJob FindUpscale((string AppId, string DeviceId) owner, string id) =>
         _upscales.TryGetValue(id, out var job) && job.AppId == owner.AppId && job.DeviceId == owner.DeviceId
             ? job
@@ -344,25 +365,8 @@ public sealed partial class GenerationService
         });
         pipeline.Map("GET", root + "/{id}", c => c.WriteJsonAsync(200, GetUpscale(Owner(c), c.RouteValues["id"]), json.GenerationJob));
         pipeline.Map("DELETE", root + "/{id}", async c =>
-        {
-            if (!_upscales.ContainsKey(c.RouteValues["id"]) && Restored(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"]) is { } restored)
-            {
-                await c.WriteJsonAsync(200, CancelRestored(restored), json.GenerationJob).ConfigureAwait(false);
-                return;
-            }
-
-            var job = FindUpscale(Owner(c), c.RouteValues["id"]);
-            if (!job.IsFinal)
-            {
-                await job.Cancel.CancelAsync().ConfigureAwait(false);
-                if (job.Task is { } t)
-                {
-                    await Task.WhenAny(t, Task.Delay(_o.CancelWait)).ConfigureAwait(false);
-                }
-            }
-
-            await c.WriteJsonAsync(200, job.Snapshot(), json.GenerationJob).ConfigureAwait(false);
-        });
+            await c.WriteJsonAsync(200, await CancelUpscaleAsync(Owner(c), c.RouteValues["id"]).ConfigureAwait(false), json.GenerationJob)
+                .ConfigureAwait(false));
         pipeline.Map("GET", root + "/{id}/result", c =>
             (!_upscales.ContainsKey(c.RouteValues["id"]) && Restored(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"]) is not null
                 ? RestoredResult(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"])
