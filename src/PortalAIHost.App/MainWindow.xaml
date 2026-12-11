@@ -144,7 +144,7 @@
                                    Grid.Column="0" Style="{StaticResource SubtitleTextBlockStyle}"
                                    TextWrapping="Wrap" VerticalAlignment="Center"
                                    AutomationProperties.HeadingLevel="Level2" />
-                        <Button x:Name="SidePaneCloseButton" AutomationProperties.AutomationId="SidePaneCloseButton"
+                        <Button x:Name="SidePaneCloseButton" x:Uid="SidePaneCloseButton" AutomationProperties.AutomationId="SidePaneCloseButton"
                                 Grid.Column="1" Click="OnSidePaneCloseClick"
                                 Background="Transparent" BorderThickness="0" Padding="6" MinWidth="32" MinHeight="32"
                                 VerticalAlignment="Top">
@@ -202,7 +202,7 @@
                                    Grid.Column="0" Style="{StaticResource SubtitleTextBlockStyle}"
                                    TextWrapping="Wrap" VerticalAlignment="Center"
                                    AutomationProperties.HeadingLevel="Level2" />
-                        <Button x:Name="InfoFlyoutHeaderCloseButton" AutomationProperties.AutomationId="InfoFlyoutHeaderCloseButton"
+                        <Button x:Name="InfoFlyoutHeaderCloseButton" x:Uid="InfoFlyoutHeaderCloseButton" AutomationProperties.AutomationId="InfoFlyoutHeaderCloseButton"
                                 Grid.Column="1" Click="OnInfoFlyoutCloseClick"
                                 Background="Transparent" BorderThickness="0" Padding="6" MinWidth="32" MinHeight="32"
                                 VerticalAlignment="Top">
