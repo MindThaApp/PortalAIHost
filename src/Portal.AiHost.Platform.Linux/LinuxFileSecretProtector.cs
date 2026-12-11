@@ -18,9 +18,10 @@ public sealed class LinuxFileSecretProtector : IHostKeyProtector, ISecretProtect
     private const int KeyBytes = 32;
     private const int NonceBytes = 12;
     private const int TagBytes = 16;
+    private const int KeyReadAttempts = 5;
+    private const int KeyReadDelayMs = 20;
 
-    private static readonly UnixFileMode OwnerOnlyFile = UnixFileMode.UserRead | UnixFileMode.UserWrite;
-    private static readonly UnixFileMode OwnerOnlyFolder = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+    private static readonly UnixFileMode OwnerOnlyFile = OwnerOnlyFiles.FileMode;
 
     private readonly string _folder;
     private readonly byte[] _purpose;
@@ -81,52 +82,47 @@ public sealed class LinuxFileSecretProtector : IHostKeyProtector, ISecretProtect
     {
         CreateOwnerOnlyFolder(_folder);
         var path = MasterKeyPath;
-        if (File.Exists(path))
+        for (var attempt = 0; ; attempt++)
         {
+            if (!File.Exists(path))
+            {
+                // Written beside the final name and renamed into place without replacing: a racing process either wins
+                // (and we read its key below) or loses; nobody ever sees a half-written key under the final name.
+                var key = RandomNumberGenerator.GetBytes(KeyBytes);
+                if (OwnerOnlyFiles.WriteAtomically(path, key, replace: false))
+                {
+                    return key;
+                }
+
+                if (attempt >= KeyReadAttempts)
+                {
+                    throw new IOException($"The master key file {path} could neither be created nor read.");
+                }
+
+                continue;
+            }
+
             var existing = File.ReadAllBytes(path);
-            if (existing.Length != KeyBytes)
+            if (existing.Length == KeyBytes)
             {
-                // Never replace a key file that exists: replacing it would orphan every blob made with it.
-                throw new IOException("The master key file has an unexpected size; it was left untouched.");
+                TightenMode(path);
+                return existing;
             }
 
-            TightenMode(path);
-            return existing;
-        }
-
-        var key = RandomNumberGenerator.GetBytes(KeyBytes);
-        try
-        {
-            // CreateNew: a second process racing us cannot overwrite a key the first one already wrote.
-            var options = new FileStreamOptions
+            // A short file may still be being written by an older version; give it a moment. Never replace a key file
+            // that exists: replacing it would orphan every blob made with it.
+            if (existing.Length > KeyBytes || attempt >= KeyReadAttempts - 1)
             {
-                Mode = FileMode.CreateNew,
-                Access = FileAccess.Write,
-                Share = FileShare.None,
-                UnixCreateMode = OwnerOnlyFile,
-            };
-            using (var stream = new FileStream(path, options))
-            {
-                stream.Write(key);
-                stream.Flush(flushToDisk: true);
+                throw new IOException(
+                    $"The master key file {path} holds {existing.Length} bytes instead of {KeyBytes}; it was left untouched.");
             }
 
-            return key;
-        }
-        catch (IOException) when (File.Exists(path))
-        {
-            return File.ReadAllBytes(path);
+            Thread.Sleep(KeyReadDelayMs * (attempt + 1));
         }
     }
 
-    /// <summary>Creates the folder with mode <c>0700</c> when it is missing; an existing folder is left as it is.</summary>
-    public static void CreateOwnerOnlyFolder(string folder)
-    {
-        if (!Directory.Exists(folder))
-        {
-            Directory.CreateDirectory(folder, OwnerOnlyFolder);
-        }
-    }
+    /// <summary>Creates the folder with mode <c>0700</c>, or tightens an existing one; throws when it cannot be made owner-only.</summary>
+    public static void CreateOwnerOnlyFolder(string folder) => OwnerOnlyFiles.EnsureFolder(folder);
 
     private static void TightenMode(string path)
     {

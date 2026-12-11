@@ -226,11 +226,15 @@ public sealed class StatusServer : IAsyncDisposable
         };
     }
 
-    private static byte[] LoadOrCreateToken(string path)
+    /// <summary>
+    /// Reads the admin token, or writes a new one through a <c>0600</c> temp file renamed over the final name, so the token
+    /// file is never readable by other users, not even for a moment. A token in a file that others could read is replaced.
+    /// </summary>
+    internal static byte[] LoadOrCreateToken(string path)
     {
         var folder = Path.GetDirectoryName(path)!;
         LinuxFileSecretProtector.CreateOwnerOnlyFolder(folder);
-        if (File.Exists(path))
+        if (File.Exists(path) && OwnerOnlyFiles.IsOwnerOnly(path))
         {
             var existing = Encoding.UTF8.GetBytes(File.ReadAllText(path).Trim());
             if (existing.Length >= 32)
@@ -239,19 +243,10 @@ public sealed class StatusServer : IAsyncDisposable
             }
         }
 
-        var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).Replace('+', '-').Replace('/', '_').TrimEnd('=');
-        using (var stream = new FileStream(path, new FileStreamOptions
-        {
-            Mode = FileMode.Create,
-            Access = FileAccess.Write,
-            UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
-        }))
-        {
-            stream.Write(Encoding.UTF8.GetBytes(token));
-        }
-
-        File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-        return Encoding.UTF8.GetBytes(token);
+        var token = Encoding.UTF8.GetBytes(
+            Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).Replace('+', '-').Replace('/', '_').TrimEnd('='));
+        OwnerOnlyFiles.WriteAtomically(path, token, replace: true);
+        return token;
     }
 
     public async ValueTask DisposeAsync()
