@@ -1817,6 +1817,16 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_Music_Off" xml:space="preserve"><value>Désactivé</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Indisponible</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Aucun modèle installé. La création de musique apparaîtra ici quand un modèle sera disponible.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Effacer les résultats musicaux</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Supprime les fichiers de musique et de stems que cet hôte a créés pour les applications. Les copies enregistrées ailleurs ne sont pas touchées.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Effacer les résultats musicaux</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Supprime les fichiers de musique et de stems que cet hôte a créés pour les applications. Les copies enregistrées ailleurs ne sont pas touchées.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Effacer les résultats musicaux ?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Cela supprime définitivement {0} fichier(s) ({1}) créé(s) par Portal AI Host pour des travaux de musique et de stems. Les copies enregistrées ailleurs ne sont pas touchées.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Supprimer les fichiers</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Il n'y a aucun résultat musical à effacer.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} fichier(s) supprimé(s), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Impossible d'effacer les résultats musicaux.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Code d'état : {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

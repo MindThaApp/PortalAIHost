@@ -1814,6 +1814,16 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Music_Off" xml:space="preserve"><value>Đã tắt</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Chưa cài mô hình. Tính năng tạo nhạc sẽ xuất hiện ở đây khi có mô hình.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Xóa kết quả nhạc</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa các tệp nhạc và stem mà máy chủ này đã tạo cho ứng dụng. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Xóa kết quả nhạc</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa các tệp nhạc và stem mà máy chủ này đã tạo cho ứng dụng. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Xóa kết quả nhạc?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Thao tác này xóa vĩnh viễn {0} tệp ({1}) mà Portal AI Host đã tạo cho các tác vụ nhạc và stem. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Xóa tệp</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Không có kết quả nhạc nào để xóa.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Đã xóa {0} tệp, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Không thể xóa kết quả nhạc.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Mã trạng thái: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

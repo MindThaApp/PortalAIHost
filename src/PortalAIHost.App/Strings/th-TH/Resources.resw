@@ -1814,6 +1814,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>ปิดอยู่</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>ยังไม่ได้ติดตั้งโมเดล การสร้างเพลงจะปรากฏที่นี่เมื่อมีโมเดลพร้อมใช้งาน</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>ล้างผลลัพธ์เพลง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบไฟล์เพลงและสเต็มที่โฮสต์นี้สร้างให้แอป สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ล้างผลลัพธ์เพลง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบไฟล์เพลงและสเต็มที่โฮสต์นี้สร้างให้แอป สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>ล้างผลลัพธ์เพลงหรือไม่</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>การทำเช่นนี้จะลบไฟล์ {0} ไฟล์ ({1}) ที่ Portal AI Host สร้างสำหรับงานเพลงและสเต็มอย่างถาวร สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>ลบไฟล์</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>ไม่มีผลลัพธ์เพลงให้ล้าง</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>ลบแล้ว {0} ไฟล์ ({1})</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>ไม่สามารถล้างผลลัพธ์เพลงได้</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>รหัสสถานะ: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

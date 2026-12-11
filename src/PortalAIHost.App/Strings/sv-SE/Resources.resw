@@ -1814,6 +1814,16 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Avstängd</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Inte tillgänglig</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Ingen modell installerad. Musikskapande visas här när en modell finns tillgänglig.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Rensa musikresultat</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tar bort de musik- och stemfiler som den här värden skapat åt appar. Kopior som du sparat någon annanstans rörs inte.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rensa musikresultat</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tar bort de musik- och stemfiler som den här värden skapat åt appar. Kopior som du sparat någon annanstans rörs inte.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Rensa musikresultat?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Det här tar bort {0} fil(er) ({1}) som Portal AI Host skapat för musik- och stemjobb permanent. Kopior som du sparat någon annanstans rörs inte.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Ta bort filer</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Det finns inga musikresultat att rensa.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Tog bort {0} fil(er), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Musikresultaten kunde inte rensas.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Statuskod: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

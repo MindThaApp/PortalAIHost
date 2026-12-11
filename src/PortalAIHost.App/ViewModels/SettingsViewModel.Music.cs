@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts;
 using PortalAIHost.App.Services;
 
@@ -91,6 +92,39 @@ public sealed partial class SettingsViewModel
                 var code = string.IsNullOrWhiteSpace(rawCode) ? "not_reported" : rawCode.Trim();
                 if (code.Length > MaxCodeLength) code = code[..MaxCodeLength];
                 return (_s.Get("Vm_Music_Unavailable"), "\uE7BA", _s.Format("Vm_Music_Code", code));
+        }
+    }
+    /// <summary>
+    /// "Clear music results": asks the host how many result files it holds, says the count and size in one confirmation,
+    /// and only then has the host delete them. The host removes only its own music and stem results, never anything else.
+    /// </summary>
+    [RelayCommand]
+    private async Task ClearMusicResultsAsync()
+    {
+        try
+        {
+            var held = await _shell.Host.GetMusicResultsAsync().ConfigureAwait(false);
+            if (held.Files == 0)
+            {
+                _ui.Post(() => MusicNote = _s.Get("Vm_MusicClearNone"));
+                return;
+            }
+
+            var ok = await _dialogs.ConfirmAsync(_s.Get("Vm_MusicClearTitle"),
+                _s.Format("Vm_MusicClearBody", held.Files.ToString(System.Globalization.CultureInfo.CurrentCulture), Fmt.Bytes(held.Bytes)),
+                _s.Get("Vm_MusicClearButton"), _s.Get("Vm_Cancel")).ConfigureAwait(false);
+            if (!ok) return;
+
+            var gone = await _shell.Host.ClearMusicResultsAsync().ConfigureAwait(false);
+            _ui.Post(() => MusicNote = _s.Format("Vm_MusicClearDone", gone.Files.ToString(System.Globalization.CultureInfo.CurrentCulture), Fmt.Bytes(gone.Bytes)));
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => MusicNote = _s.Get("Vm_NoHostTitle"));
+        }
+        catch (HostRequestException)
+        {
+            _ui.Post(() => MusicNote = _s.Get("Vm_MusicClearFailed"));
         }
     }
 }

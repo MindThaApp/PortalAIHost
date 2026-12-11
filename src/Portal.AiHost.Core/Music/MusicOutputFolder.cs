@@ -218,6 +218,39 @@ public sealed partial class MusicOutputFolder
         return (files, bytes);
     }
 
+    /// <summary>How many result files <see cref="ClearResults"/> would delete now and their size. Deletes nothing.</summary>
+    public (int Files, long Bytes) CountResults()
+    {
+        var files = 0;
+        long bytes = 0;
+        foreach (var folder in new[] { MusicFolder, StemsFolder })
+        {
+            if (!Directory.Exists(folder))
+            {
+                continue;
+            }
+
+            try
+            {
+                foreach (var path in Directory.EnumerateFiles(folder))
+                {
+                    var info = new FileInfo(path);
+                    if (ResultPattern().IsMatch(info.Name) && !info.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    {
+                        files++;
+                        bytes += info.Length;
+                    }
+                }
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // A folder that cannot be read counts as empty.
+            }
+        }
+
+        return (files, bytes);
+    }
+
     /// <summary>True when the name is one the Host gives its music and stems results.</summary>
     public static bool IsResultName(string fileName) => ResultPattern().IsMatch(fileName);
 }

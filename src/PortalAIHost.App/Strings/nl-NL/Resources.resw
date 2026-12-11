@@ -1814,6 +1814,16 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Uitgeschakeld</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niet beschikbaar</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Geen model geïnstalleerd. Muziek maken verschijnt hier zodra er een model beschikbaar is.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Muziekresultaten wissen</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijdert de muziek- en stembestanden die deze host voor apps heeft gemaakt. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Muziekresultaten wissen</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijdert de muziek- en stembestanden die deze host voor apps heeft gemaakt. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Muziekresultaten wissen?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Hiermee worden {0} bestand(en) ({1}) die Portal AI Host voor muziek- en stemopdrachten maakte definitief verwijderd. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Bestanden verwijderen</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Er zijn geen muziekresultaten om te wissen.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} bestand(en) verwijderd, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>De muziekresultaten konden niet worden gewist.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Statuscode: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

@@ -1817,6 +1817,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>बंद</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>उपलब्ध नहीं</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>कोई मॉडल इंस्टॉल नहीं है। मॉडल उपलब्ध होने पर संगीत निर्माण यहाँ दिखाई देगा।</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>संगीत परिणाम साफ़ करें</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>यह होस्ट ने ऐप्स के लिए जो संगीत और स्टेम फ़ाइलें बनाई हैं, उन्हें हटाता है। आपने कहीं और सहेजी प्रतियों को छुआ नहीं जाता।</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>संगीत परिणाम साफ़ करें</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>यह होस्ट ने ऐप्स के लिए जो संगीत और स्टेम फ़ाइलें बनाई हैं, उन्हें हटाता है। आपने कहीं और सहेजी प्रतियों को छुआ नहीं जाता।</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>संगीत परिणाम साफ़ करें?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>इससे Portal AI Host द्वारा संगीत और स्टेम कार्यों के लिए बनाई गई {0} फ़ाइल(ें) ({1}) हमेशा के लिए हट जाएँगी। आपने कहीं और सहेजी प्रतियों को छुआ नहीं जाता।</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>फ़ाइलें हटाएँ</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>साफ़ करने के लिए कोई संगीत परिणाम नहीं है।</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} फ़ाइल(ें) हटाई गईं, {1}।</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>संगीत परिणाम साफ़ नहीं किए जा सके।</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>स्थिति कोड: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

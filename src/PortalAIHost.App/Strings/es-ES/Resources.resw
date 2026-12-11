@@ -1814,6 +1814,16 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Desactivado</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>No disponible</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Ningún modelo instalado. La creación de música aparecerá aquí cuando haya un modelo disponible.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Borrar resultados de música</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Borra los archivos de música y stems que este host creó para las apps. Las copias que guardaste en otro sitio no se tocan.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Borrar resultados de música</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Borra los archivos de música y stems que este host creó para las apps. Las copias que guardaste en otro sitio no se tocan.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>¿Borrar los resultados de música?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Se borrarán de forma permanente {0} archivo(s) ({1}) que Portal AI Host creó para trabajos de música y stems. Las copias que guardaste en otro sitio no se tocan.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Borrar archivos</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>No hay resultados de música que borrar.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Se borraron {0} archivo(s), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>No se pudieron borrar los resultados de música.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Código de estado: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

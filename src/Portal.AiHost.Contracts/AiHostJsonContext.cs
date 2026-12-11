@@ -102,6 +102,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ToolTokenCreated))]
 [JsonSerializable(typeof(BackendListing))]
 [JsonSerializable(typeof(BackendProbeListing))]
+[JsonSerializable(typeof(MusicResultsInfo))]
 [JsonSerializable(typeof(BackendAddCommand))]
 [JsonSerializable(typeof(BackendIdCommand))]
 [JsonSerializable(typeof(BackendEnableCommand))]

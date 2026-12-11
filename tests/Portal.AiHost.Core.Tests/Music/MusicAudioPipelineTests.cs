@@ -98,6 +98,8 @@ public sealed class MusicAudioPipelineTests : IDisposable
         File.SetLastWriteTimeUtc(own, now.UtcDateTime.AddDays(-10));
         File.SetLastWriteTimeUtc(recent, now.UtcDateTime.AddHours(-1));
 
+        Assert.Equal((2, 6L), output.CountResults());
+        Assert.True(File.Exists(own) && File.Exists(recent));
         Assert.Equal((1, 4L), output.ClearResults(TimeSpan.FromDays(7), now));
         Assert.False(File.Exists(own));
         Assert.True(File.Exists(recent));

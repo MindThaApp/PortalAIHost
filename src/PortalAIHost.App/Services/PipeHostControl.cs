@@ -499,6 +499,12 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         Read(await CallAsync(ControlTypes.A1111Test, JsonSerializer.SerializeToElement(new A1111TestCommand { Url = url }, AiHostJsonContext.Default.A1111TestCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.A1111TestResult);
 
+    public Task<MusicResultsInfo> GetMusicResultsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.MusicResultsInfoGet, AiHostJsonContext.Default.MusicResultsInfo, ct);
+
+    public Task<MusicResultsInfo> ClearMusicResultsAsync(CancellationToken ct = default) =>
+        RequestAsync(ControlTypes.MusicClearResults, AiHostJsonContext.Default.MusicResultsInfo, ct);
+
     public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.BackendsProbe, AiHostJsonContext.Default.BackendProbeListing, ct);
 

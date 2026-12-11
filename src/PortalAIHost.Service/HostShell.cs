@@ -274,6 +274,9 @@ public sealed class HostShell : IAsyncDisposable
     private UploadService? _uploads;
     private Portal.AiHost.Core.Music.MusicService? _music;
 
+    /// <summary>The music and stems service, or null before it is created.</summary>
+    internal Portal.AiHost.Core.Music.MusicService? Music => _music;
+
     /// <summary>True from the start of a quit (pipe, tray or session end).</summary>
     public bool IsQuitting => Volatile.Read(ref _quitting) != 0;
 

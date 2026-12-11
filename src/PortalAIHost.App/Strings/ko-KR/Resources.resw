@@ -1817,6 +1817,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>꺼짐</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>사용할 수 없음</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>설치된 모델이 없습니다. 모델을 사용할 수 있게 되면 음악 만들기가 여기에 표시됩니다.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>음악 결과 지우기</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>이 호스트가 앱을 위해 만든 음악 및 스템 파일을 삭제합니다. 다른 곳에 저장한 사본은 건드리지 않습니다.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>음악 결과 지우기</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>이 호스트가 앱을 위해 만든 음악 및 스템 파일을 삭제합니다. 다른 곳에 저장한 사본은 건드리지 않습니다.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>음악 결과를 지울까요?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Portal AI Host가 음악 및 스템 작업을 위해 만든 파일 {0}개({1})를 영구 삭제합니다. 다른 곳에 저장한 사본은 건드리지 않습니다.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>파일 삭제</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>지울 음악 결과가 없습니다.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>파일 {0}개({1})를 삭제했습니다.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>음악 결과를 지우지 못했습니다.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>상태 코드: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

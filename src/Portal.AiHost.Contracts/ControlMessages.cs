@@ -240,6 +240,12 @@ public static class ControlTypes
     /// <summary>Answers <see cref="BackendListing"/>: the switch, the saved backends with their last known models, and the profiles. No network call.</summary>
     public const string BackendsGet = "backends.get";
 
+    /// <summary>How many music and stem result files the host holds and their size. Answers <see cref="MusicResultsInfo"/>. Deletes nothing.</summary>
+    public const string MusicResultsInfoGet = "music.results_info";
+
+    /// <summary>Deletes the host's own music and stem result files (by its name pattern, nothing else). Answers <see cref="MusicResultsInfo"/> with what went.</summary>
+    public const string MusicClearResults = "music.clear_results";
+
     /// <summary>Checks the known apps on their own ports on 127.0.0.1 only (no scan). Answers <see cref="BackendProbeListing"/>. Nothing is saved.</summary>
     public const string BackendsProbe = "backends.probe";
 
@@ -620,6 +626,13 @@ public sealed class BackendProfileSummary
 
     /// <summary>True for a gateway app (for example Open WebUI) that may forward requests to online services.</summary>
     public bool Gateway { get; init; }
+}
+
+/// <summary>Answer of music.results_info (what is held) and music.clear_results (what was deleted).</summary>
+public sealed class MusicResultsInfo
+{
+    public int Files { get; set; }
+    public long Bytes { get; set; }
 }
 
 /// <summary>Answer of backends.probe.</summary>

@@ -1814,6 +1814,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>已關閉</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>無法使用</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>未安裝模型。有可用模型後，音樂創作將顯示在此處。</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>清除音樂結果</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>刪除此主機為應用程式產生的音樂和分軌檔案。你儲存在其他位置的副本不會受影響。</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>清除音樂結果</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>刪除此主機為應用程式產生的音樂和分軌檔案。你儲存在其他位置的副本不會受影響。</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>清除音樂結果?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>這會永久刪除 Portal AI Host 為音樂和分軌工作產生的 {0} 個檔案({1})。你儲存在其他位置的副本不會受影響。</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>刪除檔案</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>沒有可清除的音樂結果。</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>已刪除 {0} 個檔案,{1}。</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>無法清除音樂結果。</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>狀態碼：{0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

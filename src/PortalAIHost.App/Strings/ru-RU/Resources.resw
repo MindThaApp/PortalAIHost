@@ -1814,6 +1814,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>Выключено</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Недоступно</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Модель не установлена. Создание музыки появится здесь, когда модель станет доступна.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Очистить результаты музыки</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удаляет файлы музыки и стемов, которые этот хост создал для приложений. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Очистить результаты музыки</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удаляет файлы музыки и стемов, которые этот хост создал для приложений. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Очистить результаты музыки?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Будет безвозвратно удалено файлов: {0} ({1}), созданных Portal AI Host для задач музыки и стемов. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Удалить файлы</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Нет результатов музыки для очистки.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Удалено файлов: {0}, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Не удалось очистить результаты музыки.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Код состояния: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

@@ -165,6 +165,18 @@ internal sealed class ControlHandler(HostShell shell)
             case ControlTypes.BackendsGet:
                 return Ok(id, Backends(runtime).GetListing(), AiHostJsonContext.Default.BackendListing);
 
+            case ControlTypes.MusicResultsInfoGet:
+            {
+                var (files, bytes) = shell.Music?.CountResults() ?? (0, 0L);
+                return Ok(id, new MusicResultsInfo { Files = files, Bytes = bytes }, AiHostJsonContext.Default.MusicResultsInfo);
+            }
+
+            case ControlTypes.MusicClearResults:
+            {
+                var (files, bytes) = shell.Music?.ClearResults() ?? (0, 0L);
+                return Ok(id, new MusicResultsInfo { Files = files, Bytes = bytes }, AiHostJsonContext.Default.MusicResultsInfo);
+            }
+
             case ControlTypes.BackendsProbe:
                 return Ok(id, await Backends(runtime).ProbeAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.BackendProbeListing);
 

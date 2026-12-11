@@ -176,6 +176,8 @@ public sealed partial class MusicService : IAsyncDisposable
     }
 
     /// <summary>"Clear music results" (Settings): deletes the Host's own finished result files, or those older than a time. Never anything else.</summary>
+    public (int Files, long Bytes) CountResults() => _o.Output.CountResults();
+
     public (int Files, long Bytes) ClearResults(TimeSpan? olderThan = null) => _o.Output.ClearResults(olderThan, _o.Time.GetUtcNow());
 
     /// <summary>generation.music and generation.stems of capabilities. The worker is asked once per call; never throws.</summary>

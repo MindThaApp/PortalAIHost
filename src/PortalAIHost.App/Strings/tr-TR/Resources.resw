@@ -1814,6 +1814,16 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_Music_Off" xml:space="preserve"><value>Kapalı</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Model yüklü değil. Bir model kullanılabilir olduğunda müzik oluşturma burada görünecek.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Müzik sonuçlarını temizle</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu ana bilgisayarın uygulamalar için oluşturduğu müzik ve stem dosyalarını siler. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Müzik sonuçlarını temizle</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu ana bilgisayarın uygulamalar için oluşturduğu müzik ve stem dosyalarını siler. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Müzik sonuçları temizlensin mi?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Portal AI Host'un müzik ve stem işleri için oluşturduğu {0} dosya ({1}) kalıcı olarak silinecek. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Dosyaları sil</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Temizlenecek müzik sonucu yok.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} dosya silindi, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Müzik sonuçları temizlenemedi.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Durum kodu: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
