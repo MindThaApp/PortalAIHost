@@ -155,6 +155,12 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
     /// <summary>Raised when a crash on Vulkan made the supervisor restart on the CPU build.</summary>
     public event EventHandler<string>? BackendFallback;
 
+    /// <summary>Raised after an idle unload, with how long the engine process took to exit (metrics only).</summary>
+    public event EventHandler<EngineIdleUnloadEvent>? IdleUnloaded;
+
+    /// <summary>Raised on every unexpected engine exit; <see cref="EngineCrashEvent.WillRetry"/> says whether a restart follows (metrics only).</summary>
+    public event EventHandler<EngineCrashEvent>? CrashRecorded;
+
     /// <summary>True once Vulkan crashed and the supervisor is pinned to the CPU build.</summary>
     public bool VulkanMarkedBad
     {
@@ -1197,6 +1203,7 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                     count = _crashes.Count;
                 }
 
+                CrashRecorded?.Invoke(this, new EngineCrashEvent(_kind, spec.ModelId, count < _o.MaxCrashes));
                 if (count >= _o.MaxCrashes)
                 {
                     await CleanupFailedAsync().ConfigureAwait(false);
@@ -1294,11 +1301,13 @@ public sealed class EngineSupervisor : IEngineSupervisor, IEngineProcess
                     if (due)
                     {
                         var unloadWatch = Stopwatch.StartNew();
+                        var unloadedModelId = Current?.ModelId;
                         StateChanged?.Invoke(this, new EngineStateChange(_kind, EngineState.Stopping, 0, reason));
                         var exitElapsed = await StopCoreAsync(reason, alreadyStopping: true, unloadWatch: unloadWatch).ConfigureAwait(false);
                         if (exitElapsed is { } lag)
                         {
                             _o.Log?.Invoke(FormatIdleUnloadLog(_kind, lag));
+                            IdleUnloaded?.Invoke(this, new EngineIdleUnloadEvent(_kind, unloadedModelId, (long)lag.TotalMilliseconds));
                         }
                     }
                 }
@@ -1795,3 +1804,9 @@ public sealed class EngineForwardResult : IDisposable
         _onDispose();
     }
 }
+
+/// <summary>An idle unload finished: the engine kind, the model it held and the exit lag in milliseconds.</summary>
+public sealed record EngineIdleUnloadEvent(string Kind, string? ModelId, long ExitLagMs);
+
+/// <summary>An unexpected engine exit: the kind, the model and whether the supervisor restarts the engine.</summary>
+public sealed record EngineCrashEvent(string Kind, string? ModelId, bool WillRetry);

@@ -165,6 +165,23 @@ public static class ControlTypes
     /// <summary>Marks the last morning report as read.</summary>
     public const string OvernightMarkReportRead = "overnight.mark_report_read";
 
+    // Dashboard (docs/specs/host-dashboard.md): local metrics, admin pipe only (no HTTP route in v1).
+
+    /// <summary>The dashboard for a range. Payload <see cref="DashboardGetRequest"/> (optional). Answers <see cref="DashboardSnapshot"/>.</summary>
+    public const string DashboardGet = "dashboard.get";
+
+    /// <summary>Writes a CSV or JSON export to a new file (never replaces a file). Payload <see cref="DashboardExportRequest"/>. Answers <see cref="DashboardExportResult"/>.</summary>
+    public const string DashboardExport = "dashboard.export";
+
+    /// <summary>Deletes the dashboard's own daily stats files and resets today's numbers. Answers <see cref="DashboardClearResult"/>.</summary>
+    public const string DashboardClear = "dashboard.clear";
+
+    /// <summary>Whether the user's cloud price file exists and is valid. Answers <see cref="DashboardPricesStatus"/>.</summary>
+    public const string DashboardPricesStatus = "dashboard.prices.status";
+
+    /// <summary>Creates the starter price file with zero rates, only when none exists. Answers <see cref="DashboardPricesStatus"/>.</summary>
+    public const string DashboardPricesCreateTemplate = "dashboard.prices.create_template";
+
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
 

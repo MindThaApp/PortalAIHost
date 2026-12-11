@@ -583,6 +583,23 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.EventsFeedReport);
             }
 
+            case ControlTypes.DashboardGet:
+                return Ok(id, Dashboard().Get(Payload(r, AiHostJsonContext.Default.DashboardGetRequest, optional: true)),
+                    AiHostJsonContext.Default.DashboardSnapshot);
+
+            case ControlTypes.DashboardExport:
+                return Ok(id, Dashboard().Export(Payload(r, AiHostJsonContext.Default.DashboardExportRequest, optional: true)),
+                    AiHostJsonContext.Default.DashboardExportResult);
+
+            case ControlTypes.DashboardClear:
+                return Ok(id, Dashboard().Clear(), AiHostJsonContext.Default.DashboardClearResult);
+
+            case ControlTypes.DashboardPricesStatus:
+                return Ok(id, Dashboard().PricesStatus(), AiHostJsonContext.Default.DashboardPricesStatus);
+
+            case ControlTypes.DashboardPricesCreateTemplate:
+                return Ok(id, Dashboard().CreatePricesTemplate(), AiHostJsonContext.Default.DashboardPricesStatus);
+
             case ControlTypes.OvernightGet:
                 return OvernightReport(id);
 
@@ -1114,6 +1131,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static ControlEnvelope Ok<T>(string? id, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info) =>
         ControlPipe.Ok(id, JsonSerializer.SerializeToElement(value, info));
+
+    private Portal.AiHost.Core.Dashboard.DashboardService Dashboard() =>
+        shell.Dashboard ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The dashboard is not available.");
 
     private Portal.AiHost.Core.Overnight.OvernightQueueService OvernightQueue() =>
         shell.OvernightQueue ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The overnight queue is not available.");
