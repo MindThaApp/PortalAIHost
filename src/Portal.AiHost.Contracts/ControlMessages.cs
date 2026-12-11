@@ -133,6 +133,38 @@ public static class ControlTypes
     /// <summary>Titles-only recent jobs feed and interactive GPU pause state. Answers <see cref="EventsFeedReport"/>.</summary>
     public const string GetEventsFeed = "events.feed";
 
+    // Overnight queue. Every message answers OvernightQueueReport (the queue, schedule, morning report and status).
+
+    /// <summary>The overnight queue, its schedule and the last morning report. Answers <see cref="OvernightQueueReport"/>.</summary>
+    public const string OvernightGet = "overnight.get";
+
+    /// <summary>Adds a job. Payload <see cref="OvernightEnqueueCommand"/>; validated (kind, short title, matching inputs).</summary>
+    public const string OvernightEnqueue = "overnight.enqueue";
+
+    /// <summary>Moves a waiting job. Payload <see cref="OvernightReorderCommand"/>.</summary>
+    public const string OvernightReorder = "overnight.reorder";
+
+    /// <summary>Removes a job; a running job is cancelled first. Payload <see cref="OvernightItemCommand"/>.</summary>
+    public const string OvernightRemove = "overnight.remove";
+
+    /// <summary>Removes every finished job (completed, failed, skipped, cancelled) from the list.</summary>
+    public const string OvernightClearFinished = "overnight.clear_finished";
+
+    /// <summary>Stops starting new jobs. Payload <see cref="OvernightPauseCommand"/> (optional).</summary>
+    public const string OvernightPause = "overnight.pause";
+
+    /// <summary>Goes back to the saved schedule after a pause.</summary>
+    public const string OvernightResume = "overnight.resume";
+
+    /// <summary>Drains the queue now; the ease-off rules still apply.</summary>
+    public const string OvernightRunNow = "overnight.run_now";
+
+    /// <summary>Saves the schedule. Payload <see cref="OvernightSchedule"/>.</summary>
+    public const string OvernightSaveSchedule = "overnight.save_schedule";
+
+    /// <summary>Marks the last morning report as read.</summary>
+    public const string OvernightMarkReportRead = "overnight.mark_report_read";
+
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
 

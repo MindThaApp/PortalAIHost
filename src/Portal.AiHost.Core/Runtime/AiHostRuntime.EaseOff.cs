@@ -24,6 +24,9 @@ public sealed partial class AiHostRuntime
     /// <summary>The reason the host is easing off now (fullscreen, gpu_busy, battery or app_busy), or null.</summary>
     public string? EasedOffNow => _easedReason;
 
+    /// <summary>True while another app's ease-off request (POST /host/ease-off) is active.</summary>
+    public bool EaseOffLeaseActive => _leases?.Any == true;
+
     private void StartEaseOffTimer()
     {
         _leases = new EaseOffLeases(_o.Time, MaxEaseOffReservedBytes);
