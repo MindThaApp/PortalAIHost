@@ -631,6 +631,7 @@ internal sealed class ControlHandler(HostShell shell)
                 try
                 {
                     await runtime.EnsureLoadedAsync(kind, ct, userInitiated: true).ConfigureAwait(false);
+                    runtime.Residency.MarkOwnerChoice(kind);
                 }
                 finally
                 {

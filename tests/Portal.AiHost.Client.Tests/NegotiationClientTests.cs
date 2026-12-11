@@ -168,6 +168,82 @@ public sealed class NegotiationClientTests
         Assert.Single(host.Requests, x => x.Method == "DELETE");
     }
 
+    private static NegotiationDownloadOffer OfferWithLicence(bool clickThrough) => new()
+    {
+        ModelId = Offer.ModelId, DisplayName = Offer.DisplayName, BytesTotal = Offer.BytesTotal, SizeDisplay = Offer.SizeDisplay,
+        LicenceSpdx = "LicenseRef-Custom", LicenceUrl = "https://example.test/licence", SuggestedPrompt = Offer.SuggestedPrompt,
+        ConsentToken = Offer.ConsentToken, ConsentExpiresAt = Offer.ConsentExpiresAt, ClickThroughRequired = clickThrough,
+    };
+
+    private static void DownloadFlow(StubHost host, NegotiationDownloadOffer offer) => host.Handler = (ctx, _) =>
+    {
+        var path = ctx.Request.Url!.AbsolutePath;
+        return (ctx.Request.HttpMethod, path) switch
+        {
+            ("POST", "/host/models/negotiate") => Done(StubHost.WriteJsonAsync(ctx, 200,
+                Json(new ModelNegotiateResponse { NegotiationId = "neg_1", State = NegotiationStates.NeedsDownload, Download = offer }))),
+            ("POST", "/host/models/negotiate/neg_1/download") => Done(StubHost.WriteJsonAsync(ctx, 202,
+                Json(new ModelNegotiateResponse { NegotiationId = "neg_1", State = NegotiationStates.Ready, Lease = Lease(30) }))),
+            ("GET", "/host/models/negotiate/neg_1") => Done(StubHost.WriteJsonAsync(ctx, 200,
+                Json(new ModelNegotiateResponse { NegotiationId = "neg_1", State = NegotiationStates.Ready, Lease = Lease(30) }))),
+            ("DELETE", "/host/models/negotiate/neg_1") => Done(StubHost.WriteJsonAsync(ctx, 200,
+                Json(new ModelNegotiateResponse { NegotiationId = "neg_1", State = NegotiationStates.Cancelled }))),
+            _ => Task.FromResult(false),
+        };
+    };
+
+    [Fact]
+    public async Task Ensure_with_a_click_through_licence_needs_the_separate_licence_yes()
+    {
+        foreach (var licenceCallback in new Func<NegotiationDownloadOffer, Task<bool>>?[] { null, _ => Task.FromResult(false) })
+        {
+            using var host = new StubHost();
+            DownloadFlow(host, OfferWithLicence(true));
+            using var client = TestKit.Client(host);
+
+            var lease = await client.NegotiateAndEnsureAsync(new ModelNegotiateRequest { Task = "chat" }, _ => Task.FromResult(true),
+                onLicenceConsent: licenceCallback);
+            Assert.Null(lease);
+            Assert.DoesNotContain(host.Requests, x => x.PathAndQuery.EndsWith("/download", StringComparison.Ordinal));
+            Assert.Single(host.Requests, x => x.Method == "DELETE");
+        }
+    }
+
+    [Fact]
+    public async Task Ensure_with_a_click_through_licence_downloads_when_both_say_yes()
+    {
+        using var host = new StubHost();
+        DownloadFlow(host, OfferWithLicence(true));
+        using var client = TestKit.Client(host);
+
+        var licenceAsked = 0;
+        await using var lease = await client.NegotiateAndEnsureAsync(new ModelNegotiateRequest { Task = "chat" }, _ => Task.FromResult(true),
+            pollInterval: TimeSpan.FromMilliseconds(5), onLicenceConsent: o =>
+            {
+                licenceAsked++;
+                Assert.True(o.ClickThroughRequired);
+                return Task.FromResult(true);
+            });
+        Assert.NotNull(lease);
+        Assert.Equal(1, licenceAsked);
+        var post = host.Requests.Single(x => x.Method == "POST" && x.PathAndQuery.EndsWith("/download", StringComparison.Ordinal));
+        Assert.Contains("\"licence_accepted\":true", post.Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Ensure_without_a_click_through_licence_never_asks_for_the_licence()
+    {
+        using var host = new StubHost();
+        DownloadFlow(host, OfferWithLicence(false));
+        using var client = TestKit.Client(host);
+
+        await using var lease = await client.NegotiateAndEnsureAsync(new ModelNegotiateRequest { Task = "chat" }, _ => Task.FromResult(true),
+            pollInterval: TimeSpan.FromMilliseconds(5), onLicenceConsent: _ => throw new InvalidOperationException("not asked"));
+        Assert.NotNull(lease);
+        var post = host.Requests.Single(x => x.Method == "POST" && x.PathAndQuery.EndsWith("/download", StringComparison.Ordinal));
+        Assert.Contains("\"licence_accepted\":false", post.Body, StringComparison.Ordinal);
+    }
+
     private sealed class SyncProgress(Action<ModelNegotiateResponse> report) : IProgress<ModelNegotiateResponse>
     {
         public void Report(ModelNegotiateResponse value) => report(value);
