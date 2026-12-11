@@ -90,6 +90,13 @@ public sealed class HostStatus
     /// <summary>Planned memory of every running engine against the user's RAM limit. Null when the host cannot tell yet.</summary>
     public MemoryBudgetStatus? Memory { get; set; }
 
+    /// <summary>
+    /// Models resident in memory right now (loading, ready, busy or stopping), one entry per engine slot plus a running
+    /// image or video job. Ids, names, states and byte counts only: never a prompt or a file path. Additive; null on older
+    /// hosts and when nothing is resident.
+    /// </summary>
+    public List<ResidentModelInfo>? LoadedModels { get; set; }
+
     /// <summary>Image and video jobs: what can run here and how many jobs are queued or running. Null on older hosts.</summary>
     public GenerationAvailability? Generation { get; set; }
 
@@ -710,8 +717,115 @@ public sealed class MemoryBudgetStatus
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? UmaSpillSlowdownFactor { get; set; }
 
+    /// <summary>
+    /// The GPU residency budget in percent of GPU-visible memory (25 to 90, default 70). Additive; omitted when the PC has
+    /// no supported graphics card or on older hosts.
+    /// </summary>
+    public int? GpuBudgetPercent { get; set; }
+
+    /// <summary>The GPU residency budget in bytes, derived from <see cref="GpuBudgetPercent"/>. Additive; omitted like it.</summary>
+    public long? VramBudgetBytes { get; set; }
+
+    /// <summary>
+    /// <see cref="VramBudgetBytes"/> minus the planned video memory, never below zero. Separate from
+    /// <see cref="VramFreeBytes"/>, which keeps its meaning (free dedicated video memory). Additive.
+    /// </summary>
+    public long? VramBudgetFreeBytes { get; set; }
+
+    /// <summary>
+    /// True when the user chose the GPU budget (it then caps placement and a lower budget unloads idle models). False: the
+    /// default budget is reported for display only and placement keeps its earlier limits. Additive.
+    /// </summary>
+    public bool? GpuBudgetEnforced { get; set; }
+
     /// <summary>Per engine split. Engines of other kinds and apps' own reservations use their own names.</summary>
     public List<EngineMemoryStatus> Engines { get; set; } = [];
+}
+
+/// <summary>States of a resident model (<see cref="ResidentModelInfo.State"/>). Open set.</summary>
+public static class LoadedModelStates
+{
+    public const string Loading = "loading";
+    public const string Ready = "ready";
+    public const string Busy = "busy";
+    public const string Stopping = "stopping";
+}
+
+/// <summary>
+/// One model resident in memory: <c>loaded_models</c> of GET /host/status, GET /host/performance and
+/// GET /host/models/loaded. Ids, names, states and byte counts only.
+/// </summary>
+public sealed class ResidentModelInfo
+{
+    /// <summary>Slot key: <c>chat</c>, <c>chat.2</c>, <c>embedding</c> or <c>generation</c> for a running image or video job.</summary>
+    public string Slot { get; set; } = "";
+
+    public string? ModelId { get; set; }
+
+    public string? DisplayName { get; set; }
+
+    /// <summary><see cref="ModelKinds"/> value of the slot.</summary>
+    public string Kind { get; set; } = "";
+
+    /// <summary><see cref="LoadedModelStates"/>.</summary>
+    public string State { get; set; } = LoadedModelStates.Ready;
+
+    /// <summary>Planned video memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public long VramBytes { get; set; }
+
+    /// <summary>Planned system memory.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public long RamBytes { get; set; }
+
+    /// <summary>When the engine became ready; omitted while it loads.</summary>
+    public DateTimeOffset? LoadedSince { get; set; }
+
+    /// <summary>When a request last started or finished on it (the load time until then); omitted while it loads.</summary>
+    public DateTimeOffset? LastUsedAt { get; set; }
+
+    /// <summary>Requests running on it now. A busy model is never unloaded to make room.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public int ActiveRequests { get; set; }
+
+    /// <summary>True when the model is kept loaded (the kind's "Keep loaded" setting): never unloaded to make room.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public bool Pinned { get; set; }
+}
+
+/// <summary>GET /host/models/loaded and the admin pipe's <c>models.residency</c>: the GPU budget and the resident models.</summary>
+public sealed class ResidencyStatus
+{
+    /// <summary>The GPU budget in percent (25 to 90); omitted when the PC has no supported graphics card.</summary>
+    public int? GpuBudgetPercent { get; set; }
+
+    /// <summary>The GPU budget in bytes; omitted like <see cref="GpuBudgetPercent"/>.</summary>
+    public long? VramBudgetBytes { get; set; }
+
+    /// <summary>GPU-visible memory the budget is a share of (unified memory: capped at the RAM size).</summary>
+    public long? VramEffectiveTotalBytes { get; set; }
+
+    /// <summary>Planned video memory of every resident model.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public long VramPlannedBytes { get; set; }
+
+    /// <summary>The user's RAM limit for the host's engines (0 until the hardware is known).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public long RamLimitBytes { get; set; }
+
+    /// <summary>Planned RAM of every resident model plus memory apps reserved for their own models.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public long RamPlannedBytes { get; set; }
+
+    /// <summary>True on unified-memory graphics: video and system memory are one pool and are counted once.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public bool IsUnifiedMemory { get; set; }
+
+    /// <summary>See <see cref="MemoryBudgetStatus.GpuBudgetEnforced"/>.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public bool GpuBudgetEnforced { get; set; }
+
+    public List<ResidentModelInfo> LoadedModels { get; set; } = [];
 }
 
 public sealed class EngineMemoryStatus
@@ -804,6 +918,15 @@ public sealed class PerformanceInfo
     /// <summary>Measured UMA spill slowdown factor, or null if unmeasured.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? UmaSpillSlowdownFactor { get; set; }
+
+    /// <summary>The GPU residency budget in percent (25 to 90, default 70); omitted when the PC has no supported graphics card. Additive.</summary>
+    public int? GpuMemoryBudgetPercent { get; set; }
+
+    /// <summary>The GPU residency budget in bytes; omitted like <see cref="GpuMemoryBudgetPercent"/>. Additive.</summary>
+    public long? GpuMemoryBudgetBytes { get; set; }
+
+    /// <summary>The models resident now, as in GET /host/status. Additive.</summary>
+    public List<ResidentModelInfo>? LoadedModels { get; set; }
 }
 
 /// <summary>The <c>gpu_pressure</c> object of GET /host/performance. Counts and fixed codes only: never a program name or path.</summary>
@@ -847,6 +970,9 @@ public sealed class PerformanceRanges
     public NumberRange? GpuMemoryLimitBytes { get; set; }
     public NumberRange CpuThreads { get; set; } = new();
     public bool GpuAvailable { get; set; }
+
+    /// <summary>Range of the GPU residency budget in percent (25 to 90, step 5); null without a supported graphics card. Additive.</summary>
+    public NumberRange? GpuMemoryBudgetPercent { get; set; }
 }
 
 public sealed class NumberRange

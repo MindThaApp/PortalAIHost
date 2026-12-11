@@ -352,6 +352,9 @@ public static class EndpointNames
     /// <summary>Always listed: GET /v1/events/feed, a titles-only read of recent host jobs and the GPU pause (loopback apps and paired devices).</summary>
     public const string EventsFeed = "events.feed";
 
+    /// <summary>Always listed: GET /host/models/loaded, the GPU budget and the models resident now (ids, names and bytes only).</summary>
+    public const string LoadedModels = "models.loaded";
+
     /// <summary>Listed while the job routes are there: GET /host/inbox, the caller's own jobs across kinds (titles only).</summary>
     public const string Inbox = "inbox";
 
@@ -394,6 +397,9 @@ public static class Routes
     public const string DeviceModelLoad = "/host/models/load";
     public const string DeviceModelUnload = "/host/models/unload";
     public const string DevicePlacement = "/host/placement";
+
+    /// <summary>GET: the GPU budget and the models resident now. Read-only status: ids, names, states and bytes, never prompts or paths.</summary>
+    public const string LoadedModels = "/host/models/loaded";
     public const string Health = "/host/health";
     public const string Warmup = "/host/warmup";
     public const string Tokenize = "/host/tokenize";

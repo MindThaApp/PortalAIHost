@@ -207,6 +207,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private AiHostRuntime(AiHostRuntimeOptions options)
     {
         _o = options;
+        _pool = new ModelResidencyPool(options.Time);
         SafeMode = options.SafeMode;
         Pipeline = new ApiPipeline(options.Registry, options.Pipeline, options.Time);
         Pipeline.HostStopping = _lifetime.Token;
@@ -657,6 +658,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             Models = models,
             Usage = _sampler?.Get(Activity.LastTokensPerSecond),
             Memory = BuildMemoryBudget(hardware ?? _hardwareProfile),
+            LoadedModels = BuildLoadedModels() is { Count: > 0 } loaded ? loaded : null,
             Generation = GenerationInfo?.Invoke(),
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
             WorksWith = _o.ExternalBackends?.GetWorksWith(),
@@ -817,7 +819,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. rerankEnabled ? [EndpointNames.Rerank] : Array.Empty<string>(),
                 EndpointNames.Models,
                 EndpointNames.Tokenize, EndpointNames.Warmup, EndpointNames.Performance,
-                EndpointNames.EaseOff, EndpointNames.Health,
+                EndpointNames.EaseOff, EndpointNames.Health, EndpointNames.LoadedModels,
                 .. generation is { Image: true } ? [EndpointNames.ImageJobs] : Array.Empty<string>(),
                 .. generation is { Video: true } ? [EndpointNames.VideoJobs] : Array.Empty<string>(),
                 .. generation is { VideoJoins: true } ? [EndpointNames.VideoJoins] : Array.Empty<string>(),
@@ -995,13 +997,20 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     /// Memory held by engines of other kinds, so a second model is planned against what is really left
     /// (WP3 planner, <see cref="CommittedMemory"/>).
     /// </summary>
-    public CommittedMemory CommittedExcept(string kind, string? ignoreKind = null)
+    public CommittedMemory CommittedExcept(string kind, string? ignoreKind = null) =>
+        CommittedExceptAll(kind, ignoreKind is null ? [] : [ignoreKind]);
+
+    /// <summary>
+    /// Like <see cref="CommittedExcept(string, string?)"/>, with every slot in <paramref name="ignore"/> counted as free:
+    /// the dry run of an eviction (docs/specs/host-multi-model.md 4.1).
+    /// </summary>
+    private CommittedMemory CommittedExceptAll(string kind, IReadOnlyCollection<string> ignore)
     {
         long ram = 0;
         var vram = new List<long>();
         foreach (var (k, ks) in _kinds)
         {
-            if (k == kind || k == ignoreKind)
+            if (k == kind || ignore.Contains(k, StringComparer.Ordinal))
             {
                 continue;
             }
@@ -1042,7 +1051,11 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     public Task<(Placement Placement, PlanResult? Plan)> DecidePlacementAsync(ActiveModel model, CancellationToken ct) =>
         DecidePlacementAsync(model, null, ct);
 
-    private async Task<(Placement Placement, PlanResult? Plan)> DecidePlacementAsync(ActiveModel model, string? ignoreKind, CancellationToken ct)
+    private Task<(Placement Placement, PlanResult? Plan)> DecidePlacementAsync(ActiveModel model, string? ignoreKind, CancellationToken ct) =>
+        DecidePlacementIgnoringAsync(model, ignoreKind is null ? [] : [ignoreKind], ct);
+
+    private async Task<(Placement Placement, PlanResult? Plan)> DecidePlacementIgnoringAsync(ActiveModel model,
+        IReadOnlyCollection<string> ignore, CancellationToken ct)
     {
         if (_o.Hardware is null)
         {
@@ -1066,7 +1079,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
 
         var hw = _hardwareProfile = await _o.Hardware.ProbeAsync(ct).ConfigureAwait(false);
         var mem = _o.Hardware.GetMemory();
-        var committed = CommittedExcept(model.Kind, ignoreKind);
+        var committed = CommittedExceptAll(model.Kind, ignore);
         var plan = PlacementPlanner.Plan(entry, hw, mem, planner, committed);
         var (bestGpu, bestGpuVram) = (PerformanceModel.BestGpuProfile(hw), PerformanceModel.BestGpu(hw).Vram);
         var dedGpu = bestGpu?.DedicatedVramBytes ?? 0;
@@ -1202,6 +1215,22 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     await secondSup.StopAsync(loadToken).ConfigureAwait(false); // engine stop: slot 2 only
                     decided = alone;
                 }
+                catch (ApiException ex) when (ex.Code == ErrorCodes.InsufficientMemory)
+                {
+                    // Residency pool: stop the least recently used idle engines this host loaded, only when the dry run says
+                    // the model then fits. Otherwise nothing is stopped and the original refusal stands.
+                    if (await EvictLruForAsync(kind, model, loadToken).ConfigureAwait(false) is not { } afterEviction)
+                    {
+                        throw;
+                    }
+
+                    decided = afterEviction;
+                }
+
+                if (decided.Plan is { } admitted)
+                {
+                    await MakeRoomForMarginAsync(kind, model, admitted, loadToken).ConfigureAwait(false);
+                }
 
                 ks.Reserved = decided.Plan;
             }
@@ -1250,7 +1279,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 var draftFile = isChatSlot && llama.SpeculativeDecoding && (engineCaps?.SpeculativeDecoding ?? true) && _o.DraftModelResolver is { } resolveDraft
                     ? await resolveDraft(model, settings, loadToken).ConfigureAwait(false)
                     : null;
-                await StartWithCapFallbackAsync(sup, new EngineLaunchSpec
+                var launch = new EngineLaunchSpec
                 {
                     Kind = kind,
                     ModelId = model.ModelId,
@@ -1272,10 +1301,27 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     MemoryLimitBytes = ResolveJobMemoryLimitBytes(_limits, _hardwareProfile, placement, plan, modelBytes),
                     PreferredBackend = plannerBackend,
                     AllowCpuFallback = allowCpuFallback,
-                }, kind, loadToken).ConfigureAwait(false);
+                };
+                try
+                {
+                    await StartWithCapFallbackAsync(sup, launch, kind, loadToken).ConfigureAwait(false);
+                }
+                catch (EngineException ex) when (ex.ErrorCode == ErrorCodes.InsufficientMemory && !loadToken.IsCancellationRequested)
+                {
+                    // Out of memory although the planner said it fits: learn a margin for this model, stop the least recently
+                    // used idle engine and try once more. With nothing to stop the original error stands.
+                    if (!await EvictOneAfterOomAsync(kind, model, plan, loadToken).ConfigureAwait(false))
+                    {
+                        throw;
+                    }
+
+                    await StartWithCapFallbackAsync(sup, launch, kind, loadToken).ConfigureAwait(false);
+                }
+
                 ks.LastPlan = plan;
                 ks.Reserved = null;
                 ks.LoadedSince = _o.Time.GetUtcNow();
+                _pool.Touch(kind);
                 ks.AutoLoadPaused = false;
                 ks.ResumeRetryUsed = false;
                 ks.LastFailureCode = null;
@@ -1527,7 +1573,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         Interlocked.Increment(ref _inFlight);
         try
         {
-            await using var lease = await _o.Scheduler.AcquireAsync(new SchedulingRequest
+            await using var lease = await AcquireTrackedAsync(new SchedulingRequest
             {
                 AppId = TryItAppId,
                 Kind = ModelKinds.Chat,
@@ -1564,7 +1610,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         Interlocked.Increment(ref _inFlight);
         try
         {
-            await using var lease = await _o.Scheduler.AcquireAsync(new SchedulingRequest
+            await using var lease = await AcquireTrackedAsync(new SchedulingRequest
             {
                 AppId = TryItAppId,
                 Kind = ModelKinds.Chat,
@@ -1683,6 +1729,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         p.Map("GET", Routes.Capabilities, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Capabilities, c)));
         p.Map("GET", Routes.Models, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Models, c)));
         p.Map("GET", Routes.Performance, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Performance, c)));
+        p.Map("GET", Routes.LoadedModels, ctx => Tracked(ctx, LoadedModelsAsync));
         p.Map("GET", Routes.Health, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.Health, c)));
         p.Map("POST", Routes.EaseOff, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.EaseOffSet, c)));
         p.Map("DELETE", Routes.EaseOff, ctx => Tracked(ctx, c => Backend.HandleAsync(InferenceRoute.EaseOffClear, c)));
@@ -2077,7 +2124,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     pump?.Report(new PortalProgressEvent { Event = ProgressEvents.Queued, Position = e.Position });
                 }
             });
-            return await _o.Scheduler.AcquireAsync(ctx.CreateSchedulingRequest(kind), progress, ct).ConfigureAwait(false);
+            return await AcquireTrackedAsync(ctx.CreateSchedulingRequest(kind), progress, ct).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (!ctx.Aborted.IsCancellationRequested && !_lifetime.IsCancellationRequested)
         {
