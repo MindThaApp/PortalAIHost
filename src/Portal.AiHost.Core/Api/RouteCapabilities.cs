@@ -107,9 +107,8 @@ public static class RouteCapabilities
             return RouteClass.Music;
         }
 
-        if ((method == "GET" && path == Routes.DeviceModels) ||
-            (method == "POST" && path is Routes.DeviceModelLoad or Routes.DeviceModelUnload) ||
-            (method is "GET" or "POST" && path == Routes.DevicePlacement))
+        // Any method, so a paused device still gets device_paused here; the pipeline answers unknown methods itself.
+        if (path is Routes.DeviceModels or Routes.DeviceModelLoad or Routes.DeviceModelUnload or Routes.DevicePlacement)
         {
             return RouteClass.ModelControl;
         }

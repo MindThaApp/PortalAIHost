@@ -1802,3 +1802,42 @@ Response (`200 OK`, `application/json`):
   ]
 }
 ```
+
+## GET /host/inbox
+
+Authenticated, read-only list of the **caller's own** jobs across kinds, newest first, for apps on this PC and for
+paired devices (on the home network and through the relay; the same device signature and token rules as every other
+route). Listed as the endpoint `inbox` in `/host/capabilities` while the job routes are there. Meant for a phone's
+"what did I ask the PC for" screen.
+
+- **Whose jobs:** exactly the jobs the job lists return to the same caller, keyed by app id and device. A device never
+  sees another device's jobs or the jobs of apps on this PC, and an app on this PC never sees a device's jobs, even for
+  the same app id.
+- **Kinds:** `image` and `video` jobs, `image_upscale`, `video_upscale` and `video_join`. Jobs from before a host restart
+  are included while they are kept. Speech jobs have no per-app list yet and are not included. A device only gets the
+  kinds whose capability the owner left on (`images` for pictures and picture upscales, `video` for clips, upscales and
+  joins; docs/client-mode-v1.md 5.7).
+- **Titles only:** each item carries `id`, `kind`, `title` (a fixed label for the kind such as `Picture` or
+  `Joined video`), `status` (the job state), `created_at`, `finished_at` and `result_url`. Never the prompt, negative
+  prompt, seed, model, file name or a path. `result_url` is a relative route, present only while the job succeeded and
+  its file is still on the PC; fetch it with the same signature and token.
+- **Paging:** `limit` 1 to 100 (default 20). `before` is the `next_before` value of the previous page (a job id), or an
+  ISO 8601 time to start below. An id that is not in the caller's inbox is `400 invalid_request` (`param` `before`).
+  `next_before` is left out on the last page.
+
+Tool tokens are refused (`403 tool_scope_denied`).
+
+Response (`200 OK`, `application/json`):
+```json
+{
+  "object": "list",
+  "data": [
+    { "id": "gen_8f2c", "kind": "image", "title": "Picture", "status": "succeeded",
+      "created_at": "2026-12-11T10:00:00+00:00", "finished_at": "2026-12-11T10:01:12+00:00",
+      "result_url": "/host/image/jobs/gen_8f2c/result" },
+    { "id": "join_41aa", "kind": "video_join", "title": "Joined video", "status": "running",
+      "created_at": "2026-12-11T09:58:00+00:00" }
+  ],
+  "next_before": "join_41aa"
+}
+```
