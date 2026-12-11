@@ -982,11 +982,14 @@ public sealed partial class ClientRegistry : IClientRegistry, IAppControls, ICal
         }
     }
 
-    /// <summary>Identity of a calling program: package family name, else exe path, else process id.</summary>
+    /// <summary>
+    /// Identity of a calling program: package family name, else exe path, else process id. Windows paths compare without
+    /// case; a Linux path (it starts with '/') keeps its case, because /usr/bin/App and /usr/bin/app are different programs.
+    /// </summary>
     internal static string CallerKey(CallerIdentity caller) =>
         caller.Remote is { } remote ? "dev:" + remote.Id
         : caller.PackageFamilyName is { Length: > 0 } pfn ? "pfn:" + pfn.ToUpperInvariant()
-        : caller.ExePath is { Length: > 0 } exe ? "exe:" + exe.ToUpperInvariant()
+        : caller.ExePath is { Length: > 0 } exe ? "exe:" + (exe[0] == '/' ? exe : exe.ToUpperInvariant())
         : "pid:" + caller.ProcessId.ToString(CultureInfo.InvariantCulture);
 
     private static string CallerKeyOf(StoredClient client) =>

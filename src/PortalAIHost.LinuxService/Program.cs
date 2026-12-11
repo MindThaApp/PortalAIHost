@@ -1,4 +1,6 @@
+using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Portal.AiHost.Contracts;
@@ -132,8 +134,30 @@ internal static class Program
     {
         _ = args;
         var paths = Paths();
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        using var request = new HttpRequestMessage(method, "http://127.0.0.1:" + StatusPort() + path);
+        var port = StatusPort();
+
+        // The admin token goes to whatever listens on the port, so first make sure that is this user's host and not a
+        // program another local user started on the same port while the host was down.
+        if (ProcNet.CurrentUid() is not { } uid)
+        {
+            return Fail("Cannot read this process's user id from /proc; refusing to talk to the host.");
+        }
+
+        switch (ProcNet.LoopbackListenerOwner(ProcNet.ReadTcpRows(), port, uid))
+        {
+            case ProcNet.ListenerOwner.None:
+                return Fail($"Nothing listens on 127.0.0.1:{port}; is the host running as this user?");
+            case ProcNet.ListenerOwner.OtherUser:
+                return Fail($"127.0.0.1:{port} is held by a program of another user, not by this user's host; refusing to send it anything.");
+        }
+
+        using var handler = new SocketsHttpHandler
+        {
+            UseProxy = false,
+            ConnectCallback = (context, ct) => ConnectToOwnListenerAsync(context.DnsEndPoint.Port, uid, ct),
+        };
+        using var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
+        using var request = new HttpRequestMessage(method, "http://127.0.0.1:" + port + path);
         if (auth)
         {
             var tokenFile = Path.Combine(paths.SecretsFolder, StatusServer.AdminTokenFileName);
@@ -145,7 +169,17 @@ internal static class Program
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", File.ReadAllText(tokenFile).Trim());
         }
 
-        using var response = await http.SendAsync(request).ConfigureAwait(false);
+        HttpResponseMessage response;
+        try
+        {
+            response = await http.SendAsync(request).ConfigureAwait(false);
+        }
+        catch (HttpRequestException ex) when (ex.InnerException is IOException inner)
+        {
+            return Fail("portal-ai-host: " + inner.Message);
+        }
+
+        using var ownedResponse = response;
         var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
         {
@@ -154,6 +188,32 @@ internal static class Program
 
         Console.Out.WriteLine(format is not null && JsonNode.Parse(body) is JsonObject o ? format(o) : body);
         return 0;
+    }
+
+    /// <summary>
+    /// Connects to the status port and checks, before any byte is sent, that the accepted end of this very connection
+    /// belongs to <paramref name="uid"/> (an accepted socket carries its listener's user id in <c>/proc/net/tcp</c>).
+    /// This closes the gap between the listener check above and the connection.
+    /// </summary>
+    private static async ValueTask<Stream> ConnectToOwnListenerAsync(int port, int uid, CancellationToken ct)
+    {
+        var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+        try
+        {
+            await socket.ConnectAsync(new IPEndPoint(IPAddress.Loopback, port), ct).ConfigureAwait(false);
+            if (socket.RemoteEndPoint is not IPEndPoint server || socket.LocalEndPoint is not IPEndPoint client ||
+                ProcNet.ServerSideUid(ProcNet.ReadTcpRows(), server, client) != uid)
+            {
+                throw new IOException($"The program on 127.0.0.1:{port} does not run as this user; refusing to send it anything.");
+            }
+
+            return new NetworkStream(socket, ownsSocket: true);
+        }
+        catch
+        {
+            socket.Dispose();
+            throw;
+        }
     }
 
     private static string Pair(JsonObject o) =>

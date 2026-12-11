@@ -51,6 +51,44 @@ public sealed class ProcAndHardwareTests
     }
 
     [LinuxFact]
+    public void Resolver_finds_the_owner_only_when_the_socket_uid_matches_the_process_uid()
+    {
+        using var s = new Scratch();
+        s.Write("self/status", "Uid:\t1000\t1000\t1000\t1000\n");
+        s.Write("net/tcp", Tcp);
+        s.Write("43/status", "Uid:\t1000\t1000\t1000\t1000\n");
+        Directory.CreateDirectory(s.Combine("43", "fd"));
+        File.CreateSymbolicLink(s.Combine("43", "fd", "7"), "socket:[12345]");
+        File.CreateSymbolicLink(s.Combine("43", "exe"), "/usr/bin/Some-App");
+        var r = new LinuxCallerIdentityResolver(s.Path);
+        var client = new IPEndPoint(IPAddress.Loopback, 0xA4F2);
+        var server = new IPEndPoint(IPAddress.Loopback, 0xA2B0);
+
+        var found = r.Resolve(client, server);
+        Assert.NotNull(found);
+        Assert.Equal(43, found!.ProcessId);
+        Assert.Equal("/usr/bin/Some-App", found.ExePath);
+        Assert.True(found.SameUser);
+
+        // The row says uid 1000; a process running as another uid holding that inode is not trusted.
+        s.Write("43/status", "Uid:\t1001\t1001\t1001\t1001\n");
+        Assert.Null(r.Resolve(client, server));
+    }
+
+    [LinuxFact]
+    public void Resolver_refuses_when_no_process_holds_the_socket()
+    {
+        using var s = new Scratch();
+        s.Write("self/status", "Uid:\t1000\t1000\t1000\t1000\n");
+        s.Write("net/tcp", Tcp);
+        s.Write("43/status", "Uid:\t1000\t1000\t1000\t1000\n");
+        Directory.CreateDirectory(s.Combine("43", "fd"));
+        File.CreateSymbolicLink(s.Combine("43", "fd", "7"), "socket:[99999]");
+        var r = new LinuxCallerIdentityResolver(s.Path);
+        Assert.Null(r.Resolve(new IPEndPoint(IPAddress.Loopback, 0xA4F2), new IPEndPoint(IPAddress.Loopback, 0xA2B0)));
+    }
+
+    [LinuxFact]
     public void Uid_is_read_from_status()
     {
         using var s = new Scratch();

@@ -8,7 +8,8 @@ namespace Portal.AiHost.Platform.Linux;
 /// Maps a loopback TCP connection to the calling process: the connection's socket inode comes from
 /// <c>/proc/net/tcp</c>, the owning process from the <c>/proc/&lt;pid&gt;/fd</c> links. There are no packages on Linux, so a
 /// caller is never "verified" or a Portal app; it is identified by its exe path and by whether it runs as the same user.
-/// Fails closed: when no owner is found the request is refused.
+/// Fails closed: when no owner is found, when the socket's uid in <c>/proc/net/tcp</c> differs from the owning process's
+/// uid, or when the process no longer holds the socket after its exe was read (a recycled pid), the request is refused.
 /// </summary>
 public sealed class LinuxCallerIdentityResolver : ICallerIdentityResolver
 {
@@ -30,19 +31,29 @@ public sealed class LinuxCallerIdentityResolver : ICallerIdentityResolver
             return null;
         }
 
-        var inode = FindInode(remote, local);
-        if (inode is null)
+        var row = FindRow(remote, local);
+        if (row is null)
         {
             return null;
         }
 
-        var pid = FindOwnerPid(inode.Value);
-        return pid is { } p ? Describe(p) : null;
+        if (FindOwnerPid(row.Inode) is not { } pid)
+        {
+            return null;
+        }
+
+        var (identity, uid) = DescribeWithUid(pid);
+
+        // The socket must belong to the same user as the process we found, and that process must still hold the socket
+        // after its exe link was read: otherwise the pid may have ended and been reused by another program in between.
+        return uid is { } u && u == row.Uid && ProcessHoldsInode(PidFolder(pid), row.Inode) ? identity : null;
     }
 
-    public CallerIdentity Describe(int processId)
+    public CallerIdentity Describe(int processId) => DescribeWithUid(processId).Identity;
+
+    private (CallerIdentity Identity, int? Uid) DescribeWithUid(int processId)
     {
-        var dir = Path.Combine(_procRoot, processId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        var dir = PidFolder(processId);
         string? exe = null;
         try
         {
@@ -53,35 +64,14 @@ public sealed class LinuxCallerIdentityResolver : ICallerIdentityResolver
         }
 
         var uid = ReadUid(Path.Combine(dir, "status"));
-        return new CallerIdentity(processId, null, exe, Verified: false, SameUser: uid is { } u && u == _hostUid && _hostUid >= 0);
+        return (new CallerIdentity(processId, null, exe, Verified: false, SameUser: uid is { } u && u == _hostUid && _hostUid >= 0), uid);
     }
 
-    private long? FindInode(IPEndPoint remote, IPEndPoint local)
-    {
-        foreach (var file in new[] { "tcp", "tcp6" })
-        {
-            string[] lines;
-            try
-            {
-                lines = File.ReadAllLines(Path.Combine(_procRoot, "net", file));
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                continue;
-            }
+    private string PidFolder(int pid) => Path.Combine(_procRoot, pid.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-            // The client's end is the row's local address (that process owns the socket we want).
-            foreach (var row in ProcNet.ParseTcp(lines))
-            {
-                if (SameEndPoint(row.Local, remote) && SameEndPoint(row.Remote, local))
-                {
-                    return row.Inode;
-                }
-            }
-        }
-
-        return null;
-    }
+    private ProcNet.TcpRow? FindRow(IPEndPoint remote, IPEndPoint local) =>
+        // The client's end is the row's local address (that process owns the socket we want).
+        ProcNet.ReadTcpRows(_procRoot).FirstOrDefault(row => ProcNet.SameEndPoint(row.Local, remote) && ProcNet.SameEndPoint(row.Remote, local));
 
     private int? FindOwnerPid(long inode)
     {
@@ -97,29 +87,36 @@ public sealed class LinuxCallerIdentityResolver : ICallerIdentityResolver
 
         foreach (var dir in pids)
         {
-            try
+            if (ProcessHoldsInode(dir, inode))
             {
-                foreach (var fd in Directory.EnumerateFileSystemEntries(Path.Combine(dir, "fd")))
-                {
-                    if (ProcNet.SocketInode(new FileInfo(fd).LinkTarget) == inode)
-                    {
-                        return int.Parse(Path.GetFileName(dir), System.Globalization.CultureInfo.InvariantCulture);
-                    }
-                }
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // Another user's process, or one that just ended.
+                return int.Parse(Path.GetFileName(dir), System.Globalization.CultureInfo.InvariantCulture);
             }
         }
 
         return null;
     }
 
-    private static bool SameEndPoint(IPEndPoint a, IPEndPoint b) =>
-        a.Port == b.Port && Normalize(a.Address).Equals(Normalize(b.Address));
+    private static bool ProcessHoldsInode(string pidFolder, long inode)
+    {
+        try
+        {
+            foreach (var fd in Directory.EnumerateFileSystemEntries(Path.Combine(pidFolder, "fd")))
+            {
+                if (ProcNet.SocketInode(new FileInfo(fd).LinkTarget) == inode)
+                {
+                    return true;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Another user's process, or one that just ended.
+        }
 
-    private static IPAddress Normalize(IPAddress a) => a.IsIPv4MappedToIPv6 ? a.MapToIPv4() : a;
+        return false;
+    }
+
+    private static IPAddress Normalize(IPAddress a) => ProcNet.Normalize(a);
 
     /// <summary>The real uid from a <c>status</c> file ("Uid:\treal\teffective\t...").</summary>
     internal static int? ReadUid(string statusPath)
