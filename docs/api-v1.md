@@ -176,6 +176,21 @@ id that served the request) and `X-Portal-Capabilities-Revision`. When the revis
     Their deadlines still apply. Pausing is not revoking: your token stays valid, so keep it.
   - Read your own state from `client.paused` and `client.priority` in `GET /host/status`.
 
+#### Batch work waits while the PC is busy
+
+- While a game or another program keeps the graphics card busy, the host holds **new batch-priority work**
+  (`X-Portal-Priority: batch`): chat, embeddings and rerank. The user's settings decide when this applies ("pause
+  video jobs while gaming" and "pause batch work while the GPU is busy"; battery and the overnight window hold batch
+  work in the same way).
+- Held requests stay in the queue and start on their own when the PC is free again, in the usual order (priority,
+  then apps take turns). The host then warms up the model the next held request needs, once, in the background.
+- Interactive requests are never held, and a request that is already running is never stopped.
+- A held request still honours its deadline (`504 deadline_exceeded`, `details.phase` `queued`), your cancel, and host
+  shutdown (`503 host_stopping`). There is no new error code. Batch requests held longer than 5 minutes are **not**
+  promoted to interactive while the hold lasts.
+- `queue.paused_for_gpu` in `GET /host/status` is `true` while the hold is because the PC is busy; `waiting_batch`
+  counts the held requests.
+
 ## 5. Errors
 
 All errors use the OpenAI shape, with two optional extras:
@@ -247,6 +262,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 503 | `backend_unavailable` | `unavailable` | yes | Models from other apps only: the app that serves the model (for example Ollama or LM Studio) is not answering, needs a key, or answered in a way the host refuses. `details.backend` is the backend id, `details.reason` is `not_running`, `needs_key` or `error`; `retry_after_ms` is set. Nothing else was tried. Ask the user to start that app, or pick another model. |
 | 400 | `feature_not_supported` | `invalid_request_error` | no | Models from other apps only: the request needs something the app does not report for that model (`tools`, `json_schema` output, pictures, embeddings, or chat with an embedding model). `param` names the field. Unknown counts as not supported; the user can tick a feature in the host. |
 | 403 | `external_models_not_allowed` | `permission_error` | no | The request names a model from another app, and the user has not allowed your app to use them (off by default, per app). Tool tokens and paired devices never may. Use the host's own model (`default`). |
+| 500 | `interrupted_by_restart` | `server_error` | yes | Only in a job's `error`: the host stopped (crash or restart) while the job was running, or could not queue it again. Start the job again. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -277,7 +293,8 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
     "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                    "load_progress": 0.0, "keep_loaded": false, "idle_unload_seconds": 600 }
   },
-  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+  "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+             "paused_for_gpu": false },
   "hardware": {
     "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
     "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ]
@@ -293,6 +310,9 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   next request loads it), `no_model`, `downloading` (no usable model yet) or `error`.
 - `client.paused` is `true` while the user has paused your app (new generation requests get `403 app_paused`).
   `client.priority` is `high`, `normal` or `low`.
+- `queue.paused_for_gpu` is `true` while batch-priority requests are held because the PC is busy: a game or another
+  program is using the graphics card. Missing (read as `false`) on older hosts. See
+  [Batch work waits while the PC is busy](#batch-work-waits-while-the-pc-is-busy).
 - `serves_from`, `route` and `paired_pc_name` say where chats are served from right now; see
   [Where chats are served from](#where-chats-are-served-from).
 - `models.<kind>.state` is one of `unloaded`, `loading`, `loaded`, `failed` or `not_installed`. The keys under
@@ -771,7 +791,14 @@ the engine's defaults for the model family.
   `404 not_found`). Video: the first frame (image to video), only for models that support it. Image: the picture to
   rework (image to image), with `strength` (0-1: how much of it is replaced; omitted is 0.75). Image jobs without a
   `width` and `height` keep the picture's size, rounded down to a multiple of 16.
-- `mask_image` (inpaint; image jobs with an `init_image` only): a PNG of exactly the same size as `init_image`, base64
+- `init_upload`: the id (`upl_...`) of this app's finished picture upload, as the start picture of an image job (the same
+  as `init_image` with an upload id; on a video job it is the first frame). Send `init_image` or `init_upload`, not both
+  (`400 invalid_request`, `param: "init_upload"`). A value that is not an upload id is `400 invalid_request`; an unknown,
+  expired or another app's upload is `404 not_found`, `param: "init_upload"`. `GET /host/capabilities` lists
+  `generation.init_upload: true` while images can run.
+- `inpaint_mode`: `original` (the default and the only value now: pixels outside the mask are kept). Any other value is
+  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported; `generation.inpaint_fill: false` says `fill` is not available yet.
+- `mask_image` (inpaint; image jobs with an `init_image` or `init_upload` only): a PNG of exactly the same size as `init_image`, base64
   or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
   whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
   is `400 invalid_request` (`param: "mask_image"`).
@@ -838,6 +865,14 @@ the engine's defaults for the model family.
   folder) under new unique names; nothing is ever overwritten. A job's partial output stays in its own work folder
   until it finishes, and cancel or failure delete only that partial file. Model files are never touched.
 - Poll `GET /host/{kind}/jobs/{id}` every 1-2 seconds while a job runs, and less often while it is queued.
+- **Jobs across a restart.** Image, video and image upscale jobs are recorded in the host's data folder at each state
+  change. After the host restarts (or crashes), `GET` of a job from before still answers for 24 hours after it ended:
+  a finished job keeps its state and result; a job that was **running** is `failed` with `error.code`
+  `interrupted_by_restart` (its partial output is kept in `generated\recovered`, never deleted); a job that was
+  **queued** is queued again under the same id (also after a quit from the tray), or `failed` with the reason when
+  it cannot be (for example `model_not_installed`, or `interrupted_by_restart` when its request held an inline picture
+  too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales resume
+  from their last finished segment (see "Video upscales").
 
 ### Video director modes (start and end frames, extend, references)
 
@@ -1755,7 +1790,7 @@ Use these messages to change them; generic `settings.set` preserves the host-own
 
 ## GET /v1/events/feed
 
-Authenticated loopback-only read-only feed of recent host engine/job events (titles and status only — never prompt or document content).
+Authenticated read-only feed of recent host engine/job events, for apps on this PC and for paired devices (the same device signature and token rules as every other route). Listed as the endpoint `events.feed` in `/host/capabilities` (titles and status only — never prompt or document content).
 
 Response (`200 OK`, `application/json`):
 ```json

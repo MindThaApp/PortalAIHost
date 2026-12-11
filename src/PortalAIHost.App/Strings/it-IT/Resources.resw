@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Crea un codice per associare un nuovo dispositivo</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Invia report di arresto anomalo per aiutare a risolvere i problemi</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Consenti a un dispositivo di scaricare un modello usato dalle tue app</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Usa un server Automatic1111 o Forge WebUI in esecuzione su questo PC o sulla rete locale come backend di generazione. Portal AI Host non lo avvia né lo installa mai.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Attivato</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abilita Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Attiva per rendere disponibili i modelli Automatic1111 o Forge installati come motori di generazione di immagini.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Modelli disponibili</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Nessun modello ancora caricato. Fai clic su Verifica connessione mentre Automatic1111 / Forge è in esecuzione.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Salva</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salva le impostazioni di Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Verifica connessione</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verifica la connessione ed elenca i modelli disponibili.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL del server</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL server Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Inserisci un indirizzo di loopback (http://127.0.0.1:7860) o della rete locale.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge ha restituito un errore ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge ha restituito una risposta imprevista.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Inserisci un indirizzo http:// di loopback o della rete locale valido (ad esempio http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Non ancora verificato</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Non in linea</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>In linea (1 modello)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>In linea ({0} modelli)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanta animazione viene usata</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Consenti di raggiungere il PC di casa tramite il relay quando sei fuori</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Riprova a caricare l'elenco dei modelli</value></data>
@@ -1790,6 +1814,16 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Disattivato</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Non disponibile</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Nessun modello installato. La creazione di musica comparirà qui quando sarà disponibile un modello.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Cancella i risultati musicali</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Elimina i file di musica e stem creati da questo host per le app. Le copie salvate altrove non vengono toccate.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cancella i risultati musicali</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Elimina i file di musica e stem creati da questo host per le app. Le copie salvate altrove non vengono toccate.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Cancellare i risultati musicali?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Verranno eliminati definitivamente {0} file ({1}) creati da Portal AI Host per lavori di musica e stem. Le copie salvate altrove non vengono toccate.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Elimina i file</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Non ci sono risultati musicali da cancellare.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Eliminati {0} file, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Impossibile cancellare i risultati musicali.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Codice di stato: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Rimuovi</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Mantieni</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Non è stato possibile salvare l'elenco. Riprova.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Usa modelli sul posto e file divisi</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Collega file di modelli esistenti senza copiarli, rileva i modelli condivisi tra la versione Store e quella portatile e carica insieme i modelli GGUF divisi in più parti.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Migliore uso della GPU e log del motore</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Sulle GPU AMD con memoria condivisa, l'host legge il budget reale di memoria grafica per caricare i modelli grandi su Vulkan anziché sul processore, e mantiene log chiari del motore.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Scheda Download e app Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>I download ora si trovano in una propria scheda nella pagina Modelli mentre la Home resta essenziale, e una nuova pagina delle app Portal aiuta a trovare le app compatibili.</value></data>
 </root>

@@ -87,9 +87,9 @@ których licencje pozwalają na użytek komercyjny (Apache 2.0 lub MIT).
 
 Bez nazw produktów innych firm w słowach kluczowych (zasada Store 10.1.3).
 
-## Co nowego w tej wersji (1.0.11)
+## Co nowego w tej wersji (1.0.12)
 
-Host może teraz także używać modeli z innych aplikacji AI, które już działają na tym komputerze. Funkcja jest domyślnie wyłączona, dociera tylko do aplikacji na tym komputerze, a zgodę wyraża się osobno dla każdej aplikacji. Ustawienia otwierają się teraz na stronie głównej z kartami stanu na żywo i polem wyszukiwania, a każdą stronę można zresetować przyciskiem Przywróć domyślne.
+Możesz teraz łączyć istniejące pliki modeli na tym komputerze bez kopiowania ich, ładować razem wieloczęściowe modele GGUF oraz porządkować pobieranie na osobnej karcie na stronie Modele. Układy AMD ze współdzieloną pamięcią odczytują teraz rzeczywisty budżet pamięci Vulkan z przejrzystymi dziennikami silnika, a nowa strona Aplikacje pomaga znaleźć zgodne aplikacje Portal.
 
 Narzędzia do obsługi głosu, tworzenia obrazów i wideo wymagają komputera z procesorem Intel lub AMD. Nie są one jeszcze dostępne na komputerach z procesorami Arm.
 

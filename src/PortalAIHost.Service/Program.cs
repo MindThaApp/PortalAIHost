@@ -73,6 +73,7 @@ internal static class Program
             Log = line => Trace.WriteLine("Portal AI Host: " + line),
         });
         var vision = CreateVision(ffmpeg);
+        var visionAddon = CreateVisionAddon();
         try
         {
             shell = await HostShell.StartAsync(new HostShellOptions
@@ -110,6 +111,10 @@ internal static class Program
                 Upscaler = new UpscaleHelperRunner(
                     Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"),
                     smartAppControl: SmartAppControl),
+                Captioner = visionAddon?.Captioner,
+                Ocr = visionAddon?.Ocr,
+                // Personal build only: the Python add-on named by PORTAL_MUSIC_ADDON. A packaged Host always gets null.
+                MusicWorker = CreateMusicWorker(),
                 FaceAnalyser = vision.Faces,
                 VisionEmbedder = vision.Embedder,
                 LlamaFeatures = () => ResolveLlamaFeatures(bundledEngineExes),
@@ -253,6 +258,40 @@ internal static class Program
     /// owner's own models may sit in PORTAL_CUSTOM_MODELS. Without the helper, ffmpeg or the models the routes answer
     /// engine_missing or model_not_installed.
     /// </summary>
+    // Personal build only: the Python add-on named by PORTAL_VISION_ADDON (caption and OCR). A packaged Host gets null.
+    private static Portal.AiHost.Core.Vision.VisionAddon? CreateVisionAddon() =>
+        Portal.AiHost.Core.Vision.VisionAddonLocator.Folder(HostPaths.IsPackaged, Environment.GetEnvironmentVariable) is { } root
+            ? new Portal.AiHost.Core.Vision.VisionAddon(
+                new Portal.AiHost.Core.Vision.VisionAddonInstall(root,
+                    Portal.AiHost.Core.Vision.VisionAddonLocator.CustomModels(HostPaths.IsPackaged, Environment.GetEnvironmentVariable),
+                    line => Trace.WriteLine("Portal AI Host: " + line)),
+                new Portal.AiHost.Core.Vision.VisionAddonOptions
+                {
+                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    Contain = process =>
+                    {
+                        var job = new JobObject();
+                        job.Assign(process);
+                        return job;
+                    },
+                })
+            : null;
+
+    private static Portal.AiHost.Core.Music.IMusicWorker? CreateMusicWorker() =>
+        Portal.AiHost.Core.Music.MusicAddon.Resolve(HostPaths.IsPackaged, Environment.GetEnvironmentVariable, (root, custom) =>
+            new Portal.AiHost.Core.Music.AddonMusicWorker(
+                new Portal.AiHost.Core.Music.MusicAddonInstall(root, custom, line => Trace.WriteLine("Portal AI Host: " + line)),
+                new Portal.AiHost.Core.Music.AddonMusicWorkerOptions
+                {
+                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    Contain = process =>
+                    {
+                        var job = new JobObject();
+                        job.Assign(process);
+                        return job;
+                    },
+                }));
+
     private static (FaceAnalyser Faces, VisionEmbedder Embedder) CreateVision(FfmpegRunner ffmpeg)
     {
         var exe = Path.Combine(AppContext.BaseDirectory, "engine", "vision", "portal-vision.exe");

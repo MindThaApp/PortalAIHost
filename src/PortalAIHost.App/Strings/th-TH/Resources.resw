@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สร้างรหัสเพื่อจับคู่อุปกรณ์ใหม่</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อช่วยแก้ไขปัญหา</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้อุปกรณ์ยกเลิกการโหลดโมเดลที่แอปของคุณเองกำลังใช้อยู่</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>ใช้เซิร์ฟเวอร์ Automatic1111 หรือ Forge WebUI ที่ทำงานอยู่บนพีซีเครื่องนี้หรือเครือข่ายท้องถิ่นเป็นแบ็กเอนด์การสร้าง Portal AI Host จะไม่เปิดใช้งานหรือติดตั้งให้โดยเด็ดขาด</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เปิดใช้งาน Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดใช้งานเพื่อแสดงโมเดล Automatic1111 หรือ Forge ที่ติดตั้งไว้เป็นเอนจินสร้างภาพ</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>โมเดลที่พร้อมใช้งาน</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>ยังไม่มีโมเดลที่โหลด คลิก ทดสอบการเชื่อมต่อ ขณะที่ Automatic1111 / Forge กำลังทำงานอยู่</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บันทึกการตั้งค่า Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>ทดสอบการเชื่อมต่อ</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ทดสอบการเชื่อมต่อและแสดงรายการโมเดลที่มีอยู่</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL ของเซิร์ฟเวอร์</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL เซิร์ฟเวอร์ Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ป้อนที่อยู่ลูปแบ็ก (http://127.0.0.1:7860) หรือที่อยู่เครือข่ายท้องถิ่น</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge ส่งคืนข้อผิดพลาด ({0})</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge ส่งคืนการตอบสนองที่ไม่คาดคิด</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>ป้อนที่อยู่ http:// ของลูปแบ็กหรือเครือข่ายท้องถิ่นที่ถูกต้อง (เช่น http://127.0.0.1:7860)</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>ปิดอยู่</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>ยังไม่ได้ทดสอบ</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>ออฟไลน์</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>ออนไลน์ (1 โมเดล)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>ออนไลน์ ({0} โมเดล)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ปริมาณแอนิเมชันที่ใช้</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>อนุญาตให้เข้าถึง PC ที่บ้านผ่านรีเลย์เมื่ออยู่นอกบ้าน</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลองโหลดรายการโมเดลอีกครั้ง</value></data>
@@ -1790,6 +1814,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>ปิดอยู่</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>ยังไม่ได้ติดตั้งโมเดล การสร้างเพลงจะปรากฏที่นี่เมื่อมีโมเดลพร้อมใช้งาน</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>ล้างผลลัพธ์เพลง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลบไฟล์เพลงและสเต็มที่โฮสต์นี้สร้างให้แอป สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ล้างผลลัพธ์เพลง</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลบไฟล์เพลงและสเต็มที่โฮสต์นี้สร้างให้แอป สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>ล้างผลลัพธ์เพลงหรือไม่</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>การทำเช่นนี้จะลบไฟล์ {0} ไฟล์ ({1}) ที่ Portal AI Host สร้างสำหรับงานเพลงและสเต็มอย่างถาวร สำเนาที่คุณบันทึกไว้ที่อื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>ลบไฟล์</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>ไม่มีผลลัพธ์เพลงให้ล้าง</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>ลบแล้ว {0} ไฟล์ ({1})</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>ไม่สามารถล้างผลลัพธ์เพลงได้</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>รหัสสถานะ: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>ลบ</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>เก็บไว้</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>บันทึกรายการไม่ได้ ลองอีกครั้ง</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>ใช้โมเดลในตำแหน่งเดิมและไฟล์แบบแบ่งส่วน</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>เชื่อมโยงไฟล์โมเดลที่มีอยู่โดยไม่ต้องคัดลอก ค้นหาโมเดลที่ใช้ร่วมกันระหว่างเวอร์ชัน Store และแบบพกพา และโหลดโมเดล GGUF แบบหลายส่วนพร้อมกันได้</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>การจัดวาง GPU และบันทึกการทำงานที่ดีขึ้น</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>บน GPU ของ AMD ที่ใช้หน่วยความจำร่วมกัน โฮสต์จะอ่านงบหน่วยความจำกราฟิกจริงเพื่อโหลดโมเดลขนาดใหญ่บน Vulkan แทนซีพียู พร้อมบันทึกการทำงานที่ชัดเจน</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>แท็บดาวน์โหลดและแอป Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>การดาวน์โหลดอยู่ในแท็บเฉพาะของหน้าโมเดลแล้วเพื่อให้หน้าแรกกระชับ และหน้าแอป Portal ใหม่ช่วยให้คุณพบแอปที่ใช้งานร่วมกันได้</value></data>
 </root>

@@ -44,7 +44,7 @@ public sealed class MusicJobTests : IAsyncLifetime
 
     private MusicService NewService(IMusicWorker? worker = null, bool packaged = false, Func<string, long?>? free = null,
         Func<int, CancellationToken, Task>? afterSave = null, Func<CancellationToken, Task>? afterSourceChunk = null,
-        Action? beforeJobStarts = null, Action<string>? log = null) => new(new MusicServiceOptions
+        Action? beforeJobStarts = null, Action<string>? log = null, Func<long?>? freeMemory = null, Func<string, bool>? paused = null) => new(new MusicServiceOptions
         {
             Scheduler = _host.Scheduler,
             Output = _output,
@@ -56,6 +56,8 @@ public sealed class MusicJobTests : IAsyncLifetime
             AfterSourceChunk = afterSourceChunk,
             BeforeJobStarts = beforeJobStarts,
             Log = log,
+            FreeMemoryBytes = freeMemory,
+            IsAppPaused = paused,
         });
 
     public async ValueTask DisposeAsync()
@@ -85,6 +87,48 @@ public sealed class MusicJobTests : IAsyncLifetime
         var text = await r.Content.ReadAsStringAsync();
         Assert.True(r.StatusCode == HttpStatusCode.Created, text);
         return JsonDocument.Parse(text).RootElement.GetProperty("id").GetString()!;
+    }
+
+    [Fact]
+    public async Task A_flac_job_is_encoded_by_ffmpeg_gets_its_type_and_peaks_and_the_rate_is_learned()
+    {
+        var media = new FakeMediaTools();
+        var rates = new MusicRateStore(_host.RootPath);
+        await using var service = new MusicService(new MusicServiceOptions
+        {
+            Scheduler = _host.Scheduler, Output = _output, Worker = _worker, Uploads = _uploads, FreeSpace = _ => 1L << 40,
+            Media = media, Formats = ["wav", "flac"], Rates = rates,
+        });
+        var owner = (App, ClientPrincipal.LocalDevice);
+        var created = await service.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "calm", DurationS = 6, Format = "flac", Seed = 1 }, default);
+        MusicJob job;
+        var until = DateTime.UtcNow.AddSeconds(20);
+        while ((job = service.Get(false, owner, created.Id)).State is "queued" or "running")
+        {
+            Assert.True(DateTime.UtcNow < until, "Timed out");
+            await Task.Delay(30);
+        }
+
+        Assert.Equal("succeeded", job.State);
+        var o = Assert.Single(job.Result!.Outputs);
+        Assert.Equal("audio/flac", o.ContentType);
+        Assert.EndsWith(".flac", o.Path, StringComparison.Ordinal);
+        Assert.Equal(["flac"], media.AudioEncoded);
+        Assert.InRange(o.DurationS, 5.9, 6.1);
+        Assert.Equal(MusicAudio.PeakCount, o.Peaks!.Count);
+        Assert.All(o.Peaks, p => Assert.InRange(p, 0f, 1f));
+        Assert.Contains(o.Peaks, p => p > 0.1f);
+        Assert.Null(rates.Median("ace-step-v1")); // one sample is not enough yet
+        var again = await service.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "calm", DurationS = 6, Format = "wav" }, default);
+        while (service.Get(false, owner, again.Id).State is "queued" or "running")
+        {
+            await Task.Delay(30);
+        }
+
+        Assert.All(service.Get(false, owner, again.Id).Result!.Outputs, x => Assert.Equal("audio/wav", x.ContentType));
+        // A flac job without ffmpeg is refused before anything runs.
+        await using var bare = new MusicService(new MusicServiceOptions { Scheduler = _host.Scheduler, Output = _output, Worker = _worker, Formats = ["wav"] });
+        await Assert.ThrowsAsync<ApiException>(() => bare.CreateMusicAsync(owner, new MusicJobRequest { Prompt = "x", DurationS = 6, Format = "flac" }, default));
     }
 
     private async Task<string> CreateAsync(string root, string json)
@@ -763,5 +807,38 @@ public sealed class MusicJobTests : IAsyncLifetime
             Assert.Equal(0, music.ClaimedBytes);
             Assert.Empty(_worker.Requests);
         }
+    }
+
+    [Fact]
+    public async Task MemoryFitAndPausedAppAreCheckedBeforeAnythingIsQueued()
+    {
+        _worker.Models[0] = FakeMusicWorker.AceStep with { SizeBytes = 4L << 30 };
+        var need = MusicService.MemoryNeedBytes(_worker.Models[0]);
+        Assert.Equal((long)(4L * (1L << 30) * 1.25) + (1L << 30), need);
+
+        await using (var tight = NewService(freeMemory: () => need - 1))
+        {
+            var models = tight.ListModels();
+            Assert.False(models.First(m => m.Id == "ace-step-v1").FitsThisPc);
+            var ex = await Assert.ThrowsAsync<ApiException>(() => tight.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+            Assert.Equal(ErrorCodes.InsufficientMemory, ex.Code);
+            var est = await Assert.ThrowsAsync<ApiException>(() => tight.EstimateAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+            Assert.Equal(ErrorCodes.InsufficientMemory, est.Code);
+        }
+
+        await using (var roomy = NewService(freeMemory: () => need))
+        {
+            Assert.True(roomy.ListModels().First(m => m.Id == "ace-step-v1").FitsThisPc);
+            Assert.True((await roomy.EstimateAsync(Owner, new MusicJobRequest { Prompt = "x" }, default)).FitsThisPc);
+        }
+
+        await using (var unknown = NewService(freeMemory: () => null))
+        {
+            Assert.True(unknown.ListModels().First(m => m.Id == "ace-step-v1").FitsThisPc);
+        }
+
+        await using var paused = NewService(paused: id => id == App);
+        var p = await Assert.ThrowsAsync<ApiException>(() => paused.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+        Assert.Equal(ErrorCodes.AppPaused, p.Code);
     }
 }

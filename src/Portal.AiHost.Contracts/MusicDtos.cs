@@ -159,6 +159,9 @@ public sealed class MusicOutput
     /// <summary>Additive: the file's name.</summary>
     public string? FileName { get; set; }
 
+    /// <summary>Additive: the loudest sample of each of 200 equal slices of the file (0 to 1), for drawing a waveform.</summary>
+    public List<float>? Peaks { get; set; }
+
     /// <summary>Additive, apps on this PC: the Host's own file. For reading; copy it before relying on it.</summary>
     public string? Path { get; set; }
 }

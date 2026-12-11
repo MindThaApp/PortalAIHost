@@ -54,7 +54,7 @@ public sealed class HomeLabStoreTests : IDisposable
     public void Only_homelab_json_is_written_in_the_folder()
     {
         new HomeLabStore(_dir).Save([Svc("a")]);
-        Assert.Equal([HomeLabStore.FileName], Directory.GetFiles(_dir).Select(Path.GetFileName).ToArray());
+        Assert.Equal([HomeLabStore.FileName], Directory.GetFiles(_dir).Select(p => Path.GetFileName(p) ?? "").ToArray());
     }
 
     [Fact]
@@ -71,7 +71,7 @@ public sealed class HomeLabStoreTests : IDisposable
             }));
         Assert.Throws<IOException>(() => failing.Save([Svc("a", "Second")]));
         Assert.Equal(before, File.ReadAllBytes(FilePath));
-        Assert.Equal([HomeLabStore.FileName], Directory.GetFiles(_dir).Select(Path.GetFileName).ToArray());
+        Assert.Equal([HomeLabStore.FileName], Directory.GetFiles(_dir).Select(p => Path.GetFileName(p) ?? "").ToArray());
     }
 
     [Fact]

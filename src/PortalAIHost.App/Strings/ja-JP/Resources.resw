@@ -1109,6 +1109,30 @@
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>新しいデバイスをペアリングするためのコードを作成します</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>問題の修正に役立てるため、クラッシュ レポートを送信します</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>デバイスが、自分のアプリで使用中のモデルをアンロードすることを許可します</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>この PC またはローカルネットワーク上で実行中の Automatic1111 または Forge WebUI サーバーを生成バックエンドとして使用します。Portal AI Host が起動やインストールを行うことはありません。</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>オフ</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>オン</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge を有効にする</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>オンにすると、インストール済みの Automatic1111 または Forge モデルを画像生成エンジンとして公開します。</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>利用可能なモデル</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>まだモデルが読み込まれていません。Automatic1111 / Forge の実行中に「接続をテスト」をクリックしてください。</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>保存</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Automatic1111 / Forge の設定を保存します。</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>接続をテスト</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>接続をテストして利用可能なモデルを一覧表示します。</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>サーバー URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge サーバー URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ループバック (http://127.0.0.1:7860) またはローカルネットワークアドレスを入力してください。</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge がエラーを返しました ({0})。</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge から予期しない応答が返されました。</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>有効なループバックまたはローカルネットワークの http:// アドレスを入力してください (例: http://127.0.0.1:7860)。</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>オフ</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>未テスト</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>オフライン</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>オンライン (1 モデル)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>オンライン ({0} モデル)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アニメーションの使用量です</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>外出先からリレー経由で自宅の PC に接続できるようにします</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>モデル一覧をもう一度読み込みます</value></data>
@@ -1775,6 +1799,16 @@
   <data name="Vm_Music_Off" xml:space="preserve"><value>オフ</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>利用できません</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>モデルがインストールされていません。モデルが利用可能になると、音楽の作成がここに表示されます。</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>音楽の結果を消去</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このホストがアプリ用に作成した音楽とステムのファイルを削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>音楽の結果を消去</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このホストがアプリ用に作成した音楽とステムのファイルを削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>音楽の結果を消去しますか?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Portal AI Host が音楽とステムのジョブ用に作成した {0} 個のファイル ({1}) を完全に削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>ファイルを削除</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>消去する音楽の結果はありません。</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} 個のファイル ({1}) を削除しました。</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>音楽の結果を消去できませんでした。</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>状態コード: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2134,4 +2168,10 @@
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>削除</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>残す</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>一覧を保存できませんでした。もう一度お試しください。</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>モデルのそのまま利用と分割ファイル</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>既存のモデルファイルをコピーせずにリンクし、Store 版とポータブル版の間でモデルを検出し、複数パートの分割 GGUF モデルをまとめて読み込めます。</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>GPU 配置の改善とエンジンログ</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>共有メモリ型 AMD GPU では、ホストが実際のグラフィックスメモリ予算を読み取り、大きなモデルを CPU ではなく Vulkan で読み込み、分かりやすいエンジンログを残します。</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>ダウンロードタブと Portal アプリ</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>ダウンロードはモデルページの専用タブにまとまり、ホームはすっきり保たれます。新しい Portal アプリページでは対応アプリを見つけられます。</value></data>
 </root>

@@ -96,6 +96,9 @@ public static class ErrorCodes
 
     /// <summary>The request names an external model, and the user has not allowed this app to use models from other apps.</summary>
     public const string ExternalModelsNotAllowed = "external_models_not_allowed";
+
+    /// <summary>A job's error only: the Host stopped (crash or restart) while the job was running, or could not queue it again.</summary>
+    public const string InterruptedByRestart = "interrupted_by_restart";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -176,6 +179,7 @@ public static class ErrorCatalog
         [ErrorCodes.BackendUnavailable] = new(503, ErrorTypes.Unavailable, true),
         [ErrorCodes.FeatureNotSupported] = new(400, ErrorTypes.InvalidRequest, false),
         [ErrorCodes.ExternalModelsNotAllowed] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.InterruptedByRestart] = new(500, ErrorTypes.Server, true),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

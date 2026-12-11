@@ -401,3 +401,30 @@ public sealed class FfmpegAudioDecoderTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => new FfmpegAudioDecoder(Path.Combine(Path.GetTempPath(), "nope", "ffmpeg.exe"))
             .DecodeToWavAsync([1, 2, 3], VoiceSampleFormats.Mp3, TestContext.Current.CancellationToken));
 }
+
+public sealed class FfmpegAudioArgsTests
+{
+    [Fact]
+    public void Flac_and_mp3_arguments_never_overwrite_or_copy_metadata()
+    {
+        var wav = Path.Combine(Path.GetTempPath(), "in.wav");
+        var flac = FfmpegArgs.EncodeAudio(wav, Path.Combine(Path.GetTempPath(), "out.flac"), "flac");
+        Assert.Contains("-n", flac);
+        Assert.DoesNotContain("-y", flac);
+        Assert.Equal("-1", flac[flac.ToList().IndexOf("-map_metadata") + 1]);
+        Assert.Equal("flac", flac[flac.ToList().IndexOf("-c:a") + 1]);
+        var mp3 = FfmpegArgs.EncodeAudio(wav, Path.Combine(Path.GetTempPath(), "out.mp3"), "mp3");
+        Assert.Equal("libmp3lame", mp3[mp3.ToList().IndexOf("-c:a") + 1]);
+        Assert.Equal("320k", mp3[mp3.ToList().IndexOf("-b:a") + 1]);
+        Assert.Throws<ArgumentException>(() => FfmpegArgs.EncodeAudio(wav, Path.Combine(Path.GetTempPath(), "x.aac"), "aac"));
+    }
+
+    [Fact]
+    public void The_encoder_list_decides_which_audio_formats_are_offered()
+    {
+        const string text = " A....D flac                 FLAC (Free Lossless Audio Codec)\n A....D libmp3lame           libmp3lame MP3 (MPEG audio layer 3) (codec mp3)\n V....D h264_mf              H.264 via MF\n";
+        Assert.Equal(["flac", "mp3"], FfmpegArgs.ParseAudioFormats(text));
+        Assert.Equal(["flac"], FfmpegArgs.ParseAudioFormats(" A....D flac   FLAC\n"));
+        Assert.Empty(FfmpegArgs.ParseAudioFormats(" A....D aac    AAC\n"));
+    }
+}

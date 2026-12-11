@@ -242,6 +242,75 @@ public sealed class CrashReportingTests : IDisposable
     }
 
     [Fact]
+    public void RouteAppDomainUnhandledException_handles_non_exception_and_null_objects()
+    {
+        var logs = new List<(string Src, Exception? Ex, string? Msg)>();
+        var flushed = new List<Exception?>();
+        var msgs = new List<string>();
+
+        CrashReporting.RouteAppDomainUnhandledException(
+            "non-cls-error",
+            isTerminating: false,
+            (s, e, m) => logs.Add((s, e, m)),
+            ex => flushed.Add(ex),
+            msg => msgs.Add(msg));
+
+        Assert.Single(logs);
+        Assert.Null(logs[0].Ex);
+        Assert.Equal("terminating=False", logs[0].Msg);
+        Assert.Empty(flushed);
+        Assert.Equal("AppDomain unhandled String (terminating=False)", Assert.Single(msgs));
+
+        CrashReporting.RouteAppDomainUnhandledException(
+            null,
+            isTerminating: true,
+            (s, e, m) => logs.Add((s, e, m)),
+            ex => flushed.Add(ex),
+            msg => msgs.Add(msg));
+
+        Assert.Equal(2, logs.Count);
+        Assert.Empty(flushed);
+        Assert.Single(msgs);
+    }
+
+    [Fact]
+    public void RouteUnobservedTaskException_null_is_safe_noop()
+    {
+        var logs = 0;
+        var breadcrumbs = 0;
+
+        CrashReporting.RouteUnobservedTaskException(
+            null,
+            (_, _, _) => logs++,
+            _ => breadcrumbs++);
+
+        Assert.Equal(0, logs);
+        Assert.Equal(0, breadcrumbs);
+    }
+
+    [Fact]
+    public void CrashLog_rotates_when_log_exceeds_max_size()
+    {
+        var logsDir = Path.Combine(_tempDir, "rotate-logs");
+        Directory.CreateDirectory(logsDir);
+        CrashLog.Configure(logsDir);
+
+        var logPath = CrashLog.FilePath!;
+        File.WriteAllText(logPath, new string('x', 513 * 1024));
+
+        Assert.True(CrashLog.Write("xaml-unhandled", new InvalidOperationException("after-rotate"), "fresh"));
+
+        var oldPath = Path.Combine(logsDir, "crash.old.log");
+        Assert.True(File.Exists(oldPath));
+        Assert.True(new FileInfo(oldPath).Length > 512 * 1024);
+
+        var freshContent = File.ReadAllText(logPath);
+        Assert.Contains("xaml-unhandled | fresh", freshContent, StringComparison.Ordinal);
+        Assert.Contains("InvalidOperationException: after-rotate", freshContent, StringComparison.Ordinal);
+        Assert.True(freshContent.Length < 4096);
+    }
+
+    [Fact]
     public void CaptureAndFlush_when_disabled_is_a_safe_noop()
     {
         CrashReporting.SetEnabled(false);

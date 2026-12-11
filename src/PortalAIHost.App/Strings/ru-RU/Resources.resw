@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Создать код для связывания нового устройства</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Отправлять отчёты о сбоях, чтобы помочь исправлять проблемы</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить устройству выгрузить модель, которую используют ваши приложения</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Используйте запущенный сервер Automatic1111 или Forge WebUI на этом ПК или в локальной сети в качестве бэкенда генерации. Portal AI Host никогда не запускает и не устанавливает его.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Выкл</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Вкл</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Включить Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Включите, чтобы использовать установленные модели Automatic1111 или Forge как движки генерации изображений.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Доступные модели</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Модели ещё не загружены. Нажмите «Проверить подключение», когда сервер Automatic1111 / Forge запущен.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сохранить настройки Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Проверить подключение</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Проверить подключение и получить список доступных моделей.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL сервера</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL сервера Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Введите локальный адрес (http://127.0.0.1:7860) или адрес в локальной сети.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge вернул ошибку ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge вернул неожиданный ответ.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Введите корректный локальный или сетевой адрес http:// (например http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Выключено</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Ещё не проверялось</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Не в сети</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>В сети (1 модель)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>В сети ({0} моделей)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Насколько широко используется анимация</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Разрешить подключение к домашнему ПК через ретранслятор, когда вы вне дома</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Повторно попробовать загрузить список моделей</value></data>
@@ -1790,6 +1814,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>Выключено</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Недоступно</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Модель не установлена. Создание музыки появится здесь, когда модель станет доступна.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Очистить результаты музыки</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Удаляет файлы музыки и стемов, которые этот хост создал для приложений. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Очистить результаты музыки</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Удаляет файлы музыки и стемов, которые этот хост создал для приложений. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Очистить результаты музыки?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Будет безвозвратно удалено файлов: {0} ({1}), созданных Portal AI Host для задач музыки и стемов. Копии, сохранённые в другом месте, не затрагиваются.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Удалить файлы</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Нет результатов музыки для очистки.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Удалено файлов: {0}, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Не удалось очистить результаты музыки.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Код состояния: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Удалить</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Оставить</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Не удалось сохранить список. Повторите попытку.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Модели на месте и составные файлы</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Подключайте существующие файлы моделей без копирования, находите модели между версией из Store и портативной версией и загружайте многочастные файлы GGUF вместе.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Улучшенное размещение на GPU и журналы движка</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>На графических процессорах AMD с общей памятью узел считывает реальный бюджет видеопамяти, чтобы загружать крупные модели через Vulkan вместо процессора, и ведёт понятные журналы.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Вкладка Загрузки и приложения Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Загрузки теперь находятся на отдельной вкладке на странице Модели, а Главная остаётся компактной. Новая страница приложений Portal помогает найти совместимые приложения.</value></data>
 </root>

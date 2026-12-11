@@ -23,19 +23,25 @@ public static class HostPipeName
             return ControlPipe.NameForCurrentUser();
         }
 
-        if (root.Length == 0 || !Path.IsPathFullyQualified(root))
-        {
-            return ControlPipe.NameForCurrentUser("test-refused");
-        }
-
-        var full = Path.GetFullPath(root);
-        if (!Directory.Exists(full) || !File.Exists(Path.Combine(full, TestRootMarker)))
+        if (TryResolveMarkedTestRoot(root) is not { } full)
         {
             return ControlPipe.NameForCurrentUser("test-refused");
         }
 
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(full.ToUpperInvariant())))[..16];
         return ControlPipe.NameForCurrentUser("test-" + hash);
+    }
+
+    /// <summary>Returns the validated, marked test root path when valid, or null.</summary>
+    public static string? TryResolveMarkedTestRoot(string? root)
+    {
+        if (string.IsNullOrEmpty(root) || !Path.IsPathFullyQualified(root))
+        {
+            return null;
+        }
+
+        var full = Path.GetFullPath(root);
+        return Directory.Exists(full) && File.Exists(Path.Combine(full, TestRootMarker)) ? full : null;
     }
 }
 

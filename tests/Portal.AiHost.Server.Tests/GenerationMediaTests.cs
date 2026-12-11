@@ -19,6 +19,16 @@ internal sealed class FakeMediaTools : IMediaTools
     public byte[] Png { get; set; } = [0x89, 0x50, 0x4E, 0x47, 1, 2, 3];
 
     public bool Available => Present;
+    public List<string> AudioEncoded { get; } = [];
+
+    public Task EncodeAudioAsync(string wavPath, string outputPath, string format, CancellationToken ct)
+    {
+        AudioEncoded.Add(format);
+        File.WriteAllBytes(outputPath, [(byte)'f', (byte)'L', (byte)'a', (byte)'C', 1, 2, 3]);
+        return Task.CompletedTask;
+    }
+
+    public Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<string>>(["flac"]);
     public List<MediaEncoder> Encoders { get; } =
     [
         new() { Id = "h264_amf", Codec = "h264", Hardware = true, Vendor = "AMD", Modes = ["quality", "bitrate"] },
@@ -294,6 +304,7 @@ public sealed class GenerationMediaTests : IAsyncLifetime
         var gen = _service.Availability();
         Assert.True(gen.VideoJoins);
         Assert.True(gen.MediaEncoders);
+        Assert.False(gen.InpaintFill);
         Assert.Equal([GenerationContainers.Avi, GenerationContainers.Mp4], gen.VideoContainers);
         var token = await _host.GetTokenAsync();
         var (_, caps) = await SendAsync(HttpMethod.Get, "/host/capabilities", token);

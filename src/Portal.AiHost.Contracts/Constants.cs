@@ -331,6 +331,8 @@ public static class EndpointNames
 
     /// <summary>Listed while ffmpeg is installed (GET /host/media/encoders and the <c>encode</c> object).</summary>
     public const string MediaEncoders = "media.encoders";
+    /// <summary>Always listed: GET /v1/events/feed, a titles-only read of recent host jobs and the GPU pause (loopback apps and paired devices).</summary>
+    public const string EventsFeed = "events.feed";
     /// <summary>Listed while uploads work (POST /host/uploads; this PC's own apps only in v1).</summary>
     public const string Uploads = "uploads";
     public const string Voices = "voices";

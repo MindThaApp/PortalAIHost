@@ -1127,6 +1127,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>创建用于配对新设备的代码</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>发送崩溃报告以帮助修复问题</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许设备卸载你自己的应用正在使用的模型</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>使用此电脑或局域网上正在运行的 Automatic1111 或 Forge WebUI 服务器作为图像生成后端。Portal AI Host 从不启动或安装它。</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>关闭</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>开启</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>启用 Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>开启后可将已安装的 Automatic1111 或 Forge 模型作为图像生成引擎使用。</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>可用模型</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>尚未加载模型。请在 Automatic1111 / Forge 运行时点击“测试连接”。</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>保存</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>保存 Automatic1111 / Forge 设置。</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>测试连接</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>测试连接并列出可用模型。</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>服务器 URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge 服务器 URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>输入本地回环地址 (http://127.0.0.1:7860) 或局域网地址。</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge 返回错误 ({0})。</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge 返回了意外的响应。</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>请输入有效的回环或局域网 http:// 地址（例如 http://127.0.0.1:7860）。</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>尚未测试</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>离线</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>在线 (1 个模型)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>在线 ({0} 个模型)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>使用多少动画</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>允许你外出时通过中继访问家用电脑</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>尝试重新加载模型列表</value></data>
@@ -1793,6 +1817,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Off" xml:space="preserve"><value>已关闭</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>不可用</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>未安装模型。有可用模型后，音乐创作将显示在此处。</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>清除音乐结果</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>删除此主机为应用生成的音乐和分轨文件。你保存在其他位置的副本不会受影响。</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>清除音乐结果</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>删除此主机为应用生成的音乐和分轨文件。你保存在其他位置的副本不会受影响。</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>清除音乐结果?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>这将永久删除 Portal AI Host 为音乐和分轨任务生成的 {0} 个文件({1})。你保存在其他位置的副本不会受影响。</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>删除文件</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>没有可清除的音乐结果。</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>已删除 {0} 个文件,{1}。</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>无法清除音乐结果。</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>状态代码：{0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2152,4 +2186,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>移除</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>保留</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>无法保存列表。请重试。</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>原地使用模型与分片文件</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>无需复制即可链接现有模型文件，在商店版和便携版之间发现共享模型，并将多部分拆分的 GGUF 模型合并加载。</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>更准确的 GPU 分配与引擎日志</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>在共享内存的 AMD GPU 上，主机读取真实的显存预算，使大模型通过 Vulkan 加载而不是回退到处理器，并保留清晰的引擎日志。</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>“下载”标签页与 Portal 应用</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>下载任务现位于“模型”页面的独立标签页中，主页保持简洁；新的 Portal 应用页面可帮助你找到兼容的配套应用。</value></data>
 </root>

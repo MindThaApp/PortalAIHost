@@ -1134,6 +1134,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Create a code to pair a new device</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send crash reports to help fix problems</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Allow a device to unload a model your own apps are using</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Use a running Automatic1111 or Forge WebUI server on this PC or your local network as a generation backend. Portal AI Host never starts or installs it.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Enable Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Turn on to expose installed Automatic1111 or Forge models as image generation engines.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Available models</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>No models loaded yet. Click Test connection while Automatic1111 / Forge is running.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Save Automatic1111 / Forge settings.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Test connection</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Test connection and list available models.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Server URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge server URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Enter a loopback (http://127.0.0.1:7860) or local network address.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge returned an error ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge returned an unexpected response.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Enter a valid loopback or local network http:// address (for example http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Turned off</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Not tested yet</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Online (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Online ({0} models)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>How much animation is used</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Allow reaching the home PC through the relay when you are away</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Try loading the model list again</value></data>
@@ -1789,6 +1813,16 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Turned off</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Clear music results</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Deletes the music and stem files this host made for apps. Copies you saved elsewhere are not touched.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Clear music results</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deletes the music and stem files this host made for apps. Copies you saved elsewhere are not touched.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Clear music results?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>This permanently deletes {0} file(s) ({1}) that Portal AI Host made for music and stem jobs. Copies you saved elsewhere are not touched.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Delete files</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>There are no music results to clear.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Deleted {0} file(s), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>The music results could not be cleared.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2148,4 +2182,10 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Remove</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Keep it</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>The list could not be saved. Try again.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Use models in place and split files</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Link existing model files without copying them, discover models shared between the Store and portable Hosts, and load multi-part split GGUF models together.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Better GPU placement and engine logs</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>On shared-memory AMD GPUs, the Host reads the real graphics memory budget so large models load on Vulkan instead of falling back to the processor, and keeps clear engine logs.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Downloads tab and Portal apps</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads now live on their own tab on the Models page while Home stays focused, and a new Portal apps page helps you find compatible companion apps.</value></data>
 </root>

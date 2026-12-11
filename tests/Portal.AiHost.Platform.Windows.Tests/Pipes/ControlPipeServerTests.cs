@@ -1,6 +1,7 @@
 using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
+using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Platform.Windows.Pipes;
 
@@ -251,5 +252,76 @@ public sealed class ControlPipeServerTests
         Assert.False(ControlPipeClientPolicy.IsAllowed(server, spoofedNameOutsideDir));
         Assert.False(ControlPipeClientPolicy.IsAllowed(server, arbitrarySameUserExe));
         Assert.False(ControlPipeClientPolicy.IsAllowed(server, otherUser));
+    }
+
+    [Fact]
+    public async Task Rejected_and_cancelled_exchanges_never_leak_unobserved_io_exceptions()
+    {
+        var pipeName = "PortalAIHost.Test." + Guid.NewGuid().ToString("N");
+        await using var server = ControlPipeServer.TryStart(
+            pipeName,
+            (_, _) => Task.FromResult(ControlPipe.Ok("1")),
+            allowClientPid: _ => false)!;
+        Assert.NotNull(server);
+
+        var unobserved = new List<Exception>();
+        void OnUnobserved(object? sender, UnobservedTaskExceptionEventArgs e)
+        {
+            lock (unobserved)
+            {
+                unobserved.Add(e.Exception);
+            }
+            e.SetObserved();
+        }
+
+        TaskScheduler.UnobservedTaskException += OnUnobserved;
+        try
+        {
+            await RunRejectedPipeBurstAsync(pipeName);
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            lock (unobserved)
+            {
+                Assert.Empty(unobserved);
+            }
+        }
+        finally
+        {
+            TaskScheduler.UnobservedTaskException -= OnUnobserved;
+        }
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static async Task RunRejectedPipeBurstAsync(string pipeName)
+    {
+        for (var i = 0; i < 20; i++)
+        {
+            await using var client = await ControlPipeClient.ConnectAsync(pipeName, TimeSpan.FromSeconds(2));
+            using var cts = new CancellationTokenSource();
+            if (i % 2 == 0)
+            {
+                cts.CancelAfter(1);
+            }
+
+            try
+            {
+                await client.ExchangeAsync(ControlTypes.GetStatus, null, cts.Token);
+            }
+            catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException)
+            {
+            }
+        }
+
+        // Also cover TryItStreamAsync cancellation after the server disconnects.
+        await using var tryItClient = await ControlPipeClient.ConnectAsync(pipeName, TimeSpan.FromSeconds(2));
+        using var tryItCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(5));
+        try
+        {
+            await tryItClient.TryItStreamAsync(new ChatCompletionRequest(), (_, _) => { }, tryItCts.Token);
+        }
+        catch (Exception ex) when (ex is IOException or OperationCanceledException or ObjectDisposedException)
+        {
+        }
     }
 }

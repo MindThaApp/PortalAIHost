@@ -86,6 +86,11 @@ public static class ControlTypes
     public const string ComfyUiTest = "comfyui.test";
     public const string ComfyUiImport = "comfyui.import";
     public const string ComfyUiRemove = "comfyui.remove";
+
+    /// <summary>Automatic1111 / Forge generation backend: get config, save URL/switch, test connection / refresh models.</summary>
+    public const string A1111Get = "a1111.get";
+    public const string A1111Save = "a1111.save";
+    public const string A1111Test = "a1111.test";
     public const string GetSettings = "settings.get";
 
     /// <summary>
@@ -245,6 +250,12 @@ public static class ControlTypes
 
     /// <summary>Answers <see cref="BackendListing"/>: the switch, the saved backends with their last known models, and the profiles. No network call.</summary>
     public const string BackendsGet = "backends.get";
+
+    /// <summary>How many music and stem result files the host holds and their size. Answers <see cref="MusicResultsInfo"/>. Deletes nothing.</summary>
+    public const string MusicResultsInfoGet = "music.results_info";
+
+    /// <summary>Deletes the host's own music and stem result files (by its name pattern, nothing else). Answers <see cref="MusicResultsInfo"/> with what went.</summary>
+    public const string MusicClearResults = "music.clear_results";
 
     /// <summary>Checks the known apps on their own ports on 127.0.0.1 only (no scan). Answers <see cref="BackendProbeListing"/>. Nothing is saved.</summary>
     public const string BackendsProbe = "backends.probe";
@@ -626,6 +637,13 @@ public sealed class BackendProfileSummary
 
     /// <summary>True for a gateway app (for example Open WebUI) that may forward requests to online services.</summary>
     public bool Gateway { get; init; }
+}
+
+/// <summary>Answer of music.results_info (what is held) and music.clear_results (what was deleted).</summary>
+public sealed class MusicResultsInfo
+{
+    public int Files { get; set; }
+    public long Bytes { get; set; }
 }
 
 /// <summary>Answer of backends.probe.</summary>
@@ -1672,6 +1690,46 @@ public sealed class ComfyUiImportCommand
 public sealed class ComfyUiRemoveCommand
 {
     public string Id { get; set; } = "";
+}
+
+// ---- Automatic1111 / Forge generation backend -----------------------------------------------------------------
+
+public sealed class A1111ModelSummary
+{
+    public string Title { get; init; } = "";
+    public string ModelName { get; init; } = "";
+    public string EngineId { get; init; } = "";
+}
+
+public sealed class A1111Config
+{
+    public bool Enabled { get; init; }
+    public string Url { get; init; } = "http://127.0.0.1:7860";
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public int ModelCount { get; init; }
+    public bool IsRemote { get; init; }
+    public List<A1111ModelSummary> Models { get; init; } = [];
+}
+
+public sealed class A1111SaveCommand
+{
+    public bool Enabled { get; set; }
+    public string Url { get; set; } = "http://127.0.0.1:7860";
+}
+
+public sealed class A1111TestCommand
+{
+    public string? Url { get; set; }
+}
+
+public sealed class A1111TestResult
+{
+    public bool Reachable { get; init; }
+    public string Status { get; init; } = BackendStatuses.Unknown;
+    public int ModelCount { get; init; }
+    public string? ErrorCode { get; init; }
+    public string? Message { get; init; }
+    public List<A1111ModelSummary> Models { get; init; } = [];
 }
 
 // ---- Model discovery -----------------------------------------------------------------------------------------

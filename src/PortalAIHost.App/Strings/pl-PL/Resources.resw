@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Utwórz kod, aby sparować nowe urządzenie</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wysyłaj raporty o awariach, aby pomóc naprawiać problemy</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zezwól urządzeniu na zwolnienie modelu używanego przez Twoje własne aplikacje</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Użyj działającego serwera Automatic1111 lub Forge WebUI na tym komputerze lub w sieci lokalnej jako zaplecza generowania. Portal AI Host nigdy go nie uruchamia ani nie instaluje.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Wył.</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Wł.</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Włącz Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Włącz, aby udostępnić zainstalowane modele Automatic1111 lub Forge jako silniki generowania obrazów.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Dostępne modele</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Nie wczytano jeszcze żadnych modeli. Kliknij Testuj połączenie, gdy Automatic1111 / Forge jest uruchomiony.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zapisz ustawienia Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Testuj połączenie</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Przetestuj połączenie i wyświetl dostępne modele.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Adres URL serwera</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Adres URL serwera Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wpisz adres pętli zwrotnej (http://127.0.0.1:7860) lub sieci lokalnej.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge zwrócił błąd ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge zwrócił nieoczekiwaną odpowiedź.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Wpisz prawidłowy lokalny adres http:// (na przykład http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Wyłączone</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Jeszcze nie testowano</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Online (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Online ({0} modeli)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Jak dużo animacji jest używane</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zezwól na dotarcie do komputera domowego przez przekaźnik, gdy jesteś poza domem</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Spróbuj ponownie wczytać listę modeli</value></data>
@@ -1790,6 +1814,16 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_Music_Off" xml:space="preserve"><value>Wyłączone</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niedostępne</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Brak zainstalowanego modelu. Tworzenie muzyki pojawi się tutaj, gdy model będzie dostępny.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Wyczyść wyniki muzyki</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Usuwa pliki muzyki i ścieżek, które ten host utworzył dla aplikacji. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyczyść wyniki muzyki</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usuwa pliki muzyki i ścieżek, które ten host utworzył dla aplikacji. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Wyczyścić wyniki muzyki?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Spowoduje to trwałe usunięcie {0} plik(ów) ({1}) utworzonych przez Portal AI Host dla zadań muzyki i ścieżek. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Usuń pliki</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Brak wyników muzyki do wyczyszczenia.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Usunięto {0} plik(ów), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Nie udało się wyczyścić wyników muzyki.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Kod stanu: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Usuń</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Zachowaj</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Nie udało się zapisać listy. Spróbuj ponownie.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Używanie modeli na miejscu i pliki dzielone</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Łącz istniejące pliki modeli bez ich kopiowania, wykrywaj modele współdzielone między wersją ze Sklepu i przenośną oraz ładuj wieloczęściowe modele GGUF razem.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Lepsze użycie GPU i dzienniki silnika</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Na układach AMD ze współdzieloną pamięcią host odczytuje rzeczywisty budżet pamięci graficznej, aby duże modele ładowały się w Vulkan zamiast na procesorze, i zapisuje przejrzyste dzienniki.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Karta Pobieranie i aplikacje Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Pobieranie ma teraz własną kartę na stronie Modele, a Strona główna pozostaje przejrzysta. Nowa strona aplikacji Portal pomaga znaleźć zgodne aplikacje.</value></data>
 </root>

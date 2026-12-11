@@ -21,8 +21,20 @@ public sealed class FairSchedulerOptions
     /// <summary>The user's per-app pause and priority. Null: every app active, normal priority.</summary>
     public IAppControls? AppControls { get; init; }
 
-    /// <summary>Optional host policy gate pausing background batch jobs (e.g. battery, busy GPU, outside overnight window).</summary>
+    /// <summary>
+    /// Optional host policy gate pausing background batch jobs (e.g. battery, busy GPU or a game, outside the overnight
+    /// window). While it says pause, new batch-priority work stays queued (even past the promotion age); running work is
+    /// never stopped. Read under the scheduler lock, so it must be quick and must not call back into the scheduler. A
+    /// gate that throws counts as "no pause", so work is never stranded. Call
+    /// <see cref="FairScheduler.NotifyScheduleChanged"/> when the answer may have changed.
+    /// </summary>
     public Func<BatchScheduleDecision>? BatchGate { get; init; }
+
+    /// <summary>
+    /// Called once with the model kind when batch work that the gate held becomes free to run again, so the host can
+    /// warm that model up. Runs after the scheduler lock is released; exceptions are ignored. Must not block.
+    /// </summary>
+    public Action<string>? BatchResumed { get; init; }
 
     /// <summary>A waiting request moves up one app-priority level for every period it has waited (no starvation).</summary>
     public TimeSpan AppPriorityPromotionAge { get; init; } = TimeSpan.FromSeconds(60);
@@ -34,6 +46,9 @@ public sealed class FairSchedulerOptions
 /// <item>Interactive before batch; round-robin across app ids within a class.</item>
 /// <item>With 2 or more slots, batch never takes the last free slot.</item>
 /// <item>Batch waiting 5 min or more is promoted to interactive, so batch work is never starved.</item>
+/// <item>While the host's batch gate says pause (busy GPU, a game, battery, outside the overnight window), batch work
+/// waits in the queue, promoted or not; interactive work and running requests are untouched. Deadlines and
+/// cancellation still end held requests as usual.</item>
 /// <item>8 queued per app and 64 per host, then 429 queue_full. Deadlines end a queued request with
 /// 504 deadline_exceeded (phase queued); cancellation removes it from the queue.</item>
 /// </list>
@@ -244,21 +259,56 @@ public sealed class FairScheduler : IScheduler, IDisposable
     {
         if (!_kinds.TryGetValue(kind, out var q))
         {
-            q = new KindQueue(_options.DefaultSlots);
+            q = new KindQueue(kind, _options.DefaultSlots);
             _kinds[kind] = q;
         }
 
         return q;
     }
 
+    /// <summary>Asks the batch gate. A failing gate never holds work.</summary>
+    private bool BatchPausedLocked()
+    {
+        if (_options.BatchGate is not { } gate)
+        {
+            return false;
+        }
+
+        try
+        {
+            return gate().ShouldPause;
+        }
+#pragma warning disable CA1031 // A failing policy read must not strand queued work or break dispatch.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+            return false;
+        }
+    }
+
     /// <summary>Starts as many waiting entries as the slots allow. Called under the lock.</summary>
     private void DispatchLocked(KindQueue queue, Notes notes)
     {
         var now = _time.GetUtcNow();
+        var batchPaused = BatchPausedLocked();
+        if (batchPaused)
+        {
+            // Remember that batch work was held, so the warm-up runs once when the pause ends.
+            queue.BatchHeld |= queue.AnyWaitingBatch();
+        }
+        else if (queue.BatchHeld)
+        {
+            queue.BatchHeld = false;
+            if (queue.AnyWaitingBatch() && _options.BatchResumed is { } resumed)
+            {
+                var kind = queue.Kind;
+                notes.Report(() => resumed(kind));
+            }
+        }
+
         while (queue.Running < queue.Slots)
         {
             var free = queue.Slots - queue.Running;
-            var batchPaused = _options.BatchGate?.Invoke().ShouldPause == true;
 
             // Interactive class: interactive entries plus batch entries old enough to be promoted (unless batch is paused).
             var next = queue.NextRoundRobin(
@@ -424,15 +474,21 @@ public sealed class FairScheduler : IScheduler, IDisposable
         };
 
     /// <summary>Waiting entries of one model kind, kept per app for round-robin.</summary>
-    private sealed class KindQueue(int slots)
+    private sealed class KindQueue(string kind, int slots)
     {
         private readonly Dictionary<string, LinkedList<Entry>> _byApp = new(StringComparer.Ordinal);
 
         // Apps in turn order; the app served last moves to the end.
         private readonly LinkedList<string> _turns = new();
 
+        public string Kind { get; } = kind;
         public int Slots { get; set; } = slots;
         public int Running { get; set; }
+
+        /// <summary>True once the batch gate held waiting batch work; cleared (with one warm-up) when it lets go.</summary>
+        public bool BatchHeld { get; set; }
+
+        public bool AnyWaitingBatch() => AllWaiting().Any(e => e.Request.Priority == RequestPriority.Batch);
 
         public int WaitingFor(string appId) => _byApp.TryGetValue(appId, out var l) ? l.Count : 0;
 

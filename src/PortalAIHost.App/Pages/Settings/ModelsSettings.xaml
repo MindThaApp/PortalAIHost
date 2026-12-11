@@ -134,7 +134,7 @@
                         <ctl:ChipWrap Grid.Column="1" Spacing="4">
                             <TextBlock x:Name="Anchor_music" x:Uid="SettingsMusicHeader" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                             <ctl:InfoTip HelpKey="SettingsMusicHelp" SubjectKey="SettingsMusicHeader" />
-                            <ctl:NewBadge Since="1.0.11" />
+                            <ctl:NewBadge Since="1.0.12" />
                         </ctl:ChipWrap>
                     </Grid>
                 </ctl:SettingRow>
@@ -163,7 +163,14 @@
                     </ctl:SettingRow>
                 </StackPanel>
                 <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
-                <ctl:ChipWrap x:Name="MusicActions" Spacing="8" />
+                <ctl:ChipWrap x:Name="MusicActions" Spacing="8">
+                    <Button x:Uid="SettingsMusicClearBtn" Command="{x:Bind ViewModel.ClearMusicResultsCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsMusicClearText}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74D;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Name="SettingsMusicClearText" x:Uid="SettingsMusicClearText" />
+                        </StackPanel>
+                    </Button>
+                </ctl:ChipWrap>
             </StackPanel>
         </Border>
 

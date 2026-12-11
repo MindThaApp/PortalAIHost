@@ -174,6 +174,20 @@ public sealed class LanRemoteTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task APairedDeviceReadsTheEventsFeedWithTitlesOnly()
+    {
+        using var client = await PairAsync();
+        var token = await GetTokenAsync(client);
+        _host.Runtime.BatchScheduler.RecordJobEvent("job-7", "Summarise notes", "done");
+
+        using var feed = await _http.SendAsync(Signed(client, HttpMethod.Get, "/v1/events/feed", token: token));
+        Assert.Equal(HttpStatusCode.OK, feed.StatusCode);
+        using var doc = System.Text.Json.JsonDocument.Parse(await feed.Content.ReadAsStringAsync());
+        var item = doc.RootElement.GetProperty("events").EnumerateArray().First(e => e.GetProperty("job_id").GetString() == "job-7");
+        Assert.Equal(new[] { "job_id", "status", "timestamp", "title" }, item.EnumerateObject().Select(x => x.Name).OrderBy(x => x, StringComparer.Ordinal).ToArray());
+    }
+
+    [Fact]
     public async Task TheOfferCarriesTheQrTextTheClientScans()
     {
         var offer = _remote.StartPairing();

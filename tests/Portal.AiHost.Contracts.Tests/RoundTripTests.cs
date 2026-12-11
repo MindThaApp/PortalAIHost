@@ -69,7 +69,8 @@ public class RoundTripTests
             "embedding": { "id": "embed-small-q8", "display_name": "Small embeddings", "state": "unloaded",
                            "load_progress": 0, "keep_loaded": false, "idle_unload_seconds": 600 }
           },
-          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0 },
+          "queue": { "running": 1, "waiting": 3, "waiting_interactive": 1, "waiting_batch": 2, "yours_waiting": 0,
+                     "paused_for_gpu": false },
           "hardware": { "os": "windows", "arch": "x64", "cpu_cores": 12, "ram_bytes": 68719476736,
             "gpus": [ { "name": "AMD Radeon RX 6600", "vendor": "amd", "vram_bytes": 8589934592, "backend": "vulkan" } ] },
           "upgrade_available": false,
@@ -429,7 +430,7 @@ public class RoundTripTests
             "host_stopping", "auth_unavailable", "remote_unreachable", "device_unauthorized", "pairing_failed", "model_control_required", "model_conflict", "model_not_found", "device_paused", "device_quiet_hours", "host_busy_gaming", "device_limit_reached", "deadline_exceeded", "consent_required", "unsupported_audio", "unsupported_media", "voice_not_found", "voice_in_use", "engine_blocked_by_windows", "engine_error", "internal_error", "engine_missing", "model_not_installed", "face_not_found", "tier_unavailable", "not_paused", "decode_failed", "audio_encoder_missing",
             "audio_too_long", "insufficient_storage",
             "remote_route_refused", "token_expired", "tool_access_off", "tool_scope_denied", "tool_limit_reached",
-            "backend_unavailable", "feature_not_supported", "external_models_not_allowed",
+            "backend_unavailable", "feature_not_supported", "external_models_not_allowed", "interrupted_by_restart",
         ];
         Assert.Equal(documented.Order(), ErrorCatalog.AllCodes.Order());
         Assert.Equal(400, ErrorCatalog.Get(ErrorCodes.InvalidRequest).HttpStatus);

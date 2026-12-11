@@ -229,17 +229,17 @@ public sealed class GenerationOutputFolderTests : IDisposable
 
         var result = output.SweepStaleWork();
         Assert.Equal(7, result.Folders);
-        Assert.Equal(2, result.DeletedPartials);
+        Assert.Equal(1, result.DeletedPartials);
 
         // Finished and not empty: published under a unique name in the finished folder.
         var clip = Assert.Single(result.Published);
         Assert.Equal(output.FinishedFolder("video"), Path.GetDirectoryName(clip));
         Assert.Equal("a finished clip", File.ReadAllText(clip));
 
-        // No marker, failed, or finished but empty: kept in recovered.
-        Assert.Equal(3, result.Recovered.Count);
+        // Running when the Host stopped, no marker, failed, or finished but empty: kept in recovered.
+        Assert.Equal(4, result.Recovered.Count);
         Assert.All(result.Recovered, r => Assert.Equal(Path.Combine(output.Root, GenerationOutputFolder.RecoveredFolderName), Path.GetDirectoryName(r)));
-        Assert.Equal(["", "failed run", "no marker"], result.Recovered.Select(File.ReadAllText).Order());
+        Assert.Equal(["", "failed run", "half a picture", "no marker"], result.Recovered.Select(File.ReadAllText).Order());
 
         Assert.DoesNotContain(Directory.GetDirectories(output.WorkRoot), d => Path.GetFileName(d).StartsWith("gen_", StringComparison.Ordinal));
         Assert.Equal("keep", File.ReadAllText(Path.Combine(foreign, "output.png")));

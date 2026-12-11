@@ -66,6 +66,28 @@ public sealed class LoopbackGuardTests
         Assert.False(LoopbackGuard.IsAllowedAddress(new IPAddress(new byte[4])));
     }
 
+    [Theory]
+    [InlineData("169.254.169.254")]
+    [InlineData("169.254.170.2")]
+    [InlineData("fd00:ec2::254")]
+    [InlineData("::ffff:169.254.169.254")]
+    public void CloudMetadataAddressesAreRefused(string ip)
+    {
+        var address = IPAddress.Parse(ip);
+        Assert.True(LoopbackGuard.IsCloudMetadataAddress(address));
+        Assert.False(LoopbackGuard.IsPrivateLanAddress(address));
+        Assert.False(LoopbackGuard.IsAllowedAddress(address));
+    }
+
+    [Fact]
+    public void TheRestOfLinkLocalStaysAllowed()
+    {
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("169.254.169.253")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("169.254.170.3")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("fe80::1")));
+        Assert.True(LoopbackGuard.IsAllowedAddress(IPAddress.Parse("fd00:ec2::255")));
+    }
+
     [Fact]
     public void TheHostsOwnPortsAreRefused()
     {

@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yeni bir cihazı eşleştirmek için kod oluşturun</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sorunları düzeltmeye yardımcı olmak için çökme raporları gönderin</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bir cihazın kendi uygulamalarınızın kullandığı modeli boşaltmasına izin verin</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Bu bilgisayarda veya yerel ağınızda çalışan bir Automatic1111 veya Forge WebUI sunucusunu üretim arka ucu olarak kullanın. Portal AI Host bunu asla başlatmaz veya kurmaz.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Açık</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge'u etkinleştir</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yüklü Automatic1111 veya Forge modellerini görüntü oluşturma motoru olarak sunmak için açın.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Kullanılabilir modeller</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Henüz model yüklenmedi. Automatic1111 / Forge çalışırken Bağlantıyı test et'e tıklayın.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Automatic1111 / Forge ayarlarını kaydedin.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Bağlantıyı test et</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bağlantıyı test edin ve kullanılabilir modelleri listeleyin.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Sunucu URL'si</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge sunucu URL'si</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir geri döngü (http://127.0.0.1:7860) veya yerel ağ adresi girin.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge bir hata döndürdü ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge beklenmeyen bir yanıt döndürdü.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Geçerli bir geri döngü veya yerel ağ http:// adresi girin (örneğin http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Henüz test edilmedi</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Çevrimdışı</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Çevrimiçi (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Çevrimiçi ({0} model)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ne kadar animasyon kullanılacağı</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Dışarıdayken ev PC'sine röle üzerinden ulaşılmasına izin verin</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Model listesini yeniden yüklemeyi deneyin</value></data>
@@ -1790,6 +1814,16 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_Music_Off" xml:space="preserve"><value>Kapalı</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Model yüklü değil. Bir model kullanılabilir olduğunda müzik oluşturma burada görünecek.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Müzik sonuçlarını temizle</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Bu ana bilgisayarın uygulamalar için oluşturduğu müzik ve stem dosyalarını siler. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Müzik sonuçlarını temizle</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu ana bilgisayarın uygulamalar için oluşturduğu müzik ve stem dosyalarını siler. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Müzik sonuçları temizlensin mi?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Portal AI Host'un müzik ve stem işleri için oluşturduğu {0} dosya ({1}) kalıcı olarak silinecek. Başka yere kaydettiğiniz kopyalara dokunulmaz.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Dosyaları sil</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Temizlenecek müzik sonucu yok.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} dosya silindi, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Müzik sonuçları temizlenemedi.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Durum kodu: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Kaldır</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Tut</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Liste kaydedilemedi. Yeniden deneyin.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Modelleri yerinde kullanma ve bölünmüş dosyalar</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Mevcut model dosyalarını kopyalamadan bağlayın, Mağaza ve taşınabilir sürümler arasındaki modelleri bulun ve çok parçalı GGUF modellerini birlikte yükleyin.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Daha iyi GPU yerleşimi ve motor günlükleri</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Paylaşımlı bellekli AMD GPU'larda Ana Bilgisayar gerçek grafik belleği bütçesini okuyarak büyük modelleri işlemci yerine Vulkan ile yükler ve net motor günlükleri tutar.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>İndirmeler sekmesi ve Portal uygulamaları</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>İndirmeler artık Modeller sayfasındaki kendi sekmesinde yer alır ve Ana Sayfa sade kalır; yeni Portal uygulamaları sayfası uyumlu uygulamaları bulmanıza yardımcı olur.</value></data>
 </root>

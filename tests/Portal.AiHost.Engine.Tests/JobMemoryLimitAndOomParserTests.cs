@@ -143,6 +143,57 @@ public sealed class JobMemoryLimitAndOomParserTests
         Assert.False(EngineSupervisor.DidJobMemoryCapRejectAllocation(null, 32 * GiB, stderr));
     }
 
+    [Fact]
+    public void TryExtractFailedAllocationBytes_returns_largest_positive_size_or_null()
+    {
+        string[] stderr =
+        [
+            "ggml_vulkan: Device memory allocation of size 536870912 failed.",
+            "ggml_vulkan: Device memory allocation of size 1006632960 failed.",
+            "ggml_vulkan: Device memory allocation of size 0 failed.",
+        ];
+
+        Assert.Equal(1006632960L, LlamaLoadErrorParser.TryExtractFailedAllocationBytes(stderr));
+        Assert.Null(LlamaLoadErrorParser.TryExtractFailedAllocationBytes(["normal startup line", "model loaded"]));
+    }
+
+    [Theory]
+    [InlineData("VK_ERROR_OUT_OF_HOST_MEMORY", true)]
+    [InlineData("ggml_vulkan: buffer alloc failed", true)]
+    [InlineData("unable to allocate 4096 MiB for KV cache", true)]
+    [InlineData("ggml_vulkan: Found 1 Vulkan devices", false)]
+    [InlineData("llama_model_load: loaded meta data with 24 key-value pairs", false)]
+    public void IsOutOfMemoryLine_handles_additional_oom_and_non_oom_lines(string line, bool expected)
+    {
+        Assert.Equal(expected, LlamaLoadErrorParser.IsOutOfMemoryLine(line));
+    }
+
+    [Fact]
+    public void JobObject_memory_limit_and_peak_memory_query_lifecycle()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        using var job = new JobObject();
+        Assert.Null(job.MemoryLimitBytes);
+
+        var peakBefore = job.TryGetPeakMemoryUsed();
+        Assert.NotNull(peakBefore);
+        Assert.True(peakBefore!.Value >= 0);
+
+        Assert.True(job.SetMemoryLimit(4L * GiB));
+        Assert.Equal(4L * GiB, job.MemoryLimitBytes);
+
+        Assert.True(job.SetMemoryLimit(null));
+        Assert.Null(job.MemoryLimitBytes);
+
+        job.Dispose();
+        Assert.Null(job.TryGetPeakMemoryUsed());
+        Assert.Throws<ObjectDisposedException>(() => job.SetMemoryLimit(4L * GiB));
+    }
+
     private sealed class TempDir : IDisposable
     {
         public string Path { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PortalAiHost-Tests-" + Guid.NewGuid().ToString("N"));

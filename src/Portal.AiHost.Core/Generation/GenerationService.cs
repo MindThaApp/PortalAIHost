@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Api;
+using Portal.AiHost.Core.Backends.A1111;
 using Portal.AiHost.Core.Backends.ComfyUi;
 using Portal.AiHost.Core.Catalogue;
 using Portal.AiHost.Core.Planning;
@@ -93,6 +94,12 @@ public sealed class GenerationServiceOptions
     /// <summary>Optional ComfyUI generation backend. Null: no ComfyUI workflows.</summary>
     public ComfyUiBackend? ComfyUi { get; init; }
 
+    /// <summary>Optional Automatic1111 / Forge generation backend. Null: no A1111/Forge engines.</summary>
+    public A1111Backend? A1111 { get; init; }
+
+    /// <summary>True when offline remote backends should fall back to this PC's local generation engine.</summary>
+    public Func<bool>? FallbackToLocal { get; init; }
+
     /// <summary>Optional read-only LoRA folders (e.g. ComfyUI loras / watched folders) searched for Lightning LoRAs.</summary>
     public IReadOnlyList<string>? LoraFolders { get; init; }
 
@@ -101,6 +108,11 @@ public sealed class GenerationServiceOptions
 
     /// <summary>Host log sink (never prompt text).</summary>
     public Action<string>? Log { get; init; }
+
+    /// <summary>
+    /// The record of image, video and image upscale jobs that outlives a restart. Null: jobs are kept in memory only.
+    /// </summary>
+    public GenerationJobStore? JobStore { get; init; }
 
     public TimeProvider Time { get; init; } = TimeProvider.System;
 }
@@ -134,8 +146,16 @@ public sealed partial class GenerationService : IAsyncDisposable
         _o = options;
         _o.Runtime.GenerationInfo = Availability;
         Pause.Changed += OnMediaPauseChanged;
+        if (_o.A1111 is not null)
+        {
+            _o.A1111.Changed += OnA1111Changed;
+        }
+
         _ = RefreshAvailabilityAsync();
+        RestoreJobs();
     }
+
+    private void OnA1111Changed(object? sender, EventArgs e) => _ = RefreshAvailabilityAsync();
 
     private IMediaPause Pause => _o.MediaPause ?? NoMediaPause.Instance;
 
@@ -167,6 +187,9 @@ public sealed partial class GenerationService : IAsyncDisposable
             VideoJoins = MediaAvailable,
             VideoFeatures = videoFeatures,
             MediaEncoders = MediaAvailable,
+            InitUpload = image,
+            Inpaint = image,
+            InpaintFill = false,
             Queued = states.Count(s => s == GenerationJobStates.Queued),
             Running = running,
             Detail = new GenerationDetail { Image = Detail(image), Video = Detail(video) },
@@ -187,10 +210,12 @@ public sealed partial class GenerationService : IAsyncDisposable
             var present = _o.Engine.Check().Present;
             var comfyImage = _o.ComfyUi?.HasWorkflows(ModelKinds.Image) == true;
             var comfyVideo = _o.ComfyUi?.HasWorkflows(ModelKinds.Video) == true;
-            var image = (present && await HasModelAsync(ModelKinds.Image).ConfigureAwait(false)) || comfyImage;
+            var a1111Image = _o.A1111 is { } a1111 &&
+                (await a1111.EnsureModelsAsync(_lifetime.Token).ConfigureAwait(false)).Count > 0;
+            var image = (present && await HasModelAsync(ModelKinds.Image).ConfigureAwait(false)) || comfyImage || a1111Image;
             var videoBits = present ? await VideoFeatureBitsAsync().ConfigureAwait(false) : -1;
             var video = videoBits >= 0 || comfyVideo;
-            var hasEngine = present || comfyImage || comfyVideo;
+            var hasEngine = present || comfyImage || comfyVideo || a1111Image;
             var next = (image ? 1 : 0) | (video ? 2 : 0) | (hasEngine ? 4 : 0) | (video && videoBits >= 0 ? videoBits << 3 : 0);
             if (Interlocked.Exchange(ref _availableBits, next) != next)
             {
@@ -341,8 +366,12 @@ public sealed partial class GenerationService : IAsyncDisposable
     // ---- create ------------------------------------------------------------------------------------
 
     /// <summary>Checks the request, engine, model, device rights and memory, then queues the job.</summary>
-    public async Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
-        CancellationToken ct)
+    public Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct) => CreateCoreAsync(kind, owner, request, ct, null, null);
+
+    /// <summary>Creates a job; after a restart, a queued job from before is created again under its own id and time.</summary>
+    private async Task<GenerationJob> CreateCoreAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt)
     {
         ArgumentNullException.ThrowIfNull(request);
         if (_o.Runtime.IsStopping || Volatile.Read(ref _disposed) != 0)
@@ -357,13 +386,19 @@ public sealed partial class GenerationService : IAsyncDisposable
         CheckContainer(request);
 
         var comfyWorkflow = ResolveComfyUiWorkflow(request.Model, kind);
+        var a1111Model = await ResolveA1111ModelAsync(request.Model, kind, ct).ConfigureAwait(false);
         var check = _o.Engine.Check();
-        GenerationModel? model;
-        string? family;
+        GenerationModel? model = null;
+        string? family = null;
         if (comfyWorkflow is not null)
         {
             model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
             family = "comfyui";
+        }
+        else if (a1111Model is not null)
+        {
+            model = new GenerationModel(a1111Model.EngineId, a1111Model.ModelName, kind, "a1111", []);
+            family = "a1111";
         }
         else
         {
@@ -374,6 +409,14 @@ public sealed partial class GenerationService : IAsyncDisposable
                 model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
                 family = "comfyui";
             }
+            else if (!check.Present && request.Model is null && kind == ModelKinds.Image &&
+                     _o.A1111 is { } a1111Default &&
+                     (await a1111Default.EnsureModelsAsync(ct).ConfigureAwait(false)).FirstOrDefault() is { } defaultA1111)
+            {
+                a1111Model = defaultA1111;
+                model = new GenerationModel(a1111Model.EngineId, a1111Model.ModelName, kind, "a1111", []);
+                family = "a1111";
+            }
             else
             {
                 if (!check.Present)
@@ -382,7 +425,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                         check.Reason ?? "The image and video engine is not installed on this PC.") { Details = KindDetails(kind) };
                 }
 
-                model = request.Model is { Length: > 0 } wanted
+                model = request.Model is { Length: > 0 } wanted && !A1111Backend.IsA1111ModelId(wanted)
                     ? installed.FirstOrDefault(m => string.Equals(m.Id, wanted, StringComparison.Ordinal))
                     : installed.FirstOrDefault();
                 if (model is null && request.Model is null && _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault() is { } defaultComfy)
@@ -390,6 +433,14 @@ public sealed partial class GenerationService : IAsyncDisposable
                     comfyWorkflow = defaultComfy;
                     model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
                     family = "comfyui";
+                }
+                else if (model is null && request.Model is null && kind == ModelKinds.Image &&
+                         _o.A1111 is { } a1111Fallback &&
+                         (await a1111Fallback.EnsureModelsAsync(ct).ConfigureAwait(false)).FirstOrDefault() is { } fallbackA1111)
+                {
+                    a1111Model = fallbackA1111;
+                    model = new GenerationModel(a1111Model.EngineId, a1111Model.ModelName, kind, "a1111", []);
+                    family = "a1111";
                 }
                 else
                 {
@@ -432,7 +483,9 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         // Image jobs (edit and inpaint) read the start picture with its size; video jobs go through the director inputs.
-        var init = video ? null : ReadInput(request.InitImage, "init_image", owner);
+        var init = video ? null : request.InitUpload is not null
+            ? ReadInput(request.InitUpload, "init_upload", owner)
+            : ReadInput(request.InitImage, "init_image", owner);
         var mask = video ? null : ReadInput(request.MaskImage, "mask_image", owner);
         if (mask is not null)
         {
@@ -452,7 +505,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             : new JobInputs(init is null ? null : (init.Bytes, init.Extension), null, [], null, null, false);
         var settings = Resolve(request, model, family, video, init, _o.LoraFolders, _o.IsStoreBuild) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
 
-        if (comfyWorkflow is null)
+        if (comfyWorkflow is null && a1111Model is null)
         {
             // Refuse at once when the run cannot fit even with no other image or video job running.
             var needs = Needs(model, family, video, settings);
@@ -466,10 +519,12 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
         }
 
-        var now = _o.Time.GetUtcNow();
-        var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now)
+        var now = restoredCreatedAt ?? _o.Time.GetUtcNow();
+        var job = new Job(restoredId ?? NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now)
         {
             ComfyUiWorkflow = comfyWorkflow,
+            A1111Model = a1111Model,
+            ExplicitSampler = request.Sampler,
         };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
@@ -489,6 +544,8 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         _jobs[job.Id] = job;
+        request.Seed = settings.Seed; // Queued again after a restart, the job makes the same picture.
+        Track(job, request);
         Prune();
         job.Task = Task.Run(() => RunAsync(job));
         Raise(job);
@@ -568,8 +625,56 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
         }
 
+        if (kind == ModelKinds.Image && _o.A1111 is { } a1111)
+        {
+            foreach (var m in await a1111.EnsureModelsAsync(ct).ConfigureAwait(false))
+            {
+                list.Data.Add(new GenerationModelInfo
+                {
+                    Id = m.EngineId,
+                    DisplayName = m.ModelName,
+                    Category = ModelCategories.FromKind(kind),
+                    Kind = kind,
+                    Family = "a1111",
+                    SizeBytes = 0,
+                    FitsThisPc = true,
+                    FitsThisPcLevel = FitLevels.Yes,
+                    Runnable = true,
+                    Default = list.Data.Count == 0,
+                    Features = null,
+                });
+            }
+        }
+
         return list;
     }
+
+    private async Task<A1111Model?> ResolveA1111ModelAsync(string? modelId, string kind, CancellationToken ct)
+    {
+        if (kind != ModelKinds.Image || !A1111Backend.IsA1111ModelId(modelId))
+        {
+            return null;
+        }
+
+        var a1111 = _o.A1111 ?? throw new ApiException(ErrorCodes.ModelNotInstalled,
+            "Automatic1111 / Forge is not configured on this PC.", "model") { Details = KindDetails(kind) };
+        try
+        {
+            return await a1111.ResolveModelForJobAsync(modelId!, ct).ConfigureAwait(false);
+        }
+        catch (ApiException ex) when (ex.Code == ErrorCodes.BackendUnavailable && _o.FallbackToLocal?.Invoke() == true)
+        {
+            if (await CanFallbackToLocalImageAsync(ct).ConfigureAwait(false))
+            {
+                return null;
+            }
+
+            throw;
+        }
+    }
+
+    private async Task<bool> CanFallbackToLocalImageAsync(CancellationToken ct) =>
+        await TryPickLocalImageFallbackAsync(ct).ConfigureAwait(false) is not null;
 
     private StoredComfyUiWorkflow? ResolveComfyUiWorkflow(string? modelId, string kind)
     {
@@ -619,6 +724,25 @@ public sealed partial class GenerationService : IAsyncDisposable
     private static void ValidateShape(GenerationJobRequest r, bool video)
     {
         static ApiException Bad(string param, string message) => new(ErrorCodes.InvalidRequest, message, param);
+        if (r.InitUpload is not null)
+        {
+            if (r.InitImage is not null)
+            {
+                throw Bad("init_upload", "Send init_image or init_upload, not both.");
+            }
+
+            if (!UploadService.IsUploadId(r.InitUpload.Trim()))
+            {
+                throw Bad("init_upload", "init_upload is the id of one of this app's picture uploads (upl_...).");
+            }
+
+            if (video)
+            {
+                r.InitImage = r.InitUpload.Trim(); // Video start frames already take an upload id.
+                r.InitUpload = null;
+            }
+        }
+
         if (string.IsNullOrWhiteSpace(r.Prompt))
         {
             throw Bad("prompt", "prompt is required.");
@@ -667,13 +791,23 @@ public sealed partial class GenerationService : IAsyncDisposable
             throw Bad("fps", $"fps must be 1-{GenerationLimits.MaxFps}.");
         }
 
-        if (r.MaskImage is not null && (video || r.InitImage is null))
+        if (r.MaskImage is not null && video)
         {
-            throw Bad("mask_image", "mask_image (inpaint) is for image jobs with an init_image.");
+            throw Bad("mask_image", "mask_image (inpaint) is for image jobs only.");
+        }
+
+        if (r.MaskImage is not null && r.InitImage is null && r.InitUpload is null)
+        {
+            throw Bad("mask_image", "mask_image requires init_image or init_upload.");
+        }
+
+        if (r.InpaintMode is not null && r.InpaintMode != "original")
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter, "inpaint_mode: this host supports original only.", "inpaint_mode");
         }
 
         ValidateDirectorInputs(r, video);
-        if (r.Strength is { } strength && (video || r.InitImage is null || strength < 0 || strength > 1 || double.IsNaN(strength)))
+        if (r.Strength is { } strength && (video || (r.InitImage is null && r.InitUpload is null) || strength < 0 || strength > 1 || double.IsNaN(strength)))
         {
             throw Bad("strength", "strength (0-1) is for image jobs with an init_image.");
         }
@@ -800,7 +934,10 @@ public sealed partial class GenerationService : IAsyncDisposable
             GenerationFamilies.Sdxl => (1024, 1024, 25, 7, "euler_a", null, 1, 16),
             GenerationFamilies.Sd3 => (1024, 1024, 28, 4.5, "euler", null, 1, 16),
             GenerationFamilies.Flux => (1024, 1024, 20, 1, "euler", null, 1, 16),
+            GenerationFamilies.ZImage => (1024, 1024, 9, 1, "euler", null, 1, 16),
             GenerationFamilies.Wan => (832, 480, 20, 6, "euler", 3.0, 33, 16),
+            GenerationFamilies.Wan22_5B => (1280, 704, 20, 5, "euler", 5.0, 49, 24),
+            GenerationFamilies.Ltx => (768, 512, 20, 3, "euler", null, 49, 24),
             GenerationFamilies.Sd2 => (768, 768, 20, 7, "euler_a", null, 1, 16),
             _ => (512, 512, 20, 7, "euler_a", null, 1, 16),
         };
@@ -921,6 +1058,64 @@ public sealed partial class GenerationService : IAsyncDisposable
                 return;
             }
 
+            var activeModel = job.Model;
+            var activeFamily = job.Family;
+
+            if (job.A1111Model is { } a1111Model)
+            {
+                var a1111 = _o.A1111 ?? throw new ApiException(ErrorCodes.BackendUnavailable, "Automatic1111 / Forge is not configured.");
+                job.Update(j =>
+                {
+                    j.State = GenerationJobStates.Running;
+                    j.Stage = GenerationStages.Sampling;
+                    j.StartedAt = _o.Time.GetUtcNow();
+                    j.QueuePosition = null;
+                });
+                Raise(job);
+
+                var progressA1111 = new SyncProgress<GenerationProgress>(p => job.Update(j =>
+                {
+                    j.Stage = p.Stage;
+                    j.Fraction = Math.Max(j.Fraction, p.Fraction);
+                    j.Step = p.Steps > 0 ? p.Step : null;
+                    j.Steps = p.Steps > 0 ? p.Steps : null;
+                }));
+                _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
+                var sA1111 = job.Settings;
+                try
+                {
+                    var outputFile = await a1111.RunGenerationAsync(
+                        a1111Model, sA1111.Prompt, sA1111.NegativePrompt, sA1111.Seed,
+                        sA1111.Width, sA1111.Height, sA1111.Steps, sA1111.CfgScale,
+                        job.ExplicitSampler, sA1111.Strength, job.InitPath, job.MaskPath,
+                        progressA1111, ct).ConfigureAwait(false);
+                    partial = GenerationOutputFolder.PartialPath(job.WorkDir!, outputFile.Extension);
+                    await File.WriteAllBytesAsync(partial, outputFile.Bytes, ct).ConfigureAwait(false);
+                    _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
+                    var finalA1111 = _o.Output.Publish(partial, job.Kind, job.Id, job.CreatedAt);
+                    partial = null;
+                    publish = () => job.Update(j =>
+                    {
+                        j.State = GenerationJobStates.Succeeded;
+                        j.Stage = null;
+                        j.Fraction = 1;
+                        j.ResultPath = finalA1111;
+                        j.FinishedAt = _o.Time.GetUtcNow();
+                    });
+                    return;
+                }
+                catch (ApiException ex) when (ex.Code == ErrorCodes.BackendUnavailable && _o.FallbackToLocal?.Invoke() == true)
+                {
+                    if (await TryPickLocalImageFallbackAsync(ct).ConfigureAwait(false) is not { } localFallback)
+                    {
+                        throw;
+                    }
+
+                    activeModel = localFallback.Model;
+                    activeFamily = localFallback.Family;
+                }
+            }
+
             var check = _o.Engine.Check();
             if (!check.Present)
             {
@@ -929,16 +1124,16 @@ public sealed partial class GenerationService : IAsyncDisposable
 
             // The model may have been removed while the job waited.
             var stillThere = await _o.Models.ListAsync(job.Kind, ct).ConfigureAwait(false);
-            if (!stillThere.Any(m => m.Id == job.Model.Id))
+            if (!stillThere.Any(m => m.Id == activeModel.Id))
             {
                 throw new ApiException(ErrorCodes.ModelNotInstalled, "That model is not installed on this PC any more.");
             }
 
-            await using var inUse = await _o.Models.UseAsync(job.Model.Id, ct).ConfigureAwait(false);
+            await using var inUse = await _o.Models.UseAsync(activeModel.Id, ct).ConfigureAwait(false);
             var video = job.Kind == ModelKinds.Video;
-            var needs = Needs(job.Model, job.Family, video, job.Settings);
+            var needs = Needs(activeModel, activeFamily, video, job.Settings);
             var pixels = (long)job.Settings.Width * job.Settings.Height;
-            var minVram = MinVram(job.Model);
+            var minVram = MinVram(activeModel);
             var plan = await _o.Runtime.PlanGenerationAsync(needs, check.GpuBuild, pixels, ct, minVramBytes: minVram).ConfigureAwait(false);
             if (!plan.Fits && video && _o.Runtime.DirectorCanYield)
             {
@@ -960,7 +1155,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                 throw InsufficientMemory(plan, needs);
             }
 
-            using var reservation = _o.Runtime.ReserveGeneration(job.Id, plan, job.Model.Id);
+            using var reservation = _o.Runtime.ReserveGeneration(job.Id, plan, activeModel.Id);
             partial = GenerationOutputFolder.PartialPath(job.WorkDir!, video ? ".avi" : ".png");
             job.Update(j =>
             {
@@ -973,12 +1168,15 @@ public sealed partial class GenerationService : IAsyncDisposable
             Raise(job);
 
             var s = job.Settings;
+            var launchBaseFamily = ReferenceEquals(activeModel, job.Model)
+                ? s.BaseModelFamily
+                : LoraBaseFamilies.Normalize(activeModel.Entry?.Family ?? activeFamily, activeModel.Id + " " + activeModel.DisplayName) ?? activeFamily;
             var launch = new GenerationLaunch
             {
                 Kind = job.Kind,
-                Family = job.Family,
-                BaseModelFamily = s.BaseModelFamily,
-                Components = job.Model.Components,
+                Family = activeFamily,
+                BaseModelFamily = launchBaseFamily,
+                Components = activeModel.Components,
                 Loras = s.Loras ?? [],
                 Prompt = s.Prompt,
                 NegativePrompt = s.NegativePrompt,
@@ -1134,6 +1332,7 @@ public sealed partial class GenerationService : IAsyncDisposable
 
     private void Raise(Job job)
     {
+        Track(job);
         try
         {
             JobChanged?.Invoke(job.Snapshot(Routes.JobsFor(job.Kind)!));
@@ -1151,17 +1350,25 @@ public sealed partial class GenerationService : IAsyncDisposable
             : throw new ApiException(ErrorCodes.NotFound, "No such job.");
 
     public GenerationJob Get(string kind, (string AppId, string DeviceId) owner, string id) =>
-        Find(kind, owner, id).Snapshot(Routes.JobsFor(kind)!);
+        !_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), owner, id) is { } restored
+            ? SnapshotOf(restored)
+            : Find(kind, owner, id).Snapshot(Routes.JobsFor(kind)!);
 
     public GenerationJobList List(string kind, (string AppId, string DeviceId) owner) => new()
     {
         Data = [.. _jobs.Values.Where(j => j.Kind == kind && j.AppId == owner.AppId && j.DeviceId == owner.DeviceId)
-            .OrderByDescending(j => j.CreatedAt).Select(j => j.Snapshot(Routes.JobsFor(kind)!))],
+            .Select(j => j.Snapshot(Routes.JobsFor(kind)!)).Concat(RestoredOf(StoreKindOf(kind), owner).Select(SnapshotOf))
+            .OrderByDescending(j => j.CreatedAt)],
     };
 
     /// <summary>Cancels a queued or running job and waits (bounded) for it to end. A finished job is returned as it is.</summary>
     public async Task<GenerationJob> CancelAsync(string kind, (string AppId, string DeviceId) owner, string id)
     {
+        if (!_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), owner, id) is { } restored)
+        {
+            return CancelRestored(restored);
+        }
+
         var job = Find(kind, owner, id);
         if (!job.IsFinal)
         {
@@ -1177,7 +1384,16 @@ public sealed partial class GenerationService : IAsyncDisposable
 
     private async Task WriteResultAsync(ApiContext c, string kind)
     {
-        var job = Find(kind, Owner(c), c.RouteValues["id"]);
+        var id = c.RouteValues["id"];
+        if (!_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), Owner(c), id) is not null)
+        {
+            var restored = RestoredResult(StoreKindOf(kind), Owner(c), id)
+                ?? throw new ApiException(ErrorCodes.NotFound, "The job has no result (yet).");
+            await WriteFileAsync(c, restored, ContentTypeOf(restored)).ConfigureAwait(false);
+            return;
+        }
+
+        var job = Find(kind, Owner(c), id);
         if (job.ResultPath is not { } path || job.SnapshotState() != GenerationJobStates.Succeeded)
         {
             throw new ApiException(ErrorCodes.NotFound, "The job has no result (yet).");
@@ -1262,6 +1478,26 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
     }
 
+    private async Task<(GenerationModel Model, string Family)?> TryPickLocalImageFallbackAsync(CancellationToken ct)
+    {
+        var check = _o.Engine.Check();
+        if (!check.Present)
+        {
+            return null;
+        }
+
+        foreach (var m in await _o.Models.ListAsync(ModelKinds.Image, ct).ConfigureAwait(false))
+        {
+            if (GenerationFamilies.Normalize(m.Entry?.Family ?? m.Family, m.Id + " " + m.DisplayName) is { } family &&
+                _o.Engine.SupportsFamily(family, ModelKinds.Image))
+            {
+                return (m, family);
+            }
+        }
+
+        return null;
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (Interlocked.Exchange(ref _disposed, 1) != 0)
@@ -1270,6 +1506,11 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         Pause.Changed -= OnMediaPauseChanged;
+        if (_o.A1111 is not null)
+        {
+            _o.A1111.Changed -= OnA1111Changed;
+        }
+
         await _lifetime.CancelAsync().ConfigureAwait(false);
         var running = _jobs.Values.Select(j => j.Task).Where(t => t is not null).Select(t => t!).Concat(RunningJoinTasks()).Concat(RunningUpscaleTasks()).Concat(RunningVideoUpscaleTasks()).ToArray();
         await Task.WhenAny(Task.WhenAll(running), Task.Delay(_o.CancelWait)).ConfigureAwait(false);
@@ -1304,6 +1545,8 @@ public sealed partial class GenerationService : IAsyncDisposable
         public string? EndPath { get; set; }
         public List<string> ReferencePaths { get; } = [];
         public StoredComfyUiWorkflow? ComfyUiWorkflow { get; init; }
+        public A1111Model? A1111Model { get; init; }
+        public string? ExplicitSampler { get; init; }
 
         /// <summary>extend_from: the id given, and the file of that clip (read only; the new part is joined after it).</summary>
         public string? ExtendFromId { get; set; }

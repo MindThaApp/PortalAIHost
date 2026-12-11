@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tạo mã để ghép một thiết bị mới</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Gửi báo cáo lỗi để giúp sửa sự cố</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép một thiết bị gỡ mô hình mà các ứng dụng của bạn đang dùng</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Sử dụng máy chủ Automatic1111 hoặc Forge WebUI đang chạy trên PC này hoặc mạng cục bộ của bạn làm phần phụ trợ tạo ảnh. Portal AI Host không bao giờ tự khởi chạy hoặc cài đặt nó.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Tắt</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Bật</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bật Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bật để hiển thị các mô hình Automatic1111 hoặc Forge đã cài đặt dưới dạng công cụ tạo ảnh.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Các mô hình khả dụng</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Chưa tải mô hình nào. Nhấp Kiểm tra kết nối khi Automatic1111 / Forge đang chạy.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Lưu</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lưu cài đặt Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Kiểm tra kết nối</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra kết nối và liệt kê các mô hình khả dụng.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL máy chủ</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL máy chủ Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Nhập địa chỉ loopback (http://127.0.0.1:7860) hoặc địa chỉ mạng cục bộ.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge trả về lỗi ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge trả về phản hồi không mong đợi.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Nhập địa chỉ http:// loopback hoặc mạng cục bộ hợp lệ (ví dụ http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Đã tắt</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Ngoại tuyến</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Trực tuyến (1 mô hình)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Trực tuyến ({0} mô hình)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Mức độ sử dụng hoạt ảnh</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cho phép truy cập PC ở nhà qua relay khi bạn ở ngoài</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thử tải lại danh sách mô hình</value></data>
@@ -1790,6 +1814,16 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Music_Off" xml:space="preserve"><value>Đã tắt</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Chưa cài mô hình. Tính năng tạo nhạc sẽ xuất hiện ở đây khi có mô hình.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Xóa kết quả nhạc</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa các tệp nhạc và stem mà máy chủ này đã tạo cho ứng dụng. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Xóa kết quả nhạc</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa các tệp nhạc và stem mà máy chủ này đã tạo cho ứng dụng. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Xóa kết quả nhạc?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Thao tác này xóa vĩnh viễn {0} tệp ({1}) mà Portal AI Host đã tạo cho các tác vụ nhạc và stem. Các bản sao bạn lưu ở nơi khác không bị đụng tới.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Xóa tệp</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Không có kết quả nhạc nào để xóa.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Đã xóa {0} tệp, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Không thể xóa kết quả nhạc.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Mã trạng thái: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Xóa</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Giữ lại</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Không lưu được danh sách. Hãy thử lại.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Dùng mô hình tại chỗ và tệp chia nhỏ</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Liên kết các tệp mô hình hiện có mà không cần sao chép, phát hiện mô hình giữa bản Store và bản di động, và nạp cùng lúc các mô hình GGUF chia nhiều phần.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Phân bổ GPU tốt hơn và nhật ký động cơ</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Trên GPU AMD dùng bộ nhớ chia sẻ, Máy chủ đọc đúng hạn mức bộ nhớ đồ họa để nạp mô hình lớn qua Vulkan thay vì bộ xử lý, đồng thời lưu nhật ký rõ ràng.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Thẻ Tải xuống và ứng dụng Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Mục tải xuống nay nằm trong thẻ riêng trên trang Mô hình để Trang chủ gọn gàng, và trang ứng dụng Portal mới giúp bạn tìm các ứng dụng tương thích.</value></data>
 </root>

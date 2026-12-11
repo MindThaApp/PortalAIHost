@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Maak een code om een nieuw apparaat te koppelen</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stuur crashrapporten om problemen te helpen oplossen</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta een apparaat toe een model te ontladen dat uw eigen apps gebruiken</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Gebruik een actieve Automatic1111- of Forge WebUI-server op deze pc of uw lokale netwerk als generatiebackend. Portal AI Host start of installeert deze nooit.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Uit</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Aan</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge inschakelen</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Schakel in om geïnstalleerde Automatic1111- of Forge-modellen als beeldgeneratie-engines beschikbaar te maken.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Beschikbare modellen</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Nog geen modellen geladen. Klik op Verbinding testen terwijl Automatic1111 / Forge actief is.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Automatic1111 / Forge-instellingen opslaan.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Verbinding testen</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verbinding testen en beschikbare modellen ophalen.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Server-URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge server-URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voer een loopback-adres (http://127.0.0.1:7860) of een lokaal netwerkadres in.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge gaf een foutmelding ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge gaf een onverwacht antwoord.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Voer een geldig loopback- of lokaal http://-adres in (bijvoorbeeld http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Uitgeschakeld</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Nog niet getest</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Online (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Online ({0} modellen)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hoeveel animatie wordt gebruikt</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sta toe dat de thuis-pc buitenshuis via de relay bereikt wordt</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Probeer de modellijst opnieuw te laden</value></data>
@@ -1790,6 +1814,16 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Uitgeschakeld</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niet beschikbaar</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Geen model geïnstalleerd. Muziek maken verschijnt hier zodra er een model beschikbaar is.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Muziekresultaten wissen</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verwijdert de muziek- en stembestanden die deze host voor apps heeft gemaakt. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Muziekresultaten wissen</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verwijdert de muziek- en stembestanden die deze host voor apps heeft gemaakt. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Muziekresultaten wissen?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Hiermee worden {0} bestand(en) ({1}) die Portal AI Host voor muziek- en stemopdrachten maakte definitief verwijderd. Kopieën die je elders hebt opgeslagen blijven ongemoeid.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Bestanden verwijderen</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Er zijn geen muziekresultaten om te wissen.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} bestand(en) verwijderd, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>De muziekresultaten konden niet worden gewist.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Statuscode: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2149,4 +2183,10 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Verwijderen</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Behouden</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>De lijst kon niet worden opgeslagen. Probeer het opnieuw.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Modellen ter plekke en gesplitste bestanden</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Koppel bestaande modelbestanden zonder ze te kopiëren, vind modellen die tussen de Store- en draagbare versie worden gedeeld en laad meerdelige GGUF-modellen samen.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Betere GPU-plaatsing en engine-logboeken</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Op AMD-GPU's met gedeeld geheugen leest de host het echte grafische geheugenbudget uit zodat grote modellen via Vulkan laden in plaats van op de processor, met duidelijke engine-logboeken.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Tabblad Downloads en Portal-apps</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads staan nu op een eigen tabblad op de pagina Modellen terwijl Start overzichtelijk blijft, en een nieuwe pagina voor Portal-apps helpt u compatibele apps te vinden.</value></data>
 </root>

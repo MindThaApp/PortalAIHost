@@ -7,7 +7,7 @@ namespace PortalAIHost.App.Services;
 public static class NewBadgeRule
 {
     /// <summary>The release that introduced the features tagged New in this build.</summary>
-    public const string Release = "1.0.11";
+    public const string Release = "1.0.12";
 
     public static bool IsNew(string? introducedIn) =>
         !string.IsNullOrEmpty(introducedIn) && string.Equals(introducedIn, Links.WhatsNewVersion, StringComparison.Ordinal);

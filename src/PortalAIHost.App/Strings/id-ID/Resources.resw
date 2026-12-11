@@ -1127,6 +1127,30 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buat kode untuk memasangkan perangkat baru</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kirim laporan crash untuk membantu memperbaiki masalah</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan perangkat membongkar model yang sedang dipakai aplikasi Anda sendiri</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Gunakan server Automatic1111 atau Forge WebUI yang berjalan di PC ini atau jaringan lokal Anda sebagai backend pembuatan. Portal AI Host tidak pernah menjalankannya atau menginstalnya.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Mati</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>Nyala</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aktifkan Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aktifkan untuk menampilkan model Automatic1111 atau Forge yang terpasang sebagai mesin pembuat gambar.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Model yang tersedia</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Belum ada model yang dimuat. Klik Uji koneksi saat Automatic1111 / Forge sedang berjalan.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Simpan</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Simpan pengaturan Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Uji koneksi</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uji koneksi dan tampilkan daftar model yang tersedia.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>URL Server</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>URL server Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Masukkan alamat loopback (http://127.0.0.1:7860) atau jaringan lokal.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge mengembalikan kesalahan ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge mengembalikan respons yang tidak terduga.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Masukkan alamat http:// loopback atau jaringan lokal yang valid (misalnya http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Dimatikan</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Belum diuji</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Luring</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Daring (1 model)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Daring ({0} model)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Seberapa banyak animasi yang digunakan</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Izinkan mengakses PC rumah lewat relay saat Anda di luar rumah</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Coba muat daftar model lagi</value></data>
@@ -1793,6 +1817,16 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Dimatikan</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Tidak tersedia</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Tidak ada model terpasang. Pembuatan musik akan muncul di sini saat model tersedia.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Hapus hasil musik</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Menghapus file musik dan stem yang dibuat host ini untuk aplikasi. Salinan yang Anda simpan di tempat lain tidak disentuh.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hapus hasil musik</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Menghapus file musik dan stem yang dibuat host ini untuk aplikasi. Salinan yang Anda simpan di tempat lain tidak disentuh.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Hapus hasil musik?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Ini menghapus permanen {0} file ({1}) yang dibuat Portal AI Host untuk tugas musik dan stem. Salinan yang Anda simpan di tempat lain tidak disentuh.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Hapus file</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Tidak ada hasil musik untuk dihapus.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} file dihapus, {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Hasil musik tidak dapat dihapus.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Kode status: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
@@ -2152,4 +2186,10 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Hapus</value></data>
   <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Simpan saja</value></data>
   <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Daftar tidak dapat disimpan. Coba lagi.</value></data>
+  <data name="Vm_Wn27Title" xml:space="preserve"><value>Pakai model di tempat dan file terpecah</value></data>
+  <data name="Vm_Wn27Body" xml:space="preserve"><value>Tautkan file model yang sudah ada tanpa menyalinnya, temukan model yang berbagi antara versi Store dan portabel, serta muat model GGUF multi-bagian secara bersamaan.</value></data>
+  <data name="Vm_Wn28Title" xml:space="preserve"><value>Penempatan GPU lebih baik dan log mesin</value></data>
+  <data name="Vm_Wn28Body" xml:space="preserve"><value>Pada GPU AMD dengan memori bersama, Host membaca anggaran memori grafis yang sebenarnya sehingga model besar dimuat di Vulkan bukan prosesor, dan menyimpan log mesin yang jelas.</value></data>
+  <data name="Vm_Wn29Title" xml:space="preserve"><value>Tab Unduhan dan aplikasi Portal</value></data>
+  <data name="Vm_Wn29Body" xml:space="preserve"><value>Unduhan kini berada di tab tersendiri pada halaman Model sementara Beranda tetap ringkas, dan halaman aplikasi Portal baru membantu Anda menemukan aplikasi pendamping yang kompatibel.</value></data>
 </root>
