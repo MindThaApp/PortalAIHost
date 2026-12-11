@@ -175,6 +175,12 @@ public sealed class CatalogueLicence
     public string Spdx { get; set; } = "";
     public string Url { get; set; } = "";
     public bool CommercialOk { get; init; }
+
+    /// <summary>
+    /// True when the user must read and accept the licence before a download (a custom click-through agreement). The
+    /// host never accepts one on the user's behalf. Absent in the signed list means false.
+    /// </summary>
+    public bool ClickThroughRequired { get; init; }
 }
 
 /// <summary>

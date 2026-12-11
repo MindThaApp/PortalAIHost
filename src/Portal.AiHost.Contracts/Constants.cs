@@ -355,6 +355,15 @@ public static class EndpointNames
     /// <summary>Always listed: GET /host/models/loaded, the GPU budget and the models resident now (ids, names and bytes only).</summary>
     public const string LoadedModels = "models.loaded";
 
+    /// <summary>
+    /// Listed while capability negotiation is there: POST /host/models/negotiate, GET and DELETE
+    /// /host/models/negotiate/{id}, POST /host/models/negotiate/{id}/download (docs/specs/model-negotiation.md).
+    /// </summary>
+    public const string ModelsNegotiate = "models.negotiate";
+
+    /// <summary>Listed with <see cref="ModelsNegotiate"/>: GET /host/models/leases, DELETE /host/models/leases/{id} and its heartbeat.</summary>
+    public const string ModelLeases = "models.leases";
+
     /// <summary>Listed while the job routes are there: GET /host/inbox, the caller's own jobs across kinds (titles only).</summary>
     public const string Inbox = "inbox";
 
@@ -400,6 +409,15 @@ public static class Routes
 
     /// <summary>GET: the GPU budget and the models resident now. Read-only status: ids, names, states and bytes, never prompts or paths.</summary>
     public const string LoadedModels = "/host/models/loaded";
+
+    /// <summary>
+    /// POST: capability negotiation (docs/specs/model-negotiation.md 2.4). GET and DELETE <c>/{id}</c> poll and cancel,
+    /// POST <c>/{id}/download</c> sends the user's consent. Bound to the calling app (and device).
+    /// </summary>
+    public const string ModelsNegotiate = "/host/models/negotiate";
+
+    /// <summary>GET: the caller's own model leases. DELETE <c>/{id}</c> releases one, POST <c>/{id}/heartbeat</c> renews it.</summary>
+    public const string ModelLeases = "/host/models/leases";
     public const string Health = "/host/health";
     public const string Warmup = "/host/warmup";
     public const string Tokenize = "/host/tokenize";

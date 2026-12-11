@@ -207,8 +207,11 @@ public sealed partial class AiHostRuntime
     /// The engines this host loaded, as the eviction logic sees them. A device's second slot is never evictable: once
     /// stopped, its model is gone for that device (it is only replaced by the owner's own load, see LoadCoreAsync).
     /// </summary>
-    private List<ResidentModel> ResidentsForEviction()
+    private List<ResidentModel> ResidentsForEviction(string? forSlot = null)
     {
+        // A negotiated load respects the swap cooldown of models other negotiations loaded (model-negotiation.md 3.2).
+        var requester = forSlot is null ? null : _pool.LoadRequester(forSlot);
+        var now = _pool.Time.GetUtcNow();
         var list = new List<ResidentModel>();
         foreach (var (slot, ks) in _kinds)
         {
@@ -228,7 +231,11 @@ public sealed partial class AiHostRuntime
                 _pool.ActiveRequests(slot),
                 Ready: sup.State == EngineState.Ready && ks.Reserved is null && ks.Load is null or { IsCompleted: true },
                 Pinned: KeptLoaded(slot),
-                Evictable: !ModelSlots.IsSecond(slot)));
+                // A device's second model is never evicted; one an app on this PC negotiated there (no device claim) is.
+                Evictable: !ModelSlots.IsSecond(slot) || (_pool.HolderOf(slot) is not null && HasDeviceClaim?.Invoke(slot) != true),
+                ActiveLeases: _pool.ActiveLeases(slot),
+                CooldownProtected: _pool.HolderOf(slot) is { } holder &&
+                    Negotiation.NegotiationFairness.IsCooldownProtected(holder.Rank, holder.Since, requester, now)));
         }
 
         return list;
@@ -240,7 +247,7 @@ public sealed partial class AiHostRuntime
     /// </summary>
     private async Task<(Placement Placement, PlanResult? Plan)?> EvictLruForAsync(string kind, ActiveModel model, CancellationToken ct)
     {
-        var residents = ResidentsForEviction();
+        var residents = ResidentsForEviction(kind);
         if (LruEviction.Candidates(residents, kind).Count == 0)
         {
             return null;
@@ -266,7 +273,7 @@ public sealed partial class AiHostRuntime
         }
 
         // A request may have started on a victim since the snapshot: then stop nothing and keep the refusal.
-        if (victims.Any(v => _pool.ActiveRequests(v.Slot) > 0 || Supervisor(v.Slot)?.State != EngineState.Ready))
+        if (victims.Any(v => _pool.ActiveRequests(v.Slot) > 0 || _pool.ActiveLeases(v.Slot) > 0 || Supervisor(v.Slot)?.State != EngineState.Ready))
         {
             return null;
         }
@@ -319,7 +326,7 @@ public sealed partial class AiHostRuntime
             return;
         }
 
-        var victims = LruEviction.SelectForDeficit(ResidentsForEviction(), kind, vramShort, ramShort, budget?.IsUnified ?? false);
+        var victims = LruEviction.SelectForDeficit(ResidentsForEviction(kind), kind, vramShort, ramShort, budget?.IsUnified ?? false);
         foreach (var victim in victims ?? [])
         {
             await StopForEvictionAsync(victim, $"margin for {model.ModelId}", ct).ConfigureAwait(false);
@@ -336,7 +343,7 @@ public sealed partial class AiHostRuntime
         await _placeGate.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            var victim = LruEviction.Candidates(ResidentsForEviction(), kind).FirstOrDefault();
+            var victim = LruEviction.Candidates(ResidentsForEviction(kind), kind).FirstOrDefault();
             return victim is not null && await StopForEvictionAsync(victim, $"after out of memory for {model.ModelId}", ct).ConfigureAwait(false);
         }
         finally
@@ -348,7 +355,7 @@ public sealed partial class AiHostRuntime
     /// <summary>Stops one engine for the pool (engine process only; files untouched). False when it became busy meanwhile.</summary>
     private async Task<bool> StopForEvictionAsync(ResidentModel victim, string reason, CancellationToken ct)
     {
-        if (Supervisor(victim.Slot) is not { } sup || _pool.ActiveRequests(victim.Slot) > 0)
+        if (Supervisor(victim.Slot) is not { } sup || _pool.ActiveRequests(victim.Slot) > 0 || _pool.ActiveLeases(victim.Slot) > 0)
         {
             return false;
         }
@@ -365,6 +372,7 @@ public sealed partial class AiHostRuntime
         }
 
         _pool.RecordEviction();
+        _pool.ClearHolder(victim.Slot);
         Interlocked.Increment(ref _revision);
         return true;
     }
