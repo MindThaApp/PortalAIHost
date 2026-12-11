@@ -57,7 +57,7 @@ public static class RouteCapabilities
         ArgumentNullException.ThrowIfNull(path);
 
         if (method == "GET" && path is Routes.Status or Routes.Capabilities or Routes.Models or Routes.Health
-                or Routes.Performance or Routes.Ping)
+                or Routes.Performance or Routes.Ping or Routes.LoadedModels)
         {
             return RouteClass.Status;
         }

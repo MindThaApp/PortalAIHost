@@ -3,6 +3,7 @@ using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Store;
+using Portal.AiHost.Core.Runtime;
 using Portal.AiHost.Platform.Windows.Pipes;
 
 namespace PortalAIHost.Service;
@@ -662,6 +663,54 @@ internal sealed class ControlHandler(HostShell shell)
                 await runtime.UnloadAsync(kind, ct).ConfigureAwait(false);
                 await shell.PushStatusAsync().ConfigureAwait(false);
                 return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.GetResidency:
+                return Ok(id, runtime.BuildResidency(), AiHostJsonContext.Default.ResidencyStatus);
+
+            case ControlTypes.UnloadModel:
+            {
+                // Stops one engine process only. Model files are never touched; a busy model needs force.
+                var cmd = Payload(r, AiHostJsonContext.Default.UnloadModelCommand)!;
+                var slot = !string.IsNullOrWhiteSpace(cmd.Slot) ? cmd.Slot
+                    : runtime.BuildLoadedModels().FirstOrDefault(m => m.Slot != AiHostRuntime.GenerationSlot &&
+                        string.Equals(m.ModelId, cmd.ModelId, StringComparison.Ordinal))?.Slot;
+                if (slot is not null && !cmd.Force && runtime.Residency.ActiveRequests(slot) > 0)
+                {
+                    // Checked before the device's claim is touched, so a refusal changes nothing.
+                    return ControlPipe.Error(id, ErrorCodes.ModelConflict, "The model is answering a request now. Try again when it is done.");
+                }
+
+                if (slot is not null)
+                {
+                    await shell.Remote.ModelControl.OwnerChangedAsync(slot, ct).ConfigureAwait(false); // the owner's action wins
+                }
+
+                await runtime.UnloadModelAsync(slot, cmd.ModelId, cmd.Force, ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.SetMemoryBudgetPercent:
+            {
+                var percent = GpuResidencyBudget.ClampPercent(Payload(r, AiHostJsonContext.Default.SetMemoryBudgetPercentCommand)!.Percent);
+                var bytes = runtime.GpuBudgetBytesFor(percent);
+                var next = JsonSerializer.Deserialize(
+                    JsonSerializer.SerializeToUtf8Bytes(shell.Settings.Current, AiHostJsonContext.Default.HostSettings),
+                    AiHostJsonContext.Default.HostSettings)!;
+                next.GpuMemoryBudgetPercent = percent;
+                if (bytes > 0)
+                {
+                    next.GpuMemoryLimitBytes = bytes; // the planner and GET /host/performance read the same cap
+                }
+
+                shell.Settings.Save(next);
+                runtime.BumpRevision();
+                var evicted = await runtime.EnforceGpuBudgetAsync(bytes, ct).ConfigureAwait(false);
+                await runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return Ok(id, new MemoryBudgetUpdatedResult { Percent = percent, BudgetBytes = bytes, EvictedModelIds = [.. evicted] },
+                    AiHostJsonContext.Default.MemoryBudgetUpdatedResult);
             }
 
             case ControlTypes.RemoteGet:

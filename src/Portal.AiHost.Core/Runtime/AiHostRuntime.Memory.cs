@@ -119,6 +119,7 @@ public sealed partial class AiHostRuntime
         var usesShared = isUnified && (anyUsesShared || (dedicatedVram > 0 && vram > dedicatedVram));
         var planner = CurrentPlanner;
         var memBudget = MemoryBudget.From(hw, _o.Hardware?.GetMemory() ?? new MemorySnapshot(hw.RamBytes, 0, []), planner);
+        var gpuBudget = CurrentGpuBudget(hw);
         return new MemoryBudgetStatus
         {
             RamLimitBytes = limit,
@@ -137,6 +138,10 @@ public sealed partial class AiHostRuntime
             DesktopReserveBytes = memBudget.DesktopReserveBytes,
             DedicatedFitBudgetBytes = memBudget.DedicatedVramBudgetBytes,
             UmaSpillSlowdownFactor = _o.Settings?.Invoke().UmaSpillSlowdownFactor ?? planner.UmaSpillSlowdownFactor,
+            GpuBudgetPercent = gpuBudget?.Percent,
+            VramBudgetBytes = gpuBudget?.BudgetBytes,
+            VramBudgetFreeBytes = gpuBudget is null ? null : Math.Max(0, gpuBudget.BudgetBytes - vram),
+            GpuBudgetEnforced = gpuBudget?.Explicit,
             Engines = engines,
         };
     }
