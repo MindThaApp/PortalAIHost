@@ -16,8 +16,11 @@ public sealed class NeverBusyDetector : IBusyDetector
     public bool IsBusy() => false;
 }
 
-/// <summary>Why a device call is refused: an error code of the catalogue, a plain message and when to try again.</summary>
-public sealed record DeviceRefusal(string Code, string Message, int RetryAfterMs);
+/// <summary>
+/// Why a device call is refused: an error code of the catalogue, a plain message and when to try again (null: not
+/// retryable). <paramref name="Capability"/> names the switched-off capability of a <c>capability_not_allowed</c> refusal.
+/// </summary>
+public sealed record DeviceRefusal(string Code, string Message, int? RetryAfterMs, string? Capability = null);
 
 /// <summary>Quiet hours: a local time window that may cross midnight.</summary>
 public static class QuietHours
@@ -160,6 +163,25 @@ public sealed class DeviceGate
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The capability check of a device call (docs/client-mode-v1.md 5.7, "Capabilities"), run on every route before the
+    /// pipeline: an unlisted route is refused as unknown (fail closed), and a route whose capability the owner switched
+    /// off gets <c>403 capability_not_allowed</c> naming it. Null when the call may go on to the other checks.
+    /// </summary>
+    public static DeviceRefusal? CheckCapability(PairedDevice device, string method, string path)
+    {
+        ArgumentNullException.ThrowIfNull(device);
+        var route = Api.RouteCapabilities.Classify(method, path);
+        if (route == Api.RouteClass.Unlisted)
+        {
+            return new DeviceRefusal(ErrorCodes.NotFound, "Unknown route.", null);
+        }
+
+        return Api.RouteCapabilities.DeviceLacks(route, device.DeniedCapabilities) is { } lacking
+            ? new DeviceRefusal(ErrorCodes.CapabilityNotAllowed, $"This device may not use {lacking} on this PC.", null, lacking)
+            : null;
     }
 
     /// <summary>Marks a call as running. Dispose the result when it ends; call <see cref="DeviceCall.Complete"/> first to count tokens.</summary>

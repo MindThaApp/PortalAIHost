@@ -358,6 +358,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                 MapVideoUpscaleRoutes(pipeline);
             }
         }
+
+        MapInboxRoute(pipeline);
     }
 
     private static (string AppId, string DeviceId) Owner(ApiContext c) =>

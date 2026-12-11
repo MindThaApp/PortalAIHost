@@ -72,6 +72,9 @@ public sealed class ApiPipeline
     public bool HasRoute(string method, string template) =>
         _routes.Any(r => !r.Disabled && r.Method == method && r.Template == template);
 
+    /// <summary>Every route mapped now (method and template), switched-off ones included. For the route table tests.</summary>
+    public IReadOnlyList<(string Method, string Template)> RouteTemplates => [.. _routes.Select(r => (r.Method, r.Template))];
+
     /// <summary>Installs an optional pre-handler interceptor invoked after auth for matched routes.</summary>
     public void SetInterceptor(Func<ApiContext, Task<bool>> interceptor) => _interceptor = interceptor;
 
