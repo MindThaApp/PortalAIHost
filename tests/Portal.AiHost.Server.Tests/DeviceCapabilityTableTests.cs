@@ -32,6 +32,7 @@ public sealed class DeviceCapabilityTableTests
         ["GET /host/capabilities"] = RouteClass.Status,
         ["GET /v1/models"] = RouteClass.Status,
         ["GET /host/performance"] = RouteClass.Status,
+        ["GET /host/models/loaded"] = RouteClass.Status,
         ["GET /host/health"] = RouteClass.Status,
         ["GET /host/backends"] = RouteClass.HostControl,
         ["POST /host/ease-off"] = RouteClass.HostControl,
