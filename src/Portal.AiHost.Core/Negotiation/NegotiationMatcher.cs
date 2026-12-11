@@ -266,7 +266,8 @@ public static class NegotiationMatcher
             {
                 NegotiationQualities.Best => all[0],
                 NegotiationQualities.Fast => bestLocal,
-                _ => MeetsBalancedFloor(bestLocal, rankedRemote) ? bestLocal : bestRemote,
+                // The best-ranked installed model that is within 15 % of the best download; else the download.
+                _ => rankedLocal.FirstOrDefault(l => MeetsBalancedFloor(l, rankedRemote)) ?? bestRemote,
             };
         }
 
