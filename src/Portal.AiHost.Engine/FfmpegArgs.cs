@@ -133,6 +133,52 @@ public static partial class FfmpegArgs
         return a;
     }
 
+    /// <summary>A WAV into a new flac (24-bit, level 5) or mp3 (320 kbps CBR) file. No metadata is carried over; no overwrite.</summary>
+    public static IReadOnlyList<string> EncodeAudio(string wav, string output, string format)
+    {
+        var a = new List<string>(Quiet) { "-n" };
+        Input(a, wav);
+        a.AddRange(["-vn", "-map_metadata", "-1"]);
+        if (format == "flac")
+        {
+            a.AddRange(["-c:a", "flac", "-sample_fmt", "s32", "-compression_level", "5"]);
+        }
+        else if (format == "mp3")
+        {
+            a.AddRange(["-c:a", "libmp3lame", "-b:a", "320k"]);
+        }
+        else
+        {
+            throw new ArgumentException("format is flac or mp3.", nameof(format));
+        }
+
+        a.Add(Full(output));
+        return a;
+    }
+
+    /// <summary>Which of the flac and mp3 encoders a text from <c>ffmpeg -encoders</c> lists.</summary>
+    public static IReadOnlyList<string> ParseAudioFormats(string encodersText)
+    {
+        var result = new List<string>();
+        foreach (var raw in encodersText.Split((char)10))
+        {
+            var parts = raw.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length >= 2 && parts[0].StartsWith('A') && parts[0].Length == 6)
+            {
+                if (parts[1] == "flac" && !result.Contains("flac"))
+                {
+                    result.Add("flac");
+                }
+                else if (parts[1] == "libmp3lame" && !result.Contains("mp3"))
+                {
+                    result.Add("mp3");
+                }
+            }
+        }
+
+        return result;
+    }
+
     /// <summary>The pictures of the last second as concatenated PNGs on stdout; <see cref="LastPngSink"/> keeps the last.</summary>
     public static IReadOnlyList<string> LastFrame(string input)
     {

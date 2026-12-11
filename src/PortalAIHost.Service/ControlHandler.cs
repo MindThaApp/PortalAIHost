@@ -239,6 +239,18 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, ComfyUiBackend().RemoveWorkflow(Payload(r, AiHostJsonContext.Default.ComfyUiRemoveCommand)!.Id),
                     AiHostJsonContext.Default.ComfyUiConfig);
 
+            case ControlTypes.A1111Get:
+                return Ok(id, A1111Backend().GetConfig(), AiHostJsonContext.Default.A1111Config);
+
+            case ControlTypes.A1111Save:
+                return Ok(id, await A1111Backend().SaveConfigAsync(Payload(r, AiHostJsonContext.Default.A1111SaveCommand)!, ct)
+                    .ConfigureAwait(false), AiHostJsonContext.Default.A1111Config);
+
+            case ControlTypes.A1111Test:
+                return Ok(id, await A1111Backend().TestConnectionAsync(
+                    Payload(r, AiHostJsonContext.Default.A1111TestCommand, optional: true)?.Url, ct).ConfigureAwait(false),
+                    AiHostJsonContext.Default.A1111TestResult);
+
             case ControlTypes.RevokeClient:
                 await runtime.Registry.RevokeAsync(Payload(r, AiHostJsonContext.Default.ClientRevoke)!.TokenId, ct)
                     .ConfigureAwait(false);
@@ -949,6 +961,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend ComfyUiBackend() =>
         shell.ComfyUi ?? throw new ApiException(ErrorCodes.FeatureDisabled, "ComfyUI backend is not available.");
+
+    private Portal.AiHost.Core.Backends.A1111.A1111Backend A1111Backend() =>
+        shell.A1111 ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Automatic1111 / Forge backend is not available.");
 
     private static T? Payload<T>(ControlEnvelope r, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info, bool optional = false)
         where T : class

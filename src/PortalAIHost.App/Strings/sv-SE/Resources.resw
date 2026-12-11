@@ -1124,6 +1124,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Skapa en kod för att koppla en ny enhet</value></data>
   <data name="SettingsCrashReports.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Skicka kraschrapporter för att hjälpa till att åtgärda problem</value></data>
   <data name="SettingsAllowReplace.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att en enhet avlastar en modell som dina egna appar använder</value></data>
+  <data name="SettingsA1111Description.Text" xml:space="preserve"><value>Använd en körande Automatic1111- eller Forge WebUI-server på den här datorn eller ditt lokala nätverk som genereringsbackend. Portal AI Host startar eller installerar den aldrig.</value></data>
+  <data name="SettingsA1111Enable.OffContent" xml:space="preserve"><value>Av</value></data>
+  <data name="SettingsA1111Enable.OnContent" xml:space="preserve"><value>På</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aktivera Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111Enable.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Slå på för att göra installerade Automatic1111- eller Forge-modeller tillgängliga som bildgenereringsmotorer.</value></data>
+  <data name="SettingsA1111Header.Text" xml:space="preserve"><value>Automatic1111 / Forge</value></data>
+  <data name="SettingsA1111ModelsLabel.Text" xml:space="preserve"><value>Tillgängliga modeller</value></data>
+  <data name="SettingsA1111NoModels.Text" xml:space="preserve"><value>Inga modeller har lästs in ännu. Klicka på Testa anslutning medan Automatic1111 / Forge körs.</value></data>
+  <data name="SettingsA1111Save.Content" xml:space="preserve"><value>Spara</value></data>
+  <data name="SettingsA1111Save.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Spara inställningar för Automatic1111 / Forge.</value></data>
+  <data name="SettingsA1111Test.Content" xml:space="preserve"><value>Testa anslutning</value></data>
+  <data name="SettingsA1111Test.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Testa anslutningen och lista tillgängliga modeller.</value></data>
+  <data name="SettingsA1111Url.Header" xml:space="preserve"><value>Server-URL</value></data>
+  <data name="SettingsA1111Url.PlaceholderText" xml:space="preserve"><value>http://127.0.0.1:7860</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Automatic1111 / Forge server-URL</value></data>
+  <data name="SettingsA1111Url.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ange en loopback-adress (http://127.0.0.1:7860) eller en lokal nätverksadress.</value></data>
+  <data name="Vm_A1111ErrorHttp" xml:space="preserve"><value>Automatic1111 / Forge returnerade ett fel ({0}).</value></data>
+  <data name="Vm_A1111ErrorInvalidResponse" xml:space="preserve"><value>Automatic1111 / Forge returnerade ett oväntat svar.</value></data>
+  <data name="Vm_A1111InvalidUrl" xml:space="preserve"><value>Ange en giltig loopback- eller lokal http://-adress (till exempel http://127.0.0.1:7860).</value></data>
+  <data name="Vm_A1111StatusDisabled" xml:space="preserve"><value>Avstängd</value></data>
+  <data name="Vm_A1111StatusIdle" xml:space="preserve"><value>Inte testad ännu</value></data>
+  <data name="Vm_A1111StatusOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Vm_A1111StatusOnline1" xml:space="preserve"><value>Online (1 modell)</value></data>
+  <data name="Vm_A1111StatusOnlineN" xml:space="preserve"><value>Online ({0} modeller)</value></data>
   <data name="SettingsMotion.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Hur mycket animering som används</value></data>
   <data name="SettingsHomeUseRelay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Tillåt att nå hemdatorn via reläet när du är borta</value></data>
   <data name="HomeTryAgainButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Försök läsa in modelllistan igen</value></data>

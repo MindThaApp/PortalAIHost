@@ -71,6 +71,16 @@ public interface IMediaTools
     Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, IProgress<double>? progress,
         CancellationToken ct) => ConvertToMp4Async(inputPath, outputPath, progress, ct);
 
+    /// <summary>
+    /// Encodes a WAV file into a new <c>flac</c> (24-bit) or <c>mp3</c> (320 kbps) file. Never overwrites; metadata is not copied.
+    /// Throws <see cref="EngineException"/> (<c>audio_encoder_missing</c> when this ffmpeg has no such encoder).
+    /// </summary>
+    Task EncodeAudioAsync(string wavPath, string outputPath, string format, CancellationToken ct) =>
+        throw new EngineException(ErrorCodes.AudioEncoderMissing, "This build cannot encode audio files.");
+
+    /// <summary>The audio file types this ffmpeg can write (<c>flac</c>, <c>mp3</c>), probed once from its encoder list. Empty when it cannot.</summary>
+    Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<string>>([]);
+
     /// <summary>The picture size of a video file, or null when it cannot be read.</summary>
     Task<(int Width, int Height)?> ProbeSizeAsync(string path, CancellationToken ct);
 }

@@ -113,6 +113,8 @@ internal static class Program
                     smartAppControl: SmartAppControl),
                 Captioner = visionAddon?.Captioner,
                 Ocr = visionAddon?.Ocr,
+                // Personal build only: the Python add-on named by PORTAL_MUSIC_ADDON. A packaged Host always gets null.
+                MusicWorker = CreateMusicWorker(),
                 FaceAnalyser = vision.Faces,
                 VisionEmbedder = vision.Embedder,
                 LlamaFeatures = () => ResolveLlamaFeatures(bundledEngineExes),
@@ -274,6 +276,21 @@ internal static class Program
                     },
                 })
             : null;
+
+    private static Portal.AiHost.Core.Music.IMusicWorker? CreateMusicWorker() =>
+        Portal.AiHost.Core.Music.MusicAddon.Resolve(HostPaths.IsPackaged, Environment.GetEnvironmentVariable, (root, custom) =>
+            new Portal.AiHost.Core.Music.AddonMusicWorker(
+                new Portal.AiHost.Core.Music.MusicAddonInstall(root, custom, line => Trace.WriteLine("Portal AI Host: " + line)),
+                new Portal.AiHost.Core.Music.AddonMusicWorkerOptions
+                {
+                    Log = line => Trace.WriteLine("Portal AI Host: " + line),
+                    Contain = process =>
+                    {
+                        var job = new JobObject();
+                        job.Assign(process);
+                        return job;
+                    },
+                }));
 
     private static (FaceAnalyser Faces, VisionEmbedder Embedder) CreateVision(FfmpegRunner ffmpeg)
     {
