@@ -203,6 +203,9 @@ public sealed partial class AiHostRuntime
         return evicted;
     }
 
+    /// <summary>The engines this host loaded, as the eviction logic sees them (for the negotiation's unload preview).</summary>
+    public IReadOnlyList<ResidentModel> ResidentsSnapshot() => ResidentsForEviction();
+
     /// <summary>
     /// The engines this host loaded, as the eviction logic sees them. A device's second slot is never evictable: once
     /// stopped, its model is gone for that device (it is only replaced by the owner's own load, see LoadCoreAsync).

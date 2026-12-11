@@ -668,6 +668,32 @@ internal sealed class ControlHandler(HostShell shell)
             case ControlTypes.GetResidency:
                 return Ok(id, runtime.BuildResidency(), AiHostJsonContext.Default.ResidencyStatus);
 
+            case ControlTypes.NegotiationList:
+                return Ok(id, shell.Negotiation?.Snapshot() ?? new NegotiationSnapshot(), AiHostJsonContext.Default.NegotiationSnapshot);
+
+            case ControlTypes.NegotiationCancel:
+            {
+                // Pauses a download the negotiation started (its parts are kept); installed models are never touched.
+                var cmd = Payload(r, AiHostJsonContext.Default.CancelNegotiationCommand)!;
+                if (shell.Negotiation is not { } negotiation || !await negotiation.CancelByOwnerAsync(cmd.NegotiationId, ct).ConfigureAwait(false))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown or finished negotiation.");
+                }
+
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.LeasesList:
+                return Ok(id, new ModelLeaseList { Leases = shell.Negotiation?.Leases.ListAll() ?? [] }, AiHostJsonContext.Default.ModelLeaseList);
+
+            case ControlTypes.LeasesForceRelease:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.ForceReleaseLeaseCommand)!;
+                return shell.Negotiation?.ForceReleaseLease(cmd.LeaseId) == true
+                    ? ControlPipe.Ok(id)
+                    : ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown or expired lease.");
+            }
+
             case ControlTypes.UnloadModel:
             {
                 // Stops one engine process only. Model files are never touched; a busy model needs force.
@@ -684,6 +710,7 @@ internal sealed class ControlHandler(HostShell shell)
                 if (slot is not null)
                 {
                     await shell.Remote.ModelControl.OwnerChangedAsync(slot, ct).ConfigureAwait(false); // the owner's action wins
+                    shell.Negotiation?.OnSlotUnloadedByOwner(slot); // and ends apps' leases on it
                 }
 
                 await runtime.UnloadModelAsync(slot, cmd.ModelId, cmd.Force, ct).ConfigureAwait(false);

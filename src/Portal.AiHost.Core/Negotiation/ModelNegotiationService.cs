@@ -20,6 +20,12 @@ public sealed class ModelNegotiationOptions
 
     /// <summary>Most negotiations kept at once; the oldest finished ones go first.</summary>
     public int MaxNegotiations { get; init; } = 512;
+
+    /// <summary>
+    /// (app id, device id or null): false once the app is paused or its access was revoked, or the device lost its
+    /// grant. Checked on every sweep; such callers' leases end at once (spec 3.3). Null: every caller stays active.
+    /// </summary>
+    public Func<string, string?, bool>? CallerActive { get; init; }
 }
 
 /// <summary>
@@ -331,6 +337,11 @@ public sealed class ModelNegotiationService : IDisposable
     /// <summary>Ends expired leases, forgets old negotiations and consent tokens. Called by the reaper every 15 s.</summary>
     public void Sweep()
     {
+        if (_o.CallerActive is { } active)
+        {
+            Leases.ExpireInactive(active);
+        }
+
         Leases.Sweep();
         Consent.Sweep();
         var now = _time.GetUtcNow();

@@ -86,6 +86,13 @@ public sealed class ModelLeaseTable(TimeProvider time, ModelResidencyPool? pool 
     /// <summary>Ends every lease of a paired device. Returns how many ended.</summary>
     public int ExpireForDevice(string deviceId) => EndWhere(l => l.DeviceId == deviceId);
 
+    /// <summary>Ends every lease whose holder may no longer call the host (app paused, access revoked, device removed).</summary>
+    public int ExpireInactive(Func<string, string?, bool> isActive)
+    {
+        ArgumentNullException.ThrowIfNull(isActive);
+        return EndWhere(l => !isActive(l.AppId, l.DeviceId));
+    }
+
     /// <summary>Ends every lease on a slot (the PC owner unloaded it). Returns how many ended.</summary>
     public int ExpireForSlot(string slot) => EndWhere(l => l.Slot == slot);
 
