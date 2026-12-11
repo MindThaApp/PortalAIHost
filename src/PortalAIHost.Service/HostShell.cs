@@ -60,6 +60,9 @@ public sealed class HostShellOptions
     /// <summary>Reads engine memory and processor time for status usage; null leaves usage out.</summary>
     public IProcessUsageProbe? UsageProbe { get; init; }
 
+    /// <summary>Starts the dashboard metrics even under a test data root (tests only; normally off there).</summary>
+    public bool DashboardInTestMode { get; init; }
+
     /// <summary>Screen and power checks for the ease-off rules; null uses only the hardware probe's battery state.</summary>
     public IEaseOffSensors? EaseOffSensors { get; init; }
 
@@ -184,7 +187,7 @@ public sealed record StoreOpenResult(IModelStore? Store, string? Problem);
 /// The running host: runtime, HTTP server, admin pipe and safe-mode marker. <see cref="StartAsync"/> returns null
 /// when another host already owns this user's pipe (the caller then sends <c>show</c> and exits).
 /// </summary>
-public sealed class HostShell : IAsyncDisposable
+public sealed partial class HostShell : IAsyncDisposable
 {
     private readonly HostShellOptions _o;
     private readonly TaskCompletionSource _quit = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -576,8 +579,10 @@ public sealed class HostShell : IAsyncDisposable
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
+        StartDashboard(root);
         Runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
         {
+            Dashboard = _dashboard?.Collector,
             Registry = _registry,
             Scheduler = _scheduler,
             AppControls = _registry,
@@ -1032,6 +1037,7 @@ public sealed class HostShell : IAsyncDisposable
         Guard(() => _peerHosts?.Dispose());
         Guard(() => ComfyUi?.Dispose());
         Guard(() => A1111?.Dispose());
+        Guard(StopDashboard); // last: the final loaded time and unloads of the engines above are written too
 
         // The store lock goes first and the control pipe last: a new host can only start once the pipe is free, so
         // it never meets a store that the old host still holds.

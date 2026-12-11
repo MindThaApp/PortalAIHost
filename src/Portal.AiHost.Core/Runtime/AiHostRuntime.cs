@@ -93,6 +93,9 @@ public sealed class AiHostRuntimeOptions
     /// <summary>Whether another program uses the graphics card, for <c>gpu_pressure</c> of GET /host/performance. Null: reported as not monitored.</summary>
     public GpuPressureTracker? GpuPressure { get; init; }
 
+    /// <summary>Local dashboard metrics hooks (counts and timings only). Null: no metrics are collected.</summary>
+    public Dashboard.DashboardCollector? Dashboard { get; init; }
+
     /// <summary>Screen and power checks for the ease-off rules. Null: only the battery state of <see cref="Hardware"/> is used.</summary>
     public IEaseOffSensors? EaseOffSensors { get; init; }
 
@@ -2015,71 +2018,95 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
         using var deadline = DeadlineToken(ctx);
         using var activity = BeginActivity(ctx);
+        using var dash = _o.Dashboard?.BeginRequest(ModelKinds.Chat, model.ModelId, body.Stream == true);
 
-        if (ctx.Options.FailIfLoading && !IsLoaded(sup, model))
+        try
         {
-            _ = EnsureLoadedAsync(slot, _lifetime.Token).ContinueWith(static t => _ = t.Exception,
-                CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
-            throw new ApiException(ErrorCodes.ModelLoading, "The model is loading. Try again shortly.", retryAfterMs: 3000)
+            if (ctx.Options.FailIfLoading && !IsLoaded(sup, model))
             {
-                Details = new()
+                _ = EnsureLoadedAsync(slot, _lifetime.Token).ContinueWith(static t => _ = t.Exception,
+                    CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+                throw new ApiException(ErrorCodes.ModelLoading, "The model is loading. Try again shortly.", retryAfterMs: 3000)
                 {
-                    ["progress"] = JsonSerializer.SerializeToElement(_kinds[slot].Progress,
-                        AiHostJsonContext.Default.Double),
-                },
-            };
-        }
+                    Details = new()
+                    {
+                        ["progress"] = JsonSerializer.SerializeToElement(_kinds[slot].Progress,
+                            AiHostJsonContext.Default.Double),
+                    },
+                };
+            }
 
-        if (body.Stream != true)
-        {
-            await using var lease = await AcquireAsync(ctx, slot, deadline.Token, null).ConfigureAwait(false);
-            ctx.SetQueueWait(lease.QueueWait);
-            await LoadForRequestAsync(ctx, slot, deadline.Token, null).ConfigureAwait(false);
-            EnsureStillRouted(slot, model, body.Model);
-            activity?.StartGeneration();
-            var result = await Generate(ctx, deadline, () => sup.ChatAsync(body, deadline.Token)).ConfigureAwait(false);
-            activity?.AddTokens(result.Usage?.CompletionTokens ?? 0);
-            await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.ChatCompletionResponse).ConfigureAwait(false);
-            return;
-        }
-
-        // Streaming: headers go out as soon as the request is accepted; later failures are in-stream errors.
-        await ctx.StartStreamAsync().ConfigureAwait(false);
-        await using var pump = new ProgressPump(ctx, _o.ProgressInterval);
-        await using (var lease = await AcquireAsync(ctx, slot, deadline.Token, pump).ConfigureAwait(false))
-        {
-            await LoadForRequestAsync(ctx, slot, deadline.Token, pump).ConfigureAwait(false);
-            EnsureStillRouted(slot, model, body.Model);
-            await pump.StopAsync(new PortalProgressEvent { Event = ProgressEvents.Started }).ConfigureAwait(false);
-            activity?.StartGeneration();
-            long usageTokens = 0, streamed = 0;
-            try
+            if (body.Stream != true)
             {
-                await foreach (var chunk in sup.StreamChatAsync(body, deadline.Token).ConfigureAwait(false))
+                await using var lease = await AcquireAsync(ctx, slot, deadline.Token, null).ConfigureAwait(false);
+                ctx.SetQueueWait(lease.QueueWait);
+                await LoadForRequestAsync(ctx, slot, deadline.Token, null).ConfigureAwait(false);
+                EnsureStillRouted(slot, model, body.Model);
+                activity?.StartGeneration();
+                dash?.StartGeneration();
+                var result = await Generate(ctx, deadline, () => sup.ChatAsync(body, deadline.Token)).ConfigureAwait(false);
+                activity?.AddTokens(result.Usage?.CompletionTokens ?? 0);
+                dash?.SetTokens(result.Usage?.PromptTokens ?? 0, result.Usage?.CompletionTokens ?? 0);
+                await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.ChatCompletionResponse).ConfigureAwait(false);
+                return;
+            }
+
+            // Streaming: headers go out as soon as the request is accepted; later failures are in-stream errors.
+            await ctx.StartStreamAsync().ConfigureAwait(false);
+            await using var pump = new ProgressPump(ctx, _o.ProgressInterval);
+            await using (var lease = await AcquireAsync(ctx, slot, deadline.Token, pump).ConfigureAwait(false))
+            {
+                await LoadForRequestAsync(ctx, slot, deadline.Token, pump).ConfigureAwait(false);
+                EnsureStillRouted(slot, model, body.Model);
+                await pump.StopAsync(new PortalProgressEvent { Event = ProgressEvents.Started }).ConfigureAwait(false);
+                activity?.StartGeneration();
+                dash?.StartGeneration();
+                long usageTokens = 0, usagePrompt = 0, streamed = 0;
+                try
                 {
-                    await ctx.WriteSseDataAsync(chunk, AiHostJsonContext.Default.ChatCompletionChunk).ConfigureAwait(false);
-                    if (chunk.Usage is { CompletionTokens: > 0 } u)
+                    await foreach (var chunk in sup.StreamChatAsync(body, deadline.Token).ConfigureAwait(false))
                     {
-                        usageTokens = u.CompletionTokens;
-                    }
-                    else if (chunk.Choices.Any(c => !string.IsNullOrEmpty(c.Delta.Content) || !string.IsNullOrEmpty(c.Delta.ReasoningContent)))
-                    {
-                        streamed++;
+                        await ctx.WriteSseDataAsync(chunk, AiHostJsonContext.Default.ChatCompletionChunk).ConfigureAwait(false);
+                        if (chunk.Usage is { CompletionTokens: > 0 } u)
+                        {
+                            usageTokens = u.CompletionTokens;
+                            usagePrompt = u.PromptTokens;
+                        }
+                        else if (chunk.Choices.Any(c => !string.IsNullOrEmpty(c.Delta.Content) || !string.IsNullOrEmpty(c.Delta.ReasoningContent)))
+                        {
+                            if (streamed == 0)
+                            {
+                                dash?.FirstToken();
+                            }
+
+                            streamed++;
+                        }
                     }
                 }
+                catch (OperationCanceledException) when (deadline.IsDeadline)
+                {
+                    throw Deadline(DeadlinePhases.Generating);
+                }
+                finally
+                {
+                    activity?.AddTokens(usageTokens > 0 ? usageTokens : streamed);
+                    dash?.SetTokens(usagePrompt, usageTokens > 0 ? usageTokens : streamed);
+                }
             }
-            catch (OperationCanceledException) when (deadline.IsDeadline)
-            {
-                throw Deadline(DeadlinePhases.Generating);
-            }
-            finally
-            {
-                activity?.AddTokens(usageTokens > 0 ? usageTokens : streamed);
-            }
-        }
 
-        await ctx.WriteSseDoneAsync().ConfigureAwait(false);
-        await ctx.CompleteAsync().ConfigureAwait(false);
+            await ctx.WriteSseDoneAsync().ConfigureAwait(false);
+            await ctx.CompleteAsync().ConfigureAwait(false);
+        }
+        catch (ApiException ex)
+        {
+            dash?.Fail(ex.Code);
+            throw;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            dash?.Fail(ErrorCodes.EngineError);
+            throw;
+        }
     }
 
     private ActivityTracker.RequestScope? BeginActivity(ApiContext ctx) =>
