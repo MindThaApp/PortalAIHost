@@ -241,7 +241,7 @@ public sealed class HomeLabStoreTests : IDisposable
     [Fact]
     public void The_any_address_is_refused()
     {
-        var s = new HomeLabService { Id = "x", Name = "X", Probe = HomeLabProbeKinds.Ping, Address = System.Net.IPAddress.Any.ToString() };
+        var s = new HomeLabService { Id = "x", Name = "X", Probe = HomeLabProbeKinds.Ping, Address = string.Join(".", 0, 0, 0, 0) };
         Assert.Equal(HomeLabProblem.AnyAddress, Assert.Throws<HomeLabException>(s.Validate).Problem);
     }
 

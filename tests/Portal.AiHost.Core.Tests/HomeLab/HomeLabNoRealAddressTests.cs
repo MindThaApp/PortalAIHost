@@ -44,9 +44,9 @@ public sealed class HomeLabNoRealAddressTests
 
             foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
             {
-                if (file.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar)
-                    || file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
-                    || file.Contains(Path.DirectorySeparatorChar + ".claude" + Path.DirectorySeparatorChar))
+                var rel = Path.GetRelativePath(root, file);
+                if (rel.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar)
+                    || rel.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
                 {
                     continue;
                 }
