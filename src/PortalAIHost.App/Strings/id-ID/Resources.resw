@@ -2086,4 +2086,8 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Tutup panel ini</value>
   </data>
+  <!-- GPU busy note -->
+  <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
+  <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
 </root>

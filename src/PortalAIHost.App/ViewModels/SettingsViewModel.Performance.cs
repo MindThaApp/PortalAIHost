@@ -61,6 +61,7 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private string _runOnHelp = "";
     [ObservableProperty] private string _gpuNote = "";
     [ObservableProperty] private bool _hasGpuNote;
+    [ObservableProperty] private bool _hasGpuBusyNote;
     [ObservableProperty] private bool _gpuMemoryVisible;
     [ObservableProperty] private double _gpuMemoryGb = 7.5;
     [ObservableProperty] private double _gpuMemoryMinGb = 1;
@@ -85,6 +86,9 @@ public sealed partial class SettingsViewModel
     [ObservableProperty] private bool _pauseMediaWhileGaming;
     [ObservableProperty] private int _batchOvernightStartHour = 22;
     [ObservableProperty] private int _batchOvernightEndHour = 7;
+
+    /// <summary>Calm note shown only while another program is using the graphics card.</summary>
+    public string GpuBusyNote => _s.Get("Vm_Perf_GpuBusy");
 
     public IReadOnlyList<string> BatchHourChoices { get; } =
         Enumerable.Range(0, 24).Select(h => $"{h:D2}:00").ToArray();
@@ -172,6 +176,7 @@ public sealed partial class SettingsViewModel
         ContextChoiceIndex = Math.Max(0, Array.IndexOf(ContextOverrideValues, info.ContextTokensOverride));
         ParallelChoiceIndex = Math.Max(0, Array.IndexOf(ParallelOverrideValues, info.ParallelSlotsOverride));
         RunOnEnabled = r.GpuAvailable;
+        HasGpuBusyNote = info.GpuPressure?.State == GpuPressureStates.Busy;
         GpuNote = r.GpuAvailable ? "" : view.GpuUnavailableReason ?? _s.Get("Vm_Perf_NoGpu");
         PerformanceAvailable = true;
         _perfTouched = false;
