@@ -61,7 +61,9 @@ API (all additive, documented in [docs/api-v1.md](../api-v1.md)):
 - Admin pipe: `models.residency`, `models.unload`, `memory.set_budget_percent` (DTOs in Contracts, registered in
   `AiHostJsonContext`). The busy check of `models.unload` runs before the device claim is touched.
 
-## Phase 1 decisions beyond the four answers
+## Phase 1 decisions beyond the four answers (settled)
+
+Settled by the coordinator on 2026-12-11; no owner decision is needed. Waiting for a busy model to finish before evicting it (spec 4.2 case A) is deliberately left for a later phase.
 
 - **The default 70 % is shown, not enforced.** Enforcing it by default would make chat and embedding unload each other
   on an 8 GB card where both fit today (6 GB + 0.6 GB > 5.6 GB) and would spill loaded models to the processor

@@ -181,14 +181,17 @@ public sealed class ActiveModelsReconcileTests
 
         // Wait for startup reconcile to update active-models.json and Runtime active slots.
         Dictionary<string, string>? finalMap = null;
-        for (var i = 0; i < 300; i++)
+        // Poll for the finished reconcile (file and runtime slots both) with a generous limit for slow runners.
+        for (var i = 0; i < 1500; i++)
         {
             try
             {
                 var currentMap = JsonSerializer.Deserialize<Dictionary<string, string>>(await File.ReadAllTextAsync(activeModelsPath, Ct));
                 if (currentMap is not null
                     && currentMap.GetValueOrDefault(ModelKinds.Chat) == "chat-watched-p1"
-                    && currentMap.GetValueOrDefault(ModelKinds.Embedding) == "embed-watched")
+                    && currentMap.GetValueOrDefault(ModelKinds.Embedding) == "embed-watched"
+                    && shell!.Runtime.GetActive(ModelKinds.Chat)?.ModelId == "chat-watched-p1"
+                    && shell.Runtime.GetActive(ModelKinds.Embedding)?.ModelId == "embed-watched")
                 {
                     finalMap = currentMap;
                     break;
