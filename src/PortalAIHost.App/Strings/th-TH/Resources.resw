@@ -2062,4 +2062,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกโมเดลแชตที่ติดตั้งซึ่งทำหน้าที่เป็นโมเดลร่างสำหรับการถอดรหัสเชิงคาดการณ์</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกโมเดลแชตที่ติดตั้งซึ่งทำหน้าที่เป็นโมเดลร่างสำหรับการถอดรหัสเชิงคาดการณ์</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>อัตโนมัติ (ขนาดเล็กที่สุดที่ติดตั้ง)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>เมนูแอป</value>
+  </data>
 </root>

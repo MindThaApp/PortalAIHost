@@ -2062,4 +2062,7 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Wählen Sie das installierte Chat-Modell aus, das als Entwurfsmodell für spekulatives Dekodieren dient.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Wählen Sie das installierte Chat-Modell aus, das als Entwurfsmodell für spekulatives Dekodieren dient.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatisch (kleinstes installiertes)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>App-Menü</value>
+  </data>
 </root>

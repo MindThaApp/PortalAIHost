@@ -2062,4 +2062,7 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Escolha qual modelo de chat instalado atua como modelo rascunho na decodificação especulativa.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Escolha qual modelo de chat instalado atua como modelo rascunho na decodificação especulativa.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automático (menor instalado)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu do aplicativo</value>
+  </data>
 </root>

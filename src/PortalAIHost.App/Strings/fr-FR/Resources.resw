@@ -2065,4 +2065,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choisissez quel modèle de chat installé sert de modèle brouillon pour le décodage spéculatif.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choisissez quel modèle de chat installé sert de modèle brouillon pour le décodage spéculatif.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatique (plus petit installé)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu de l’application</value>
+  </data>
 </root>

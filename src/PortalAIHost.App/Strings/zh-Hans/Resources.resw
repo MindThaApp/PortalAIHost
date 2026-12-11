@@ -2065,4 +2065,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>选择用于推测解码的已安装对话模型作为草稿模型。</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>选择用于推测解码的已安装对话模型作为草稿模型。</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>自动（已安装的最小模型）</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用菜单</value>
+  </data>
 </root>

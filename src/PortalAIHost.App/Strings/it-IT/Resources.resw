@@ -2062,4 +2062,7 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli quale modello di chat installato funge da modello bozza per la decodifica speculativa.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scegli quale modello di chat installato funge da modello bozza per la decodifica speculativa.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automatico (più piccolo installato)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menu app</value>
+  </data>
 </root>

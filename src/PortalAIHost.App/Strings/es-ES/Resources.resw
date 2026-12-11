@@ -2062,4 +2062,7 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Elige qué modelo de chat instalado actúa como modelo borrador para la decodificación especulativa.</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Elige qué modelo de chat instalado actúa como modelo borrador para la decodificación especulativa.</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>Automático (el más pequeño instalado)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Menú de la aplicación</value>
+  </data>
 </root>

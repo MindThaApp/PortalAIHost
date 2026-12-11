@@ -2065,4 +2065,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>चुनें कि स्पेक्युलेटिव डिकोडिंग के लिए कौन सा इंस्टॉल किया गया चैट मॉडल ड्राफ़्ट मॉडल बनेगा।</value></data>
   <data name="SettingsLlamaDraftModel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>चुनें कि स्पेक्युलेटिव डिकोडिंग के लिए कौन सा इंस्टॉल किया गया चैट मॉडल ड्राफ़्ट मॉडल बनेगा।</value></data>
   <data name="Vm_LlamaDraft_Auto" xml:space="preserve"><value>स्वचालित (सबसे छोटा इंस्टॉल किया गया)</value></data>
+  <data name="AppMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ऐप मेनू</value>
+  </data>
 </root>
