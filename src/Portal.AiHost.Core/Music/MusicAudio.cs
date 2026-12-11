@@ -172,6 +172,40 @@ public static class MusicAudio
         return new WavInfo(WavInfo.Pcm, info.Channels, info.SampleRate, 24, 44, info.Frames * info.Channels * 3);
     }
 
+    /// <summary>Number of waveform slices in <see cref="MusicOutput.Peaks"/>.</summary>
+    public const int PeakCount = 200;
+
+    /// <summary>
+    /// The loudest absolute sample (all channels) of each of <paramref name="buckets"/> equal slices of a WAV file, rounded to
+    /// 3 decimals. Reads the file once and never writes.
+    /// </summary>
+    public static List<float> Peaks(string wavPath, int buckets, CancellationToken ct)
+    {
+        using var src = new FileStream(wavPath, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, FileOptions.SequentialScan);
+        var info = ReadWavInfo(src) ?? throw new InvalidDataException("Not a WAV file the Host can read.");
+        var peaks = new float[buckets];
+        var frames = Math.Max(1, info.Frames);
+        long frame = 0;
+        ForEachBlock(src, info, ct, block =>
+        {
+            for (var i = 0; i < block.Length; i += info.Channels)
+            {
+                var bucket = (int)Math.Min(buckets - 1, frame * buckets / frames);
+                for (var c = 0; c < info.Channels && i + c < block.Length; c++)
+                {
+                    var a = Math.Abs(block[i + c]);
+                    if (float.IsFinite(a) && a > peaks[bucket])
+                    {
+                        peaks[bucket] = a;
+                    }
+                }
+
+                frame++;
+            }
+        });
+        return [.. peaks.Select(v => MathF.Round(Math.Min(1f, v), 3))];
+    }
+
     private delegate void BlockAction(ReadOnlySpan<float> block);
 
     private static void ForEachBlock(Stream src, WavInfo info, CancellationToken ct, BlockAction action)

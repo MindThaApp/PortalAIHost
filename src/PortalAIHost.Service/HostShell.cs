@@ -1687,12 +1687,31 @@ public sealed class HostShell : IAsyncDisposable
             Worker = _o.MusicWorker,
             IsPackaged = _o.IsPackaged ?? HostPaths.IsPackaged,
             Uploads = uploads,
+            Media = _o.MediaTools,
+            Rates = new Portal.AiHost.Core.Music.MusicRateStore(root),
+            FormatSource = AudioFormats,
+            AvailabilityChanged = Runtime.BumpRevision,
             Stopping = () => Runtime.IsStopping,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
         });
         music.MapRoutes(Runtime.Pipeline);
         Runtime.MusicInfo = music.Availability;
         _music = music;
+    }
+
+    private Task<IReadOnlyList<string>>? _audioFormats;
+
+    /// <summary>wav, plus flac and mp3 once ffmpeg has said it has those encoders (probed in the background once; never blocks a read).</summary>
+    private IReadOnlyList<string> AudioFormats()
+    {
+        string[] wav = [Portal.AiHost.Contracts.MusicFormats.Wav];
+        if (_o.MediaTools is not { Available: true } media)
+        {
+            return wav;
+        }
+
+        var task = _audioFormats ??= Task.Run(() => media.ListAudioFormatsAsync(CancellationToken.None));
+        return task.IsCompletedSuccessfully ? [.. wav, .. task.Result] : wav;
     }
 
     internal static double DefaultUpscaleRate(string tier, bool gpu) => (tier, gpu) switch

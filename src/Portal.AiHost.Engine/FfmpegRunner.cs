@@ -159,6 +159,43 @@ public sealed class FfmpegRunner : IMediaTools
             .ConfigureAwait(false);
     }
 
+    public async Task EncodeAudioAsync(string wavPath, string outputPath, string format, CancellationToken ct)
+    {
+        RequireAvailable();
+        RequireNew(outputPath);
+        if (format is not ("flac" or "mp3") || !(await ListAudioFormatsAsync(ct).ConfigureAwait(false)).Contains(format))
+        {
+            throw new EngineException(ErrorCodes.AudioEncoderMissing, "This ffmpeg cannot write " + format + " files.");
+        }
+
+        await RunToFileAsync(FfmpegArgs.EncodeAudio(wavPath, outputPath, format), outputPath, 0, null, _o.ConvertTimeout, ct).ConfigureAwait(false);
+    }
+
+    private Task<IReadOnlyList<string>>? _audioFormats;
+
+    public async Task<IReadOnlyList<string>> ListAudioFormatsAsync(CancellationToken ct)
+    {
+        if (!Available)
+        {
+            return [];
+        }
+
+        var task = _audioFormats ??= Task.Run<IReadOnlyList<string>>(async () =>
+        {
+            var (code, bytes) = await RunCaptureAsync(["-hide_banner", "-nostdin", "-encoders"], 1_000_000, _o.ProbeTimeout, CancellationToken.None).ConfigureAwait(false);
+            return code == 0 ? FfmpegArgs.ParseAudioFormats(System.Text.Encoding.UTF8.GetString(bytes)) : [];
+        }, CancellationToken.None);
+        try
+        {
+            return await task.WaitAsync(ct).ConfigureAwait(false);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            _audioFormats = null;
+            return [];
+        }
+    }
+
     public async Task JoinAsync(MediaJoinPlan plan, string outputPath, IProgress<double>? progress, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(plan);
