@@ -39,8 +39,9 @@ jobs:
       - name: Linux platform and protocol compatibility tests (skipped on Windows)
         shell: bash
         run: |
-          dotnet test --project tests/Portal.AiHost.Platform.Linux.Tests -c Release
-          dotnet test --project tests/Portal.AiHost.Compat.Tests -c Release
+          # Exit code 8 means every test was skipped (all of them are Linux-only), which is expected on Windows.
+          dotnet test --project tests/Portal.AiHost.Platform.Linux.Tests -c Release --ignore-exit-code 8
+          dotnet test --project tests/Portal.AiHost.Compat.Tests -c Release --ignore-exit-code 8
       - name: Core tests
         # Some existing Core tests assume Windows paths and file semantics; they are reported but do not gate the Linux job.
         continue-on-error: ${{ matrix.os == 'ubuntu-latest' }}
