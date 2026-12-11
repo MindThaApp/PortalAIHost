@@ -2189,4 +2189,6 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Paylaşımlı bellekli AMD GPU'larda Ana Bilgisayar gerçek grafik belleği bütçesini okuyarak büyük modelleri işlemci yerine Vulkan ile yükler ve net motor günlükleri tutar.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>İndirmeler sekmesi ve Portal uygulamaları</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>İndirmeler artık Modeller sayfasındaki kendi sekmesinde yer alır ve Ana Sayfa sade kalır; yeni Portal uygulamaları sayfası uyumlu uygulamaları bulmanıza yardımcı olur.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>İşler yeniden başlatmadan sonra da sürer, ana bilgisayar oyunlara yol verir</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Ana bilgisayar yeniden başladıktan sonra görsel ve video işleri devam eder; bir oyun ya da başka bir uygulama ekran kartını kullanırken arka plan istekleri bekler. Ana bilgisayar ayrıca Automatic1111 ve Forge ile çalışır, kendi Birlikte çalışır profillerinizi destekler ve daha yeni bir görsel ve video altyapısı kullanır.</value></data>
 </root>

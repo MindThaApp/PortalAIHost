@@ -2189,4 +2189,6 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Trên GPU AMD dùng bộ nhớ chia sẻ, Máy chủ đọc đúng hạn mức bộ nhớ đồ họa để nạp mô hình lớn qua Vulkan thay vì bộ xử lý, đồng thời lưu nhật ký rõ ràng.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Thẻ Tải xuống và ứng dụng Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Mục tải xuống nay nằm trong thẻ riêng trên trang Mô hình để Trang chủ gọn gàng, và trang ứng dụng Portal mới giúp bạn tìm các ứng dụng tương thích.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Tác vụ vẫn tiếp tục sau khi khởi động lại, và Host nhường chỗ cho trò chơi</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Các tác vụ ảnh và video tiếp tục sau khi Host khởi động lại, và các yêu cầu nền sẽ chờ trong lúc trò chơi hoặc ứng dụng khác đang dùng card đồ họa. Host cũng hoạt động với Automatic1111 và Forge, hỗ trợ hồ sơ Hoạt động với do bạn tự tạo, và dùng công cụ ảnh và video mới hơn.</value></data>
 </root>

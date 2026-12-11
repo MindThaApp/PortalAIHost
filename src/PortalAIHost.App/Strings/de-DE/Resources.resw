@@ -2189,4 +2189,6 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Auf AMD-GPUs mit gemeinsamem Speicher liest der Host das echte Grafikspeicher-Budget aus, sodass große Modelle über Vulkan statt auf dem Prozessor laden, und führt klare Engine-Protokolle.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Downloads-Tab und Portal-Apps</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads haben jetzt einen eigenen Tab auf der Seite Modelle, während die Startseite übersichtlich bleibt, und eine neue Seite für Portal-Apps zeigt passende Begleit-Apps.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Aufträge überstehen einen Neustart, und der Host macht Platz für Spiele</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Bild- und Videoaufträge laufen nach einem Neustart des Hosts weiter, und Hintergrundanfragen warten, solange ein Spiel oder eine andere App die Grafikkarte nutzt. Der Host arbeitet außerdem mit Automatic1111 und Forge, unterstützt eigene Profile unter Funktioniert mit und nutzt eine neuere Bild- und Video-Engine.</value></data>
 </root>

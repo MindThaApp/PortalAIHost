@@ -2192,4 +2192,6 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Sur les GPU AMD à mémoire partagée, l'hôte lit le budget réel de mémoire graphique pour charger les grands modèles sur Vulkan plutôt que sur le processeur, et garde des journaux moteur clairs.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Onglet Téléchargements et applications Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Les téléchargements disposent désormais de leur propre onglet dans Modèles tandis que l'Accueil reste épuré, et une nouvelle page d'applications Portal vous aide à trouver les applications compatibles.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Les tâches survivent à un redémarrage, et l'hôte s'efface pour les jeux</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Les tâches d'image et de vidéo reprennent après le redémarrage de l'hôte, et les requêtes d'arrière-plan attendent tant qu'un jeu ou une autre application utilise la carte graphique. L'hôte fonctionne aussi avec Automatic1111 et Forge, accepte vos propres profils Compatible avec et utilise un moteur d'image et de vidéo plus récent.</value></data>
 </root>

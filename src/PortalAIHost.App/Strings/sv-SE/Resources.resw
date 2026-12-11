@@ -2189,4 +2189,6 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>På AMD-grafikprocessorer med delat minne läser värden den verkliga grafikminnesbudgeten så att stora modeller laddas via Vulkan i stället för processorn, och sparar tydliga motorloggar.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Fliken Hämtningar och Portal-appar</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Hämtningar finns nu på en egen flik på sidan Modeller medan Hem hålls avskalat, och en ny sida för Portal-appar hjälper dig att hitta kompatibla appar.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Jobb överlever en omstart, och värden viker undan för spel</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Bild- och videojobb fortsätter efter att värden startats om, och bakgrundsförfrågningar väntar medan ett spel eller en annan app använder grafikkortet. Värden fungerar också med Automatic1111 och Forge, stöder egna profiler under Fungerar med och använder en nyare bild- och videomotor.</value></data>
 </root>

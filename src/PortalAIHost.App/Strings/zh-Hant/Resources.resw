@@ -2189,4 +2189,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn28Body" xml:space="preserve"><value>在共用記憶體的 AMD GPU 上，主機會讀取真實的圖形記憶體預算，讓大型模型透過 Vulkan 載入而非退回處理器，並保留清楚的引擎日誌。</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>「下載」分頁與 Portal 應用程式</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>下載項目現在位於「模型」頁面的獨立分頁中，首頁維持簡潔；全新的 Portal 應用程式頁面可協助您尋找相容的搭配應用。</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>工作在重新啟動後會繼續，遊戲時主機會主動讓路</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>主機重新啟動後，影像和影片工作會繼續進行；當遊戲或其他應用程式佔用顯示卡時，背景要求會先等待。主機現在也支援 Automatic1111 和 Forge、自訂的「相容應用程式」設定檔，並採用較新的影像和影片引擎。</value></data>
 </root>

@@ -2189,4 +2189,6 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>En GPU AMD con memoria compartida, el Host lee el presupuesto real de memoria gráfica para cargar modelos grandes con Vulkan en lugar del procesador, y guarda registros claros del motor.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Pestaña Descargas y aplicaciones de Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Las descargas viven ahora en su propia pestaña en la página Modelos mientras Inicio se mantiene claro, y una nueva página de aplicaciones de Portal le ayuda a encontrar aplicaciones compatibles.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Las tareas sobreviven a un reinicio y el host se aparta para los juegos</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Las tareas de imagen y vídeo continúan tras reiniciar el host, y las solicitudes en segundo plano esperan mientras un juego u otra aplicación usa la tarjeta gráfica. El host también funciona con Automatic1111 y Forge, admite tus propios perfiles de Funciona con y usa un motor de imagen y vídeo más reciente.</value></data>
 </root>

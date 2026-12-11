@@ -2192,4 +2192,6 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Pada GPU AMD dengan memori bersama, Host membaca anggaran memori grafis yang sebenarnya sehingga model besar dimuat di Vulkan bukan prosesor, dan menyimpan log mesin yang jelas.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Tab Unduhan dan aplikasi Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Unduhan kini berada di tab tersendiri pada halaman Model sementara Beranda tetap ringkas, dan halaman aplikasi Portal baru membantu Anda menemukan aplikasi pendamping yang kompatibel.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Tugas bertahan setelah restart, dan Host mengalah untuk game</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Tugas gambar dan video berlanjut setelah Host dimulai ulang, dan permintaan latar belakang menunggu selama game atau aplikasi lain memakai kartu grafis. Host juga bekerja dengan Automatic1111 dan Forge, mendukung profil Bekerja dengan milik Anda sendiri, dan memakai mesin gambar dan video yang lebih baru.</value></data>
 </root>
