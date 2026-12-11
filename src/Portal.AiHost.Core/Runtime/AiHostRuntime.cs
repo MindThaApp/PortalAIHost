@@ -824,6 +824,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. generation is { MediaEncoders: true } ? [EndpointNames.MediaEncoders] : Array.Empty<string>(),
                 .. generation is { Upscale.Image: true } ? [EndpointNames.ImageUpscales] : Array.Empty<string>(),
                 .. generation is { Upscale.Video: true } ? [EndpointNames.VideoUpscales] : Array.Empty<string>(),
+                EndpointNames.EventsFeed,
                 .. UploadMaxBytes > 0 ? [EndpointNames.Uploads] : Array.Empty<string>(),
                 .. FacesAvailable?.Invoke() == true ? [EndpointNames.FacesAnalyse] : Array.Empty<string>(),
                 .. EmbedAvailable?.Invoke() == true ? [EndpointNames.VisionEmbed] : Array.Empty<string>(),

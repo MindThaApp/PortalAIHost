@@ -1781,7 +1781,7 @@ Use these messages to change them; generic `settings.set` preserves the host-own
 
 ## GET /v1/events/feed
 
-Authenticated loopback-only read-only feed of recent host engine/job events (titles and status only — never prompt or document content).
+Authenticated read-only feed of recent host engine/job events, for apps on this PC and for paired devices (the same device signature and token rules as every other route). Listed as the endpoint `events.feed` in `/host/capabilities` (titles and status only — never prompt or document content).
 
 Response (`200 OK`, `application/json`):
 ```json
