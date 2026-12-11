@@ -202,8 +202,37 @@ public static class BuiltInProfiles
     };
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>
-    public static IReadOnlyList<BackendProfile> All { get; } =
+    public static IReadOnlyList<BackendProfile> BuiltIn { get; } =
         new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, OpenWebUi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
+
+    private static volatile IReadOnlyList<BackendProfile> _custom = [];
+
+    /// <summary>The built-in profiles followed by the user's custom ones (see <see cref="CustomBackendProfiles"/>).</summary>
+    public static IReadOnlyList<BackendProfile> All { get; private set; } = BuiltIn;
+
+    /// <summary>
+    /// Sets the custom profiles used from now on. Each one is validated again here, and one that repeats a built-in or
+    /// another custom id is left out: a custom profile can never replace a built-in one.
+    /// </summary>
+    public static void UseCustom(IEnumerable<BackendProfile> custom)
+    {
+        ArgumentNullException.ThrowIfNull(custom);
+        var seen = new HashSet<string>(BuiltIn.Select(p => p.Id), StringComparer.Ordinal);
+        var accepted = new List<BackendProfile>();
+        foreach (var p in custom)
+        {
+            if (BackendProfileValidator.Validate(p).Count == 0 && seen.Add(p.Id))
+            {
+                accepted.Add(p);
+            }
+        }
+
+        _custom = accepted;
+        All = BuiltIn.Concat(accepted).ToArray();
+    }
+
+    /// <summary>The custom profiles currently in use.</summary>
+    public static IReadOnlyList<BackendProfile> Custom => _custom;
 
     public static BackendProfile? Find(string? id) => All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.Ordinal));
 }

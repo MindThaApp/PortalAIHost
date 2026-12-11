@@ -465,6 +465,8 @@ public sealed class HostShell : IAsyncDisposable
         }
 
         _voice = _o.CreateVoice?.Invoke(root, voiceHardware);
+        Portal.AiHost.Core.Backends.BuiltInProfiles.UseCustom(Portal.AiHost.Core.Backends.CustomBackendProfiles.Load(root,
+            line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)));
         _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
             new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
             _o.ExternalBackendOptions ?? new Portal.AiHost.Core.Backends.ExternalBackendHubOptions
