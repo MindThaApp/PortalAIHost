@@ -820,6 +820,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 EndpointNames.Models,
                 EndpointNames.Tokenize, EndpointNames.Warmup, EndpointNames.Performance,
                 EndpointNames.EaseOff, EndpointNames.Health, EndpointNames.LoadedModels,
+                .. Pipeline.HasRoute("POST", Routes.ModelsNegotiate) ? [EndpointNames.ModelsNegotiate, EndpointNames.ModelLeases] : Array.Empty<string>(),
                 .. generation is { Image: true } ? [EndpointNames.ImageJobs] : Array.Empty<string>(),
                 .. generation is { Video: true } ? [EndpointNames.VideoJobs] : Array.Empty<string>(),
                 .. generation is { VideoJoins: true } ? [EndpointNames.VideoJoins] : Array.Empty<string>(),

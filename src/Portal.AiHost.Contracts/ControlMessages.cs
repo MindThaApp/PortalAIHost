@@ -190,6 +190,21 @@ public static class ControlTypes
     /// </summary>
     public const string SetMemoryBudgetPercent = "memory.set_budget_percent";
 
+    /// <summary>Answers <see cref="NegotiationSnapshot"/>: open app model negotiations (ids and names only). No payload.</summary>
+    public const string NegotiationList = "negotiation.list";
+
+    /// <summary>
+    /// Cancels an app's negotiation and the download it started (the downloader's own cancel; installed models are never
+    /// touched). Payload <see cref="CancelNegotiationCommand"/>.
+    /// </summary>
+    public const string NegotiationCancel = "negotiation.cancel";
+
+    /// <summary>Answers <see cref="ModelLeaseList"/>: every model lease held now, with the app holding it. No payload.</summary>
+    public const string LeasesList = "leases.list";
+
+    /// <summary>Ends an app's model lease now (the model then follows the normal idle and eviction rules). Payload <see cref="ForceReleaseLeaseCommand"/>.</summary>
+    public const string LeasesForceRelease = "leases.force_release";
+
     /// <summary>Answers <see cref="RemoteStatus"/>: the "Other devices" state, paired devices and the open pairing code.</summary>
     public const string RemoteGet = "remote.get";
 
@@ -1297,6 +1312,19 @@ public sealed class HostSettings
     /// also updates <see cref="GpuMemoryLimitBytes"/> to the derived bytes.
     /// </summary>
     public int? GpuMemoryBudgetPercent { get; set; }
+
+    /// <summary>
+    /// "Let apps download models automatically" (docs/specs/model-negotiation.md 4.2). Off by default: an app's
+    /// negotiation then answers needs-download and nothing downloads until the user says yes in the app. Licences that
+    /// must be accepted are never accepted automatically, whatever this says.
+    /// </summary>
+    public bool AutoDownloadModels { get; set; }
+
+    /// <summary>Free space kept on the models drive when an app asks for a download (default 50 GB). Models are never deleted to make room.</summary>
+    public long MinFreeDiskBytes { get; set; } = NegotiationDefaults.MinFreeDiskBytes; // set, not init: generated readers would reset an init default
+
+    /// <summary>Largest automatic download, or null for no cap beyond the free-space reserve.</summary>
+    public long? MaxAutoDownloadBytes { get; set; }
 
     /// <summary>Processor cores for generation. Null: logical cores minus 2 (minimum 1).</summary>
     public int? CpuThreads { get; set; }

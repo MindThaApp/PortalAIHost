@@ -34,6 +34,12 @@ public enum RouteClass
     /// <summary>Model control of a device (its own grant, docs/client-mode-v1.md 4.7).</summary>
     ModelControl,
 
+    /// <summary>
+    /// Capability negotiation and model leases (docs/specs/model-negotiation.md). Never for tools. A paired device needs
+    /// Model control and the capability of the kind it negotiates; the negotiation service checks both on every call.
+    /// </summary>
+    ModelNegotiation,
+
     /// <summary>The ease-off signal and the backend list.</summary>
     HostControl,
 
@@ -105,6 +111,11 @@ public static class RouteCapabilities
         if (Under(path, "/host/music") || Under(path, "/host/stems"))
         {
             return RouteClass.Music;
+        }
+
+        if (Under(path, Routes.ModelsNegotiate) || Under(path, Routes.ModelLeases))
+        {
+            return RouteClass.ModelNegotiation;
         }
 
         // Any method, so a paused device still gets device_paused here; the pipeline answers unknown methods itself.

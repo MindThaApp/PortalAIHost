@@ -458,6 +458,12 @@ public sealed class ModelControl
                 {
                     throw Conflict(ModelConflictReasons.InUseByHost, "This PC's own apps are using a model.");
                 }
+
+                // A model an app holds a lease on (docs/specs/model-negotiation.md 3.3) is never replaced by a device.
+                if (active is not null && active.ModelId != modelId && _runtime.Residency.ActiveLeases(kind) > 0)
+                {
+                    throw Conflict(ModelConflictReasons.InUseByHost, "An app on this PC is using that model.");
+                }
             }
 
             var next = resolved with { Kind = kind, Override = over };

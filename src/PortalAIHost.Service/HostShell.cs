@@ -274,6 +274,54 @@ public sealed class HostShell : IAsyncDisposable
     /// <summary>"Other devices": paired devices, the pairing code and the LAN listener.</summary>
     public RemoteAccess Remote { get; private set; } = null!;
 
+    /// <summary>Capability negotiation and model leases (docs/design/model-negotiation-core.md).</summary>
+    public Portal.AiHost.Core.Negotiation.ModelNegotiationService? Negotiation { get; private set; }
+
+    /// <summary>Per-app pause and priority (the client registry).</summary>
+    internal Portal.AiHost.Core.Abstractions.IAppControls? AppControls => _registry;
+
+    /// <summary>The display name an app registered with, or null.</summary>
+    internal string? AppNameOf(string appId)
+    {
+        try
+        {
+            return _registry?.ListAsync(CancellationToken.None).GetAwaiter().GetResult()
+                .FirstOrDefault(c => c.AppId == appId && !c.Revoked)?.AppName;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// False once an app is paused or has no live token for this device, or a device lost Model control: such callers'
+    /// model leases end at once (docs/specs/model-negotiation.md 3.3).
+    /// </summary>
+    private bool NegotiationCallerActive(string appId, string? deviceId)
+    {
+        if (_registry is not { } registry || registry.Get(appId).Paused)
+        {
+            return false;
+        }
+
+        if (deviceId is not null && Remote?.Devices.Find(deviceId) is not { ModelControl: true })
+        {
+            return false;
+        }
+
+        var device = deviceId ?? Portal.AiHost.Core.Abstractions.ClientPrincipal.LocalDevice;
+        try
+        {
+            return registry.ListAsync(CancellationToken.None).GetAwaiter().GetResult()
+                .Any(c => c.AppId == appId && c.DeviceId == device && !c.Revoked);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return true; // an unreadable registry never ends leases; their own expiry still does
+        }
+    }
+
     /// <summary>Server or client mode (use the paired PC's AI).</summary>
     public ClientModeController ClientMode { get; private set; } = null!;
 
@@ -318,7 +366,14 @@ public sealed class HostShell : IAsyncDisposable
     public TimeSpan? IdleUnloadFor(string kind)
     {
         var (keep, seconds) = IdlePolicyFor(kind);
-        return keep ? null : TimeSpan.FromSeconds(seconds);
+        if (keep)
+        {
+            return null;
+        }
+
+        // An app's model lease holds the model; the idle countdown starts again when the last lease ends.
+        var idle = TimeSpan.FromSeconds(seconds);
+        return Runtime is { } runtime && runtime.Residency.HeldByLease(kind, idle) ? null : idle;
     }
 
     internal (bool KeepLoaded, int IdleUnloadSeconds) IdlePolicyFor(string kind)
@@ -639,6 +694,16 @@ public sealed class HostShell : IAsyncDisposable
         Generation.DeviceMayUse = (device, model) => Remote.Devices.Find(device) is not { } d || d.AllowedModels.Count == 0 ||
             d.AllowedModels.Contains(model, StringComparer.Ordinal);
         Remote.Alert += a => PushDeviceAlertAsync(a).Observe("pipe.device_alert");
+
+        // Capability negotiation (docs/specs/model-negotiation.md): routes, leases and the 15 second reaper.
+        var storeBuild = _o.IsPackaged ?? HostPaths.IsPackaged;
+        Negotiation = new Portal.AiHost.Core.Negotiation.ModelNegotiationService(new ShellNegotiationHost(this, () => storeBuild),
+            TimeProvider.System, Runtime.Residency, new Portal.AiHost.Core.Negotiation.ModelNegotiationOptions { CallerActive = NegotiationCallerActive });
+        Portal.AiHost.Core.Negotiation.NegotiationRoutes.Map(Runtime.Pipeline, Negotiation);
+        Negotiation.RunReaperAsync().Observe("negotiation.reaper");
+        var negotiation = Negotiation;
+        _registry.Changed += (_, _) => negotiation.Sweep(); // a paused app's leases end at once
+        Remote.Changed += negotiation.Sweep; // so do those of a device that lost Model control
         // Client mode never listens: the suspension is in place before the first Apply, so nothing opens even briefly.
         if (settings.Mode == HostModes.Client)
         {
@@ -836,6 +901,7 @@ public sealed class HostShell : IAsyncDisposable
 
         _quit.TrySetResult();
         Guard(() => _notifyStop.Cancel());
+        Guard(() => Negotiation?.Dispose());
         try
         {
             await StopPartsAsync(_sessionEnding ? _o.SessionEndGrace : _o.QuitGrace).ConfigureAwait(false);

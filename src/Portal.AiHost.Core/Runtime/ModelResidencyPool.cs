@@ -99,22 +99,25 @@ public sealed record ResidentModel(
     int ActiveRequests,
     bool Ready = true,
     bool Pinned = false,
-    bool Evictable = true);
+    bool Evictable = true,
+    int ActiveLeases = 0,
+    bool CooldownProtected = false);
 
 /// <summary>Deterministic least-recently-used eviction (docs/specs/host-multi-model.md 4.1 and 4.2). Pure functions.</summary>
 public static class LruEviction
 {
     /// <summary>
     /// The engines that may be stopped to make room for <paramref name="targetSlot"/>, least recently used first: ready,
-    /// idle (no running request), not pinned, evictable and not the target itself. Ties go to the one loaded first, then
-    /// to the slot key in ordinal order.
+    /// idle (no running request), not pinned, evictable, not held by an app's model lease, not inside the swap cooldown
+    /// against this requester (docs/specs/model-negotiation.md 3.2) and not the target itself. Ties go to the one loaded
+    /// first, then to the slot key in ordinal order.
     /// </summary>
     public static IReadOnlyList<ResidentModel> Candidates(IEnumerable<ResidentModel> residents, string targetSlot)
     {
         ArgumentNullException.ThrowIfNull(residents);
         return residents
             .Where(e => !string.Equals(e.Slot, targetSlot, StringComparison.Ordinal)
-                && e.Ready && e.ActiveRequests == 0 && !e.Pinned && e.Evictable)
+                && e.Ready && e.ActiveRequests == 0 && !e.Pinned && e.Evictable && e.ActiveLeases == 0 && !e.CooldownProtected)
             .OrderBy(e => e.LastUsedAt)
             .ThenBy(e => e.LoadedSince)
             .ThenBy(e => e.Slot, StringComparer.Ordinal)
@@ -244,6 +247,103 @@ public sealed class ModelResidencyPool(TimeProvider time)
     /// <summary>The margin learnt for a model (0 when none).</summary>
     public long OomMargin(string? modelId) => modelId is not null && _margins.TryGetValue(modelId, out var m) ? m : 0;
 
+    // ---- model leases and the swap cooldown (docs/specs/model-negotiation.md 3.2, 3.3) -----------------------------
+
+    /// <summary>An app's model lease starts on <paramref name="slot"/>; dispose the result when the lease ends or expires.</summary>
+    public IDisposable HoldLease(string slot)
+    {
+        var use = Use(slot);
+        Interlocked.Increment(ref use.Leases);
+        return new LeaseScope(this, use);
+    }
+
+    /// <summary>Model leases held on the slot now.</summary>
+    public int ActiveLeases(string slot) => _slots.TryGetValue(slot, out var u) ? Math.Max(0, Volatile.Read(ref u.Leases)) : 0;
+
+    /// <summary>
+    /// True while a lease holds the slot, and for <paramref name="idle"/> after the last lease ended: the idle unload
+    /// countdown starts again when the last lease ends (spec 3.3).
+    /// </summary>
+    public bool HeldByLease(string slot, TimeSpan idle)
+    {
+        if (!_slots.TryGetValue(slot, out var u))
+        {
+            return false;
+        }
+
+        if (Volatile.Read(ref u.Leases) > 0)
+        {
+            return true;
+        }
+
+        var ended = Interlocked.Read(ref u.LeaseEndedTicks);
+        return ended > 0 && Time.GetUtcNow().UtcTicks - ended < idle.Ticks;
+    }
+
+    /// <summary>Records that a negotiation loaded the slot for a caller of this rank (see <c>NegotiationFairness</c>).</summary>
+    public void MarkLoadedFor(string slot, int rank, DateTimeOffset? at = null)
+    {
+        var use = Use(slot);
+        lock (use)
+        {
+            use.HolderRank = rank;
+            use.HolderSince = at ?? Time.GetUtcNow();
+        }
+    }
+
+    /// <summary>The rank and time of the negotiation that last loaded the slot, or null when it was loaded otherwise.</summary>
+    public (int Rank, DateTimeOffset Since)? HolderOf(string slot)
+    {
+        if (!_slots.TryGetValue(slot, out var u))
+        {
+            return null;
+        }
+
+        lock (u)
+        {
+            return u.HolderRank is { } r ? (r, u.HolderSince) : null;
+        }
+    }
+
+    /// <summary>Forgets who loaded the slot (its engine stopped or another model took it over).</summary>
+    public void ClearHolder(string slot)
+    {
+        if (_slots.TryGetValue(slot, out var u))
+        {
+            lock (u)
+            {
+                u.HolderRank = null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// While a negotiation loads <paramref name="slot"/>, the rank it loads for. Eviction for that load respects the swap
+    /// cooldown against it; any other load (the PC owner's, an app's plain request) is not limited by the cooldown.
+    /// </summary>
+    public void SetLoadRequester(string slot, int? rank)
+    {
+        var use = Use(slot);
+        lock (use)
+        {
+            use.RequesterRank = rank;
+        }
+    }
+
+    /// <summary>The rank a negotiation is loading the slot for now, or null.</summary>
+    public int? LoadRequester(string slot)
+    {
+        if (!_slots.TryGetValue(slot, out var u))
+        {
+            return null;
+        }
+
+        lock (u)
+        {
+            return u.RequesterRank;
+        }
+    }
+
     private SlotUse Use(string slot)
     {
         ArgumentNullException.ThrowIfNull(slot);
@@ -254,6 +354,27 @@ public sealed class ModelResidencyPool(TimeProvider time)
     {
         public int Active;
         public long LastUsedTicks;
+        public int Leases;
+        public long LeaseEndedTicks;
+        public int? HolderRank;
+        public DateTimeOffset HolderSince;
+        public int? RequesterRank;
+    }
+
+    private sealed class LeaseScope(ModelResidencyPool pool, SlotUse use) : IDisposable
+    {
+        private int _done;
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _done, 1) == 0)
+            {
+                Interlocked.Decrement(ref use.Leases);
+                var now = pool.Time.GetUtcNow().UtcTicks;
+                Interlocked.Exchange(ref use.LeaseEndedTicks, now);
+                use.LastUsedTicks = now;
+            }
+        }
     }
 
     private sealed class RequestScope(ModelResidencyPool pool, SlotUse use) : IDisposable
