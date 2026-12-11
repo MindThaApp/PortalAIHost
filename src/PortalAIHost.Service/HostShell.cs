@@ -253,6 +253,9 @@ public sealed class HostShell : IAsyncDisposable
 
     public AiHostRuntime Runtime { get; private set; } = null!;
 
+    /// <summary>The HomeLab tab: the saved list and the checks. Null until the host has started.</summary>
+    public Portal.AiHost.Core.HomeLab.HomeLabCenter? HomeLab { get; private set; }
+
     public AiHostServer Server { get; private set; } = null!;
 
     /// <summary>"Other devices": paired devices, the pairing code and the LAN listener.</summary>
@@ -626,6 +629,18 @@ public sealed class HostShell : IAsyncDisposable
         {
             Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions).Observe("model.startup_discovery");
         }
+        var homeLabProbes = new Portal.AiHost.Core.HomeLab.HomeLabProbes();
+        var homeLabMonitor = new Portal.AiHost.Core.HomeLab.HomeLabMonitor(
+            homeLabProbes,
+            isPaused: () => _mediaPause?.IsPaused == true || _o.EaseOffSensors?.IsFullscreen() == true);
+        homeLabMonitor.WentDown += service => _notify.OnHomeLabDown(service.Name);
+        HomeLab = new Portal.AiHost.Core.HomeLab.HomeLabCenter(
+            new Portal.AiHost.Core.HomeLab.HomeLabStore(_o.Paths.DataRoot), homeLabMonitor, homeLabProbes);
+        if (!_o.Paths.TestMode)
+        {
+            HomeLab.Start(); // A test run never probes anything.
+        }
+
         Task.Run(() => NotificationLoopAsync(_notifyStop.Token)).Observe("host.notifications");
         if (_mediaPause is { } mediaPause)
         {
@@ -822,6 +837,14 @@ public sealed class HostShell : IAsyncDisposable
 
     private async Task StopPartsAsync(TimeSpan grace)
     {
+        await GuardAsync(async () =>
+        {
+            if (HomeLab is { } homeLab)
+            {
+                await homeLab.DisposeAsync().ConfigureAwait(false);
+            }
+        }).ConfigureAwait(false);
+
         // Downloads stop first and keep their partial files, so the next start can resume them.
         await GuardAsync(async () =>
         {
