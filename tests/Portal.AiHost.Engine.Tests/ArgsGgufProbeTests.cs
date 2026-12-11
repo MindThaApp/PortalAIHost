@@ -236,8 +236,8 @@ public class ProbeTests : IDisposable
     {
         Directory.CreateDirectory(Path.Combine(_root, "vulkan"));
         Directory.CreateDirectory(Path.Combine(_root, "cpu"));
-        File.WriteAllText(Path.Combine(_root, "vulkan", "llama-server.exe"), "x");
-        File.WriteAllText(Path.Combine(_root, "cpu", "llama-server.exe"), "x");
+        File.WriteAllText(Path.Combine(_root, "vulkan", RuntimeProbe.ExeName), "x");
+        File.WriteAllText(Path.Combine(_root, "cpu", RuntimeProbe.ExeName), "x");
     }
 
     public void Dispose()
@@ -289,7 +289,7 @@ public class ProbeTests : IDisposable
     {
         Assert.Equal("cpu", RuntimeProbe.Select(_root, BackendPreference.Cpu, Good, false, Architecture.X64).Flavour);
         Assert.Equal("cpu", RuntimeProbe.Select(_root, BackendPreference.Auto, Good, false, Architecture.Arm64).Flavour);
-        File.Delete(Path.Combine(_root, "vulkan", "llama-server.exe"));
+        File.Delete(Path.Combine(_root, "vulkan", RuntimeProbe.ExeName));
         Assert.Equal("cpu", RuntimeProbe.Select(_root, BackendPreference.Auto, Good, false, Architecture.X64).Flavour);
     }
 
