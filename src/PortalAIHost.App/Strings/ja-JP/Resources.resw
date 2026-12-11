@@ -2112,4 +2112,6 @@
   <data name="Vm_Wn28Body" xml:space="preserve"><value>共有メモリ型 AMD GPU では、ホストが実際のグラフィックスメモリ予算を読み取り、大きなモデルを CPU ではなく Vulkan で読み込み、分かりやすいエンジンログを残します。</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>ダウンロードタブと Portal アプリ</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>ダウンロードはモデルページの専用タブにまとまり、ホームはすっきり保たれます。新しい Portal アプリページでは対応アプリを見つけられます。</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>再起動後もジョブが続き、ゲーム中はホストが譲ります</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>ホストを再起動しても画像と動画のジョブは続きます。ゲームなど他のアプリがグラフィックスカードを使っている間は、バックグラウンドの要求が待機します。Automatic1111 と Forge にも対応し、独自の「連携アプリ」プロファイルを使え、画像と動画のエンジンも新しくなりました。</value></data>
 </root>

@@ -2127,4 +2127,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn28Body" xml:space="preserve"><value>บน GPU ของ AMD ที่ใช้หน่วยความจำร่วมกัน โฮสต์จะอ่านงบหน่วยความจำกราฟิกจริงเพื่อโหลดโมเดลขนาดใหญ่บน Vulkan แทนซีพียู พร้อมบันทึกการทำงานที่ชัดเจน</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>แท็บดาวน์โหลดและแอป Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>การดาวน์โหลดอยู่ในแท็บเฉพาะของหน้าโมเดลแล้วเพื่อให้หน้าแรกกระชับ และหน้าแอป Portal ใหม่ช่วยให้คุณพบแอปที่ใช้งานร่วมกันได้</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>งานไม่หายเมื่อรีสตาร์ต และโฮสต์ถอยให้เกม</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>งานภาพและวิดีโอจะทำต่อหลังโฮสต์รีสตาร์ต และคำขอเบื้องหลังจะรอขณะที่เกมหรือแอปอื่นใช้การ์ดจอ นอกจากนี้โฮสต์ยังทำงานร่วมกับ Automatic1111 และ Forge รองรับโปรไฟล์ “ใช้งานร่วมกับ” ของคุณเอง และใช้เอนจินภาพและวิดีโอที่ใหม่กว่า</value></data>
 </root>
