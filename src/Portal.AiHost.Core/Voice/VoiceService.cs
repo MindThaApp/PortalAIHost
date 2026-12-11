@@ -65,6 +65,16 @@ public sealed class VoiceService : IAsyncDisposable
 
     public SpeechJobManager Jobs { get; }
 
+    /// <summary>
+    /// Dashboard numbers for speech jobs and transcriptions (ids, kinds, times and error codes only). The host sets it once
+    /// the dashboard is up; null means none are collected.
+    /// </summary>
+    public Dashboard.DashboardStore? Dashboard
+    {
+        get => Jobs.Dashboard;
+        set => Jobs.Dashboard = value;
+    }
+
     public VoiceCapabilities Capabilities()
     {
         var a = _engine.Availability;
@@ -122,6 +132,43 @@ public sealed class VoiceService : IAsyncDisposable
 
     private async Task TranscribeAsync(ApiContext ctx)
     {
+        var wall = System.Diagnostics.Stopwatch.StartNew();
+        double seconds = 0;
+        string? error = null;
+        try
+        {
+            seconds = await TranscribeCoreAsync(ctx).ConfigureAwait(false);
+        }
+        catch (ApiException ex)
+        {
+            error = ex.Code;
+            throw;
+        }
+        catch (EngineException ex)
+        {
+            error = ex.ErrorCode;
+            throw;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            error = ErrorCodes.EngineError;
+            throw;
+        }
+        finally
+        {
+            // Counts and times only: no recording, text or language ever reaches the store. A cancelled call records nothing.
+            if (error is not null)
+            {
+                Dashboard?.RecordError(VoiceDashboard.TranscriptionKind, VoiceDashboard.ModelId, error);
+            }
+        }
+
+        Dashboard?.RecordAudioJob(VoiceDashboard.TranscriptionKind, VoiceDashboard.ModelId, wall.ElapsedMilliseconds, seconds);
+    }
+
+    /// <summary>Reads, converts and transcribes one recording and writes the answer. Returns the recording's length in seconds.</summary>
+    private async Task<double> TranscribeCoreAsync(ApiContext ctx)
+    {
         var recognizer = (ISpeechRecognizer)_engine;
         if (!recognizer.CanTranscribe)
         {
@@ -172,6 +219,7 @@ public sealed class VoiceService : IAsyncDisposable
             : await recognizer.TranscribeAsync(pcm, language, ctx.Aborted).ConfigureAwait(false);
         await ctx.WriteJsonAsync(200, new TranscriptionResponse { Text = text.Trim(), DurationSeconds = Math.Round(seconds, 2) },
             AiHostJsonContext.Default.TranscriptionResponse).ConfigureAwait(false);
+        return seconds;
     }
 
     public async ValueTask DisposeAsync()

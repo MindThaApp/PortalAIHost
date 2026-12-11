@@ -298,6 +298,7 @@ public sealed partial class GenerationService
             var output = AtomicFile.UniquePath(_o.Output.FinishedFolder(ModelKinds.Video),
                 $"{job.CreatedAt.ToLocalTime():yyyyMMdd-HHmmss}-{job.Id}-upscaled.mp4");
             var p = job.Params;
+            var wall = System.Diagnostics.Stopwatch.StartNew();
             var progress = new SyncProgress<VideoUpscaleProgressInfo>(i => job.UpdateAtSegment(j =>
             {
                 j.Stage = i.Stage;
@@ -313,6 +314,8 @@ public sealed partial class GenerationService
                 throw new EngineException(ErrorCodes.EngineError, "The upscaler wrote no video.");
             }
 
+            // Dashboard: one finished video upscale; the time covers this run only (a resumed job counts each run).
+            _o.Dashboard?.RecordGenerationJob(DashboardUpscaleKind, DashboardVideoUpscaleModel(job.Params.Tier), 0, null, wall.ElapsedMilliseconds, 0, 0);
             Guard(() => DeleteVideoUpscaleRun(job)); // The segments are only needed until the result exists.
             job.Update(j =>
             {
@@ -350,15 +353,18 @@ public sealed partial class GenerationService
         }
         catch (ApiException e)
         {
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardVideoUpscaleModel(job.Params.Tier), e.Code);
             FailVideoUpscale(job, e.Code, e.Message);
         }
         catch (EngineException e)
         {
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardVideoUpscaleModel(job.Params.Tier), e.ErrorCode);
             FailVideoUpscale(job, e.ErrorCode, e.Message);
         }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
             _o.Log?.Invoke("Video upscale stopped: " + e.GetType().Name);
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardVideoUpscaleModel(job.Params.Tier), ErrorCodes.EngineError);
             PauseVideoUpscale(job, ErrorCodes.EngineError);
         }
         finally
@@ -368,6 +374,9 @@ public sealed partial class GenerationService
 
         return false;
     }
+
+    // The video upscaler has no model file id: its tier names it on the dashboard ("video-fast", "video-balanced").
+    private static string DashboardVideoUpscaleModel(string tier) => "video-" + tier;
 
     private static readonly string[] HardUpscaleFailures =
     [

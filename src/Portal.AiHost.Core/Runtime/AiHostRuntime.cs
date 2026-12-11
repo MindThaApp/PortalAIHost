@@ -1912,12 +1912,28 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
         using var deadline = DeadlineToken(ctx);
         using var activity = BeginActivity(ctx);
-        await using var lease = await AcquireAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
-        ctx.SetQueueWait(lease.QueueWait);
-        await LoadForRequestAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
-        activity?.StartGeneration();
-        var result = await Generate(ctx, deadline, () => sup.EmbedAsync(body, deadline.Token)).ConfigureAwait(false);
-        await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.EmbeddingsResponse).ConfigureAwait(false);
+        var dash = new Dashboard.DashboardCall(_o.Dashboard?.Store, ModelKinds.Embedding, model.ModelId);
+        try
+        {
+            await using var lease = await AcquireAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+            ctx.SetQueueWait(lease.QueueWait);
+            await LoadForRequestAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+            activity?.StartGeneration();
+            dash.Start();
+            var result = await Generate(ctx, deadline, () => sup.EmbedAsync(body, deadline.Token)).ConfigureAwait(false);
+            dash.Succeed(result.Usage?.PromptTokens ?? 0);
+            dash.Record(); // before the answer goes out, so a caller who sees the answer also sees the numbers
+            await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.EmbeddingsResponse).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            dash.Fail(ex);
+            throw;
+        }
+        finally
+        {
+            dash.Record();
+        }
     }
 
     private async Task RerankAsync(ApiContext ctx)
@@ -1941,12 +1957,28 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         ctx.ResponseHeaders[HeaderNames.Model] = model.ModelId;
         using var deadline = DeadlineToken(ctx);
         using var activity = BeginActivity(ctx);
-        await using var lease = await AcquireAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
-        ctx.SetQueueWait(lease.QueueWait);
-        await LoadForRequestAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
-        activity?.StartGeneration();
-        var result = await Generate(ctx, deadline, () => sup.RerankAsync(body, deadline.Token)).ConfigureAwait(false);
-        await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.RerankResponse).ConfigureAwait(false);
+        var dash = new Dashboard.DashboardCall(_o.Dashboard?.Store, Dashboard.DashboardCall.RerankKind, model.ModelId);
+        try
+        {
+            await using var lease = await AcquireAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+            ctx.SetQueueWait(lease.QueueWait);
+            await LoadForRequestAsync(ctx, ModelKinds.Embedding, deadline.Token, null).ConfigureAwait(false);
+            activity?.StartGeneration();
+            dash.Start();
+            var result = await Generate(ctx, deadline, () => sup.RerankAsync(body, deadline.Token)).ConfigureAwait(false);
+            dash.Succeed(result.Usage?.PromptTokens ?? 0);
+            dash.Record(); // before the answer goes out, so a caller who sees the answer also sees the numbers
+            await ctx.WriteJsonAsync(200, result, AiHostJsonContext.Default.RerankResponse).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            dash.Fail(ex);
+            throw;
+        }
+        finally
+        {
+            dash.Record();
+        }
     }
 
     /// <summary>

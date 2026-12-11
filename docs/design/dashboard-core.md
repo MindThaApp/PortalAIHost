@@ -94,10 +94,23 @@ the settings controls are the UI lane (UI-09).
 Other choices: retention 90 days; the flush interval 30 s; uptime counts timer ticks (a tick longer than 5 minutes, such as
 after sleep, adds at most 5 minutes); `range` `24h` means the current local day; export names use local time.
 
+## Hooked since the first cut
+
+- **Speech and transcription**: `SpeechJobManager` (speech jobs) and `VoiceService.TranscribeAsync` (`POST /v1/audio/transcriptions`)
+  call `RecordAudioJob` (kind `speech` or `transcription`, model id `portal-voice`, wall time from a `Stopwatch`, audio seconds
+  from the result or the recording) and `RecordError` with the error code on failure. The host sets `VoiceService.Dashboard`
+  after the store starts. Nothing of the text, voice or recording passes through.
+- **Embeddings and rerank**: `AiHostRuntime` records one `RecordRequest` per call (kind `embedding` or `rerank`, prompt tokens
+  from the engine's usage, zero completion tokens, active time from a `Stopwatch` started when the engine starts). A failure
+  after the engine started is a request with an error code; a failure while loading is `RecordError` only. A cancelled call
+  records nothing. The numbers are written before the answer is sent.
+- **Upscale jobs**: image upscales call `RecordGenerationJob` (kind `upscale`, model name of the upscale model file without
+  folder or extension, one image, no steps) and video upscales the same with the model id `video-<tier>`. `RecordGenerationJob`
+  fits because an upscale job is a timed render with a count of finished outputs; `RecordRequest` would add tokens that do
+  not exist. Failures call `RecordError` with the error code. A video upscale that is resumed counts each finished run.
+
 ## Not built yet
 
-- Collection hooks for speech and transcription jobs (`DashboardStore.RecordAudioJob` is ready and tested) and for
-  embeddings and upscale jobs. Chat and image/video jobs are wired.
 - The "Report metric or sensor issue" action, local learning back into the estimators (spec section 8) and the UI.
 
 ## For the UI lane (UI-09)

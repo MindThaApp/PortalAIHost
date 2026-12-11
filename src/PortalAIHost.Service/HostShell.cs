@@ -580,6 +580,11 @@ public sealed partial class HostShell : IAsyncDisposable
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
         StartDashboard(root);
+        if (_voice is not null && _dashboard is not null)
+        {
+            _voice.Dashboard = _dashboard.Store;
+        }
+
         Runtime = await AiHostRuntime.StartAsync(new AiHostRuntimeOptions
         {
             Dashboard = _dashboard?.Collector,

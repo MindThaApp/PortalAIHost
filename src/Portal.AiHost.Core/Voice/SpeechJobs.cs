@@ -197,6 +197,9 @@ public sealed class SpeechJobManager : IAsyncDisposable
     private readonly Task _worker;
     private int _disposed;
 
+    /// <summary>Dashboard numbers (ids, kinds, times and error codes only). Null: none are collected.</summary>
+    public Dashboard.DashboardStore? Dashboard { get; set; }
+
     public SpeechJobManager(VoiceLibrary library, ISpeechEngine engine, SpeechJobOptions options, TimeProvider? time = null)
     {
         _library = library;
@@ -424,6 +427,7 @@ public sealed class SpeechJobManager : IAsyncDisposable
         }
 
         var startedAt = _time.GetTimestamp();
+        var wall = System.Diagnostics.Stopwatch.StartNew();
 
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(job.Cancel.Token, _stop.Token);
         try
@@ -445,6 +449,8 @@ public sealed class SpeechJobManager : IAsyncDisposable
             var joined = Join(parts);
             var bytes = WavAudio.WritePcm16(joined);
             var path = WriteResult(job, bytes);
+            // Before the job reads as completed, so a caller who sees "completed" also sees the numbers.
+            Dashboard?.RecordAudioJob(VoiceDashboard.SpeechKind, VoiceDashboard.ModelId, wall.ElapsedMilliseconds, joined.DurationMs / 1000.0);
             lock (_gate)
             {
                 job.ResultPath = path;
@@ -483,6 +489,7 @@ public sealed class SpeechJobManager : IAsyncDisposable
                     EngineCrashedException => new SpeechJobError { Code = ErrorCodes.EngineRestarting, Message = "The voice engine stopped. Try again." },
                     _ => new SpeechJobError { Code = ErrorCodes.InternalError, Message = "Unexpected host error." },
                 };
+                Dashboard?.RecordError(VoiceDashboard.SpeechKind, VoiceDashboard.ModelId, job.Error!.Code);
             }
         }
     }

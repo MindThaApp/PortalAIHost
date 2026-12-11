@@ -214,6 +214,12 @@ public sealed partial class GenerationService
         return job.Snapshot();
     }
 
+    /// <summary>The dashboard kind of image and video upscale jobs.</summary>
+    private const string DashboardUpscaleKind = "upscale";
+
+    // The model id as the API shows it: the model's name inside the Host-owned upscale folder, never a path.
+    private static string DashboardUpscaleModel(UpscaleJob job) => Path.GetFileNameWithoutExtension(job.Model);
+
     private async Task RunUpscaleAsync(UpscaleJob job)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(job.Cancel.Token, _lifetime.Token);
@@ -236,12 +242,16 @@ public sealed partial class GenerationService
             });
             Track(job);
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
+            var wall = System.Diagnostics.Stopwatch.StartNew();
             await helper.UpscaleAsync(job.Model, job.Input, partial, job.Scale, job.Device,
                 p => job.Update(j => j.Fraction = Math.Max(j.Fraction, Math.Min(p, 0.99))), ct).ConfigureAwait(false);
             if (!File.Exists(partial))
             {
                 throw new ApiException(ErrorCodes.InternalError, "The upscaler wrote no picture.");
             }
+
+            // Dashboard: one finished upscale (kind, model id and times only; no steps, so no seconds per step).
+            _o.Dashboard?.RecordGenerationJob(DashboardUpscaleKind, DashboardUpscaleModel(job), 0, null, wall.ElapsedMilliseconds, 1, 0);
 
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
             var final = _o.Output.Publish(partial, ModelKinds.Image, job.Id, job.CreatedAt); // New unique name, never overwrites.
@@ -267,15 +277,18 @@ public sealed partial class GenerationService
         }
         catch (ApiException e)
         {
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardUpscaleModel(job), e.Code);
             FailUpscale(job, e.Code, e.Message);
         }
         catch (EngineException e)
         {
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardUpscaleModel(job), e.ErrorCode);
             FailUpscale(job, e.ErrorCode, e.Message);
         }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
             _o.Log?.Invoke("Upscale failed: " + e.GetType().Name);
+            _o.Dashboard?.RecordError(DashboardUpscaleKind, DashboardUpscaleModel(job), ErrorCodes.InternalError);
             FailUpscale(job, ErrorCodes.InternalError, "The upscale failed on this PC.");
         }
         finally
