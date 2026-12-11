@@ -1,0 +1,36 @@
+{
+  "placeholder": true,
+  "note": "PLACEHOLDER. No hash below is real. Pin a release tag, run scripts/fetch-engine-linux.sh --print-hash for each asset, then replace every PLACEHOLDER value and remove the top-level placeholder flag. The fetch script refuses to install while any hash is a placeholder.",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/download",
+  "tag": "PLACEHOLDER-TAG",
+  "builds": [
+    {
+      "flavour": "vulkan",
+      "arch": "x64",
+      "asset": "PLACEHOLDER-llama-bin-ubuntu-vulkan-x64.tar.gz",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0
+    },
+    {
+      "flavour": "rocm",
+      "arch": "x64",
+      "asset": "PLACEHOLDER-llama-bin-ubuntu-rocm-x64.tar.gz",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0
+    },
+    {
+      "flavour": "cpu",
+      "arch": "x64",
+      "asset": "PLACEHOLDER-llama-bin-ubuntu-x64.tar.gz",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0
+    },
+    {
+      "flavour": "cpu",
+      "arch": "arm64",
+      "asset": "PLACEHOLDER-llama-bin-ubuntu-arm64.tar.gz",
+      "sha256": "PLACEHOLDER-SHA256",
+      "size": 0
+    }
+  ]
+}

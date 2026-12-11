@@ -10,7 +10,7 @@ public sealed class ProcAndHardwareTests
            1: 0100007F:A2B0 0100007F:A4F2 01 00000000:00000000 00:00000000 00000000  1001        0 67890 1 0000000000000000 20 4 30 10 -1
         """;
 
-    [Fact]
+    [LinuxFact]
     public void Tcp_rows_parse_with_addresses_ports_uid_and_inode()
     {
         var rows = ProcNet.ParseTcp(Tcp.Split('\n')).ToList();
@@ -21,7 +21,7 @@ public sealed class ProcAndHardwareTests
         Assert.Equal(1000, rows[0].Uid);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Ipv6_loopback_parses()
     {
         Assert.True(ProcNet.TryEndPoint("00000000000000000000000001000000:1F90", out var ep));
@@ -30,7 +30,7 @@ public sealed class ProcAndHardwareTests
         Assert.False(ProcNet.TryEndPoint("0100007F", out _));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Socket_inode_from_link_target()
     {
         Assert.Equal(55, ProcNet.SocketInode("socket:[55]"));
@@ -39,7 +39,7 @@ public sealed class ProcAndHardwareTests
         Assert.Null(ProcNet.SocketInode("socket:[x]"));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Resolver_refuses_a_non_loopback_peer_and_unknown_connection()
     {
         using var s = new Scratch();
@@ -50,7 +50,7 @@ public sealed class ProcAndHardwareTests
         Assert.Null(r.Resolve(new IPEndPoint(IPAddress.Loopback, 1), new IPEndPoint(IPAddress.Loopback, 2)));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Uid_is_read_from_status()
     {
         using var s = new Scratch();
@@ -59,7 +59,7 @@ public sealed class ProcAndHardwareTests
         Assert.Null(LinuxCallerIdentityResolver.ReadUid(s.Combine("nope")));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Describe_marks_other_users_and_never_verified()
     {
         using var s = new Scratch();
@@ -74,7 +74,7 @@ public sealed class ProcAndHardwareTests
         Assert.False(same.PortalApp);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Meminfo_reports_total_and_available()
     {
         using var s = new Scratch();
@@ -83,7 +83,7 @@ public sealed class ProcAndHardwareTests
         Assert.Equal((0L, 0L), LinuxHardwareProbe.ReadMemInfo(s.Combine("none")));
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Gpus_are_read_from_drm_fixture_and_connectors_are_skipped()
     {
         using var s = new Scratch();
@@ -117,7 +117,7 @@ public sealed class ProcAndHardwareTests
         Assert.Equal(131072L * 1024, probe.GetMemory().TotalRamBytes);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Unified_override_marks_every_gpu()
     {
         using var s = new Scratch();
@@ -128,7 +128,7 @@ public sealed class ProcAndHardwareTests
         Assert.True(LinuxHardwareProbe.ReadGpus(s.Combine("sys"), forceUnified: true)[0].IsIntegrated);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Battery_needs_discharging_and_no_mains()
     {
         using var s = new Scratch();
@@ -142,7 +142,7 @@ public sealed class ProcAndHardwareTests
         Assert.False(LinuxHardwareProbe.ReadBattery(s.Combine("none")));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Usage_probe_reads_statm_and_stat_with_odd_names()
     {
         using var s = new Scratch();

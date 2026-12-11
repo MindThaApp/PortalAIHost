@@ -23,7 +23,7 @@ public sealed class EngineSelectionTests : IDisposable
 
     public void Dispose() => _root.Dispose();
 
-    [Fact]
+    [LinuxFact]
     public void Auto_uses_vulkan_and_a_cpu_request_uses_cpu()
     {
         Assert.Equal("vulkan", LinuxEngines.Resolve(_root.Path, null, null, "auto", forceCpu: false).Flavour);
@@ -33,7 +33,7 @@ public sealed class EngineSelectionTests : IDisposable
         Assert.Equal("cpu", LinuxEngines.Resolve(_root.Path, null, null, null, forceCpu: true).Flavour);
     }
 
-    [Fact]
+    [LinuxFact]
     public void An_explicit_flavour_wins_and_a_missing_one_falls_back()
     {
         Assert.Equal("rocm", LinuxEngines.Resolve(_root.Path, "rocm", null, null, forceCpu: false).Flavour);
@@ -45,7 +45,7 @@ public sealed class EngineSelectionTests : IDisposable
         Assert.Equal(Path.Combine(_root.Path, "cpu", RuntimeProbe.ExeName), cpu.ExePath);
     }
 
-    [Fact]
+    [LinuxFact]
     public void The_engine_file_name_has_no_exe_suffix_off_windows()
     {
         Assert.Equal(OperatingSystem.IsWindows() ? "llama-server.exe" : "llama-server", RuntimeProbe.ExeName);
@@ -78,7 +78,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         return request;
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Status_json_and_page_are_served_on_loopback_without_secrets()
     {
         Assert.StartsWith("http://127.0.0.1:", _host.Host.Status.BaseUrl, StringComparison.Ordinal);
@@ -97,7 +97,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.Contains("Portal AI Host", await page.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_browser_origin_or_a_foreign_host_name_is_refused()
     {
         using var origin = new HttpRequestMessage(HttpMethod.Get, "/status.json");
@@ -109,7 +109,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Forbidden, (await _http.SendAsync(rebind)).StatusCode);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Admin_calls_need_the_token_file_secret()
     {
         Assert.Equal(HttpStatusCode.Unauthorized, (await _http.PostAsync("/admin/pair", null)).StatusCode);
@@ -125,7 +125,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.StartsWith("portalai://pair", offer.GetProperty("link_text").GetString(), StringComparison.Ordinal);
     }
 
-    [Fact]
+    [LinuxFact]
     public void The_admin_token_file_is_owner_only()
     {
         if (OperatingSystem.IsWindows())
@@ -136,7 +136,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(_host.Host.AdminTokenPath));
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task An_access_request_can_be_listed_and_approved_through_the_admin_api()
     {
         using var api = new HttpClient { BaseAddress = new Uri(_host.ApiBaseUrl) };
@@ -154,7 +154,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.NotNull(JsonDocument.Parse(await poll.Content.ReadAsStringAsync()).RootElement.GetProperty("token").GetString());
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_second_host_on_the_same_folders_does_not_start()
     {
         var protector = new Portal.AiHost.Platform.Linux.LinuxFileSecretProtector(_host.Host.Options.Paths.SecretsFolder);
@@ -171,7 +171,7 @@ public sealed class StatusServerTests : IAsyncLifetime
         Assert.Null(second);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task The_host_key_is_stored_protected_and_survives_a_restart()
     {
         var keyFile = Path.Combine(_host.Host.Options.Paths.DataRoot, "host.key");

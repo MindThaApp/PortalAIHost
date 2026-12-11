@@ -29,6 +29,7 @@ internal static class Program
 
         Folders: PORTALAIHOST_DATA_ROOT (one folder with data, config and state) or the XDG variables.
         Status port: PORTALAIHOST_STATUS_PORT (default 41880, loopback only).
+        Engines: PORTALAIHOST_ENGINE_ROOT (default: the engine folder beside the executable), PORTALAIHOST_ENGINE_FLAVOUR.
         """;
 
     private static async Task<int> Main(string[] args)
@@ -96,6 +97,7 @@ internal static class Program
                 UsageProbe = new LinuxProcessUsageProbe(),
                 EaseOffSensors = new LinuxEaseOffSensors(),
                 Catalogue = catalogue,
+                EngineRoot = Environment.GetEnvironmentVariable("PORTALAIHOST_ENGINE_ROOT") is { Length: > 0 } engineRoot && Path.IsPathFullyQualified(engineRoot) ? engineRoot : null,
                 HostVersion = Version(),
                 StatusPort = StatusPort(),
                 Log = line => Console.Out.WriteLine(line),

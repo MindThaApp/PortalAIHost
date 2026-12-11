@@ -24,7 +24,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         await _host.DisposeAsync();
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Ping_names_the_service_and_the_api_version()
     {
         using var response = await _http.GetAsync("/host/ping");
@@ -35,7 +35,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.False(string.IsNullOrEmpty(root.GetProperty("instance_id").GetString()));
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Discovery_file_names_this_host_and_port()
     {
         var file = Portal.AiHost.Server.DiscoveryFileWriter.TryRead(_host.DiscoveryPath);
@@ -47,7 +47,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.EndsWith(":" + file.Port, _host.ApiBaseUrl);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Calls_without_a_token_are_refused_with_the_error_envelope()
     {
         using var response = await _http.GetAsync(Routes.Models);
@@ -57,7 +57,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.False(string.IsNullOrEmpty(error.GetProperty("message").GetString()));
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_foreign_host_header_is_refused()
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "/host/ping");
@@ -66,7 +66,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.True(response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.BadRequest, response.StatusCode.ToString());
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Access_flow_gives_a_token_that_lists_models_and_chats()
     {
         var token = await ClientCalls.GetTokenAsync(_host, _http);
@@ -84,7 +84,7 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.Equal("Hello from the fake engine", content);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Streaming_chat_ends_with_done()
     {
         var token = await ClientCalls.GetTokenAsync(_host, _http);
@@ -97,14 +97,14 @@ public sealed class ApiCompatTests : IAsyncLifetime
         Assert.EndsWith("data: [DONE]", body.TrimEnd(), StringComparison.Ordinal);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_revoked_or_made_up_token_is_refused()
     {
         using var response = await _http.SendAsync(ClientCalls.Authed(HttpMethod.Get, Routes.Models, ApiInfo.TokenPrefix + new string('A', 43)));
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
-    [Fact]
+    [LinuxFact]
     public void The_real_linux_resolver_identifies_this_process_as_the_same_user()
     {
         // A loopback connection from this process to the host's listener: the resolver must find us through /proc.

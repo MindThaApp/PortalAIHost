@@ -11,9 +11,11 @@
     <Project Path="src/Portal.AiHost.VisionHelper/Portal.AiHost.VisionHelper.csproj" />
     <Project Path="src/Portal.AiHost.Client/Portal.AiHost.Client.csproj" />
     <Project Path="src/Portal.AiHost.Platform.Windows/Portal.AiHost.Platform.Windows.csproj" />
+    <Project Path="src/Portal.AiHost.Platform.Linux/Portal.AiHost.Platform.Linux.csproj" />
     <Project Path="src/Portal.AiHost.Server/Portal.AiHost.Server.csproj" />
     <Project Path="src/Portal.AppDirectory/Portal.AppDirectory.csproj" />
     <Project Path="src/PortalAIHost.Service/PortalAIHost.Service.csproj" />
+    <Project Path="src/PortalAIHost.LinuxService/PortalAIHost.LinuxService.csproj" />
     <Project Path="src/PortalAIHost.App/PortalAIHost.App.csproj" />
     <Project Path="src/PortalAIHost.Mcp/PortalAIHost.Mcp.csproj" />
   </Folder>
@@ -23,6 +25,9 @@
     <Project Path="tests/Portal.AiHost.Core.Tests/Portal.AiHost.Core.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.CrashReports.Tests/Portal.AiHost.CrashReports.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.Platform.Windows.Tests/Portal.AiHost.Platform.Windows.Tests.csproj" />
+    <Project Path="tests/Portal.AiHost.Platform.Linux.Tests/Portal.AiHost.Platform.Linux.Tests.csproj" />
+    <Project Path="tests/Portal.AiHost.Compat.Tests/Portal.AiHost.Compat.Tests.csproj" />
+    <Project Path="tests/Portal.AiHost.PlatformGuard.Tests/Portal.AiHost.PlatformGuard.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.Engine.Tests/Portal.AiHost.Engine.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.VoiceServer.Tests/Portal.AiHost.VoiceServer.Tests.csproj" />
     <Project Path="tests/Portal.AiHost.UpscaleHelper.Tests/Portal.AiHost.UpscaleHelper.Tests.csproj" />

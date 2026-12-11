@@ -1,0 +1,41 @@
+# System service: runs as its own throw-away user with its data in /var/lib/portal-ai-host.
+# Install: copy the portal-ai-host folder to /opt/portal-ai-host, copy this file to /etc/systemd/system/,
+# then: systemctl daemon-reload && systemctl enable --now portal-ai-host
+# Models must be readable by this user (for example under /var/lib/portal-ai-host or /srv). For a personal
+# machine where the models sit in your home folder, use portal-ai-host.user.service instead.
+[Unit]
+Description=Portal AI Host (local AI models over HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/portal-ai-host/portal-ai-host run
+Environment=PORTALAIHOST_DATA_ROOT=/var/lib/portal-ai-host
+EnvironmentFile=-/etc/portal-ai-host.env
+DynamicUser=yes
+StateDirectory=portal-ai-host
+StateDirectoryMode=0700
+# GPU access (AMD and Intel render nodes, ROCm compute node).
+SupplementaryGroups=render video
+DeviceAllow=/dev/dri rw
+DeviceAllow=/dev/kfd rw
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Ending the service ends the engine processes with it (control-group kill is the default).
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=yes
+# The .NET runtime needs executable memory, so MemoryDenyWriteExecute stays off.
+
+[Install]
+WantedBy=multi-user.target

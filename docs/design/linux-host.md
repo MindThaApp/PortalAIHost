@@ -30,7 +30,7 @@ Shared code reaches the OS only through interfaces: `IHostKeyProtector`, `ISecre
 | Hardware probe | DXGI, WMI | `/proc/meminfo`, `/proc/cpuinfo`, `/sys/class/drm` (amdgpu, i915, nvidia sysfs), `/sys/class/power_supply` |
 | Data folders | LocalState or `%LOCALAPPDATA%` | XDG: `$XDG_DATA_HOME/portal-ai-host` (default `~/.local/share`), config in `$XDG_CONFIG_HOME`, state/logs in `$XDG_STATE_HOME`; system unit uses `/var/lib/portal-ai-host` |
 | Shell | WinUI window, tray, MSIX, Store licensing | none; console host plus a loopback status page |
-| Admin channel | named pipe | not needed: the status page is read-only, setup is by CLI flags and the settings file |
+| Admin channel | named pipe | loopback admin endpoints on the status port, guarded by a `0600` token file; the `portal-ai-host` CLI uses them |
 | Single instance | pipe name | exclusive lock file in the state folder |
 | Auto start | MSIX startup task | systemd unit (system or user) |
 
@@ -38,7 +38,7 @@ The Windows app, tray, Store code and the Windows projects are not touched by th
 
 ## 3. Key storage
 
-`LinuxFileSecretProtector` implements both `IHostKeyProtector` and `ISecretProtector`.
+`LinuxFileSecretProtector` (`Portal.AiHost.Platform.Linux`) implements both `IHostKeyProtector` and `ISecretProtector`.
 The master key (32 random bytes) lives in `<state>/secrets/master.key`, created with mode `0600` inside a `0700`
 folder. A blob is `version(1) | nonce(12) | tag(16) | ciphertext`, bound to a purpose string as associated data so
 a blob of one purpose cannot be swapped for another. A wrong or missing key raises `HostKeyDamagedException`

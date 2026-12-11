@@ -40,7 +40,7 @@ public sealed class PairingCompatTests : IAsyncLifetime
 
     private static DevicePairingClient Client(ClientStateStore store) => new(new LanConnector(), store) { AllowLoopback = true };
 
-    [Fact]
+    [LinuxFact]
     public async Task A_device_pairs_from_the_qr_text_and_pins_the_host_fingerprint()
     {
         var offer = _host.OpenPairing();
@@ -57,7 +57,7 @@ public sealed class PairingCompatTests : IAsyncLifetime
         Assert.NotNull(store.LoadDeviceKey());
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_typed_code_pairs_and_a_wrong_code_does_not()
     {
         var offer = _host.OpenPairing();
@@ -70,7 +70,7 @@ public sealed class PairingCompatTests : IAsyncLifetime
         Assert.Equal(1, await _host.PairedDeviceCountAsync());
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task A_paired_device_gets_a_token_and_chats_over_the_encrypted_session()
     {
         var offer = _host.OpenPairing();
@@ -97,7 +97,7 @@ public sealed class PairingCompatTests : IAsyncLifetime
         Assert.Contains("paired reply", chat.Body, StringComparison.Ordinal);
     }
 
-    [Fact]
+    [LinuxFact]
     public async Task Pairing_needs_a_code_the_host_opened()
     {
         var offer = _host.OpenPairing();

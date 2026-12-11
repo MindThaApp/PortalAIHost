@@ -5,7 +5,7 @@ namespace Portal.AiHost.Platform.Linux.Tests;
 
 public sealed class SecretProtectorTests
 {
-    [Fact]
+    [LinuxFact]
     public void Round_trips_and_does_not_store_plaintext()
     {
         using var s = new Scratch();
@@ -17,7 +17,7 @@ public sealed class SecretProtectorTests
         Assert.NotEqual(blob, p.Protect(plain));
     }
 
-    [Fact]
+    [LinuxFact]
     public void A_new_instance_with_the_same_folder_opens_old_blobs()
     {
         using var s = new Scratch();
@@ -25,7 +25,7 @@ public sealed class SecretProtectorTests
         Assert.Equal([1, 2, 3], new LinuxFileSecretProtector(s.Combine("secrets")).Unprotect(blob));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Key_file_and_folder_are_owner_only()
     {
         if (OperatingSystem.IsWindows())
@@ -40,7 +40,7 @@ public sealed class SecretProtectorTests
         Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute, File.GetUnixFileMode(s.Combine("secrets")));
     }
 
-    [Fact]
+    [LinuxFact]
     public void A_loose_key_file_mode_is_tightened()
     {
         if (OperatingSystem.IsWindows())
@@ -56,7 +56,7 @@ public sealed class SecretProtectorTests
         Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(first.MasterKeyPath));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Tampered_blob_and_other_purpose_and_other_key_are_definitely_damaged()
     {
         using var s = new Scratch();
@@ -72,7 +72,7 @@ public sealed class SecretProtectorTests
         Assert.Throws<HostKeyDamagedException>(() => p.Unprotect([1, 2, 3]));
     }
 
-    [Fact]
+    [LinuxFact]
     public void A_damaged_key_file_is_never_replaced()
     {
         using var s = new Scratch();
@@ -83,7 +83,7 @@ public sealed class SecretProtectorTests
         Assert.Equal([1, 2, 3], File.ReadAllBytes(p.MasterKeyPath));
     }
 
-    [Fact]
+    [LinuxFact]
     public void Single_instance_lock_is_exclusive_until_released()
     {
         using var s = new Scratch();

@@ -8,7 +8,7 @@ public sealed class PathsTests
         return k => d.GetValueOrDefault(k);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Defaults_follow_home()
     {
         var p = LinuxPaths.Resolve(Env(("HOME", "/home/u")));
@@ -17,7 +17,7 @@ public sealed class PathsTests
         Assert.Equal("/home/u/.local/state/portal-ai-host", p.StateRoot);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Absolute_xdg_variables_win_and_relative_ones_are_ignored()
     {
         var p = LinuxPaths.Resolve(Env(("HOME", "/home/u"), ("XDG_DATA_HOME", "/data"), ("XDG_CONFIG_HOME", "relative/cfg")));
@@ -25,7 +25,7 @@ public sealed class PathsTests
         Assert.Equal("/home/u/.config/portal-ai-host", p.ConfigRoot);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Explicit_root_splits_into_three_folders()
     {
         var p = LinuxPaths.Resolve(Env((LinuxPaths.RootVariable, "/srv/pah")));
@@ -34,7 +34,7 @@ public sealed class PathsTests
         Assert.Equal("/srv/pah/state/host.lock", p.LockFile);
     }
 
-    [Fact]
+    [LinuxFact]
     public void Relative_root_and_missing_home_are_refused()
     {
         Assert.Throws<ArgumentException>(() => LinuxPaths.Resolve(Env((LinuxPaths.RootVariable, "rel"))));
