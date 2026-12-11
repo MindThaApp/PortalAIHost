@@ -1814,6 +1814,16 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_Music_Off" xml:space="preserve"><value>Wyłączone</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Niedostępne</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>Brak zainstalowanego modelu. Tworzenie muzyki pojawi się tutaj, gdy model będzie dostępny.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Wyczyść wyniki muzyki</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Usuwa pliki muzyki i ścieżek, które ten host utworzył dla aplikacji. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyczyść wyniki muzyki</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Usuwa pliki muzyki i ścieżek, które ten host utworzył dla aplikacji. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Wyczyścić wyniki muzyki?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Spowoduje to trwałe usunięcie {0} plik(ów) ({1}) utworzonych przez Portal AI Host dla zadań muzyki i ścieżek. Kopie zapisane gdzie indziej nie są ruszane.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Usuń pliki</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>Brak wyników muzyki do wyczyszczenia.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Usunięto {0} plik(ów), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>Nie udało się wyczyścić wyników muzyki.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Kod stanu: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

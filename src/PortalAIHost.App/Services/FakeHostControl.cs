@@ -2047,6 +2047,22 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) return Task.FromResult(BackendList());
     }
 
+    private int _fakeMusicFiles = 3;
+
+    public Task<MusicResultsInfo> GetMusicResultsAsync(CancellationToken ct = default)
+    {
+        Require();
+        return Task.FromResult(new MusicResultsInfo { Files = _fakeMusicFiles, Bytes = _fakeMusicFiles * 30_000_000L });
+    }
+
+    public Task<MusicResultsInfo> ClearMusicResultsAsync(CancellationToken ct = default)
+    {
+        Require();
+        var gone = new MusicResultsInfo { Files = _fakeMusicFiles, Bytes = _fakeMusicFiles * 30_000_000L };
+        _fakeMusicFiles = 0;
+        return Task.FromResult(gone);
+    }
+
     public Task<BackendProbeListing> ProbeBackendsAsync(CancellationToken ct = default)
     {
         Require();

@@ -1799,6 +1799,16 @@
   <data name="Vm_Music_Off" xml:space="preserve"><value>オフ</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>利用できません</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>モデルがインストールされていません。モデルが利用可能になると、音楽の作成がここに表示されます。</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>音楽の結果を消去</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>このホストがアプリ用に作成した音楽とステムのファイルを削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>音楽の結果を消去</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>このホストがアプリ用に作成した音楽とステムのファイルを削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>音楽の結果を消去しますか?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>Portal AI Host が音楽とステムのジョブ用に作成した {0} 個のファイル ({1}) を完全に削除します。別の場所に保存したコピーには触れません。</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>ファイルを削除</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>消去する音楽の結果はありません。</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>{0} 個のファイル ({1}) を削除しました。</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>音楽の結果を消去できませんでした。</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>状態コード: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>

@@ -163,7 +163,14 @@
                     </ctl:SettingRow>
                 </StackPanel>
                 <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
-                <ctl:ChipWrap x:Name="MusicActions" Spacing="8" />
+                <ctl:ChipWrap x:Name="MusicActions" Spacing="8">
+                    <Button x:Uid="SettingsMusicClearBtn" Command="{x:Bind ViewModel.ClearMusicResultsCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsMusicClearText}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74D;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Name="SettingsMusicClearText" x:Uid="SettingsMusicClearText" />
+                        </StackPanel>
+                    </Button>
+                </ctl:ChipWrap>
             </StackPanel>
         </Border>
 

@@ -44,7 +44,7 @@ public sealed class MusicJobTests : IAsyncLifetime
 
     private MusicService NewService(IMusicWorker? worker = null, bool packaged = false, Func<string, long?>? free = null,
         Func<int, CancellationToken, Task>? afterSave = null, Func<CancellationToken, Task>? afterSourceChunk = null,
-        Action? beforeJobStarts = null, Action<string>? log = null) => new(new MusicServiceOptions
+        Action? beforeJobStarts = null, Action<string>? log = null, Func<long?>? freeMemory = null, Func<string, bool>? paused = null) => new(new MusicServiceOptions
         {
             Scheduler = _host.Scheduler,
             Output = _output,
@@ -56,6 +56,8 @@ public sealed class MusicJobTests : IAsyncLifetime
             AfterSourceChunk = afterSourceChunk,
             BeforeJobStarts = beforeJobStarts,
             Log = log,
+            FreeMemoryBytes = freeMemory,
+            IsAppPaused = paused,
         });
 
     public async ValueTask DisposeAsync()
@@ -805,5 +807,38 @@ public sealed class MusicJobTests : IAsyncLifetime
             Assert.Equal(0, music.ClaimedBytes);
             Assert.Empty(_worker.Requests);
         }
+    }
+
+    [Fact]
+    public async Task MemoryFitAndPausedAppAreCheckedBeforeAnythingIsQueued()
+    {
+        _worker.Models[0] = FakeMusicWorker.AceStep with { SizeBytes = 4L << 30 };
+        var need = MusicService.MemoryNeedBytes(_worker.Models[0]);
+        Assert.Equal((long)(4L * (1L << 30) * 1.25) + (1L << 30), need);
+
+        await using (var tight = NewService(freeMemory: () => need - 1))
+        {
+            var models = tight.ListModels();
+            Assert.False(models.First(m => m.Id == "ace-step-v1").FitsThisPc);
+            var ex = await Assert.ThrowsAsync<ApiException>(() => tight.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+            Assert.Equal(ErrorCodes.InsufficientMemory, ex.Code);
+            var est = await Assert.ThrowsAsync<ApiException>(() => tight.EstimateAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+            Assert.Equal(ErrorCodes.InsufficientMemory, est.Code);
+        }
+
+        await using (var roomy = NewService(freeMemory: () => need))
+        {
+            Assert.True(roomy.ListModels().First(m => m.Id == "ace-step-v1").FitsThisPc);
+            Assert.True((await roomy.EstimateAsync(Owner, new MusicJobRequest { Prompt = "x" }, default)).FitsThisPc);
+        }
+
+        await using (var unknown = NewService(freeMemory: () => null))
+        {
+            Assert.True(unknown.ListModels().First(m => m.Id == "ace-step-v1").FitsThisPc);
+        }
+
+        await using var paused = NewService(paused: id => id == App);
+        var p = await Assert.ThrowsAsync<ApiException>(() => paused.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "x" }, default));
+        Assert.Equal(ErrorCodes.AppPaused, p.Code);
     }
 }

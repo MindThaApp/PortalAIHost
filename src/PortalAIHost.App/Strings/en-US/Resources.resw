@@ -1813,6 +1813,16 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Music_Off" xml:space="preserve"><value>Turned off</value></data>
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>Not available</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>No model installed. Music creation will appear here when a model is available.</value></data>
+  <data name="SettingsMusicClearText.Text" xml:space="preserve"><value>Clear music results</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Deletes the music and stem files this host made for apps. Copies you saved elsewhere are not touched.</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Clear music results</value></data>
+  <data name="SettingsMusicClearBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deletes the music and stem files this host made for apps. Copies you saved elsewhere are not touched.</value></data>
+  <data name="Vm_MusicClearTitle" xml:space="preserve"><value>Clear music results?</value></data>
+  <data name="Vm_MusicClearBody" xml:space="preserve"><value>This permanently deletes {0} file(s) ({1}) that Portal AI Host made for music and stem jobs. Copies you saved elsewhere are not touched.</value></data>
+  <data name="Vm_MusicClearButton" xml:space="preserve"><value>Delete files</value></data>
+  <data name="Vm_MusicClearNone" xml:space="preserve"><value>There are no music results to clear.</value></data>
+  <data name="Vm_MusicClearDone" xml:space="preserve"><value>Deleted {0} file(s), {1}.</value></data>
+  <data name="Vm_MusicClearFailed" xml:space="preserve"><value>The music results could not be cleared.</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>Status code: {0}</value></data>
   <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
