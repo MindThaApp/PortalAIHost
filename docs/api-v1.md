@@ -790,7 +790,14 @@ the engine's defaults for the model family.
   `404 not_found`). Video: the first frame (image to video), only for models that support it. Image: the picture to
   rework (image to image), with `strength` (0-1: how much of it is replaced; omitted is 0.75). Image jobs without a
   `width` and `height` keep the picture's size, rounded down to a multiple of 16.
-- `mask_image` (inpaint; image jobs with an `init_image` only): a PNG of exactly the same size as `init_image`, base64
+- `init_upload`: the id (`upl_...`) of this app's finished picture upload, as the start picture of an image job (the same
+  as `init_image` with an upload id; on a video job it is the first frame). Send `init_image` or `init_upload`, not both
+  (`400 invalid_request`, `param: "init_upload"`). A value that is not an upload id is `400 invalid_request`; an unknown,
+  expired or another app's upload is `404 not_found`, `param: "init_upload"`. `GET /host/capabilities` lists
+  `generation.init_upload: true` while images can run.
+- `inpaint_mode`: `original` (the default and the only value now: pixels outside the mask are kept). Any other value is
+  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported.
+- `mask_image` (inpaint; image jobs with an `init_image` or `init_upload` only): a PNG of exactly the same size as `init_image`, base64
   or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
   whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
   is `400 invalid_request` (`param: "mask_image"`).
