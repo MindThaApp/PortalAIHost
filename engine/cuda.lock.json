@@ -334,15 +334,20 @@
       "id": "sd-cuda12",
       "engine": "sdcpp",
       "arch": "x64",
-      "tag": "master-1142-908965d",
-      "asset": "sd-master-908965d-bin-win-cuda12-x64.zip",
+      "tag": "master-1206-baf0da0",
+      "asset": "sd-master-baf0da0-bin-win-cuda12-x64.zip",
       "urls": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1142-908965d/sd-master-908965d-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1206-baf0da0/sd-master-baf0da0-bin-win-cuda12-x64.zip"
       ],
-      "sha256": "32f8bc88ce28f144e347d98367890784f60cbe3488788d60ba84e10a0576a1b9",
-      "size": 412903603,
-      "unpacked_size": 512772707,
+      "sha256": "32de639266e573a2e530d2c252d56ffe9add281cb01f0a553996d384f0066c10",
+      "size": 434736330,
+      "unpacked_size": 575335052,
       "files": [
+        {
+          "path": "boringssl.txt",
+          "sha256": "86f839d5fd287d9b155ef222ba39ccda32e5515b4573a9a1f35b5db03ff7e0a3",
+          "size": 13353
+        },
         {
           "path": "cutlass.txt",
           "sha256": "6b9e8b964c2a90f7743107a23bccec9ebc6f5a47d4a8fa3d986aa6f51f86da68",
@@ -350,62 +355,62 @@
         },
         {
           "path": "ggml-base.dll",
-          "sha256": "9631cbd846f1b8f976873ce8b2f46195c4fdd8e8699d42ac28ba31d58cdfe6f6",
-          "size": 742912
+          "sha256": "370a9125f5197448adee8b63d615e52f6032bb342720f9bf45959105e692e191",
+          "size": 743936
         },
         {
           "path": "ggml-cpu-alderlake.dll",
-          "sha256": "a2e43a3dd37db607e109422950ebfcdf4ac06b8b87409fafc0e59cf8ba677b1c",
+          "sha256": "4fe67b9a6668e19bb8b7719754264017bf50e45ca05f70dd19fbc1fe31610171",
           "size": 992768
         },
         {
           "path": "ggml-cpu-cannonlake.dll",
-          "sha256": "ea4d743bee74801597e49b30b72c7d3d5fb98e2528b70a0bf9cc5a97a22c912b",
+          "sha256": "ada71abe475a0484684a01b26f156923cb145e677b1e808978c1e4cd5c15c885",
           "size": 1038336
         },
         {
           "path": "ggml-cpu-cascadelake.dll",
-          "sha256": "827e0ef513636916bce848da2308a782c780bc003b852ed7a29519f3bc2ed068",
+          "sha256": "ed209f805c594e6c1736709e8ca83f3aedd30e2ede49ccf8221f8232eef2052b",
           "size": 1039872
         },
         {
           "path": "ggml-cpu-haswell.dll",
-          "sha256": "cd2b35e687e7958b91a27962dd74f7c4ea32301f9d17b477fcdba2582690b3be",
+          "sha256": "99a7f85157366aec0b25124f19574fec1dace4b39c5254e0a8b582137f2edcb9",
           "size": 994304
         },
         {
           "path": "ggml-cpu-icelake.dll",
-          "sha256": "d41144aa5e51416d5e3423af23c71824446eee8e5f4506c6b8982b7cd70697f3",
+          "sha256": "b59b80c305351517ba2a5ceaab0a62444dd938802bf3787fc1c530f5dc35757e",
           "size": 1039872
         },
         {
           "path": "ggml-cpu-sandybridge.dll",
-          "sha256": "d2bafed0f6b4c464f5c5b1ceafd0c42b35edb6e6bf073de7713e7ddcd26d4249",
+          "sha256": "69335c0f591763662ad4ea2e56aec347927d48a9997af6e1b96617ccfcf6d9d0",
           "size": 1014784
         },
         {
           "path": "ggml-cpu-skylakex.dll",
-          "sha256": "3b60e0ba591cce4e74af1dfd4ac2b534aa43811b7376ef56d933e2fd45bd74a7",
+          "sha256": "42e2cb22bffc61d2f779243a68ce6e8f572ae774f3ea6d85a3d68ff60a1cc668",
           "size": 1038336
         },
         {
           "path": "ggml-cpu-sse42.dll",
-          "sha256": "5813f4109ed1997b5457bbfb3627f2a5b1e9a116ad1d0eaca011d9adc89d5012",
+          "sha256": "6ec08a8945be597e9a0bb697fa788360e33fb431d24870a9fa6408e25477d88d",
           "size": 852992
         },
         {
           "path": "ggml-cpu-x64.dll",
-          "sha256": "385816c096cd5007dbc119c6ecbfab3bd6675b0dfff87856f4a9cf8611d9322d",
+          "sha256": "84c796ac93fe55f759ed1bce245ce2ede1c0add2795cb6ecbfac339beae24f9d",
           "size": 854016
         },
         {
           "path": "ggml-cuda.dll",
-          "sha256": "11da82f30a8d20954a81139c3048dfc521c8a4bffc79406cd82ea6c72f172596",
-          "size": 382631424
+          "sha256": "ec1713417605dc7438ba299ccb53ee183d76403aee0ddcbd630b94b9a578c372",
+          "size": 382716416
         },
         {
           "path": "ggml.dll",
-          "sha256": "747cd6bd3adbe3872b73b96eec47f070659c31c3a7931f80be30891b179e1593",
+          "sha256": "fcf6995e4813f7682dadd1d734c0b4b236967626364425ec5207058d237ce36a",
           "size": 58368
         },
         {
@@ -415,7 +420,7 @@
         },
         {
           "path": "libsharpyuv.dll",
-          "sha256": "dc8178b9ea12d66a1b646cc08115d6d0803623a71908962883fe71814ae02845",
+          "sha256": "62ec993435afedfae52ed3b2387eb45003e415c96062560fb28c06adfc6dba15",
           "size": 24576
         },
         {
@@ -425,7 +430,7 @@
         },
         {
           "path": "libwebp.dll",
-          "sha256": "efbaba1ee7fe13551a590e9b613233928faf70b5e0a4c298e3be43ed412b8dee",
+          "sha256": "f80f53c3549120d4228f77867e2a997b48690bee8feb4046241b82e9824968d9",
           "size": 373248
         },
         {
@@ -435,23 +440,23 @@
         },
         {
           "path": "libwebpdemux.dll",
-          "sha256": "a428c0535adf7ae41f7a4b4fe3718983925c809419406963f865741aca8756f0",
+          "sha256": "27a88e7dc0cd1d986f5193c2a9101ac5bf64381c735e4f36af7abefbb8365cbf",
           "size": 20480
         },
         {
           "path": "libwebpmux.dll",
-          "sha256": "400eeec4982b6a4c40a22535d0325de9a719e243fea19a753517ab7c64c4f8e4",
+          "sha256": "887a5bba9e655d9d7403fa9083829d6b97b0bd2f86561533d5f6e450eb96bfdf",
           "size": 41984
         },
         {
           "path": "sd-cli.exe",
-          "sha256": "703d7d450296ee7d4f11f7267fa51a43baff3d3c33c080df8782e026ac6f2cb4",
-          "size": 584192
+          "sha256": "b24e3b9240d43ee07baee20fecc2d8bbb657a13cac55a3b161bd2da36201133c",
+          "size": 1953280
         },
         {
           "path": "sd-server.exe",
-          "sha256": "3938d05aee38419a4443877ca956fc3a575ba6a3f0b37799df287cd38efddf49",
-          "size": 2031104
+          "sha256": "1822328bce3b651079b2f5b5a2e981ee8930afe1c0a2267cf6be2c98a675d2f9",
+          "size": 3289088
         },
         {
           "path": "stable-diffusion.cpp.txt",
@@ -460,8 +465,8 @@
         },
         {
           "path": "stable-diffusion.dll",
-          "sha256": "16fad103cbd2e14ef7198526f0ff36b0fa3ec303180f940637595699008505e8",
-          "size": 117061632
+          "sha256": "fff8f63904740f0c904f116d7fe7b67c60f5aebec2be5a9411ca510d05197552",
+          "size": 176897536
         },
         {
           "path": "start-server.bat",
@@ -475,7 +480,7 @@
         },
         {
           "path": "webm.dll",
-          "sha256": "771b78ec4ecb43adacfb51539a3544687cc9d94bd6278ec68e3a4c2293d47eaf",
+          "sha256": "f75015e304ab61c43822f18e479415a36d356825ec3d7975b2bd1fa0aacec9a4",
           "size": 328192
         }
       ],

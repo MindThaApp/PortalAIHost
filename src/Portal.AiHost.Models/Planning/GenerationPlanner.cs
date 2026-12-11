@@ -65,7 +65,7 @@ public static class GenerationPlanner
                     vae += (long)(bytes * vaeShare);
                     diffusion += bytes - (long)(bytes * encShare) - (long)(bytes * vaeShare);
                     break;
-                case GenerationFileRoles.Vae:
+                case GenerationFileRoles.Vae or GenerationFileRoles.AudioVae:
                     vae += bytes;
                     break;
                 default:

@@ -922,7 +922,10 @@ public sealed partial class GenerationService : IAsyncDisposable
             GenerationFamilies.Sdxl => (1024, 1024, 25, 7, "euler_a", null, 1, 16),
             GenerationFamilies.Sd3 => (1024, 1024, 28, 4.5, "euler", null, 1, 16),
             GenerationFamilies.Flux => (1024, 1024, 20, 1, "euler", null, 1, 16),
+            GenerationFamilies.ZImage => (1024, 1024, 9, 1, "euler", null, 1, 16),
             GenerationFamilies.Wan => (832, 480, 20, 6, "euler", 3.0, 33, 16),
+            GenerationFamilies.Wan22_5B => (1280, 704, 20, 5, "euler", 5.0, 49, 24),
+            GenerationFamilies.Ltx => (768, 512, 20, 3, "euler", null, 49, 24),
             GenerationFamilies.Sd2 => (768, 768, 20, 7, "euler_a", null, 1, 16),
             _ => (512, 512, 20, 7, "euler_a", null, 1, 16),
         };
