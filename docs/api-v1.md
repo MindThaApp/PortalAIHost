@@ -552,6 +552,80 @@ counts only (never prompts or file paths). Listed as `"models.loaded"` in `endpo
   plus shared, at most the RAM size).
 - Only `GET` exists; the budget and unloading are admin-pipe actions (section 10).
 
+### Model negotiation (`POST /host/models/negotiate`, leases)
+
+Ask for what a task needs, not for a model name; the host picks the model, loads it and keeps it loaded while the app
+holds a lease. Spec: `docs/specs/model-negotiation.md`; design notes: `docs/design/model-negotiation-core.md`. Listed as
+`"models.negotiate"` and `"models.leases"` in `endpoints` of `GET /host/capabilities`. Every route needs a token;
+tool tokens are refused. A paired device also needs Model control and the capability of the kind it asks for. Every
+negotiation and lease belongs to the app (and device) that made it: another caller's id answers `not_found`.
+
+`POST /host/models/negotiate`
+```json
+{ "task": "summarize", "kind": "chat", "min_context": 32000, "needs": ["tools", "json_schema"],
+  "quality": "balanced", "max_wait_sec": 60, "priority": "interactive", "preferred_model_id": null, "lease_ttl_sec": 300 }
+```
+- All fields are optional. `kind` follows from `task` when missing (`embeddings` -> embedding, `speech` -> voice,
+  otherwise chat); `vision-qa` adds the `vision` need. `needs` are hard: `vision`, `tools`, `json_schema`,
+  `reasoning`, `streaming`, `embeddings`. `quality` is `best`, `balanced` (default) or `fast`. `max_wait_sec`
+  defaults to 60 (at most 3600); `0` means "only what can be had now" and never offers a download. `priority` is
+  `interactive` or `batch` (the `X-Portal-Priority: batch` header counts too). `lease_ttl_sec` is 30..1800.
+- Ranking: `best` = highest quality; `fast` = loaded now first, then shortest time to ready; `balanced` = quality and
+  speed together, preferring loaded and installed models. Under `balanced` an installed model within 15 % of the best
+  downloadable model's quality wins over the download.
+
+Answer (`200`, or `202` while `loading`, `queued` or `downloading`):
+```json
+{ "negotiation_id": "neg_8f21...", "state": "needs-download",
+  "model": { "model_id": "qwen3-32b-q4km", "display_name": "Qwen3 32B", "kind": "chat", "context_tokens": 32768,
+             "capabilities": ["json_schema", "tools"], "estimated_tps": 28.4 },
+  "eta_sec": 0, "memory_impact": { "vram_bytes": 20401094656, "ram_bytes": 0, "gpu_budget_percent_after": 62 },
+  "would_unload": [ { "slot": "chat.2", "model_id": "qwen3-14b-q4km", "display_name": "Qwen3 14B", "vram_bytes": 11811160064 } ],
+  "download": { "model_id": "qwen3-32b-q4km", "display_name": "Qwen3 32B", "bytes_total": 20401094656,
+                "size_display": "19.0 GB", "licence_spdx": "Apache-2.0", "licence_url": "https://...", "commercial_ok": true,
+                "click_through_required": false, "suggested_prompt": "This needs Qwen3 32B (19.0 GB, Apache-2.0). Download it?",
+                "consent_token": "cns_...", "consent_expires_at": "2026-12-11T10:15:00Z" },
+  "alternative_installed": { "model_id": "qwen3-14b-q4km", "display_name": "Qwen3 14B", "context_tokens": 32768 },
+  "expires_at": "2026-12-11T10:30:00Z" }
+```
+- `state`: `ready` (with `lease`), `loading`, `queued` (with `queue_position`), `needs-download` (with `download`),
+  `needs-consent` (with `consent`: the licence must be accepted in the app first), `downloading` (with `bytes_done`),
+  `refused` (with `refusal`), `failed` or `cancelled`.
+- `refusal`: `{ reason, message, suggested_actions, free_bytes?, needed_bytes?, min_free_bytes?, pinned_models? }`.
+  Reasons: `low_disk`, `licence_disallowed_in_store`, `exceeds_size_cap`, `no_matching_model`, `insufficient_memory`,
+  `pinned_conflict`, `active_lease_conflict`, `host_busy_gaming`, `app_paused`, `remote_not_granted`,
+  `needs_download_on_host`, `offline_catalogue_unavailable`, `engine_missing`, `load_failed`, `download_failed`.
+- The host never starts a download by itself for this call. The download size and licence come from the signed model
+  list only. Answers carry ids, names, sizes and states: never prompts or file paths.
+- Paired devices get installed models only; a model that would need a download answers `refused` with
+  `needs_download_on_host`.
+- With the host setting "Let apps download models automatically" (off by default), a request from an app on this PC
+  starts the download at once when the model is within the optional size cap and its licence needs no click-through;
+  a batch request over the cap is refused with `exceeds_size_cap`.
+
+`GET /host/models/negotiate/{id}` reads the negotiation and moves it on (poll it about once a second).
+`DELETE /host/models/negotiate/{id}` cancels it, pauses a download it started (the parts stay for a later resume)
+and ends its lease.
+
+`POST /host/models/negotiate/{id}/download` (apps on this PC only; devices get `access_denied`)
+```json
+{ "model_id": "qwen3-32b-q4km", "consent_token": "cns_...", "user_consented": true, "licence_accepted": false }
+```
+Send it only after the user agreed in the app. The token belongs to this negotiation, this model and this app, is good
+for 15 minutes and works once: `invalid_request` for another model, a used or unknown token; `consent_required`
+when `user_consented` is false, the licence needs acceptance and `licence_accepted` is false, or the token expired.
+The host checks the disk and the licence again, then starts the download with its own downloader and answers
+`downloading`; when it is complete the model is loaded and the negotiation becomes `ready`.
+
+Leases: a `ready` answer holds `lease: { lease_id, model_id, slot, priority, expires_at, heartbeat_interval_sec,
+ttl_sec }`. While a lease lives, the host does not unload the model when idle and no device or app replaces it.
+- `POST /host/models/leases/{id}/heartbeat` renews it (every `heartbeat_interval_sec`, a third of the lifetime) and
+  answers the lease; `not_found` once it ended.
+- `DELETE /host/models/leases/{id}` ends it (`204`). `GET /host/models/leases` answers `{ "leases": [...] }`, the
+  caller's own.
+- Leases also end without heartbeats, when the app is paused or loses access, when a device loses Model control, and
+  when the PC owner unloads the model.
+
 ### `GET /host/health` (host 1.0.3)
 Whether the host is working, in plain words, with a fix name where the host's own window has one. Needs a token.
 Check for `"health"` in `endpoints` first. Read-only: it changes nothing and starts no engine.
@@ -1768,6 +1842,14 @@ Use these messages to change them; generic `settings.set` preserves the host-own
   both are given) or `model_id`. Engine process only; model files are never touched and the model stays chosen, so the
   next request loads it again. A model with running requests answers `model_conflict` (nothing changes) unless
   `force` is `true`; an unknown or not loaded model answers `not_found`. `engine.unload` keeps working as before.
+  Unloading a slot also ends the apps' model leases on it.
+- `negotiation.list` (no payload) answers `{ negotiations: [{ negotiation_id, state, app_id, app_name, device_id,
+  model_id, display_name, kind, priority, bytes_done, bytes_total, created_at }] }`: open model negotiations, for the host
+  window's download and consent views.
+- `negotiation.cancel` `{ negotiation_id }`: cancels one (a download it started is paused, its parts kept);
+  `not_found` when unknown or finished.
+- `leases.list` (no payload) answers `{ leases: [...] }` with every live model lease and its holder (`app_id`,
+  `app_name`, `device_id`). `leases.force_release` `{ lease_id }` ends one; `not_found` when unknown or expired.
 - `memory.set_budget_percent` `{ percent }`: clamps to 25..90, saves it (and the derived byte cap as
   `gpu_memory_limit_bytes`, so placement and `GET /host/performance` agree), stops idle engines least recently used
   first while the planned video memory is above the new budget (busy, kept-loaded and device engines stay), applies
