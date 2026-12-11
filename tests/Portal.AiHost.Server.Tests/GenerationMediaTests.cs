@@ -304,6 +304,7 @@ public sealed class GenerationMediaTests : IAsyncLifetime
         var gen = _service.Availability();
         Assert.True(gen.VideoJoins);
         Assert.True(gen.MediaEncoders);
+        Assert.False(gen.InpaintFill);
         Assert.Equal([GenerationContainers.Avi, GenerationContainers.Mp4], gen.VideoContainers);
         var token = await _host.GetTokenAsync();
         var (_, caps) = await SendAsync(HttpMethod.Get, "/host/capabilities", token);

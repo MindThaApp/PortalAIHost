@@ -334,6 +334,8 @@ Signed-catalogue guardrail: **`catalogue/catalogue-gen.json` and `catalogue/cata
 
 ### 9.2 Host `init_upload` and `mask_image` API contract (`POST /host/image/jobs`)
 
+**Status: PARTIAL.** `init_upload`, `mask_image` and `inpaint_mode: "original"` are shipped. `inpaint_mode: "fill"` is refused (`400 unsupported_parameter`) and `generation.inpaint_fill` is `false` until the engine can fill masked pixels; that is an engine dependency.
+
 Grounded in current `src/Portal.AiHost.Contracts/GenerationDtos.cs` (`GenerationJobRequest`), `src/Portal.AiHost.Core/Generation/GenerationService.cs` (lines 434–448, 831–840), and `docs/api-v1.md`:
 - **Current gap on `main`:**
   1. `init_image` and `mask_image` already accept `upl_...` upload IDs via `ReadInput` / `UploadService.ResolveImage`, **but** `GenerationJobRequest` has no explicit `init_upload` field (causing clients like `PhotoRestorePortal` targeting `init_upload` to get ignored/rejected), and `GenerationService.cs:444` checks `mask.Width != init!.Width` without first checking `init is null` when `mask_image` is supplied without a start picture.

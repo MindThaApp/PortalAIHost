@@ -796,7 +796,7 @@ the engine's defaults for the model family.
   expired or another app's upload is `404 not_found`, `param: "init_upload"`. `GET /host/capabilities` lists
   `generation.init_upload: true` while images can run.
 - `inpaint_mode`: `original` (the default and the only value now: pixels outside the mask are kept). Any other value is
-  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported.
+  `400 unsupported_parameter`, `param: "inpaint_mode"`. `generation.inpaint: true` says masks are supported; `generation.inpaint_fill: false` says `fill` is not available yet.
 - `mask_image` (inpaint; image jobs with an `init_image` or `init_upload` only): a PNG of exactly the same size as `init_image`, base64
   or a picture upload id. White pixels are repainted, black pixels are kept (grey is in between). Without a mask the
   whole picture is reworked by `strength`. A mask on a video job, without `init_image`, as a JPEG or in another size
