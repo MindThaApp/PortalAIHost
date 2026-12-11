@@ -2121,10 +2121,74 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>Thêm dịch vụ</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Thêm một dịch vụ để theo dõi. HomeLab chỉ kiểm tra và không bao giờ thay đổi gì.</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Thêm một dịch vụ để theo dõi. HomeLab chỉ kiểm tra và không bao giờ thay đổi gì.</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>Kiểm tra ngay</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kiểm tra lại tất cả dịch vụ ngay bây giờ</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kiểm tra lại tất cả dịch vụ ngay bây giờ</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>Lưu</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lưu dịch vụ này</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lưu dịch vụ này</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>Hủy</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Đóng mà không lưu</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Đóng mà không lưu</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>Xóa</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Xóa dịch vụ này khỏi danh sách. Bản thân dịch vụ không bị động đến.</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Xóa dịch vụ này khỏi danh sách. Bản thân dịch vụ không bị động đến.</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>Chưa có dịch vụ nào. Hãy thêm các máy chủ và thiết bị bạn chạy ở nhà, như máy chủ phương tiện hoặc NAS, và HomeLab sẽ cho biết từng cái có phản hồi không. Nó chỉ kiểm tra; không bao giờ khởi động, dừng hay thay đổi gì.</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>Ví dụ: máy chủ phương tiện, http://media.example.test:8096, kiểm tra như trang web</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>Ví dụ: lưu trữ mạng, 192.0.2.10 cổng 445, kiểm tra như cổng</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>Tên</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>Nhóm (không bắt buộc)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>Kiểu kiểm tra</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>Trang web (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>Cổng (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>Cổng</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>Văn bản trang phải chứa (không bắt buộc)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>Địa chỉ này nằm ngoài nhà tôi</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>Đang chạy</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>Chậm</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>Không phản hồi</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>Đã tạm dừng</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>Không thể kết nối. Có thể thiết bị đang tắt.</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>Phản hồi sau {0} ms</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>Đã kiểm tra lúc {0}</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>Chạy lần cuối lúc {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab không tải được danh sách. Hãy thử lại sau giây lát.</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>Không đọc được danh sách HomeLab đã lưu nên không hiển thị. Tệp được giữ nguyên. HomeLab không lưu mật khẩu hay mã thông báo.</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>Khác</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{0} trên {1} đang chạy.</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} không phản hồi.</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>Việc kiểm tra tạm dừng khi có trò chơi hoặc ứng dụng toàn màn hình đang chạy.</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>Đang kiểm tra các dịch vụ của bạn.</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>Hãy đặt tên cho dịch vụ.</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>Nhập địa chỉ của dịch vụ.</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>Hãy kiểm tra địa chỉ. Kiểm tra trang web cần http:// hoặc https://; các kiểu khác cần tên máy chủ hoặc địa chỉ.</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>Nhập cổng từ 1 đến 65535 (kiểm tra cổng cần có cổng).</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>Địa chỉ không được chứa mật khẩu hoặc mã thông báo. HomeLab không lưu bí mật.</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>Địa chỉ đó không nằm trong mạng gia đình của bạn. Hãy chọn "Địa chỉ này nằm ngoài nhà tôi" nếu đó là điều bạn muốn.</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>Không lưu được dịch vụ này. Hãy kiểm tra những gì bạn đã nhập.</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>Xóa {0}?</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>Chỉ xóa khỏi danh sách này. Bản thân dịch vụ không bị động đến.</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Giữ lại</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>Không lưu được danh sách. Hãy thử lại.</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>Dùng mô hình tại chỗ và tệp chia nhỏ</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>Liên kết các tệp mô hình hiện có mà không cần sao chép, phát hiện mô hình giữa bản Store và bản di động, và nạp cùng lúc các mô hình GGUF chia nhiều phần.</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>Phân bổ GPU tốt hơn và nhật ký động cơ</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>Trên GPU AMD dùng bộ nhớ chia sẻ, Máy chủ đọc đúng hạn mức bộ nhớ đồ họa để nạp mô hình lớn qua Vulkan thay vì bộ xử lý, đồng thời lưu nhật ký rõ ràng.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Thẻ Tải xuống và ứng dụng Portal</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Mục tải xuống nay nằm trong thẻ riêng trên trang Mô hình để Trang chủ gọn gàng, và trang ứng dụng Portal mới giúp bạn tìm các ứng dụng tương thích.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Tác vụ vẫn tiếp tục sau khi khởi động lại, và Host nhường chỗ cho trò chơi</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Các tác vụ ảnh và video tiếp tục sau khi Host khởi động lại, và các yêu cầu nền sẽ chờ trong lúc trò chơi hoặc ứng dụng khác đang dùng card đồ họa. Host cũng hoạt động với Automatic1111 và Forge, hỗ trợ hồ sơ Hoạt động với do bạn tự tạo, và dùng công cụ ảnh và video mới hơn.</value></data>
 </root>

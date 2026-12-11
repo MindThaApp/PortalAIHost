@@ -286,6 +286,24 @@ internal sealed class ControlHandler(HostShell shell)
                     .ConfigureAwait(false);
                 return Ok(id, Tools(runtime).ListToolTokens(), AiHostJsonContext.Default.ToolTokenListing);
 
+            // HomeLab: a read-only status board. The list is saved by the host; the window only edits it.
+            case ControlTypes.HomeLabGet:
+                return Ok(id, HomeLab().List(), AiHostJsonContext.Default.HomeLabListing);
+
+            case ControlTypes.HomeLabSave:
+                try
+                {
+                    return Ok(id, HomeLab().Save(Payload(r, AiHostJsonContext.Default.HomeLabSaveCommand)!.Services),
+                        AiHostJsonContext.Default.HomeLabListing);
+                }
+                catch (Portal.AiHost.Core.HomeLab.HomeLabException ex)
+                {
+                    return ControlPipe.Error(id, ErrorCodes.InvalidRequest, ex.Message);
+                }
+
+            case ControlTypes.HomeLabProbeNow:
+                return Ok(id, await HomeLab().ProbeNowAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.HomeLabListing);
+
             case ControlTypes.ListModels:
                 return Ok(id, await shell.Models.ListAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.ModelListing);
 
@@ -1011,6 +1029,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private ControlEnvelope OvernightReport(string? id) =>
         Ok(id, OvernightRunner().Report(), AiHostJsonContext.Default.OvernightQueueReport);
+
+    private Portal.AiHost.Core.HomeLab.HomeLabCenter HomeLab() =>
+        shell.HomeLab ?? throw new ControlPipeException(ErrorCodes.FeatureDisabled, "HomeLab is not available yet.");
 
     private static Portal.AiHost.Core.Auth.IToolTokens Tools(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.Registry as Portal.AiHost.Core.Auth.IToolTokens ??
