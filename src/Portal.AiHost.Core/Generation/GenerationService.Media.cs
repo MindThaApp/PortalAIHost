@@ -244,7 +244,8 @@ public sealed partial class GenerationService
     private string? FinishedClipOf((string AppId, string DeviceId) owner, string jobId) =>
         _jobs.TryGetValue(jobId, out var j) && j.Kind == ModelKinds.Video && j.AppId == owner.AppId && j.DeviceId == owner.DeviceId
             ? JobResults.ResultIfSucceeded(j)
-            : _joins.TryGetValue(jobId, out var join) && Mine(join, owner) ? join.ResultPathIfSucceeded() : null;
+            : _joins.TryGetValue(jobId, out var join) && Mine(join, owner) ? join.ResultPathIfSucceeded()
+            : RestoredResult(GenerationJobStore.KindVideo, owner, jobId);
 
     /// <summary>
     /// Turns a clip reference into the file of one of the caller's finished video jobs (or joins). Only a job id is

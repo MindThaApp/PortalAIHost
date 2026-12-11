@@ -102,6 +102,11 @@ public sealed class GenerationServiceOptions
     /// <summary>Host log sink (never prompt text).</summary>
     public Action<string>? Log { get; init; }
 
+    /// <summary>
+    /// The record of image, video and image upscale jobs that outlives a restart. Null: jobs are kept in memory only.
+    /// </summary>
+    public GenerationJobStore? JobStore { get; init; }
+
     public TimeProvider Time { get; init; } = TimeProvider.System;
 }
 
@@ -135,6 +140,7 @@ public sealed partial class GenerationService : IAsyncDisposable
         _o.Runtime.GenerationInfo = Availability;
         Pause.Changed += OnMediaPauseChanged;
         _ = RefreshAvailabilityAsync();
+        RestoreJobs();
     }
 
     private IMediaPause Pause => _o.MediaPause ?? NoMediaPause.Instance;
@@ -341,8 +347,12 @@ public sealed partial class GenerationService : IAsyncDisposable
     // ---- create ------------------------------------------------------------------------------------
 
     /// <summary>Checks the request, engine, model, device rights and memory, then queues the job.</summary>
-    public async Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
-        CancellationToken ct)
+    public Task<GenerationJob> CreateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct) => CreateCoreAsync(kind, owner, request, ct, null, null);
+
+    /// <summary>Creates a job; after a restart, a queued job from before is created again under its own id and time.</summary>
+    private async Task<GenerationJob> CreateCoreAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt)
     {
         ArgumentNullException.ThrowIfNull(request);
         if (_o.Runtime.IsStopping || Volatile.Read(ref _disposed) != 0)
@@ -466,8 +476,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
         }
 
-        var now = _o.Time.GetUtcNow();
-        var job = new Job(NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now)
+        var now = restoredCreatedAt ?? _o.Time.GetUtcNow();
+        var job = new Job(restoredId ?? NewJobId(), kind, owner.AppId, owner.DeviceId, model, family, settings, now)
         {
             ComfyUiWorkflow = comfyWorkflow,
         };
@@ -489,6 +499,8 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         _jobs[job.Id] = job;
+        request.Seed = settings.Seed; // Queued again after a restart, the job makes the same picture.
+        Track(job, request);
         Prune();
         job.Task = Task.Run(() => RunAsync(job));
         Raise(job);
@@ -1134,6 +1146,7 @@ public sealed partial class GenerationService : IAsyncDisposable
 
     private void Raise(Job job)
     {
+        Track(job);
         try
         {
             JobChanged?.Invoke(job.Snapshot(Routes.JobsFor(job.Kind)!));
@@ -1151,17 +1164,25 @@ public sealed partial class GenerationService : IAsyncDisposable
             : throw new ApiException(ErrorCodes.NotFound, "No such job.");
 
     public GenerationJob Get(string kind, (string AppId, string DeviceId) owner, string id) =>
-        Find(kind, owner, id).Snapshot(Routes.JobsFor(kind)!);
+        !_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), owner, id) is { } restored
+            ? SnapshotOf(restored)
+            : Find(kind, owner, id).Snapshot(Routes.JobsFor(kind)!);
 
     public GenerationJobList List(string kind, (string AppId, string DeviceId) owner) => new()
     {
         Data = [.. _jobs.Values.Where(j => j.Kind == kind && j.AppId == owner.AppId && j.DeviceId == owner.DeviceId)
-            .OrderByDescending(j => j.CreatedAt).Select(j => j.Snapshot(Routes.JobsFor(kind)!))],
+            .Select(j => j.Snapshot(Routes.JobsFor(kind)!)).Concat(RestoredOf(StoreKindOf(kind), owner).Select(SnapshotOf))
+            .OrderByDescending(j => j.CreatedAt)],
     };
 
     /// <summary>Cancels a queued or running job and waits (bounded) for it to end. A finished job is returned as it is.</summary>
     public async Task<GenerationJob> CancelAsync(string kind, (string AppId, string DeviceId) owner, string id)
     {
+        if (!_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), owner, id) is { } restored)
+        {
+            return CancelRestored(restored);
+        }
+
         var job = Find(kind, owner, id);
         if (!job.IsFinal)
         {
@@ -1177,7 +1198,16 @@ public sealed partial class GenerationService : IAsyncDisposable
 
     private async Task WriteResultAsync(ApiContext c, string kind)
     {
-        var job = Find(kind, Owner(c), c.RouteValues["id"]);
+        var id = c.RouteValues["id"];
+        if (!_jobs.ContainsKey(id) && Restored(StoreKindOf(kind), Owner(c), id) is not null)
+        {
+            var restored = RestoredResult(StoreKindOf(kind), Owner(c), id)
+                ?? throw new ApiException(ErrorCodes.NotFound, "The job has no result (yet).");
+            await WriteFileAsync(c, restored, ContentTypeOf(restored)).ConfigureAwait(false);
+            return;
+        }
+
+        var job = Find(kind, Owner(c), id);
         if (job.ResultPath is not { } path || job.SnapshotState() != GenerationJobStates.Succeeded)
         {
             throw new ApiException(ErrorCodes.NotFound, "The job has no result (yet).");

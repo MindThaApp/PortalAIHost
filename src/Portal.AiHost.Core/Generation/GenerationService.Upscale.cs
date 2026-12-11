@@ -114,7 +114,7 @@ public sealed partial class GenerationService
 
         var path = _jobs.TryGetValue(jobId, out var j) && j.Kind == ModelKinds.Image && j.AppId == owner.AppId && j.DeviceId == owner.DeviceId
             ? JobResults.ResultIfSucceeded(j)
-            : null;
+            : RestoredResult(GenerationJobStore.KindImage, owner, jobId);
         return path is not null && File.Exists(path)
             ? path
             : throw new ApiException(ErrorCodes.NotFound, "No finished image job with that id.", "source.job");
@@ -161,7 +161,17 @@ public sealed partial class GenerationService
         };
     }
 
-    public GenerationJob CreateUpscale((string AppId, string DeviceId) owner, UpscaleRequest request)
+    public GenerationJob CreateUpscale((string AppId, string DeviceId) owner, UpscaleRequest request) =>
+        CreateUpscaleCore(owner, request, null, null);
+
+    /// <summary>An upscale job of the caller, or one from before a restart (not_found otherwise).</summary>
+    public GenerationJob GetUpscale((string AppId, string DeviceId) owner, string id) =>
+        !_upscales.ContainsKey(id) && Restored(GenerationJobStore.KindImageUpscale, owner, id) is { } restored
+            ? SnapshotOf(restored)
+            : FindUpscale(owner, id).Snapshot();
+
+    private GenerationJob CreateUpscaleCore((string AppId, string DeviceId) owner, UpscaleRequest request, string? restoredId,
+        DateTimeOffset? restoredCreatedAt)
     {
         ArgumentNullException.ThrowIfNull(request);
         if (_o.Runtime.IsStopping || Volatile.Read(ref _disposed) != 0)
@@ -192,12 +202,13 @@ public sealed partial class GenerationService
             throw new ApiException(ErrorCodes.QueueFull, "This app has too many upscales waiting. Try again later.", retryAfterMs: 10_000);
         }
 
-        var job = new UpscaleJob(NewJobId(), owner.AppId, owner.DeviceId, _o.Time.GetUtcNow(), input, scale, gpu, device)
+        var job = new UpscaleJob(restoredId ?? NewJobId(), owner.AppId, owner.DeviceId, restoredCreatedAt ?? _o.Time.GetUtcNow(), input, scale, gpu, device)
         {
             Model = FirstUpscaleModel()!,
         };
         job.WorkDir = _o.Output.CreateWorkFolder(job.Id);
         _upscales[job.Id] = job;
+        Track(job, request);
         PruneUpscales();
         job.Task = Task.Run(() => RunUpscaleAsync(job));
         return job.Snapshot();
@@ -223,6 +234,7 @@ public sealed partial class GenerationService
                 j.Stage = "upscaling";
                 j.StartedAt = _o.Time.GetUtcNow();
             });
+            Track(job);
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
             await helper.UpscaleAsync(job.Model, job.Input, partial, job.Scale, job.Device,
                 p => job.Update(j => j.Fraction = Math.Max(j.Fraction, Math.Min(p, 0.99))), ct).ConfigureAwait(false);
@@ -281,6 +293,8 @@ public sealed partial class GenerationService
             {
                 Guard(() => _o.Output.CleanWorkFolder(work));
             }
+
+            Track(job);
         }
     }
 
@@ -324,13 +338,19 @@ public sealed partial class GenerationService
             var owner = Owner(c);
             return c.WriteJsonAsync(200, new GenerationJobList
             {
-                Data = [.. _upscales.Values.Where(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId)
-                    .OrderByDescending(j => j.CreatedAt).Select(j => j.Snapshot())],
+                Data = [.. _upscales.Values.Where(j => j.AppId == owner.AppId && j.DeviceId == owner.DeviceId).Select(j => j.Snapshot())
+                    .Concat(RestoredOf(GenerationJobStore.KindImageUpscale, owner).Select(SnapshotOf)).OrderByDescending(j => j.CreatedAt)],
             }, json.GenerationJobList);
         });
-        pipeline.Map("GET", root + "/{id}", c => c.WriteJsonAsync(200, FindUpscale(Owner(c), c.RouteValues["id"]).Snapshot(), json.GenerationJob));
+        pipeline.Map("GET", root + "/{id}", c => c.WriteJsonAsync(200, GetUpscale(Owner(c), c.RouteValues["id"]), json.GenerationJob));
         pipeline.Map("DELETE", root + "/{id}", async c =>
         {
+            if (!_upscales.ContainsKey(c.RouteValues["id"]) && Restored(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"]) is { } restored)
+            {
+                await c.WriteJsonAsync(200, CancelRestored(restored), json.GenerationJob).ConfigureAwait(false);
+                return;
+            }
+
             var job = FindUpscale(Owner(c), c.RouteValues["id"]);
             if (!job.IsFinal)
             {
@@ -344,7 +364,9 @@ public sealed partial class GenerationService
             await c.WriteJsonAsync(200, job.Snapshot(), json.GenerationJob).ConfigureAwait(false);
         });
         pipeline.Map("GET", root + "/{id}/result", c =>
-            FindUpscale(Owner(c), c.RouteValues["id"]).ResultPathIfSucceeded() is { } path
+            (!_upscales.ContainsKey(c.RouteValues["id"]) && Restored(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"]) is not null
+                ? RestoredResult(GenerationJobStore.KindImageUpscale, Owner(c), c.RouteValues["id"])
+                : FindUpscale(Owner(c), c.RouteValues["id"]).ResultPathIfSucceeded()) is { } path
                 ? WriteFileAsync(c, path, ContentTypeOf(path))
                 : throw new ApiException(ErrorCodes.NotFound, "The upscale has no result (yet)."));
     }
