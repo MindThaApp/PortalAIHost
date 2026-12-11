@@ -9,7 +9,9 @@ namespace Portal.AiHost.Core.Dashboard;
 /// <summary>Rates of one set (defaults or one model override). Missing fields stay null and fall back to the defaults.</summary>
 public sealed class CloudRates
 {
+    [JsonPropertyName("input_per_1m_tokens")]
     public decimal? InputPer1MTokens { get; set; }
+    [JsonPropertyName("output_per_1m_tokens")]
     public decimal? OutputPer1MTokens { get; set; }
     public decimal? PerImage { get; set; }
     public decimal? PerSecondVideo { get; set; }
