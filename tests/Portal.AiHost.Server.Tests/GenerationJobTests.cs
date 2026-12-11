@@ -95,6 +95,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
     private FakeGenerationModels _models = null!;
     private GenerationOutputFolder _output = null!;
     private GenerationService _service = null!;
+    private UploadService _uploads = null!;
 
     public async ValueTask InitializeAsync() => await StartAsync(hardware: null);
 
@@ -104,8 +105,16 @@ public sealed class GenerationJobTests : IAsyncLifetime
         _engine = new FakeGenerationEngine();
         _models = new FakeGenerationModels(Path.Combine(_host.RootPath, "models"));
         _output = new GenerationOutputFolder(Path.Combine(_host.RootPath, "generated"));
+        _uploads = new UploadService(new UploadServiceOptions
+        {
+            Folder = Path.Combine(_host.RootPath, "uploads"),
+            Media = new UploadProbeTools(),
+            SweepInterval = TimeSpan.Zero,
+        });
+        _uploads.MapRoutes(_host.Runtime.Pipeline);
         _service = new GenerationService(new GenerationServiceOptions
         {
+            Uploads = _uploads,
             Runtime = _host.Runtime,
             Scheduler = _host.Scheduler,
             Engine = _engine,
@@ -120,6 +129,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
     {
         _engine.Gate?.TrySetResult();
         await _service.DisposeAsync();
+        _uploads.Dispose();
         await _host.DisposeAsync();
     }
 
@@ -430,6 +440,10 @@ public sealed class GenerationJobTests : IAsyncLifetime
             ($$"""{ "prompt": "x", "init_image": "{{PngBase64(8192, 512)}}" }""", "init_image"),
             ($$"""{ "prompt": "x", "init_image": "{{PngBase64(32, 32)}}" }""", "init_image"),
             ("""{ "prompt": "x", "init_image": "upl_00000000000000000000000000000000" }""", "init_image"),
+            ($$"""{ "prompt": "x", "init_image": "{{png}}", "init_upload": "upl_00000000000000000000000000000000" }""", "init_upload"),
+            ("""{ "prompt": "x", "init_upload": "upl_00000000000000000000000000000000" }""", "init_upload"),
+            ($$"""{ "prompt": "x", "init_upload": "{{png}}" }""", "init_upload"),
+            ($$"""{ "prompt": "x", "init_image": "{{png}}", "inpaint_mode": "fill" }""", "inpaint_mode"),
         })
         {
             var (status, body) = await SendAsync(HttpMethod.Post, Routes.ImageJobs, token, json);
@@ -439,6 +453,39 @@ public sealed class GenerationJobTests : IAsyncLifetime
 
         Assert.Empty(_engine.Launches);
         Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task AnUploadedStartPictureAndAMaskReachTheEngineAsCopiesInTheWorkFolder()
+    {
+        var token = await _host.GetTokenAsync();
+        var msg = _host.Authed(HttpMethod.Post, Routes.Uploads, token);
+        msg.Content = new ByteArrayContent(Convert.FromBase64String(PngBase64(512, 384)));
+        msg.Content.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("image/png");
+        using var up = await _host.Http.SendAsync(msg);
+        Assert.Equal(HttpStatusCode.Created, up.StatusCode);
+        var upload = JsonDocument.Parse(await up.Content.ReadAsStringAsync()).RootElement.GetProperty("id").GetString()!;
+
+        var body = $$"""{ "prompt": "a red door", "steps": 4, "seed": 7, "init_upload": "{{upload}}", "mask_image": "{{PngBase64(512, 384)}}", "inpaint_mode": "original" }""";
+        var id = await CreateAsync(token, body: body);
+        await WaitAsync(token, id, GenerationJobStates.Succeeded);
+
+        var launch = Assert.Single(_engine.Launches);
+        Assert.StartsWith(_output.WorkRoot, launch.InitImagePath, StringComparison.OrdinalIgnoreCase);
+        Assert.StartsWith(_output.WorkRoot, launch.MaskImagePath, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal((512, 384), (launch.Width, launch.Height));
+        Assert.Empty(WorkFolders());
+    }
+
+    [Fact]
+    public async Task ACapabilitiesReadAdvertisesInitUploadAndInpaintWhileImagesCanRun()
+    {
+        var token = await _host.GetTokenAsync();
+        var (status, caps) = await SendAsync(HttpMethod.Get, Routes.Capabilities, token);
+        Assert.Equal(HttpStatusCode.OK, status);
+        var generation = caps.GetProperty("generation");
+        Assert.Equal(generation.GetProperty("image").GetBoolean(), generation.GetProperty("init_upload").GetBoolean());
+        Assert.Equal(generation.GetProperty("image").GetBoolean(), generation.GetProperty("inpaint").GetBoolean());
     }
 
     [Fact]
