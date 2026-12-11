@@ -124,13 +124,20 @@ public sealed partial class AiHostClient
     }
 
     /// <summary>
-    /// The short form: negotiates, asks <paramref name="onDownloadConsent"/> when a download (or a licence) needs the
-    /// user's yes, waits for the model and returns its lease. Returns null when the user said no. Throws
-    /// <see cref="AiHostException"/> (code = refusal reason) when no model can be had.
+    /// The short form: negotiates, asks <paramref name="onDownloadConsent"/> when a download needs the user's yes, waits
+    /// for the model and returns its lease. Returns null when the user said no. Throws <see cref="AiHostException"/>
+    /// (code = refusal reason) when no model can be had.
     /// </summary>
+    /// <remarks>
+    /// A click-through licence is a separate yes: when <c>offer.ClickThroughRequired</c> is set, a yes from
+    /// <paramref name="onDownloadConsent"/> is not enough. <paramref name="onLicenceConsent"/> is asked next; when it is
+    /// null or says no, nothing is downloaded and the call returns null. A licence is never accepted automatically.
+    /// The consent prompt MUST show the licence (its name and link) whenever <c>offer.ClickThroughRequired</c> is set.
+    /// </remarks>
     public async Task<ModelLease?> NegotiateAndEnsureAsync(ModelNegotiateRequest request,
         Func<NegotiationDownloadOffer, Task<bool>> onDownloadConsent, IProgress<ModelNegotiateResponse>? progress = null,
-        TimeSpan? pollInterval = null, CancellationToken cancellationToken = default)
+        TimeSpan? pollInterval = null, CancellationToken cancellationToken = default,
+        Func<NegotiationDownloadOffer, Task<bool>>? onLicenceConsent = null)
     {
         ArgumentNullException.ThrowIfNull(onDownloadConsent);
         var current = await NegotiateAsync(request, cancellationToken).ConfigureAwait(false);
@@ -138,7 +145,8 @@ public sealed partial class AiHostClient
         if (current.State is NegotiationStates.NeedsDownload or NegotiationStates.NeedsConsent)
         {
             var offer = (current.Download ?? current.Consent)!;
-            if (!await onDownloadConsent(offer).ConfigureAwait(false))
+            if (!await onDownloadConsent(offer).ConfigureAwait(false) ||
+                (offer.ClickThroughRequired && (onLicenceConsent is null || !await onLicenceConsent(offer).ConfigureAwait(false))))
             {
                 await CancelNegotiationQuietlyAsync(current.NegotiationId).ConfigureAwait(false);
                 return null;

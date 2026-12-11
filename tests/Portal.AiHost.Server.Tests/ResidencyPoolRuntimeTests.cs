@@ -82,8 +82,15 @@ public sealed class ResidencyPoolRuntimeTests
         public ValueTask DisposeAsync() => Runtime.DisposeAsync();
     }
 
+    private sealed class FakeTime(DateTimeOffset start) : TimeProvider
+    {
+        private DateTimeOffset _now = start;
+        public override DateTimeOffset GetUtcNow() => _now;
+        public void Advance(TimeSpan delta) => _now += delta;
+    }
+
     private static async Task<Harness> StartAsync(IHardwareProbe probe, string chatModel, string embeddingSlotModel,
-        Func<string, (bool, int)>? idle = null, FakeEngineOptions? chatOptions = null)
+        Func<string, (bool, int)>? idle = null, FakeEngineOptions? chatOptions = null, TimeProvider? time = null)
     {
         using var root = new TestRoot();
         var chat = new FakeEngineSupervisor(ModelKinds.Chat, chatOptions);
@@ -95,6 +102,7 @@ public sealed class ResidencyPoolRuntimeTests
             Supervisors = new Dictionary<string, IEngineSupervisor> { [ModelKinds.Chat] = chat, [ModelKinds.Embedding] = embedding },
             Hardware = probe,
             IdlePolicy = idle,
+            Time = time ?? TimeProvider.System,
         });
         var c = Model(chatModel);
         var e = Model(embeddingSlotModel);
@@ -123,6 +131,39 @@ public sealed class ResidencyPoolRuntimeTests
         await h.Runtime.EnsureLoadedAsync(ModelKinds.Embedding, default);
         Assert.Equal(EngineState.Ready, h.Embedding.State);
         Assert.Equal(EngineState.Stopped, h.Chat.State);
+    }
+
+    [Fact]
+    public async Task The_owners_own_pick_is_protected_from_an_apps_negotiated_load_for_the_cooldown()
+    {
+        var time = new FakeTime(new DateTimeOffset(2026, 12, 11, 10, 0, 0, TimeSpan.Zero));
+        await using var h = await StartAsync(new Probe(RamWhereChatFitsOnlyAlone()), BigChat, MidModel, time: time);
+        await h.Runtime.EnsureLoadedAsync(ModelKinds.Chat, default);
+        h.Runtime.Residency.MarkOwnerChoice(ModelKinds.Chat); // the owner picked and loaded it in the host window
+
+        // An app's negotiated load needs the memory the owner's model holds: refused inside the cooldown.
+        time.Advance(TimeSpan.FromSeconds(5));
+        h.Runtime.Residency.SetLoadRequester(ModelKinds.Embedding, Core.Negotiation.NegotiationFairness.ForegroundRank);
+        await Assert.ThrowsAsync<ApiException>(() => h.Runtime.EnsureLoadedAsync(ModelKinds.Embedding, default));
+        Assert.Equal(EngineState.Ready, h.Chat.State);
+        Assert.Equal(0, h.Runtime.Residency.Evictions);
+
+        // After the cooldown the same negotiated load may replace it.
+        time.Advance(TimeSpan.FromSeconds(60));
+        await h.Runtime.EnsureLoadedAsync(ModelKinds.Embedding, default);
+        Assert.Equal(EngineState.Ready, h.Embedding.State);
+        Assert.Equal(EngineState.Stopped, h.Chat.State);
+        h.Runtime.Residency.SetLoadRequester(ModelKinds.Embedding, null);
+    }
+
+    [Fact]
+    public void Marking_the_owners_choice_never_marks_a_second_slot()
+    {
+        var pool = new ModelResidencyPool(TimeProvider.System);
+        pool.MarkOwnerChoice(ModelSlots.Second(ModelKinds.Chat));
+        pool.MarkOwnerChoice(ModelKinds.Chat);
+        Assert.Null(pool.HolderOf(ModelSlots.Second(ModelKinds.Chat)));
+        Assert.Equal(Core.Negotiation.NegotiationFairness.OwnerRank, pool.HolderOf(ModelKinds.Chat)!.Value.Rank);
     }
 
     [Fact]

@@ -291,6 +291,19 @@ public sealed class ModelResidencyPool(TimeProvider time)
         }
     }
 
+    /// <summary>
+    /// The PC owner picked or loaded the model in <paramref name="slot"/> in the host window: starts the swap cooldown
+    /// against it, so an app's negotiated load cannot evict it for <c>NegotiationFairness.SwapCooldown</c>. Only the
+    /// owner's own (first) slots are marked; a second slot is the apps' and devices' space.
+    /// </summary>
+    public void MarkOwnerChoice(string slot, DateTimeOffset? at = null)
+    {
+        if (!Portal.AiHost.Contracts.ModelSlots.IsSecond(slot))
+        {
+            MarkLoadedFor(slot, Negotiation.NegotiationFairness.OwnerRank, at);
+        }
+    }
+
     /// <summary>The rank and time of the negotiation that last loaded the slot, or null when it was loaded otherwise.</summary>
     public (int Rank, DateTimeOffset Since)? HolderOf(string slot)
     {

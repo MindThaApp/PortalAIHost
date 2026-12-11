@@ -1250,6 +1250,7 @@ public sealed class HostShell : IAsyncDisposable
             if (action == "load")
             {
                 await Runtime.EnsureLoadedAsync(ModelKinds.Chat, CancellationToken.None).ConfigureAwait(false);
+                Runtime.Residency.MarkOwnerChoice(ModelKinds.Chat);
             }
             else if (action == "unload")
             {
@@ -1351,6 +1352,7 @@ public sealed class HostShell : IAsyncDisposable
         }
 
         await Runtime.SetActiveAsync(stored.Kind, ToActive(stored), ct).ConfigureAwait(false);
+        Runtime.Residency.MarkOwnerChoice(stored.Kind); // the owner's pick is protected from app swaps for the cooldown
         await PersistActiveAsync().ConfigureAwait(false);
     }
 

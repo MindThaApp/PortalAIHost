@@ -85,6 +85,15 @@ local `refused` with `not_supported` instead of throwing), `GetNegotiationAsync`
   time under the runtime's placement gate.
 - Version labels: the API section is not tagged with a host version yet.
 
+## Follow-ups after the merge
+
+- The owner's own pick or load in the host window (activate a model, the Load button, the tray) now starts the swap
+  cooldown for that slot (`ModelResidencyPool.MarkOwnerChoice`): an app's negotiated load cannot evict it for 60 s.
+  Apps still never take the owner's first slot; second slots are not marked.
+- `NegotiateAndEnsureAsync` has a trailing optional `onLicenceConsent`. When `offer.ClickThroughRequired` is set, a yes
+  from `onDownloadConsent` is not enough: without a licence yes the call returns null and downloads nothing. The consent
+  prompt must show the licence name and link.
+
 ## Left for later
 
 - UI lane: the consent card in the host window (download offers and licence click-through), the toast for a
