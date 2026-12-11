@@ -63,6 +63,12 @@ public sealed class HostShellOptions
     /// <summary>Screen and power checks for the ease-off rules; null uses only the hardware probe's battery state.</summary>
     public IEaseOffSensors? EaseOffSensors { get; init; }
 
+    /// <summary>Keeps the PC awake while an overnight job runs (never while the queue waits). Null: no wake lock (tests).</summary>
+    public ISleepBlocker? OvernightSleepBlocker { get; init; }
+
+    /// <summary>Time since the last keyboard or mouse input, for the overnight queue. Null: the PC never counts as idle.</summary>
+    public Portal.AiHost.Core.Overnight.IIdleTimeProvider? IdleTime { get; init; }
+
     public IModelStore? Store { get; init; }
 
     /// <summary>Opens the model store once this host holds the single-instance lock (used when Store is null).</summary>
@@ -260,6 +266,9 @@ public sealed class HostShell : IAsyncDisposable
 
     public AiHostRuntime Runtime { get; private set; } = null!;
 
+    /// <summary>The HomeLab tab: the saved list and the checks. Null until the host has started.</summary>
+    public Portal.AiHost.Core.HomeLab.HomeLabCenter? HomeLab { get; private set; }
+
     public AiHostServer Server { get; private set; } = null!;
 
     /// <summary>"Other devices": paired devices, the pairing code and the LAN listener.</summary>
@@ -270,6 +279,15 @@ public sealed class HostShell : IAsyncDisposable
 
     /// <summary>Image and video jobs (POST /host/image/jobs, /host/video/jobs).</summary>
     public GenerationService Generation { get; private set; } = null!;
+
+    /// <summary>The overnight queue (admin pipe only), or null before it is created.</summary>
+    public Portal.AiHost.Core.Overnight.OvernightQueueService? OvernightQueue { get; private set; }
+
+    /// <summary>Runs the overnight queue, or null before it is created.</summary>
+    public Portal.AiHost.Core.Overnight.OvernightQueueRunner? Overnight { get; private set; }
+
+    /// <summary>Files the generation sweep published at this start (finished leftovers of a crash).</summary>
+    private IReadOnlyList<string> _sweptPublished = [];
 
     private UploadService? _uploads;
     private Portal.AiHost.Core.Music.MusicService? _music;
@@ -569,6 +587,7 @@ public sealed class HostShell : IAsyncDisposable
 
         await Runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
         Generation = CreateGeneration(root);
+        StartOvernight(root);
 
         // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
         Task.Run(async () =>
@@ -654,6 +673,18 @@ public sealed class HostShell : IAsyncDisposable
         {
             Models.StartStartupDiscoveryAsync(_o.DiscoveryOptions).Observe("model.startup_discovery");
         }
+        var homeLabProbes = new Portal.AiHost.Core.HomeLab.HomeLabProbes();
+        var homeLabMonitor = new Portal.AiHost.Core.HomeLab.HomeLabMonitor(
+            homeLabProbes,
+            isPaused: () => _mediaPause?.IsPaused == true || _o.EaseOffSensors?.IsFullscreen() == true);
+        homeLabMonitor.WentDown += service => _notify.OnHomeLabDown(service.Name);
+        HomeLab = new Portal.AiHost.Core.HomeLab.HomeLabCenter(
+            new Portal.AiHost.Core.HomeLab.HomeLabStore(_o.Paths.DataRoot), homeLabMonitor, homeLabProbes);
+        if (!_o.Paths.TestMode)
+        {
+            HomeLab.Start(); // A test run never probes anything.
+        }
+
         Task.Run(() => NotificationLoopAsync(_notifyStop.Token)).Observe("host.notifications");
         if (_mediaPause is { } mediaPause)
         {
@@ -850,12 +881,28 @@ public sealed class HostShell : IAsyncDisposable
 
     private async Task StopPartsAsync(TimeSpan grace)
     {
+        await GuardAsync(async () =>
+        {
+            if (HomeLab is { } homeLab)
+            {
+                await homeLab.DisposeAsync().ConfigureAwait(false);
+            }
+        }).ConfigureAwait(false);
+
         // Downloads stop first and keep their partial files, so the next start can resume them.
         await GuardAsync(async () =>
         {
             if (Models is { } m)
             {
                 await m.DisposeAsync().ConfigureAwait(false);
+            }
+        }).ConfigureAwait(false);
+        // The overnight queue stops before the jobs it submitted: a running item goes back to the queue (wake lock released).
+        await GuardAsync(async () =>
+        {
+            if (Overnight is { } overnight)
+            {
+                await overnight.DisposeAsync().ConfigureAwait(false);
             }
         }).ConfigureAwait(false);
         // Running image and video jobs end first (their engine processes are killed and their partial files removed).
@@ -1583,6 +1630,65 @@ public sealed class HostShell : IAsyncDisposable
     internal CatalogueEntry? CatalogueEntry(string id) => _o.Catalogue?.FirstOrDefault(e => e.Id == id);
 
     /// <summary>
+    /// The overnight queue (&lt;data&gt;\overnight-queue.json) and its runner, fed by the host's own readings: full screen,
+    /// the batch scheduler's GPU pause (GPU pressure or a game), other apps' ease-off requests and the battery. Crash recovery
+    /// runs in the background, after the generation service has restored its jobs, and then the runner starts.
+    /// </summary>
+    private void StartOvernight(string root)
+    {
+        try
+        {
+            var log = (Action<string>)(line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line));
+            var queue = new Portal.AiHost.Core.Overnight.OvernightQueueService(new Portal.AiHost.Core.Overnight.OvernightQueueOptions
+            {
+                Path = Path.Combine(root, Portal.AiHost.Core.Overnight.OvernightQueueOptions.FileName),
+                Log = log,
+            });
+            var sensors = new Portal.AiHost.Core.Overnight.DelegateOvernightSensors(
+                fullscreen: () => _o.EaseOffSensors?.IsFullscreen() == true,
+                gpuBusy: () => Runtime.BatchScheduler.IsPausedForInteractiveGpu || _o.EaseOffSensors?.IsGpuBusy() == true,
+                appBusy: () => Runtime.EaseOffLeaseActive,
+                onBattery: () => _o.EaseOffSensors?.IsOnBattery() ?? (_o.Hardware?.IsOnBattery == true));
+            var evaluator = new Portal.AiHost.Core.Overnight.OvernightScheduleEvaluator(TimeProvider.System, sensors,
+                _o.IdleTime ?? new Portal.AiHost.Core.Overnight.NeverIdleTimeProvider());
+            var runner = new Portal.AiHost.Core.Overnight.OvernightQueueRunner(queue, evaluator,
+                new Portal.AiHost.Core.Overnight.GenerationOvernightExecutor(Generation), _o.OvernightSleepBlocker ?? new NoSleepBlocker(),
+                Runtime.BatchScheduler, TimeProvider.System, new Portal.AiHost.Core.Overnight.OvernightRunnerOptions
+                {
+                    PollInterval = AiHostRuntime.EaseOffPollInterval,
+                    Log = log,
+                });
+            queue.Changed += runner.Wake;
+            Runtime.BatchScheduler.Changed += runner.Wake;
+            OvernightQueue = queue;
+            Overnight = runner;
+            var published = _sweptPublished;
+            Task.Run(async () =>
+            {
+                await runner.RecoverAsync(published).ConfigureAwait(false);
+                runner.Start();
+            }).Observe("overnight.start");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // No data folder access: the overnight messages answer feature_disabled.
+        }
+    }
+
+    /// <summary>No wake lock (tests and hosts without a power request).</summary>
+    private sealed class NoSleepBlocker : ISleepBlocker
+    {
+        public IDisposable Acquire(string reason) => new Released();
+
+        private sealed class Released : IDisposable
+        {
+            public void Dispose()
+            {
+            }
+        }
+    }
+
+    /// <summary>
     /// The generation service with its host-owned output folder (&lt;data&gt;\generated). Without an engine it still maps
     /// the routes, which then answer engine_missing.
     /// </summary>
@@ -1593,6 +1699,7 @@ public sealed class HostShell : IAsyncDisposable
         {
             // Leftovers of jobs a crash interrupted, before any new job can start (a sweep never meets a live job).
             var swept = output.SweepStaleWork();
+            _sweptPublished = swept.Published;
             if (swept.Folders > 0)
             {
                 System.Diagnostics.Trace.WriteLine($"Portal AI Host: generation sweep: {swept.Published.Count} published, " +

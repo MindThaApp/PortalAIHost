@@ -174,6 +174,30 @@ public sealed class RemoteAccess : IAsyncDisposable
         });
     }
 
+    /// <summary>
+    /// Allows or refuses one capability (<see cref="DeviceCapabilities"/>) for a device, saved at once (atomic). The next
+    /// request of the device sees the new value; calls already running finish. False for an unknown device.
+    /// </summary>
+    public bool SetDeviceCapability(string deviceId, string capability, bool allowed)
+    {
+        if (!DeviceCapabilities.IsValid(capability))
+        {
+            throw new ArgumentException("Unknown capability.", nameof(capability));
+        }
+
+        return Devices.Update(deviceId, d =>
+        {
+            var denied = new List<string>(d.DeniedCapabilities ?? []);
+            denied.RemoveAll(c => string.Equals(c, capability, StringComparison.Ordinal));
+            if (!allowed)
+            {
+                denied.Add(capability);
+            }
+
+            d.DeniedCapabilities = [.. denied.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)];
+        });
+    }
+
     /// <summary>Renames a device. False for an unknown device or an empty name.</summary>
     public bool RenameDevice(string deviceId, string name) => Devices.Rename(deviceId, name);
 
@@ -590,6 +614,7 @@ public sealed class RemoteAccess : IAsyncDisposable
                 Paused = d.Paused, PausedApps = [.. d.PausedApps], PriorityEqual = d.PriorityEqual,
                 MaxRequestsPerDay = d.MaxRequestsPerDay, MaxTokensPerDay = d.MaxTokensPerDay,
                 QuietStart = d.QuietStart, QuietEnd = d.QuietEnd, AllowedModels = [.. d.AllowedModels],
+                DeniedCapabilities = [.. d.DeniedCapabilities ?? []],
                 Status = Gate.StatusOf(d), Route = Gate.RouteOf(d.Id) ?? Stats.View(d.Id).LastRoute,
                 Apps = Gate.AppsOf(d),
                 CurrentModel = Stats.View(d.Id).LastModel, CurrentModelName = Stats.View(d.Id).LastModelName,

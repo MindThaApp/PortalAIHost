@@ -219,6 +219,12 @@ Differences from loopback:
 - Pausing, priorities and the fair queue apply by app id, the same as for local apps.
 - `GET /host/ping` also needs the signature headers over the LAN.
 - Browser requests (`Origin`, `Sec-Fetch-*` headers) are refused, as on loopback.
+- The owner can switch capabilities off per device (`chat`, `embeddings`, `images`, `video`, `voice`;
+  docs/client-mode-v1.md 5.7). A route that needs a switched-off capability answers `403 capability_not_allowed` with
+  `details.capability`. Only the routes in the host's route table are served to devices; anything else is
+  `404 not_found`. `GET /host/inbox` lists the device's own jobs (titles only, api-v1.md "Inbox").
+- The relay (section 10) is a blind pipe with no route list of its own: every rule above applies unchanged to a device
+  that comes in through it, including the inbox.
 
 ## 7. Limits and security notes
 

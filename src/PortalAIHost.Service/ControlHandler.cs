@@ -3,6 +3,7 @@ using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Store;
+using Portal.AiHost.Core.Runtime;
 using Portal.AiHost.Platform.Windows.Pipes;
 
 namespace PortalAIHost.Service;
@@ -286,6 +287,24 @@ internal sealed class ControlHandler(HostShell shell)
                     .ConfigureAwait(false);
                 return Ok(id, Tools(runtime).ListToolTokens(), AiHostJsonContext.Default.ToolTokenListing);
 
+            // HomeLab: a read-only status board. The list is saved by the host; the window only edits it.
+            case ControlTypes.HomeLabGet:
+                return Ok(id, HomeLab().List(), AiHostJsonContext.Default.HomeLabListing);
+
+            case ControlTypes.HomeLabSave:
+                try
+                {
+                    return Ok(id, HomeLab().Save(Payload(r, AiHostJsonContext.Default.HomeLabSaveCommand)!.Services),
+                        AiHostJsonContext.Default.HomeLabListing);
+                }
+                catch (Portal.AiHost.Core.HomeLab.HomeLabException ex)
+                {
+                    return ControlPipe.Error(id, ErrorCodes.InvalidRequest, ex.Message);
+                }
+
+            case ControlTypes.HomeLabProbeNow:
+                return Ok(id, await HomeLab().ProbeNowAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.HomeLabListing);
+
             case ControlTypes.ListModels:
                 return Ok(id, await shell.Models.ListAsync(ct).ConfigureAwait(false), AiHostJsonContext.Default.ModelListing);
 
@@ -564,6 +583,48 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.EventsFeedReport);
             }
 
+            case ControlTypes.OvernightGet:
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightEnqueue:
+                OvernightRunner().Enqueue(Payload(r, AiHostJsonContext.Default.OvernightEnqueueCommand)!);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightReorder:
+            {
+                var move = Payload(r, AiHostJsonContext.Default.OvernightReorderCommand)!;
+                OvernightQueue().Reorder(move.Id, move.ToIndex);
+                return OvernightReport(id);
+            }
+
+            case ControlTypes.OvernightRemove:
+                await OvernightRunner().RemoveAsync(Payload(r, AiHostJsonContext.Default.OvernightItemCommand)!.Id).ConfigureAwait(false);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightClearFinished:
+                OvernightQueue().ClearFinished();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightPause:
+                OvernightRunner().Pause(Payload(r, AiHostJsonContext.Default.OvernightPauseCommand, optional: true)?.StopCurrent == true);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightResume:
+                OvernightRunner().Resume();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightRunNow:
+                OvernightRunner().RunNow();
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightSaveSchedule:
+                OvernightQueue().SaveSchedule(Payload(r, AiHostJsonContext.Default.OvernightSchedule)!);
+                return OvernightReport(id);
+
+            case ControlTypes.OvernightMarkReportRead:
+                OvernightQueue().MarkReportRead();
+                return OvernightReport(id);
+
             case ControlTypes.LoadEngine:
             {
                 var kind = Payload(r, AiHostJsonContext.Default.EngineCommand, optional: true)?.Kind ?? ModelKinds.Chat;
@@ -604,6 +665,54 @@ internal sealed class ControlHandler(HostShell shell)
                 return ControlPipe.Ok(id);
             }
 
+            case ControlTypes.GetResidency:
+                return Ok(id, runtime.BuildResidency(), AiHostJsonContext.Default.ResidencyStatus);
+
+            case ControlTypes.UnloadModel:
+            {
+                // Stops one engine process only. Model files are never touched; a busy model needs force.
+                var cmd = Payload(r, AiHostJsonContext.Default.UnloadModelCommand)!;
+                var slot = !string.IsNullOrWhiteSpace(cmd.Slot) ? cmd.Slot
+                    : runtime.BuildLoadedModels().FirstOrDefault(m => m.Slot != AiHostRuntime.GenerationSlot &&
+                        string.Equals(m.ModelId, cmd.ModelId, StringComparison.Ordinal))?.Slot;
+                if (slot is not null && !cmd.Force && runtime.Residency.ActiveRequests(slot) > 0)
+                {
+                    // Checked before the device's claim is touched, so a refusal changes nothing.
+                    return ControlPipe.Error(id, ErrorCodes.ModelConflict, "The model is answering a request now. Try again when it is done.");
+                }
+
+                if (slot is not null)
+                {
+                    await shell.Remote.ModelControl.OwnerChangedAsync(slot, ct).ConfigureAwait(false); // the owner's action wins
+                }
+
+                await runtime.UnloadModelAsync(slot, cmd.ModelId, cmd.Force, ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return ControlPipe.Ok(id);
+            }
+
+            case ControlTypes.SetMemoryBudgetPercent:
+            {
+                var percent = GpuResidencyBudget.ClampPercent(Payload(r, AiHostJsonContext.Default.SetMemoryBudgetPercentCommand)!.Percent);
+                var bytes = runtime.GpuBudgetBytesFor(percent);
+                var next = JsonSerializer.Deserialize(
+                    JsonSerializer.SerializeToUtf8Bytes(shell.Settings.Current, AiHostJsonContext.Default.HostSettings),
+                    AiHostJsonContext.Default.HostSettings)!;
+                next.GpuMemoryBudgetPercent = percent;
+                if (bytes > 0)
+                {
+                    next.GpuMemoryLimitBytes = bytes; // the planner and GET /host/performance read the same cap
+                }
+
+                shell.Settings.Save(next);
+                runtime.BumpRevision();
+                var evicted = await runtime.EnforceGpuBudgetAsync(bytes, ct).ConfigureAwait(false);
+                await runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
+                await shell.PushStatusAsync().ConfigureAwait(false);
+                return Ok(id, new MemoryBudgetUpdatedResult { Percent = percent, BudgetBytes = bytes, EvictedModelIds = [.. evicted] },
+                    AiHostJsonContext.Default.MemoryBudgetUpdatedResult);
+            }
+
             case ControlTypes.RemoteGet:
                 return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
 
@@ -638,6 +747,23 @@ internal sealed class ControlHandler(HostShell shell)
             {
                 var cmd = Payload(r, AiHostJsonContext.Default.SetModelControlCommand)!;
                 if (!shell.Remote.SetModelControl(cmd.DeviceId, cmd.Enabled))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown device.");
+                }
+
+                return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
+            }
+
+            case ControlTypes.RemoteSetDeviceCapability:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.SetDeviceCapabilityCommand)!;
+                if (!DeviceCapabilities.IsValid(cmd.Capability))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.InvalidRequest,
+                        "capability must be chat, embeddings, images, video or voice.");
+                }
+
+                if (!shell.Remote.SetDeviceCapability(cmd.DeviceId, cmd.Capability, cmd.Allowed))
                 {
                     return ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown device.");
                 }
@@ -960,6 +1086,18 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static ControlEnvelope Ok<T>(string? id, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> info) =>
         ControlPipe.Ok(id, JsonSerializer.SerializeToElement(value, info));
+
+    private Portal.AiHost.Core.Overnight.OvernightQueueService OvernightQueue() =>
+        shell.OvernightQueue ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The overnight queue is not available.");
+
+    private Portal.AiHost.Core.Overnight.OvernightQueueRunner OvernightRunner() =>
+        shell.Overnight ?? throw new ApiException(ErrorCodes.FeatureDisabled, "The overnight queue is not available.");
+
+    private ControlEnvelope OvernightReport(string? id) =>
+        Ok(id, OvernightRunner().Report(), AiHostJsonContext.Default.OvernightQueueReport);
+
+    private Portal.AiHost.Core.HomeLab.HomeLabCenter HomeLab() =>
+        shell.HomeLab ?? throw new ControlPipeException(ErrorCodes.FeatureDisabled, "HomeLab is not available yet.");
 
     private static Portal.AiHost.Core.Auth.IToolTokens Tools(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.Registry as Portal.AiHost.Core.Auth.IToolTokens ??

@@ -133,6 +133,38 @@ public static class ControlTypes
     /// <summary>Titles-only recent jobs feed and interactive GPU pause state. Answers <see cref="EventsFeedReport"/>.</summary>
     public const string GetEventsFeed = "events.feed";
 
+    // Overnight queue. Every message answers OvernightQueueReport (the queue, schedule, morning report and status).
+
+    /// <summary>The overnight queue, its schedule and the last morning report. Answers <see cref="OvernightQueueReport"/>.</summary>
+    public const string OvernightGet = "overnight.get";
+
+    /// <summary>Adds a job. Payload <see cref="OvernightEnqueueCommand"/>; validated (kind, short title, matching inputs).</summary>
+    public const string OvernightEnqueue = "overnight.enqueue";
+
+    /// <summary>Moves a waiting job. Payload <see cref="OvernightReorderCommand"/>.</summary>
+    public const string OvernightReorder = "overnight.reorder";
+
+    /// <summary>Removes a job; a running job is cancelled first. Payload <see cref="OvernightItemCommand"/>.</summary>
+    public const string OvernightRemove = "overnight.remove";
+
+    /// <summary>Removes every finished job (completed, failed, skipped, cancelled) from the list.</summary>
+    public const string OvernightClearFinished = "overnight.clear_finished";
+
+    /// <summary>Stops starting new jobs. Payload <see cref="OvernightPauseCommand"/> (optional).</summary>
+    public const string OvernightPause = "overnight.pause";
+
+    /// <summary>Goes back to the saved schedule after a pause.</summary>
+    public const string OvernightResume = "overnight.resume";
+
+    /// <summary>Drains the queue now; the ease-off rules still apply.</summary>
+    public const string OvernightRunNow = "overnight.run_now";
+
+    /// <summary>Saves the schedule. Payload <see cref="OvernightSchedule"/>.</summary>
+    public const string OvernightSaveSchedule = "overnight.save_schedule";
+
+    /// <summary>Marks the last morning report as read.</summary>
+    public const string OvernightMarkReportRead = "overnight.mark_report_read";
+
     /// <summary>Loads the active model of a kind now. Payload <see cref="EngineCommand"/>.</summary>
     public const string LoadEngine = "engine.load";
 
@@ -141,6 +173,22 @@ public static class ControlTypes
 
     /// <summary>Unloads the engine of a kind now (stops the engine process; model files are never touched).</summary>
     public const string UnloadEngine = "engine.unload";
+
+    /// <summary>Answers <see cref="ResidencyStatus"/>: the GPU budget and the models resident now. No payload.</summary>
+    public const string GetResidency = "models.residency";
+
+    /// <summary>
+    /// Unloads one resident model by slot or model id (stops the engine process; model files are never touched). Payload
+    /// <see cref="UnloadModelCommand"/>. A model with running requests answers model_conflict unless force is set.
+    /// </summary>
+    public const string UnloadModel = "models.unload";
+
+    /// <summary>
+    /// Sets the GPU residency budget in percent (clamped to 25..90), saves it with the derived byte limit, unloads idle
+    /// models that no longer fit and applies the limits. Payload <see cref="SetMemoryBudgetPercentCommand"/>; answers
+    /// <see cref="MemoryBudgetUpdatedResult"/>.
+    /// </summary>
+    public const string SetMemoryBudgetPercent = "memory.set_budget_percent";
 
     /// <summary>Answers <see cref="RemoteStatus"/>: the "Other devices" state, paired devices and the open pairing code.</summary>
     public const string RemoteGet = "remote.get";
@@ -162,6 +210,9 @@ public static class ControlTypes
 
     /// <summary>Turns Model control on or off for a paired device (takes effect at once). Payload <see cref="SetModelControlCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
     public const string RemoteSetModelControl = "remote.model_control";
+
+    /// <summary>Allows or refuses one capability for a paired device (takes effect at once). Payload <see cref="SetDeviceCapabilityCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
+    public const string RemoteSetDeviceCapability = "remote.device_capability";
 
     /// <summary>Unloads a model a device loaded and gives the PC's own choice back. Payload <see cref="TakeBackCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
     public const string RemoteTakeBack = "remote.take_back";
@@ -233,6 +284,17 @@ public static class ControlTypes
 
     /// <summary>Revokes one tool token at once. Payload <see cref="ClientRevoke"/>; answers <see cref="ToolTokenListing"/>.</summary>
     public const string ToolsRevoke = "tools.revoke";
+
+    // HomeLab tab (docs/design/homelab-tab.md): a read-only status board of the services the owner runs at home.
+
+    /// <summary>Answers <see cref="HomeLabListing"/>: the saved services and their last known state. No network call.</summary>
+    public const string HomeLabGet = "homelab.get";
+
+    /// <summary>Saves the whole list. Payload <see cref="HomeLabSaveCommand"/>; answers <see cref="HomeLabListing"/>. invalid_request when a service is not valid.</summary>
+    public const string HomeLabSave = "homelab.save";
+
+    /// <summary>Checks every service now. Answers <see cref="HomeLabListing"/>.</summary>
+    public const string HomeLabProbeNow = "homelab.probe_now";
 
     // "Works with": models of other local apps (docs/design/external-backends.md). No HTTP route adds or changes a
     // backend: only these messages. A saved API key is never sent back.
@@ -1229,6 +1291,13 @@ public sealed class HostSettings
     /// <summary>Most graphics memory the AI may use. Null: all of the card minus 0.5 GB.</summary>
     public long? GpuMemoryLimitBytes { get; set; }
 
+    /// <summary>
+    /// GPU residency budget in percent of GPU-visible memory (25 to 90). Null: not chosen; the budget then reads as the
+    /// share <see cref="GpuMemoryLimitBytes"/> gives, or 70, for display only. Set through memory.set_budget_percent, which
+    /// also updates <see cref="GpuMemoryLimitBytes"/> to the derived bytes.
+    /// </summary>
+    public int? GpuMemoryBudgetPercent { get; set; }
+
     /// <summary>Processor cores for generation. Null: logical cores minus 2 (minimum 1).</summary>
     public int? CpuThreads { get; set; }
 
@@ -1501,6 +1570,37 @@ public sealed class ControlStatus
     /// </summary>
     [JsonPropertyName("store_problem")]
     public string? StoreProblem { get; init; }
+}
+
+/// <summary>Payload of models.unload. Give <see cref="Slot"/> or <see cref="ModelId"/>; the slot wins when both are set.</summary>
+public sealed class UnloadModelCommand
+{
+    public string? ModelId { get; init; }
+
+    public string? Slot { get; init; }
+
+    /// <summary>Unload even while requests run on it (they end with an error).</summary>
+    public bool Force { get; init; }
+}
+
+/// <summary>Payload of memory.set_budget_percent.</summary>
+public sealed class SetMemoryBudgetPercentCommand
+{
+    /// <summary>Wanted budget in percent; clamped to 25..90.</summary>
+    public int Percent { get; init; }
+}
+
+/// <summary>Answer of memory.set_budget_percent.</summary>
+public sealed class MemoryBudgetUpdatedResult
+{
+    /// <summary>The budget in force after clamping.</summary>
+    public int Percent { get; init; }
+
+    /// <summary>The budget in bytes (0 when the PC has no supported graphics card).</summary>
+    public long BudgetBytes { get; init; }
+
+    /// <summary>Models unloaded because they no longer fit the lower budget (least recently used first).</summary>
+    public List<string> EvictedModelIds { get; init; } = [];
 }
 
 /// <summary>Payload of engine.load and engine.unload.</summary>

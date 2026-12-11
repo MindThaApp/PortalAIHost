@@ -2120,10 +2120,74 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
+  <!-- HomeLab tab -->
+  <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabTitle.Text" xml:space="preserve"><value>HomeLab</value></data>
+  <data name="HomeLabAddText.Text" xml:space="preserve"><value>Add service</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Add a service to watch. HomeLab only checks it and never changes anything.</value></data>
+  <data name="HomeLabAdd.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Add a service to watch. HomeLab only checks it and never changes anything.</value></data>
+  <data name="HomeLabCheckNowText.Text" xml:space="preserve"><value>Check now</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check every service again right now</value></data>
+  <data name="HomeLabCheckNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check every service again right now</value></data>
+  <data name="HomeLabSaveText.Text" xml:space="preserve"><value>Save</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Save this service</value></data>
+  <data name="HomeLabSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Save this service</value></data>
+  <data name="HomeLabCancelText.Text" xml:space="preserve"><value>Cancel</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Close without saving</value></data>
+  <data name="HomeLabCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Close without saving</value></data>
+  <data name="HomeLabDeleteText.Text" xml:space="preserve"><value>Remove</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this service from the list. The service itself is not touched.</value></data>
+  <data name="HomeLabDelete.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this service from the list. The service itself is not touched.</value></data>
+  <data name="HomeLabEmpty.Text" xml:space="preserve"><value>No services yet. Add the servers and devices you run at home, such as a media server or a NAS, and HomeLab shows whether each one answers. It only checks; it never starts, stops or changes anything.</value></data>
+  <data name="HomeLabExample1.Text" xml:space="preserve"><value>Example: Media server, http://media.example.test:8096, checked as a web page</value></data>
+  <data name="HomeLabExample2.Text" xml:space="preserve"><value>Example: Network storage, 192.0.2.10 port 445, checked as a port</value></data>
+  <data name="HomeLabFieldName.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="HomeLabFieldGroup.Header" xml:space="preserve"><value>Group (optional)</value></data>
+  <data name="HomeLabFieldProbe.Header" xml:space="preserve"><value>Check type</value></data>
+  <data name="HomeLabProbeHttp.Content" xml:space="preserve"><value>Web page (http)</value></data>
+  <data name="HomeLabProbeTcp.Content" xml:space="preserve"><value>Port (tcp)</value></data>
+  <data name="HomeLabProbePing.Content" xml:space="preserve"><value>Ping</value></data>
+  <data name="HomeLabFieldAddress.Header" xml:space="preserve"><value>Address</value></data>
+  <data name="HomeLabFieldPort.Header" xml:space="preserve"><value>Port</value></data>
+  <data name="HomeLabFieldExpect.Header" xml:space="preserve"><value>Text the page must contain (optional)</value></data>
+  <data name="HomeLabFieldOutside.Content" xml:space="preserve"><value>This address is outside my home</value></data>
+  <data name="Vm_HomeLabStateUp" xml:space="preserve"><value>Up</value></data>
+  <data name="Vm_HomeLabStateSlow" xml:space="preserve"><value>Slow</value></data>
+  <data name="Vm_HomeLabStateDown" xml:space="preserve"><value>Not answering</value></data>
+  <data name="Vm_HomeLabStatePaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Vm_HomeLabStateUnknown" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="Vm_HomeLabDownCalm" xml:space="preserve"><value>Cannot reach it. It may be switched off.</value></data>
+  <data name="Vm_HomeLabRoundTrip" xml:space="preserve"><value>Answered in {0} ms</value></data>
+  <data name="Vm_HomeLabLastCheck" xml:space="preserve"><value>Checked at {0}</value></data>
+  <data name="Vm_HomeLabLastUp" xml:space="preserve"><value>Last up at {0}</value></data>
+  <data name="Vm_HomeLabCardAutomation" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Vm_HomeLabLoadFailed" xml:space="preserve"><value>HomeLab could not load the list. Try again in a moment.</value></data>
+  <data name="Vm_HomeLabFileRejected" xml:space="preserve"><value>The saved HomeLab list could not be read, so it is not shown. The file was left as it is. HomeLab keeps no passwords or tokens.</value></data>
+  <data name="Vm_HomeLabGroupOther" xml:space="preserve"><value>Other</value></data>
+  <data name="Vm_HomeLabSummary" xml:space="preserve"><value>{0} of {1} up.</value></data>
+  <data name="Vm_HomeLabSummaryDown" xml:space="preserve"><value>{0} not answering.</value></data>
+  <data name="Vm_HomeLabSummaryPaused" xml:space="preserve"><value>Checks are paused while a game or a full-screen app is running.</value></data>
+  <data name="Vm_HomeLabSummaryChecking" xml:space="preserve"><value>Checking your services.</value></data>
+  <data name="Vm_HomeLabProblemNoName" xml:space="preserve"><value>Give the service a name.</value></data>
+  <data name="Vm_HomeLabProblemNoAddress" xml:space="preserve"><value>Type the address of the service.</value></data>
+  <data name="Vm_HomeLabProblemBadAddress" xml:space="preserve"><value>Check the address. A web page check needs http:// or https://; the other checks need a host name or an address.</value></data>
+  <data name="Vm_HomeLabProblemBadPort" xml:space="preserve"><value>Type a port between 1 and 65535 (a port check needs one).</value></data>
+  <data name="Vm_HomeLabProblemSecret" xml:space="preserve"><value>The address must not hold a password or a token. HomeLab does not store secrets.</value></data>
+  <data name="Vm_HomeLabProblemNotHome" xml:space="preserve"><value>That address is not on your home network. Tick "This address is outside my home" if you mean it.</value></data>
+  <data name="Vm_HomeLabProblemOther" xml:space="preserve"><value>This service could not be saved. Check what you typed.</value></data>
+  <data name="Vm_HomeLabRemoveTitle" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="Vm_HomeLabRemoveBody" xml:space="preserve"><value>It is only removed from this list. The service itself is not touched.</value></data>
+  <data name="Vm_HomeLabRemoveConfirm" xml:space="preserve"><value>Remove</value></data>
+  <data name="Vm_HomeLabRemoveCancel" xml:space="preserve"><value>Keep it</value></data>
+  <data name="Vm_HomeLabSaveFailed" xml:space="preserve"><value>The list could not be saved. Try again.</value></data>
   <data name="Vm_Wn27Title" xml:space="preserve"><value>Use models in place and split files</value></data>
   <data name="Vm_Wn27Body" xml:space="preserve"><value>Link existing model files without copying them, discover models shared between the Store and portable Hosts, and load multi-part split GGUF models together.</value></data>
   <data name="Vm_Wn28Title" xml:space="preserve"><value>Better GPU placement and engine logs</value></data>
   <data name="Vm_Wn28Body" xml:space="preserve"><value>On shared-memory AMD GPUs, the Host reads the real graphics memory budget so large models load on Vulkan instead of falling back to the processor, and keeps clear engine logs.</value></data>
   <data name="Vm_Wn29Title" xml:space="preserve"><value>Downloads tab and Portal apps</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads now live on their own tab on the Models page while Home stays focused, and a new Portal apps page helps you find compatible companion apps.</value></data>
+  <data name="Vm_Wn30Title" xml:space="preserve"><value>Jobs survive a restart, and the Host steps aside for games</value></data>
+  <data name="Vm_Wn30Body" xml:space="preserve"><value>Image and video jobs now carry on after the Host restarts, and background requests wait while a game or another app is using the graphics card. The Host also works with Automatic1111 and Forge, supports your own Works with profiles, and uses a newer image and video engine.</value></data>
 </root>

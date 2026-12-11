@@ -6,56 +6,15 @@ namespace Portal.AiHost.Core.Api;
 
 /// <summary>
 /// Which routes a tool token may call (docs/design/tool-tokens.md). Default deny: a route that no granted scope covers
-/// is refused, so new routes stay closed to tools until they are added here.
+/// is refused, so new routes stay closed to tools until they are added here. The route table itself lives in
+/// <see cref="RouteCapabilities"/>, shared with the capabilities of paired devices.
 /// </summary>
 public static class ToolRouteScopes
 {
     public static bool Allows(ToolGrant grant, string method, string path)
     {
         ArgumentNullException.ThrowIfNull(grant);
-        bool Has(string scope) => grant.Scopes.Contains(scope, StringComparer.Ordinal);
-
-        // Read-only status and model information: always allowed.
-        if (method == "GET" && path is Routes.Status or Routes.Capabilities or Routes.Models or Routes.Health
-                or Routes.Performance or Routes.Ping)
-        {
-            return true;
-        }
-
-        if (method == "POST" && path is Routes.ChatCompletions or Routes.Tokenize or Routes.Warmup)
-        {
-            return Has(ToolScopes.Chat);
-        }
-
-        if (method == "POST" && path is Routes.Embeddings or Routes.Rerank)
-        {
-            return Has(ToolScopes.Embeddings);
-        }
-
-        if (path.StartsWith("/host/image/", StringComparison.Ordinal))
-        {
-            return Has(ToolScopes.Images);
-        }
-
-        if (path.StartsWith("/host/video/", StringComparison.Ordinal))
-        {
-            return Has(ToolScopes.Video);
-        }
-
-        if (path == Routes.MediaEncoders || path == Routes.Uploads ||
-            path.StartsWith(Routes.Uploads + "/", StringComparison.Ordinal))
-        {
-            return Has(ToolScopes.Images) || Has(ToolScopes.Video);
-        }
-
-        if (path == Routes.Voices || path.StartsWith(Routes.Voices + "/", StringComparison.Ordinal) ||
-            path == Routes.SpeechJobs || path.StartsWith(Routes.SpeechJobs + "/", StringComparison.Ordinal))
-        {
-            return Has(ToolScopes.Speech);
-        }
-
-        // Ease-off, faces, picture embeddings, device model control, auth routes and anything new: never for tools.
-        return false;
+        return RouteCapabilities.ToolMayCall(grant.Scopes, method, path);
     }
 }
 

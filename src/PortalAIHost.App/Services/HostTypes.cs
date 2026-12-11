@@ -278,6 +278,15 @@ public interface IHostControl
     /// <summary>Chooses the PC model an app asks for; null clears the choice (the PC's choice).</summary>
     Task<AppModelList> SetAppModelAsync(string appId, string? modelId, CancellationToken ct = default);
 
+    /// <summary>HomeLab: the saved services and what the last checks found. No network call.</summary>
+    Task<HomeLabListing> GetHomeLabAsync(CancellationToken ct = default);
+
+    /// <summary>HomeLab: saves the whole list. A service that breaks a rule is refused with a plain sentence.</summary>
+    Task<HomeLabListing> SaveHomeLabAsync(IReadOnlyList<HomeLabServiceInfo> services, CancellationToken ct = default);
+
+    /// <summary>HomeLab: checks every service now.</summary>
+    Task<HomeLabListing> ProbeHomeLabNowAsync(CancellationToken ct = default);
+
     /// <summary>Tool access: the switch and every tool token (never the token text).</summary>
     Task<ToolTokenListing> GetToolAccessAsync(CancellationToken ct = default);
 

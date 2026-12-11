@@ -326,6 +326,8 @@ public sealed partial class AiHostRuntime
             presets[name] = PerformanceModel.PresetValues(name, limits.RamBytes, limits.LogicalCores);
         }
 
+        var gpuBudget = GpuResidencyBudget.Compute(hw, settings.GpuMemoryBudgetPercent, settings.GpuMemoryLimitBytes, limits.MemoryLimitBytes);
+        var gpuBudgetShown = limits.GpuAvailable ? gpuBudget : null;
         return new PerformanceView
         {
             Info = new PerformanceInfo
@@ -349,6 +351,9 @@ public sealed partial class AiHostRuntime
                 ContextTokensOverride = limits.ContextTokensOverride,
                 ParallelSlotsOverride = limits.ParallelSlotsOverride,
                 UmaSpillSlowdownFactor = limits.UmaSpillSlowdownFactor,
+                GpuMemoryBudgetPercent = gpuBudgetShown?.Percent,
+                GpuMemoryBudgetBytes = gpuBudgetShown?.BudgetBytes,
+                LoadedModels = BuildLoadedModels(),
                 Ranges = new PerformanceRanges
                 {
                     MemoryLimitBytes = PerformanceModel.MemoryRange(limits.RamBytes, limits.KeepFreeBytes),
@@ -356,6 +361,9 @@ public sealed partial class AiHostRuntime
                     GpuMemoryLimitBytes = PerformanceModel.GpuRange(rangeVram),
                     CpuThreads = PerformanceModel.ThreadRange(limits.LogicalCores),
                     GpuAvailable = limits.GpuAvailable,
+                    GpuMemoryBudgetPercent = limits.GpuAvailable
+                        ? new NumberRange { Min = GpuResidencyBudget.MinPercent, Max = GpuResidencyBudget.MaxPercent, Step = GpuResidencyBudget.PercentStep }
+                        : null,
                 },
             },
             RamBytes = limits.RamBytes,

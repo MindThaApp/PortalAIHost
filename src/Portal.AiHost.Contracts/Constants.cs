@@ -82,6 +82,24 @@ public static class ToolScopes
     public static bool IsValid(string? scope) => scope is Chat or Embeddings or Images or Video or Speech;
 }
 
+/// <summary>
+/// What a paired device may use (docs/client-mode-v1.md 5.7, "Capabilities"). Every capability is allowed until the owner
+/// switches it off; a device stores the ones switched off. Which route needs which capability is decided in one place,
+/// <c>Portal.AiHost.Core.Api.RouteCapabilities</c>.
+/// </summary>
+public static class DeviceCapabilities
+{
+    public const string Chat = "chat";
+    public const string Embeddings = "embeddings";
+    public const string Images = "images";
+    public const string Video = "video";
+    public const string Voice = "voice";
+
+    public static IReadOnlyList<string> All { get; } = [Chat, Embeddings, Images, Video, Voice];
+
+    public static bool IsValid(string? capability) => capability is Chat or Embeddings or Images or Video or Voice;
+}
+
 /// <summary>Values of <see cref="HeaderNames.Priority"/>.</summary>
 public static class PriorityValues
 {
@@ -333,6 +351,13 @@ public static class EndpointNames
     public const string MediaEncoders = "media.encoders";
     /// <summary>Always listed: GET /v1/events/feed, a titles-only read of recent host jobs and the GPU pause (loopback apps and paired devices).</summary>
     public const string EventsFeed = "events.feed";
+
+    /// <summary>Always listed: GET /host/models/loaded, the GPU budget and the models resident now (ids, names and bytes only).</summary>
+    public const string LoadedModels = "models.loaded";
+
+    /// <summary>Listed while the job routes are there: GET /host/inbox, the caller's own jobs across kinds (titles only).</summary>
+    public const string Inbox = "inbox";
+
     /// <summary>Listed while uploads work (POST /host/uploads; this PC's own apps only in v1).</summary>
     public const string Uploads = "uploads";
     public const string Voices = "voices";
@@ -372,11 +397,20 @@ public static class Routes
     public const string DeviceModelLoad = "/host/models/load";
     public const string DeviceModelUnload = "/host/models/unload";
     public const string DevicePlacement = "/host/placement";
+
+    /// <summary>GET: the GPU budget and the models resident now. Read-only status: ids, names, states and bytes, never prompts or paths.</summary>
+    public const string LoadedModels = "/host/models/loaded";
     public const string Health = "/host/health";
     public const string Warmup = "/host/warmup";
     public const string Tokenize = "/host/tokenize";
     public const string AuthRequests = "/host/auth/requests";
     public const string AuthToken = "/host/auth/token";
+
+    /// <summary>GET: the caller's own jobs across kinds, newest first, titles only (api-v1.md, "Inbox").</summary>
+    public const string Inbox = "/host/inbox";
+
+    /// <summary>GET: titles-only feed of recent host jobs and the GPU pause.</summary>
+    public const string EventsFeed = "/v1/events/feed";
     public const string Models = "/v1/models";
     public const string ChatCompletions = "/v1/chat/completions";
     public const string Embeddings = "/v1/embeddings";

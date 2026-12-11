@@ -22,6 +22,8 @@ public static class NotificationTexts
     public static string EngineTitle => "The AI engine stopped";
     public static string EngineBody => "It stopped unexpectedly and could not start again. Open Portal AI Host to see what to do.";
     public static string HealthTitle => "Portal AI Host needs attention";
+    public static string HomeLabDownTitle => "A home service is not answering";
+    public static string HomeLabDownBody(string service) => $"{service} cannot be reached. It may be switched off.";
 
     /// <summary>Turns a technical download error into one plain sentence. The raw text is never shown.</summary>
     public static string PlainDownloadReason(string? raw)
@@ -72,6 +74,14 @@ public sealed class NotificationEvents(NotificationCenter center)
                 NotificationTexts.DownloadFailedBody(model, NotificationTexts.PlainDownloadReason(e.Message)), "models")),
             _ => NotifyOutcome.Idle,
         };
+    }
+
+    /// <summary>A HomeLab service turned Down. The monitor raises this once per outage; the toast opens the HomeLab page.</summary>
+    public NotifyOutcome OnHomeLabDown(string serviceName)
+    {
+        var name = string.IsNullOrWhiteSpace(serviceName) ? "A service" : serviceName;
+        return center.Raise(new ToastRequest(NotificationKinds.Problems,
+            NotificationTexts.HomeLabDownTitle, NotificationTexts.HomeLabDownBody(name), "homelab"));
     }
 
     /// <summary>A new app asked for approval.</summary>

@@ -48,8 +48,12 @@ public sealed record CallerIdentity(
     int ProcessId, string? PackageFamilyName, string? ExePath, bool Verified, bool SameUser, bool PortalApp = false,
     string? PackagePublisher = null, RemoteDevice? Remote = null);
 
-/// <summary>A paired device that sent a request over the LAN: its id and the name the user saw when pairing.</summary>
-public sealed record RemoteDevice(string Id, string Name);
+/// <summary>
+/// A paired device that sent a request over the LAN: its id and the name the user saw when pairing.
+/// <paramref name="DeniedCapabilities"/> are the capabilities the owner switched off for it, read when the request arrived
+/// (null or empty: none).
+/// </summary>
+public sealed record RemoteDevice(string Id, string Name, IReadOnlyList<string>? DeniedCapabilities = null);
 
 public sealed record AccessRequestInfo(
     string RequestId,

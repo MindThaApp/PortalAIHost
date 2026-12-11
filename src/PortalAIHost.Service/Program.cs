@@ -91,6 +91,8 @@ internal static class Program
                 Hardware = new WindowsHardwareProbe(),
                 UsageProbe = new ProcessUsageProbe(),
                 EaseOffSensors = new EaseOffSensors(),
+                OvernightSleepBlocker = new PowerRequestSleepBlocker(),
+                IdleTime = new Win32IdleTimeProvider(),
                 OpenStoreReporting = settings => OpenStore(paths, settings), // Only after the single-instance lock is held.
                 OpenPreviousStores = OpenPreviousStores,
                 Catalogue = catalogue,

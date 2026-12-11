@@ -613,6 +613,16 @@ the host's own copy (your original file is untouched).
 
 ---
 
+## HomeLab: are my home services up?
+
+The HomeLab tab is a read-only status board for the servers and devices you run at home, such as a media server or a NAS. It only checks whether each one answers. It never starts, stops or changes anything on them.
+
+- **Add service** takes a name, an optional group, the kind of check and the address. A web page check needs an http:// or https:// address. A port check needs a port. A ping check falls back to the port if ping is blocked.
+- Each card shows a dot and a word (Up, Slow, Not answering, Paused, Not checked yet). Hover a card for the answer time and when it was last up. Press Enter on a card to edit it, Delete to remove it (you are asked first), Alt+Up and Alt+Down to move it.
+- Services are checked about once a minute, a few at a time, with a 5 second timeout. A service turns "Not answering" after two failed checks in a row. You get one notification per outage, and checks pause while a game or a full-screen app runs.
+- Only addresses on your home network are accepted by default. For a public address, tick "This address is outside my home".
+- The list is kept in homelab.json in the host data folder. It never holds passwords or tokens; a file that does is not read, and the tab says so.
+
 ## 16. Keyboard shortcuts
 
 | Keys | Action |

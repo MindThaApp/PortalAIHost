@@ -38,11 +38,18 @@ public sealed class PairedDevice
     /// <summary>Model ids the device may use. Empty: every model.</summary>
     public List<string> AllowedModels { get; set; } = [];
 
+    /// <summary>
+    /// Capabilities the owner switched off for this device (<see cref="Contracts.DeviceCapabilities"/>). Empty: every
+    /// capability, which is also what a file written before this field existed means, so older devices keep working.
+    /// </summary>
+    public List<string> DeniedCapabilities { get; set; } = [];
+
     internal PairedDevice Copy()
     {
         var copy = (PairedDevice)MemberwiseClone();
         copy.PausedApps = [.. PausedApps];
         copy.AllowedModels = [.. AllowedModels];
+        copy.DeniedCapabilities = [.. DeniedCapabilities ?? []];
         return copy;
     }
 }
@@ -322,6 +329,13 @@ public sealed class DeviceStore
             if (file is not null)
             {
                 _devices.AddRange(file.Devices.Where(d => d.Id.Length > 0 && d.PublicKey.Length > 0).Take(MaxDevices));
+                foreach (var d in _devices)
+                {
+                    // An explicit null in the file reads as "nothing switched off", the same as a missing field.
+                    d.DeniedCapabilities ??= [];
+                    d.PausedApps ??= [];
+                    d.AllowedModels ??= [];
+                }
             }
         }
         catch (JsonException)

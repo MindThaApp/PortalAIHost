@@ -265,7 +265,14 @@ public sealed class JobDurabilityTests : IAsyncLifetime
         // A crash: the store and the work folder stay as they are now.
         var crashStore = File.ReadAllBytes(StorePath);
         var work = Path.Combine(_host.RootPath, "generated", GenerationOutputFolder.WorkFolderName, created.Id);
-        var partial = File.ReadAllBytes(GenerationOutputFolder.PartialPath(work, ".png"));
+        // The engine writes its partial a moment after the job reports Running; wait for it instead of racing it.
+        var partialPath = GenerationOutputFolder.PartialPath(work, ".png");
+        for (var attempt = 0; attempt < 200 && !File.Exists(partialPath); attempt++)
+        {
+            await Task.Delay(25);
+        }
+
+        var partial = File.ReadAllBytes(partialPath);
         _engine.Gate.TrySetResult();
         await first.DisposeAsync();
         _services.Remove(first);

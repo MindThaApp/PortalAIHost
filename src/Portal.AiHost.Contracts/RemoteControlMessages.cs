@@ -72,6 +72,12 @@ public sealed class PairedDeviceSummary
     /// <summary>Model ids this device may use; empty means every model.</summary>
     public List<string> AllowedModels { get; set; } = [];
 
+    /// <summary>
+    /// Capabilities (<see cref="DeviceCapabilities"/>) the owner switched off for this device; empty means every one is
+    /// allowed. Calls that need one get <c>403 capability_not_allowed</c>.
+    /// </summary>
+    public List<string> DeniedCapabilities { get; set; } = [];
+
     /// <summary><c>online</c> (a call is running), <c>idle</c> (seen in the last 10 minutes) or <c>offline</c>.</summary>
     public string Status { get; set; } = DeviceStatuses.Offline;
 
@@ -262,6 +268,14 @@ public sealed class SetModelControlCommand
 {
     public string DeviceId { get; set; } = "";
     public bool Enabled { get; set; }
+}
+
+/// <summary>Payload of remote.device_capability: allows or refuses one capability (<see cref="DeviceCapabilities"/>) for a device.</summary>
+public sealed class SetDeviceCapabilityCommand
+{
+    public string DeviceId { get; set; } = "";
+    public string Capability { get; set; } = "";
+    public bool Allowed { get; set; }
 }
 
 /// <summary>Payload of remote.take_back: unloads the model a device loaded (memory only; no file is touched).</summary>

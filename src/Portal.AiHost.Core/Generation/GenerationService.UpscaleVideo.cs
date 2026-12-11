@@ -521,6 +521,36 @@ public sealed partial class GenerationService
         }
     }
 
+    /// <summary>Cancels a video upscale (a paused one ends at once) and waits (bounded) for a running one to end.</summary>
+    public async Task<GenerationJob> CancelVideoUpscaleAsync((string AppId, string DeviceId) owner, string id)
+    {
+        var job = FindVideoUpscale(owner, id);
+        if (!job.IsFinal)
+        {
+            var paused = job.SnapshotState() == GenerationJobStates.Paused;
+            await job.Cancel.CancelAsync().ConfigureAwait(false);
+            if (!paused && job.Task is { } t)
+            {
+                await Task.WhenAny(t, Task.Delay(_o.CancelWait)).ConfigureAwait(false);
+            }
+            else if (paused)
+            {
+                // Nothing is running; end it here.
+                job.Update(j =>
+                {
+                    j.State = GenerationJobStates.Cancelled;
+                    j.FinishedAt = _o.Time.GetUtcNow();
+                });
+                Guard(() => RemoveVideoUpscaleFolder(job));
+            }
+        }
+
+        return job.Snapshot();
+    }
+
+    /// <summary>A video upscale of the caller (not_found otherwise).</summary>
+    public GenerationJob GetVideoUpscale((string AppId, string DeviceId) owner, string id) => FindVideoUpscale(owner, id).Snapshot();
+
     private VideoUpscaleJob FindVideoUpscale((string AppId, string DeviceId) owner, string id) =>
         _videoUpscales.TryGetValue(id, out var job) && job.AppId == owner.AppId && job.DeviceId == owner.DeviceId
             ? job
@@ -568,30 +598,8 @@ public sealed partial class GenerationService
             await c.WriteJsonAsync(202, job.Snapshot(), json.GenerationJob).ConfigureAwait(false);
         });
         pipeline.Map("DELETE", root + "/{id}", async c =>
-        {
-            var job = FindVideoUpscale(Owner(c), c.RouteValues["id"]);
-            if (!job.IsFinal)
-            {
-                var paused = job.SnapshotState() == GenerationJobStates.Paused;
-                await job.Cancel.CancelAsync().ConfigureAwait(false);
-                if (!paused && job.Task is { } t)
-                {
-                    await Task.WhenAny(t, Task.Delay(_o.CancelWait)).ConfigureAwait(false);
-                }
-                else if (paused)
-                {
-                    // Nothing is running; end it here.
-                    job.Update(j =>
-                    {
-                        j.State = GenerationJobStates.Cancelled;
-                        j.FinishedAt = _o.Time.GetUtcNow();
-                    });
-                    Guard(() => RemoveVideoUpscaleFolder(job));
-                }
-            }
-
-            await c.WriteJsonAsync(200, job.Snapshot(), json.GenerationJob).ConfigureAwait(false);
-        });
+            await c.WriteJsonAsync(200, await CancelVideoUpscaleAsync(Owner(c), c.RouteValues["id"]).ConfigureAwait(false), json.GenerationJob)
+                .ConfigureAwait(false));
         pipeline.Map("GET", root + "/{id}/result", c =>
             FindVideoUpscale(Owner(c), c.RouteValues["id"]).ResultPathIfSucceeded() is { } path && File.Exists(path)
                 ? WriteFileAsync(c, path, ContentTypeOf(path))

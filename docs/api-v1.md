@@ -258,6 +258,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 401 | `token_expired` | `authentication_error` | no | Tool tokens only: the token's expiry date has passed. The user makes a new one in the host. |
 | 403 | `tool_access_off` | `permission_error` | no | Tool tokens only: the user switched tool access off in the host. The token is kept and works again when it is switched on. |
 | 403 | `tool_scope_denied` | `permission_error` | no | Tool tokens only: the token does not grant this endpoint. |
+| 403 | `capability_not_allowed` | `permission_error` | no | Paired devices only: the owner switched off the capability this endpoint needs for this device (`details.capability` is `chat`, `embeddings`, `images`, `video` or `voice`). Hide the feature; the owner can switch it on again on the PC. |
 | 429 | `tool_limit_reached` | `rate_limit_error` | yes | Tool tokens only: `details.reason` is `per_minute` or `concurrent`. Back off for `retry_after_ms`. |
 | 503 | `backend_unavailable` | `unavailable` | yes | Models from other apps only: the app that serves the model (for example Ollama or LM Studio) is not answering, needs a key, or answered in a way the host refuses. `details.backend` is the backend id, `details.reason` is `not_running`, `needs_key` or `error`; `retry_after_ms` is set. Nothing else was tried. Ask the user to start that app, or pick another model. |
 | 400 | `feature_not_supported` | `invalid_request_error` | no | Models from other apps only: the request needs something the app does not report for that model (`tools`, `json_schema` output, pictures, embeddings, or chat with an embedding model). `param` names the field. Unknown counts as not supported; the user can tick a feature in the host. |
@@ -333,6 +334,22 @@ final event `data: {"error":{...}}` and closes the stream **without** `data: [DO
   under `ram_limit_bytes` is refused with `503 insufficient_memory`; the message is a plain sentence and `details`
   carries `ram_limit_bytes` and `ram_planned_bytes`. These are the host's plan, not what the operating system
   reports. Ignore unknown fields.
+  Additive (multi-model residency pool): `gpu_budget_percent` (25 to 90, default 70), `vram_budget_bytes` (that share
+  of the GPU-visible memory, at least 1 GB, leaving at least 0.5 GB or 10 %; on unified-memory graphics also at most
+  `ram_limit_bytes`), `vram_budget_free_bytes` (`vram_budget_bytes` minus `vram_planned_bytes`, never below 0) and
+  `gpu_budget_enforced` (`true` once the user chose a budget; `false` means the default is shown for information and
+  placement keeps its earlier limits). All four are missing without a supported graphics card and on older hosts.
+  `vram_free_bytes` keeps its meaning (free dedicated video memory).
+- `loaded_models` (additive; missing when nothing is resident and on older hosts) lists the models in memory now, one
+  entry per engine slot plus a running image or video job: `{ slot, model_id, display_name, kind, state, vram_bytes,
+  ram_bytes, loaded_since, last_used_at, active_requests, pinned }`. `state` is `loading`, `ready`, `busy` (requests
+  running on it) or `stopping`; `slot` is `chat`, `chat.2`, `embedding` or `generation`. `pinned` is `true` while the
+  kind's "Keep loaded" setting is on. Ids, names, states and byte counts only: never prompts or file paths.
+  When a model does not fit next to the others, the host stops the idle engines it loaded itself, least recently used
+  first, and only when a dry run shows the new model then fits; an engine with a running request, a kept-loaded model,
+  a device's second chat slot and other apps' models are never stopped. If it still does not fit the load is refused
+  with `503 insufficient_memory` as before and nothing was stopped. Stopping an engine frees memory only; model files
+  are never touched, and the next request loads the model again.
 
 ### `GET /host/capabilities`
 What the current model on this machine can do. It changes when the user switches models, when hardware changes or
@@ -408,7 +425,8 @@ field, so the shape is unchanged for them.
 
 `endpoints` lists `"performance"` on hosts that have `GET /host/performance` (1.0.2 and later) and `"ease-off"` on
 hosts that have `POST /host/ease-off` (1.0.3 and later), and `"health"` on hosts that have `GET /host/health`
-(1.0.3 and later). Check for them before calling; older hosts do not list them.
+(1.0.3 and later). Check for them before calling; older hosts do not list them. `"models.loaded"` is listed on hosts
+that have `GET /host/models/loaded`.
 
 `voice` appears on hosts that have the voice feature (section 6, Voice) and is absent on older hosts. `cloning` is
 true when a voice can be made from a sample, `speech` when text can be read aloud with any voice. Both are `false` (and
@@ -508,6 +526,31 @@ The limits the host runs under. Read-only: apps show these and link to the host'
   is not detected yet in 1.0.3, so it never fires by itself.
 - Changes apply live: the host re-plans, and if the loaded model no longer fits it reloads with the new placement or
   unloads. Watch `X-Portal-Capabilities-Revision`. Nothing is deleted; model files are never touched.
+- Additive (multi-model residency pool): `gpu_memory_budget_percent` and `gpu_memory_budget_bytes` (the GPU budget as
+  in `memory` of `GET /host/status`; missing without a supported graphics card), `ranges.gpu_memory_budget_percent`
+  (`{ min: 25, max: 90, step: 5 }`, or missing) and `loaded_models` (the same list as in `GET /host/status`).
+
+### `GET /host/models/loaded` (multi-model residency pool)
+
+Read-only: the GPU budget and the models resident now, in one small answer. Open to apps on this PC, to tool tokens
+and to paired devices without any extra capability, like `GET /host/status`; it carries ids, names, states and byte
+counts only (never prompts or file paths). Listed as `"models.loaded"` in `endpoints` of `GET /host/capabilities`.
+```json
+{
+  "gpu_budget_percent": 70, "vram_budget_bytes": 6012954214, "vram_effective_total_bytes": 8589934592,
+  "vram_planned_bytes": 4831838208, "ram_limit_bytes": 27487790694, "ram_planned_bytes": 0,
+  "is_unified_memory": false, "gpu_budget_enforced": false,
+  "loaded_models": [
+    { "slot": "chat", "model_id": "qwen3-4b-q4km", "display_name": "Qwen3 4B", "kind": "chat", "state": "ready",
+      "vram_bytes": 4294967296, "ram_bytes": 0, "loaded_since": "2026-12-07T15:00:00Z",
+      "last_used_at": "2026-12-07T15:24:10Z", "active_requests": 0, "pinned": false }
+  ]
+}
+```
+- `gpu_budget_percent`, `vram_budget_bytes` and `vram_effective_total_bytes` are missing without a supported graphics
+  card. `vram_effective_total_bytes` is the GPU-visible memory the budget is a share of (on unified memory: dedicated
+  plus shared, at most the RAM size).
+- Only `GET` exists; the budget and unloading are admin-pipe actions (section 10).
 
 ### `GET /host/health` (host 1.0.3)
 Whether the host is working, in plain words, with a fix name where the host's own window has one. Needs a token.
@@ -1720,6 +1763,15 @@ Use these messages to change them; generic `settings.set` preserves the host-own
 - `engine.load` / `engine.unload` `{ kind? }` (chat when missing): load the active model now, or stop its engine
   process now. Unload never touches model files; the next request loads the model again. The answer comes when the
   work is done; failures are error answers (for example `insufficient_memory`, or `not_found` when no model is active).
+- `models.residency` (no payload) answers the body of `GET /host/models/loaded`.
+- `models.unload` `{ model_id?, slot?, force? }`: stops the engine of one resident model, found by `slot` (wins when
+  both are given) or `model_id`. Engine process only; model files are never touched and the model stays chosen, so the
+  next request loads it again. A model with running requests answers `model_conflict` (nothing changes) unless
+  `force` is `true`; an unknown or not loaded model answers `not_found`. `engine.unload` keeps working as before.
+- `memory.set_budget_percent` `{ percent }`: clamps to 25..90, saves it (and the derived byte cap as
+  `gpu_memory_limit_bytes`, so placement and `GET /host/performance` agree), stops idle engines least recently used
+  first while the planned video memory is above the new budget (busy, kept-loaded and device engines stay), applies
+  the limits and answers `{ percent, budget_bytes, evicted_model_ids }`.
 - `event.tray_popup` `{ x, y }` (push): the tray icon was clicked at that screen position. A connected window shows
   its small status pop-up. With no window connected the host starts the window with `--tray-popup=x,y` instead.
 - `status.get` carries the same `usage` as `GET /host/status`.
@@ -1799,5 +1851,44 @@ Response (`200 OK`, `application/json`):
   "events": [
     { "job_id": "chat-2", "title": "chat engine", "status": "Ready", "timestamp": "2026-12-07T09:25:00Z" }
   ]
+}
+```
+
+## GET /host/inbox
+
+Authenticated, read-only list of the **caller's own** jobs across kinds, newest first, for apps on this PC and for
+paired devices (on the home network and through the relay; the same device signature and token rules as every other
+route). Listed as the endpoint `inbox` in `/host/capabilities` while the job routes are there. Meant for a phone's
+"what did I ask the PC for" screen.
+
+- **Whose jobs:** exactly the jobs the job lists return to the same caller, keyed by app id and device. A device never
+  sees another device's jobs or the jobs of apps on this PC, and an app on this PC never sees a device's jobs, even for
+  the same app id.
+- **Kinds:** `image` and `video` jobs, `image_upscale`, `video_upscale` and `video_join`. Jobs from before a host restart
+  are included while they are kept. Speech jobs have no per-app list yet and are not included. A device only gets the
+  kinds whose capability the owner left on (`images` for pictures and picture upscales, `video` for clips, upscales and
+  joins; docs/client-mode-v1.md 5.7).
+- **Titles only:** each item carries `id`, `kind`, `title` (a fixed label for the kind such as `Picture` or
+  `Joined video`), `status` (the job state), `created_at`, `finished_at` and `result_url`. Never the prompt, negative
+  prompt, seed, model, file name or a path. `result_url` is a relative route, present only while the job succeeded and
+  its file is still on the PC; fetch it with the same signature and token.
+- **Paging:** `limit` 1 to 100 (default 20). `before` is the `next_before` value of the previous page (a job id), or an
+  ISO 8601 time to start below. An id that is not in the caller's inbox is `400 invalid_request` (`param` `before`).
+  `next_before` is left out on the last page.
+
+Tool tokens are refused (`403 tool_scope_denied`).
+
+Response (`200 OK`, `application/json`):
+```json
+{
+  "object": "list",
+  "data": [
+    { "id": "gen_8f2c", "kind": "image", "title": "Picture", "status": "succeeded",
+      "created_at": "2026-12-11T10:00:00+00:00", "finished_at": "2026-12-11T10:01:12+00:00",
+      "result_url": "/host/image/jobs/gen_8f2c/result" },
+    { "id": "join_41aa", "kind": "video_join", "title": "Joined video", "status": "running",
+      "created_at": "2026-12-11T09:58:00+00:00" }
+  ],
+  "next_before": "join_41aa"
 }
 ```
