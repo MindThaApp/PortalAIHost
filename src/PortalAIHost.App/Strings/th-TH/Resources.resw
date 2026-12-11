@@ -1179,197 +1179,197 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_StopUsingBody" xml:space="preserve"><value>{0} จะถูกลบออกจากรายการ ไฟล์จะไม่ถูกลบและยังคงอยู่ที่เดิม:
 {1}</value></data>
   <data name="Vm_RemoveRecycleNote" xml:space="preserve"><value>ไฟล์จะไปที่ถังขยะ คุณจึงสามารถกู้คืนได้จากที่นั่น</value></data>
-  <data name="SettingsHardwareHeader.Text" xml:space="preserve"><value>Hardware</value></data>
-  <data name="SettingsHardwareCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check graphics cards, engine downloads, and video encoders again</value></data>
-  <data name="SettingsHardwareCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check graphics cards, engine downloads, and video encoders again</value></data>
-  <data name="SettingsHardwareCheckAgainText.Text" xml:space="preserve"><value>Check again</value></data>
-  <data name="SettingsHardwareHelp.Text" xml:space="preserve"><value>Detected graphics cards, per-engine backend overrides, and optional engine downloads.</value></data>
-  <data name="SettingsNvidiaOfferBar.Title" xml:space="preserve"><value>NVIDIA card found</value></data>
-  <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
-  <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download the NVIDIA CUDA engine build for faster performance</value></data>
-  <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>Not now</value></data>
-  <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
-  <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Keep using Vulkan for now and hide this notice</value></data>
-  <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>Detected graphics cards</value></data>
-  <data name="SettingsHardwareNoGpu.Text" xml:space="preserve"><value>No supported graphics card was detected. Models run on the processor.</value></data>
-  <data name="SettingsChatBackend.Header" xml:space="preserve"><value>Chat engine backend</value></data>
-  <data name="SettingsChatBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the chat engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
-  <data name="SettingsGenerationBackend.Header" xml:space="preserve"><value>Image and video engine backend</value></data>
-  <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose which backend the image and video engine prefers. Automatic uses CUDA, then Vulkan, then the processor.</value></data>
-  <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
-  <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Default video encoder and quality settings for MP4 output and video joins.</value></data>
+  <data name="SettingsHardwareHeader.Text" xml:space="preserve"><value>ฮาร์ดแวร์</value></data>
+  <data name="SettingsHardwareCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบการ์ดจอ การดาวน์โหลดเอนจิน และตัวเข้ารหัสวิดีโออีกครั้ง</value></data>
+  <data name="SettingsHardwareCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบการ์ดจอ การดาวน์โหลดเอนจิน และตัวเข้ารหัสวิดีโออีกครั้ง</value></data>
+  <data name="SettingsHardwareCheckAgainText.Text" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="SettingsHardwareHelp.Text" xml:space="preserve"><value>การ์ดจอที่ตรวจพบ การกำหนดแบ็กเอนด์ต่อเอนจิน และการดาวน์โหลดเอนจินเสริม</value></data>
+  <data name="SettingsNvidiaOfferBar.Title" xml:space="preserve"><value>พบการ์ด NVIDIA</value></data>
+  <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดาวน์โหลดเอนจิน NVIDIA CUDA เพื่อประสิทธิภาพที่เร็วขึ้น</value></data>
+  <data name="SettingsNvidiaDownload.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ดาวน์โหลดเอนจิน NVIDIA CUDA เพื่อประสิทธิภาพที่เร็วขึ้น</value></data>
+  <data name="SettingsNvidiaDownloadText.Text" xml:space="preserve"><value>ดาวน์โหลด</value></data>
+  <data name="SettingsNvidiaNotNowText.Text" xml:space="preserve"><value>ไม่ใช่ตอนนี้</value></data>
+  <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใช้ Vulkan ต่อไปก่อนและซ่อนการแจ้งเตือนนี้</value></data>
+  <data name="SettingsNvidiaNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ใช้ Vulkan ต่อไปก่อนและซ่อนการแจ้งเตือนนี้</value></data>
+  <data name="SettingsDetectedCardsHeader.Text" xml:space="preserve"><value>การ์ดจอที่ตรวจพบ</value></data>
+  <data name="SettingsHardwareNoGpu.Text" xml:space="preserve"><value>ไม่พบการ์ดจอที่รองรับ โมเดลจะทำงานบนโปรเซสเซอร์</value></data>
+  <data name="SettingsChatBackend.Header" xml:space="preserve"><value>แบ็กเอนด์เอนจินแชท</value></data>
+  <data name="SettingsChatBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกแบ็กเอนด์ที่เอนจินแชทต้องการใช้ อัตโนมัติจะใช้ CUDA ตามด้วย Vulkan แล้วจึงใช้โปรเซสเซอร์</value></data>
+  <data name="SettingsGenerationBackend.Header" xml:space="preserve"><value>แบ็กเอนด์เอนจินภาพและวิดีโอ</value></data>
+  <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกแบ็กเอนด์ที่เอนจินภาพและวิดีโอต้องการใช้ อัตโนมัติจะใช้ CUDA ตามด้วย Vulkan แล้วจึงใช้โปรเซสเซอร์</value></data>
+  <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>การดาวน์โหลดเอนจิน</value></data>
+  <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>สื่อ</value></data>
+  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>ตัวเข้ารหัสวิดีโอเริ่มต้นและการตั้งค่าคุณภาพสำหรับเอาต์พุต MP4 และการรวมวิดีโอ</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>เครื่องมือวิดีโอไม่พร้อมใช้งานบนอุปกรณ์นี้</value></data>
-  <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
-  <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose Automatic or a specific encoder verified on this PC</value></data>
-  <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>
-  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>H.264 plays everywhere. HEVC files may need the HEVC Video Extensions on some Windows PCs.</value></data>
-  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>H.264 plays everywhere. HEVC files may need the HEVC Video Extensions on some Windows PCs.</value></data>
-  <data name="SettingsMediaPreset.Header" xml:space="preserve"><value>Preset</value></data>
-  <data name="SettingsMediaPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Balance encoding speed against file size and quality</value></data>
-  <data name="SettingsMediaRateMode.Header" xml:space="preserve"><value>Rate control</value></data>
-  <data name="SettingsMediaRateMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Choose constant quality or a target bitrate</value></data>
-  <data name="SettingsMediaQuality.Header" xml:space="preserve"><value>Quality</value></data>
-  <data name="SettingsMediaQuality.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Higher values keep more detail and make larger files</value></data>
-  <data name="SettingsMediaBitrate.Header" xml:space="preserve"><value>Target bitrate (kbps)</value></data>
-  <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Target video bitrate in kilobits per second</value></data>
-  <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>ตัวเข้ารหัส</value></data>
+  <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกอัตโนมัติหรือตัวเข้ารหัสเฉพาะที่ตรวจสอบแล้วบนพีซีนี้</value></data>
+  <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>ตัวแปลงสัญญาณ</value></data>
+  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>H.264 เล่นได้ทุกที่ ไฟล์ HEVC อาจต้องใช้ส่วนขยายวิดีโอ HEVC บนพีซี Windows บางเครื่อง</value></data>
+  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>H.264 เล่นได้ทุกที่ ไฟล์ HEVC อาจต้องใช้ส่วนขยายวิดีโอ HEVC บนพีซี Windows บางเครื่อง</value></data>
+  <data name="SettingsMediaPreset.Header" xml:space="preserve"><value>ค่าที่ตั้งล่วงหน้า</value></data>
+  <data name="SettingsMediaPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ปรับสมดุลความเร็วการเข้ารหัสกับขนาดไฟล์และคุณภาพ</value></data>
+  <data name="SettingsMediaRateMode.Header" xml:space="preserve"><value>การควบคุมอัตรา</value></data>
+  <data name="SettingsMediaRateMode.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกคุณภาพคงที่หรือบิตเรตเป้าหมาย</value></data>
+  <data name="SettingsMediaQuality.Header" xml:space="preserve"><value>คุณภาพ</value></data>
+  <data name="SettingsMediaQuality.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค่าที่สูงขึ้นจะเก็บรายละเอียดมากขึ้นและทำให้ไฟล์มีขนาดใหญ่ขึ้น</value></data>
+  <data name="SettingsMediaBitrate.Header" xml:space="preserve"><value>บิตเรตเป้าหมาย (kbps)</value></data>
+  <data name="SettingsMediaBitrate.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>บิตเรตวิดีโอเป้าหมายเป็นกิโลบิตต่อวินาที</value></data>
+  <data name="Vm_Hw_Backend_Auto" xml:space="preserve"><value>อัตโนมัติ</value></data>
   <data name="Vm_Hw_Backend_Cuda" xml:space="preserve"><value>NVIDIA CUDA</value></data>
   <data name="Vm_Hw_Backend_Vulkan" xml:space="preserve"><value>ใช้ GPU (Vulkan)</value></data>
-  <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>Processor</value></data>
-  <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>Graphics memory unknown</value></data>
-  <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · Driver {1}</value></data>
-  <data name="Vm_Hw_SacBlocked" xml:space="preserve"><value>Blocked by Windows Smart App Control. Built-in signed engines continue to work.</value></data>
-  <data name="Vm_Hw_NvidiaOffer" xml:space="preserve"><value>An NVIDIA graphics card was detected. Download the optional CUDA engine build for faster performance, or keep using Vulkan.</value></data>
-  <data name="Vm_Hw_Flavour_Blocked" xml:space="preserve"><value>Blocked by Windows</value></data>
-  <data name="Vm_Hw_Flavour_Downloading" xml:space="preserve"><value>Downloading {0}%</value></data>
-  <data name="Vm_Hw_Flavour_Installed" xml:space="preserve"><value>Installed</value></data>
-  <data name="Vm_Hw_Flavour_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
-  <data name="Vm_Hw_Flavour_NotInstalled" xml:space="preserve"><value>Not installed</value></data>
-  <data name="Vm_Hw_Flavour_Download" xml:space="preserve"><value>Download</value></data>
-  <data name="Vm_Hw_Flavour_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Vm_Hw_Flavour_Remove" xml:space="preserve"><value>Remove</value></data>
-  <data name="Vm_Hw_Flavour_Size" xml:space="preserve"><value>Download {0}</value></data>
-  <data name="Vm_Hw_Flavour_Licence" xml:space="preserve"><value>Licence: {0}</value></data>
-  <data name="Vm_Hw_Flavour_MinDriver" xml:space="preserve"><value>Needs driver {0} or later</value></data>
+  <data name="Vm_Hw_Backend_Cpu" xml:space="preserve"><value>โปรเซสเซอร์</value></data>
+  <data name="Vm_Hw_VramUnknown" xml:space="preserve"><value>ไม่ทราบหน่วยความจำกราฟิก</value></data>
+  <data name="Vm_Hw_GpuDetail" xml:space="preserve"><value>{0} · ไดรเวอร์ {1}</value></data>
+  <data name="Vm_Hw_SacBlocked" xml:space="preserve"><value>ถูกบล็อกโดย Windows Smart App Control เอนจินในตัวที่มีลายเซ็นยังคงทำงานได้</value></data>
+  <data name="Vm_Hw_NvidiaOffer" xml:space="preserve"><value>ตรวจพบการ์ดจอ NVIDIA ดาวน์โหลดเอนจิน CUDA เสริมเพื่อประสิทธิภาพที่เร็วขึ้น หรือใช้ Vulkan ต่อไป</value></data>
+  <data name="Vm_Hw_Flavour_Blocked" xml:space="preserve"><value>ถูกบล็อกโดย Windows</value></data>
+  <data name="Vm_Hw_Flavour_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลด {0}%</value></data>
+  <data name="Vm_Hw_Flavour_Installed" xml:space="preserve"><value>ติดตั้งแล้ว</value></data>
+  <data name="Vm_Hw_Flavour_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
+  <data name="Vm_Hw_Flavour_NotInstalled" xml:space="preserve"><value>ไม่ได้ติดตั้ง</value></data>
+  <data name="Vm_Hw_Flavour_Download" xml:space="preserve"><value>ดาวน์โหลด</value></data>
+  <data name="Vm_Hw_Flavour_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Vm_Hw_Flavour_Remove" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Vm_Hw_Flavour_Size" xml:space="preserve"><value>ดาวน์โหลด {0}</value></data>
+  <data name="Vm_Hw_Flavour_Licence" xml:space="preserve"><value>สัญญาอนุญาต: {0}</value></data>
+  <data name="Vm_Hw_Flavour_MinDriver" xml:space="preserve"><value>ต้องใช้ไดรเวอร์ {0} ขึ้นไป</value></data>
   <data name="Vm_Hw_Flavour_ActionAuto" xml:space="preserve"><value>{0} {1}</value></data>
-  <data name="Vm_Hw_RemoveTitle" xml:space="preserve"><value>Remove engine flavour?</value></data>
-  <data name="Vm_Hw_RemoveBody" xml:space="preserve"><value>This removes the downloaded files for {0}. Built-in engines are not affected.</value></data>
-  <data name="Vm_Hw_CudaNoticeTitle" xml:space="preserve"><value>NVIDIA CUDA runtime notice</value></data>
-  <data name="Vm_Hw_CudaNoticeBody" xml:space="preserve"><value>This download includes the NVIDIA CUDA runtime libraries redistributed under the NVIDIA CUDA EULA. Continue with the download?</value></data>
-  <data name="Vm_Media_Encoder_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Vm_Hw_RemoveTitle" xml:space="preserve"><value>ลบรุ่นย่อยของเอนจินหรือไม่?</value></data>
+  <data name="Vm_Hw_RemoveBody" xml:space="preserve"><value>การดำเนินการนี้จะลบไฟล์ที่ดาวน์โหลดสำหรับ {0} เอนจินในตัวจะไม่ได้รับผลกระทบ</value></data>
+  <data name="Vm_Hw_CudaNoticeTitle" xml:space="preserve"><value>ประกาศรันไทม์ NVIDIA CUDA</value></data>
+  <data name="Vm_Hw_CudaNoticeBody" xml:space="preserve"><value>การดาวน์โหลดนี้รวมไลบรารีรันไทม์ NVIDIA CUDA ที่เผยแพร่ภายใต้ NVIDIA CUDA EULA ต้องการดาวน์โหลดต่อหรือไม่?</value></data>
+  <data name="Vm_Media_Encoder_Auto" xml:space="preserve"><value>อัตโนมัติ</value></data>
   <data name="Vm_Media_Codec_H264" xml:space="preserve"><value>H.264</value></data>
   <data name="Vm_Media_Codec_Hevc" xml:space="preserve"><value>HEVC</value></data>
   <data name="Vm_Media_Codec_Av1" xml:space="preserve"><value>AV1</value></data>
   <data name="Vm_Media_Codec_Vp9" xml:space="preserve"><value>VP9</value></data>
-  <data name="Vm_Media_Preset_Fast" xml:space="preserve"><value>Fast</value></data>
-  <data name="Vm_Media_Preset_Balanced" xml:space="preserve"><value>Balanced</value></data>
-  <data name="Vm_Media_Preset_Best" xml:space="preserve"><value>Best</value></data>
-  <data name="Vm_Media_Mode_Quality" xml:space="preserve"><value>Quality</value></data>
-  <data name="Vm_Media_Mode_Bitrate" xml:space="preserve"><value>Bitrate</value></data>
+  <data name="Vm_Media_Preset_Fast" xml:space="preserve"><value>เร็ว</value></data>
+  <data name="Vm_Media_Preset_Balanced" xml:space="preserve"><value>สมดุล</value></data>
+  <data name="Vm_Media_Preset_Best" xml:space="preserve"><value>ดีที่สุด</value></data>
+  <data name="Vm_Media_Mode_Quality" xml:space="preserve"><value>คุณภาพ</value></data>
+  <data name="Vm_Media_Mode_Bitrate" xml:space="preserve"><value>บิตเรต</value></data>
   <data name="Vm_Media_BitrateValue" xml:space="preserve"><value>{0} kbps</value></data>
-  <data name="ModelsOpenFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the models folder in File Explorer. You can choose a different folder in Settings.</value></data>
-  <data name="ModelsOpenFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open the models folder in File Explorer. You can choose a different folder in Settings.</value></data>
-  <data name="ModelsOpenFolderLabel.Text" xml:space="preserve"><value>Open folder</value></data>
-  <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
-  <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scan for unfinished downloads, old copies, or damaged files you can safely remove</value></data>
-  <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>Free up space</value></data>
+  <data name="ModelsOpenFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดโฟลเดอร์โมเดลใน File Explorer คุณสามารถเลือกโฟลเดอร์อื่นได้ในการตั้งค่า</value></data>
+  <data name="ModelsOpenFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดโฟลเดอร์โมเดลใน File Explorer คุณสามารถเลือกโฟลเดอร์อื่นได้ในการตั้งค่า</value></data>
+  <data name="ModelsOpenFolderLabel.Text" xml:space="preserve"><value>เปิดโฟลเดอร์</value></data>
+  <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สแกนหาไฟล์ดาวน์โหลดไม่สมบูรณ์ สำเนาเก่า หรือไฟล์เสียหายที่สามารถลบได้อย่างปลอดภัย</value></data>
+  <data name="ModelsFreeUpBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สแกนหาไฟล์ดาวน์โหลดไม่สมบูรณ์ สำเนาเก่า หรือไฟล์เสียหายที่สามารถลบได้อย่างปลอดภัย</value></data>
+  <data name="ModelsFreeUpLabel.Text" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง</value></data>
   <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>สำหรับโมเดลที่มีหลายส่วน ให้เลือกส่วนใดก็ได้ ระบบจะค้นหาส่วนที่เหลือให้คุณโดยอัตโนมัติ</value></data>
   <data name="ModelsAddOwnBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สำหรับโมเดลที่มีหลายส่วน ให้เลือกส่วนใดก็ได้ ระบบจะค้นหาส่วนที่เหลือให้คุณโดยอัตโนมัติ</value></data>
-  <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>Add model</value></data>
-  <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
-  <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Only files this app created are removed. Models you use and files you added are never touched.</value></data>
-  <data name="ModelDownloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download this model to your PC</value></data>
-  <data name="ModelDownloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download this model to your PC</value></data>
-  <data name="ModelDownloadLabel.Text" xml:space="preserve"><value>Download</value></data>
-  <data name="ModelPauseBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pause this download</value></data>
-  <data name="ModelPauseBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Pause this download</value></data>
-  <data name="ModelPauseLabel.Text" xml:space="preserve"><value>Pause</value></data>
-  <data name="ModelResumeBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Resume downloading from where it paused</value></data>
-  <data name="ModelResumeBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Resume downloading from where it paused</value></data>
-  <data name="ModelResumeLabel.Text" xml:space="preserve"><value>Resume</value></data>
-  <data name="ModelCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cancel this download and remove its partial file</value></data>
-  <data name="ModelCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Cancel this download and remove its partial file</value></data>
-  <data name="ModelCancelLabel.Text" xml:space="preserve"><value>Cancel</value></data>
-  <data name="ModelUseBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Make this the active model for its capability</value></data>
-  <data name="ModelUseBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Make this the active model for its capability</value></data>
-  <data name="ModelUseLabel.Text" xml:space="preserve"><value>Use</value></data>
-  <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download a fresh copy of this damaged model</value></data>
-  <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download a fresh copy of this damaged model</value></data>
-  <data name="ModelRedownloadLabel.Text" xml:space="preserve"><value>Download again</value></data>
-  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop checking this model&apos;s files</value></data>
-  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop checking this model&apos;s files</value></data>
-  <data name="ModelCancelCheckLabel.Text" xml:space="preserve"><value>Stop checking</value></data>
-  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>More model actions</value></data>
-  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>More actions</value></data>
-  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check files, show in folder, or remove this model</value></data>
-  <data name="ModelCheckMenuItem.Text" xml:space="preserve"><value>Check files</value></data>
-  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verify this model&apos;s files against the signed catalogue</value></data>
-  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verify this model&apos;s files against the signed catalogue</value></data>
-  <data name="ModelShowInFolderMenuItem.Text" xml:space="preserve"><value>Show in folder</value></data>
-  <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open File Explorer with this model selected</value></data>
-  <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open File Explorer with this model selected</value></data>
-  <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Stop using</value></data>
-  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
-  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
+  <data name="ModelsAddOwnLabel.Text" xml:space="preserve"><value>เพิ่มโมเดล</value></data>
+  <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>จะลบเฉพาะไฟล์ที่แอปนี้สร้างขึ้นเท่านั้น โมเดลที่คุณใช้และไฟล์ที่คุณเพิ่มจะไม่ถูกแตะต้อง</value></data>
+  <data name="ModelsCleanupConfirmBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>จะลบเฉพาะไฟล์ที่แอปนี้สร้างขึ้นเท่านั้น โมเดลที่คุณใช้และไฟล์ที่คุณเพิ่มจะไม่ถูกแตะต้อง</value></data>
+  <data name="ModelDownloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดาวน์โหลดโมเดลนี้ลงในพีซีของคุณ</value></data>
+  <data name="ModelDownloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ดาวน์โหลดโมเดลนี้ลงในพีซีของคุณ</value></data>
+  <data name="ModelDownloadLabel.Text" xml:space="preserve"><value>ดาวน์โหลด</value></data>
+  <data name="ModelPauseBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>หยุดการดาวน์โหลดนี้ชั่วคราว</value></data>
+  <data name="ModelPauseBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>หยุดการดาวน์โหลดนี้ชั่วคราว</value></data>
+  <data name="ModelPauseLabel.Text" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="ModelResumeBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดาวน์โหลดต่อจากจุดที่หยุดชั่วคราว</value></data>
+  <data name="ModelResumeBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ดาวน์โหลดต่อจากจุดที่หยุดชั่วคราว</value></data>
+  <data name="ModelResumeLabel.Text" xml:space="preserve"><value>ทำต่อ</value></data>
+  <data name="ModelCancelBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ยกเลิกการดาวน์โหลดนี้และลบไฟล์ที่ดาวน์โหลดค้างไว้</value></data>
+  <data name="ModelCancelBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ยกเลิกการดาวน์โหลดนี้และลบไฟล์ที่ดาวน์โหลดค้างไว้</value></data>
+  <data name="ModelCancelLabel.Text" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="ModelUseBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตั้งโมเดลนี้เป็นโมเดลหลักสำหรับความสามารถนี้</value></data>
+  <data name="ModelUseBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตั้งโมเดลนี้เป็นโมเดลหลักสำหรับความสามารถนี้</value></data>
+  <data name="ModelUseLabel.Text" xml:space="preserve"><value>ใช้งาน</value></data>
+  <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดาวน์โหลดสำเนาใหม่ของโมเดลที่เสียหายนี้</value></data>
+  <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ดาวน์โหลดสำเนาใหม่ของโมเดลที่เสียหายนี้</value></data>
+  <data name="ModelRedownloadLabel.Text" xml:space="preserve"><value>ดาวน์โหลดอีกครั้ง</value></data>
+  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>หยุดตรวจสอบไฟล์ของโมเดลนี้</value></data>
+  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>หยุดตรวจสอบไฟล์ของโมเดลนี้</value></data>
+  <data name="ModelCancelCheckLabel.Text" xml:space="preserve"><value>หยุดการตรวจสอบ</value></data>
+  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>การดำเนินการโมเดลเพิ่มเติม</value></data>
+  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การดำเนินการเพิ่มเติม</value></data>
+  <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบไฟล์ แสดงในโฟลเดอร์ หรือลบโมเดลนี้</value></data>
+  <data name="ModelCheckMenuItem.Text" xml:space="preserve"><value>ตรวจสอบไฟล์</value></data>
+  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบไฟล์ของโมเดลนี้กับแค็ตตาล็อกที่มีลายเซ็น</value></data>
+  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบไฟล์ของโมเดลนี้กับแค็ตตาล็อกที่มีลายเซ็น</value></data>
+  <data name="ModelShowInFolderMenuItem.Text" xml:space="preserve"><value>แสดงในโฟลเดอร์</value></data>
+  <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิด File Explorer โดยเลือกโมเดลนี้ไว้</value></data>
+  <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิด File Explorer โดยเลือกโมเดลนี้ไว้</value></data>
+  <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>หยุดใช้งาน</value></data>
+  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>นำโมเดลนี้ออกจากรายการโดยไม่ลบไฟล์</value></data>
+  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>นำโมเดลนี้ออกจากรายการโดยไม่ลบไฟล์</value></data>
   <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>ลบโมเดล</value></data>
-  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
-  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
-  <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
-  <data name="ModelsProfilesTitle.Text" xml:space="preserve"><value>Task profiles</value></data>
-  <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prefer the fastest, lightest installed model</value></data>
-  <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prefer the fastest, lightest installed model</value></data>
-  <data name="ModelsProfileFastLabel.Text" xml:space="preserve"><value>Fast</value></data>
-  <data name="ModelsProfileBalancedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Use the recommended balance of speed and quality</value></data>
-  <data name="ModelsProfileBalancedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Use the recommended balance of speed and quality</value></data>
-  <data name="ModelsProfileBalancedLabel.Text" xml:space="preserve"><value>Balanced</value></data>
-  <data name="ModelsProfileBestBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prefer the highest-quality installed model that fits this PC</value></data>
-  <data name="ModelsProfileBestBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Prefer the highest-quality installed model that fits this PC</value></data>
-  <data name="ModelsProfileBestLabel.Text" xml:space="preserve"><value>Best</value></data>
-  <data name="Vm_ProfileFast" xml:space="preserve"><value>Fast</value></data>
-  <data name="Vm_ProfileBalanced" xml:space="preserve"><value>Balanced</value></data>
-  <data name="Vm_ProfileBest" xml:space="preserve"><value>Best</value></data>
-  <data name="Vm_ProfileCapChat" xml:space="preserve"><value>Chat</value></data>
-  <data name="Vm_ProfileCapChatTip" xml:space="preserve"><value>Everyday chat, writing, and summaries across Portal apps</value></data>
-  <data name="Vm_ProfileCapCoding" xml:space="preserve"><value>Coding</value></data>
-  <data name="Vm_ProfileCapCodingTip" xml:space="preserve"><value>Code review, generation, and technical explanations</value></data>
-  <data name="Vm_ProfileCapVision" xml:space="preserve"><value>Vision</value></data>
-  <data name="Vm_ProfileCapVisionTip" xml:space="preserve"><value>Reading images, screenshots, and scanned pages</value></data>
-  <data name="Vm_ProfileCapSearch" xml:space="preserve"><value>Embeddings</value></data>
-  <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Fast semantic search and document matching</value></data>
+  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ย้ายไฟล์ของโมเดลนี้ไปที่ถังรีไซเคิล</value></data>
+  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ย้ายไฟล์ของโมเดลนี้ไปที่ถังรีไซเคิล</value></data>
+  <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>โปรไฟล์โมเดลตามประเภทงาน</value></data>
+  <data name="ModelsProfilesTitle.Text" xml:space="preserve"><value>โปรไฟล์งาน</value></data>
+  <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกใช้โมเดลที่ติดตั้งแล้วซึ่งเร็วและเบาที่สุด</value></data>
+  <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกใช้โมเดลที่ติดตั้งแล้วซึ่งเร็วและเบาที่สุด</value></data>
+  <data name="ModelsProfileFastLabel.Text" xml:space="preserve"><value>เร็ว</value></data>
+  <data name="ModelsProfileBalancedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใช้ความสมดุลระหว่างความเร็วและคุณภาพที่แนะนำ</value></data>
+  <data name="ModelsProfileBalancedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ใช้ความสมดุลระหว่างความเร็วและคุณภาพที่แนะนำ</value></data>
+  <data name="ModelsProfileBalancedLabel.Text" xml:space="preserve"><value>สมดุล</value></data>
+  <data name="ModelsProfileBestBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกใช้โมเดลที่ติดตั้งแล้วคุณภาพสูงสุดที่เหมาะกับพีซีนี้</value></data>
+  <data name="ModelsProfileBestBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกใช้โมเดลที่ติดตั้งแล้วคุณภาพสูงสุดที่เหมาะกับพีซีนี้</value></data>
+  <data name="ModelsProfileBestLabel.Text" xml:space="preserve"><value>ดีที่สุด</value></data>
+  <data name="Vm_ProfileFast" xml:space="preserve"><value>เร็ว</value></data>
+  <data name="Vm_ProfileBalanced" xml:space="preserve"><value>สมดุล</value></data>
+  <data name="Vm_ProfileBest" xml:space="preserve"><value>ดีที่สุด</value></data>
+  <data name="Vm_ProfileCapChat" xml:space="preserve"><value>แชท</value></data>
+  <data name="Vm_ProfileCapChatTip" xml:space="preserve"><value>แชทประจำวัน การเขียน และสรุปเนื้อหาในแอป Portal</value></data>
+  <data name="Vm_ProfileCapCoding" xml:space="preserve"><value>เขียนโค้ด</value></data>
+  <data name="Vm_ProfileCapCodingTip" xml:space="preserve"><value>การตรวจสอบโค้ด การสร้างโค้ด และคำอธิบายทางเทคนิค</value></data>
+  <data name="Vm_ProfileCapVision" xml:space="preserve"><value>วิชัน</value></data>
+  <data name="Vm_ProfileCapVisionTip" xml:space="preserve"><value>การอ่านรูปภาพ ภาพหน้าจอ และหน้าที่สแกน</value></data>
+  <data name="Vm_ProfileCapSearch" xml:space="preserve"><value>เอ็มเบ็ดดิง</value></data>
+  <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>การค้นหาเชิงความหมายและการจับคู่เอกสารอย่างรวดเร็ว</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
-  <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>No installed model yet</value></data>
+  <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>ยังไม่มีโมเดลที่ติดตั้ง</value></data>
   <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
   <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
-  <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>โปรไฟล์: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
-  <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Command palette</value></data>
-  <data name="MenuFeedback.Text" xml:space="preserve"><value>Send feedback</value></data>
-  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the command palette (Ctrl+K)</value></data>
-  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Command palette</value></data>
-  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Search pages, task profiles, and actions (Ctrl+K)</value></data>
-  <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>Search commands</value></data>
-  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Find a page, model profile, or commandâ€¦ (&gt; commands, @ pages)</value></data>
-  <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Command palette search</value></data>
-  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Use Up/Down to choose, Enter to run, Esc to close. Type &gt; for commands or @ for pages.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No matching command for &apos;{0}&apos;. Press Esc to close or clear your search.</value></data>
-  <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pages</value></data>
-  <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Task profiles</value></data>
-  <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Actions</value></data>
-  <data name="Vm_PalettePageHome" xml:space="preserve"><value>Go to Home</value></data>
-  <data name="Vm_PalettePageModels" xml:space="preserve"><value>Go to Models</value></data>
-  <data name="Vm_PalettePageApps" xml:space="preserve"><value>Go to Apps</value></data>
-  <data name="Vm_PalettePageDevices" xml:space="preserve"><value>Go to Devices</value></data>
-  <data name="Vm_PalettePageTryIt" xml:space="preserve"><value>Go to Try it</value></data>
-  <data name="Vm_PalettePageSettings" xml:space="preserve"><value>Go to Settings</value></data>
-  <data name="Vm_PalettePageAbout" xml:space="preserve"><value>Go to About</value></data>
-  <data name="Vm_PalettePageWhatsNew" xml:space="preserve"><value>What&apos;s new</value></data>
-  <data name="Vm_PaletteSetProfile" xml:space="preserve"><value>Set {0} profile to {1}</value></data>
-  <data name="Vm_PaletteLoadModel" xml:space="preserve"><value>Load chat model</value></data>
-  <data name="Vm_PaletteUnloadModel" xml:space="preserve"><value>Unload chat model</value></data>
-  <data name="Vm_PaletteShortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
-  <data name="Vm_PaletteFeedback" xml:space="preserve"><value>Send feedback</value></data>
-  <data name="TrayActiveJobLabel.Text" xml:space="preserve"><value>Now running</value></data>
-  <data name="TrayOpenBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open the Portal AI Host window</value></data>
-  <data name="TrayOpenBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open the Portal AI Host window</value></data>
-  <data name="TrayOpenLabel.Text" xml:space="preserve"><value>Open app</value></data>
-  <data name="TrayUnloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Unload the active model to free memory</value></data>
-  <data name="TrayUnloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Unload the active model to free memory</value></data>
-  <data name="TrayUnloadLabel.Text" xml:space="preserve"><value>Unload</value></data>
-  <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Load the active model into memory</value></data>
-  <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Load the active model into memory</value></data>
-  <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Load</value></data>
+  <data name="MenuCommandPalette.Text" xml:space="preserve"><value>แผงคำสั่ง</value></data>
+  <data name="MenuFeedback.Text" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
+  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดแผงคำสั่ง (Ctrl+K)</value></data>
+  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>แผงคำสั่ง</value></data>
+  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ค้นหาหน้า โปรไฟล์งาน และการดำเนินการ (Ctrl+K)</value></data>
+  <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>ค้นหาคำสั่ง</value></data>
+  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>ค้นหาหน้า โปรไฟล์โมเดล หรือคำสั่ง… (&gt; คำสั่ง, @ หน้า)</value></data>
+  <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาในแผงคำสั่ง</value></data>
+  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>ใช้ปุ่มขึ้น/ลงเพื่อเลือก Enter เพื่อเรียกใช้ Esc เพื่อปิด พิมพ์ &gt; สำหรับคำสั่ง หรือ @ สำหรับหน้า</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>ไม่พบคำสั่งที่ตรงกับ '{0}' กด Esc เพื่อปิดหรือล้างการค้นหา</value></data>
+  <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>หน้า</value></data>
+  <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>โปรไฟล์งาน</value></data>
+  <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>การดำเนินการ</value></data>
+  <data name="Vm_PalettePageHome" xml:space="preserve"><value>ไปที่หน้าหลัก</value></data>
+  <data name="Vm_PalettePageModels" xml:space="preserve"><value>ไปที่โมเดล</value></data>
+  <data name="Vm_PalettePageApps" xml:space="preserve"><value>ไปที่แอป</value></data>
+  <data name="Vm_PalettePageDevices" xml:space="preserve"><value>ไปที่อุปกรณ์</value></data>
+  <data name="Vm_PalettePageTryIt" xml:space="preserve"><value>ไปที่ลองใช้งาน</value></data>
+  <data name="Vm_PalettePageSettings" xml:space="preserve"><value>ไปที่การตั้งค่า</value></data>
+  <data name="Vm_PalettePageAbout" xml:space="preserve"><value>ไปที่เกี่ยวกับ</value></data>
+  <data name="Vm_PalettePageWhatsNew" xml:space="preserve"><value>มีอะไรใหม่</value></data>
+  <data name="Vm_PaletteSetProfile" xml:space="preserve"><value>ตั้งค่าโปรไฟล์ {0} เป็น {1}</value></data>
+  <data name="Vm_PaletteLoadModel" xml:space="preserve"><value>โหลดโมเดลแชท</value></data>
+  <data name="Vm_PaletteUnloadModel" xml:space="preserve"><value>ยกเลิกการโหลดโมเดลแชท</value></data>
+  <data name="Vm_PaletteShortcuts" xml:space="preserve"><value>แป้นพิมพ์ลัด</value></data>
+  <data name="Vm_PaletteFeedback" xml:space="preserve"><value>ส่งข้อเสนอแนะ</value></data>
+  <data name="TrayActiveJobLabel.Text" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="TrayOpenBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าต่าง Portal AI Host</value></data>
+  <data name="TrayOpenBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าต่าง Portal AI Host</value></data>
+  <data name="TrayOpenLabel.Text" xml:space="preserve"><value>เปิดแอป</value></data>
+  <data name="TrayUnloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ยกเลิกการโหลดโมเดลที่ใช้งานอยู่เพื่อคืนหน่วยความจำ</value></data>
+  <data name="TrayUnloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ยกเลิกการโหลดโมเดลที่ใช้งานอยู่เพื่อคืนหน่วยความจำ</value></data>
+  <data name="TrayUnloadLabel.Text" xml:space="preserve"><value>ยกเลิกการโหลด</value></data>
+  <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>โหลดโมเดลที่ใช้งานอยู่เข้าสู่หน่วยความจำ</value></data>
+  <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>โหลดโมเดลที่ใช้งานอยู่เข้าสู่หน่วยความจำ</value></data>
+  <data name="TrayLoadLabel.Text" xml:space="preserve"><value>โหลด</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
   <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
-  <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Pause {0}</value></data>
-  <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Pause active app</value></data>
-  <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Cancel active generation</value></data>
-  <data name="Vm_LivePendingPause" xml:space="preserve"><value>Pausingâ€¦</value></data>
-  <data name="Vm_LivePauseFailed" xml:space="preserve"><value>Could not pause this app: {0}</value></data>
-  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Cancellingâ€¦</value></data>
-  <data name="Vm_LiveCancelFailed" xml:space="preserve"><value>Could not cancel generation: {0}</value></data>
+  <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>หยุด {0} ชั่วคราว</value></data>
+  <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>หยุดแอปที่กำลังทำงานชั่วคราว</value></data>
+  <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>ยกเลิกการสร้างที่กำลังทำงาน</value></data>
+  <data name="Vm_LivePendingPause" xml:space="preserve"><value>กำลังหยุดชั่วคราว…</value></data>
+  <data name="Vm_LivePauseFailed" xml:space="preserve"><value>ไม่สามารถหยุดแอปนี้ชั่วคราวได้: {0}</value></data>
+  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>กำลังยกเลิก…</value></data>
+  <data name="Vm_LiveCancelFailed" xml:space="preserve"><value>ไม่สามารถยกเลิกการสร้างได้: {0}</value></data>
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>ดาวน์โหลดเอนจิน</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>เอนจินเสริมที่ทำให้ AI ของคุณเร็วขึ้นหรือเก่งขึ้น ดาวน์โหลดเฉพาะที่ต้องการ ทุกเอนจินจะถูกตรวจสอบก่อนใช้งานและไม่เขียนทับไฟล์ที่คุณมีอยู่</value></data>
   <data name="SettingsEngineDownloadText.Text" xml:space="preserve"><value>ดาวน์โหลด</value></data>
@@ -1791,23 +1791,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Music_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
   <data name="Vm_Music_NoModelNote" xml:space="preserve"><value>ยังไม่ได้ติดตั้งโมเดล การสร้างเพลงจะปรากฏที่นี่เมื่อมีโมเดลพร้อมใช้งาน</value></data>
   <data name="Vm_Music_Code" xml:space="preserve"><value>รหัสสถานะ: {0}</value></data>
-  <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>Settings</value></data>
-  <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>Settings: {0}</value></data>
-  <data name="Vm_PalettePairDevice" xml:space="preserve"><value>Pair a device</value></data>
-  <data name="Vm_PaletteCreateToken" xml:space="preserve"><value>Create a tool token</value></data>
-  <data name="Vm_PaletteConnectEditor" xml:space="preserve"><value>Connect an editor (MCP)</value></data>
-  <data name="Vm_PaletteLookForApps" xml:space="preserve"><value>Look for apps (Works with)</value></data>
-  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pair a device</value></data>
-  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens Settings, Other devices, where you pair a phone or another PC with a code.</value></data>
-  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens Settings, Other devices, where you pair a phone or another PC with a code.</value></data>
-  <data name="DevicesPairText.Text" xml:space="preserve"><value>Pair a device</value></data>
-  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Create a tool token</value></data>
-  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens Settings, Tool access, where you make a token for a script or editor.</value></data>
-  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens Settings, Tool access, where you make a token for a script or editor.</value></data>
-  <data name="AppsCreateTokenText.Text" xml:space="preserve"><value>Create a tool token</value></data>
-  <data name="AppsGuide.Content" xml:space="preserve"><value>Open the guide</value></data>
-  <data name="AppsGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
-  <data name="AppsGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
+  <data name="Vm_PaletteGroupSettings" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="Vm_PaletteSettingsTopic" xml:space="preserve"><value>การตั้งค่า: {0}</value></data>
+  <data name="Vm_PalettePairDevice" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
+  <data name="Vm_PaletteCreateToken" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="Vm_PaletteConnectEditor" xml:space="preserve"><value>เชื่อมต่อโปรแกรมแก้ไข (MCP)</value></data>
+  <data name="Vm_PaletteLookForApps" xml:space="preserve"><value>ค้นหาแอป (ใช้งานร่วมกับ)</value></data>
+  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
+  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดการตั้งค่า &gt; อุปกรณ์อื่น เพื่อจับคู่โทรศัพท์หรือพีซีเครื่องอื่นด้วยรหัส</value></data>
+  <data name="DevicesPair.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดการตั้งค่า &gt; อุปกรณ์อื่น เพื่อจับคู่โทรศัพท์หรือพีซีเครื่องอื่นด้วยรหัส</value></data>
+  <data name="DevicesPairText.Text" xml:space="preserve"><value>จับคู่อุปกรณ์</value></data>
+  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดการตั้งค่า &gt; การเข้าถึงเครื่องมือ เพื่อสร้างโทเค็นสำหรับสคริปต์หรือโปรแกรมแก้ไข</value></data>
+  <data name="AppsCreateToken.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดการตั้งค่า &gt; การเข้าถึงเครื่องมือ เพื่อสร้างโทเค็นสำหรับสคริปต์หรือโปรแกรมแก้ไข</value></data>
+  <data name="AppsCreateTokenText.Text" xml:space="preserve"><value>สร้างโทเค็นเครื่องมือ</value></data>
+  <data name="AppsGuide.Content" xml:space="preserve"><value>เปิดคู่มือ</value></data>
+  <data name="AppsGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดคู่มือผู้ใช้ออนไลน์ในเบราว์เซอร์ของคุณ</value></data>
+  <data name="AppsGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดคู่มือผู้ใช้ออนไลน์ในเบราว์เซอร์ของคุณ</value></data>
   <data name="Vm_Wn24Title" xml:space="preserve"><value>หน้า “ทำงานร่วมกับ”</value></data>
   <data name="Vm_Wn24Body" xml:space="preserve"><value>การตั้งค่ามีหน้าใหม่ “ทำงานร่วมกับ” ซึ่งค้นหาแอป AI บนพีซีเครื่องนี้ เช่น Ollama, Jan, LM Studio และ Open WebUI เพื่อให้แอปอื่นใช้โมเดลของแอปเหล่านั้นผ่านโฮสต์ได้</value></data>
   <data name="Vm_Wn25Title" xml:space="preserve"><value>การเรียกเครื่องมือและที่ที่แชตทำงาน</value></data>
@@ -1818,23 +1818,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="NewBadgeText.Text" xml:space="preserve"><value>ใหม่</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ใหม่</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใหม่ในเวอร์ชันนี้</value></data>
-  <data name="SettingsMcpHeader.Text" xml:space="preserve"><value>Editors and chat apps (MCP)</value></data>
-  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP lets editors and chat apps that support it use your models. They start a small program (portal-ai-host-mcp) and use a tool token to ask the Host. Create a token with the chat and embeddings scopes, copy the setup into the app&apos;s MCP settings, then put your token where the snippet says.</value></data>
-  <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>Let an editor or chat app on this PC use your models through the Host. Copy the setup into its MCP settings.</value></data>
-  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copy config</value></data>
-  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
-  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
-  <data name="SettingsMcpCopyText.Text" xml:space="preserve"><value>Copy config</value></data>
-  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Create token for MCP</value></data>
-  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the create dialog with chat and embeddings ticked. You check it before the token is made.</value></data>
-  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the create dialog with chat and embeddings ticked. You check it before the token is made.</value></data>
-  <data name="SettingsMcpTokenText.Text" xml:space="preserve"><value>Create token</value></data>
-  <data name="SettingsMcpGuide.Content" xml:space="preserve"><value>User guide</value></data>
-  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
-  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
-  <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
-  <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
-  <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="SettingsMcpHeader.Text" xml:space="preserve"><value>โปรแกรมแก้ไขและแอปแชท (MCP)</value></data>
+  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP ช่วยให้โปรแกรมแก้ไขและแอปแชทที่รองรับสามารถใช้โมเดลของคุณได้ โดยจะเปิดโปรแกรมขนาดเล็ก (portal-ai-host-mcp) และใช้โทเค็นเครื่องมือเพื่อเรียก Host สร้างโทเค็นที่มีสิทธิ์ chat และ embeddings คัดลอกการตั้งค่าไปยังการตั้งค่า MCP ของแอป แล้วใส่โทเค็นในตำแหน่งที่ระบุ</value></data>
+  <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>อนุญาตให้โปรแกรมแก้ไขหรือแอปแชทบนพีซีนี้ใช้โมเดลของคุณผ่าน Host คัดลอกการตั้งค่าไปวางในการตั้งค่า MCP ของแอปนั้น</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>คัดลอกการตั้งค่า</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คัดลอกข้อความตั้งค่าสำหรับ MCP ของโปรแกรมแก้ไข โดยมีเส้นทางโปรแกรมและช่องสำหรับโทเค็นเครื่องมือของคุณ (ไม่รวมโทเค็น)</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คัดลอกข้อความตั้งค่าสำหรับ MCP ของโปรแกรมแก้ไข โดยมีเส้นทางโปรแกรมและช่องสำหรับโทเค็นเครื่องมือของคุณ (ไม่รวมโทเค็น)</value></data>
+  <data name="SettingsMcpCopyText.Text" xml:space="preserve"><value>คัดลอกการตั้งค่า</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สร้างโทเค็นสำหรับ MCP</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าต่างสร้างโดยเลือก chat และ embeddings ไว้ให้ คุณสามารถตรวจสอบก่อนสร้างโทเค็นได้</value></data>
+  <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดหน้าต่างสร้างโดยเลือก chat และ embeddings ไว้ให้ คุณสามารถตรวจสอบก่อนสร้างโทเค็นได้</value></data>
+  <data name="SettingsMcpTokenText.Text" xml:space="preserve"><value>สร้างโทเค็น</value></data>
+  <data name="SettingsMcpGuide.Content" xml:space="preserve"><value>คู่มือผู้ใช้</value></data>
+  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดคู่มือผู้ใช้ออนไลน์ในเบราว์เซอร์ของคุณ</value></data>
+  <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดคู่มือผู้ใช้ออนไลน์ในเบราว์เซอร์ของคุณ</value></data>
+  <data name="Vm_McpFound" xml:space="preserve"><value>โปรแกรมเซิร์ฟเวอร์: {0}</value></data>
+  <data name="Vm_McpMissing" xml:space="preserve"><value>ไม่พบโปรแกรมเซิร์ฟเวอร์ MCP อยู่ข้างแอปนี้ โปรแกรมนี้มาพร้อมกับรุ่นส่วนบุคคล</value></data>
+  <data name="Vm_McpCopied" xml:space="preserve"><value>คัดลอกแล้ว วางลงในการตั้งค่า MCP ของแอปแล้วเพิ่มโทเค็นเครื่องมือของคุณ</value></data>
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>งานล่าสุด</value>
   </data>
