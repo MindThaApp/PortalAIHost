@@ -39,7 +39,19 @@ public sealed class OvernightPipeTests
         }
 
         Assert.Equal(["Render #1", "Render #2"], report.Items.Select(i => i.Title));
-        Assert.Equal(OvernightQueueStates.WaitingQuietHours, Read(await client.ExchangeAsync(ControlTypes.OvernightGet, null)).State);
+        // The runner evaluates the schedule on its own tick, so the state follows the enqueue a moment later.
+        var state = "";
+        for (var attempt = 0; attempt < 100; attempt++)
+        {
+            state = Read(await client.ExchangeAsync(ControlTypes.OvernightGet, null)).State;
+            if (state == OvernightQueueStates.WaitingQuietHours)
+            {
+                break;
+            }
+            await Task.Delay(50);
+        }
+
+        Assert.Equal(OvernightQueueStates.WaitingQuietHours, state);
         Assert.False(report.KeepingAwake);
         Assert.DoesNotContain("copper", JsonSerializer.Serialize(report, AiHostJsonContext.Default.OvernightQueueReport));
         Assert.All(report.Items, i => Assert.Null(i.PayloadRef));
