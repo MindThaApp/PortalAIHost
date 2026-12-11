@@ -34,14 +34,15 @@ public sealed class UiFeaturesTests
     [Fact]
     public void NavigationShortcutsIncludeDevicesWithoutSkipping()
     {
-        Assert.Equal(5, ShellShortcuts.NavigationPages.Count);
+        Assert.Equal(6, ShellShortcuts.NavigationPages.Count);
         Assert.Equal("home", ShellShortcuts.PageForNumber(1));
         Assert.Equal("models", ShellShortcuts.PageForNumber(2));
         Assert.Equal("apps", ShellShortcuts.PageForNumber(3));
         Assert.Equal("devices", ShellShortcuts.PageForNumber(4));
         Assert.Equal("tryit", ShellShortcuts.PageForNumber(5));
+        Assert.Equal("suiteapps", ShellShortcuts.PageForNumber(6));
         Assert.Null(ShellShortcuts.PageForNumber(0));
-        Assert.Null(ShellShortcuts.PageForNumber(6));
+        Assert.Null(ShellShortcuts.PageForNumber(7));
     }
 
     [Fact]

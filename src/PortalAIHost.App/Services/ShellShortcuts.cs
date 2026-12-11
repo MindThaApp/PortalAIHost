@@ -9,7 +9,7 @@ public static class ShellShortcuts
 {
     public sealed record PageShortcut(int Number, string PageTag, string KeyLabel);
 
-    /// <summary>Ordered Ctrl+1..Ctrl+5 navigation bindings matching MainWindow's NavigationView menu.</summary>
+    /// <summary>Ordered Ctrl+1..Ctrl+6 navigation bindings matching MainWindow's NavigationView menu.</summary>
     public static IReadOnlyList<PageShortcut> NavigationPages { get; } =
     [
         new(1, "home", "Ctrl+1"),
@@ -17,6 +17,7 @@ public static class ShellShortcuts
         new(3, "apps", "Ctrl+3"),
         new(4, "devices", "Ctrl+4"),
         new(5, "tryit", "Ctrl+5"),
+        new(6, "suiteapps", "Ctrl+6"),
     ];
 
     public const string SettingsPageTag = "settings";
