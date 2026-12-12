@@ -14,8 +14,14 @@ public sealed partial class TryItPage : Page
         InitializeComponent();
         ViewModel.PropertyChanged += (_, e) =>
         {
-            // Keep the newest words in view while an answer streams in.
-            if (e.PropertyName == nameof(TryItViewModel.Reply) && ViewModel.IsBusy)
+            if (e.PropertyName == nameof(TryItViewModel.IsBusy))
+            {
+                AskButton.Visibility = ViewModel.IsBusy ? Visibility.Collapsed : Visibility.Visible;
+                StopButton.Visibility = ViewModel.IsBusy ? Visibility.Visible : Visibility.Collapsed;
+            }
+            // Keep the newest words in view while an answer streams in, but only if the reader is at the bottom.
+            if (e.PropertyName == nameof(TryItViewModel.Reply) && ViewModel.IsBusy
+                && Scroller.VerticalOffset >= Scroller.ScrollableHeight - 48)
                 Scroller.ChangeView(null, Scroller.ScrollableHeight, null, true);
         };
     }

@@ -986,4 +986,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="SettingsResetAppearance.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Put the appearance settings back to their defaults</value></data>
   <data name="HomeHealthExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Health checks</value></data>
+  <data name="TryItSendLabel.Text" xml:space="preserve"><value>Ask</value></data>
+  <data name="TryItStopLabel.Text" xml:space="preserve"><value>Stop</value></data>
+  <data name="TryItAskBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ask</value></data>
+  <data name="TryItAskBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send your question to the model (Ctrl+Enter)</value></data>
+  <data name="TryItAskBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send your question to the model (Ctrl+Enter)</value></data>
+  <data name="TryItStopBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stop</value></data>
+  <data name="TryItStopBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop the answer now</value></data>
+  <data name="TryItStopBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop the answer now</value></data>
 </root>
