@@ -825,6 +825,14 @@ public sealed class ResidencyStatus
     [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
     public bool GpuBudgetEnforced { get; set; }
 
+    /// <summary>Pool evictions recorded in the recent thrash window (default 5 minutes).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public int RecentEvictions { get; set; }
+
+    /// <summary>True when repeated recent evictions indicate the residency pool is thrashing.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
+    public bool IsThrashing { get; set; }
+
     public List<ResidentModelInfo> LoadedModels { get; set; } = [];
 }
 
