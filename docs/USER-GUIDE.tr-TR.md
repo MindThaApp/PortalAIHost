@@ -1,695 +1,698 @@
 # Portal AI Host: kullanıcı kılavuzu
 
-Portal AI Host, bilgisayarınızda bir yapay zeka modeli çalıştırır ve bunu Portal uygulamalarınızla paylaşır. Sorularınız ve
-dosyalarınız kendi cihazlarınızda kalır. Bu kılavuz uygulamanın her bölümünü, ayarların ne işe yaradığını ve bir sorun
-çıktığında ne yapmanız gerektiğini açıklar.
+Portal AI Host, yapay zeka modelini bilgisayarınızda çalıştırır ve Portal uygulamalarınızla paylaşır. Sorularınız ve dosyalarınız kendi
+makinenizde kalır. Bu kılavuz, uygulamanın her bölümünü, ayarlarının ne işe yaradığını ve bir sorunla karşılaştığınızda ne yapmanız gerektiğini açıklıyor.
 
-Bir resmin yer alması gereken yerler `[screenshot: ...]` (ekran görüntüsü: ...) olarak işaretlenmiştir.
+Resim konması gereken yerler `[screenshot: ...]` şeklinde işaretlenir.
 
-## Store sürümünün içerdikleri
+## Store sürümü neler içeriyor
 
-- Sohbet ve metin modellerini bilgisayarınıza indirip çalıştırın; bellek bütçesi ve yerleşim (ekran kartı, bellek veya işlemci) ayarlanabilir.
-- Bunları bu bilgisayardaki Portal uygulamalarıyla paylaşın; her uygulama için bir izin sorusu çıkar.
-- Ev ağınızdaki diğer cihazları eşleştirin ve bu bilgisayarın modellerini bir dizüstü bilgisayardan kullanın.
+- Sohbet ve metin modellerini PC'nizde indirin ve çalıştırın; bellek bütçesi ve yerleşim (ekran kartı, bellek veya işlemci) seçenekleriyle.
+- Bu PC'deki Portal uygulamalarıyla paylaşın; her uygulama için bir izin isteği çıkar.
+- Ev sunucularınızın ve cihazlarınızın yanıt verip vermediğini kontrol eden bir HomeLab sekmesi ve Portal eşlikçi uygulamaları için bir Uygulamalar sayfası.
+- Ev ağınızdaki diğer cihazları eşleştirin ve bir dizüstü bilgisayardan bu PC'nin modellerini kullanın.
 - Cihazlar sayfası: bir cihazı duraklatma, günlük sınırlar, sessiz saatler, her cihazın hangi modelleri kullanabileceği, oyun modu.
 - Güvenilen bir cihaz için aynı anda iki model.
-- Bildirimler, çökme raporları (varsayılan olarak açık, kapatılabilir) ve verileriniz kendi cihazlarınızda kalır.
+- Bildirimler, çökme raporları (varsayılan olarak açık, kapatılabilir) ve verilerinizin kendi makinelerinizde saklanması.
 
-- Intel ve AMD (x64) bilgisayarlarda görüntü ve video oluşturma, MP4 çıktısı, klip birleştirme ve video yükseltme.
-- Sesler: konuşmadan metne, sesli yanıtlar ve kısa bir kayıttan oluşturulan yeni bir ses; yalnızca konuşan kişi onay verdiğinde.
-  Sesler için Intel veya AMD (x64) bilgisayar gerekir.
-- Röle erişim anahtarı (bölüm 13); röle hizmeti artık güncellendi.
+- Intel ve AMD (x64) PC'lerde görüntü ve video oluşturma, MP4 çıktı ve klipleri birleştirme, video çözünürlük artırma.
+- Sesler: konuşmadan metne, sesli yanıtlar ve kısa bir kayıttan üretilen yeni bir ses; yalnızca konuşan kişi onay verdiğinde.
+  Sesler için Intel veya AMD (x64) bir PC gerekir.
+- Aktarma erişim anahtarı (bölüm 13); aktarma hizmeti güncellendiği için artık kullanılabilir.
 
-**Arm bilgisayarlarda henüz yok:** görüntü ve video oluşturma, video araçları ve sesler. Sohbet ve model paylaşımı her bilgisayardaki gibi çalışır.
-MP4 videolarındaki ses, Windows ile gelen ses kodlayıcıyı kullanır; bilgisayarınızda yoksa Ayarlar > Sistem > İsteğe bağlı özellikler altından Windows Media Feature Pack ekleyin.
+**Arm PC'lerde henüz yok:** görüntü ve video oluşturma, video araçları ve sesler. Sohbet ve model paylaşımı diğer PC'lerdeki gibi çalışır.
+MP4 videolarındaki ses, Windows'la birlikte gelen ses kodlayıcısını kullanır; PC'nizde bu yoksa Ayarlar > Sistem >
+İsteğe bağlı özellikler altında Windows Media Feature Pack'i ekleyin.
 
-**Fotoğraf kitaplıklarında anlama göre arama:** Host'u kullanan uygulamalar, resimleri ve sözcükleri ortak bir alanda tanımlamasını isteyebilir; böylece bir fotoğraf kitaplığı, fotoğraflarda ne olduğuna göre birçok dilde aranabilir. Bu yalnızca bu bilgisayarda gerçekleşir ve Intel veya AMD (x64) bilgisayar gerektirir.
+**Fotoğraf kitaplıklarını anlamıyla arama:** Host'u kullanan uygulamalar, ondan resimleri ve kelimeleri tek bir ortak alanda tanımlamasını isteyebilir. Böylece bir fotoğraf kitaplığı, fotoğraflarda ne olduğu üzerinden, birçok dilde aranabilir. Bu işlem yalnızca bu PC'de gerçekleşir ve Intel veya AMD (x64) bir PC gerektirir.
 
 ## İçindekiler
 
-1. Hızlı başlangıç
-2. Sistem gereksinimleri, kurulum, güncelleme, kaldırma
-3. Uygulamada gezinme
-4. Modeller
-5. Uygulamalar ve izinler
-6. Dene
-7. Performans ayarları
-8. Bildirimler
-9. Diğer cihazların bu bilgisayarı kullanmasına izin vermek
-10. Bu bilgisayardaki cihazlar
-11. Model kontrolü ve aynı anda iki model
-12. Ev bilgisayarınızı dizüstü bilgisayardan kullanmak (istemci modu)
-13. Evin dışında: aktarıcı ve aktarıcı erişim anahtarı
-14. Gizlilik ve çökme raporları
-15. Verilerin nerede saklandığı, yedekleme ve kaldırma
-16. Klavye kısayolları
-17. Sorun giderme ve sık sorulan sorular
-18. Daha sonra gelecekler
-19. Destek
+1. [Hızlı başlangıç](#1-hızlı-başlangıç)
+2. [Sistem gereksinimleri, yükleme, güncelleme, kaldırma](#2-sistem-gereksinimleri-yükleme-güncelleme-kaldırma)
+3. [Arayüzde gezinme](#3-arayüzde-gezinme)
+4. [Modeller](#4-modeller)
+5. [Uygulamalar ve izinler](#5-uygulamalar-ve-izinler)
+6. [Deneyin](#6-deneyin)
+7. [Performans ayarları](#7-performans-ayarları)
+8. [Bildirimler](#8-bildirimler)
+9. [Diğer cihazların bu PC'yi kullanmasına izin vermek](#9-diğer-cihazların-bu-pcyi-kullanmasına-izin-vermek)
+10. [Bu PC'deki cihazlar](#10-bu-pcdeki-cihazlar)
+11. [Model denetimi ve aynı anda iki model](#11-model-denetimi-ve-aynı-anda-iki-model)
+12. [Dizüstü bilgisayarınızdan ev PC'nizi kullanma (istemci modu)](#12-dizüstü-bilgisayarınızdan-ev-pcnizi-kullanma-istemci-modu)
+13. [Evin dışından: röle ve röle erişim anahtarı](#13-evin-dışından-röle-ve-röle-erişim-anahtarı)
+14. [Gizlilik ve çökme raporları](#14-gizlilik-ve-çökme-raporları)
+15. [Verileriniz nerede saklanıyor, yedekleme ve kaldırma](#15-verileriniz-nerede-saklanıyor-yedekleme-ve-kaldırma)
+16. [Klavye kısayolları](#16-klavye-kısayolları)
+17. [Sorun giderme ve SSS](#17-sorun-giderme-ve-sss)
+18. [Sonradan eklenecekler](#18-sonradan-eklenecekler)
+19. [Destek](#19-destek)
 
 ---
 
 ## 1. Hızlı başlangıç
 
 1. Portal AI Host'u Microsoft Store'dan yükleyin ve açın.
-2. Karşılama penceresi bilgisayarınızı (bellek, ekran kartı, boş disk alanı) denetler ve bir model önerir. **Önerilen
-   ayarlarla başla** seçeneğini veya modeli kendiniz seçmek için **İndir** seçeneğini kullanın. **Daha sonra seç** bu adımı
-   atlar.
-3. Saatin yanındaki bildirim alanında simgeyi arayın. Portal AI Host orada sessizce bekler. Kısa bir durum bilgisi için
-   simgeye tıklayın.
-4. **Dene** sayfasını açın ve modelin çalıştığını doğrulamak için kısa bir soru sorun.
-5. Bir Portal uygulaması ilk kez yapay zeka kullanmak istediğinde, izin verip vermeyeceğinizi soran bir istem çıkar.
+2. Karşılama penceresi PC'nizi (bellek, ekran kartı, boş disk alanı) kontrol eder ve bir model önerir. **Önerilen ayarlarla başlat**'ı seçin ya da modeli kendiniz seçmek için **İndir**'e tıklayın. **Daha sonra seç** bunu atlar.
+3. Saat'in yanındaki Sistem tepsisindeki simgeyi arayın. Portal AI Host orada sessizce bekler. Hızlı bir durum bilgisi için simgeye tıklayın.
+4. **Deneyin**'i açın ve modelin çalıştığını kontrol etmek için kısa bir soru sorun.
+5. İlk kez bir Portal uygulaması AI kullanmak istediğinde, bir istem size izin vermenizi ya da engellemenizi sorar.
 
-[screenshot: önerilen modelin gösterildiği karşılama penceresi]
+[screenshot: önerilen modelin göründüğü karşılama penceresi]
 
-Yapay zekayı ev bilgisayarınızdan kullanması gereken bir dizüstü bilgisayarda, karşılama penceresinde **Ev bilgisayarımı
-kullan** seçeneğini seçin. Bkz. bölüm 12.
+Ev PC'nizin AI'ını kullanması gereken bir dizüstü bilgisayarda, karşılama penceresinde **Ev PC'mi kullan**'ı seçin. [bölüm 12](#12-dizüstü-bilgisayarınızdan-ev-pcnizi-kullanma-istemci-modu) bölümüne bakın.
 
-**Ücretsiz mi, ücretli mi:** Portal AI Host ücretsizdir. Bu kılavuzdaki hiçbir özellik için hesap, oturum açma veya satın alma
-gerekmez.
+**Ücretsiz veya ücretli:** Portal AI Host ücretsiz. Bu kılavuzdaki hiçbir özellik için hesap, oturum açma veya satın alma gerekmiyor.
 
 ---
 
-## 2. Sistem gereksinimleri, kurulum, güncelleme, kaldırma
+## 2. Sistem gereksinimleri, yükleme, güncelleme, kaldırma
 
 ### Gereksinimler
 
-| | Minimum | Önerilen |
+| | Asgari | Önerilen |
 |---|---|---|
-| Windows | Windows 11 (21H2, derleme 22000) veya üstü, x64 veya Arm64 | Aynısı |
+| Windows | Windows 11 (21H2, build 22000) veya üzeri, x64 veya Arm64 | Aynı |
 | Bellek | 8 GB | 16 GB veya daha fazla (büyük modeller için 32 GB veya daha fazla) |
-| Grafik | Yok (model işlemci üzerinde çalışır, daha yavaştır) | Vulkan destekli, 8 GB veya daha fazla video belleğine sahip ekran kartı (AMD, NVIDIA veya Intel) |
+| Grafik | Hiçbiri (model bu durumda işlemcide çalışır, bu da daha yavaştır) | 8 GB veya daha fazla video belleğine sahip bir Vulkan ekran kartı (AMD, NVIDIA veya Intel) |
 | Boş disk alanı | 5 GB | 25 GB |
 
-Her model 2 ila 20 GB'tır. Arm64 bilgisayarlar modeli işlemci üzerinde çalıştırır. İnternet bağlantısı yalnızca modelleri
-indirmek ve aktarıcı için gerekir; bir model bilgisayarınızdaysa çevrimdışı çalışır.
+Modellerin her biri 2-20 GB. Arm64 bilgisayarlar modeli işlemcide çalıştırır. İnternet bağlantısı yalnızca modelleri indirmek
+ve röle için gerekir; bir model bilgisayarınızda olduktan sonra çevrimdışı çalışır.
 
-### Kurulum
+### Yükleme
 
-Uygulamayı Microsoft Store'dan yükleyin. Başka bir şey gerekmez: Python, komut satırı ya da başka bir yazılım yok. Yapay zeka
-motoru uygulamanın bir parçasıdır.
+Microsoft Store'dan yükleyin. Başka bir şeye gerek yok: Python yok, komut satırı yok, başka yazılım yok. Yapay zekâ motoru
+uygulamanın bir parçası.
 
-### Windows ile birlikte başlat
+### Windows ile başlat
 
-**Ayarlar > Genel > Windows ile birlikte başlat** (varsayılan: kapalı; karşılama penceresindeki "Önerilen ayarlarla başla"
-seçeneği hariç, bu seçenek bunu açar). Açık olduğunda Portal AI Host, oturum açtıktan sonra bildirim alanında bekler, böylece
-uygulamalar hemen kullanabilir.
-- Anahtar yalnızca yüklü uygulamada kullanılabilir diyorsa, bir geliştirme kopyası çalıştırıyorsunuz demektir.
-- Görev Yöneticisi'nde (Başlangıç uygulamaları) kapattıysanız, orada yeniden açın.
-- Kuruluşunuz bunu ayarlamışsa anahtar kilitlidir.
+**Ayarlar > Genel > Windows ile başlat** (varsayılan: kapalı; karşılama penceresindeki "Önerilen ayarlarla başlat"
+seçeneği hariç, o bunu açar). Açıkken Portal AI Host, oturum açtıktan sonra tepside bekler, böylece uygulamalar onu hemen
+kullanabilir.
+- Anahtar yalnızca yüklü uygulamada mevcut diyorsa, bir geliştirme kopyasını çalıştırıyorsunuz.
+- Görev Yöneticisi'nde (Başlangıç uygulamaları) kapattıysanız, orada tekrar açın.
+- Kurumunuz ayarladıysa anahtar kilitlidir.
 
 ### Güncelleme
 
-Store uygulamayı günceller. Güncellemeden sonra **Yenilikler** bir kez açılır. Uygulama menüsünden tekrar açabilirsiniz.
-Modeller güncellemelerden sonra da yerinde kalır.
+Store uygulamayı günceller. Bir güncellemeden sonra **Yenilikler** bir kez açılır. Uygulama menüsünden tekrar açabilirsiniz.
+Modeller güncellemeler sırasında yerinde kalır.
 
 ### Kaldırma
 
-**Windows Ayarları > Uygulamalar** bölümünden uygulamayı kaldırın. Varsayılan klasördeki modeller uygulamanın kendi verilerinde
-saklanır ve onunla birlikte silinir. Seçtiğiniz özel model klasörüne dokunulmaz. Bir şeyi saklamak istiyorsanız kaldırmadan önce
-bölüm 15'e bakın.
+Uygulamayı **Windows Ayarları > Uygulamalar** içinde kaldırın. Varsayılan klasördeki modeller uygulamanın kendi verilerinin
+içinde saklanır ve onunla birlikte kaldırılır. Seçtiğiniz özel bir model klasörüne dokunulmaz. Korumak istediğiniz bir şey
+varsa kaldırmadan önce [bölüm 15](#15-verileriniz-nerede-saklanıyor-yedekleme-ve-kaldırma) sayfasına bakın.
 
 ---
 
-## 3. Uygulamada gezinme
+## 3. Arayüzde gezinme
 
-Solda beş sayfa vardır.
+Sol tarafta bu sayfalar listelenir. Pencere dar olduğunda liste menü düğmesinin arkasına gizlenir.
 
-| Sayfa | Ne için | Kısayol |
+| Sayfa | Ne işe yarar | Kısayol |
 |---|---|---|
-| Ana sayfa | Durum, etkin model, bellek kullanımı, şu an yapay zekayı kullanan uygulama | Ctrl+1 |
-| Modeller | Modelleri indirme, kullanma ve kaldırma | Ctrl+2 |
-| Cihazlar ve uygulamalar | Portal uygulamalarına izin verme veya kaldırma, duraklatma, öncelik belirleme | Ctrl+3 |
-| Dene | Modele tek kısa bir soru sorma | Ctrl+4 |
+| Ana sayfa | Durum, etkin model, bellek kullanımı, şu anda yapay zekayı kullanan uygulama | Ctrl+1 |
+| Modeller | Modelleri indirin, kullanın ve kaldırın. İki sekme: **Modeller** ve **İndirmeler** | Ctrl+2 |
+| Cihazlar ve uygulamalar | Portal uygulamalarına izin verin veya kaldırın, duraklatın, öncelik belirleyin | Ctrl+3 |
+| Bu PC'nin cihazları | Bu PC ile eşleştirilen dizüstü bilgisayarlar ve telefonlar (bkz. [bölüm 10](#10-bu-pcdeki-cihazlar)) | Ctrl+4 |
+| Deneyin | Modelden tek bir kısa soru sorun | Ctrl+5 |
+| HomeLab | Ev sunucularım çalışıyor mu? (bkz. [HomeLab](#homelab-evdeki-hizmetlerim-çalışıyor-mu)) | |
+| Uygulamalar | Host ile çalışan Portal eşlik uygulamalarını bulun ve açın | |
 | Ayarlar | Yapılandırılabilen her şey | Ctrl+, |
+| Hakkında | Sürüm, lisanslar ve geri bildirim | F1 |
 
-Altıncı bir sayfa olan **Bu bilgisayarın cihazları**, bu bilgisayarla eşlenmiş dizüstü bilgisayarları ve telefonları listeler
-(bkz. bölüm 10). Uygulama menüsünde Ayarlar, Klavye kısayolları, Yenilikler ve Hakkında
-bulunur.
+Uygulama menüsünde Ayarlar, Klavye kısayolları, Yenilikler ve Hakkında yer alır.
 
-**Ana sayfa**, yapay zekanın Hazır, Yanıt veriyor, Model hazırlanıyor, Dinleniyor (bir uygulama istediğinde model uyanır) veya
-henüz modelin olmadığını gösterir. **ŞU AN** bölümü hangi uygulamanın yanıt aldığını ve saniyede yaklaşık kaç kelime
-üretildiğini gösterir. Ayrıca modelin ne kadar bellek ve ekran belleği kullandığını ve **Şimdi yükle** / **Şimdi boşalt**
-düğmesini gösterir. **BUGÜN** bölümü her uygulamanın isteklerini sayar. Sağlık kartı "Her şey yolunda" der ya da dikkat
-gerektiren noktaları listeler; her birinin yanında tek tıkla yapılabilen bir düzeltme bulunur: Modeli yükle, Motoru yeniden
-başlat, Dosyaları denetle veya Performans ayarlarını aç.
+**İndirmeler sekmesi.** İndirmekte olduğunuz modeller ile tamamlanan veya başarısız olan indirmeler, Modeller sayfasının **İndirmeler** sekmesinde bulunur; böylece Ana sayfa çalışan şeylere odaklanmaya devam eder. Sekmedeki küçük bir rozet, bir işlem sürdüğünü gösterir.
 
-[screenshot: bir uygulama modeli kullanırken Ana sayfa]
+**Uygulamalar sayfası.** Bu PC'de yüklü olan Portal eşlik uygulamalarını listeler, her biri için açma düğmesi sunar ve henüz sahip olmadıklarınızı önerir. **Yenile** yeniden kontrol eder, **Kapatılan önerileri geri yükle** ise kapattığınız önerileri geri getirir.
 
-Bildirim alanındaki simge küçük bir pencere açar: model, bellek, son istek ve kuyruk, ayrıca **Uygulamayı aç** ve **Modeli
-boşalt** düğmeleri.
+**Ayarlar**, canlı durum kartları ve bir arama kutusu olan bir ana sayfayla açılır; ardından kısa bir konu listesi gelir: Bu bilgisayarın yapay zekası, Hız ve bellek, Modeller ve depolama, Diğer cihazlar, Görünüm ve his, Gizlilik, Şunlarla çalışır ve Araç erişimi. Daha az kullanılan seçenekler **İnce ayar** altında durur ve her konunun **Varsayılanları geri yükle** düğmesi vardır. Bu kılavuzda kullanılan eski adlar bu konulara karşılık gelir: Performans, Hız ve bellek altında; Görünüm, Görünüm ve his altında; Genel, Bildirimler ve Sistem ayarları ise arama kutusuyla bulunur.
 
-[screenshot: bildirim alanı penceresi]
+**Güncelleme çubuğu.** Store sürümünde üstteki bir çubuk, Microsoft Store'da daha yeni bir sürüm olduğunda size bunu bildirir ve Store sayfasını açan bir düğme içerir. Gizlemek için kapatın. Uygulamanın kendisi hiçbir şey indirmez veya yüklemez.
 
-Barındırma programı çalışmıyorsa Ana sayfa **Portal AI Host'u başlat** düğmesini sunar. Beklenmedik biçimde birden fazla kez
-kapandıysa, **Güvenli mod** çubuğu uygulamanın dikkatli ayarlarla başladığını belirtir. Uygulamalarınız yine çalışır; sorun
-tekrarlarsa bilgisayarı yeniden başlatın.
+**Ana sayfa**, yapay zekanın Hazır, Yanıt yazıyor, Model hazırlanıyor, Dinleniyor (bir uygulama istediğinde model uyanır) mı, yoksa henüz modeli olmadığını gösterir. **ŞU AN**, hangi uygulamanın yanıt aldığını ve saniyede yaklaşık kaç kelime üretildiğini gösterir. Ayrıca modelin ne kadar bellek ve grafik belleği kullandığını ve bir **Şimdi yükle** / **Şimdi boşalt** düğmesini de görürsün. **BUGÜN** her uygulamanın isteklerini sayar. Bir sağlık kartı "Her şey yolunda" der ya da dikkat gerekenleri listeler; her biri Modeli yükle, Motoru yeniden başlat, Dosyaları denetle veya Performans ayarlarını aç gibi tek tıkla çözülebilir.
+
+[screenshot: Bir uygulamanın modeli kullandığı sıradaki Ana sayfa]
+
+Sistem tepsisi simgesi küçük bir açılır pencere açar: model, bellek, son istek ve kuyruk; ayrıca **Uygulamayı aç** ve **Modeli boşalt**.
+
+[screenshot: tepsi açılır penceresi]
+
+Portal AI Host çalışmıyorsa Ana sayfa **Portal AI Host'u başlat** seçeneğini sunar. Birden fazla kez beklenmedik şekilde kapandıysa bir **Güvenli mod** çubuğu dikkatli ayarlarla başlatıldığını söyler. Uygulamalarınız yine de çalışır; bu sürekli olursa bilgisayarı yeniden başlat.
 
 ---
 
 ## 4. Modeller
 
-Model, işi yapan yapay zekadır. **Modeller** (Ctrl+2), sahip olduklarınızı ve ekleyebileceklerinizi listeler.
+İşi yapan yapay zekâ modeldir. **Modeller** (Ctrl+2), sahip olduklarınızı ve ekleyebileceklerinizi listeler.
 
 ### Önerilen model
 
-İlk çalıştırma ve Ana sayfa, belleğinize, ekran belleğinize ve boş disk alanınıza göre, nedeniyle birlikte "bu bilgisayar için en
-iyi model" önerir. Daha iyi bir model kullanılabilir olduğunda **Daha iyi bir model var** şeridi görünür. Yeni model hazır
-olana kadar mevcut modeliniz kalır ve eski modeli ne zaman kaldıracağınıza siz karar verirsiniz.
+İlk çalıştırma ve Ana sayfa, belleğinize, ekran belleğinize ve boş disk alanınıza göre "bu PC için en iyi model"i, sade bir gerekçeyle önerir. Daha iyi bir model kullanılabilir olduğunda bir çubuk **Daha iyi bir model var** yazar. Mevcut modeliniz yenisi hazır olana kadar kalır ve eskiyi ne zaman kaldıracağınıza siz karar verirsiniz.
 
-### Model indirme
+### Bir model indirin
 
-1. **Modeller** sayfasını açın. **Eklenebilecek modeller** altından bir model seçin.
-2. **İndir** düğmesine basın. Bir şerit ilerlemeyi ve kalan süreyi gösterir.
-3. İstediğiniz zaman **Duraklat** ve **Devam et** kullanabilirsiniz. **Durdur** zaten indirilmiş kısmı atar (onaydan sonra).
+1. **Modeller**'i açın. **Ekleyebileceğiniz modeller** altında bir model seçin.
+2. **İndir**'e basın. Bir çubuk ilerlemeyi ve kalan süreyi gösterir.
+3. İstediğiniz zaman **Duraklat** ve **Devam et** diyebilirsiniz. **Durdur**, indirilmiş kısmı (bir onaydan sonra) atar.
 4. Host, indirilen dosyaları kullanmadan önce denetler.
-5. İndirme bittiğinde **Bu modeli kullan** düğmesine basın.
+5. Bittiğinde **Bu modeli kullan**'a basın.
 
-İndirmeler yeniden başlatmadan sonra devam ettirilebilir ve dosyalar tek tek denetlenir. İndirme için yeterli boş disk alanı
-gerekir; yoksa sayfa ne kadar eksik olduğunu söyler ve **Ayarlardan klasörü değiştir** seçeneğini sunar. İndirme sürerken
-bilgisayar uyanık tutulur (Ayarlar > Performans, varsayılan olarak açık).
+Her indirmenin ilerlemesi, Modeller sayfasının **İndirmeler** sekmesinde gösterilir. İndirmeler yeniden başlatıldıktan sonra devam ettirilebilir ve dosya dosya denetlenir. Bir indirmenin yeterli boş disk alanı gerekir; yoksa sayfa ne kadar eksik olduğunu söyler ve **Ayarlar'da klasörü değiştir** seçeneğini sunar. Bir indirmelerken PC uyanık tutulur (Ayarlar > Performans, varsayılan olarak açık).
 
-[screenshot: indirmesi süren Modeller sayfası]
+[screenshot: İndirmesi süren bir modelin bulunduğu Modeller sayfası]
 
-"Bu model bu bilgisayar için çok büyük olabilir" işaretli bir model yine de indirilebilir, ancak yavaş çalışabilir veya
-sığmayabilir.
+"Bu PC için fazla büyük olabilir" olarak işaretlenen bir model yine de indirilebilir, ancak yavaş çalışabilir veya sığmayabilir.
 
-### Ayrıntılar, dosya denetimi, yeniden indirme, kaldırma
+### Ayrıntılar, dosyaları denetle, yeniden indir, kaldır
 
-- **Ayrıntılar**, modelin neler için iyi olduğunu, nelere dikkat etmeniz gerektiğini, ihtiyaç duyduğu belleği, lisansını, en son
-  ne zaman kullanıldığını ve ne kadar yer kapladığını gösterir.
-- **Dosyaları denetle**, diskteki modeli yeniden denetler. Hiçbir şeyi silmez. Bozuk bir model **Bozuk** olarak işaretlenir.
+- **Ayrıntılar**, modelin ne için iyi olduğunu, nelere dikkat edilmesi gerektiğini, ihtiyaç duyduğu belleği, lisansını, en son ne zaman kullanıldığını ve ne kadar yer kapladığını gösterir.
+- **Dosyaları denetle**, diskteki bir modeli yeniden denetler. Hiçbir şeyi silmez. Bozuk bir model **Bozuk** olarak işaretlenir.
 - **Yeniden indir** (bozuk bir model için) bozuk kopyayı kaldırır ve modeli yeniden indirir. Başka hiçbir şey silinmez.
-- **Kaldır**, onaydan sonra modeli bu bilgisayardan çıkarır; onay ne kadar alan boşalacağını söyler. Model kullanımdaysa host
-  önce modeli boşaltır ve bundan sonra hangisinin kullanılacağını sorar. Yalnızca host tarafından indirilen dosyalar silinir.
+- **Kaldır**, ne kadar yer açacağını söyleyen bir onaydan sonra modeli bu PC'den kaldırır. Model kullanılıyorsa Host önce onu boşaltır ve sıradaki olarak ne kullanılacağını sorar. Yalnızca Host'un indirdiği dosyalar silinir.
 
 ### Kendi modelinizi ekleyin
 
-**Kendi modelimi ekle...** bir `.gguf` dosyası seçmenizi sağlar. Host, model klasöründe kendi kopyasını oluşturur. Orijinal
-dosyanız hiçbir zaman değiştirilmez ya da taşınmaz. Satır **Sizin tarafınızdan eklendi** olarak işaretlenir ve host modelin ne
-kadar bellek gerektirdiğini tahmin edemez; bu yüzden deneyip görün. Bu tür bir modelde **Kaldır**, yalnızca hostun kendi
-kopyasını siler.
+**Model ekle** ile bir `.gguf` dosyası seçebilirsiniz. Host, modeller klasöründe kendi kopyasını oluşturur. Orijinal dosyanız hiç değiştirilmez veya taşınmaz. Satır **Sizin eklediğiniz** olarak işaretlenir ve Host'un ne kadar bellek gerektiğini tahmin edemeyeceği için deneyip görürsünüz. Böyle bir modelde **Kaldır** yalnızca Host'un kopyasını siler.
 
-### Yer açma
+### Bu PC'de mevcut olan modelleri kullanma (yerinde, salt okunur)
 
-**Yer aç**, uygulamanın kendi oluşturduğu artıkları listeler: devam ettirilmeyen yarım kalmış indirmeler, modelleri taşıdıktan
-sonra kalan eski kopyalar ve bir denetimin bozuk bulduğu modeller. Kaldırılmadan önce onay verirsiniz. Kullandığınız modeller ve
-kendi eklediğiniz dosyalar hiçbir zaman listelenmez. Devam ettirebileceğiniz yarım kalmış indirmeler bir hafta saklanır.
+Portal AI Host, başka uygulamalarda zaten bulunan `.gguf` modelleri kopyalamadan da bulabilir:
 
-### Model klasörü ve modellerinizi taşıma
+- **Açılışta otomatik kontrol:** Kısa bir arka plan kontrolü (en fazla 3 saniye) Ollama'yı, LM Studio'yu, Hugging Face önbelleğini, Jan'ı, GPT4All'ı, ComfyUI'yı ve eklediğiniz klasörleri bilinen konumlarda arar. Bulunan modellerde bir kaynak rozeti görünür (örneğin **Ollama'dan** veya **LM Studio'dan**).
+- **Model ara:** **Modeller** sayfasında sürücülerinizi en az 100 MB boyutundaki `.gguf` ve `.safetensors` dosyaları için tarar (en fazla 60 saniye sürer; ilerleme çubuğu ve **İptal** düğmesiyle birlikte). Windows, Program Files, `$Recycle.Bin`, sistem klasörleri ve OneDrive bulut yer tutucuları atlanır.
+- **Klasör seç** ve **Ayarlar > Modeller > Diğer model klasörleri:** Model aramak için izlenecek bir klasör seçin ya da Ayarlar'da izlenen klasörleri görüntüleyin ve kaldırın.
+- **Salt okunur ve olduğu yerde:** Bulunan dosyalar hiçbir zaman kopyalanmaz, taşınmaz, yeniden adlandırılmaz, değiştirilmez veya silinmez. Desteklenmeyen biçimler (örneğin `.safetensors` veya yalnızca diffusion için olan `.gguf` dosyaları) soluk görünür ve gerekçe ipucunda yazılır. Bir dosya diskten kaybolursa **Eksik** olarak işaretlenir; **Listeden Kaldır** seçeneği yalnızca yolu listeden unutmak içindir.
+### LoRA'lar ve Hızlı (Lightning) ön ayarları
 
-**Ayarlar > Model klasörü**, yeni indirmelerin nereye gideceğini belirler. Varsayılan klasör için boş bırakın ya da `D:\Modeller`
-gibi tam bir yol yazıp Enter'a basın. Daha önce indirilen modeller taşınmaz ya da silinmez; bulundukları yerde kalır ve listede
-görünmeye devam eder. Onları taşımak için **Modellerimi oraya taşı** seçeneğini kabul edin. Kopyalanır, denetlenir ve ancak bundan
-sonra eski kopyalar kaldırılır. İşlem sırasında kullanılan model boşaltılır ve **Taşımayı iptal et** her şeyi eski yerinde bırakır.
+- **LoRA'lar filtresi:** **Modeller** bölümünde LoRA adaptörlerini görmek için **LoRA'lar** filtresi rozetini seçin. `loras` klasörlerinizde (Host `<models>\loras` ve ComfyUI `models\loras`) bulunan yerel LoRA dosyaları (`.safetensors`, `.ckpt`, `.pt`), orijinal dosyaları kopyalamadan, taşımadan veya değiştirmeden salt okunur ve olduğu yerde gösterilir.
+- **Temel model eşleştirmesi:** Her LoRA, hedeflediği temel model ailesini kaydeder (örneğin `SDXL`, `Wan 2.1`, `Wan 2.2` veya `Qwen-Image`). Görsel ve video oluşturma işleri `0.0`–`2.0` aralığında güç değerine sahip en fazla 8 LoRA'yı destekler ve temel model eşleşmeyen çiftleri çalıştırmadan önce bir hatayla engeller.
+- **Hızlı (Lightning) ön ayarı:** Desteklenen görsel ve video modellerinde **Modeller** bölümünde bir **Hızlı (Lightning)** anahtarı görünür ve görsel/video işleri `speed_preset: "fast_lightning"` değerini kabul eder. `speed_preset: "fast_lightning"` kullanıldığında adım sayısı ve CFG, LoRA'nın belgelenen değerlerine (4 adım, CFG 1.0, SDXL, Wan 2.1 ve Wan 2.2 için `euler` örnekleme; ayrıca Personal sürümlerde Qwen-Image) ayarlanır ve `loras` klasörlerinizde bulunan eşleşen Lightning LoRA'sı işe eklenir.
+- **Store ile Personal lisansları:** Ticari olmayan ya da lisansı belirsiz katalog girdileri ve ön ayarlar (Qwen Research License kapsamındaki Qwen-Image Lightning gibi) yalnızca Personal sürümlerde kullanılabilir; Store sürümünün katalogundan ve Lightning ön ayarlarından çıkarılmıştır. Yerel olarak bulunan LoRA dosyaları salt okunur görünür kalmaya devam eder.
+
+### Yer aç
+
+**Yer aç**, uygulamanın kendisinin oluşturduğu artık dosyaları listeler: hiçbir şey devam ettirilmeyen yarım kalan indirmeler,
+modellerini taşıdıktan sonra geride kalan eski kopyalar ve bir kontrolün bozuk bulduğu modeller. Bir şey silinmeden önce
+sen onaylarsın. Kullandığın modeller ve kendin eklediğin dosyalar hiç listelenmez. Hâlâ devam ettirebileceğin yarım kalan
+indirmeler bir hafta saklanır.
+
+### Modeller klasörü ve modellerini taşıma
+
+**Ayarlar > Modeller klasörü** yeni indirmelerin nereye gideceğini belirler. Varsayılan klasörü kullanmak için boş bırak;
+tam bir yol yaz, örneğin `D:\Models` ve Enter'a bas. İndirilmiş modeller taşınmaz veya silinmez. Oldukları yerde kalır ve
+listelenmeye devam eder. Onları taşımak için **Modellerimi oraya taşı** seçeneğini onayla. Kopyalanır, kontrol edilir ve
+ancak o zaman eski kopyalar kaldırılır. Bu işlem sürerken kullanılan model yükten boşaltılır ve **Taşımayı iptal et** her
+şeyi olduğu yerde bırakır.
 
 ### Bellek bütçesi ve çubuklar
 
-Modeller sayfasındaki **Bellek bütçesi** çubukları RAM ve ekran belleğini gösterir: yüklü modellerin ne kadar kullandığını, bir
-model yüklenirken ne kadarın ayrıldığını ve sınırlarınıza göre ne kadarın boş olduğunu (bkz. bölüm 7).
-Bellek sınırınızı aşacak bir yükleme, hiçbir şey durdurulmadan önce açık bir nedenle reddedilir.
+Modeller sayfasındaki **Bellek bütçesi** çubukları RAM'i ve ekran belleğini gösterir: yüklenen modellerin ne kadar
+kullandığını, bir model yüklenirken ne kadarının ayrıldığını ve sınırlarına göre ne kadarının boşta olduğunu (şu bölüme
+bak: [bölüm 7](#7-performans-ayarları)). Bellek sınırını aşacak bir yükleme, hiçbir şey durdurulmadan önce net bir
+gerekçeyle reddedilir.
 
-[screenshot: iki model yüklüyken Bellek bütçesi çubukları]
+[screenshot: İki model yüklenmiş haldeyken Bellek bütçesi çubukları]
 
 ### Yerleşim: ekran kartı, bellek veya yalnızca işlemci
 
-Bir modelin nerede çalışacağına **Ayarlar > Performans > Çalıştır** (Otomatik, Ekran kartı, İşlemci) karar verir. Ekran kartına
-sığmayan bir model kısmen işlemci üzerinde çalışır (daha yavaş). Model bazında yerleşim için bölüm 11'e
-bakın; orada **Yalnızca işlemci** seçeneği de bulunur.
+Bir modelin nerede çalışacağı, **Ayarlar > Performans > Çalıştırma yeri** ile belirlenir (Otomatik, Ekran kartı,
+İşlemci). Ekran karta sığmayan bir model kısmen işlemcide çalışır (daha yavaş). Ayrıca **Yalnızca işlemci** seçeneğini de
+içeren model bazlı yerleşim için [bölüm 11](#11-model-denetimi-ve-aynı-anda-iki-model) bölümüne bak.
 
-### Sınırlar ve ücretsiz ya da ücretli
+### Sınırlar ile ücretsiz ve ücretli arasındaki fark
 
 - Listedeki tüm modeller ticari kullanım için ücretsizdir (Apache 2.0 veya MIT lisansları); her model kendi lisansını gösterir.
-- Modeller, yayıncılarının Hugging Face sayfalarından indirilir. Host yalnızca güvenilen, imzalı model listesini kabul eder.
-  Bu listeyi yükleyemezse **Model listesi kullanılamıyor** şeridi görünür; bu bilgisayarda zaten bulunan modeller çalışmaya
-  devam eder.
+- Modeller, yayımcılarının Hugging Face'teki sayfalarından indirilir. Uygulama yalnızca güvenilen, imzalı bir model listesini kabul eder.
+  Bu listeyi yükleyemezse bir çubuk **Model listesi kullanılamıyor** yazar; bu PC'de zaten olan modeller yine çalışır.
 
 ### Sorun giderme
 
-- *İndirilecek model listelenmiyor:* internet bağlantınızı denetleyin ve Ana sayfada **Yeniden dene** düğmesine basın.
-- *İndirme duruyor:* **Devam et** düğmesine basın; boş alan azsa yer açın ya da klasörü değiştirin.
-- *Model "çok büyük olabilir" diyor:* daha küçük bir model seçin veya Ayarlar > Performans bölümünden yükü azaltın.
+- *İndirilecek model listelenmiyor:* internet bağlantını kontrol et ve Ana sayfa'da **Yeniden dene**'ye bas.
+- *İndirme duruyor:* **Devam et**'e bas; boş alan yetersizse biraz yer aç ya da klasörü değiştir.
+- *Model "çok büyük olabilir":* daha küçük birini seç veya Ayarlar > Performans'ta yükü azalt.
 
 ---
 
 ## 5. Uygulamalar ve izinler
 
-**Cihazlar ve uygulamalar** (Ctrl+3) sayfasını açın.
+**Cihazlar ve uygulamalar** öğesini açın (Ctrl+3).
 
-- **Yanıtınızı bekliyor:** yapay zekayı kullanmak isteyen bir uygulama burada ve bir istem olarak görünür ("Voice Portal bu
-  bilgisayarda yapay zekayı kullansın mı?"). **İzin ver**, **İzin verme** veya **Daha sonra karar ver** seçeneğini seçin. İstem,
-  uygulamanın Doğrulanmış bir Portal uygulaması mı, Portal olmayan yüklü bir uygulama mı, yoksa doğrulanmamış mı olduğunu gösterir
-  (doğrulanmamışsa nereden çalıştığını da belirtir; yalnızca kendiniz başlattıysanız izin verin).
-- **Yapay zeka hostunuzu kullanabilen uygulamalar:** izin verilen her uygulama bugünkü isteklerini ve en son ne zaman kullanıldığını
-  gösterir.
-  - **Duraklat**, siz devam ettirene kadar yeni istekleri reddeder; uygulama erişimini korur.
-  - **Öncelik** (Yüksek, Normal, Düşük), birkaç uygulama aynı anda istek yaptığında kimin önce geçeceğini belirler. Etkileşimli
-    istekler toplu işlerden önce gelir ve uzun süre bekleyen bir istek öne çıkar; böylece düşük öncelikli bir uygulama hiçbir
-    zaman aç bırakılmaz.
-  - **Erişimi kaldır**, siz tekrar izin verene kadar uygulamayı durdurur. **Geri al** kısa bir süre görünür.
+- **Yanıtınız bekleniyor:** yapay zekâyı kullanmak isteyen bir uygulama burada ve bir istem olarak görünür ("Sesli Portal bu
+  bilgisayarda yapay zekâyı kullanabilir mi?"). **İzin ver**, **İzin verme** veya **Daha sonra karar ver** seçeneklerinden birini
+  seçin. İstem, uygulamanın Doğrulanmış Portal uygulaması mı, Portal uygulaması olmayan yüklü bir uygulama mı yoksa
+  doğrulanmamış mı olduğunu gösterir (doğrulanmamışsa nereden çalıştırıldığı yazılıdır; yalnızca siz başlattıysanız izin verin).
+- **Yapay zekâ ana bilgisayarınızı kullanabilen uygulamalar:** izin verilen her uygulama bugünkü istekleri ve en son ne zaman
+  kullanıldığını gösterir.
+  - **Duraklat** siz devam edene kadar yeni istekleri reddeder; uygulamanın erişimi korunur.
+  - **Öncelik** (Yüksek, Normal, Düşük) birden fazla uygulama aynı anda istek gönderdiğinde kimin önce işleneceğini belirler.
+    Etkileşimli istekler toplu işlemlerden önce gider, uzun süre bekleyen bir istek ise öne alınır; böylece düşük öncelikli bir
+    uygulama hiç geri planda kalmaz.
+  - **Erişimi kaldır** uygulamayı siz yeniden izin verene kadar durdurur. **Geri al** bir an için görünür.
 
-Uygulamalar hostu kullanmadan önce izin istemek zorundadır. Diğer cihazlarla paylaşımı açmadığınız sürece host yalnızca bu
-bilgisayarı dinler (bölüm 9).
+Uygulamalar ana bilgisayarı kullanmadan önce izin istemeli. Başka cihazlarla paylaşımı açmadıkça ana bilgisayar yalnızca bu
+bilgisayarda dinler (bölüm 9).
 
-[screenshot: bir bekleyen ve bir izinli uygulamanın olduğu Cihazlar ve uygulamalar sayfası]
+[screenshot: Bir bekleyen ve bir izin verilen uygulamayı gösteren Cihazlar ve uygulamalar sayfası]
 
-Geliştiriciler için: host, `http://127.0.0.1:41870` adresinde OpenAI uyumlu bir yerel API sunar (akışlı sohbet tamamlama,
-gömmeler, model listesi). Bkz. `api-v1.md`.
+Geliştiriciler: ana bilgisayar `http://127.0.0.1:41870` adresinde OpenAI uyumlu yerel bir API sunar (akışlı sohbet
+tamamlamaları, gömme, model listesi). Ayrıntılar için `api-v1.md` dosyasına bakın.
 
-**Nerede saklanır:** izin verilen uygulamalar ve belirteçleri hostun veri klasöründe tutulur ve Windows kullanıcınız için
-korunur. Bir uygulamanın erişimini kaldırmak, onun belirtecini de kaldırır.
+**Nerede saklanır:** izin verilen uygulamalar ve belirteçleri ana bilgisayarın veri klasöründe, Windows kullanıcınıza özel
+olarak korunmuş şekilde tutulur. Bir uygulamanın erişimini kaldırmak onun belirtecini de kaldırır.
 
 ### Araç erişimi
 
-Araç erişimi, bu bilgisayardaki bir betiğin, düzenleyicinin veya komut satırı programının bir uygulama üzerinden geçmeden buradaki yapay zekayı kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Araç erişimi** bölümüne gidin, özelliği açın ve **Belirteç oluştur** seçeneğini seçin. Adı ve sınırları (belirtecin neler yapabileceği ve isterseniz ne zaman çalışmayı bırakacağı) kontrol edin, sonra oluşturun. Belirteç yalnızca bir kez gösterilir, bu yüzden aracın içine kopyalayın. Belirteçler yalnızca bu bilgisayarda çalışır, diğer cihazlardan asla. **İptal et** aracı hemen durdurur; belirteç listede soluk olarak kalır.
+Araç erişimi, bu bilgisayardaki bir betiğin, bir editörün veya bir komut satırı programının uygulama aracı olmadan buradaki
+yapay zekâyı kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Araç erişimi**'ni açın, özelliği etkinleştirin ve
+**Belirteç oluştur**'u seçin. Adı ve sınırları (belirtecin ne yapabileceğini ve isterseniz ne zaman çalışmayı bırakacağını)
+kontrol edin, sonra oluşturun. Belirteç yalnızca bir kez gösterilir, bu yüzden onu kopyalayıp araca yapıştırın. Belirteçler
+yalnızca bu bilgisayarda çalışır, diğer cihazlardan asla. **İptal et** aracı hemen durdurur; belirteç listede soluklaşmış
+şekilde kalır.
 
 ### Şunlarla çalışır
 
-“Şunlarla çalışır”, bu uygulamanın bu bilgisayarda zaten çalışan Ollama, LM Studio veya Jan gibi diğer uygulamaların modellerini kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Şunlarla çalışır** bölümünü açın, **Zaten sahip olduğum uygulamaları kullan** seçeneğini açın ve hangilerinin çalıştığını görmek için **Yeniden ara** düğmesini seçin. İstediklerinizin yanındaki **Ekle** düğmesini seçin ya da 127.0.0.1:8080 gibi bir adres yazmak için **El ile ekle** düğmesini seçin. Bu uygulamalar bu bilgisayarda yayımladıkları adres üzerinden çalışır ve yalnızca bu bilgisayardaki adresler kabul edilir. Bir uygulama API anahtarı isterse bir kez yapıştırın: anahtar bu bilgisayarda kalır, Windows hesabınız için korunur ve bir daha gösterilmez. Her uygulama çalışıp çalışmadığını ve kaç modeli olduğunu gösterir; her modelin neler yapabildiği sözcüklerle yazılır. Uygulama bildirmiyorsa “Bu uygulama bildirmiyor” yazar ve modelin bunu yapabildiğini biliyorsanız özelliği kendiniz işaretleyebilirsiniz. Ardından **Cihazlar ve uygulamalar** bölümünü açın ve izin verdiğiniz her uygulama için **Ollama gibi çalıştırdığınız uygulamaların modellerini kullanın** seçeneğini açın; varsayılan olarak kapalıdır. **Kaldır** yalnızca bağlantıyı kaldırır, diğer uygulamadan hiçbir şey silinmez. Bu uygulama söz konusu uygulamalarla bağlantılı değildir; adları yalnızca hangi uygulamaları kullanabileceğini söylemek için kullanılır.
+Works with, bu uygulamanın Ollama, LM Studio veya Jan gibi bu bilgisayarda zaten çalışan diğer uygulamaların modellerini kullanmasını sağlar. Varsayılan olarak kapalıdır. **Ayarlar > Şunlarla çalışır** bölümünü açın, **Zaten sahip olduğum uygulamaları kullan** seçeneğini açın ve bu uygulamalardan hangilerinin çalıştığını görmek için **Yeniden ara** seçeneğini seçin. İstediğiniz uygulamaların yanındaki **Ekle** seçeneğini seçin ya da 127.0.0.1:8080 gibi bir adres yazmak için **El ile ekle** seçeneğini kullanın. Bu uygulamalar, bu bilgisayarda yayınladıkları adres üzerinden çalışır ve yalnızca bu bilgisayardaki adresler kabul edilir. Bir uygulama API anahtarı istiyorsa bir kez yapıştırın: bu bilgisayarda kalır, Windows hesabınız için korunur ve bir daha asla gösterilmez. Her uygulama çalışıp çalışmadığını ve kaç modeli olduğunu gösterir; her modelin ne yapabildiği ise sözcüklerle yazılır. Bir uygulama bunu belirtmiyorsa “Bu uygulama bildirmiyor” yazar ve modelin bu özelliği olduğunu siz biliyorsanız işareti kendiniz koyabilirsiniz. Ardından **Cihazlar ve uygulamalar** bölümünü açın ve izin verdiğiniz her uygulama için **Ollama gibi çalıştırdığınız uygulamaların modellerini kullanın** seçeneğini açın; bu seçenek varsayılan olarak kapalıdır. **Kaldır** yalnızca bağlantıyı kaldırır, diğer uygulamadan hiçbir şey silinmez. Bu uygulama bu uygulamalarla bağlantılı değildir; adları, hangi uygulamaları kullanabildiğini belirtmek için kullanılır.
 
-### Düzenleyiciler ve sohbet uygulamaları (MCP), yalnızca kişisel sürüm
+### Editörler ve sohbet uygulamaları (MCP), yalnızca kişisel sürüm
 
-Kişisel sürüm, MCP destekleyen düzenleyicilerin ve sohbet uygulamalarının bu bilgisayardaki modelleri kullanmasını sağlayan küçük bir program içerir: `portal-ai-host-mcp.exe`. **Ayarlar > Araç erişimi** bölümünü açın. “Editors and chat apps (MCP)” kartında (İngilizce görünür) **Create token for MCP** düğmesini seçin (sohbet ve embeddings işaretlidir; belirteç oluşmadan önce her şeyi kontrol edersiniz), sonra **Copy config** düğmesini seçip metni uygulamanın MCP ayarlarına yapıştırın. Belirtecinizi metinde “paste your tool token here” yazan yere koyun: kopyalanan metin hiçbir zaman belirteç içermez. Kart programın nerede olduğunu gösterir; uygulamanın yanında değilse kişisel sürümle gelir. Program yalnızca bu bilgisayara ulaşır ve Araç erişimi altındaki **İptal et** onu hemen durdurur.
+Kişisel sürüm, MCP destekleyen editörlerin ve sohbet uygulamalarının bu bilgisayardaki modelleri kullanmasını sağlayan `portal-ai-host-mcp.exe` adlı küçük bir program içerir. **Ayarlar > Araç erişimi** bölümünü açın. **Editörler ve sohbet uygulamaları (MCP)** kartında **MCP için belirteç oluştur** seçeneğini seçin (sohbet ve gömme işaretli gelir, belirteç oluşturulmadan önce siz kontrol edersiniz), ardından **Yapılandırmayı kopyala** seçeneğini seçip metni uygulamanın MCP ayarlarına yapıştırın. Belirtecinizi metnin “araç belirtecinizi buraya yapıştırın” dediği yere yazın: kopyalanan metin hiçbir zaman bir belirteç içermez. Kart, programın nerede olduğunu gösterir; uygulamanın yanında değilse kişisel sürümle birlikte gelir. Program yalnızca bu bilgisayara erişir ve Araç erişimi altındaki **İptal et** seçeneği onu hemen durdurur.
 
 ---
 
-## 6. Dene
+## 6. Deneyin
 
-**Dene** (Ctrl+4), modelin çalıştığını denetler. Kısa bir soru yazın ve **Sor** (veya Ctrl+Enter) düğmesine basın. **Durdur**
-yanıtı bitirir, **Temizle** sayfayı boşaltır. Önerilen sorular sunulur. İlk kelimelerin ne kadar sürdüğünü ve saniyedeki
-belirteç (token) hızını gösterir. Buraya yazdıklarınız kaydedilmez.
+**Deneyin** (Ctrl+4) modelin çalışıp çalışmadığını kontrol eder. Kısa bir soru yazın ve **Sor**'a basın (veya Ctrl+Enter). **Durdur** cevabı
+sonlandırır, **Temizle** sayfayı boşaltır. Önerilen sorular da listelenir. İlk kelimelerin ne kadar sürede geldiğini ve saniyede
+kaç token üretildiğini gösterir. Buraya yazdığınız hiçbir şey kaydedilmez.
 
-[screenshot: yanıt ve süre satırı olan Dene sayfası]
+[screenshot: Bir cevap ve zamanlama satırıyla Deneyin]
 
 ---
 
 ## 7. Performans ayarları
 
-**Ayarlar > Performans**, yapay zekanın bilgisayarınızı yavaşlatmasını önler. Değişiklikler hemen uygulanır; artık sığmayan bir
-model yeni sınırlarla yeniden yüklenir ya da boşaltılır (diskte kalır). **Varsayılana sıfırla** bölümü eski haline getirir.
+**Ayarlar > Performans**, yapay zekânın bilgisayarınızı yavaşlatmasını engeller. Değişiklikler hemen uygulanır; artık sığmayan bir model
+yeni sınırlarla yeniden yüklenir ya da boşaltılır (diskte kalır). **Varsayılana sıfırla** bölümü eski hâline getirir.
 
 | Ayar | Ne yapar | Varsayılan |
 |---|---|---|
-| Performans | Bir hazır ayar: **Sessiz** (yaklaşık yarı hız, bilgisayar duyarlı kalır), **Dengeli** (iyi hız, programlarınız öncelikli), **Hızlı** (en hızlı yanıtlar, diğer programlar yavaşlayabilir), **Özel** | Dengeli |
-| Yapay zeka için en fazla bellek | Yapay zeka bundan fazla bellek kullanmaz | Bilgisayarın belleğinin %80'i |
-| Her zaman boş bırak | Diğer programlarınız için ayrılmış bellek | Hazır ayara göre |
-| Çalıştır | **Otomatik** (yardımcı olduğunda ekran kartı), **Ekran kartı** (model sığarsa en hızlısı), **İşlemci** (daha yavaş, oyunlar için ekran kartı boş kalır) | Otomatik |
-| Yapay zeka için ekran belleği | Yapay zekanın kullanabileceği ekran belleği sınırı | Hazır ayara göre |
-| İşlemci çekirdekleri | Az çekirdek bilgisayarınızı duyarlı tutar | Hazır ayara göre |
-| Öncelik | **Düşük** (önce kendi işiniz) veya **Normal** | Düşük |
-| En fazla işlemci kullanımı | İşlemci kullanımı için bir üst sınır | Sınır yok (%100) |
-| Şu durumda yavaşlat | Yapay zeka en düşük öncelikte çalışır, işlemcinin en fazla yarısını kullanır ve bittiğinde normale döner. Şunlardan birini ya da birkaçını seçebilirsiniz: bir oyun veya tam ekran program çalışıyor, bilgisayar pilde, bir Portal uygulaması diktasyon gibi canlı bir işle meşgul | Tam ekran program, pil ve meşgul uygulama açık |
+| Performans | Bir ön ayar: **Sessiz** (hız yaklaşık yarısı, bilgisayar akıcı kalır), **Dengeli** (iyi hız, programlarınız önce gelir), **Hızlı** (en hızlı yanıtlar, diğer programlar yavaşlayabilir), **Özel** | Dengeli |
+| Yapay zekâ için en fazla bellek | Yapay zekâ bu miktardan fazla bellek kullanmaz | Bilgisayar belleğinin %80'i |
+| Her zaman boş bırak | Diğer programlarınız için boş bırakılan bellek | Ön ayara göre belirlenir |
+| Çalıştırma yeri | **Otomatik** (işe yaradığında ekran kartı), **Ekran kartı** (en hızlısı, model sığıyorsa), **İşlemci** (daha yavaş, ekran kartını oyunlar için boş bırakır) | Otomatik |
+| Yapay zekâ için grafik belleği | Yapay zekânın kullanabileceği grafik belleği sınırı | Ön ayara göre belirlenir |
+| İşlemci çekirdekleri | Daha az çekirdek, bilgisayarınızın akıcı kalmasını sağlar | Ön ayara göre belirlenir |
+| Öncelik | **Düşük** (önce sizin işiniz) veya **Normal** | Düşük |
+| En fazla işlemci kullanımı | İşlemci kullanımının üst sınırı | Sınır yok (%100) |
+| Şu durumda hafiflet | Yapay zekâ en düşük öncelikle çalışır ve işlemcinizin en fazla yarısını kullanır; iş bittiğinde normale döner. Şunlardan herhangi birini seçin: bir oyun veya tam ekran program çalışıyor, bilgisayar pilde, Portal uygulaması dikte gibi canlı bir işle meşgul | Tam ekran program, pil ve meşgul uygulama açık |
 
-**Ayarlar > Genel** içindeki **Boştayken belleği serbest bırak** bölümünde **Modeli yüklü tut**, **5 dakika sonra** veya
-**10 dakika sonra** seçeneklerinden birini seçersiniz (varsayılan 10 dakika, pildeyken 5 dakika). Bir uygulama bir sonraki
-istekte bulunduğunda model yeniden yüklenir. Modeli yüklü tutmak yanıtları daha hızlı verir ama belleği sürekli kullanır.
+**Arka plan toplu iş zamanlaması** (Hız ve bellek konusu) kuyruğa alınmış arka plan işlerini yönetir: bilgisayar pilde
+iken duraklatın, bir oyun veya ağır bir grafik işi çalışırken duraklatın ve isterseniz yalnızca seçtiğiniz saatler arasında
+gece boyunca çalıştırın. Etkileşimli sohbet, dikte ve kullandığınız uygulamalar asla bunlar için beklemez. Host yeniden
+başlatıldığında çalışan görsel ve video işleri sonra devam eder.
 
-Kaydırıcı ipuçları, seçilen belleğin bir modeli tamamen ekran kartına mı, kısmen işlemciye mi yoksa yalnızca işlemciye mi
-sığdırdığını gösterir ve mevcut model artık sığmıyorsa daha küçük bir model önerir.
+**Ayarlar > Genel** altında, **Boştayken belleği boşalt** bölümünde **Modeli yüklü tut**, **5 dakika sonra** ya da
+**10 dakika sonra** seçeneklerinden birini seçersiniz (varsayılan 10 dakika, pilde 5 dakika). Model, bir uygulama onu yeniden
+istediğinde tekrar yüklenir. Yüklü tutmak yanıtları hızlandırır ama sürekli bellek kullanır.
+
+Kaydırıcı ipuçları, seçtiğiniz belleğin bir modeli tamamen ekran kartında mı, kısmen işlemcide mi, yoksa yalnızca işlemcide
+mı çalıştırdığını söyler ve mevcut model artık sığmıyorsa daha küçük bir model önerir.
 
 [screenshot: Ayarlar > Performans]
 
-**Sorun giderme:** ekran kartlı bir bilgisayarda yavaş yanıtlar genellikle modelin ekran kartına yalnızca kısmen sığdığı anlamına
-gelir. Daha küçük bir model seçin veya **Yapay zeka için ekran belleğini** artırın. Kullanım sırasında bilgisayarınız takılıyorsa
-Sessiz'i seçin ya da **En fazla işlemci kullanımını** düşürün.
+**Sorun giderme:** Ekran kartı olan bir bilgisayarda yanıtların yavaş gelmesi genellikle modelin ekran kartına ancak kısmen sığdığı anlamına gelir. Daha küçük bir model seç ya da Yapay zekâ için grafik belleği değerini artır. Kullanırken bilgisayarında takılmalar olursa Sessiz'i seç veya En fazla işlemci kullanımı değerini düşür.
 
 ---
 
 ## 8. Bildirimler
 
-**Ayarlar > Bildirimler**, bir şeyin dikkatinizi gerektirdiğinde ve pencere kapalıyken gösterilen kısa Windows mesajlarını
-denetler. Tam ekran bir program önde olduğunda sessiz kalırlar ve birkaç dakikada bir kereden fazla tekrarlanmazlar.
+**Ayarlar > Bildirimler**, bir şeye ihtiyacın olduğunda ve pencere kapalıyken gösterilen kısa Windows iletilerini denetler. Tam ekran bir program öndeyken sessiz kalırlar ve aynı bildirim dakikada en fazla bir kez gösterilir, daha sık hiç gösterilmez.
 
 | Anahtar | Anlamı |
 |---|---|
-| Bir model indirmesi biter veya başarısız olur | Varsayılan olarak açık |
-| Bir uygulama onay ister | Varsayılan olarak açık |
-| Yapay zeka motoru durur veya bir denetim başarısız olur | Varsayılan olarak açık |
-| Bir cihaz eşleşir veya uzaktan bağlanır | Varsayılan olarak açık (bölüm 10'daki uyarılar) |
+| Bir model indirmesi biter veya başarısız olur |Varsayılan olarak açık |
+| Bir uygulama onay istiyor | Varsayılan olarak açık |
+| Yapay zekâ motoru durur veya bir denetim başarısız olur | Varsayılan olarak açık |
+| Bir cihaz evin dışından eşleşir veya bağlanır | Varsayılan olarak açık ([bölüm 10](#10-bu-pcdeki-cihazlar) uyarıları) |
 
-Her biri ayrı ayrı kapatılabilir. Aynı sayfadaki **Varsayılana sıfırla** bunları eski haline getirir.
+Her birini ayrı ayrı kapatabilirsin. Aynı sayfadaki **Varsayılana sıfırla** hepsini geri getirir.
 
 ---
 
-## 9. Diğer cihazların bu bilgisayarı kullanmasına izin vermek
+## 9. Diğer cihazların bu PC'yi kullanmasına izin vermek
 
-**Ayarlar > Diğer cihazlar.** Varsayılan olarak kapalıdır. Açıldığında, kendi dizüstü bilgisayarınız ya da ev ağınızdaki başka bir
-bilgisayar bu bilgisayarın yapay zekasını kullanmak isteyebilir. Bir cihazın önce bir kodla eşleşmesi gerekir ve cihazdaki her
-uygulama yine sizin onayınızı ister.
+**Ayarlar > Diğer cihazlar.** Varsayılan olarak kapalı. Açıkken, ev ağındaki kendi dizüstü bilgisayarın veya başka bir PC bu PC'nin
+yapay zekâsını kullanmak için izin isteyebilir. Bir cihaz önce bir kodla eşleştirilmeli ve üzerindeki her uygulamanın ayrıca senin onayını alması gerekir.
 
-### Bir cihaz eşleştirin
+### Bir cihaz eşleştir
 
-1. **Diğer cihazların bu bilgisayarın yapay zekasını kullanmasına izin ver** seçeneğini açın. Windows bir ağ kuralına izin vermeniz
-   için sorabilir.
-2. **Bir cihaz eşleştir** düğmesine basın. Bir kod ve QR kodu belirir; **Bağlantıyı kopyala** eşleştirme bağlantısını kopyalar.
-3. Diğer cihazda Portal uygulamasını (veya bölüm 12'deki istemci
-   modunda Portal AI Host'u) açın, bir bilgisayara bağlanmayı seçin, sonra kodu tarayın, yazın veya bağlantıyı yapıştırın.
-4. Herhangi bir şey göndermeden önce bu bilgisayarla konuştuğunu denetler, ardından bilgisayarın adını ve onaylamak için bir parmak
-   izi gösterir.
+1. **Diğer cihazların bu PC'nin yapay zekâsını kullanmasına izin ver** seçeneğini aç. Windows bir ağ kuralına izin verilmesini isteyebilir.
+2. **Bir cihaz eşleştir** düğmesine bas. Bir kod ve QR kodu belirir, **Bağlantıyı kopyala** da bir eşleştirme bağlantısını kopyalar.
+3. Diğer cihazda Portal uygulamasını aç (veya istemci kipinde Portal AI Host'u aç, [bölüm 12](#12-dizüstü-bilgisayarınızdan-ev-pcnizi-kullanma-istemci-modu)), bir PC'ye bağlanmayı seç, sonra kodu tara, elle yaz ya da bağlantıyı yapıştır.
+4. Herhangi bir şey göndermeden önce bu PC'yle konuştuğunu doğrular, ardından onay için PC'nin adını ve bir parmak izini gösterir.
 
-Kod yalnızca bir kez, 5 dakika boyunca ve tek bir cihaz için çalışır. Yanlış denemeler kodu tüketir; **Bir cihaz eşleştir**
-ile yenisini oluşturun. **Eşleştirmeyi iptal et** işlemi sonlandırır.
+Kod tek seferlik, 5 dakika geçerli ve tek bir cihaz içindir. Yanlış denemeler onu tüketir; **Bir cihaz eşleştir** ile yenisini oluştur.
+**Eşleştirmeyi iptal et** bitirir.
 
 [screenshot: eşleştirme kodu ve QR kodu]
 
 ### Eşleştirilmiş cihazlar
 
-Her eşleştirilmiş cihaz, son kullanım zamanı ve **Kaldır** düğmesiyle listelenir. Bir cihazı kaldırmak erişimini hemen durdurur ve
-devam eden istekleri sonlandırır. Geri dönmek için cihazın yeniden eşleşmesi gerekir. En fazla **16** cihaz eşleştirilebilir.
+Her eşleştirilmiş cihaz, son kullanım saati ve bir **Kaldır** düğmesiyle listelenir. Bir cihazı kaldırmak erişimini hemen durdurur
+ve o sırada süren istekleri sonlandırır. Geri dönmesi için yeniden eşleştirme yapması gerekir. En fazla **16** cihaz eşleştirilebilir.
 
 ### Bu karttaki diğer ayarlar
 
-- **Bu bilgisayara evin dışından da ulaş** (aktarıcı), bkz. bölüm 13.
-  Diğer cihazlar etkinleştirildikten sonra varsayılan olarak açıktır.
-- **Aktarıcı erişim anahtarı**, bkz. bölüm 13. Varsayılan olarak kapalı.
-- **Cihazlar modelleri değiştirebilir**, bkz. bölüm 11. Varsayılan olarak kapalı.
+- **Bu PC'ye evin dışından da ulaşılsın** (röle), bkz. [bölüm 13](#13-evin-dışından-röle-ve-röle-erişim-anahtarı). Varsayılan: diğer cihazlar etkinleştirildiğinde açık.
+- **Röle erişim anahtarı**, bkz. bölüm 13. Varsayılan: kapalı.
+- **Cihazlar modelleri değiştirebilir**, bkz. [bölüm 11](#11-model-denetimi-ve-aynı-anda-iki-model). Varsayılan: kapalı.
 
-**Ağdan ne geçer:** istekler ve yanıtlar, kendi cihazlarınız arasında şifreli olarak iletilir. Ev ağı bağlantısı, eşleşirken
-cihazın sabitlediği bir sertifika kullanır. Opsiyonel kör aktarıcı (bölüm 13) dışında hiçbir şey sunucularımıza gönderilmez.
+**Ağdan geçenler:** istekler ve yanıtlar kendi cihazların arasında şifreli olarak iletilir. Ev ağı bağlantısı, cihazın eşleşme sırasında
+sabitlediği bir sertifikayı kullanır. İsteğe bağlı olarak kör röle (bölüm 13) dışında hiçbir şey bizim bir sunucumuza gitmez.
 
-**Sorun giderme:** *Bir cihaz bu bilgisayarı bulamıyor:* ikisinin de aynı ağda olduğunu, bu bilgisayarın uyanık ve hostun çalışıyor
-olduğunu denetleyin. *Kod "doğru değil" veya "süresi doldu" diyor:* yenisini oluşturun. *"Ev ağınızda değil":* önce evde bir kez
-eşleştirin.
+**Sorun giderme:** *Bir cihaz bu PC'yi bulamıyor:* ikisinin de aynı ağda olduğunu, bu PC'nin uyanık olduğunu ve ana makinenin çalıştığını kontrol et. *Kod "doğru değil" ya da "süresi doldu" diyorsa:* yenisini oluştur. *"Evin ağında değil":* önce evde bir kez eşleştir.
 
 ---
 
-## 10. Bu bilgisayardaki cihazlar
+## 10. Bu PC'deki cihazlar
 
-**Bu bilgisayarın cihazları** sayfası, eşleştirilmiş her dizüstü bilgisayar için bir kart gösterir. Her dizüstü bilgisayarın ne
-yaptığını görmek ve sınırlamak için burası kullanılır.
+**Bu PC'nin cihazları** sayfası, eşleştirilmiş her dizüstü bilgisayar için bir kart gösterir. Her dizüstü bilgisayarın ne yaptığını
+görmek ve onu sınırlamak için burasıdır.
 
-[screenshot: iki cihaz kartı olan Bu bilgisayardaki cihazlar]
+[screenshot: İki cihaz kartıyla Bu PC'deki cihazlar]
 
-### Bir kartın gösterdikleri
+### Bir kartta neler var
 
-- Durum (Çevrimiçi, Boşta, Çevrimdışı), rota (Ev ağı veya Aktarıcı (evin dışında)) ve en son görülme zamanı.
-- Şu an çalıştırdığı şey ve bekleyenler.
-- Bugünkü istekler ve belirteçler; uygulama başına 7 günlük bir çubukla.
-- Kullanılan model, modeli kimin yüklediği, saniyedeki belirteç hızı ve ilk bayta kadar geçen süre.
+- Durum (Çevrimiçi, Boşta, Çevrimdışı), erişim yolu (Ev ağı veya Röle (dışarıda)) ve son görülme.
+- Şu anda ne çalıştırdığını ve neyin beklediğini.
+- Uygulama bazında bugünkü istekleri ve tokenları, 7 günlük bir çubuk grafikle.
+- Kullanımdaki Model, onu kimin yüklediği, saniyede token cinsinden hızı ve ilk bayta kadar geçen süreyi.
 
 ### Denetimler
 
 | Denetim | Ne yapar |
 |---|---|
-| Duraklat / Devam et | Tüm cihazı ya da uygulamalarından birini duraklatır. Dizüstü bilgisayar açık bir "duraklatıldı" yanıtı alır ve ayarladıysanız kendi yedek yolunu kullanır. |
-| Yeniden adlandır | Cihazın görünen adını değiştirir |
-| Sınırlar | Öncelik, günlük sınırlar, sessiz saatler ve izinli modeller (aşağıda) |
-| Model kontrolü (anahtar) | Bu cihazın modelleri yükleyip boşaltmasına izin verir. Bkz. bölüm 11 |
-| Geri al | Bu cihazın yüklediği modeli boşaltır. Bu bilgisayarın kendi seçimi geri gelir. Hiçbir model dosyasına dokunulmaz. |
-| Unut | Cihazı kaldırır. Erişimi hemen durur ve kullanım geçmişi silinir. Modellere dokunulmaz. |
+| Duraklat / Devam et | Tüm cihazı veya uygulamalarından birini duraklatır. Dizüstü bilgisayar net bir "duraklatıldı" yanıtı alır ve belirlediysen kendi yedek çözümünü kullanır. |
+| Yeniden adlandır | Cihaz için gösterilen adı değiştirir |
+| Sınırlar | Öncelik, günlük sınırlar, sessiz saatler ve izin verilen Modeller (aşağıda) |
+| Model denetimi (anahtar) | Bu cihazın model yüklemesine ve boşaltmasına izin verir. [Bölüm 11](#11-model-denetimi-ve-aynı-anda-iki-model) |
+| Geri al | Bu cihazın yüklediği Model'i boşaltır. Bu PC'nin kendi tercihi geri gelir. Hiçbir model dosyasına dokunulmaz. |
+| Unut | Cihazı kaldırır. Erişimi hemen durur ve kullanım geçmişi silinir. Modeller etkilenmez. |
 
-**Sınırlar** (kartta **Sınırlar** düğmesinin altında, sonra **Kaydet**):
+**Sınırlar** (kartın altındaki **Sınırlar** düğmesi, ardından **Kaydet**):
 
-- **Bu bilgisayarın uygulamalarıyla aynı öncelik.** Kapalı (varsayılan): bu bilgisayarın kendi uygulamaları önce gelir. Açık:
-  cihaz aynı sırada bekler.
-- **Günlük istek** ve **Günlük belirteç.** Varsayılan: sınır yok. Biri tükendiğinde cihaza bu bilgisayarın saatine göre gece
-  yarısından sonra tekrar gelmesi söylenir.
-- **Sessiz saatler**, **Başlangıç** ve **Bitiş** alanlarıyla (bu bilgisayarın saati). Cihaz bu saatler arasında yanıt almaz.
-  Varsayılan: kapalı.
-- **Bu cihazın kullanabileceği modeller.** Varsayılan: tüm modeller.
+- **Bu PC'nin uygulamalarıyla aynı öncelik.** Kapalı (varsayılan): Bu PC'nin kendi uygulamaları önce gider. Açık: cihaz aynı sırada bekler.
+- **Günlük istek sayısı** ve **Günlük token sayısı.** Varsayılan: sınırsız. Dolduğunda cihaza bu PC'de gece yarısından sonra
+  geri gelmesi söylenir.
+- **Sessiz saatler**, **Başlangıç** ve **Bitiş** ile (bu PC'nin saati). Cihaz bu saatler arasında yanıt almaz. Varsayılan: kapalı.
+- **Bu cihazın kullanabileceği modeller.** Varsayılan: tüm Modeller.
 
 ### Oyun modu
 
-Sayfanın üstündedir. **Varsayılan: kapalı.** Açıkken, siz oynarken diğer cihazlardan gelen çağrılara bu bilgisayarın meşgul olduğu
-söylenir; böylece oyunlar ekran kartını korur. Windows tam ekran bir oyun bildirdiğinde ya da başka bir program ekran kartının 3D
-motorunu yaklaşık 10 saniye boyunca %40 veya daha fazla meşgul tuttuğunda bu bilgisayar "oyunda" sayılır. Pencere içinde veya
-kenarlıksız çalışan oyunlar da sayılır. Yük bittikten yaklaşık 30 saniye sonra durur. Bilgisayarınızda ekran kartı sayaçları
-kullanılamıyorsa yalnızca tam ekran denetimi kullanılır. Dizüstü bilgisayar bu durumda kendi ayarlarındaki yedek yolu izler.
+Sayfanın en üstünde. **Varsayılan: kapalı.** Açıkken, sen oynarken diğer cihazlardan gelen çağrılara bu PC'nin meşgul olduğu
+söylenir; böylece oyunlar ekran kartını kullanmaya devam eder. Windows tam ekran bir oyun bildirdiğinde ya da başka bir program
+ekran kartının 3D motorunu yaklaşık 10 saniye boyunca %40 veya daha fazla meşgul tuttuğunda bu PC "oyun" sayılır; böylece pencere
+içindeki veya çerçevesiz penceredeki oyunlar da sayılır. Yük bittikten yaklaşık 30 saniye sonra sayma durur. PC'de grafik
+sayaçları kullanılamıyorsa yalnızca tam ekran kontrolü kullanılır. Dizüstü bilgisayar o zaman kendi ayarlarında belirtildiği gibi
+yedek çözüme döner.
 
 ### Uyarılar
 
-Yeni bir cihaz eşleştiğinde ve bir cihaz evin dışından aktarıcı üzerinden bağlandığında Windows bildirimi görünür. Bunları
-**Ayarlar > Bildirimler > Bir cihaz eşleşir veya evin dışından bağlanır** seçeneğinden kapatabilirsiniz.
+Yeni bir cihaz eşleştiğinde ve bir cihaz röle üzerinden evin dışından bağlandığında bir Windows bildirimi görünür. Bunları
+**Ayarlar > Bildirimler > Bir cihaz evin dışından eşleşir veya bağlanır** ile kapatabilirsin.
 
-### Veriler
+### Veri
 
-Kullanım sayıları yalnızca sayılardır (uygulama başına günlük istek ve belirteçler; 7 gün saklanır). Hiçbir istem veya yanıt metni
-saklanmaz. **Unut** yalnızca o cihazın kullanım dosyasını siler.
+Kullanım sayıları yalnızca sayımdan ibarettir (uygulama başına günlük istek ve token sayıları, 7 gün saklanır). Hiçbir istem veya yanıt metni saklanmaz.
+**Unut** o cihazın kullanım dosyasını siler, başka hiçbir şeyi değil.
 
 ---
 
-## 11. Model kontrolü ve aynı anda iki model
+## 11. Model denetimi ve aynı anda iki model
 
-Varsayılan olarak eşleştirilmiş bir dizüstü bilgisayar, bu bilgisayarda yüklü olan modeli kullanır. Bir cihaza daha fazlasını
-verebilirsiniz.
+Varsayılan olarak eşleştirilmiş bir dizüstü bilgisayar, Bu PC'nin yüklü olan modelini kullanır. Bir cihaza daha fazlasını verebilirsin.
 
-### Model kontrolü
+### Model denetimi
 
-**Ayarlar > Diğer cihazlar**, cihazın satırında: **Model kontrolü** (varsayılan: kapalı). Açıkken dizüstü bilgisayar şunları yapabilir:
-- bu bilgisayarda kurulu modelleri yükleyip boşaltabilir,
+**Ayarlar > Diğer cihazlar**, cihazın satırında: **Model denetimi** (varsayılan: Kapalı). Bunu açtığında dizüstü bilgisayar şunları yapabilir:
+- Bu PC'de yüklü modelleri yükleyip kaldırabilir,
 - bir modelin nerede çalışacağını seçebilir (Otomatik, Ekran kartı, Sistem belleği veya Yalnızca işlemci),
-- bu bilgisayarın hangi modelini her uygulamasının kullanacağını seçebilir.
+- kendi uygulamalarından her birinin Bu PC'nin hangi modelini kullanacağını seçebilir.
 
-Bu izinle de olsa, bu izin olmadan da olsa, modelleri indiremez, kaldıramaz, denetleyemez veya içe aktaramaz; ayarları ve dosyalarınızı
-değiştiremez. Kapatırsanız cihazdan gelen bir sonraki çağrı reddedilir. Cihazı kaldırmak izni de kaldırır; yeniden eşleşmek izni geri
+Bu izni vermiş olsan da vermemiş olsan da model indiremez, kaldıramaz, denetleyemez veya içe aktaramaz, ayarları değiştiremez ya da dosyalarına dokunamaz.
+Bunu kapatırsan cihazın bir sonraki çağrısı reddedilir. Cihazı kaldırmak izni de kaldırır; yeniden eşleştirmek izni geri
 getirmez.
 
-Bilgisayar kimin neyi yüklediğini gösterir: "<cihaz> tarafından yüklendi: <model> (ekran kartı)". Kartta ve Ayarlarda bulunan **Geri
-al**, bir cihazın yüklediği modeli boşaltır. Bu bilgisayarın kendi seçimi geri gelir ve model bir sonraki istekte yüklenir.
+PC, neyi kimin yüklediğini gösterir: "<cihaz> tarafından yüklendi: <model> (ekran kartı)". **Geri al** (kartta ve Ayarlar'da)
+bir cihazın yüklediği modeli kaldırır. Bu PC'nin kendi tercihi geri gelir ve bir sonraki istekte yüklenir.
 
 ### Aynı anda iki model
 
-Model kontrolü açıkken bir dizüstü bilgisayar bu bilgisayarda ikinci bir modeli yüklü tutabilir; örneğin biri ekran kartında,
-biri sistem belleğinde.
-- Kendi modeliniz birinci yuvada kalır. Bir cihazın modeli ikinci yuvaya gider; böylece cihaz kendi modeli için sizin modelinizi
-  asla dışarı itmez.
-- Her yuvanın kendi kuyruğu vardır; bu yüzden iki model aynı anda yanıt verebilir. İkinci modeli adıyla belirten bir istek ona
-  gider; diğer her şey sizin modelinize gider.
-- Yüklemeden önce host, diğer yuvanın zaten ne kadar kullandığını sınırlarınıza göre hesaplar. Sığmayan ikinci bir model reddedilir
-  ("yetersiz bellek"). Hiçbir şey sessizce durdurulmaz.
-- Kendi seçimleriniz her zaman öncelikli olur. Başka bir model seçerseniz, birini boşaltırsanız veya kendi modeliniz belleğe ihtiyaç
-  duyarsa, cihazın modeli durdurulur ve cihaza bildirilir.
-- Bir cihazın ikinci modeli sonsuza dek yüklü tutulmaz; diğerleri gibi boşta kaldığında boşaltılır.
-- **Yalnızca işlemci**, grafik katmanları olmadan, işlemcinin yaklaşık yarısını kullanarak bir modeli çalıştırır. Örneğin, başka bir
-  model ekran kartında çalışırken yardımcı bir modeli işlemcide çalıştırmak gibi.
+Model denetimi ile bir dizüstü bilgisayar Bu PC'de ikinci bir modeli daha yüklü tutabilir; örneğin biri ekran kartında, diğeri
+sistem belleğinde olsun.
+- Senin modelin birinci yuvada kalır. Cihazın modeli ikinci yuvaya gider; böylece cihaz kendi modeli için senin
+  modelini asla dışarı atmaz.
+- Her yuvanın kendi kuyruğu vardır, böylece iki model aynı anda yanıt verebilir. İkinci modeli adlandıran bir istek ona gider;
+  başka her şey senin modeline gider.
+- Yüklemeden önce host, diğer yuvanın halihazırda kullandığı miktarı senin sınırlarına göre sayar. Sığmayan ikinci model
+  reddedilir ("yeterli bellek yok"). Hiçbir şey sessizce durdurulmaz.
+- Senin tercihlerin her zaman kazanır. Başka bir model seçersen, bir modeli kaldırırsan veya kendi modelin belleğe ihtiyaç
+  duyarsa cihazın modeli durdurulur ve bu cihaz bilgilendirilir.
+- Bir cihazın ikinci modeli sonsuza dek yüklü tutulmaz; boşta kaldığında diğer modeller gibi yüklenmesi boşaltılır.
+- **Yalnızca işlemci**, grafik katmanları olmadan bir modeli çalıştırır ve işlemcinin yaklaşık yarısını kullanır; örneğin
+  diğeri ekran kartını kullanırken yardımcı bir model işlemcide çalışır.
 
-[screenshot: farklı sahiplerce yüklenmiş iki modelin olduğu Modeller sayfası]
+[screenshot: Farklı sahipler tarafından yüklenen iki modelin bulunduğu Modeller sayfası]
 
 ### Cihazlar modelleri değiştirebilir
 
-**Ayarlar > Diğer cihazlar > Cihazlar modelleri değiştirebilir** (varsayılan: kapalı). Kapalıyken bir cihaz, uygulamalarınızın
-kullandığı bir modeli boşaltamaz. Açıkken boşaltabilir ve uygulamalarınız bir sonraki istekte modellerini yeniden yükler. İki
-cihaz varsa, önce yükleyen cihaz modelini tutar.
+**Ayarlar > Diğer cihazlar > Cihazlar modelleri değiştirebilir** (varsayılan: Kapalı). Kapalı: bir cihaz, kendi uygulamalarının
+kullandığı bir modeli kaldıramaz. Açık: kaldırabilir ve uygulamaların bir sonraki istekte modelini yeniden yükler. İki cihaz
+varsa, yükleyen ilk cihaz modelini korur.
 
 ---
 
-## 12. Ev bilgisayarınızı dizüstü bilgisayardan kullanmak (istemci modu)
+## 12. Dizüstü bilgisayarınızdan ev PC'nizi kullanma (istemci modu)
 
-İstemci modu, dizüstü bilgisayardaki Portal AI Host'un modeli kendisi çalıştırmak yerine başka bir bilgisayarınızın yapay zekasını
-kullanmasını sağlar. Dizüstü bilgisayardaki uygulamalar eskisi gibi çalışır.
+İstemci modu, dizüstü bilgisayardaki Portal AI Host'un kendi başına bir model çalıştırmak yerine senin
+başka bir PC'nin yapay zekâsını kullanmasını sağlar. Dizüstü bilgisayardaki uygulamalar daha önceki gibi çalışır.
 
 ### Kurulum
 
-1. Ev bilgisayarında **Diğer cihazların bu bilgisayarın yapay zekasını kullanmasına izin ver** seçeneğini açın ve **Bir cihaz
-   eşleştir** düğmesine basın (bölüm 9). **Bağlantıyı kopyala**
-   düğmesine basın ve bağlantıyı dizüstü bilgisayara gönderin.
-2. Dizüstü bilgisayarda **Ayarlar > Ev bilgisayarı** bölümünü açın (veya karşılama penceresinde **Ev bilgisayarımı kullan**
-   seçeneğini seçin).
-3. **Yapay zeka nerede çalışır** bölümünde **Ev bilgisayarımı kullan** seçeneğini seçin. **Ev bilgisayarımı kullan** penceresi
-   açılır. **Bağlantıyı yapıştır** ile bağlantıyı yapıştırın, **İleri** düğmesine basın, bilgisayar adını ve parmak izini denetleyin,
-   sonra **Eşleştir** düğmesine basın. Dizüstü bilgisayarınıza bir ad verin.
-4. Ana sayfa artık bilgisayarın adını ve bir durumu gösterir: **Bağlı - ev ağı**, **Bağlı - aktarıcı üzerinden**, **Bağlanıyor...**
-   veya **Ulaşılamıyor**.
+1. Ev PC'sinde **Diğer cihazların bu PC'nin yapay zekâsını kullanmasına izin ver** seçeneğini aç ve **Bir cihaz eşleştir** düğmesine bas ([bölüm 9](#9-diğer-cihazların-bu-pcyi-kullanmasına-izin-vermek)). **Bağlantıyı kopyala**'ya bas ve bağlantıyı dizüstü bilgisayara gönder.
+2. Dizüstü bilgisayarda **Ayarlar > Ev PC'si**'ni aç (veya karşılama penceresinde **Ev PC'mi kullan** seçeneğini seç).
+3. **Yapay zekâ nerede çalışır** bölümünde **Ev PC'mi kullan** seçeneğini seç. Bir **Ev PC'mi kullan** penceresi açılır. Bağlantıyı **Bağlantıyı yapıştır** ile yapıştır, **İleri**'ye bas, PC adını ve parmak izini kontrol et, sonra **Eşleştir**. Dizüstü bilgisayara bir ad ver.
+4. Ana sayfa artık PC'nin adını ve bir durumu gösterir: **Bağlı - ev ağı**, **Bağlı - röle üzerinden**, **Bağlanılıyor...** veya **Ulaşılamıyor**.
 
 [screenshot: dizüstü bilgisayardaki eşleştirme penceresi]
 
-### Ayarlar (Ayarlar > Ev bilgisayarı)
+### Ayarlar (Ayarlar > Ev PC'si)
 
 | Ayar | Seçenekler | Varsayılan |
 |---|---|---|
-| Yapay zeka nerede çalışır | Bu bilgisayar / Ev bilgisayarımı kullan | Bu bilgisayar |
-| Ev bilgisayarına ulaşılamazsa | **Yok** (uygulamalar kendi yerleşik yapay zekasını kullanır) / **Bu dizüstü bilgisayarın modelini kullan** (istek üzerine yüklenir) | Yok |
-| Evin dışındaki bağlantı | **Otomatik** / **El ile** (bu durumda **Aktarıcıyı kullan** anahtarı yalnızca bu oturum için geçerlidir ve uygulama kapanınca sıfırlanır) | Otomatik |
+| Yapay zekâ nerede çalışır | Bu PC / Ev PC'mi kullan | Bu PC |
+| Ev PC'sine ulaşılamazsa | **Hiçbiri** (uygulamalar kendi yerleşik yapay zekâsını kullanır) / **Bu dizüstü bilgisayarın modelini kullan** (isteğe göre yüklenir) | Hiçbiri |
+| Evin dışındaki bağlantı | **Otomatik** / **Elle** (bu durumda **Röleyi kullan** anahtarı yalnızca bu oturum için geçerlidir ve uygulama kapandığında sıfırlanır) | Otomatik |
 
-- Ev bilgisayarına ilk kez ulaşılamadığında bir kez ne yapacağınız sorulur; bunu istediğiniz zaman buradan değiştirebilirsiniz.
-- **Bilgisayarı eşleştir** yeniden eşleşir; **Eşleşmeyi kaldır** bilgisayarı unutur (modeller ve indirmeler olduğu gibi kalır);
-  **Bilgisayarı değiştir** (Ana sayfada) bu ayarları açar; **Burada yapay zekayı çalıştır** (Ana sayfada) istemci modundan çıkar ve
-  kayıtlı eşleşmeyi tutar.
-- Ev bilgisayarı Model kontrolü izni verdiyse, Yükle, Boşalt ve yerleşim düğmeleriyle birlikte **<bilgisayar adındaki> modeller**
-  bölümü ve **Her uygulama için bilgisayar modeli** görünür. İzin yoksa sayfa şunu söyler: "Bu dizüstü bilgisayar için Model
-  kontrolünü açması amacıyla <bilgisayar adının> sahibinden isteyin."
-- İstemci modundaki bir dizüstü bilgisayar diğer cihazlardan bağlantı kabul etmez ve ev bilgisayarınıza giden bir ara nokta
-  olamaz.
+- Ev PC'sine ilk ulaşılamadığında ne yapılacağı sana bir kez sorulur; bunu buradan istediğin zaman değiştirebilirsin.
+- **PC eşleştir** yeniden eşleştirir; **Eşleştirmeyi kaldır** PC'yi hafızasından siler (modeller ve indirmeler olduğu gibi kalır); **PC'yi değiştir** (Ana sayfa'da) bu ayarları açar; **Yapay zekâyı burada çalıştır** (Ana sayfa'da) istemci modundan çıkar ve eşleştirmeyi kayıtlı tutar.
+- Ev PC'si Model denetimine izin verdiğinde, Yükle, Boşalt ve yerleştirme düğmeleriyle birlikte **<PC adı> üzerindeki Modeller** görünür; ayrıca **Her uygulama için bilgisayar modeli** seçeneği gelir. İzin verilmezse sayfada "<PC adı> sahibinden bu dizüstü bilgisayar için Model denetimi'ni açmasını isteyin" yazar.
+- İstemci modundaki bir dizüstü bilgisayar diğer cihazlardan gelen bağlantıları kabul etmez ve ev PC'ne giden bir ara durak olamaz.
 
-### Bu dizüstü bilgisayarın kendi modellerine ne olur
+### Bu dizüstü bilgisayarın kendi modellerine ne oluyor
 
-İstemci moduna girildiğinde dizüstü bilgisayarın yüklü modeli bellek boşaltmak için boşaltılır. Model dosyaları, indirmeler ve model
-klasörü değişmez. Çıkıldığında model istendiğinde yeniden yüklenir.
+İstemci moduna girildiğinde bellek boşalmak için dizüstü bilgisayarda yüklü olan model boşaltılır. Model dosyalarına, indirmelere ve modeller klasörüne
+dokunulmaz. Modundan çıkınca model yeniden istendiğinde yüklenir.
 
 ### Sorun giderme
 
-- **Ulaşılamıyor:** ev bilgisayarının açık ve aynı ağda olduğunu denetleyin veya aktarıcıyı açın.
-- **"Bu dizüstü bilgisayar bilgisayardan kaldırıldı":** ev bilgisayarı onu kaldırdı. **Yeniden eşleştir** seçeneğini seçin.
-- **"<bilgisayarın> kimliği değişti":** bilgisayarın sertifikası, dizüstü bilgisayarın kaydettiğiyle artık eşleşmiyor. Bunu
-  beklemiyorsanız yeniden eşleştirmeyin. Aksi halde eşleşmeyi kaldırın, sonra yeniden eşleştirin.
-- **Evin dışından eşleştirme başarısız:** önce evde bir kez eşleştirin; eşleştirme bağlantısı ev ağınızdaki bir adrese işaret etmelidir.
-- **Duraklatılmış, sessiz saatler, çalışan bir oyun veya tükenmiş bir günlük sınır:** bilgisayar dizüstü bilgisayara nedenini söyler;
-  dizüstü bilgisayar yedek yolunu kullanır.
+- **Ulaşılamıyor:** ev PC'sinin açık olduğunu ve aynı ağda olduğunu kontrol et ya da aktarıcıyı aç.
+- **"Bu dizüstü bilgisayar PC'den kaldırıldı":** ev PC'si onu kaldırdı. **Yeniden eşleş** seçeneğini kullan.
+- **"<PC> kimliği değişti":** PC'nin sertifikası artık dizüstü bilgisayarın kaydettiğiyle eşleşmiyor. Bunu beklemiyorsan
+  yeniden eşleştirme yapma. Aksi halde eşleştirmeyi kaldır, sonra yeniden eşleş.
+- **Uzaktan eşleştirme başarısız oluyor:** önce bir kez evde eşleş; eşleştirme bağlantısı ev ağındaki bir adresi göstermeli.
+- **Duraklatıldı, sessiz saatler, çalışan bir oyun veya günlük sınırın dolmuş olması:** PC, dizüstü bilgisayara nedenini söyler; dizüstü bilgisayar da kendi yedek yöntemini kullanır.
 
-**Nerede saklanır:** dizüstü bilgisayar eşleşmesini hostun veri klasöründe `client\` altında tutar. Cihaz anahtarı ve belirteçler
-Windows kullanıcınız için korunur. **Eşleşmeyi kaldır** bunları siler. Bu klasörün yedekleri başka bir Windows kullanıcısında
-geri yüklenemez.
+**Nerede saklanır:** dizüstü bilgisayar eşleştirme bilgisini ana makinenin veri klasöründeki `client\` altında tutar. Cihaz anahtarı ve jetonlar
+Windows kullanıcın için korunur. **Eşleştirmeyi kaldır** bunları siler. Klasörün yedekleri başka bir Windows kullanıcısında geri yüklenemez.
 
 ---
 
-## 13. Evin dışında: aktarıcı ve aktarıcı erişim anahtarı
+## 13. Evin dışından: röle ve röle erişim anahtarı
 
-Aktarıcı, eşleştirilmiş bir cihazın dünyanın her yerinden bilgisayarınıza ulaşmasını sağlar. **Ayarlar > Diğer cihazlar > Bu
-bilgisayara evden uzakta da ulaş.**
+Röle, eşleştirilmiş bir cihazın PC'nize her yerden ulaşmasını sağlar. **Ayarlar > Diğer cihazlar > Bu bilgisayara ev
+dışından da ulaşılabilir.**
 
-- Bilgisayarınız küçük bir aktarıcı hizmetine bağlanır. Aktarıcı yalnızca okuyamadığı karıştırılmış baytları iletir ve hiçbir içerik
-  tutmaz. Her cihaz yine de eşleştirilmiş olmalıdır ve her isteği imzalar.
-- Durum satırı **Evin dışından erişilebilir**, **Yalnızca ev ağı**, **Aktarıcıya bağlanıyor...** veya **Aktarıcıya bağlanılamıyor**
-  gösterir.
-- Normal web bağlantı noktası üzerinden çalışır, bu yüzden çoğu ofis ağı buna izin verir.
-- **Şirket cihazları:** iş içerikleri kişisel bilgisayarınıza gidecektir. Önce işvereninizin kurallarını kontrol edin.
+- PC'niz küçük bir röle servisine bağlanır. Röle yalnızca okuyamadığı şifrelenmiş verileri iletir ve hiçbir içeriği
+  saklamaz. Her cihazın yine de eşleştirilmiş olması gerekir ve her isteği imzalar.
+- Durum satırı **Evin dışından ulaşılabilir**, **Yalnızca ev ağı**, **Röleye bağlanılıyor...** veya **Röleye
+  ulaşılamıyor** yazar.
+- Herkesin kullandığı web bağlantı noktası üzerinden çalışır, bu yüzden çoğu iş ağı buna izin verir.
+- **Şirket cihazları:** iş içeriğiniz kişisel PC'nize gider. Önce işvereninizin kurallarını kontrol edin.
 
-### Aktarıcı erişim anahtarı
+### Röle erişim anahtarı
 
-**Ayarlar > Diğer cihazlar > Aktarıcı erişim anahtarı** (varsayılan: kapalı). Açıkken, yalnızca eşleştirme kodundaki anahtarla
-eşleşmiş cihazlar aktarıcı üzerinden bu bilgisayara ulaşabilir; bu, yabancıların bilgisayarınızın aktarıcı yuvalarını tüketmesini
-engeller.
+**Ayarlar > Diğer cihazlar > Röle erişim anahtarı** (varsayılan: kapalı). Açıkken, yalnızca eşleştirme kodundaki bu
+anahtarla eşleştirilmiş cihazlar bu bilgisayara röle üzerinden ulaşabilir. Böylece yabancıların PC'niz için ayrılan röle
+haklarını tüketmesi engellenir.
 
-- Bunu **eşleştirmeden önce** açın. Daha önce eşleşmiş cihazlar aktarıcıyı kullanmak için yeniden eşleşmelidir (ev ağı çalışmaya
-  devam eder).
-- **Yeni anahtar** onaydan sonra yeni bir anahtar oluşturur. Eşleşmiş her cihazın aktarıcıyı kullanmak için yeniden eşleşmesi gerekir;
-  evde hiçbir şey değişmez. Bir cihazı kaldırmak anahtarı değiştirmez; bu yüzden güvenmediğiniz bir cihazı kaldırdıktan sonra
-  **Yeni anahtar** seçeneğini kullanın.
-- Anahtar dosyası kullanılamazsa aktarıcı açık değil, kapalı kalır ve ev ağı çalışmaya devam eder. Bozuk bir anahtar dosyası
-  `.bad` adıyla kenara alınır ve asla üzerine yazılmaz.
-- Anahtar açık kalmıyorsa, aktarıcı hizmetinin kendi tarafında güncellenmesi gerekebilir. Anahtarı yeniden kapatın.
+- Bunu **eşleştirmeden önce aç**. Daha önce eşleştirilmiş cihazlar röleyi kullanmak için yeniden eşleşmelidir (ev ağı
+  çalışmaya devam eder).
+- **Yeni anahtar**, bir onaydan sonra taze bir anahtar oluşturur. Röleyi kullanmak için eşleştirilmiş her cihaz yeniden
+  eşleşmelidir; evde hiçbir şey değişmez. Bir cihazı kaldırmak anahtarı değiştirmez, bu yüzden güvenmediğiniz bir cihazı
+  kaldırdıktan sonra **Yeni anahtar** seçeneğini kullanın.
+- Anahtar dosyası kullanılamıyorsa röle açık kalmak yerine kapalı kalır ve ev ağı çalışmaya devam eder. Hasarlı bir
+  anahtar dosyası `.bad` adıyla bir yere ayrılır ve üzerine asla yeniden yazılmaz.
+- Düğme açık kalmıyorsa, röle servisinin tarafında güncelleme gerekiyor olabilir. Düğmeyi yeniden kapatın.
 
-**Sınırlar:** aktarıcı, bir cihazın ne kadar hızlı ve ne kadar veri gönderebileceğini sınırlar; böylece tek bir cihaz hizmeti
-boğamaz. Normal kullanım bu sınırların çok altındadır.
+**Sınırlar:** Röle, bir cihazın ne kadar hızlı ve ne kadar çok veri gönderebileceğini sınırlar; böylece tek bir cihaz
+servisi boğamaz. Normal kullanım bu sınırların çok altında kalır.
 
 ---
 
 ## 14. Gizlilik ve çökme raporları
 
-- **Analitik ve kullanım takibi yoktur.** Bilgisayarınızdan yalnızca bir çökme raporu çıkabilir ve bu yalnızca açık bırakırsanız olur.
-- **Metniniz sizin cihazlarınızda kalır.** İstemler ve yanıtlar host tarafından hiçbir zaman kaydedilmez veya günlüğe yazılmaz.
-  Günlükler yalnızca sayıları, süreleri ve durumları içerir.
-- **Çökme raporları varsayılan olarak açıktır ve kapatabilirsiniz.** Pencere veya arka plandaki host çökerse, kısa bir rapor bunu
-  düzeltmemize yardımcı olur. **Ayarlar > Gizlilik > Çökme raporlarını gönder** seçeneğinden istediğiniz zaman kapatabilirsiniz;
-  hemen durur. Karşılama penceresinde, hiçbir şey gönderilmeden önce, varsayılan olarak işaretli aynı seçenek bulunur.
-  - **Gönderilir:** hata türü ve nerede oluştuğu (işlev ve modül adları), uygulama ve Windows sürümleri, Mağaza derlemesi olup
-    olmadığı ve hatanın pencereden mi yoksa hostan mı geldiği.
-  - **Asla gönderilmez:** istemler veya yanıtlar, yazdığınız her şey, dosya adları ve klasör yolları, bilgisayar veya kullanıcı adınız,
-    hostu hangi uygulamaların kullandığı ya da IP adresiniz. Hata metni atılır.
-  - **90 gün saklanır**, sonra silinir.
-  - **Neler gönderiliyor** (Ayarlar > Gizlilik) gizlilik sayfasını açar.
-- Bu bilgisayardan kendi diğer cihazlarınızdan birine gönderilirken **her şey şifrelenir**.
+- **Analitik veya kullanım takibi yok.** Bilgisayarınızdan çıkabilen tek şey bir çökme raporudur ve o da siz açık
+  bırakırsanız.
+- **Yazdıklarınız makinelerinizde kalır.** İstemler ve yanıtlar sunucu tarafından asla kaydedilmez veya günlüğe yazılmaz. Günlüklerde
+  yalnızca sayılar, zamanlamalar ve durumlar tutulur.
+- **Çökme raporları varsayılan olarak açıktır ve kapatabilirsiniz.** Pencere ya da arka plan sunucusu çökerse, kısa bir rapor
+  bunu düzeltmemize yardımcı olur. İstediğiniz zaman **Ayarlar > Gizlilik > Çökme raporları gönder** bölümünden kapatabilirsiniz;
+  hemen durur. Karşılama penceresinde de, bir şey gönderilmeden önce, varsayılan olarak işaretli olan aynı seçenek var.
+  - **Gönderilenler:** hata türü ve nerede olduğu (işlev ve modül adları), uygulama ve Windows sürümleri, Store derlemesi olup
+    olmadığı ve pencereden mi yoksa sunucudan mı geldiği.
+  - **Hiç gönderilmez:** istemler veya yanıtlar, yazdığınız her şey, dosya adları veya klasör yolları, bilgisayarınızın veya
+    kullanıcı adınızın ne olduğu, hangi uygulamaların sunucuyu kullandığı ya da IP adresiniz. Hata metni atılır.
+  - **90 gün boyunca saklanır**, sonra silinir.
+  - **Ne gönderiliyor?** (Ayarlar > Gizlilik) gizlilik sayfasını açar.
+- Bu bilgisayardan sizin diğer cihazlarınıza giderken **her şey şifrelenir.**
 - **Gizlilik politikası:** Hakkında > **Gizlilik politikası**.
-- Sorular veya bir raporun silinmesi talebi: mindthaapp@gmail.com.
+- Sorularınız veya bir raporu silme talebiniz için: mindthaapp@gmail.com.
 
-[screenshot: çökme raporu anahtarının olduğu Ayarlar > Gizlilik]
+[screenshot: Çökme raporu anahtarının bulunduğu Ayarlar > Gizlilik sayfası]
 
 ---
 
-## 15. Verilerin nerede saklandığı, yedekleme ve kaldırma
+## 15. Verileriniz nerede saklanıyor, yedekleme ve kaldırma
 
-Her şey uygulamanın kendi veri klasöründe bulunur. **Hakkında > Veri klasörünü aç** bunu açar.
+Her şey uygulamanın kendi veri klasöründe durur. **Hakkında > Veri klasörünü aç** ile açabilirsiniz.
 
-| Ne | Nerede (veri klasörünün içinde) | Yedeklenmeli mi? |
+| Ne | Nerede (veri klasörünün içinde) | Yedeklenir mi? |
 |---|---|---|
-| İndirilen modeller | `models\` veya Ayarlarda seçtiğiniz klasörün içindeki `Portal AI Host Models\` | İsteğe bağlı. Yeniden indirilebilirler. Büyüklerdir. |
+| İndirilen modeller | `models\` veya Ayarlar'da seçtiğiniz klasörün içindeki `Portal AI Host Models\` | İsteğe bağlı. Tekrar indirilebilirler. Yer kaplarlar. |
 | Ayarlar | `settings.json` | Evet |
-| İzin verilen uygulamalar ve belirteçleri | Hostun uygulama deposu | Taşınamaz (Windows kullanıcınız için korunur) |
-| Eşleşmiş cihazlar, sınırlar, kullanım istatistikleri | Hostun cihaz deposu ve cihaz başına küçük bir istatistik dosyası | Taşınamaz |
-| Dizüstü bilgisayar eşleşmesi (istemci modu) | `client\` | Taşınamaz. Yeni bir bilgisayarda yeniden eşleştirin. |
-| Günlükler | `logs\` (döner, 10 MB ile sınırlı) | Hayır |
+| İzin verilen uygulamalar ve jetonları | Host'un uygulama deposu | Taşınabilir değil (Windows kullanıcınıza özel korunur) |
+| Eşleştirilmiş cihazlar, sınırlar, kullanım istatistikleri | Host'un cihaz deposu ve cihaz başına bir istatistik dosyası | Taşınabilir değil |
+| Dizüstü bilgisayar eşleştirmesi (istemci modu) | `client\` | Taşınabilir değil. Yeni bir PC'de yeniden eşleşin. |
+| Günlükler | `logs\` (dönerimli, 10 MB ile sınırlı) | Hayır |
 | Uygulamalar için keşif dosyası | `discovery\host.json` | Hayır |
 
-**Yedekleme:** Portal AI Host'u kapatın, sonra veri klasörünü kopyalayın. Ayarlar ve modeller, geri kopyalanarak
-geri yüklenebilir. Uygulama izinleri, cihaz eşleşmeleri ve belirteçler Windows kullanıcınız ve bilgisayarınız için korunur; bu
-yüzden yeni bir bilgisayarda uygulamalara yeniden izin vermeniz ve cihazları yeniden eşleştirmeniz gerekir.
+**Yedekleme:** Portal AI Host'u kapatın, sonra veri klasörünü kopyalayın. Ayarlar ve modeller geri kopyalanarak geri yüklenebilir. Uygulama
+izinleri, cihaz eşleştirmeleri ve jetonlar Windows kullanıcınıza ve PC'nize özel olarak korunur; bu yüzden yeni bir PC'de uygulamalara yeniden izin
+verip cihazları yeniden eşleştirmeniz gerekir.
 
 **Kaldırma:**
-- *Tek bir model:* **Modeller > Kaldır**. Yalnızca host tarafından indirilen dosyalar silinir.
+- *Bir model:* **Modeller > Kaldır**. Yalnızca Host'un indirdiği dosyalar silinir.
 - *Artıklar:* **Modeller > Yer aç**.
-- *Bir cihaz:* **Unut** (Bu bilgisayarın cihazları) veya **Kaldır** (Ayarlar).
+- *Bir cihaz:* **Unut** (Bu PC'deki cihazlar) veya **Kaldır** (Ayarlar).
 - *Bir uygulamanın erişimi:* **Erişimi kaldır** (Cihazlar ve uygulamalar).
-- *Her şey:* uygulamayı kaldırın. Seçtiğiniz özel model klasörü yerinde kalır; tamamen silmek isterseniz `Portal AI Host Models`
+- *Her şey:* uygulamayı kaldırın. Seçtiğiniz özel bir model klasörü olduğu yerde kalır; tamamen gitmesini istiyorsanız `Portal AI Host Models`
   klasörünü kendiniz silin.
 
-Uygulama kendi oluşturmadığı hiçbir şeyi asla silmez, dosyalarınızın üzerine asla yazmaz; kendi eklediğiniz bir model yalnızca
-hostun kendi kopyası olarak kaldırılır (orijinal dosyanıza dokunulmaz).
+Uygulama oluşturmadığı hiçbir şeyi silmez, dosyalarınızın üzerine asla yazmaz ve kendinizin eklediği bir model yalnızca Host'un kendi kopyası olarak
+kaldırılır (özgün dosyanıza dokunulmaz).
 
 ---
+
+## HomeLab: evdeki hizmetlerim çalışıyor mu?
+
+HomeLab sekmesi, evde çalıştırdığın sunucular ve cihazlar (bir medya sunucusu veya bir NAS gibi) için salt okunur bir durum panosudur. Yalnızca her birinin yanıt verip vermediğini denetler. Onlarda hiçbir şeyi başlatmaz, durdurmaz veya değiştirmez.
+
+- **Hizmet ekle** bir ad, isteğe bağlı bir grup, denetim türü ve adres ister. Web sayfası denetimi için http:// veya https:// adresi gerekir. Port denetimi için bir port gerekir. Ping denetimi, ping engellenirse portu kullanır.
+- Her kart bir nokta ve bir yazı gösterir (Çalışıyor, Yavaş, Yanıt vermiyor, Duraklatıldı, Henüz denetlenmedi). Yanıt süresini ve en son ne zaman çalıştığını görmek için kartın üzerine gel. Kartı düzenlemek için Enter, kaldırmak için Delete (önce senden onay ister), taşımak için Alt+Up ve Alt+Down tuşlarına bas.
+- Hizmetler yaklaşık olarak dakikada bir, birkaç tanesi birden, 5 saniyelik zaman aşımıyla denetlenir. Bir hizmet art arda iki denetimde başarısız olursa "Yanıt vermiyor" olur. Her kesintide bir bildirim alırsın ve bir oyun ya da tam ekran uygulama çalışırken denetimler duraklar.
+- Varsayılan olarak yalnızca ev ağındaki adresler kabul edilir. Herkese açık bir adres için "Bu adres evimin dışında" kutusunu işaretle.
+- Liste, ana makinenin veri klasöründeki homelab.json dosyasında saklanır. Bu dosya asla parola veya jeton tutmaz; böyle bir şey içeren bir dosya okunmaz ve sekme bunu belirtir.
 
 ## 16. Klavye kısayolları
 
-| Tuşlar | İşlem |
+| Tuşlar | Eylem |
 |---|---|
 | Ctrl+1 | Ana sayfa |
 | Ctrl+2 | Modeller |
 | Ctrl+3 | Cihazlar ve uygulamalar |
-| Ctrl+4 | Dene |
+| Ctrl+4 | Bu PC'nin cihazları |
+| Ctrl+5 | Deneyin |
 | Ctrl+, | Ayarlar |
 | F1 | Hakkında |
-| Ctrl+Enter | Dene sayfasında sor |
-| Esc | Yenilikler'i veya bir iletişim kutusunu kapat |
+| Ctrl+Enter | Deneyin'de Sor |
+| Esc | Yenilikler'i veya bir iletişim penceresini kapat |
 
-Liste ayrıca uygulama menüsü > **Klavye kısayolları** altında da bulunur.
+Bu liste uygulama menüsünde de var: uygulama menüsü > **Klavye kısayolları**.
 
-Görünüm: **Ayarlar > Görünüm** şunları sunar: Tema (varsayılan: Windows ayarınız), Pencere malzemesi (Mica), Köşeler (Yuvarlatılmış),
-Yoğunluk (Standart), Metin boyutu (Normal) ve Hareket (Windows'u izle). Windows yüksek karşıtlık modu her zaman düz sistem renklerini kullanır.
+Görünüm: **Ayarlar > Görünüm**; Tema (varsayılan: Windows ayarınız), Pencere malzemesi (Mica), Köşeler
+(Yuvarlak), Yoğunluk (Standart), Metin boyutu (Normal) ve Hareket (Windows'u takip et) seçeneklerini sunar. Windows yüksek kontrast her zaman düz
+sistem renklerini kullanır.
 
 ---
 
-## 17. Sorun giderme ve sık sorulan sorular
+## 17. Sorun giderme ve SSS
 
-**Host çalışmıyor diyor.** Ana sayfada **Portal AI Host'u başlat** düğmesine basın. Başlatılamazsa bilgisayarı yeniden başlatın; o da
-işe yaramazsa uygulamayı Store'dan yeniden yükleyin.
+**Portal AI Host çalışmıyor diyor.** Ana sayfa'da **Portal AI Host'u başlat**'a tıkla. Başlatamazsa bilgisayarı yeniden
+başlat; o da olmazsa Microsoft Store'dan yeniden kur.
 
-**"Bu bilgisayardaki başka bir Windows kullanıcısı Portal AI Host'u zaten çalıştırıyor."** O kullanıcıdan uygulamayı kapatmasını isteyin
-veya onun hesabıyla oturum açın.
+**"Bu bilgisayarda başka bir Windows kullanıcısı Portal AI Host'u zaten çalıştırıyor."** O kullanıcıdan kapatmasını iste
+ya da onun hesabıyla oturum aç.
 
-**Yanıtlar yavaş.** Bölüm 7'ye bakın. Ekran belleğiniz için çok büyük bir model kısmen işlemci üzerinde çalışır.
+**Yanıtlar yavaş.** Bölüm 7'ye bak. Grafik belleği için fazla büyük olan bir model kısmen işlemcide çalışır.
 
-**Bir uygulama yapay zeka olmadığını söylüyor.** Uygulamanın izinli olduğunu (Cihazlar ve uygulamalar), duraklatılmadığını ve bir modelin
-kurulu olduğunu ve bilgisayar için çok büyük olmadığını denetleyin.
+**Bir uygulama kullanılamabilir yapay zeka yok diyor.** Uygulamanın izinli olduğunu (Cihazlar ve uygulamalar),
+duraklatılmadığını, bir modelin yüklendiğini ve bilgisayar için fazla büyük olmadığını kontrol et.
 
-**İlk yanıt yavaş, sonrakiler hızlı.** Model dinleniyordu. İlk istekte yüklenir. Bunu önlemek için Ayarlar > Genel bölümünde
-**Modeli yüklü tut** seçeneğini seçin.
+**İlk yanıt yavaş, sonraki yanıt hızlı.** Model dinleniyordu. İlk istekte yüklenir. Bu durumu önlemek için Ayarlar >
+Genel'de **Modelin yüklü kalması** seçeneğini işaretle.
 
-**Verilerim bir yere gönderiliyor mu?** Hayır. İstemler ve yanıtlar cihazlarınızda kalır. Yalnızca çökme raporları çıkabilir
-(bölüm 14) ve bunları kapatabilirsiniz.
+**Verilerim bir yere gönderiliyor mu?** Hayır. İstemler ve yanıtlar cihazlarında kalır. Yalnızca çökme raporları dışarı
+çıka bilir (bölüm 14), onları da kapatabilirsin.
 
 **İnternet olmadan kullanabilir miyim?** Evet, bir model indirildikten sonra.
 
-**Bir maliyeti var mı?** Hayır.
+**Bir ücreti var mı?** Hayır.
 
-**Hangi modeli seçmeliyim?** Önerilen modeli. Bilgisayarınız yavaş hissettiriyorsa daha küçük, daha iyi yanıtlar istiyorsanız ve
-belleğiniz varsa daha büyük bir model seçin.
+**Hangi modeli seçmeliyim?** Önerileni. Bilgisayarın yavaş geliyorsa daha küçüğü, daha iyi yanıtlar istiyorsan ve
+belleğin yetiyorsa daha büyüğü.
 
-**İndirme "İndirme denetleniyor" yazısında takıldı.** Bekleyin. Büyük dosyaların denetlenmesi bir dakika sürer.
+**İndirme "İndirme kontrol ediliyor" aşamasında takıldı mı?** Bekle. Büyük dosyaların kontrol edilmesi bir dakika
+sürer.
 
-**Eşleştirme "çok fazla cihaz" diyor.** Sınır 16 cihazdır. Birini kaldırın.
+**Eşleştirme "çok fazla cihaz" diyor.** Sınır 16 cihazdır. Birini kaldır.
 
-**Bildirim alanındaki simge nerede?** Gizli simgeleri göstermek için saatin yanındaki oka tıklayın.
+**Sistem tepsisi simgesi nerede?** Gizli simgeleri göstermek için saat yakındaki oka tıkla.
 
-Hâlâ çözemediyseniz **Hakkında > Sürümü kopyala** seçeneğini kullanın, sonra mindthaapp@gmail.com adresine yazın ve sürümü
-mesajınıza yapıştırın.
+Hâlâ takıldıysan **Hakkında > Sürümü kopyala**'yı kullan, sonra mindthaapp@gmail.com adresine yaz ve sürümü mesajına
+yapıştır.
 
 ---
 
-## 18. Daha sonra gelecekler
+## 18. Sonradan eklenecekler
 
-Bunlar planlanmıştır ve bugün uygulamada yoktur.
+Bunlar planlanıyor, ancak şu anda uygulamada yok.
 
-- **Modeller sayfasında model kategorileri:** görevlere göre gruplanmış (sohbet ve yazı, kodlama, akıl yürütme, görme, gömmeler,
-  konuşma) filtreler ve aramayla birlikte.
-  olana kadar "Yakında" olarak görünecek.
-- **AI Portal'da hangi modelin yanıt vereceğini seçme** ve birbirlerinden yardım isteyen modeller.
+- **Modeller sayfasında model kategorileri:** göreve göre gruplama (sohbet ve yazma, kodlama, akıl yürütme, görüntü, gömme, ses)
+  ve filtreler ile arama.
+- **Yanıt verecek modeli seçme** ve AI Portal'da birbirinden yardım isteyen modeller.
 - **macOS sürümü.**
 
 ---
 
 ## 19. Destek
 
-- **Geri bildirim ve fikirler:** Hakkında > **Geri bildirim gönder veya bir fikir öner**.
-- **Destek ve gizlilik soruları:** mindthaapp@gmail.com.
-- **Sürüm:** Hakkında'da görünür; **Sürümü kopyala** mesajınız için panoya kopyalar.
-- **Lisanslar:** Portal AI Host, modelleri bilgisayarınızda çalıştıran llama.cpp'yi (MIT lisansı) içerir. Modeller kendi lisanslarıyla
-  indirilir (Apache 2.0 veya MIT). Hakkında bölümüne bakın.
+- **Geri bildirim ve fikirler:** Hakkında > **Geri bildirim gönderin veya bir fikir önerin**.
+- **Destek ve gizlilikle ilgili sorular:** mindthaapp@gmail.com.
+- **Sürüm:** Hakkında bölümünde görebilir, **Sürümü kopyala** ile mesajınızda kullanmak üzere panoya alabilirsiniz.
+- **Lisanslar:** Portal AI Host, modellerinizi bilgisayarınızda çalıştıran llama.cpp'yi (MIT lisansı) içerir. Modeller
+  kendi lisanslarıyla indirilir (Apache 2.0 veya MIT). Hakkında bölümüne bakın.
