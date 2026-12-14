@@ -112,7 +112,7 @@ public class PaletteDiscoverabilityTests
     {
         var xaml = File.ReadAllText(Path.Combine(AppDir(), "MainWindow.xaml"));
         var code = File.ReadAllText(Path.Combine(AppDir(), "MainWindow.xaml.cs"));
-        var tags = System.Text.RegularExpressions.Regex.Matches(xaml, "<NavigationViewItem [^>]*Tag=\"([a-z]+)\"")
+        var tags = System.Text.RegularExpressions.Regex.Matches(xaml, "<NavigationViewItem [^>]*Tag=\"([^\"]+)\"")
             .Select(m => m.Groups[1].Value).ToList();
         Assert.NotEmpty(tags);
         // What's new is outside the side menu; the app menu reaches it.
