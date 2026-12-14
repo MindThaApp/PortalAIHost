@@ -2194,4 +2194,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn29Body" xml:space="preserve"><value>下载任务现位于“模型”页面的独立标签页中，主页保持简洁；新的 Portal 应用页面可帮助你找到兼容的配套应用。</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>任务重启后继续，游戏时主机主动让路</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>主机重启后，图像和视频任务会继续进行；当游戏或其他应用占用显卡时，后台请求会先等待。主机现在还支持 Automatic1111 和 Forge，支持自定义的“兼容应用”配置，并采用更新的图像和视频引擎。</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab:我家里的服务在运行吗?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>新的 HomeLab 标签页会显示你在家中运行的服务器和设备(例如媒体服务器或 NAS)是否有响应。它只做检查,不会更改这些设备上的任何内容。</value></data>
 </root>

@@ -2194,4 +2194,6 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Les téléchargements disposent désormais de leur propre onglet dans Modèles tandis que l'Accueil reste épuré, et une nouvelle page d'applications Portal vous aide à trouver les applications compatibles.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Les tâches survivent à un redémarrage, et l'hôte s'efface pour les jeux</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Les tâches d'image et de vidéo reprennent après le redémarrage de l'hôte, et les requêtes d'arrière-plan attendent tant qu'un jeu ou une autre application utilise la carte graphique. L'hôte fonctionne aussi avec Automatic1111 et Forge, accepte vos propres profils Compatible avec et utilise un moteur d'image et de vidéo plus récent.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab : mes services à la maison répondent-ils ?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Un nouvel onglet HomeLab indique si les serveurs et appareils que vous faites tourner chez vous, comme un serveur multimédia ou un NAS, répondent. Il se contente de les vérifier et ne modifie rien sur eux.</value></data>
 </root>

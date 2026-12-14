@@ -9,6 +9,7 @@ Places where a picture belongs are marked `[screenshot: ...]`.
 
 - Download and run chat and text models on your PC, with a memory budget and placement (graphics card, memory or processor).
 - Share them with Portal apps on this PC, with a permission prompt for each app.
+- A HomeLab tab that checks whether your home servers and devices answer, and an Apps page for the Portal companion apps.
 - Pair other devices on your home network and use this PC's models from a laptop.
 - Devices page: pause a device, daily limits, quiet hours, which models each may use, gaming mode.
 - Two models at once for a trusted device.
@@ -110,18 +111,37 @@ removed with it. A custom models folder that you chose is not touched. See
 
 ## 3. Finding your way around
 
-The left side has five pages.
+The left side lists these pages. When the window is narrow the list folds away behind the menu button.
 
 | Page | What it is for | Shortcut |
 |---|---|---|
 | Home | Status, the active model, memory use, the app using AI right now | Ctrl+1 |
-| Models | Download, use and remove models | Ctrl+2 |
+| Models | Download, use and remove models. Two tabs: **Models** and **Downloads** | Ctrl+2 |
 | Devices and apps | Allow or remove Portal apps, pause them, set priority | Ctrl+3 |
-| Try it | Ask the model one short question | Ctrl+4 |
+| This PC's devices | The laptops and phones paired with this PC (see [section 10](#10-devices-on-this-pc)) | Ctrl+4 |
+| Try it | Ask the model one short question | Ctrl+5 |
+| HomeLab | Are my home servers up? (see [HomeLab](#homelab-are-my-home-services-up)) | |
+| Apps | Find and open the Portal companion apps that work with the Host | |
 | Settings | Everything configurable | Ctrl+, |
+| About | Version, licences and feedback | F1 |
 
-A sixth page, **This PC's devices**, lists the laptops and phones paired with this PC (see
-[section 10](#10-devices-on-this-pc)). The app menu holds Settings, Keyboard shortcuts, What's new and About.
+The app menu holds Settings, Keyboard shortcuts, What's new and About.
+
+**Downloads tab.** Models you are downloading, and finished or failed downloads, live on the **Downloads** tab of the
+Models page, so Home stays focused on what is running. A small badge on the tab shows when something is in progress.
+
+**Apps page.** Lists the Portal companion apps installed on this PC, with a button to open each one, and suggests the
+ones you do not have yet. **Refresh** checks again, and **Restore dismissed suggestions** brings back suggestions you
+closed.
+
+**Settings** opens on a home page with live status cards and a search box, then a short list of topics: This PC's AI,
+Speed and memory, Models and storage, Other devices, Look and feel, Privacy, Works with and Tool access. Less common
+options sit under **Fine-tune**, and every topic has a **Restore defaults** button. Older names used in this guide map
+to these topics: Performance is under Speed and memory, Appearance is under Look and feel, and General, Notifications
+and System settings are found with the search box.
+
+**Update bar.** In the Store version, a bar at the top tells you when the Microsoft Store has a newer version, with a
+button that opens the Store page. Close it to hide it. Nothing is downloaded or installed by the app itself.
 
 **Home** shows whether the AI is Ready, Busy answering, Getting the model ready, Resting (the model wakes up when an app
 asks), or has no model yet. **RIGHT NOW** shows which app is getting an answer and about how many words a second. It also
@@ -158,7 +178,7 @@ Your current model stays until the new one is ready, and you choose when to remo
 4. The host checks the downloaded files before using them.
 5. When it is done, press **Use this model**.
 
-Downloads can be resumed after a restart and are checked file by file. A download needs enough free disk space; if not,
+Progress of every download is shown on the **Downloads** tab of the Models page. Downloads can be resumed after a restart and are checked file by file. A download needs enough free disk space; if not,
 the page says how much is missing and offers **Change folder in Settings**. The PC is kept awake while a download runs
 (Settings > Performance, default on).
 
@@ -319,6 +339,11 @@ reloaded with the new limits or unloaded (it stays on disk). **Reset to default*
 | Priority | **Low** (your own work first) or **Normal** | Low |
 | Maximum processor use | A ceiling on processor use | No limit (100%) |
 | Ease off when | The AI runs at the lowest priority and uses at most half of your processor, and goes back to normal when it ends. Choose any of: a game or full-screen program is running, the PC is on battery, a Portal app is busy with live work such as dictation | Full-screen program, battery and busy app are on |
+
+**Background batch scheduling** (in the Speed and memory topic) controls queued background work: pause it while the PC is
+on battery, pause it while a game or heavy graphics work runs, and optionally run it only overnight between hours you
+choose. Interactive chat, dictation and the apps you are using never wait for it. Image and video jobs that were running
+when the Host restarted carry on afterwards.
 
 Under **Free up memory when idle** in **Settings > General** you choose **Keep the model loaded**, **After 5 minutes** or
 **After 10 minutes** (default 10 minutes, 5 on battery). The model loads again the next time an app asks. Keeping it loaded
@@ -630,7 +655,8 @@ The HomeLab tab is a read-only status board for the servers and devices you run 
 | Ctrl+1 | Home |
 | Ctrl+2 | Models |
 | Ctrl+3 | Devices and apps |
-| Ctrl+4 | Try it |
+| Ctrl+4 | This PC's devices |
+| Ctrl+5 | Try it |
 | Ctrl+, | Settings |
 | F1 | About |
 | Ctrl+Enter | Ask, on Try it |

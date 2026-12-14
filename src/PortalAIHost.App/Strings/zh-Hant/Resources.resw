@@ -2191,4 +2191,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn29Body" xml:space="preserve"><value>下載項目現在位於「模型」頁面的獨立分頁中，首頁維持簡潔；全新的 Portal 應用程式頁面可協助您尋找相容的搭配應用。</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>工作在重新啟動後會繼續，遊戲時主機會主動讓路</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>主機重新啟動後，影像和影片工作會繼續進行；當遊戲或其他應用程式佔用顯示卡時，背景要求會先等待。主機現在也支援 Automatic1111 和 Forge、自訂的「相容應用程式」設定檔，並採用較新的影像和影片引擎。</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab:我家裡的服務在執行嗎?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>新的 HomeLab 索引標籤會顯示你在家中執行的伺服器和裝置(例如媒體伺服器或 NAS)是否有回應。它只會檢查,不會變更這些裝置上的任何內容。</value></data>
 </root>
