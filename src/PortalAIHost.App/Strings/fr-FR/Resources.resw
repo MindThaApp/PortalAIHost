@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Plus de clarté sur l&apos;endroit où vos chats s&apos;exécutent</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Les applications peuvent désormais savoir si c&apos;est ce PC ou un PC associé qui répond à un chat.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Accès des outils</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>D'autres outils de ce PC peuvent être autorisés à utiliser Portal AI Host grâce à un jeton que vous créez et approuvez dans Paramètres &gt; Accès des outils. C'est désactivé par défaut, chaque jeton a des limites et vous pouvez le révoquer aussitôt.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>D’autres outils de ce PC peuvent être autorisés à utiliser l’hôte au moyen d’un jeton que vous créez et approuvez dans Paramètres &gt; Accès aux outils. Cette option est désactivée par défaut, chaque jeton a des limites, et vous pouvez le révoquer immédiatement.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>Des paramètres plus faciles à trouver</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Les paramètres sont maintenant une courte liste de thèmes au lieu d'une longue page : IA de ce PC, Vitesse et mémoire, Modèles et stockage, Autres appareils, Apparence et confort, Confidentialité, Accès des outils. Les descriptions pour lecteur d'écran de deux commutateurs sont aussi corrigées.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Garder une requête sur ce PC</value></data>
@@ -1361,7 +1361,7 @@ Vos autres modèles ne sont pas touchés.</value></data>
   <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>Rechercher des commandes</value></data>
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Rechercher une page, un profil de modèle ou une commande… (&gt; commandes, @ pages)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Recherche dans la palette de commandes</value></data>
-  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Utilisez les touches Haut/Bas pour choisir, Enter pour exécuter, Esc pour fermer. Saisissez &gt; pour les commandes ou @ pour les pages.</value></data>
+  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Utilisez les touches Haut/Bas pour choisir, Entrée pour exécuter, Esc pour fermer. Saisissez &gt; pour les commandes ou @ pour les pages.</value></data>
   <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Aucune commande correspondante pour « {0} ». Appuyez sur Esc pour fermer ou effez votre recherche.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pages</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Profils de tâches</value></data>

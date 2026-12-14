@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>更清楚聊天在哪裡執行</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>應用程式現在可以得知是此電腦還是已配對的電腦在回答聊天。</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>工具存取</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>此電腦上的其他工具可以獲准透過權杖使用 Portal AI Host，權杖由你在「設定 &gt; 工具存取」中建立並核准。預設為關閉，每個權杖都有限制，你也可以隨時立即撤銷。</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>您可以建立並核准權杖，讓此電腦上的其他工具透過該權杖使用主機，位置在「設定 &gt; 工具存取」。此功能預設為關閉，每個權杖都有一定的限制，而且您可以隨時立即将其撤銷。</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>更容易找到設定</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>設定現在是一份簡短的主題清單，而不是一個很長的頁面：此電腦的 AI、速度與記憶體、模型與儲存空間、其他裝置、外觀與操作感、隱私權、工具存取。也更正了兩個開關的螢幕助讀程式說明。</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>讓要求留在此電腦上</value></data>

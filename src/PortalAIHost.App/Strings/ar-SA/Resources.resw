@@ -403,13 +403,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>وضوح أكبر في مكان تشغيل محادثاتك</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>يمكن للتطبيقات الآن معرفة ما إذا كان هذا الحاسوب أو حاسوب مقترن هو الذي يجيب عن المحادثة.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>وصول الأدوات</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>يمكن السماح لأدوات أخرى على هذا الكمبيوتر باستخدام Portal AI Host عبر رمز تنشئه وتوافق عليه في الإعدادات &gt; وصول الأدوات. الميزة متوقفة افتراضياً، ولكل رمز حدود، ويمكنك إلغاؤه فوراً.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>يمكن السماح للأدوات الأخرى على هذا الكمبيوتر باستخدام المضيف عبر رمز تنشئه وتوافق عليه في الإعدادات &gt; الوصول إلى الأدوات. وهو معطَّل بشكل افتراضي، ولكل رمز حدود محددة، ويمكن إلغاءه فورًا.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>إعدادات أسهل في العثور عليها</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>أصبحت الإعدادات الآن قائمة قصيرة بالمواضيع بدلاً من صفحة طويلة واحدة: الذكاء الاصطناعي على هذا الكمبيوتر، السرعة والذاكرة، النماذج والتخزين، أجهزة أخرى، المظهر والإحساس، الخصوصية، وصول الأدوات. كما جرى تصحيح أوصاف قارئ الشاشة لمفتاحين.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>إبقاء الطلب على هذا الكمبيوتر</value></data>
   <data name="Vm_Wn21Body" xml:space="preserve"><value>يمكن للتطبيقات الآن أن تطلب ألا يُرسل طلب ما إلى كمبيوترك الآخر أبداً.</value></data>
   <data name="Vm_Wn22Title" xml:space="preserve"><value>يعمل مع تطبيقات ذكاء اصطناعي أخرى</value></data>
-  <data name="Vm_Wn22Body" xml:space="preserve"><value>يمكن لـ Portal AI Host الآن استخدام نماذج من تطبيقات ذكاء اصطناعي أخرى تعمل بالفعل على هذا الكمبيوتر. الميزة متوقفة افتراضياً، وتصل إلى التطبيقات الموجودة على هذا الكمبيوتر فقط، وأنت تسمح بها لكل تطبيق على حدة. تبقى المفاتيح التي تحتاجها هذه التطبيقات محمية على هذا الكمبيوتر.</value></data>
+  <data name="Vm_Wn22Body" xml:space="preserve"><value>يمكن للمضيف الآن استخدام نماذج من تطبيقات ذكاء اصطناعي أخرى تعمل بالفعل على هذا الكمبيوتر. الميزة متوقفة افتراضياً، وتصل إلى التطبيقات الموجودة على هذا الكمبيوتر فقط، وأنت تسمح بها لكل تطبيق على حدة. تبقى المفاتيح التي تحتاجها هذه التطبيقات محمية على هذا الكمبيوتر.</value></data>
   <data name="Vm_Wn23Title" xml:space="preserve"><value>صفحة رئيسية جديدة للإعدادات</value></data>
   <data name="Vm_Wn23Body" xml:space="preserve"><value>تفتح الإعدادات الآن على صفحة رئيسية فيها بطاقات حالة مباشرة ومربع بحث. تُبقي كل صفحة الخيارات الأقل استخداماً ضمن ضبط دقيق، وفيها زر استعادة الإعدادات الافتراضية.</value></data>
   <data name="Vm_WnShowMe" xml:space="preserve"><value>أرني</value></data>

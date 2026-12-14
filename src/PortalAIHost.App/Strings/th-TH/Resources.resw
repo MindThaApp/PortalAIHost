@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>รู้ชัดขึ้นว่าแชตของคุณทำงานที่ไหน</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>แอปบอกได้แล้วว่าพีซีเครื่องนี้หรือพีซีที่จับคู่ไว้เป็นผู้ตอบแชต</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>การเข้าถึงของเครื่องมือ</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>เครื่องมืออื่นบนพีซีเครื่องนี้สามารถได้รับอนุญาตให้ใช้ Portal AI Host ผ่านโทเค็นที่คุณสร้างและอนุมัติใน การตั้งค่า &gt; การเข้าถึงของเครื่องมือ ฟีเจอร์นี้ปิดอยู่ตามค่าเริ่มต้น โทเค็นแต่ละอันมีขีดจำกัด และคุณเพิกถอนได้ทันที</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>เครื่องมืออื่น ๆ บน PC นี้สามารถได้รับอนุญาตให้ใช้โฮสต์ผ่านโทเคนที่คุณสร้างและอนุมัติในการตั้งค่า &gt; การเข้าถึงเครื่องมือ โดยค่าเริ่มต้นจะปิดอยู่ โทเคนแต่ละตัวมีข้อจำกัด และคุณสามารถยกเลิกได้ทันที</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>หาการตั้งค่าได้ง่ายขึ้น</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>การตั้งค่าตอนนี้เป็นรายการหัวข้อสั้น ๆ แทนที่จะเป็นหน้ายาวหน้าเดียว: AI ของพีซีเครื่องนี้, ความเร็วและหน่วยความจำ, โมเดลและพื้นที่จัดเก็บ, อุปกรณ์อื่น, รูปลักษณ์และการใช้งาน, ความเป็นส่วนตัว, การเข้าถึงของเครื่องมือ คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของสวิตช์สองตัวได้รับการแก้ไขแล้วด้วย</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>เก็บคำขอไว้บนพีซีเครื่องนี้</value></data>
