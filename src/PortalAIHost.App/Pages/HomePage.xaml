@@ -375,7 +375,7 @@
                                     <FontIcon Grid.Column="0" Glyph="{x:Bind IconGlyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
                                     <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                        <TextBlock Text="{x:Bind Tagline}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                                        <TextBlock Text="{x:Bind Tagline}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" ToolTipService.ToolTip="{x:Bind Tagline}" />
                                     </StackPanel>
                                     <Button Grid.Column="2"
                                             Content="{x:Bind ActionLabel, Mode=OneWay}"

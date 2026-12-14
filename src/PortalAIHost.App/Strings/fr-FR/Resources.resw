@@ -2197,6 +2197,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Avis</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Envoyer un avis sur cette réponse</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dites-nous si cette réponse était utile ou erronée. Ouvre votre application de messagerie avec l'objet rempli ; rien de la conversation n'est joint.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Résultats de la palette de commandes</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab : mes services à la maison répondent-ils ?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Un nouvel onglet HomeLab indique si les serveurs et appareils que vous faites tourner chez vous, comme un serveur multimédia ou un NAS, répondent. Il se contente de les vérifier et ne modifie rien sur eux.</value></data>
 </root>

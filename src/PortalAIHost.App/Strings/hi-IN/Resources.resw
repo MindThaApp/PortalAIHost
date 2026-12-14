@@ -2197,6 +2197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>प्रतिक्रिया</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>इस उत्तर पर प्रतिक्रिया भेजें</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>हमें बताएँ कि यह उत्तर उपयोगी था या गलत। विषय भरकर आपका मेल ऐप खुलता है; बातचीत का कुछ भी संलग्न नहीं होता।</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कमांड पैलेट के परिणाम</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: क्या मेरी घरेलू सेवाएँ चल रही हैं?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>नया HomeLab टैब दिखाता है कि आपके घर के सर्वर और डिवाइस, जैसे मीडिया सर्वर या NAS, जवाब दे रहे हैं या नहीं। यह उन्हें केवल जाँचता है और उनमें कुछ नहीं बदलता।</value></data>
 </root>

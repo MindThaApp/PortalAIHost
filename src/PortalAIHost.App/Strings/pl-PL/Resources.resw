@@ -2194,6 +2194,7 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Opinia</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyślij opinię o tej odpowiedzi</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Daj nam znać, czy ta odpowiedź była pomocna, czy błędna. Otwiera aplikację poczty z wpisanym tematem; nic z rozmowy nie jest dołączane.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyniki palety poleceń</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: czy moje domowe usługi działają?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Nowa karta HomeLab pokazuje, czy odpowiadają serwery i urządzenia w Twoim domu, takie jak serwer multimediów lub NAS. Tylko je sprawdza i niczego w nich nie zmienia.</value></data>
 </root>

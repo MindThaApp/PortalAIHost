@@ -2194,6 +2194,7 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Opinión</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Enviar opinión sobre esta respuesta</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cuéntanos si esta respuesta fue útil o incorrecta. Abre tu aplicación de correo con el asunto rellenado; no se adjunta nada de la conversación.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultados de la paleta de comandos</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: ¿funcionan mis servicios de casa?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Una nueva pestaña HomeLab muestra si responden los servidores y dispositivos que tienes en casa, como un servidor multimedia o un NAS. Solo los comprueba y nunca cambia nada en ellos.</value></data>
 </root>

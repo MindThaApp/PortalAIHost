@@ -2194,6 +2194,7 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Feedback</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feedback zu dieser Antwort senden</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sagen Sie uns, ob diese Antwort hilfreich oder falsch war. Öffnet Ihre Mail-App mit ausgefülltem Betreff; nichts aus dem Gespräch wird angehängt.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ergebnisse der Befehlspalette</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: laufen meine Heimdienste?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Ein neuer Tab HomeLab zeigt, ob die Server und Geräte bei dir zu Hause, etwa ein Medienserver oder ein NAS, antworten. Er prüft sie nur und ändert nichts an ihnen.</value></data>
 </root>

@@ -2194,6 +2194,7 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Geri bildirim</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu yanıt hakkında geri bildirim gönder</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bu yanıtın yararlı mı yoksa yanlış mı olduğunu bize söyleyin. Konusu doldurulmuş posta uygulamanızı açar; konuşmadan hiçbir şey eklenmez.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Komut paleti sonuçları</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: evdeki hizmetlerim çalışıyor mu?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Yeni HomeLab sekmesi, evde çalıştırdığınız medya sunucusu veya NAS gibi sunucuların ve cihazların yanıt verip vermediğini gösterir. Yalnızca kontrol eder, üzerlerinde hiçbir şeyi değiştirmez.</value></data>
 </root>
