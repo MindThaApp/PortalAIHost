@@ -194,7 +194,7 @@ public class ModelDownloaderTests
         var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"), disk);
         using var http = server.CreateClient();
         server.ChunkDelay = TimeSpan.FromMilliseconds(5);
-        var progress = new Progress<DownloadProgress>(p =>
+        var progress = new SyncProgress(null, p =>
         {
             if (p.BytesDone > 300_000)
             {
