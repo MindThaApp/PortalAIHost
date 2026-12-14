@@ -2192,4 +2192,6 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_Wn30Title" xml:space="preserve"><value>İşler yeniden başlatmadan sonra da sürer, ana bilgisayar oyunlara yol verir</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Ana bilgisayar yeniden başladıktan sonra görsel ve video işleri devam eder; bir oyun ya da başka bir uygulama ekran kartını kullanırken arka plan istekleri bekler. Ana bilgisayar ayrıca Automatic1111 ve Forge ile çalışır, kendi Birlikte çalışır profillerinizi destekler ve daha yeni bir görsel ve video altyapısı kullanır.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Komut paleti sonuçları</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: evdeki hizmetlerim çalışıyor mu?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Yeni HomeLab sekmesi, evde çalıştırdığınız medya sunucusu veya NAS gibi sunucuların ve cihazların yanıt verip vermediğini gösterir. Yalnızca kontrol eder, üzerlerinde hiçbir şeyi değiştirmez.</value></data>
 </root>

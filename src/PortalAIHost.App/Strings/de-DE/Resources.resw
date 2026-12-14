@@ -2192,4 +2192,6 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Aufträge überstehen einen Neustart, und der Host macht Platz für Spiele</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Bild- und Videoaufträge laufen nach einem Neustart des Hosts weiter, und Hintergrundanfragen warten, solange ein Spiel oder eine andere App die Grafikkarte nutzt. Der Host arbeitet außerdem mit Automatic1111 und Forge, unterstützt eigene Profile unter Funktioniert mit und nutzt eine neuere Bild- und Video-Engine.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ergebnisse der Befehlspalette</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: laufen meine Heimdienste?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Ein neuer Tab HomeLab zeigt, ob die Server und Geräte bei dir zu Hause, etwa ein Medienserver oder ein NAS, antworten. Er prüft sie nur und ändert nichts an ihnen.</value></data>
 </root>

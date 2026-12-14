@@ -2192,4 +2192,6 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Taken overleven een herstart en de host maakt plaats voor games</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Beeld- en videotaken gaan door na een herstart van de host, en achtergrondverzoeken wachten zolang een game of andere app de videokaart gebruikt. De host werkt ook met Automatic1111 en Forge, ondersteunt je eigen Werkt met-profielen en gebruikt een nieuwere beeld- en video-engine.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultaten van het opdrachtenpalet</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: draaien mijn thuisdiensten?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Een nieuw tabblad HomeLab laat zien of de servers en apparaten die je thuis gebruikt, zoals een mediaserver of een NAS, antwoorden. Het controleert ze alleen en verandert er niets aan.</value></data>
 </root>

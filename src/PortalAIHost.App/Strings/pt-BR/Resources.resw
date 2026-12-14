@@ -2192,4 +2192,6 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Tarefas sobrevivem a uma reinicialização e o host dá lugar aos jogos</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>As tarefas de imagem e vídeo continuam depois que o host reinicia, e as solicitações em segundo plano esperam enquanto um jogo ou outro aplicativo usa a placa de vídeo. O host também funciona com Automatic1111 e Forge, aceita seus próprios perfis de Funciona com e usa um mecanismo de imagem e vídeo mais novo.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultados da paleta de comandos</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: meus serviços de casa estão no ar?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Uma nova aba HomeLab mostra se os servidores e dispositivos que você mantém em casa, como um servidor de mídia ou um NAS, estão respondendo. Ela apenas verifica e nunca altera nada neles.</value></data>
 </root>

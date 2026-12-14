@@ -2192,4 +2192,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn30Title" xml:space="preserve"><value>تستمر المهام بعد إعادة التشغيل، ويفسح المضيف المجال للألعاب</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>تتابع مهام الصور والفيديو عملها بعد إعادة تشغيل المضيف، وتنتظر الطلبات الخلفية ما دامت لعبة أو تطبيق آخر يستخدم بطاقة الرسومات. كما يعمل المضيف مع Automatic1111 وForge، ويدعم ملفات تعريف «يعمل مع» الخاصة بك، ويستخدم محرك صور وفيديو أحدث.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>نتائج لوحة الأوامر</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: هل خدمات منزلي تعمل؟</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>يعرض تبويب HomeLab الجديد ما إذا كانت الخوادم والأجهزة التي تشغّلها في منزلك، مثل خادم الوسائط أو جهاز NAS، تستجيب. وهو يفحصها فقط ولا يغيّر فيها أي شيء.</value></data>
 </root>

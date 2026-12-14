@@ -2192,4 +2192,6 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Jobb överlever en omstart, och värden viker undan för spel</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Bild- och videojobb fortsätter efter att värden startats om, och bakgrundsförfrågningar väntar medan ett spel eller en annan app använder grafikkortet. Värden fungerar också med Automatic1111 och Forge, stöder egna profiler under Fungerar med och använder en nyare bild- och videomotor.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultat i kommandopaletten</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: är mina hemtjänster uppe?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>En ny flik, HomeLab, visar om servrarna och enheterna hemma hos dig, till exempel en mediaserver eller en NAS, svarar. Den kontrollerar dem bara och ändrar aldrig något på dem.</value></data>
 </root>

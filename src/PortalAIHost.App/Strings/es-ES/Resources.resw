@@ -2192,4 +2192,6 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Las tareas sobreviven a un reinicio y el host se aparta para los juegos</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Las tareas de imagen y vídeo continúan tras reiniciar el host, y las solicitudes en segundo plano esperan mientras un juego u otra aplicación usa la tarjeta gráfica. El host también funciona con Automatic1111 y Forge, admite tus propios perfiles de Funciona con y usa un motor de imagen y vídeo más reciente.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultados de la paleta de comandos</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: ¿funcionan mis servicios de casa?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Una nueva pestaña HomeLab muestra si responden los servidores y dispositivos que tienes en casa, como un servidor multimedia o un NAS. Solo los comprueba y nunca cambia nada en ellos.</value></data>
 </root>
