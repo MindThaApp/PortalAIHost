@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>साफ़ पता चले कि आपकी चैट कहाँ चलती है</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>ऐप अब जान सकते हैं कि चैट का जवाब यह PC दे रहा है या जोड़ा गया PC।</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>टूल एक्सेस</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>इस पीसी के दूसरे टूल को Portal AI Host इस्तेमाल करने की अनुमति एक टोकन से दी जा सकती है, जिसे आप सेटिंग &gt; टूल एक्सेस में बनाते और मंज़ूर करते हैं। यह डिफ़ॉल्ट रूप से बंद है, हर टोकन की सीमाएँ हैं, और आप उसे तुरंत रद्द कर सकते हैं।</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>इस PC पर मौजूद अन्य टूल होस्ट का उपयोग करने के लिए अनुमति पा सकते हैं, जिसके लिए आपको सेटिंग्स &gt; टूल एक्सेस में एक टोकन बनाना और उसकी अनुमति देनी होगी। यह डिफ़ॉल्ट रूप से बंद रहता है, प्रत्येक टोकन की सीमाएँ होती हैं, और आप उसे तुरंत रद्द कर सकते हैं।</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>सेटिंग ढूँढना आसान</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>सेटिंग अब एक लंबे पेज की जगह विषयों की छोटी सूची है: इस पीसी का AI, गति और मेमोरी, मॉडल और स्टोरेज, अन्य डिवाइस, रूप और अनुभव, गोपनीयता, टूल एक्सेस। दो स्विच के स्क्रीन रीडर विवरण भी ठीक किए गए हैं।</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>अनुरोध को इसी पीसी पर रखें</value></data>
@@ -1348,9 +1348,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>तेज़ सिमांटिक सर्च और दस्तावेज़ मिलान</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>अभी तक कोई मॉडल इंस्टॉल नहीं है</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>प्रोफ़ाइल: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>कमांड पैलेट</value></data>
@@ -1390,7 +1390,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>सक्रिय मॉडल को स्मृति में लोड करें</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>लोड</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>{0} को रोकें</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>सक्रिय ऐप को रोकें</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>सक्रिय जनरेशन रद्द करें</value></data>

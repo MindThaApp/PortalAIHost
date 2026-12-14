@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Lebih jelas di mana obrolan Anda berjalan</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Aplikasi kini dapat mengetahui apakah PC ini atau PC yang dipasangkan yang menjawab obrolan.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Akses alat</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>Alat lain di PC ini dapat diizinkan memakai Portal AI Host lewat token yang Anda buat dan setujui di Pengaturan &gt; Akses alat. Fitur ini mati secara default, setiap token punya batas, dan Anda bisa mencabutnya seketika.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Aplikasi lain di PC ini dapat diizinkan menggunakan Host melalui token yang Anda buat dan setujui di Setelan &gt; Akses alat. Fitur ini nonaktif secara default, setiap token memiliki batas, dan Anda dapat mencabutnya seketika itu juga.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>Pengaturan lebih mudah ditemukan</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Pengaturan kini berupa daftar topik singkat, bukan satu halaman panjang: AI di PC ini, Kecepatan dan memori, Model dan penyimpanan, Perangkat lain, Tampilan dan nuansa, Privasi, Akses alat. Deskripsi pembaca layar untuk dua sakelar juga sudah diperbaiki.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Biarkan permintaan tetap di PC ini</value></data>
@@ -1348,9 +1348,9 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Pencarian semantik cepat dan pencocokan dokumen</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>Belum ada model yang terpasang</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Palet perintah</value></data>
@@ -1390,7 +1390,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Muat model aktif ke memori</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Muat</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Jeda {0}</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Jeda aplikasi aktif</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Batalkan generasi aktif</value></data>

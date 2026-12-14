@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>채팅이 어디에서 실행되는지 더 분명하게</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>이제 앱이 채팅에 응답하는 것이 이 PC인지 페어링된 PC인지 알 수 있습니다.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>도구 액세스</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>이 PC의 다른 도구가 Portal AI Host를 쓰도록 허용하려면 설정 &gt; 도구 액세스에서 직접 만들고 승인하는 토큰을 사용합니다. 기본값은 꺼짐이고, 토큰마다 제한이 있으며, 언제든 바로 취소할 수 있습니다.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>이 PC의 다른 도구가 설정 &gt; 도구 접근에서 만들고 승인한 토큰을 통해 호스트를 사용하도록 허용할 수 있습니다. 기본적으로 꺼져 있으며, 각 토큰에는 제한이 있고 즉시 취소할 수 있습니다.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>설정을 더 쉽게 찾을 수 있습니다</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>설정이 긴 한 페이지 대신 짧은 항목 목록으로 바뀌었습니다: 이 PC의 AI, 속도 및 메모리, 모델 및 저장소, 다른 장치, 모양과 느낌, 개인 정보, 도구 액세스. 스위치 두 개의 화면 읽기 프로그램 설명도 바로잡았습니다.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>요청을 이 PC에 두기</value></data>
@@ -1348,9 +1348,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>빠른 시맨틱 검색 및 문서 일치</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>설치된 모델이 아직 없습니다</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>프로필: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>명령 팔레트</value></data>
@@ -1390,7 +1390,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>활성 모델을 메모리에 로드</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>로드</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>{0} 일시 중지</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>활성 앱 일시 중지</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>활성 생성 취소</value></data>

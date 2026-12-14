@@ -403,7 +403,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Mais clareza sobre onde seus chats rodam</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Os apps agora podem saber se este PC ou um PC pareado está respondendo a um chat.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Acesso de ferramentas</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>Outras ferramentas deste PC podem receber permissão para usar o Portal AI Host por meio de um token que você cria e aprova em Configurações &gt; Acesso de ferramentas. Fica desativado por padrão, cada token tem limites e você pode revogá-lo na hora.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Outras ferramentas neste PC podem ser autorizadas a usar o Host por meio de um token que você cria e aprova em Configurações &gt; Acesso a ferramentas. Ele fica desativado por padrão, cada token tem limites e você pode revogá-lo imediatamente.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>Configurações mais fáceis de encontrar</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>As configurações agora são uma lista curta de tópicos em vez de uma página longa: IA deste PC, Velocidade e memória, Modelos e armazenamento, Outros dispositivos, Aparência e estilo, Privacidade, Acesso de ferramentas. As descrições para leitores de tela de dois botões de alternância também foram corrigidas.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Manter uma solicitação neste PC</value></data>
@@ -1345,9 +1345,9 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Busca semântica rápida e correspondência de documentos</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>Nenhum modelo instalado ainda</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Perfil: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Paleta de comandos</value></data>
@@ -1387,7 +1387,7 @@ O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Carregar o modelo ativo na memória</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Carregar</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Pausar {0}</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Pausar o app ativo</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Cancelar a geração ativa</value></data>

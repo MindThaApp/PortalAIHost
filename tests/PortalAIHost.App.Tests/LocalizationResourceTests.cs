@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using PortalAIHost.App.Services;
 using Xunit;
 
 namespace PortalAIHost.App.Tests;
@@ -70,5 +71,49 @@ public class LocalizationResourceTests
         Assert.Equal("{0} parts, {1}", en["Vm_SplitPartsSize"]);
         Assert.Equal("Parts missing: {0} of {1}", en["Vm_PartsMissing"]);
         Assert.Equal("Find it...", en["ModelFindItLabel.Text"]);
+    }
+
+    [Fact]
+    public void PseudoLocExpandsAllEnglishStringsAndPreservesPlaceholders()
+    {
+        var en = Load("en-US");
+        foreach (var (key, value) in en)
+        {
+            var pseudo = PseudoLoc.Convert(value);
+            Assert.False(pseudo.Contains('\uFFFD'), "U+FFFD in pseudo-loc for " + key);
+            Assert.True(Placeholders(value) == Placeholders(pseudo), "PseudoLoc altered placeholders for " + key);
+            if (!string.IsNullOrEmpty(value))
+                Assert.True(pseudo.Length > value.Length, "PseudoLoc did not expand " + key);
+        }
+    }
+
+    [Fact]
+    public void AllLocalesHaveNoReplacementCharAndNoUntranslatedProseAcrossAllLocales()
+    {
+        var en = Load("en-US");
+        var allLangs = Directory.GetDirectories(StringsDir)
+            .Select(Path.GetFileName)
+            .Where(n => n is not null && !n.StartsWith("qps", StringComparison.OrdinalIgnoreCase)
+                        && File.Exists(Path.Combine(StringsDir, n, "Resources.resw")))
+            .Select(n => n!)
+            .ToList();
+
+        var loaded = allLangs.ToDictionary(l => l, Load, StringComparer.OrdinalIgnoreCase);
+        foreach (var (lang, map) in loaded)
+        {
+            foreach (var (key, value) in map)
+                Assert.False(value.Contains('\uFFFD'), lang + ": U+FFFD in " + key);
+        }
+
+        var nonEnglish = allLangs.Where(l => !l.Equals("en-US", StringComparison.OrdinalIgnoreCase)).ToList();
+        var untranslatedProse = new List<string>();
+        foreach (var (key, enVal) in en)
+        {
+            if (enVal.Length < 40 || key.Contains("Licence", StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (nonEnglish.All(l => loaded[l].TryGetValue(key, out var v) && v == enVal))
+                untranslatedProse.Add(key);
+        }
+        Assert.Empty(untranslatedProse);
     }
 }

@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Яснее, где работают ваши чаты</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Приложения теперь могут узнать, отвечает на чат этот ПК или связанный ПК.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Доступ для инструментов</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>Другим инструментам на этом ПК можно разрешить пользоваться Portal AI Host с помощью токена, который вы создаёте и подтверждаете в разделе Параметры &gt; Доступ для инструментов. По умолчанию это выключено, у каждого токена есть ограничения, и его можно сразу отозвать.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Другим инструментам на этом компьютере можно разрешить использовать узел с помощью токена, который вы создаете и подтверждаете в разделе «Параметры» &gt; «Доступ инструментов». По умолчанию это отключено; для каждого токена заданы ограничения, и его можно сразу отозвать.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>Параметры стало проще найти</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Параметры теперь представляют собой короткий список разделов вместо одной длинной страницы: ИИ на этом ПК, Скорость и память, Модели и хранилище, Другие устройства, Вид и поведение, Конфиденциальность, Доступ для инструментов. Также исправлены описания двух переключателей для программ чтения с экрана.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Оставить запрос на этом ПК</value></data>
@@ -1345,9 +1345,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Быстрый семантический поиск и сопоставление документов</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>Пока нет установленных моделей</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Профиль: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Палитра команд</value></data>
@@ -1387,7 +1387,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Загрузить активную модель в память</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Загрузить</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Приостановить {0}</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Приостановить активное приложение</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Отменить активную генерацию</value></data>
