@@ -22,8 +22,10 @@ public sealed partial class TryItMessage : ObservableObject
     [ObservableProperty] private string _thinking = "";
 
     public bool HasThinking => Thinking.Length > 0;
+    public bool HasText => Text.Length > 0;
 
     partial void OnThinkingChanged(string value) => OnPropertyChanged(nameof(HasThinking));
+    partial void OnTextChanged(string value) => OnPropertyChanged(nameof(HasText));
 }
 
 /// <summary>

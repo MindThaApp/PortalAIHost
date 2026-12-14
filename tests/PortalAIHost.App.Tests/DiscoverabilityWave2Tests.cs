@@ -75,6 +75,13 @@ public class DiscoverabilityWave2Tests
         Assert.Contains(store, c => c.Title == "Vm_Wn24Title");
     }
 
+    [Fact]
+    public void Whats_new_lists_the_homelab_tab_for_both_builds()
+    {
+        foreach (var mcp in new[] { true, false })
+            Assert.Contains(new WhatsNewViewModel(new KeyStrings(), includeMcp: mcp).Cards, c => c.Title == "Vm_Wn31Title" && c.Page == "homelab");
+    }
+
     // ---- the MCP card
 
     [Fact]

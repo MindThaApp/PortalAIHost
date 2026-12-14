@@ -27,6 +27,12 @@ public sealed partial class TryItPage : Page
         if (sender is Button { Content: string text }) ViewModel.UseSuggestionCommand.Execute(text);
     }
 
+    private async void OnReplyFeedback(object sender, RoutedEventArgs e)
+    {
+        try { await AppServices.UriLauncher(new Uri(Links.ReplyFeedbackUrl)); }
+        catch (Exception) { /* no mail program: the About page still lists the address */ }
+    }
+
     private void OnSendAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
         args.Handled = true;

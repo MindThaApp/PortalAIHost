@@ -234,7 +234,7 @@
                     <TextBox x:Name="PaletteInput" x:Uid="PaletteSearchInput" Height="40"
                              Text="{x:Bind Palette.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              PreviewKeyDown="OnPaletteKeyDown" />
-                    <ListView x:Name="PaletteList" ItemsSource="{x:Bind Palette.FilteredItems}"
+                    <ListView x:Name="PaletteList" x:Uid="PaletteResultsList" ItemsSource="{x:Bind Palette.FilteredItems}"
                               SelectedIndex="{x:Bind Palette.SelectedIndex, Mode=TwoWay}"
                               IsItemClickEnabled="True" ItemClick="OnPaletteItemClick"
                               ContainerContentChanging="OnPaletteContainerContentChanging"
@@ -249,7 +249,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Grid.Column="0" Glyph="{x:Bind Glyph}" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                                    <TextBlock Grid.Column="1" Text="{x:Bind Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Title}" />
                                     <TextBlock Grid.Column="2" Text="{x:Bind Group}" Style="{StaticResource CaptionTextBlockStyle}"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                                     <Border Grid.Column="3" Visibility="{x:Bind HasShortcut}" CornerRadius="4" Padding="6,2"

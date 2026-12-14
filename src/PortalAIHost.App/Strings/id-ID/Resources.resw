@@ -2195,4 +2195,10 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Unduhan kini berada di tab tersendiri pada halaman Model sementara Beranda tetap ringkas, dan halaman aplikasi Portal baru membantu Anda menemukan aplikasi pendamping yang kompatibel.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Tugas bertahan setelah restart, dan Host mengalah untuk game</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Tugas gambar dan video berlanjut setelah Host dimulai ulang, dan permintaan latar belakang menunggu selama game atau aplikasi lain memakai kartu grafis. Host juga bekerja dengan Automatic1111 dan Forge, mendukung profil Bekerja dengan milik Anda sendiri, dan memakai mesin gambar dan video yang lebih baru.</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Masukan</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kirim masukan tentang jawaban ini</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Beri tahu kami apakah jawaban ini membantu atau salah. Membuka aplikasi email Anda dengan subjek terisi; tidak ada isi percakapan yang dilampirkan.</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hasil palet perintah</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: apakah layanan rumah saya aktif?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Tab HomeLab yang baru menunjukkan apakah server dan perangkat yang Anda jalankan di rumah, seperti server media atau NAS, merespons. Tab ini hanya memeriksanya dan tidak mengubah apa pun pada perangkat tersebut.</value></data>
 </root>

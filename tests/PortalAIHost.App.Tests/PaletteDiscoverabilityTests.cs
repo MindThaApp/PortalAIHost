@@ -105,6 +105,33 @@ public class PaletteDiscoverabilityTests
         Assert.StartsWith("https://", Links.UserGuideUrl, StringComparison.Ordinal);
     }
 
+    // ---- every page is one click from the menu and one search from the palette
+
+    [Fact]
+    public async Task Every_navigation_page_has_a_palette_row_and_a_page_that_opens()
+    {
+        var xaml = File.ReadAllText(Path.Combine(AppDir(), "MainWindow.xaml"));
+        var code = File.ReadAllText(Path.Combine(AppDir(), "MainWindow.xaml.cs"));
+        var tags = System.Text.RegularExpressions.Regex.Matches(xaml, "<NavigationViewItem [^>]*Tag=\"([^\"]+)\"")
+            .Select(m => m.Groups[1].Value).ToList();
+        Assert.NotEmpty(tags);
+        // What's new is outside the side menu; the app menu reaches it.
+        tags.Add("whatsnew");
+        Assert.Contains("Tag=\"whatsnew\"", xaml);
+
+        using var rig = new Rig(FakeScenario.Loaded);
+        var navigated = new List<string>();
+        var items = Build(rig, navigated, mcp: true);
+        foreach (var tag in tags)
+        {
+            if (tag != "home") Assert.Contains($"\"{tag}\" => typeof(", code);
+            var item = Assert.Single(items, i => i.Id == "page." + tag);
+            await item.Execute();
+        }
+
+        Assert.Equal(tags, navigated);
+    }
+
     private static string AppDir()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
