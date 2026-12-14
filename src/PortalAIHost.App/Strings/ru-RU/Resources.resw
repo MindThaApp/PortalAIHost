@@ -2191,4 +2191,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Загрузки теперь находятся на отдельной вкладке на странице Модели, а Главная остаётся компактной. Новая страница приложений Portal помогает найти совместимые приложения.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Задания переживают перезапуск, а хост уступает место играм</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Задания для изображений и видео продолжаются после перезапуска хоста, а фоновые запросы ждут, пока игра или другое приложение использует видеокарту. Хост также работает с Automatic1111 и Forge, поддерживает ваши профили в разделе «Работает с» и использует более новый движок изображений и видео.</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Отзыв</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Отправить отзыв об этом ответе</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сообщите, был ли этот ответ полезным или неверным. Откроется почтовое приложение с заполненной темой; ничего из разговора не прикладывается.</value></data>
 </root>

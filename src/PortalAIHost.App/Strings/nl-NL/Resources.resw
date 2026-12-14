@@ -2191,4 +2191,7 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads staan nu op een eigen tabblad op de pagina Modellen terwijl Start overzichtelijk blijft, en een nieuwe pagina voor Portal-apps helpt u compatibele apps te vinden.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Taken overleven een herstart en de host maakt plaats voor games</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Beeld- en videotaken gaan door na een herstart van de host, en achtergrondverzoeken wachten zolang een game of andere app de videokaart gebruikt. De host werkt ook met Automatic1111 en Forge, ondersteunt je eigen Werkt met-profielen en gebruikt een nieuwere beeld- en video-engine.</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Feedback</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feedback over dit antwoord sturen</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Laat weten of dit antwoord nuttig of onjuist was. Opent je mail-app met het onderwerp ingevuld; er wordt niets uit het gesprek bijgevoegd.</value></data>
 </root>

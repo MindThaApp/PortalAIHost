@@ -2176,4 +2176,7 @@
   <data name="Vm_Wn29Body" xml:space="preserve"><value>ダウンロードはモデルページの専用タブにまとまり、ホームはすっきり保たれます。新しい Portal アプリページでは対応アプリを見つけられます。</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>再起動後もジョブが続き、ゲーム中はホストが譲ります</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>ホストを再起動しても画像と動画のジョブは続きます。ゲームなど他のアプリがグラフィックスカードを使っている間は、バックグラウンドの要求が待機します。Automatic1111 と Forge にも対応し、独自の「連携アプリ」プロファイルを使え、画像と動画のエンジンも新しくなりました。</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>フィードバック</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>この回答についてフィードバックを送る</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この回答が役に立ったか、間違っていたかをお知らせください。件名を入力済みのメールアプリが開きます。会話の内容は添付されません。</value></data>
 </root>

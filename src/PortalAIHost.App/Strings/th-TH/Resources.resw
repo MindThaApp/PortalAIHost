@@ -2191,4 +2191,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn29Body" xml:space="preserve"><value>การดาวน์โหลดอยู่ในแท็บเฉพาะของหน้าโมเดลแล้วเพื่อให้หน้าแรกกระชับ และหน้าแอป Portal ใหม่ช่วยให้คุณพบแอปที่ใช้งานร่วมกันได้</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>งานไม่หายเมื่อรีสตาร์ต และโฮสต์ถอยให้เกม</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>งานภาพและวิดีโอจะทำต่อหลังโฮสต์รีสตาร์ต และคำขอเบื้องหลังจะรอขณะที่เกมหรือแอปอื่นใช้การ์ดจอ นอกจากนี้โฮสต์ยังทำงานร่วมกับ Automatic1111 และ Forge รองรับโปรไฟล์ “ใช้งานร่วมกับ” ของคุณเอง และใช้เอนจินภาพและวิดีโอที่ใหม่กว่า</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>ความคิดเห็น</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ส่งความคิดเห็นเกี่ยวกับคำตอบนี้</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บอกเราว่าคำตอบนี้มีประโยชน์หรือผิดพลาด จะเปิดแอปอีเมลพร้อมกรอกหัวเรื่องให้ และไม่แนบสิ่งใดจากการสนทนา</value></data>
 </root>

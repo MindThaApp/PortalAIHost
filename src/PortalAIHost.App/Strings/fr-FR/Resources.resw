@@ -2194,4 +2194,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Les téléchargements disposent désormais de leur propre onglet dans Modèles tandis que l'Accueil reste épuré, et une nouvelle page d'applications Portal vous aide à trouver les applications compatibles.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Les tâches survivent à un redémarrage, et l'hôte s'efface pour les jeux</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Les tâches d'image et de vidéo reprennent après le redémarrage de l'hôte, et les requêtes d'arrière-plan attendent tant qu'un jeu ou une autre application utilise la carte graphique. L'hôte fonctionne aussi avec Automatic1111 et Forge, accepte vos propres profils Compatible avec et utilise un moteur d'image et de vidéo plus récent.</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Avis</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Envoyer un avis sur cette réponse</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dites-nous si cette réponse était utile ou erronée. Ouvre votre application de messagerie avec l'objet rempli ; rien de la conversation n'est joint.</value></data>
 </root>

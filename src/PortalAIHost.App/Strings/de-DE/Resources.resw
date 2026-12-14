@@ -2191,4 +2191,7 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="Vm_Wn29Body" xml:space="preserve"><value>Downloads haben jetzt einen eigenen Tab auf der Seite Modelle, während die Startseite übersichtlich bleibt, und eine neue Seite für Portal-Apps zeigt passende Begleit-Apps.</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>Aufträge überstehen einen Neustart, und der Host macht Platz für Spiele</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>Bild- und Videoaufträge laufen nach einem Neustart des Hosts weiter, und Hintergrundanfragen warten, solange ein Spiel oder eine andere App die Grafikkarte nutzt. Der Host arbeitet außerdem mit Automatic1111 und Forge, unterstützt eigene Profile unter Funktioniert mit und nutzt eine neuere Bild- und Video-Engine.</value></data>
+  <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Feedback</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feedback zu dieser Antwort senden</value></data>
+  <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sagen Sie uns, ob diese Antwort hilfreich oder falsch war. Öffnet Ihre Mail-App mit ausgefülltem Betreff; nichts aus dem Gespräch wird angehängt.</value></data>
 </root>
