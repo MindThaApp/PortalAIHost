@@ -1370,9 +1370,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Fast semantic search and document matching</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>No installed model yet</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Profile: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Command palette</value></data>
@@ -1381,7 +1381,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Command palette</value></data>
   <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Search pages, task profiles, and actions (Ctrl+K)</value></data>
   <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>Search commands</value></data>
-  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Find a page, model profile, or commandâ€¦ (&gt; commands, @ pages)</value></data>
+  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Find a page, model profile, or command… (&gt; commands, @ pages)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Command palette search</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Use Up/Down to choose, Enter to run, Esc to close. Type &gt; for commands or @ for pages.</value></data>
   <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No matching command for &apos;{0}&apos;. Press Esc to close or clear your search.</value></data>
@@ -1412,13 +1412,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Load the active model into memory</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Load</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Pause {0}</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Pause active app</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Cancel active generation</value></data>
-  <data name="Vm_LivePendingPause" xml:space="preserve"><value>Pausingâ€¦</value></data>
+  <data name="Vm_LivePendingPause" xml:space="preserve"><value>Pausing…</value></data>
   <data name="Vm_LivePauseFailed" xml:space="preserve"><value>Could not pause this app: {0}</value></data>
-  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Cancellingâ€¦</value></data>
+  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Cancelling…</value></data>
   <data name="Vm_LiveCancelFailed" xml:space="preserve"><value>Could not cancel generation: {0}</value></data>
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Engine downloads</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Extra engines that make your AI faster or more capable. Download the ones you want; each is checked before it is used and never replaces a file you already have.</value></data>

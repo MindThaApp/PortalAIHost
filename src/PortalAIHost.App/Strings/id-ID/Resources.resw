@@ -1348,9 +1348,9 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Pencarian semantik cepat dan pencocokan dokumen</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>Belum ada model yang terpasang</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>Palet perintah</value></data>
@@ -1390,7 +1390,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Muat model aktif ke memori</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Muat</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Jeda {0}</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Jeda aplikasi aktif</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Batalkan generasi aktif</value></data>

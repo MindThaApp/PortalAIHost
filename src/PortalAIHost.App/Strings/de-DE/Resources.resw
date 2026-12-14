@@ -1387,13 +1387,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Das aktive Modell in den Speicher laden</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>Laden</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>{0} pausieren</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Aktive App pausieren</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Aktuelle Generierung abbrechen</value></data>
-  <data name="Vm_LivePendingPause" xml:space="preserve"><value>Pausierenâ€¦</value></data>
+  <data name="Vm_LivePendingPause" xml:space="preserve"><value>Pausieren…</value></data>
   <data name="Vm_LivePauseFailed" xml:space="preserve"><value>Diese App konnte nicht pausiert werden: {0}</value></data>
-  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Abbrechenâ€¦</value></data>
+  <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Abbrechen…</value></data>
   <data name="Vm_LiveCancelFailed" xml:space="preserve"><value>Generierung konnte nicht abgebrochen werden: {0}</value></data>
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Engine-Downloads</value></data>
   <data name="SettingsEnginesHelp.Text" xml:space="preserve"><value>Zusätzliche Engines, die Ihre KI schneller oder leistungsfähiger machen. Laden Sie herunter, was Sie möchten; jede wird vor der Nutzung geprüft und ersetzt nie eine vorhandene Datei.</value></data>

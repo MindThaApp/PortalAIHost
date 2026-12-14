@@ -1337,9 +1337,9 @@ F1: このアプリについて</value></data>
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>高速な意味検索とドキュメントのマッチング</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Vm_ProfileNoInstalled" xml:space="preserve"><value>インストール済みモデルがありません</value></data>
-  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_ProfileSummaryWithModel" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_ProfileSummaryTierOnly" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_HomeProfileRouteBadge" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_HomeProfileRouteBadgeTierOnly" xml:space="preserve"><value>プロファイル: {0}</value></data>
   <data name="Vm_HomeProfileRouteTipRow" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
   <data name="MenuCommandPalette.Text" xml:space="preserve"><value>コマンド パレット</value></data>
@@ -1379,7 +1379,7 @@ F1: このアプリについて</value></data>
   <data name="TrayLoadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>アクティブなモデルをメモリに読み込みます</value></data>
   <data name="TrayLoadLabel.Text" xml:space="preserve"><value>読み込む</value></data>
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
-  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} Â· {1}</value></data>
+  <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>{0} を一時停止</value></data>
   <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>アクティブなアプリを一時停止</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>アクティブな生成をキャンセル</value></data>
