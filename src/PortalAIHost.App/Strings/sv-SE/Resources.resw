@@ -1358,8 +1358,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>Sök kommandon</value></data>
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Hitta en sida, en modellprofil eller ett kommando… (&gt; kommandon, @ sidor)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sök i kommandopaletten</value></data>
-  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Use Up/Down to choose, Enter to run, Esc to close. Type &gt; for commands or @ for pages.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No matching command for &apos;{0}&apos;. Press Esc to close or clear your search.</value></data>
+  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Använd upp/ner för att välja, Enter för att köra och Esc för att stänga. Skriv &gt; för kommandon eller @ för sidor.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Det finns inget matchande kommando för &apos;{0}&apos;. Tryck på Esc för att stänga eller rensa sökningen.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Sidor</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Profiler för uppgifter</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Åtgärder</value></data>
