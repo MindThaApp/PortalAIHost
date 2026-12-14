@@ -19,21 +19,6 @@ public class ClientModeUiTests
         Assert.True(done(), "timed out");
     }
 
-    // The card ignores an edit that lands while a host answer is being applied (it puts the host's value back).
-    // So an edit is repeated until the host has seen the command it causes, instead of being sent once and
-    // trusting the timing of the previous answer.
-    private static async Task EditUntilAsync(Action edit, Func<bool> done)
-    {
-        var deadline = Stopwatch.StartNew();
-        while (!done())
-        {
-            edit();
-            var slice = Stopwatch.StartNew();
-            while (!done() && slice.ElapsedMilliseconds < 1000) await Task.Delay(5);
-            Assert.True(done() || deadline.Elapsed < Cap, "timed out");
-        }
-    }
-
     private static async Task<(Rig Rig, ClientLinkViewModel Link)> LinkAsync(Action<FakeHostControl>? setup = null)
     {
         var rig = new Rig(FakeScenario.Loaded);
@@ -256,14 +241,14 @@ public class ClientModeUiTests
     {
         var (rig, vm) = await SettingsAsync(h => { h.ClientMode = true; h.SavedPairing = true; });
         using var _ = rig;
-        // The host's answer is applied to the card on the thread that finished the call (the test dispatcher runs
-        // inline), and the card ignores edits made while an answer is being applied, so each edit is repeated until
-        // the host has seen it, then the card must show it.
-        await EditUntilAsync(() => vm.FallbackIndex = 1, () => rig.Host.ClientCalls.Contains("setfallback:local"));
+        vm.FallbackIndex = 1;
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setfallback:local"));
         await WaitAsync(() => vm.FallbackIndex == 1);
-        await EditUntilAsync(() => vm.RelayModeIndex = 1, () => rig.Host.ClientCalls.Contains("setrelaymode:manual"));
+        vm.RelayModeIndex = 1;
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setrelaymode:manual"));
         await WaitAsync(() => vm.RelayModeIndex == 1);
-        await EditUntilAsync(() => vm.UseRelay = true, () => rig.Host.ClientCalls.Contains("userelay:True"));
+        vm.UseRelay = true;
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("userelay:True"));
         await WaitAsync(() => vm.FallbackIndex == 1 && vm.RelayModeIndex == 1 && vm.UseRelay);
         Assert.Equal("local", rig.Host.ClientFallbackValue);
         Assert.Equal("manual", rig.Host.RelayModeValue);
@@ -271,13 +256,35 @@ public class ClientModeUiTests
     }
 
     [Fact]
+    public async Task One_edit_made_while_an_answer_is_being_applied_reaches_the_host_and_sticks()
+    {
+        var (rig, vm) = await SettingsAsync(h => h.SavedPairing = true);
+        using var _ = rig;
+        var edited = false;
+        vm.PropertyChanged += (_, e) =>
+        {
+            // The answer flips the card to client mode: edit once from another thread while that apply is running.
+            if (e.PropertyName != nameof(SettingsViewModel.HomeInClientMode) || edited) return;
+            edited = true;
+            Task.Run(() => vm.FallbackIndex = 1).Wait();
+        };
+        rig.Host.ClientMode = true;
+        await rig.Shell.ClientLink.RefreshAsync();
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setfallback:local"));
+        await WaitAsync(() => vm.FallbackIndex == 1);
+        Assert.Equal("local", rig.Host.ClientFallbackValue);
+    }
+
+    [Fact]
     public async Task Switching_the_mode_goes_through_setmode_both_ways()
     {
         var (rig, vm) = await SettingsAsync(h => h.SavedPairing = true);
         using var _ = rig;
-        await EditUntilAsync(() => vm.ModeIndex = SettingsViewModel.ModeHomePc, () => rig.Host.ClientCalls.Contains("setmode:client"));
+        vm.ModeIndex = SettingsViewModel.ModeHomePc;
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setmode:client"));
         await WaitAsync(() => vm.HomeInClientMode);
-        await EditUntilAsync(() => vm.ModeIndex = SettingsViewModel.ModeThisPc, () => rig.Host.ClientCalls.Contains("setmode:server"));
+        vm.ModeIndex = SettingsViewModel.ModeThisPc;
+        await WaitAsync(() => rig.Host.ClientCalls.Contains("setmode:server"));
         await WaitAsync(() => !vm.HomeInClientMode);
     }
 

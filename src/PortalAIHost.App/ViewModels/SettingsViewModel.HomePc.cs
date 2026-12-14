@@ -70,9 +70,34 @@ public sealed partial class SettingsViewModel
     /// <summary>Reads the host's client-mode answer for the card (called when the page opens).</summary>
     public Task LoadHomePcAsync() => _shell.ClientLink.RefreshAsync();
 
+    // Edits made while an answer is being applied are kept (latest per setting), shown instead of the host's
+    // older value, and sent once the apply is done.
+    private readonly object _homeGate = new();
+    private readonly Dictionary<string, Func<CancellationToken, Task<ClientModeStatus>>> _pendingEdits = new();
+    private readonly Dictionary<string, object> _pendingValues = new();
+    private int _applyThreadId;
+
+    /// <summary>True when the change comes from the apply itself; otherwise a user edit during apply is queued.</summary>
+    private bool IgnoreOrQueue(string key, object value, Func<CancellationToken, Task<ClientModeStatus>> send)
+    {
+        lock (_homeGate)
+        {
+            if (!_homeLoading) return false;
+            if (_applyThreadId == Environment.CurrentManagedThreadId) return true;
+            _pendingEdits[key] = send;
+            _pendingValues[key] = value;
+            return true;
+        }
+    }
+
     private void ShowHomePc(ClientModeStatus status)
     {
-        _homeLoading = true;
+        List<Func<CancellationToken, Task<ClientModeStatus>>> toSend;
+        lock (_homeGate)
+        {
+            _homeLoading = true;
+            _applyThreadId = Environment.CurrentManagedThreadId;
+        }
         try
         {
             var link = _shell.ClientLink;
@@ -88,8 +113,27 @@ public sealed partial class SettingsViewModel
         }
         finally
         {
-            _homeLoading = false;
+            lock (_homeGate)
+            {
+                // Show the user's latest value, not the host's older one, then send it.
+                foreach (var (key, value) in _pendingValues)
+                {
+                    switch (key)
+                    {
+                        case nameof(ModeIndex): ModeIndex = (int)value; break;
+                        case nameof(FallbackIndex): FallbackIndex = (int)value; break;
+                        case nameof(RelayModeIndex): RelayModeIndex = (int)value; break;
+                        case nameof(UseRelay): UseRelay = (bool)value; break;
+                    }
+                }
+                toSend = [.. _pendingEdits.Values];
+                _pendingEdits.Clear();
+                _pendingValues.Clear();
+                _applyThreadId = 0;
+                _homeLoading = false;
+            }
         }
+        foreach (var send in toSend) _ = HomeCallAsync(send);
     }
 
     // One command at a time: each answer is posted to the UI before the next command runs, so a slow answer
@@ -133,24 +177,28 @@ public sealed partial class SettingsViewModel
 
     partial void OnModeIndexChanged(int value)
     {
-        if (_homeLoading) return;
+        Func<CancellationToken, Task<ClientModeStatus>> send =
+            ct => Host.SetClientModeAsync(value == ModeHomePc ? HostModes.Client : HostModes.Server, ct);
+        if (IgnoreOrQueue(nameof(ModeIndex), value, send)) return;
         if (value == ModeHomePc && !HomePaired)
         {
             // Nothing to use yet: show the pairing dialog; the switch goes back until a PC is paired.
-            _homeLoading = true;
+            lock (_homeGate) { _homeLoading = true; _applyThreadId = Environment.CurrentManagedThreadId; }
             ModeIndex = ModeThisPc;
-            _homeLoading = false;
+            lock (_homeGate) { _homeLoading = false; _applyThreadId = 0; }
             PairRequested?.Invoke();
             return;
         }
 
-        _ = HomeCallAsync(ct => Host.SetClientModeAsync(value == ModeHomePc ? HostModes.Client : HostModes.Server, ct));
+        _ = HomeCallAsync(send);
     }
 
     partial void OnFallbackIndexChanged(int value)
     {
-        if (_homeLoading) return;
-        _ = HomeCallAsync(ct => Host.SetClientFallbackAsync(value == 1 ? ClientFallbackModes.Local : ClientFallbackModes.None, ct));
+        Func<CancellationToken, Task<ClientModeStatus>> send =
+            ct => Host.SetClientFallbackAsync(value == 1 ? ClientFallbackModes.Local : ClientFallbackModes.None, ct);
+        if (IgnoreOrQueue(nameof(FallbackIndex), value, send)) return;
+        _ = HomeCallAsync(send);
     }
 
     partial void OnRelayModeIndexChanged(int oldValue, int newValue)
@@ -161,14 +209,17 @@ public sealed partial class SettingsViewModel
 
     private void RelayChangedCore(int newValue)
     {
-        if (_homeLoading) return;
-        _ = HomeCallAsync(ct => Host.SetRelayModeAsync(newValue == 1 ? RelayModes.Manual : RelayModes.Auto, ct));
+        Func<CancellationToken, Task<ClientModeStatus>> send =
+            ct => Host.SetRelayModeAsync(newValue == 1 ? RelayModes.Manual : RelayModes.Auto, ct);
+        if (IgnoreOrQueue(nameof(RelayModeIndex), newValue, send)) return;
+        _ = HomeCallAsync(send);
     }
 
     partial void OnUseRelayChanged(bool value)
     {
-        if (_homeLoading) return;
-        _ = HomeCallAsync(ct => Host.SetUseRelayAsync(value, ct));
+        Func<CancellationToken, Task<ClientModeStatus>> send = ct => Host.SetUseRelayAsync(value, ct);
+        if (IgnoreOrQueue(nameof(UseRelay), value, send)) return;
+        _ = HomeCallAsync(send);
     }
 
     private IHostControl Host => _shell.Host;
