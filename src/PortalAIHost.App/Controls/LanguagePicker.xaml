@@ -20,7 +20,7 @@
                             </Border>
                             <Border CornerRadius="2" BorderThickness="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
                                     Background="{ThemeResource SubtleFillColorSecondaryBrush}" Visibility="{x:Bind HasBadge}">
-                                <TextBlock Text="{x:Bind Badge}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                <TextBlock Text="{x:Bind Badge}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                             </Border>
                             <FontIcon Glyph="&#xE774;" FontSize="14" Visibility="{x:Bind HasGlyph}"

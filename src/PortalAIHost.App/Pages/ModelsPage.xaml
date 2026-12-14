@@ -386,8 +386,8 @@
                     </StackPanel>
                 </Border>
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasDownloadQueue, Mode=OneWay}">
-                    <TextBlock x:Uid="ModelsDownloadQueueHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-                    <ListView x:Name="DownloadsQueueList"
+                    <TextBlock x:Name="DownloadQueueHeaderText" x:Uid="ModelsDownloadQueueHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+                    <ListView x:Name="DownloadsQueueList" AutomationProperties.LabeledBy="{x:Bind DownloadQueueHeaderText}"
                               ItemsSource="{x:Bind ViewModel.DownloadQueue}"
                               ItemTemplate="{StaticResource DownloadQueueItemTemplate}"
                               SelectionMode="None"

@@ -2194,4 +2194,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn29Body" xml:space="preserve"><value>डाउनलोड अब मॉडल पेज के अपने टैब में रहते हैं जबकि होम पेज सरल रहता है, और नया Portal ऐप पेज आपको संगत ऐप खोजने में मदद करता है।</value></data>
   <data name="Vm_Wn30Title" xml:space="preserve"><value>रीस्टार्ट के बाद भी काम जारी रहते हैं, और होस्ट गेम के लिए जगह छोड़ देता है</value></data>
   <data name="Vm_Wn30Body" xml:space="preserve"><value>होस्ट के रीस्टार्ट होने के बाद भी इमेज और वीडियो के काम जारी रहते हैं, और जब कोई गेम या दूसरा ऐप ग्राफ़िक्स कार्ड इस्तेमाल कर रहा हो तो बैकग्राउंड अनुरोध इंतज़ार करते हैं। होस्ट अब Automatic1111 और Forge के साथ भी काम करता है, आपकी अपनी “इनके साथ काम करता है” प्रोफ़ाइलें सपोर्ट करता है और नया इमेज व वीडियो इंजन इस्तेमाल करता है।</value></data>
+  <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कमांड पैलेट के परिणाम</value></data>
 </root>
