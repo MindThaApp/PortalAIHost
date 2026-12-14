@@ -48,6 +48,13 @@
                                 <Border Style="{StaticResource CardBorder}" HorizontalAlignment="Left">
                                     <ctl:MarkdownView x:Uid="TryItReply" Markdown="{x:Bind Text, Mode=OneWay}" MinHeight="24" />
                                 </Border>
+                                <Button x:Uid="TryItReplyFeedback" Click="OnReplyFeedback" HorizontalAlignment="Left"
+                                        Visibility="{x:Bind HasText, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xED15;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                                        <TextBlock x:Uid="TryItReplyFeedbackLabel" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>

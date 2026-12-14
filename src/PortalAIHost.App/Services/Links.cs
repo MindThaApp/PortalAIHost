@@ -8,6 +8,9 @@ public static class Links
     /// <summary>Feedback and suggestions go to the contact address on the privacy page.</summary>
     public const string FeedbackUrl = "mailto:mindthaapp@gmail.com?subject=Portal%20AI%20Host%20feedback";
 
+    /// <summary>Feedback on one answer from the model. Only the subject is filled in; no conversation text is attached.</summary>
+    public const string ReplyFeedbackUrl = "mailto:mindthaapp@gmail.com?subject=Portal%20AI%20Host%20answer%20feedback";
+
     /// <summary>The online user guide (the Settings, Tool access and Works with pages are explained there).</summary>
     public const string UserGuideUrl = "https://mindthaapp.github.io/portal-ai-host/guide.html";
 
