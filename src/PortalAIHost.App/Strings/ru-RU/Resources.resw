@@ -2194,4 +2194,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Отзыв</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Отправить отзыв об этом ответе</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сообщите, был ли этот ответ полезным или неверным. Откроется почтовое приложение с заполненной темой; ничего из разговора не прикладывается.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: работают ли мои домашние сервисы?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Новая вкладка HomeLab показывает, отвечают ли серверы и устройства, которые работают у вас дома, например медиасервер или NAS. Она только проверяет их и ничего на них не меняет.</value></data>
 </root>

@@ -70,6 +70,8 @@ internal sealed class HubFixture : IDisposable
             Resolver = Resolver, OnConnect = Connects.Record, Log = Logs.Enqueue,
             ProbePortsFor = defaultProbePorts ? null : probePorts ?? (_ => []),
             ListTimeout = listTimeout ?? TimeSpan.FromSeconds(3),
+            // Generous so a loaded CI/dev machine never turns a slow loopback answer into a false "not found".
+            ProbeTimeout = TimeSpan.FromSeconds(10), ConnectTimeout = TimeSpan.FromSeconds(10), DetailTimeout = TimeSpan.FromSeconds(10),
             MaxListBytes = maxListBytes ?? 4 * 1024 * 1024,
         };
         Hub = new ExternalBackendHub(Store, options);

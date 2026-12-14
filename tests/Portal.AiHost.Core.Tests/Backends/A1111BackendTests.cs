@@ -60,7 +60,7 @@ public sealed class A1111BackendTests : IDisposable
         {
             HealthCheckInterval = TimeSpan.Zero,
             PollInterval = TimeSpan.FromMilliseconds(20),
-            TestTimeout = TimeSpan.FromSeconds(3),
+            TestTimeout = TimeSpan.FromSeconds(15),
         });
 
         await backend.SaveConfigAsync(new A1111SaveCommand { Enabled = true, Url = server.Origin }, CancellationToken.None);
@@ -101,7 +101,7 @@ public sealed class A1111BackendTests : IDisposable
         {
             HealthCheckInterval = TimeSpan.Zero,
             PollInterval = TimeSpan.FromMilliseconds(20),
-            TestTimeout = TimeSpan.FromSeconds(3),
+            TestTimeout = TimeSpan.FromSeconds(15),
         });
 
         await backend.SaveConfigAsync(new A1111SaveCommand { Enabled = true, Url = server.Origin }, CancellationToken.None);

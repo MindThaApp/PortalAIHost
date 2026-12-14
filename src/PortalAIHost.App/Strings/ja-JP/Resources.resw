@@ -2179,4 +2179,6 @@
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>フィードバック</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>この回答についてフィードバックを送る</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>この回答が役に立ったか、間違っていたかをお知らせください。件名を入力済みのメールアプリが開きます。会話の内容は添付されません。</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: 自宅のサービスは動いていますか?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>新しい HomeLab タブでは、メディアサーバーや NAS など、自宅で動かしているサーバーや機器が応答しているかどうかを確認できます。確認するだけで、機器の設定は一切変更しません。</value></data>
 </root>

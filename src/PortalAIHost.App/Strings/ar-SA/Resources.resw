@@ -2194,4 +2194,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>ملاحظات</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>إرسال ملاحظات حول هذه الإجابة</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>أخبرنا إن كانت هذه الإجابة مفيدة أو خاطئة. يفتح تطبيق البريد مع تعبئة الموضوع، ولا يُرفق شيء من المحادثة.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: هل خدمات منزلي تعمل؟</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>يعرض تبويب HomeLab الجديد ما إذا كانت الخوادم والأجهزة التي تشغّلها في منزلك، مثل خادم الوسائط أو جهاز NAS، تستجيب. وهو يفحصها فقط ولا يغيّر فيها أي شيء.</value></data>
 </root>

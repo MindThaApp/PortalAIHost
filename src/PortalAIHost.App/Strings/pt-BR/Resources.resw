@@ -2194,4 +2194,6 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Feedback</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Enviar feedback sobre esta resposta</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Conte se esta resposta foi útil ou errada. Abre seu app de e-mail com o assunto preenchido; nada da conversa é anexado.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: meus serviços de casa estão no ar?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Uma nova aba HomeLab mostra se os servidores e dispositivos que você mantém em casa, como um servidor de mídia ou um NAS, estão respondendo. Ela apenas verifica e nunca altera nada neles.</value></data>
 </root>

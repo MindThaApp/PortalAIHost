@@ -2194,4 +2194,6 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Phản hồi</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gửi phản hồi về câu trả lời này</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cho chúng tôi biết câu trả lời này hữu ích hay sai. Mở ứng dụng thư của bạn với tiêu đề đã điền sẵn; không đính kèm gì từ cuộc trò chuyện.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: các dịch vụ ở nhà tôi có đang chạy không?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>Tab HomeLab mới cho biết các máy chủ và thiết bị bạn chạy ở nhà, như máy chủ phương tiện hoặc NAS, có đang phản hồi hay không. Tab này chỉ kiểm tra và không thay đổi bất cứ điều gì trên chúng.</value></data>
 </root>

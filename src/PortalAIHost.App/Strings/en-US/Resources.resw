@@ -2193,4 +2193,6 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="TryItReplyFeedbackLabel.Text" xml:space="preserve"><value>Feedback</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Send feedback on this answer</value></data>
   <data name="TryItReplyFeedback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tell us if this answer was helpful or wrong. Opens your mail app with the subject filled in; nothing from the conversation is attached.</value></data>
+  <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: are my home services up?</value></data>
+  <data name="Vm_Wn31Body" xml:space="preserve"><value>A new HomeLab tab shows whether the servers and devices you run at home, such as a media server or a NAS, are answering. It only checks them and never changes anything on them.</value></data>
 </root>
