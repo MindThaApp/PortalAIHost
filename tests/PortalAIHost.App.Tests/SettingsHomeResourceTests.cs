@@ -143,7 +143,8 @@ public class SettingsHomeResourceTests
     public void The_shortcut_sheet_lists_the_search_shortcut_in_every_language()
     {
         foreach (var lang in Languages())
-            Assert.Contains(ShellShortcuts.SettingsSearchKeyLabel + ": ", Load(lang)["Vm_ShortcutsBody"]);
+            // French puts a space before the colon ("Ctrl+F : ").
+            Assert.Matches(System.Text.RegularExpressions.Regex.Escape(ShellShortcuts.SettingsSearchKeyLabel) + " ?: ", Load(lang)["Vm_ShortcutsBody"]);
     }
 
     // ---- search over the real texts of every language
