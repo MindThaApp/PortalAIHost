@@ -56,6 +56,7 @@ public sealed class WhatsNewViewModel
             Card(s, "Vm_Wn28", "settings/speed"),
             Card(s, "Vm_Wn29", "suiteapps"),
             Card(s, "Vm_Wn30", "settings"),
+            Card(s, "Vm_Wn31", "homelab"),
             Card(s, "Vm_Wn24", "settings/works-with"),
             Card(s, "Vm_Wn25", "settings/works-with"),
         };
