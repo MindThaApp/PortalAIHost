@@ -15,6 +15,8 @@ public sealed class ExternalBackendOptions
 
     /// <summary>True when this caller may use external models (the per-app grant; never tool tokens or paired devices).</summary>
     public required Func<ClientPrincipal?, bool> IsAllowed { get; init; }
+    /// <summary>Context-aware check (sees both Principal and Caller.Remote for paired devices).</summary>
+    public Func<ApiContext, bool>? IsContextAllowed { get; init; }
 
     /// <summary>Per-app counts for the activity page. Null: not counted.</summary>
     public ActivityTracker? Activity { get; init; }
@@ -57,7 +59,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
 
     private void RequireAllowed(ApiContext context)
     {
-        if (!options.IsAllowed(context.Principal))
+        if (!(options.IsContextAllowed?.Invoke(context) ?? options.IsAllowed(context.Principal)))
         {
             throw new ApiException(ErrorCodes.ExternalModelsNotAllowed,
                 "This app may not use models from other apps. The user can allow it in Portal AI Host.", "model");
@@ -67,7 +69,7 @@ public sealed class ExternalBackend(ExternalBackendHub hub, ExternalBackendOptio
     private async Task ListModelsAsync(ApiContext context)
     {
         var list = new ModelList();
-        if (options.IsAllowed(context.Principal))
+        if (options.IsContextAllowed?.Invoke(context) ?? options.IsAllowed(context.Principal))
         {
             await hub.EnsureFreshAsync(context.Aborted).ConfigureAwait(false);
             list.Data.AddRange(hub.ModelEntries());

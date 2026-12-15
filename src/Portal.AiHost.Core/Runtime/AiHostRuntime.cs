@@ -1767,7 +1767,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
     private Task BackendsAsync(ApiContext ctx)
     {
         // Like /v1/models: an app the user has not allowed to use other apps' models sees none of them.
-        var view = _o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal) ? hub.GetPublicView() : new BackendsView();
+        var view = _o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal, ctx.Request.Caller?.Remote) ? hub.GetPublicView() : new BackendsView();
         return ctx.WriteJsonAsync(200, view, AiHostJsonContext.Default.BackendsView);
     }
 
@@ -1833,7 +1833,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
         }
 
         // Models of other local apps, after the host's own and only for apps the user allowed.
-        if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal))
+        if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal, ctx.Request.Caller?.Remote))
         {
             await hub.EnsureFreshAsync(ctx.Aborted).ConfigureAwait(false);
             foreach (var e in hub.ModelEntries())

@@ -131,6 +131,7 @@ public sealed partial class AiHostRuntime
         {
             Scheduler = _o.Scheduler,
             IsAllowed = ExternalAllowed,
+            IsContextAllowed = ctx => ExternalAllowed(ctx.Principal, ctx.Request.Caller?.Remote),
             Activity = Activity,
             MaxOutputTokens = _o.MaxOutputTokens,
             MaxBatchInputs = _o.MaxBatchInputs,
@@ -155,18 +156,23 @@ public sealed partial class AiHostRuntime
     /// </summary>
     internal bool ExternalAllowed(ClientPrincipal? principal, RemoteDevice? remote)
     {
-        if (principal is not { Tool: null } || UsesRemoteBackend || _o.ExternalBackends is not { Enabled: true })
+        if (principal is { Tool: not null } || UsesRemoteBackend || _o.ExternalBackends is not { Enabled: true })
         {
             return false;
         }
 
-        if (!principal.IsRemote)
+        // Paired device authenticated by P-256 signature in LanServer (Caller.Remote comes from DeviceStore, never headers).
+        if (remote is not null)
         {
-            return _o.AppControls?.Get(principal.AppId).UseExternalModels == true;
+            return remote.UseExternalModels;
         }
 
-        return remote is { UseExternalModels: true } &&
-            string.Equals(principal.AppId, ClientModeAppId, StringComparison.OrdinalIgnoreCase);
+        if (principal is null || principal.IsRemote)
+        {
+            return false;
+        }
+
+        return _o.AppControls?.Get(principal.AppId).UseExternalModels == true;
     }
 
     /// <summary>
@@ -246,7 +252,7 @@ public sealed partial class AiHostRuntime
     private async Task CapabilitiesEndpointAsync(ApiContext ctx)
     {
         var caps = BuildCapabilities(ctx.Request.Caller?.Remote?.Id);
-        if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal))
+        if (_o.ExternalBackends is { } hub && ExternalAllowed(ctx.Principal, ctx.Request.Caller?.Remote))
         {
             await hub.EnsureFreshAsync(ctx.Aborted).ConfigureAwait(false);
             var external = hub.ListForApps();
