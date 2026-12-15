@@ -10,22 +10,10 @@ public enum DeviceExternalModelsState
     GrantOn,
 }
 
-public enum DeviceExternalModelsAction
-{
-    EnableExternalBackends,
-    SwitchToLocalMode,
-    ResumeDevice,
-    AllowExternalModels,
-    RevokeExternalModels,
-}
-
 public sealed record DeviceExternalModelsStatus(
     DeviceExternalModelsState State,
     string StatusKey,
     string DefaultStatusText,
-    DeviceExternalModelsAction PrimaryAction,
-    string PrimaryActionKey,
-    string DefaultActionLabel,
     bool ToggleEnabled);
 
 public static class DeviceExternalModelsStateModel
@@ -42,9 +30,6 @@ public static class DeviceExternalModelsStateModel
                 DeviceExternalModelsState.HostInClientMode,
                 "SettingsDeviceExtModels_State_ClientMode",
                 "This host is in client mode and does not serve external models.",
-                DeviceExternalModelsAction.SwitchToLocalMode,
-                "SettingsDeviceExtModels_Action_SwitchLocal",
-                "Switch to local mode",
                 ToggleEnabled: false);
         }
 
@@ -54,9 +39,6 @@ public static class DeviceExternalModelsStateModel
                 DeviceExternalModelsState.MainSwitchOff,
                 "SettingsDeviceExtModels_State_MainOff",
                 "External backends are switched off on this PC.",
-                DeviceExternalModelsAction.EnableExternalBackends,
-                "SettingsDeviceExtModels_Action_EnableExternal",
-                "Enable external backends",
                 ToggleEnabled: false);
         }
 
@@ -66,9 +48,6 @@ public static class DeviceExternalModelsStateModel
                 DeviceExternalModelsState.DevicePaused,
                 "SettingsDeviceExtModels_State_Paused",
                 "This device is paused.",
-                DeviceExternalModelsAction.ResumeDevice,
-                "SettingsDeviceExtModels_Action_Resume",
-                "Resume device",
                 ToggleEnabled: false);
         }
 
@@ -78,9 +57,6 @@ public static class DeviceExternalModelsStateModel
                 DeviceExternalModelsState.GrantOff,
                 "SettingsDeviceExtModels_State_Off",
                 "This device cannot use this PC's external models.",
-                DeviceExternalModelsAction.AllowExternalModels,
-                "SettingsDeviceExtModels_Action_Allow",
-                "Allow external models",
                 ToggleEnabled: true);
         }
 
@@ -88,9 +64,6 @@ public static class DeviceExternalModelsStateModel
             DeviceExternalModelsState.GrantOn,
             "SettingsDeviceExtModels_State_On",
             "This device can use this PC's external models.",
-            DeviceExternalModelsAction.RevokeExternalModels,
-            "SettingsDeviceExtModels_Action_Revoke",
-            "Revoke external models",
             ToggleEnabled: true);
     }
 }

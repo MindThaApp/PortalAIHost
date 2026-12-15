@@ -20,6 +20,7 @@ public sealed record DeviceRow(string DeviceId, string Name, string LastSeenText
 public sealed partial class SettingsViewModel
 {
     private DateTimeOffset _pairingExpires;
+    private bool _externalBackendsEnabled;
 
     public ObservableCollection<DeviceRow> Devices { get; } = [];
 
@@ -125,7 +126,14 @@ public sealed partial class SettingsViewModel
         try
         {
             var status = await _shell.Host.GetRemoteAsync().ConfigureAwait(false);
-            _ui.Post(() => ShowRemote(status));
+            bool extOn = false;
+            try { extOn = (await _shell.Host.GetBackendsAsync().ConfigureAwait(false)).Enabled; }
+            catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
+            _ui.Post(() =>
+            {
+                _externalBackendsEnabled = extOn;
+                ShowRemote(status);
+            });
         }
         catch (Exception ex) when (ex is HostUnavailableException or HostRequestException)
         {
@@ -169,7 +177,7 @@ public sealed partial class SettingsViewModel
 
         Devices.Clear();
         bool clientMode = _shell.ClientLink.IsClientMode;
-        bool mainExtOn = true;
+        bool mainExtOn = _externalBackendsEnabled;
         foreach (var d in status.Devices)
         {
             var seen = d.LastSeenAt is { } t ? _s.Format("Vm_RemoteLastSeen", t.LocalDateTime.ToString("g")) : _s.Get("Vm_RemoteNeverSeen");
@@ -254,10 +262,12 @@ public sealed partial class SettingsViewModel
         catch (HostUnavailableException)
         {
             _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
             _ui.Post(() => Say(ex.Message, MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
 
@@ -292,10 +302,12 @@ public sealed partial class SettingsViewModel
         catch (HostUnavailableException)
         {
             _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
             _ui.Post(() => Say(ex.Message, MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
 
@@ -311,10 +323,12 @@ public sealed partial class SettingsViewModel
         catch (HostUnavailableException)
         {
             _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
             _ui.Post(() => Say(ex.Message, MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
 
@@ -330,10 +344,12 @@ public sealed partial class SettingsViewModel
         catch (HostUnavailableException)
         {
             _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
             _ui.Post(() => Say(ex.Message, MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
 
@@ -354,10 +370,12 @@ public sealed partial class SettingsViewModel
         catch (HostUnavailableException)
         {
             _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
             _ui.Post(() => Say(ex.Message, MessageError));
+            await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
 }

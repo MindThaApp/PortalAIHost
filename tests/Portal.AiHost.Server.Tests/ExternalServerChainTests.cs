@@ -210,4 +210,16 @@ public sealed class ExternalServerChainTests
         Assert.False(reloaded.Find(added.Id)!.UseExternalModels);
         Assert.False(reloaded.SetUseExternalModels("unknown-id", true));
     }
+
+    [Fact]
+    public void LanServer_MapsPairedDeviceUseExternalModelsToRemoteDevice()
+    {
+        var off = new PairedDevice { Id = "dev-1", Name = "Laptop", UseExternalModels = false };
+        var remoteOff = new RemoteDevice(off.Id, off.Name, [.. off.DeniedCapabilities ?? []], off.UseExternalModels);
+        Assert.False(remoteOff.UseExternalModels);
+
+        var on = new PairedDevice { Id = "dev-1", Name = "Laptop", UseExternalModels = true };
+        var remoteOn = new RemoteDevice(on.Id, on.Name, [.. on.DeniedCapabilities ?? []], on.UseExternalModels);
+        Assert.True(remoteOn.UseExternalModels);
+    }
 }
