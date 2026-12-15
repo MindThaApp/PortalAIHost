@@ -22,6 +22,9 @@ public sealed record VisionModel(
     /// <summary>The other files of a model that is more than one file (the text tower and the tokenizer of an embedding model), each pinned.</summary>
     public IReadOnlyList<VisionModelPart> Parts { get; init; } = [];
 
+    /// <summary>Optional custom face-embedding loader hint ("arcface" / "insightface") for personal builds.</summary>
+    public string? Loader { get; init; }
+
     /// <summary>The path of the part with this role, or null.</summary>
     public string? PartPath(string role) => Parts.FirstOrDefault(p => p.Role == role)?.Path;
 
@@ -99,7 +102,17 @@ public sealed partial class VisionModelRegistry
     private static readonly HashSet<string> CustomKeys = new(StringComparer.Ordinal)
     {
         "id", "version", "task", "dim", "licence_class", "file", "languages",
+#if !STORE_BUILD
+        "loader",
+#endif
     };
+
+#if !STORE_BUILD
+    private static readonly HashSet<string> PersonalFaceLoaders = new(StringComparer.Ordinal)
+    {
+        "generic", "arcface", "insightface",
+    };
+#endif
 
     [GeneratedRegex("^[a-z0-9][a-z0-9._-]{0,63}$", RegexOptions.CultureInvariant)]
     private static partial Regex IdPattern();
@@ -317,15 +330,57 @@ public sealed partial class VisionModelRegistry
             }
 
             var task = Str("task");
+#if !STORE_BUILD
+            var isCaptionOrOcr = task is VisionTasks.Caption or VisionTasks.Ocr;
+            if (task is not (VisionTasks.Embed or VisionTasks.Face) && !isCaptionOrOcr)
+            {
+                return (null, "task must be embed, face, caption or ocr");
+            }
+#else
+            const bool isCaptionOrOcr = false;
             if (task is not (VisionTasks.Embed or VisionTasks.Face))
             {
                 return (null, "task must be embed or face");
             }
+#endif
 
-            if (!root.TryGetProperty("dim", out var dimEl) || dimEl.ValueKind != JsonValueKind.Number || !dimEl.TryGetInt32(out var dim) || dim is < 1 or > 4096)
+            int? dim = null;
+            if (!isCaptionOrOcr)
             {
-                return (null, "dim must be a whole number from 1 to 4096");
+                if (!root.TryGetProperty("dim", out var dimEl) || dimEl.ValueKind != JsonValueKind.Number || !dimEl.TryGetInt32(out var parsedDim) || parsedDim is < 1 or > 4096)
+                {
+                    return (null, "dim must be a whole number from 1 to 4096");
+                }
+
+                dim = parsedDim;
             }
+            else if (root.TryGetProperty("dim", out var optDimEl))
+            {
+                if (optDimEl.ValueKind != JsonValueKind.Number || !optDimEl.TryGetInt32(out var parsedOptDim) || parsedOptDim is < 1 or > 4096)
+                {
+                    return (null, "dim must be a whole number from 1 to 4096");
+                }
+
+                dim = parsedOptDim;
+            }
+
+            string? loader = null;
+#if !STORE_BUILD
+            if (root.TryGetProperty("loader", out var loaderEl))
+            {
+                if (loaderEl.ValueKind != JsonValueKind.String || loaderEl.GetString() is not { } lv || !PersonalFaceLoaders.Contains(lv))
+                {
+                    return (null, "loader must be generic, arcface or insightface");
+                }
+
+                if (task != VisionTasks.Face)
+                {
+                    return (null, "loader is only valid for face task models");
+                }
+
+                loader = lv;
+            }
+#endif
 
             var licence = Str("licence_class");
             if (licence is not (VisionLicenceClasses.CommercialOk or VisionLicenceClasses.NonCommercial))
@@ -374,7 +429,7 @@ public sealed partial class VisionModelRegistry
             }
 
             List<string>? languages = root.TryGetProperty("languages", out var l2) ? [.. l2.EnumerateArray().Select(x => x.GetString()!)] : null;
-            return (new VisionModel(id, version, task, dim, licence, SourceCustom, full) { Languages = languages }, "");
+            return (new VisionModel(id, version, task!, dim, licence, SourceCustom, full) { Languages = languages, Loader = loader }, "");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException)
         {
