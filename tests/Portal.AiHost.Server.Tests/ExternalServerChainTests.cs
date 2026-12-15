@@ -191,4 +191,23 @@ public sealed class ExternalServerChainTests
         Assert.NotNull(refusal);
         Assert.Equal(ErrorCodes.CapabilityNotAllowed, refusal.Code);
     }
+
+    [Fact]
+    public void DeviceStore_SetUseExternalModels_PersistsAndDefaultsOff()
+    {
+        using var root = new TestRoot();
+        var store = new DeviceStore(root.Path);
+        var added = store.Add("Laptop", new byte[32]);
+        Assert.False(added.UseExternalModels);
+
+        Assert.True(store.SetUseExternalModels(added.Id, true));
+        Assert.True(store.Find(added.Id)!.UseExternalModels);
+
+        var reloaded = new DeviceStore(root.Path);
+        Assert.True(reloaded.Find(added.Id)!.UseExternalModels);
+
+        Assert.True(reloaded.SetUseExternalModels(added.Id, false));
+        Assert.False(reloaded.Find(added.Id)!.UseExternalModels);
+        Assert.False(reloaded.SetUseExternalModels("unknown-id", true));
+    }
 }

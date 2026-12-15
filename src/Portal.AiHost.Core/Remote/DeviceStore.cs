@@ -236,6 +236,38 @@ public sealed class DeviceStore
         return true;
     }
 
+    /// <summary>Turns per-device external model access on or off and saves (atomic with rollback). Returns false for an unknown id.</summary>
+    public bool SetUseExternalModels(string id, bool enabled)
+    {
+        lock (_gate)
+        {
+            var device = _devices.FirstOrDefault(d => string.Equals(d.Id, id, StringComparison.Ordinal));
+            if (device is null)
+            {
+                return false;
+            }
+
+            if (device.UseExternalModels == enabled)
+            {
+                return true;
+            }
+
+            device.UseExternalModels = enabled;
+            try
+            {
+                Save(_time.GetUtcNow());
+            }
+            catch
+            {
+                device.UseExternalModels = !enabled;
+                throw;
+            }
+        }
+
+        Changed?.Invoke();
+        return true;
+    }
+
     /// <summary>
     /// Changes the settings of a device and saves (atomic). Nothing changes when the save fails. Returns false for an
     /// unknown id.

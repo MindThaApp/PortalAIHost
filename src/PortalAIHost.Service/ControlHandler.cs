@@ -799,6 +799,17 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
             }
 
+            case ControlTypes.RemoteSetUseExternalModels:
+            {
+                var cmd = Payload(r, AiHostJsonContext.Default.SetModelControlCommand)!;
+                if (!shell.Remote.Devices.SetUseExternalModels(cmd.DeviceId, cmd.Enabled))
+                {
+                    return ControlPipe.Error(id, ErrorCodes.NotFound, "Unknown device.");
+                }
+
+                return Ok(id, shell.Remote.Snapshot(), AiHostJsonContext.Default.RemoteStatus);
+            }
+
             case ControlTypes.RemoteSetDeviceCapability:
             {
                 var cmd = Payload(r, AiHostJsonContext.Default.SetDeviceCapabilityCommand)!;

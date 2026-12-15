@@ -372,14 +372,27 @@ public sealed class LanServer : IAsyncDisposable
 
                 if (ChecksAllowedChatOrEmbedModel(path))
                 {
-                    var kind = path == Routes.Embeddings ? ModelKinds.Embedding : ModelKinds.Chat;
-                    var active = _runtime.GetActive(_runtime.SlotFor(kind, ModelNamed(body)));
-                    if (active is not null && current.AllowedModels.Count > 0 &&
-                        !current.AllowedModels.Contains(active.ModelId, StringComparer.Ordinal))
+                    var namedModel = ModelNamed(body);
+                    if (!string.IsNullOrEmpty(namedModel) && _runtime.ExternalBackends?.Owns(namedModel) == true)
                     {
-                        await AiHostServer.WriteErrorAsync(http, ErrorCodes.ModelNotFound, "This device may not use that model.")
-                            .ConfigureAwait(false);
-                        return;
+                        if (current.AllowedModels.Count > 0 && !current.AllowedModels.Contains(namedModel, StringComparer.Ordinal))
+                        {
+                            await AiHostServer.WriteErrorAsync(http, ErrorCodes.ModelNotFound, "This device may not use that model.")
+                                .ConfigureAwait(false);
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        var kind = path == Routes.Embeddings ? ModelKinds.Embedding : ModelKinds.Chat;
+                        var active = _runtime.GetActive(_runtime.SlotFor(kind, namedModel));
+                        if (active is not null && current.AllowedModels.Count > 0 &&
+                            !current.AllowedModels.Contains(active.ModelId, StringComparer.Ordinal))
+                        {
+                            await AiHostServer.WriteErrorAsync(http, ErrorCodes.ModelNotFound, "This device may not use that model.")
+                                .ConfigureAwait(false);
+                            return;
+                        }
                     }
                 }
 

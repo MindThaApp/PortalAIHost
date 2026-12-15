@@ -610,7 +610,7 @@ public sealed class RemoteAccess : IAsyncDisposable
             FirewallStatus = posture.FirewallStatus,
             Devices = [.. Devices.List().Select(d => new PairedDeviceSummary
             {
-                DeviceId = d.Id, Name = d.Name, CreatedAt = d.CreatedAt, LastSeenAt = d.LastSeenAt, ModelControl = d.ModelControl,
+                DeviceId = d.Id, Name = d.Name, CreatedAt = d.CreatedAt, LastSeenAt = d.LastSeenAt, ModelControl = d.ModelControl, UseExternalModels = d.UseExternalModels,
                 Paused = d.Paused, PausedApps = [.. d.PausedApps], PriorityEqual = d.PriorityEqual,
                 MaxRequestsPerDay = d.MaxRequestsPerDay, MaxTokensPerDay = d.MaxTokensPerDay,
                 QuietStart = d.QuietStart, QuietEnd = d.QuietEnd, AllowedModels = [.. d.AllowedModels],

@@ -140,9 +140,6 @@ public sealed partial class AiHostRuntime
         hub.Changed += (_, _) => BumpRevision();
     }
 
-    /// <summary>App id of a paired Portal AI Host running in client mode.</summary>
-    public const string ClientModeAppId = "com.mindthaapp.portalaihost";
-
     /// <summary>
     /// The per-app grant for external models: an approved app on this PC that the user allowed, while the main switch
     /// is on and this host serves its own models (not client mode). Tool tokens and paired devices never qualify by default.
@@ -150,9 +147,9 @@ public sealed partial class AiHostRuntime
     internal bool ExternalAllowed(ClientPrincipal? principal) => ExternalAllowed(principal, remote: null);
 
     /// <summary>
-    /// Evaluates external-model access for both local apps and paired devices. A paired device qualifies ONLY when
-    /// its explicit per-device <see cref="RemoteDevice.UseExternalModels"/> grant is on AND the caller is a paired
-    /// Portal AI Host in client mode (<see cref="ClientModeAppId"/>), never other apps on that device.
+    /// Evaluates external-model access for both local apps and paired devices. A paired device authenticated by P-256
+    /// signature in <c>LanServer</c> qualifies ONLY when its explicit per-device <see cref="RemoteDevice.UseExternalModels"/>
+    /// grant is on (off by default, read from <c>DeviceStore</c>, never from request headers).
     /// </summary>
     internal bool ExternalAllowed(ClientPrincipal? principal, RemoteDevice? remote)
     {

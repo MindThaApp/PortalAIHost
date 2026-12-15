@@ -243,6 +243,9 @@ public static class ControlTypes
     /// <summary>Turns Model control on or off for a paired device (takes effect at once). Payload <see cref="SetModelControlCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
     public const string RemoteSetModelControl = "remote.model_control";
 
+    /// <summary>Turns per-paired-device external model access on or off (takes effect at once). Payload <see cref="SetModelControlCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
+    public const string RemoteSetUseExternalModels = "remote.use_external_models";
+
     /// <summary>Allows or refuses one capability for a paired device (takes effect at once). Payload <see cref="SetDeviceCapabilityCommand"/>; answers <see cref="RemoteStatus"/>.</summary>
     public const string RemoteSetDeviceCapability = "remote.device_capability";
 
