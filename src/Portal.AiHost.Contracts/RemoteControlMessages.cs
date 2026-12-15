@@ -52,6 +52,8 @@ public sealed class PairedDeviceSummary
 
     /// <summary>The device may list, load and unload this PC's models (off by default, revocable).</summary>
     public bool ModelControl { get; set; }
+    /// <summary>Explicit per-paired-device grant allowing a paired Portal AI Host in client mode to use this PC's external models (off by default).</summary>
+    public bool UseExternalModels { get; set; }
 
     /// <summary>The whole device is paused: its calls get <c>503 device_paused</c>.</summary>
     public bool Paused { get; set; }
@@ -468,6 +470,8 @@ public sealed class RemoteModelsAnswer
 
     /// <summary>This laptop has Model control on the PC (as last seen).</summary>
     public bool ModelControl { get; set; }
+    /// <summary>Explicit per-paired-device grant allowing a paired Portal AI Host in client mode to use this PC's external models (off by default).</summary>
+    public bool UseExternalModels { get; set; }
 
     public string? PcName { get; set; }
 

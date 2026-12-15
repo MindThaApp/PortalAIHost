@@ -19,6 +19,12 @@ public sealed class PairedDevice
     /// </summary>
     public bool ModelControl { get; set; }
 
+    /// <summary>
+    /// Explicit per-paired-device grant: allows a paired Portal AI Host in client mode on this device to use this PC's
+    /// configured external models. Off by default; never applies to other apps on that device.
+    /// </summary>
+    public bool UseExternalModels { get; set; }
+
     /// <summary>The whole device is paused (docs/client-mode-v1.md 5.7): its calls get 503 device_paused.</summary>
     public bool Paused { get; set; }
 

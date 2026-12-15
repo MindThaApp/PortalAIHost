@@ -400,7 +400,7 @@ public sealed class LanServer : IAsyncDisposable
             Headers = headers,
             Body = body,
             Caller = new CallerIdentity(0, null, null, Verified: false, SameUser: true,
-                Remote: new RemoteDevice(device.Id, device.Name, [.. current.DeniedCapabilities ?? []])),
+                Remote: new RemoteDevice(device.Id, device.Name, [.. current.DeniedCapabilities ?? []], current.UseExternalModels)),
         };
         try
         {

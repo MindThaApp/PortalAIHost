@@ -139,13 +139,35 @@ public sealed partial class AiHostRuntime
         hub.Changed += (_, _) => BumpRevision();
     }
 
+    /// <summary>App id of a paired Portal AI Host running in client mode.</summary>
+    public const string ClientModeAppId = "com.mindthaapp.portalaihost";
+
     /// <summary>
     /// The per-app grant for external models: an approved app on this PC that the user allowed, while the main switch
-    /// is on and this host serves its own models (not client mode). Tool tokens and paired devices never qualify.
+    /// is on and this host serves its own models (not client mode). Tool tokens and paired devices never qualify by default.
     /// </summary>
-    internal bool ExternalAllowed(ClientPrincipal? principal) =>
-        principal is { Tool: null, IsRemote: false } && !UsesRemoteBackend && _o.ExternalBackends is { Enabled: true } &&
-        _o.AppControls?.Get(principal.AppId).UseExternalModels == true;
+    internal bool ExternalAllowed(ClientPrincipal? principal) => ExternalAllowed(principal, remote: null);
+
+    /// <summary>
+    /// Evaluates external-model access for both local apps and paired devices. A paired device qualifies ONLY when
+    /// its explicit per-device <see cref="RemoteDevice.UseExternalModels"/> grant is on AND the caller is a paired
+    /// Portal AI Host in client mode (<see cref="ClientModeAppId"/>), never other apps on that device.
+    /// </summary>
+    internal bool ExternalAllowed(ClientPrincipal? principal, RemoteDevice? remote)
+    {
+        if (principal is not { Tool: null } || UsesRemoteBackend || _o.ExternalBackends is not { Enabled: true })
+        {
+            return false;
+        }
+
+        if (!principal.IsRemote)
+        {
+            return _o.AppControls?.Get(principal.AppId).UseExternalModels == true;
+        }
+
+        return remote is { UseExternalModels: true } &&
+            string.Equals(principal.AppId, ClientModeAppId, StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>
     /// Chat and embeddings: a request whose model is <c>&lt;saved backend&gt;/&lt;id&gt;</c> goes to that backend, every

@@ -53,7 +53,7 @@ public sealed record CallerIdentity(
 /// <paramref name="DeniedCapabilities"/> are the capabilities the owner switched off for it, read when the request arrived
 /// (null or empty: none).
 /// </summary>
-public sealed record RemoteDevice(string Id, string Name, IReadOnlyList<string>? DeniedCapabilities = null);
+public sealed record RemoteDevice(string Id, string Name, IReadOnlyList<string>? DeniedCapabilities = null, bool UseExternalModels = false);
 
 public sealed record AccessRequestInfo(
     string RequestId,
