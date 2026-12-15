@@ -73,7 +73,7 @@ public sealed class ModelRegistryTests : IDisposable
     [InlineData("""[1,2]""", "not an object")]
     [InlineData("""{"id":"X Y","version":"1","task":"face","dim":128,"licence_class":"commercial_ok"}""", "id is")]
     [InlineData("""{"id":"sface-2021dec","version":"1","task":"face","dim":128,"licence_class":"commercial_ok"}""", "id is")]
-    [InlineData("""{"id":"x","version":"1","task":"ocr","dim":128,"licence_class":"commercial_ok"}""", "task")]
+    [InlineData("""{"id":"x","version":"1","task":"segment","dim":128,"licence_class":"commercial_ok"}""", "task")]
     [InlineData("""{"id":"x","version":"1","task":"face","dim":0,"licence_class":"commercial_ok"}""", "dim")]
     [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"free"}""", "licence_class")]
     [InlineData("""{"id":"x","version":"1","task":"face","dim":128,"licence_class":"commercial_ok","path":"C:\\x"}""", "unknown key")]
