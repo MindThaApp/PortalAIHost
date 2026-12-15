@@ -2198,4 +2198,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ผลลัพธ์ของพาเล็ตคำสั่ง</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: บริการที่บ้านของฉันทำงานอยู่หรือไม่</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>แท็บ HomeLab ใหม่แสดงว่าเซิร์ฟเวอร์และอุปกรณ์ที่คุณใช้ที่บ้าน เช่น มีเดียเซิร์ฟเวอร์หรือ NAS ตอบสนองอยู่หรือไม่ โดยจะตรวจสอบเท่านั้นและไม่เปลี่ยนแปลงสิ่งใดบนอุปกรณ์เหล่านั้น</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>ใช้โมเดลภายนอกของพีซีนี้</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>ใช้โมเดลภายนอกของพีซีนี้สำหรับ {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>โฮสต์นี้อยู่ในโหมดไคลเอนต์และไม่ให้บริการโมเดลภายนอก</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>แบ็กเอนด์ภายนอกปิดอยู่บนพีซีนี้</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>อุปกรณ์นี้ถูกหยุดชั่วคราว</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>อุปกรณ์นี้ไม่สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
+  </data>
 </root>

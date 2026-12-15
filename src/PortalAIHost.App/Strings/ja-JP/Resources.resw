@@ -2190,4 +2190,25 @@ F1: このアプリについて</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コマンドパレットの結果</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: 自宅のサービスは動いていますか?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>新しい HomeLab タブでは、メディアサーバーや NAS など、自宅で動かしているサーバーや機器が応答しているかどうかを確認できます。確認するだけで、機器の設定は一切変更しません。</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>このPCの外部モデルを使用</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>{0} でこのPCの外部モデルを使用</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>このホストはクライアントモードのため外部モデルを提供しません。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>このPCでは外部バックエンドがオフになっています。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>このデバイスは一時停止中です。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>このデバイスはこのPCの外部モデルを使用できません。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>このデバイスはこのPCの外部モデルを使用できます。</value>
+  </data>
 </root>

@@ -2198,4 +2198,25 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Wyniki palety poleceń</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: czy moje domowe usługi działają?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Nowa karta HomeLab pokazuje, czy odpowiadają serwery i urządzenia w Twoim domu, takie jak serwer multimediów lub NAS. Tylko je sprawdza i niczego w nich nie zmienia.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Używaj zewnętrznych modeli tego komputera</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Używaj zewnętrznych modeli tego komputera dla {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Ten host działa w trybie klienta i nie udostępnia modeli zewnętrznych.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Zewnętrzne backendy są wyłączone na tym komputerze.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>To urządzenie jest wstrzymane.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>To urządzenie nie może używać zewnętrznych modeli tego komputera.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
+  </data>
 </root>

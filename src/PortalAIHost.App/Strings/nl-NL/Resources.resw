@@ -2198,4 +2198,25 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultaten van het opdrachtenpalet</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: draaien mijn thuisdiensten?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Een nieuw tabblad HomeLab laat zien of de servers en apparaten die je thuis gebruikt, zoals een mediaserver of een NAS, antwoorden. Het controleert ze alleen en verandert er niets aan.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Externe modellen van deze pc gebruiken</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Externe modellen van deze pc gebruiken voor {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Deze host staat in clientmodus en biedt geen externe modellen.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Externe backends zijn uitgeschakeld op deze pc.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Dit apparaat is gepauzeerd.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Dit apparaat kan de externe modellen van deze pc niet gebruiken.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
+  </data>
 </root>

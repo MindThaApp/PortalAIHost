@@ -2201,4 +2201,25 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hasil palet perintah</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: apakah layanan rumah saya aktif?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Tab HomeLab yang baru menunjukkan apakah server dan perangkat yang Anda jalankan di rumah, seperti server media atau NAS, merespons. Tab ini hanya memeriksanya dan tidak mengubah apa pun pada perangkat tersebut.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Gunakan model eksternal PC ini</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Gunakan model eksternal PC ini untuk {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Host ini dalam mode klien dan tidak melayani model eksternal.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Backend eksternal dimatikan di PC ini.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Perangkat ini dijeda.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Perangkat ini tidak dapat menggunakan model eksternal PC ini.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
+  </data>
 </root>

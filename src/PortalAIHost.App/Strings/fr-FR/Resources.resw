@@ -2201,4 +2201,25 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Résultats de la palette de commandes</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab : mes services à la maison répondent-ils ?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Un nouvel onglet HomeLab indique si les serveurs et appareils que vous faites tourner chez vous, comme un serveur multimédia ou un NAS, répondent. Il se contente de les vérifier et ne modifie rien sur eux.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Utiliser les modèles externes de ce PC</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Utiliser les modèles externes de ce PC pour {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Cet hôte est en mode client et ne sert pas de modèles externes.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Les backends externes sont désactivés sur ce PC.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Cet appareil est en pause.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Cet appareil ne peut pas utiliser les modèles externes de ce PC.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
+  </data>
 </root>

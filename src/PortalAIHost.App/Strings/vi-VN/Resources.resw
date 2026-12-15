@@ -2198,4 +2198,25 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kết quả bảng lệnh</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: các dịch vụ ở nhà tôi có đang chạy không?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Tab HomeLab mới cho biết các máy chủ và thiết bị bạn chạy ở nhà, như máy chủ phương tiện hoặc NAS, có đang phản hồi hay không. Tab này chỉ kiểm tra và không thay đổi bất cứ điều gì trên chúng.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Dùng mô hình ngoài của PC này</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Dùng mô hình ngoài của PC này cho {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Máy chủ này đang ở chế độ máy khách và không phục vụ mô hình ngoài.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Backend ngoài đang tắt trên PC này.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Thiết bị này đang tạm dừng.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Thiết bị này không thể dùng mô hình ngoài của PC này.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
+  </data>
 </root>

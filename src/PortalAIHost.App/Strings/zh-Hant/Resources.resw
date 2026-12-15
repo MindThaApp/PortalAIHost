@@ -2198,4 +2198,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>命令面板結果</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab:我家裡的服務在執行嗎?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>新的 HomeLab 索引標籤會顯示你在家中執行的伺服器和裝置(例如媒體伺服器或 NAS)是否有回應。它只會檢查,不會變更這些裝置上的任何內容。</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>使用此電腦的外部模型</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>允許 {0} 使用此電腦的外部模型</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>此主機處於用戶端模式，不提供外部模型。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>此電腦上的外部後端已關閉。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>此裝置已暫停。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>此裝置無法使用此電腦的外部模型。</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>此裝置可以使用此電腦的外部模型。</value>
+  </data>
 </root>

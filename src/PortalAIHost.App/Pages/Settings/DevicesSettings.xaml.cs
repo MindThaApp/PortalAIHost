@@ -62,6 +62,11 @@ public sealed partial class DevicesSettings : UserControl, ISettingsTopic
         if (sender is ToggleSwitch { Tag: string id } toggle) _ = ViewModel.SetModelControlAsync(id, toggle.IsOn);
     }
 
+    private void OnUseExternalModelsToggled(object sender, RoutedEventArgs e)
+    {
+        if (sender is ToggleSwitch { Tag: string id } toggle) _ = ViewModel.SetUseExternalModelsAsync(id, toggle.IsOn);
+    }
+
     private void OnTakeBack(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: string kind }) ViewModel.TakeBackCommand.Execute(kind);

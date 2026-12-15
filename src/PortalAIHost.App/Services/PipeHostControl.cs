@@ -367,6 +367,10 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
         SendAsync(ControlTypes.RemoteSetModelControl, new SetModelControlCommand { DeviceId = deviceId, Enabled = enabled },
             AiHostJsonContext.Default.SetModelControlCommand, ct);
 
+    public Task SetDeviceUseExternalModelsAsync(string deviceId, bool enabled, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.RemoteSetUseExternalModels, new SetModelControlCommand { DeviceId = deviceId, Enabled = enabled },
+            AiHostJsonContext.Default.SetModelControlCommand, ct);
+
     public Task TakeBackAsync(string kind, CancellationToken ct = default) =>
         SendAsync(ControlTypes.RemoteTakeBack, new TakeBackCommand { Kind = kind },
             AiHostJsonContext.Default.TakeBackCommand, ct);

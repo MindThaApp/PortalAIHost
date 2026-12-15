@@ -2198,4 +2198,25 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ergebnisse der Befehlspalette</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: laufen meine Heimdienste?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Ein neuer Tab HomeLab zeigt, ob die Server und Geräte bei dir zu Hause, etwa ein Medienserver oder ein NAS, antworten. Er prüft sie nur und ändert nichts an ihnen.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Externe Modelle dieses PCs verwenden</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Externe Modelle dieses PCs für {0} verwenden</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Dieser Host befindet sich im Client-Modus und stellt keine externen Modelle bereit.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Externe Backends sind auf diesem PC ausgeschaltet.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Dieses Gerät ist pausiert.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Dieses Gerät kann die externen Modelle dieses PCs nicht verwenden.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
+  </data>
 </root>

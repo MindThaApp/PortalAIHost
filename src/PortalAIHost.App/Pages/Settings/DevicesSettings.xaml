@@ -96,6 +96,11 @@
                                     <TextBlock Text="{x:Bind LastSeenText}" Style="{StaticResource SettingsCardDescription}" />
                                     <ToggleSwitch x:Uid="SettingsDeviceModelControl" IsOn="{x:Bind ModelControl}" Tag="{x:Bind DeviceId}" Toggled="OnModelControlToggled"
                                                   AutomationProperties.Name="{x:Bind ModelControlAutomation}" />
+                                    <ToggleSwitch x:Uid="SettingsDeviceUseExternalModels" IsOn="{x:Bind UseExternalModels}" IsEnabled="{x:Bind CanToggleExternalModels}"
+                                                  Tag="{x:Bind DeviceId}" Toggled="OnUseExternalModelsToggled"
+                                                  ToolTipService.ToolTip="{x:Bind ExternalModelsTooltip}"
+                                                  AutomationProperties.Name="{x:Bind ExternalModelsAutomation}"
+                                                  AutomationProperties.HelpText="{x:Bind ExternalModelsTooltip}" />
                                     <ctl:ChipWrap Spacing="8" Visibility="{x:Bind HasLoaded}">
                                         <TextBlock Text="{x:Bind LoadedByText}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         <Button x:Uid="SettingsTakeBack" Tag="{x:Bind TakeBackKind}" Click="OnTakeBack" AutomationProperties.Name="{x:Bind TakeBackAutomation}">

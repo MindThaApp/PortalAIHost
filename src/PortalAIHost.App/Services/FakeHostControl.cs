@@ -1293,6 +1293,20 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         return Task.CompletedTask;
     }
 
+    public Task SetDeviceUseExternalModelsAsync(string deviceId, bool enabled, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var device = Devices.FirstOrDefault(d => d.DeviceId == deviceId)
+                ?? throw new HostRequestException("not_found", "Unknown device.");
+            device.UseExternalModels = enabled;
+        }
+
+        RemoteChanged?.Invoke();
+        return Task.CompletedTask;
+    }
+
     public Task TakeBackAsync(string kind, CancellationToken ct = default)
     {
         Require();

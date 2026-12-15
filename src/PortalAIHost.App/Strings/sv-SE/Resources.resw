@@ -2198,4 +2198,25 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resultat i kommandopaletten</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: är mina hemtjänster uppe?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>En ny flik, HomeLab, visar om servrarna och enheterna hemma hos dig, till exempel en mediaserver eller en NAS, svarar. Den kontrollerar dem bara och ändrar aldrig något på dem.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Använd den här datorns externa modeller</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>Använd den här datorns externa modeller för {0}</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Värden är i klientläge och delar inte externa modeller.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Externa backends är avstängda på den här datorn.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Enheten är pausad.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Enheten kan inte använda den här datorns externa modeller.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Enheten kan använda den här datorns externa modeller.</value>
+  </data>
 </root>

@@ -9,7 +9,8 @@ namespace PortalAIHost.App.ViewModels;
 /// <summary>One paired device in the list.</summary>
 public sealed record DeviceRow(string DeviceId, string Name, string LastSeenText, string RemoveAutomation,
     bool ModelControl = false, string ModelControlAutomation = "", string LoadedByText = "", string TakeBackKind = "chat",
-    string TakeBackAutomation = "")
+    string TakeBackAutomation = "", bool UseExternalModels = false, bool CanToggleExternalModels = false,
+    string ExternalModelsTooltip = "", string ExternalModelsAutomation = "")
 {
     /// <summary>True while a model this device loaded is in memory (shows "Loaded by" and Take back).</summary>
     public bool HasLoaded => LoadedByText.Length > 0;
@@ -167,15 +168,21 @@ public sealed partial class SettingsViewModel
             : "";
 
         Devices.Clear();
+        bool clientMode = _shell.ClientLink.IsClientMode;
+        bool mainExtOn = true;
         foreach (var d in status.Devices)
         {
             var seen = d.LastSeenAt is { } t ? _s.Format("Vm_RemoteLastSeen", t.LocalDateTime.ToString("g")) : _s.Get("Vm_RemoteNeverSeen");
             var loaded = status.LoadedModels.FirstOrDefault(m => m.DeviceId == d.DeviceId);
+            var extState = DeviceExternalModelsStateModel.Evaluate(mainExtOn, clientMode, d.Paused, d.UseExternalModels);
+            var extTip = _s.Get(extState.StatusKey) is { Length: > 0 } locTip ? locTip : extState.DefaultStatusText;
+            var extAuto = _s.Format("Vm_AutoUseExternalModels", d.Name);
             Devices.Add(new DeviceRow(d.DeviceId, d.Name, seen, _s.Format("Vm_AutoRemoveDevice", d.Name),
                 d.ModelControl, _s.Format("Vm_AutoModelControl", d.Name),
                 loaded is null ? "" : _s.Format("Vm_LoadedBy", d.Name, loaded.DisplayName,
                     loaded.Placement switch { "gpu" => _s.Get("Vm_PlacementGpu"), "cpu" => _s.Get("Vm_PlacementCpu"), "cpu_only" => _s.Get("Vm_PlacementCpuOnly"), _ => _s.Get("Vm_PlacementAuto") }),
-                loaded?.Kind ?? "chat", _s.Format("Vm_AutoTakeBack", d.Name)));
+                loaded?.Kind ?? "chat", _s.Format("Vm_AutoTakeBack", d.Name),
+                d.UseExternalModels, extState.ToggleEnabled, extTip, extAuto));
         }
 
         HasDevices = Devices.Count > 0;
@@ -280,6 +287,25 @@ public sealed partial class SettingsViewModel
         try
         {
             await _shell.Host.SetModelControlAsync(deviceId, enabled).ConfigureAwait(false);
+            await RefreshRemoteAsync().ConfigureAwait(false);
+        }
+        catch (HostUnavailableException)
+        {
+            _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() => Say(ex.Message, MessageError));
+        }
+    }
+
+    /// <summary>Turns per-device external model access on or off; the host applies it at once.</summary>
+    public async Task SetUseExternalModelsAsync(string deviceId, bool enabled)
+    {
+        if (Devices.FirstOrDefault(d => d.DeviceId == deviceId) is { } row && row.UseExternalModels == enabled) return;
+        try
+        {
+            await _shell.Host.SetDeviceUseExternalModelsAsync(deviceId, enabled).ConfigureAwait(false);
             await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)

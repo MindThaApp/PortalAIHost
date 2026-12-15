@@ -2198,4 +2198,25 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="PaletteResultsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Komut paleti sonuçları</value></data>
   <data name="Vm_Wn31Title" xml:space="preserve"><value>HomeLab: evdeki hizmetlerim çalışıyor mu?</value></data>
   <data name="Vm_Wn31Body" xml:space="preserve"><value>Yeni HomeLab sekmesi, evde çalıştırdığınız medya sunucusu veya NAS gibi sunucuların ve cihazların yanıt verip vermediğini gösterir. Yalnızca kontrol eder, üzerlerinde hiçbir şeyi değiştirmez.</value></data>
+  <data name="SettingsDeviceUseExternalModels.Header" xml:space="preserve">
+    <value>Bu bilgisayarın harici modellerini kullan</value>
+  </data>
+  <data name="Vm_AutoUseExternalModels" xml:space="preserve">
+    <value>{0} için bu bilgisayarın harici modellerini kullan</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_ClientMode" xml:space="preserve">
+    <value>Bu ana bilgisayar istemci modunda ve harici modeller sunmuyor.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_MainOff" xml:space="preserve">
+    <value>Bu bilgisayarda harici arka uçlar kapalı.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Paused" xml:space="preserve">
+    <value>Bu cihaz duraklatıldı.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_Off" xml:space="preserve">
+    <value>Bu cihaz bu bilgisayarın harici modellerini kullanamaz.</value>
+  </data>
+  <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
+    <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
+  </data>
 </root>

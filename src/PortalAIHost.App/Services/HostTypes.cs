@@ -226,6 +226,7 @@ public interface IHostControl
 
     /// <summary>Turns Model control on or off for a paired device (takes effect at once).</summary>
     Task SetModelControlAsync(string deviceId, bool enabled, CancellationToken ct = default);
+    Task SetDeviceUseExternalModelsAsync(string deviceId, bool enabled, CancellationToken ct = default);
 
     /// <summary>Unloads the model a device loaded for this kind (memory only) and gives the PC's own choice back.</summary>
     Task TakeBackAsync(string kind, CancellationToken ct = default);
