@@ -73,6 +73,13 @@
                                     <Button Content="{x:Bind PauseLabel, Mode=OneWay}" AutomationProperties.Name="{x:Bind PauseAutomation, Mode=OneWay}" Command="{x:Bind TogglePauseCommand}" VerticalAlignment="Bottom" />
                                 </ctl:ChipWrap>
                                 <ToggleSwitch x:Uid="AppUseExternal" IsOn="{x:Bind UseExternalModels, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ExternalAutomation}" />
+                                <ComboBox MinWidth="180" ItemsSource="{x:Bind ComputeTargetOptions}" SelectedIndex="{x:Bind ComputeTargetIndex, Mode=TwoWay}" AutomationProperties.Name="Compute target" />
+                                <InfoBar IsOpen="{x:Bind HasComputeWarning, Mode=OneWay}" Severity="Warning" IsClosable="False" Message="{x:Bind ComputeStatusText, Mode=OneWay}">
+                                    <InfoBar.ActionButton>
+                                        <Button Content="{x:Bind ComputePrimaryActionLabel, Mode=OneWay}" Command="{x:Bind ConfirmComputeOverrideCommand}" />
+                                    </InfoBar.ActionButton>
+                                </InfoBar>
+                                <InfoBar IsOpen="{x:Bind HasGpuBusyNote, Mode=OneWay}" Severity="Informational" IsClosable="False" Message="{x:Bind GpuBusyNote, Mode=OneWay}" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>
