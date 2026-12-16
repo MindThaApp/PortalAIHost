@@ -1,4 +1,5 @@
 using System.Globalization;
+using Portal.AiHost.Core.PromptCache;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Store;
@@ -238,6 +239,15 @@ public static class LlamaServerArgs
                 args.Add(capabilities?.FirstSupported("--cache-type-v", "-ctv") ?? "--cache-type-v");
                 args.Add(p.KvType);
             }
+        }
+
+        if (!string.IsNullOrWhiteSpace(spec.PromptCacheDataDirectory)
+            && !string.IsNullOrWhiteSpace(spec.ModelId)
+            && (capabilities is null || capabilities.SupportsAny("--slot-save-path")))
+        {
+            var slotDir = PromptCachePolicy.SlotSaveDirectory(spec.PromptCacheDataDirectory, spec.ModelId);
+            args.Add("--slot-save-path");
+            args.Add(slotDir);
         }
 
         if (spec.Kind == ModelKinds.Embedding)
