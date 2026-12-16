@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.Routing;
 using PortalAIHost.App.Services;
 
 namespace PortalAIHost.App.ViewModels;
@@ -71,8 +72,72 @@ public sealed partial class ClientRowViewModel : ObservableObject
     /// <summary>The grant "Use models from apps you run, such as Ollama". Off until the user allows it.</summary>
     [ObservableProperty] private bool _useExternalModels;
 
+    /// <summary>Per-app compute target (Auto / GPU only / DDR only) with two-step manual override.</summary>
+    public IReadOnlyList<string> ComputeTargetOptions { get; } = ["Automatic", "GPU only", "System RAM (DDR) only"];
+
+    [ObservableProperty] private int _computeTargetIndex;
+    [ObservableProperty] private OverrideStep _computeOverrideStep = OverrideStep.Off;
+    [ObservableProperty] private string? _gpuBusyAppName;
+    [ObservableProperty] private bool _isClientMode;
+
+    public ComputeOverrideStateView ComputeOverrideState => PerAppComputeOverridePolicy.Evaluate(
+        (ComputeTarget)Math.Clamp(ComputeTargetIndex, 0, 2),
+        ComputeOverrideStep,
+        GpuBusyAppName,
+        IsClientMode,
+        UseExternalModels);
+
+    public string ComputeStatusText => ComputeOverrideState.StatusText;
+    public string ComputePrimaryActionLabel => ComputeOverrideState.PrimaryActionLabel;
+    public string? GpuBusyNote => ComputeOverrideState.GpuBusyNote;
+    public bool CanApplyComputeOverride => ComputeOverrideState.CanApplyOverride;
+    public bool CanRouteClientToExternal => ComputeOverrideState.CanRouteClientToExternal;
+
+    partial void OnComputeTargetIndexChanged(int value)
+    {
+        ComputeOverrideStep = value == 0 ? OverrideStep.Off : OverrideStep.WarningShown;
+        NotifyComputeOverrideChanged();
+    }
+
+    partial void OnComputeOverrideStepChanged(OverrideStep value) => NotifyComputeOverrideChanged();
+    partial void OnGpuBusyAppNameChanged(string? value) => NotifyComputeOverrideChanged();
+    partial void OnIsClientModeChanged(bool value) => NotifyComputeOverrideChanged();
+
+    private void NotifyComputeOverrideChanged()
+    {
+        OnPropertyChanged(nameof(ComputeOverrideState));
+        OnPropertyChanged(nameof(ComputeStatusText));
+        OnPropertyChanged(nameof(ComputePrimaryActionLabel));
+        OnPropertyChanged(nameof(GpuBusyNote));
+        OnPropertyChanged(nameof(CanApplyComputeOverride));
+        OnPropertyChanged(nameof(CanRouteClientToExternal));
+    }
+
+    [RelayCommand]
+    private void ConfirmComputeOverride()
+    {
+        if (ComputeTargetIndex == 0)
+        {
+            ComputeOverrideStep = OverrideStep.Off;
+            return;
+        }
+
+        ComputeOverrideStep = ComputeOverrideStep switch
+        {
+            OverrideStep.Off => OverrideStep.WarningShown,
+            OverrideStep.WarningShown => OverrideStep.Confirmed,
+            OverrideStep.Confirmed => OverrideStep.Off,
+            _ => OverrideStep.Off,
+        };
+        if (ComputeOverrideStep == OverrideStep.Off)
+        {
+            ComputeTargetIndex = 0;
+        }
+    }
+
     partial void OnUseExternalModelsChanged(bool value)
     {
+        NotifyComputeOverrideChanged();
         if (!_applying) _ = _owner.SetUseExternalModelsAsync(this, value);
     }
 
