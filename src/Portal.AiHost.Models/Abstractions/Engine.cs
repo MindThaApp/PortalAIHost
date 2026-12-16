@@ -93,6 +93,9 @@ public sealed record EngineLaunchSpec
     /// <summary>Directory containing models when <see cref="RouterMode"/> is true.</summary>
     public string? ModelsDirectory { get; init; }
 
+    /// <summary>Host data root used by <c>PromptCachePolicy.SlotSaveDirectory</c> to pass <c>--slot-save-path</c> when supported.</summary>
+    public string? PromptCacheDataDirectory { get; init; }
+
     /// <summary>Maximum simultaneous models in router mode (--models-max).</summary>
     public int? RouterMaxModels { get; init; }
 
