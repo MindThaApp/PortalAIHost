@@ -266,7 +266,9 @@ public class ClientModeUiTests
             // The answer flips the card to client mode: edit once from another thread while that apply is running.
             if (e.PropertyName != nameof(SettingsViewModel.HomeInClientMode) || edited) return;
             edited = true;
-            Task.Run(() => vm.FallbackIndex = 1).Wait();
+            var t = new Thread(() => vm.FallbackIndex = 1) { IsBackground = true };
+            t.Start();
+            t.Join();
         };
         rig.Host.ClientMode = true;
         await rig.Shell.ClientLink.RefreshAsync();
