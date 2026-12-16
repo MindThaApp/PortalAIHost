@@ -8,6 +8,7 @@ public static class InboxKinds
     public const string ImageUpscale = "image_upscale";
     public const string VideoUpscale = "video_upscale";
     public const string VideoJoin = "video_join";
+    public const string Speech = "speech";
 }
 
 /// <summary>
