@@ -141,6 +141,8 @@
                                             <Flyout>
                                                 <StackPanel Spacing="10" Width="300">
                                                     <ToggleSwitch x:Uid="DevicesPriorityEqual" IsOn="{x:Bind PriorityEqual, Mode=TwoWay}" />
+                                                    <ToggleSwitch Header="Allow speech &amp; voice" IsOn="{x:Bind AllowVoice, Mode=TwoWay}" AutomationProperties.Name="Allow speech and voice" />
+                                                    <ToggleSwitch Header="Allow image generation" IsOn="{x:Bind AllowImages, Mode=TwoWay}" AutomationProperties.Name="Allow image generation" />
                                                     <NumberBox x:Uid="DevicesRequestLimit" Value="{x:Bind RequestLimit, Mode=TwoWay}" Minimum="1" SpinButtonPlacementMode="Hidden" PlaceholderText="-" />
                                                     <NumberBox x:Uid="DevicesTokenLimit" Value="{x:Bind TokenLimit, Mode=TwoWay}" Minimum="1" SpinButtonPlacementMode="Hidden" PlaceholderText="-" />
                                                     <ToggleSwitch x:Uid="DevicesQuiet" IsOn="{x:Bind QuietEnabled, Mode=TwoWay}" />

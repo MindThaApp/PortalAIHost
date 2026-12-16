@@ -12,6 +12,7 @@ public sealed class DevicesSpeechToggleTests
     public void InboxKinds_includes_speech_and_DeviceCardViewModel_reflects_voice_and_transcription_capabilities()
     {
         Assert.Equal("speech", InboxKinds.Speech);
+        Assert.Equal("Speech", Portal.AiHost.Core.Generation.GenerationService.InboxTitle(InboxKinds.Speech));
 
         using var rig = new Rig(FakeScenario.Loaded);
         var vm = new DevicesViewModel(rig.Shell, rig.Ui, rig.Strings, rig.Dialogs);
