@@ -192,6 +192,15 @@ public static class BuiltInProfiles
         Notes = "Add it by hand (usually port 8080 or 3000) with an API key from its settings. It can pass requests on to online services.",
     };
 
+    public static BackendProfile TabbyApi { get; } = new()
+    {
+        Id = "tabbyapi",
+        Name = "TabbyAPI",
+        Auth = BackendAuthKinds.Bearer,
+        EmbeddingSupport = true,
+        Notes = "ExLlamaV2/ExLlamaV3 OpenAI-compatible server (usually port 5000). Add its API key when one is set.",
+    };
+
     public static BackendProfile Generic { get; } = new()
     {
         Id = GenericId,
@@ -203,7 +212,7 @@ public static class BuiltInProfiles
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>
     public static IReadOnlyList<BackendProfile> BuiltIn { get; } =
-        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, OpenWebUi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
+        new[] { Ollama, LmStudio, Jan, LlamaCpp, KoboldCpp, Gpt4All, TextGenWebUi, LocalAi, Vllm, TabbyApi, OpenWebUi, Generic }.Where(p => BackendProfileValidator.Validate(p).Count == 0).ToArray();
 
     private static volatile IReadOnlyList<BackendProfile> _custom = [];
 
