@@ -90,6 +90,8 @@ public sealed partial class ClientRowViewModel : ObservableObject
     public string ComputeStatusText => ComputeOverrideState.StatusText;
     public string ComputePrimaryActionLabel => ComputeOverrideState.PrimaryActionLabel;
     public string? GpuBusyNote => ComputeOverrideState.GpuBusyNote;
+    public bool HasGpuBusyNote => !string.IsNullOrEmpty(GpuBusyNote);
+    public bool HasComputeWarning => ComputeOverrideStep is OverrideStep.WarningShown or OverrideStep.Confirmed;
     public bool CanApplyComputeOverride => ComputeOverrideState.CanApplyOverride;
     public bool CanRouteClientToExternal => ComputeOverrideState.CanRouteClientToExternal;
 
@@ -109,6 +111,8 @@ public sealed partial class ClientRowViewModel : ObservableObject
         OnPropertyChanged(nameof(ComputeStatusText));
         OnPropertyChanged(nameof(ComputePrimaryActionLabel));
         OnPropertyChanged(nameof(GpuBusyNote));
+        OnPropertyChanged(nameof(HasGpuBusyNote));
+        OnPropertyChanged(nameof(HasComputeWarning));
         OnPropertyChanged(nameof(CanApplyComputeOverride));
         OnPropertyChanged(nameof(CanRouteClientToExternal));
     }
