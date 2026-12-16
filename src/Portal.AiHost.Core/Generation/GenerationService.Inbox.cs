@@ -139,6 +139,7 @@ public sealed partial class GenerationService
         InboxKinds.ImageUpscale => "Upscaled picture",
         InboxKinds.VideoUpscale => "Upscaled video",
         InboxKinds.VideoJoin => "Joined video",
+        InboxKinds.Speech => "Speech",
         _ => "Job",
     };
 
