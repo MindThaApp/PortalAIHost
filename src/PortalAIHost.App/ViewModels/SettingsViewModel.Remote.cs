@@ -322,12 +322,34 @@ public sealed partial class SettingsViewModel
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), MessageError));
+            _ui.Post(() =>
+            {
+                Say(_s.Get("Vm_NoHostTitle"), MessageError);
+                for (int i = 0; i < Devices.Count; i++)
+                {
+                    if (Devices[i].DeviceId == deviceId)
+                    {
+                        Devices[i] = Devices[i] with { UseExternalModels = !enabled };
+                        break;
+                    }
+                }
+            });
             await RefreshRemoteAsync().ConfigureAwait(false);
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => Say(ex.Message, MessageError));
+            _ui.Post(() =>
+            {
+                Say(ex.Message, MessageError);
+                for (int i = 0; i < Devices.Count; i++)
+                {
+                    if (Devices[i].DeviceId == deviceId)
+                    {
+                        Devices[i] = Devices[i] with { UseExternalModels = !enabled };
+                        break;
+                    }
+                }
+            });
             await RefreshRemoteAsync().ConfigureAwait(false);
         }
     }
