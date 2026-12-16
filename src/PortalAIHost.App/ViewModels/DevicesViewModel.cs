@@ -169,6 +169,8 @@ public sealed partial class DeviceCardViewModel : ObservableObject
             }
 
             HasApps = Apps.Count > 0;
+            AllowVoice = !d.DeniedCapabilities.Contains(DeviceCapabilities.Voice, StringComparer.OrdinalIgnoreCase);
+            AllowImages = !d.DeniedCapabilities.Contains(DeviceCapabilities.Images, StringComparer.OrdinalIgnoreCase);
 
             var allowed = d.AllowedModels;
             Models.Clear();
@@ -185,6 +187,10 @@ public sealed partial class DeviceCardViewModel : ObservableObject
 
     [RelayCommand]
     private Task TogglePauseAsync() => _owner.RunAsync(() => _owner.Host.PauseDeviceAsync(DeviceId, null, !IsPaused));
+
+    /// <summary>Per-device capability toggles for Voice (speech) and Images (Ledger 136).</summary>
+    [ObservableProperty] private bool _allowVoice = true;
+    [ObservableProperty] private bool _allowImages = true;
 
     public Task SetAppPausedAsync(string app, bool paused) => _owner.RunAsync(() => _owner.Host.PauseDeviceAsync(DeviceId, app, paused));
 
