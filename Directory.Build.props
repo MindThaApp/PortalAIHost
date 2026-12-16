@@ -18,6 +18,9 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest</AnalysisLevel>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(USERPROFILE)' != ''">
     <_UserProfileDir>$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</_UserProfileDir>
     <_UserNuGetDir>$([MSBuild]::EnsureTrailingSlash('$(_UserProfileDir).nuget\packages'))</_UserNuGetDir>
