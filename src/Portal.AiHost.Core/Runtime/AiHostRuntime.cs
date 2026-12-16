@@ -119,6 +119,7 @@ public sealed class AiHostRuntimeOptions
 
     /// <summary>Directory containing installed models for llama-server router mode (--models-dir).</summary>
     public Func<string?>? ModelsDirectoryProvider { get; init; }
+    public Func<string?>? PromptCacheDataDirectoryProvider { get; init; }
 
     /// <summary>Resolves the draft GGUF model path for speculative decoding (--model-draft) given the primary model and settings.</summary>
     public Func<ActiveModel, HostSettings?, CancellationToken, Task<string?>>? DraftModelResolver { get; init; }
@@ -1296,6 +1297,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                     EnableRerank = llama.EmbeddingsAndRerank,
                     RouterMode = routerActive && !string.IsNullOrWhiteSpace(modelsDir),
                     ModelsDirectory = modelsDir,
+                    PromptCacheDataDirectory = _o.PromptCacheDataDirectoryProvider?.Invoke(),
                     RouterMaxModels = Math.Clamp(llama.RouterMaxModels, 1, 8),
                     DraftModelFile = draftFile,
                     Placement = placement,

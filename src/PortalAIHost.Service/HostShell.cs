@@ -609,6 +609,7 @@ public sealed partial class HostShell : IAsyncDisposable
             PeerHosts = _peerHosts,
             LlamaEngineCapabilitiesProvider = _o.LlamaFeatures,
             ModelsDirectoryProvider = () => _store?.Location.Path,
+            PromptCacheDataDirectoryProvider = () => _o.Paths.DataRoot,
             DraftModelResolver = ResolveDraftModelFileAsync,
             Health = new HealthSources
             {
