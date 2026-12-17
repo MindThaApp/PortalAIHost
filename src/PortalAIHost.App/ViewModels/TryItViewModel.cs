@@ -41,14 +41,21 @@ public sealed partial class TryItViewModel : ObservableObject, IDisposable
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private readonly SuiteAppService _suiteApps;
+    private readonly Action<string>? _navigate;
     private CancellationTokenSource? _cts;
 
-    public TryItViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, SuiteAppService? suiteApps = null)
+    public TryItViewModel(
+        ShellViewModel shell,
+        IUiDispatcher ui,
+        IStrings strings,
+        SuiteAppService? suiteApps = null,
+        Action<string>? navigate = null)
     {
         _shell = shell;
         _ui = ui;
         _s = strings;
         _suiteApps = suiteApps ?? SuiteAppService.CreateNoOp();
+        _navigate = navigate;
         ContextualApps = new ContextualSuggestionsViewModel(_suiteApps, shell.State, ui, strings, "tryit");
         _ = _suiteApps.EnsureDetectedAsync();
         Suggestions = [_s.Get("Vm_TrySuggest1"), _s.Get("Vm_TrySuggest2"), _s.Get("Vm_TrySuggest3")];
@@ -56,8 +63,11 @@ public sealed partial class TryItViewModel : ObservableObject, IDisposable
         {
             OnPropertyChanged(nameof(HasMessages));
             OnPropertyChanged(nameof(ShowSuggestions));
+            OnPropertyChanged(nameof(ClearTooltip));
             ClearCommand.NotifyCanExecuteChanged();
         };
+        _shell.SnapshotChanged += OnSnapshotChanged;
+        RefreshReadinessState();
     }
 
     /// <summary>Contextual dismissible suggestion for companion chat apps (e.g. AI Portal).</summary>
@@ -70,7 +80,76 @@ public sealed partial class TryItViewModel : ObservableObject, IDisposable
     public IReadOnlyList<string> Suggestions { get; }
 
     public bool HasMessages => Messages.Count > 0;
-    public bool ShowSuggestions => Messages.Count == 0;
+    public bool ShowSuggestions => Messages.Count == 0 && CanInteractWithPrompt;
+
+    [ObservableProperty] private TryItReadinessState _readinessState;
+    [ObservableProperty] private bool _showPrerequisiteBanner;
+    [ObservableProperty] private string _prerequisiteMessage = "";
+    [ObservableProperty] private TryItPrimaryAction _primaryAction;
+    [ObservableProperty] private string _primaryActionLabel = "";
+    [ObservableProperty] private bool _canInteractWithPrompt;
+    [ObservableProperty] private bool _showStopButton;
+    [ObservableProperty] private string _sendTooltip = "";
+
+    public bool HasPrimaryAction => PrimaryAction != TryItPrimaryAction.None && PrimaryActionLabel.Length > 0;
+
+    public string ClearTooltip => CanClear()
+        ? ResolveText("Vm_TryClearTipReady", "Clear the current conversation from memory.")
+        : ResolveText("Vm_TryClearTipEmpty", "No conversation to clear yet.");
+
+    private void OnSnapshotChanged() => _ui.Post(RefreshReadinessState);
+
+    private void RefreshReadinessState()
+    {
+        var eval = TryItStateModel.Evaluate(_shell.Snapshot, IsBusy, Prompt);
+        ReadinessState = eval.State;
+        ShowPrerequisiteBanner = eval.ShowPrerequisiteBanner;
+        PrerequisiteMessage = eval.ShowPrerequisiteBanner ? ResolveText(eval.StatusKey, eval.DefaultStatusText) : "";
+        PrimaryAction = eval.PrimaryAction;
+        PrimaryActionLabel = eval.PrimaryAction != TryItPrimaryAction.None
+            ? ResolveText(eval.PrimaryActionKey, eval.DefaultPrimaryActionLabel)
+            : "";
+        CanInteractWithPrompt = eval.CanInteractWithPrompt;
+        ShowStopButton = eval.StopVisible;
+        SendTooltip = ResolveText(eval.SendTooltipKey, eval.DefaultSendTooltip);
+        OnPropertyChanged(nameof(HasPrimaryAction));
+        OnPropertyChanged(nameof(ShowSuggestions));
+        OnPropertyChanged(nameof(ClearTooltip));
+        SendCommand.NotifyCanExecuteChanged();
+        StopCommand.NotifyCanExecuteChanged();
+        ClearCommand.NotifyCanExecuteChanged();
+        PrimaryActionCommand.NotifyCanExecuteChanged();
+    }
+
+    private string ResolveText(string key, string fallback)
+    {
+        if (string.IsNullOrEmpty(key)) return fallback;
+        var text = _s.Get(key);
+        return string.IsNullOrWhiteSpace(text) ? fallback : text;
+    }
+
+    partial void OnPromptChanged(string value) => RefreshReadinessState();
+
+    partial void OnIsBusyChanged(bool value) => RefreshReadinessState();
+
+    private bool CanRunPrimaryAction() => HasPrimaryAction;
+
+    [RelayCommand(CanExecute = nameof(CanRunPrimaryAction))]
+    private async Task PrimaryActionAsync()
+    {
+        switch (PrimaryAction)
+        {
+            case TryItPrimaryAction.StartHost:
+                await _shell.StartHostAsync().ConfigureAwait(false);
+                break;
+            case TryItPrimaryAction.OpenModels:
+                _navigate?.Invoke("models");
+                break;
+            case TryItPrimaryAction.OpenHome:
+                _navigate?.Invoke("home");
+                break;
+        }
+    }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SendCommand))]
@@ -105,7 +184,7 @@ public sealed partial class TryItViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(ClearCommand))]
     private bool _isBusy;
 
-    private bool CanSend() => !IsBusy && Prompt.Trim().Length > 0;
+    private bool CanSend() => TryItStateModel.Evaluate(_shell.Snapshot, IsBusy, Prompt).SendEnabled;
 
     [RelayCommand(CanExecute = nameof(CanSend))]
     private async Task SendAsync()
@@ -260,10 +339,15 @@ public sealed partial class TryItViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task UseSuggestionAsync(string? text)
     {
-        if (string.IsNullOrWhiteSpace(text) || IsBusy) return;
+        if (string.IsNullOrWhiteSpace(text) || !CanInteractWithPrompt) return;
         Prompt = text;
+        if (!CanSend()) return;
         await SendAsync().ConfigureAwait(false);
     }
 
-    public void Dispose() => ContextualApps.Dispose();
+    public void Dispose()
+    {
+        _shell.SnapshotChanged -= OnSnapshotChanged;
+        ContextualApps.Dispose();
+    }
 }

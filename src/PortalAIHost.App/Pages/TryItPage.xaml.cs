@@ -10,7 +10,7 @@ public sealed partial class TryItPage : Page
 {
     public TryItPage()
     {
-        ViewModel = new TryItViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.SuiteApps);
+        ViewModel = new TryItViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.SuiteApps, AppServices.NavigateTo);
         InitializeComponent();
         ViewModel.PropertyChanged += (_, e) =>
         {
@@ -24,7 +24,8 @@ public sealed partial class TryItPage : Page
 
     private void OnSuggestion(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Content: string text }) ViewModel.UseSuggestionCommand.Execute(text);
+        if (sender is Button btn && (btn.Tag as string ?? btn.Content as string ?? btn.DataContext as string) is { Length: > 0 } text)
+            ViewModel.UseSuggestionCommand.Execute(text);
     }
 
     private async void OnReplyFeedback(object sender, RoutedEventArgs e)

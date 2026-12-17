@@ -2219,4 +2219,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>主機未執行。提問前請先啟動主機。</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>尚未安裝對話模型。請先在模型中下載一個模型再來試用。</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>模型仍在下載中。請等待下載完成後再提問。</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>主機回報了錯誤，暫時無法回答。請前往首頁查看詳情。</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>正在產生回答。按一下停止可取消。</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>已就緒。輸入問題或選擇一個建議來測試模型。</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>已準備好向目前模型提問。</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>啟動主機</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>開啟模型</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>開啟首頁</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>提問前請先啟動主機。</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>請先在模型中安裝一個對話模型。</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>請等待模型下載完成。</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>提問前請先在首頁解決主機錯誤。</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>請等待目前回答完成或按一下停止。</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>請先輸入問題。</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>向目前模型提問 (Ctrl+Enter)。</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>從記憶體中清除目前對話。</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>目前沒有可清除的對話。</value></data>
 </root>

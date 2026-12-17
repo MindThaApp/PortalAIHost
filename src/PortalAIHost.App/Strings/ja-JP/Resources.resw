@@ -2211,4 +2211,23 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>ホストが実行されていません。質問する前にホストを起動してください。</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>チャットモデルがまだインストールされていません。モデルからダウンロードして試してください。</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>モデルをダウンロード中です。完了してから質問してください。</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>ホストでエラーが発生したため回答できません。ホームで詳細を確認してください。</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>回答を生成しています。中止するには停止をクリックしてください。</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>準備完了。質問を入力するか、提案を選んでモデルを試してください。</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>アクティブなモデルに質問できます。</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>ホストを起動</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>モデルを開く</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>ホームを開く</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>質問する前にホストを起動してください。</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>先にモデルでチャットモデルをインストールしてください。</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>モデルのダウンロード完了をお待ちください。</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>質問する前にホームでホストエラーを解決してください。</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>現在の回答を待つか、停止をクリックしてください。</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>最初に質問を入力してください。</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>アクティブなモデルに質問する (Ctrl+Enter)。</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>現在の会話をメモリから消去します。</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>消去する会話はまだありません。</value></data>
 </root>

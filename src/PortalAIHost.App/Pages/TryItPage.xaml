@@ -12,9 +12,25 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Uid="TryItTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
-                <Button Grid.Column="1" x:Uid="TryItClear" Command="{x:Bind ViewModel.ClearCommand}" VerticalAlignment="Center" />
+                <Button Grid.Column="1" x:Uid="TryItClear" Command="{x:Bind ViewModel.ClearCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.ClearTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind ViewModel.ClearTooltip, Mode=OneWay}"
+                        VerticalAlignment="Center" />
             </Grid>
             <TextBlock x:Uid="TryItIntro" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowPrerequisiteBanner, Mode=OneWay}"
+                     IsClosable="False"
+                     Severity="Informational"
+                     Message="{x:Bind ViewModel.PrerequisiteMessage, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button Content="{x:Bind ViewModel.PrimaryActionLabel, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind ViewModel.PrimaryActionLabel, Mode=OneWay}"
+                            Command="{x:Bind ViewModel.PrimaryActionCommand}"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Visibility="{x:Bind ViewModel.HasPrimaryAction, Mode=OneWay}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
 
             <!-- A few prompts to start with. -->
             <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ShowSuggestions, Mode=OneWay}">
@@ -22,7 +38,7 @@
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Suggestions}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="x:String">
-                            <Button Click="OnSuggestion" Margin="0,0,0,8" HorizontalContentAlignment="Left">
+                            <Button Click="OnSuggestion" Tag="{x:Bind}" Margin="0,0,0,8" HorizontalContentAlignment="Left">
                                 <TextBlock Text="{x:Bind}" TextWrapping="Wrap" />
                             </Button>
                         </DataTemplate>
@@ -80,6 +96,7 @@
             <TextBox
                 x:Uid="TryItPrompt"
                 Text="{x:Bind ViewModel.Prompt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                IsEnabled="{x:Bind ViewModel.CanInteractWithPrompt, Mode=OneWay}"
                 AcceptsReturn="True"
                 TextWrapping="Wrap"
                 MinHeight="72">
@@ -88,8 +105,12 @@
                 </TextBox.KeyboardAccelerators>
             </TextBox>
             <ctl:ChipWrap Spacing="8">
-                <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}" Style="{StaticResource AccentButtonStyle}" />
-                <Button x:Uid="TryItStop" Command="{x:Bind ViewModel.StopCommand}" />
+                <Button x:Uid="TryItSend" Command="{x:Bind ViewModel.SendCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.SendTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind ViewModel.SendTooltip, Mode=OneWay}"
+                        Style="{StaticResource AccentButtonStyle}" />
+                <Button x:Uid="TryItStop" Command="{x:Bind ViewModel.StopCommand}"
+                        Visibility="{x:Bind ViewModel.ShowStopButton, Mode=OneWay}" />
             </ctl:ChipWrap>
 
             <ctl:ContextualAppSuggestionBar Suggestions="{x:Bind ViewModel.ContextualApps}" />

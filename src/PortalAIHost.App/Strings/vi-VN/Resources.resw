@@ -2219,4 +2219,23 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>Máy chủ chưa chạy. Hãy khởi động máy chủ trước khi đặt câu hỏi.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Chưa có mô hình trò chuyện nào được cài đặt. Tải một mô hình trong Mô hình để thử tại đây.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>Một mô hình vẫn đang tải xuống. Chờ hoàn tất trước khi đặt câu hỏi.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>Máy chủ báo lỗi và không thể trả lời lúc này. Kiểm tra Trang chủ để xem chi tiết.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Đang tạo câu trả lời. Nhấn Dừng để hủy.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Sẵn sàng. Nhập câu hỏi hoặc chọn một gợi ý để thử mô hình.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Sẵn sàng hỏi mô hình đang hoạt động.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Khởi động máy chủ</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Mở Mô hình</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Mở Trang chủ</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Khởi động máy chủ trước khi đặt câu hỏi.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Cài đặt một mô hình trò chuyện trong Mô hình trước.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Chờ tải xuống mô hình hoàn tất.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Khắc phục lỗi máy chủ ở Trang chủ trước khi hỏi.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Chờ câu trả lời hiện tại hoặc nhấn Dừng.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Nhập câu hỏi trước.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Hỏi mô hình đang hoạt động (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Xóa cuộc trò chuyện hiện tại khỏi bộ nhớ.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Chưa có cuộc trò chuyện nào để xóa.</value></data>
 </root>

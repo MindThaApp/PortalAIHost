@@ -2219,4 +2219,23 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>Värden körs inte. Starta värden innan du ställer en fråga.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Ingen chattmodell är installerad ännu. Ladda ned en modell i Modeller för att testa här.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>En modell laddas fortfarande ned. Vänta tills den är klar innan du frågar.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>Värden rapporterade ett fel och kan inte svara just nu. Kontrollera Hem för detaljer.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Genererar ett svar. Klicka på Stoppa för att avbryta.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Redo. Skriv en fråga eller välj ett förslag för att testa modellen.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Redo att fråga den aktiva modellen.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Starta värd</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Öppna Modeller</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Öppna Hem</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Starta värden innan du ställer en fråga.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Installera en chattmodell i Modeller först.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Vänta tills modellnedladdningen är klar.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Lös värdfelet på Hem innan du ställer en fråga.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Vänta på det aktuella svaret eller klicka på Stoppa.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Skriv en fråga först.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Fråga den aktiva modellen (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Rensa den aktuella konversationen från minnet.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Ingen konversation att rensa ännu.</value></data>
 </root>

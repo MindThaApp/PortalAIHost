@@ -2219,4 +2219,23 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>El host no se está ejecutando. Inicia el host antes de hacer una pregunta.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Aún no hay ningún modelo de chat instalado. Descarga uno en Modelos para probarlo aquí.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>Todavía se está descargando un modelo. Espera a que termine antes de preguntar.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>El host informó de un error y no puede responder ahora. Revisa Inicio para ver detalles.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Generando una respuesta. Haz clic en Detener para cancelar.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Listo. Escribe una pregunta o elige una sugerencia para probar el modelo.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Listo para preguntar al modelo activo.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Iniciar host</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Abrir Modelos</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Abrir Inicio</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Inicia el host antes de hacer una pregunta.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Instala primero un modelo de chat en Modelos.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Espera a que termine la descarga del modelo.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Resuelve el error del host en Inicio antes de preguntar.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Espera la respuesta actual o haz clic en Detener.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Escribe una pregunta primero.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Preguntar al modelo activo (Ctrl+Intro).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Borrar la conversación actual de la memoria.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Aún no hay ninguna conversación para borrar.</value></data>
 </root>

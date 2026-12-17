@@ -2222,4 +2222,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>이 기기는 이 PC의 외부 모델을 사용할 수 있습니다.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>호스트가 실행 중이 아닙니다. 질문하기 전에 호스트를 시작하세요.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>설치된 채팅 모델이 없습니다. 모델에서 다운로드한 후 여기에서 사용해 보세요.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>모델을 다운로드하는 중입니다. 완료된 후 질문하세요.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>호스트에서 오류가 발생해 지금 응답할 수 없습니다. 홈에서 세부 정보를 확인하세요.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>답변을 생성하는 중입니다. 취소하려면 중지를 클릭하세요.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>준비됨. 질문을 입력하거나 제안을 선택해 모델을 테스트하세요.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>활성 모델에 질문할 준비가 되었습니다.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>호스트 시작</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>모델 열기</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>홈 열기</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>질문하기 전에 호스트를 시작하세요.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>먼저 모델에서 채팅 모델을 설치하세요.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>모델 다운로드가 끝날 때까지 기다리세요.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>질문하기 전에 홈에서 호스트 오류를 해결하세요.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>현재 답변을 기다리거나 중지를 클릭하세요.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>먼저 질문을 입력하세요.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>활성 모델에 질문하기 (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>현재 대화를 메모리에서 지웁니다.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>지울 대화가 아직 없습니다.</value></data>
 </root>

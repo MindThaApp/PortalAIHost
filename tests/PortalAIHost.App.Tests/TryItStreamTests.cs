@@ -12,6 +12,7 @@ public class TryItStreamTests
     public async Task Send_streams_into_the_conversation_and_shows_the_timing()
     {
         using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.RefreshAsync();
         var vm = new TryItViewModel(rig.Shell, rig.Ui, rig.Strings) { Prompt = "hello" };
         await vm.SendCommand.ExecuteAsync(null);
 
@@ -44,6 +45,7 @@ public class TryItStreamTests
     public async Task Stop_ends_the_run_and_keeps_the_words_so_far()
     {
         using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.RefreshAsync();
         var vm = new TryItViewModel(rig.Shell, rig.Ui, rig.Strings) { Prompt = "hello" };
         var run = vm.SendCommand.ExecuteAsync(null);
         var until = Environment.TickCount64 + 5000;
@@ -67,6 +69,7 @@ public class TryItStreamTests
     public async Task Clear_forgets_the_conversation_and_the_numbers()
     {
         using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.RefreshAsync();
         var vm = new TryItViewModel(rig.Shell, rig.Ui, rig.Strings) { Prompt = "hello" };
         await vm.SendCommand.ExecuteAsync(null);
         Assert.True(vm.ClearCommand.CanExecute(null));
@@ -83,6 +86,7 @@ public class TryItStreamTests
     public async Task A_suggestion_is_sent_as_the_question()
     {
         using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.RefreshAsync();
         var vm = new TryItViewModel(rig.Shell, rig.Ui, rig.Strings);
         Assert.Equal(3, vm.Suggestions.Count);
         await vm.UseSuggestionCommand.ExecuteAsync("Vm_TrySuggest2");

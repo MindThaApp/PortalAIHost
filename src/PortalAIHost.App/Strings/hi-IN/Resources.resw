@@ -2222,4 +2222,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>होस्ट नहीं चल रहा है। प्रश्न पूछने से पहले होस्ट शुरू करें।</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>अभी कोई चैट मॉडल इंस्टॉल नहीं है। यहाँ आज़माने के लिए मॉडल में जाकर डाउनलोड करें।</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>एक मॉडल अभी डाउनलोड हो रहा है। प्रश्न पूछने से पहले इसके पूरा होने की प्रतीक्षा करें।</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>होस्ट ने त्रुटि बताई है और अभी उत्तर नहीं दे सकता। विवरण के लिए होम देखें।</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>उत्तर तैयार किया जा रहा है। रद्द करने के लिए रोकें पर क्लिक करें।</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>तैयार। मॉडल जाँचने के लिए प्रश्न लिखें या कोई सुझाव चुनें।</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>सक्रिय मॉडल से पूछने के लिए तैयार।</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>होस्ट शुरू करें</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>मॉडल खोलें</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>होम खोलें</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>प्रश्न पूछने से पहले होस्ट शुरू करें।</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>पहले मॉडल में एक चैट मॉडल इंस्टॉल करें।</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>मॉडल डाउनलोड पूरा होने की प्रतीक्षा करें।</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>प्रश्न पूछने से पहले होम पर होस्ट त्रुटि ठीक करें।</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>वर्तमान उत्तर की प्रतीक्षा करें या रोकें पर क्लिक करें।</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>पहले कोई प्रश्न लिखें।</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>सक्रिय मॉडल से पूछें (Ctrl+Enter)।</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>वर्तमान बातचीत को मेमोरी से साफ़ करें।</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>साफ़ करने के लिए अभी कोई बातचीत नहीं है।</value></data>
 </root>

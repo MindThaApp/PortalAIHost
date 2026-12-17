@@ -2217,4 +2217,23 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>The host is not running. Start the host before asking a question.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>No chat model is installed yet. Download a model in Models to try it here.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>A model is still downloading. Wait for it to finish before asking a question.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>The host reported an error and cannot answer right now. Check Home for details.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Generating an answer. Click Stop to cancel.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Ready. Type a question or pick a suggestion to test the model.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Ready to ask the active model.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Start host</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Open Models</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Open Home</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Start the host before asking a question.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Install a chat model in Models first.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Wait for the model download to finish.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Resolve the host error on Home before asking a question.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Wait for the current answer or click Stop.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Type a question first.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Ask the active model (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Clear the current conversation from memory.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>No conversation to clear yet.</value></data>
 </root>

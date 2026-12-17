@@ -755,6 +755,7 @@ public class TryItTests
     public async Task Reply_streams_in_and_send_is_disabled_for_empty_text()
     {
         using var rig = new Rig(FakeScenario.Loaded);
+        await rig.Shell.RefreshAsync();
         var vm = new TryItViewModel(rig.Shell, rig.Ui, rig.Strings);
         Assert.False(vm.SendCommand.CanExecute(null));
         vm.Prompt = "hello";

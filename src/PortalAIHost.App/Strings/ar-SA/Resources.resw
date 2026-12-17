@@ -2219,4 +2219,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>المضيف لا يعمل. شغّل المضيف قبل طرح سؤال.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>لم يتم تثبيت نموذج محادثة بعد. نزّل نموذجاً من النماذج لتجربته هنا.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>لا يزال هناك نموذج قيد التنزيل. انتظر حتى يكتمل قبل طرح سؤال.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>أبلغ المضيف عن خطأ ولا يمكنه الإجابة الآن. تحقق من الرئيسية للتفاصيل.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>جارٍ إنشاء إجابة. انقر على إيقاف للإلغاء.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>جاهز. اكتب سؤالاً أو اختر اقتراحاً لتجربة النموذج.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>جاهز لطرح السؤال على النموذج النشط.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>تشغيل المضيف</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>فتح النماذج</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>فتح الرئيسية</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>شغّل المضيف قبل طرح سؤال.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>ثبّت نموذج محادثة من النماذج أولاً.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>انتظر حتى يكتمل تنزيل النموذج.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>عالج خطأ المضيف في الرئيسية قبل طرح سؤال.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>انتظر الإجابة الحالية أو انقر على إيقاف.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>اكتب سؤالاً أولاً.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>اسأل النموذج النشط (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>مسح المحادثة الحالية من الذاكرة.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>لا توجد محادثة لمسحها بعد.</value></data>
 </root>

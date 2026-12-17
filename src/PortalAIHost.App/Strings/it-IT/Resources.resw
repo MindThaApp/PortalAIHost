@@ -2219,4 +2219,23 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>L&apos;host non è in esecuzione. Avvia l&apos;host prima di fare una domanda.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Nessun modello di chat installato. Scaricane uno in Modelli per provarlo qui.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>Un modello è ancora in download. Attendi il completamento prima di chiedere.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>L&apos;host ha segnalato un errore e non può rispondere ora. Controlla Home per i dettagli.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Generazione della risposta in corso. Fai clic su Interrompi per annullare.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Pronto. Scrivi una domanda o scegli un suggerimento per provare il modello.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Pronto a interrogare il modello attivo.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Avvia host</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Apri Modelli</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Apri Home</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Avvia l&apos;host prima di fare una domanda.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Installa prima un modello di chat in Modelli.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Attendi il completamento del download del modello.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Risolvi l&apos;errore dell&apos;host in Home prima di fare una domanda.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Attendi la risposta corrente o fai clic su Interrompi.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Scrivi prima una domanda.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Chiedi al modello attivo (Ctrl+Invio).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Cancella la conversazione corrente dalla memoria.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Nessuna conversazione da cancellare.</value></data>
 </root>

@@ -2219,4 +2219,23 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo pode usar os modelos externos deste PC.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>O host não está em execução. Inicie o host antes de fazer uma pergunta.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Nenhum modelo de chat instalado ainda. Baixe um modelo em Modelos para testar aqui.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>Um modelo ainda está sendo baixado. Aguarde a conclusão antes de perguntar.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>O host relatou um erro e não pode responder agora. Verifique Início para detalhes.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Gerando uma resposta. Clique em Parar para cancelar.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Pronto. Digite uma pergunta ou escolha uma sugestão para testar o modelo.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Pronto para perguntar ao modelo ativo.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Iniciar host</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Abrir Modelos</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Abrir Início</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Inicie o host antes de fazer uma pergunta.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Instale primeiro um modelo de chat em Modelos.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Aguarde o término do download do modelo.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Resolva o erro do host em Início antes de perguntar.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Aguarde a resposta atual ou clique em Parar.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Digite uma pergunta primeiro.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Perguntar ao modelo ativo (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Limpar a conversa atual da memória.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Nenhuma conversa para limpar ainda.</value></data>
 </root>

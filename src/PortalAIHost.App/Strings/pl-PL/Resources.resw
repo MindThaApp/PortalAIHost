@@ -2219,4 +2219,23 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="Vm_TryStateOffline" xml:space="preserve"><value>Host nie jest uruchomiony. Uruchom hosta przed zadaniem pytania.</value></data>
+  <data name="Vm_TryStateNoModel" xml:space="preserve"><value>Nie zainstalowano jeszcze modelu czatu. Pobierz model w zakładce Modele.</value></data>
+  <data name="Vm_TryStateDownloading" xml:space="preserve"><value>Model jest nadal pobierany. Poczekaj na zakończenie przed zadaniem pytania.</value></data>
+  <data name="Vm_TryStateError" xml:space="preserve"><value>Host zgłosił błąd i nie może teraz odpowiedzieć. Sprawdź szczegóły na Stronie głównej.</value></data>
+  <data name="Vm_TryStateBusy" xml:space="preserve"><value>Generowanie odpowiedzi. Kliknij Zatrzymaj, aby anulować.</value></data>
+  <data name="Vm_TryStateReadyEmpty" xml:space="preserve"><value>Gotowe. Wpisz pytanie lub wybierz propozycję, aby przetestować model.</value></data>
+  <data name="Vm_TryStateReady" xml:space="preserve"><value>Gotowe do zadania pytania aktywnemu modelowi.</value></data>
+  <data name="Vm_TryActionStartHost" xml:space="preserve"><value>Uruchom hosta</value></data>
+  <data name="Vm_TryActionOpenModels" xml:space="preserve"><value>Otwórz Modele</value></data>
+  <data name="Vm_TryActionOpenHome" xml:space="preserve"><value>Otwórz Stronę główną</value></data>
+  <data name="Vm_TrySendTipOffline" xml:space="preserve"><value>Uruchom hosta przed zadaniem pytania.</value></data>
+  <data name="Vm_TrySendTipNoModel" xml:space="preserve"><value>Najpierw zainstaluj model czatu w zakładce Modele.</value></data>
+  <data name="Vm_TrySendTipDownloading" xml:space="preserve"><value>Poczekaj na zakończenie pobierania modelu.</value></data>
+  <data name="Vm_TrySendTipError" xml:space="preserve"><value>Rozwiąż błąd hosta na Stronie głównej przed zadaniem pytania.</value></data>
+  <data name="Vm_TrySendTipBusy" xml:space="preserve"><value>Poczekaj na bieżącą odpowiedź lub kliknij Zatrzymaj.</value></data>
+  <data name="Vm_TrySendTipEmpty" xml:space="preserve"><value>Najpierw wpisz pytanie.</value></data>
+  <data name="Vm_TrySendTipReady" xml:space="preserve"><value>Zapytaj aktywny model (Ctrl+Enter).</value></data>
+  <data name="Vm_TryClearTipReady" xml:space="preserve"><value>Wyczyść bieżącą rozmowę z pamięci.</value></data>
+  <data name="Vm_TryClearTipEmpty" xml:space="preserve"><value>Brak rozmowy do wyczyszczenia.</value></data>
 </root>
