@@ -41,7 +41,11 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
 
     public bool HasDeviceNotice => DeviceNotice.Length > 0;
 
-    partial void OnDeviceNoticeChanged(string value) => OnPropertyChanged(nameof(HasDeviceNotice));
+    partial void OnDeviceNoticeChanged(string value)
+    {
+        OnPropertyChanged(nameof(HasDeviceNotice));
+        OnPropertyChanged(nameof(ShellStatus));
+    }
 
     /// <summary>
     /// The host raised a device alert. The Windows notification is the host's; here the window shows a quiet line,
@@ -83,6 +87,23 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
     private bool _showFirstRun;
 
     public bool Connected => Snapshot.Connected;
+
+    /// <summary>Explicit state model snapshot for the shell window.</summary>
+    public ShellStatus ShellStatus => ShellStateModel.Evaluate(
+        hostConnected: Connected,
+        starting: Starting,
+        hasStartError: !Starting && !Connected && !string.IsNullOrWhiteSpace(StartMessage),
+        showFirstRun: ShowFirstRun,
+        pendingApprovalCount: PendingCount,
+        hasDeviceNotice: HasDeviceNotice);
+
+    partial void OnStartingChanged(bool value) => OnPropertyChanged(nameof(ShellStatus));
+
+    partial void OnStartMessageChanged(string value) => OnPropertyChanged(nameof(ShellStatus));
+
+    partial void OnShowFirstRunChanged(bool value) => OnPropertyChanged(nameof(ShellStatus));
+
+    partial void OnPendingCountChanged(int value) => OnPropertyChanged(nameof(ShellStatus));
 
     public event Action? SnapshotChanged;
 
@@ -193,6 +214,7 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
 
         Snapshot = s;
         OnPropertyChanged(nameof(Connected));
+        OnPropertyChanged(nameof(ShellStatus));
         SnapshotChanged?.Invoke();
         if (s.Connected && !wasConnected)
             _ = LoadPendingAsync();
