@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Anuluj przenoszenie</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Przenieś modele</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Ponów</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Uruchom usługę hosta, aby zmienić ustawienia magazynu modeli.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Poczekaj na zakończenie bieżącego przenoszenia modeli lub najpierw je anuluj.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Na tym komputerze nie znaleziono kodera multimediów.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Usługa hosta jest niedostępna. Uruchom hosta, aby zmienić magazyn modeli, obserwowane foldery i ustawienia wyjścia wideo.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Zapisano nowy folder modeli. Przenieś istniejące modele do nowego folderu lub pozostaw je w obecnym miejscu.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Przenoszenie plików modeli do nowego folderu. Zmiany magazynu są wstrzymane do zakończenia lub anulowania przenoszenia.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Magazyn modeli jest gotowy. Ustawienia wyjścia wideo są niedostępne, ponieważ nie znaleziono kodera multimediów.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Magazyn modeli, obserwowane foldery i wyjście wideo są gotowe.</value>
   </data>
 </root>

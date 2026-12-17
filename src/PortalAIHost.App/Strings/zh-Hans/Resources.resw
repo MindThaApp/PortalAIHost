@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2221,5 +2221,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此设备可以使用此电脑的外部模型。</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>取消移动</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>移动模型</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>请启动主机服务以更改模型存储设置。</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>请等待当前模型移动完成，或先将其取消。</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>此电脑上未找到媒体编码器。</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>主机服务不可用。请启动主机以更改模型存储、监视文件夹和视频输出设置。</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>已保存新的模型文件夹。可将现有模型移动到新文件夹，或保留在原位置。</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>正在将模型文件移动到新文件夹。在移动完成或取消前，存储更改已暂停。</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>模型存储已就绪。由于未找到媒体编码器，视频输出设置不可用。</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>模型存储、监视文件夹和视频输出已就绪。</value>
   </data>
 </root>

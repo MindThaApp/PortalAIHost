@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo pode usar os modelos externos deste PC.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Cancelar movimentação</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Mover modelos</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Inicie o serviço host para alterar as configurações de armazenamento de modelos.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Aguarde a movimentação atual terminar ou cancele-a primeiro.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Nenhum codificador de mídia foi encontrado neste PC.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>O serviço host não está disponível. Inicie o host para alterar o armazenamento de modelos, pastas monitoradas e saída de vídeo.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Nova pasta de modelos salva. Mova os modelos existentes para a nova pasta ou mantenha-os onde estão.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Movendo arquivos de modelos para a nova pasta. As alterações de armazenamento ficam pausadas até a conclusão ou cancelamento.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>O armazenamento de modelos está pronto. As configurações de saída de vídeo não estão disponíveis porque nenhum codificador de mídia foi encontrado.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>O armazenamento de modelos, as pastas monitoradas e a saída de vídeo estão prontos.</value>
   </data>
 </root>

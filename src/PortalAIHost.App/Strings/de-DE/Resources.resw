@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Verschieben abbrechen</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Modelle verschieben</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Starten Sie den Hostdienst, um die Modellspeicher-Einstellungen zu ändern.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Warten Sie, bis das aktuelle Verschieben abgeschlossen ist, oder brechen Sie es zuerst ab.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Auf diesem PC wurde kein Medien-Encoder gefunden.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Der Hostdienst ist nicht verfügbar. Starten Sie den Host, um Modellspeicher, überwachte Ordner und Videoausgabe zu ändern.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Neuer Modellordner gespeichert. Verschieben Sie vorhandene Modelle in den neuen Ordner oder belassen Sie sie am aktuellen Ort.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Modelldateien werden in den neuen Ordner verschoben. Speicheränderungen sind pausiert, bis der Vorgang abgeschlossen oder abgebrochen wird.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Modellspeicher ist bereit. Videoausgabe-Einstellungen sind nicht verfügbar, da kein Medien-Encoder gefunden wurde.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Modellspeicher, überwachte Ordner und Videoausgabe sind bereit.</value>
   </data>
 </root>

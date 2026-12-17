@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Отменить перемещение</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Переместить модели</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Запустите службу хоста, чтобы изменить настройки хранилища моделей.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Дождитесь завершения текущего перемещения моделей или сначала отмените его.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>На этом ПК не найден медиакодировщик.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Служба хоста недоступна. Запустите хост, чтобы изменить хранилище моделей, отслеживаемые папки и вывод видео.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Новая папка моделей сохранена. Переместите существующие модели в новую папку или оставьте их на месте.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Перемещение файлов моделей в новую папку. Изменения хранилища приостановлены до завершения или отмены перемещения.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Хранилище моделей готово. Настройки вывода видео недоступны, так как медиакодировщик не найден.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Хранилище моделей, отслеживаемые папки и вывод видео готовы.</value>
   </data>
 </root>

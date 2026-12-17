@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Hủy di chuyển</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Di chuyển mô hình</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Khởi động dịch vụ máy chủ để thay đổi cài đặt lưu trữ mô hình.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Chờ quá trình di chuyển mô hình hiện tại hoàn tất hoặc hủy trước.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Không tìm thấy bộ mã hóa phương tiện trên PC này.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Dịch vụ máy chủ không khả dụng. Hãy khởi động máy chủ để thay đổi thư mục lưu mô hình, thư mục theo dõi và đầu ra video.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Đã lưu thư mục mô hình mới. Di chuyển các mô hình hiện có sang thư mục mới hoặc giữ nguyên vị trí cũ.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Đang di chuyển tệp mô hình sang thư mục mới. Thay đổi lưu trữ tạm dừng cho đến khi hoàn tất hoặc bị hủy.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Bộ nhớ mô hình đã sẵn sàng. Cài đặt đầu ra video không khả dụng vì không tìm thấy bộ mã hóa phương tiện.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Bộ nhớ mô hình, thư mục theo dõi và đầu ra video đã sẵn sàng.</value>
   </data>
 </root>

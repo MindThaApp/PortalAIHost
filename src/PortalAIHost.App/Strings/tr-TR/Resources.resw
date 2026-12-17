@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Taşımayı iptal et</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Modelleri taşı</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Model depolama ayarlarını değiştirmek için ana bilgisayar hizmetini başlatın.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Mevcut model taşımasının bitmesini bekleyin veya önce iptal edin.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Bu bilgisayarda medya kodlayıcı bulunamadı.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Ana bilgisayar hizmeti kullanılamıyor. Model depolama, izlenen klasörler ve video çıkışı ayarlarını değiştirmek için ana bilgisayarı başlatın.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Yeni model klasörü kaydedildi. Mevcut modelleri yeni klasöre taşıyın veya oldukları yerde bırakın.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Model dosyaları yeni klasöre taşınıyor. Taşıma bitene veya iptal edilene kadar depolama değişiklikleri duraklatıldı.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Model depolama hazır. Medya kodlayıcı bulunamadığı için video çıkışı ayarları kullanılamıyor.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Model depolama, izlenen klasörler ve video çıkışı hazır.</value>
   </data>
 </root>

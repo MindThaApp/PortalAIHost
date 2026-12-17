@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Annulla spostamento</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Sposta modelli</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Avvia il servizio host per modificare le impostazioni di archiviazione dei modelli.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Attendi il completamento dello spostamento corrente o annullalo prima.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Nessun codificatore multimediale trovato su questo PC.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Il servizio host non è disponibile. Avvia l&apos;host per modificare l&apos;archiviazione dei modelli, le cartelle monitorate e l&apos;output video.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Nuova cartella modelli salvata. Sposta i modelli esistenti nella nuova cartella o lasciali dove sono.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Spostamento dei file dei modelli nella nuova cartella. Le modifiche all&apos;archiviazione sono sospese fino al termine o all&apos;annullamento.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>L&apos;archiviazione dei modelli è pronta. Le impostazioni di output video non sono disponibili perché non è stato trovato alcun codificatore multimediale.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Archiviazione dei modelli, cartelle monitorate e output video sono pronti.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>ยกเลิกการย้าย</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>ย้ายโมเดล</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>เริ่มบริการโฮสต์เพื่อเปลี่ยนการตั้งค่าพื้นที่เก็บโมเดล</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>รอให้การย้ายโมเดลปัจจุบันเสร็จสิ้นหรือยกเลิกก่อน</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>ไม่พบตัวเข้ารหัสสื่อบนพีซีเครื่องนี้</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>บริการโฮสต์ไม่พร้อมใช้งาน เริ่มโฮสต์เพื่อเปลี่ยนพื้นที่เก็บโมเดล โฟลเดอร์ที่เฝ้าดู และการตั้งค่าเอาต์พุตวิดีโอ</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>บันทึกโฟลเดอร์โมเดลใหม่แล้ว ย้ายโมเดลที่มีอยู่ไปยังโฟลเดอร์ใหม่หรือเก็บไว้ที่เดิม</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>กำลังย้ายไฟล์โมเดลไปยังโฟลเดอร์ใหม่ การเปลี่ยนพื้นที่เก็บถูกหยุดชั่วคราวจนกว่าการย้ายจะเสร็จหรือถูกยกเลิก</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>พื้นที่เก็บโมเดลพร้อมแล้ว การตั้งค่าเอาต์พุตวิดีโอไม่พร้อมใช้งานเนื่องจากไม่พบตัวเข้ารหัสสื่อ</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>พื้นที่เก็บโมเดล โฟลเดอร์ที่เฝ้าดู และเอาต์พุตวิดีโอพร้อมใช้งาน</value>
   </data>
 </root>

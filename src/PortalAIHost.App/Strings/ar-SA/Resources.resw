@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>إلغاء النقل</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>نقل النماذج</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>شغّل خدمة المضيف لتغيير إعدادات تخزين النماذج.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>انتظر انتهاء نقل النماذج الحالي أو ألغه أولاً.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>لم يتم العثور على مرمّز وسائط على هذا الكمبيوتر.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>خدمة المضيف غير متوفرة. شغّل المضيف لتغيير تخزين النماذج والمجلدات المراقبة وإعدادات إخراج الفيديو.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>تم حفظ مجلد النماذج الجديد. انقل النماذج الحالية إلى المجلد الجديد أو أبقها في مكانها.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>جارٍ نقل ملفات النماذج إلى المجلد الجديد. تم إيقاف تغييرات التخزين مؤقتاً حتى يكتمل النقل أو يتم إلغاؤه.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>تخزين النماذج جاهز. إعدادات إخراج الفيديو غير متوفرة لعدم العثور على مرمّز وسائط.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>تخزين النماذج والمجلدات المراقبة وإخراج الفيديو جاهزة.</value>
   </data>
 </root>

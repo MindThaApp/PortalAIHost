@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2218,5 +2218,38 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Verplaatsen annuleren</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Modellen verplaatsen</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Start de hostservice om modelopslaginstellingen te wijzigen.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Wacht tot het huidige verplaatsen klaar is of annuleer het eerst.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Er is geen media-encoder gevonden op deze pc.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>De hostservice is niet beschikbaar. Start de host om modelopslag, bewaakte mappen en video-uitvoer te wijzigen.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Nieuwe modelmap opgeslagen. Verplaats bestaande modellen naar de nieuwe map of laat ze staan.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Modelbestanden worden naar de nieuwe map verplaatst. Opslagwijzigingen zijn gepauzeerd tot het verplaatsen klaar of geannuleerd is.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Modelopslag is gereed. Video-uitvoerinstellingen zijn niet beschikbaar omdat er geen media-encoder is gevonden.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Modelopslag, bewaakte mappen en video-uitvoer zijn gereed.</value>
   </data>
 </root>

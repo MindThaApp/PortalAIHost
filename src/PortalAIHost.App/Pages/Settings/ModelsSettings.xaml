@@ -5,6 +5,21 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="12">
+        <InfoBar
+            x:Name="ModelsStateBar"
+            IsOpen="{x:Bind ViewModel.ModelsStatusBarVisible, Mode=OneWay}"
+            Severity="Informational"
+            Message="{x:Bind ViewModel.ModelsStatusText, Mode=OneWay}"
+            IsClosable="False">
+            <InfoBar.ActionButton>
+                <Button
+                    Content="{x:Bind ViewModel.ModelsStatusPrimaryActionLabel, Mode=OneWay}"
+                    Command="{x:Bind ViewModel.RunModelsPrimaryActionCommand}"
+                    Visibility="{x:Bind ViewModel.ModelsStatusHasPrimaryAction, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.ModelsStatusText, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind ViewModel.ModelsStatusText, Mode=OneWay}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="16">
                 <ctl:SettingRow>
@@ -22,20 +37,22 @@
                     x:Uid="SettingsFolder"
                     Text="{x:Bind ViewModel.ModelsFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     PlaceholderText="{x:Bind ViewModel.FolderPlaceholder, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}"
+                    IsEnabled="{x:Bind ViewModel.ModelsFolderInputEnabled, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.ModelsFolderDisabledReason, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind ViewModel.ModelsFolderDisabledReason, Mode=OneWay}"
                     FlowDirection="LeftToRight"
                     LostFocus="OnFolderLostFocus"
                     KeyDown="OnFolderKeyDown" />
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.MoveOfferVisible, Mode=OneWay}">
                     <TextBlock Text="{x:Bind ViewModel.MoveOfferText, Mode=OneWay}" TextWrapping="Wrap" />
                     <ctl:ChipWrap Spacing="8">
-                        <Button x:Uid="SettingsMoveButton" Command="{x:Bind ViewModel.MoveCommand}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.LabeledBy="{x:Bind SettingsMoveButtonText}">
+                        <Button x:Uid="SettingsMoveButton" Command="{x:Bind ViewModel.MoveCommand}" IsEnabled="{x:Bind ViewModel.ModelsMoveButtonEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsMoveDisabledReason, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind ViewModel.ModelsMoveDisabledReason, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" AutomationProperties.LabeledBy="{x:Bind SettingsMoveButtonText}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE8DE;" FontSize="16" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Name="SettingsMoveButtonText" x:Uid="SettingsMoveButtonText" />
                             </StackPanel>
                         </Button>
-                        <Button x:Uid="SettingsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.Moving, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsMoveCancelText}">
+                        <Button x:Uid="SettingsMoveCancel" Command="{x:Bind ViewModel.CancelMoveCommand}" Visibility="{x:Bind ViewModel.ModelsCancelMoveVisible, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsMoveCancelText}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE711;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                                 <TextBlock x:Name="SettingsMoveCancelText" x:Uid="SettingsMoveCancelText" />
@@ -64,7 +81,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" x:Uid="SettingsAddWatchedFolderBtn" Command="{x:Bind ViewModel.AddWatchedFolderCommand}">
+                    <Button Grid.Column="0" x:Uid="SettingsAddWatchedFolderBtn" Command="{x:Bind ViewModel.AddWatchedFolderCommand}" IsEnabled="{x:Bind ViewModel.ModelsWatchedFoldersEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsWatchedFoldersDisabledReason, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind ViewModel.ModelsWatchedFoldersDisabledReason, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE710;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="SettingsAddWatchedFolderLabel" />
@@ -95,8 +112,8 @@
             </StackPanel>
         </Border>
 
-        <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+        <Border Style="{StaticResource SettingsCard}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsMediaDisabledReason, Mode=OneWay}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.ModelsMediaControlsEnabled, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -164,7 +181,7 @@
                 </StackPanel>
                 <TextBlock Text="{x:Bind ViewModel.MusicNote, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMusicNote, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                 <ctl:ChipWrap x:Name="MusicActions" Spacing="8">
-                    <Button x:Uid="SettingsMusicClearBtn" Command="{x:Bind ViewModel.ClearMusicResultsCommand}" AutomationProperties.LabeledBy="{x:Bind SettingsMusicClearText}">
+                    <Button x:Uid="SettingsMusicClearBtn" Command="{x:Bind ViewModel.ClearMusicResultsCommand}" IsEnabled="{x:Bind ViewModel.ModelsMusicClearEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsMusicClearDisabledReason, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind ViewModel.ModelsMusicClearDisabledReason, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsMusicClearText}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE74D;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Name="SettingsMusicClearText" x:Uid="SettingsMusicClearText" />
@@ -202,7 +219,7 @@
                     <Border Style="{StaticResource SettingsDivider}" />
                 </StackPanel>
 
-                <ContentControl IsEnabled="{x:Bind ViewModel.MediaAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                <ContentControl IsEnabled="{x:Bind ViewModel.ModelsMediaControlsEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsMediaDisabledReason, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                     <StackPanel Spacing="16">
                         <ComboBox
                             x:Uid="SettingsMediaPreset"
@@ -238,7 +255,7 @@
             </StackPanel>
         </Expander>
 
-        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="models" HorizontalAlignment="Right">
+        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="models" IsEnabled="{x:Bind ViewModel.ModelsRestoreDefaultsEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ModelsRestoreDisabledReason, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind ViewModel.ModelsRestoreDisabledReason, Mode=OneWay}" HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Uid="SettingsRestoreDefaultsText" />

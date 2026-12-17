@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -2221,5 +2221,38 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   </data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
+  </data>
+  <data name="SettingsModels_Action_CancelMove" xml:space="preserve">
+    <value>Batalkan pemindahan</value>
+  </data>
+  <data name="SettingsModels_Action_MoveModels" xml:space="preserve">
+    <value>Pindahkan model</value>
+  </data>
+  <data name="SettingsModels_Action_Reconnect" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="SettingsModels_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Jalankan layanan host untuk mengubah pengaturan penyimpanan model.</value>
+  </data>
+  <data name="SettingsModels_Disabled_Moving" xml:space="preserve">
+    <value>Tunggu pemindahan model saat ini selesai atau batalkan terlebih dahulu.</value>
+  </data>
+  <data name="SettingsModels_Disabled_NoMediaEncoder" xml:space="preserve">
+    <value>Encoder media tidak ditemukan di PC ini.</value>
+  </data>
+  <data name="SettingsModels_State_HostUnavailable" xml:space="preserve">
+    <value>Layanan host tidak tersedia. Jalankan host untuk mengubah penyimpanan model, folder terpantau, dan pengaturan output video.</value>
+  </data>
+  <data name="SettingsModels_State_MovePending" xml:space="preserve">
+    <value>Folder model baru disimpan. Pindahkan model yang ada ke folder baru atau biarkan di tempatnya.</value>
+  </data>
+  <data name="SettingsModels_State_Moving" xml:space="preserve">
+    <value>Memindahkan file model ke folder baru. Perubahan penyimpanan dijeda sampai pemindahan selesai atau dibatalkan.</value>
+  </data>
+  <data name="SettingsModels_State_NoMediaEncoder" xml:space="preserve">
+    <value>Penyimpanan model siap. Pengaturan output video tidak tersedia karena encoder media tidak ditemukan.</value>
+  </data>
+  <data name="SettingsModels_State_Ready" xml:space="preserve">
+    <value>Penyimpanan model, folder terpantau, dan output video siap.</value>
   </data>
 </root>
