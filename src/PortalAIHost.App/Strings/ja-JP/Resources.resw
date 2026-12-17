@@ -2211,4 +2211,11 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>インストール済みの Portal アプリを確認しています...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>現在利用できるコンパニオン アプリはありません。更新して再確認してください。</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>すべての Portal アプリがインストールされており、開くことができます。</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>インストール済みのアプリを開くか、Microsoft Store から追加で入手してください。</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>この PC にインストールされている Portal アプリを再確認します。</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>インストール済みアプリをすでに確認しています。</value></data>
 </root>

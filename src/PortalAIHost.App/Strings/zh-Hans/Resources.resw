@@ -2222,4 +2222,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此设备可以使用此电脑的外部模型。</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>正在检查已安装的 Portal 应用...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>当前没有可用的配套应用。请刷新以重新检查。</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>所有 Portal 应用均已安装并可随时打开。</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>打开已安装的应用，或从 Microsoft Store 获取更多应用。</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>重新检查此电脑上已安装的 Portal 应用。</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>正在检查已安装的应用。</value></data>
 </root>

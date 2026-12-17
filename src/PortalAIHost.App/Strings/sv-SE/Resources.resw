@@ -2219,4 +2219,11 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Kontrollerar vilka Portal-appar som är installerade...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Inga kompletterande appar är tillgängliga just nu. Uppdatera för att kontrollera igen.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Alla Portal-appar är installerade och redo att öppnas.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Öppna installerade appar eller hämta fler från Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Kontrollera igen vilka Portal-appar som är installerade på den här datorn.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Kontrollerar redan installerade appar.</value></data>
 </root>

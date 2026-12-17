@@ -2219,4 +2219,11 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo pode usar os modelos externos deste PC.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Verificando quais aplicativos Portal estão instalados...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Nenhum aplicativo complementar está disponível no momento. Atualize para verificar novamente.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Todos os aplicativos Portal estão instalados e prontos para abrir.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Abra os aplicativos instalados ou obtenha mais na Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Verificar novamente quais aplicativos Portal estão instalados neste PC.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Já está verificando os aplicativos instalados.</value></data>
 </root>

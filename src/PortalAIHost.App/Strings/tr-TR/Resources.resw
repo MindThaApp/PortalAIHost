@@ -2219,4 +2219,11 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Hangi Portal uygulamalarının yüklü olduğu kontrol ediliyor...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Şu anda kullanılabilir yardımcı uygulama yok. Tekrar kontrol etmek için yenileyin.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Tüm Portal uygulamaları yüklü ve açılmaya hazır.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Yüklü uygulamaları açın veya Microsoft Store&apos;dan daha fazlasını edinin.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Bu bilgisayarda hangi Portal uygulamalarının yüklü olduğunu tekrar kontrol edin.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Yüklü uygulamalar zaten kontrol ediliyor.</value></data>
 </root>

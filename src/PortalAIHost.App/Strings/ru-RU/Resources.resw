@@ -2219,4 +2219,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Проверка установленных приложений Portal...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Сейчас нет доступных сопутствующих приложений. Обновите, чтобы проверить снова.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Все приложения Portal установлены и готовы к открытию.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Откройте установленные приложения или получите больше в Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Проверить снова, какие приложения Portal установлены на этом ПК.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Проверка установленных приложений уже выполняется.</value></data>
 </root>

@@ -2219,4 +2219,11 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Đang kiểm tra các ứng dụng Portal đã cài đặt...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Hiện không có ứng dụng đồng hành nào khả dụng. Làm mới để kiểm tra lại.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Tất cả ứng dụng Portal đã được cài đặt và sẵn sàng mở.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Mở các ứng dụng đã cài đặt hoặc tải thêm từ Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Kiểm tra lại các ứng dụng Portal đã cài đặt trên PC này.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Đang kiểm tra các ứng dụng đã cài đặt.</value></data>
 </root>

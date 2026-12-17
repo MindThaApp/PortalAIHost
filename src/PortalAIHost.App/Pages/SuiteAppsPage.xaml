@@ -11,7 +11,12 @@
                     <TextBlock x:Uid="SuiteAppsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
                     <TextBlock x:Uid="SuiteAppsSubtitle" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
-                <Button x:Uid="SuiteAppsRefreshBtn" Command="{x:Bind ViewModel.RefreshCommand}" VerticalAlignment="Top">
+                <Button x:Uid="SuiteAppsRefreshBtn"
+                        Command="{x:Bind ViewModel.RefreshCommand}"
+                        IsEnabled="{x:Bind ViewModel.CanRefresh, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}"
+                        VerticalAlignment="Top">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                         <TextBlock x:Uid="SuiteAppsRefreshLabel" TextWrapping="Wrap" />
@@ -20,13 +25,43 @@
             </ctl:SettingRow>
 
             <InfoBar
+                x:Name="SuiteAppsDetectingBar"
+                Severity="Informational"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.IsDetecting, Mode=OneWay}"
+                Message="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" />
+
+            <InfoBar
                 x:Uid="SuiteAppsErrorBar"
                 Severity="Warning"
                 IsClosable="True"
                 IsOpen="{x:Bind ViewModel.HasError, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
 
-            <ItemsControl x:Name="SuiteAppsList" ItemsSource="{x:Bind ViewModel.Apps}">
+            <Border Style="{StaticResource CardBorder}"
+                    Visibility="{x:Bind ViewModel.ShowEmptyState, Mode=OneWay}">
+                <StackPanel Spacing="12" HorizontalAlignment="Center" Padding="16">
+                    <TextBlock Text="{x:Bind ViewModel.StateStatusText, Mode=OneWay}"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button Style="{StaticResource AccentButtonStyle}"
+                            Command="{x:Bind ViewModel.RefreshCommand}"
+                            IsEnabled="{x:Bind ViewModel.CanRefresh, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}"
+                            AutomationProperties.HelpText="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}"
+                            HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="{x:Bind ViewModel.PrimaryActionLabel, Mode=OneWay}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl x:Name="SuiteAppsList"
+                          ItemsSource="{x:Bind ViewModel.Apps}"
+                          Visibility="{x:Bind ViewModel.ShowAppsList, Mode=OneWay}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:SuiteAppRowViewModel">
                         <Border Style="{StaticResource CardBorder}" Margin="{Binding CardMargin, Source={StaticResource Metrics}}">
@@ -53,6 +88,7 @@
                                 <Button Grid.Column="2"
                                         Content="{x:Bind ActionLabel, Mode=OneWay}"
                                         AutomationProperties.Name="{x:Bind ActionAutomationName, Mode=OneWay}"
+                                        AutomationProperties.HelpText="{x:Bind ActionTooltip, Mode=OneWay}"
                                         ToolTipService.ToolTip="{x:Bind ActionTooltip, Mode=OneWay}"
                                         Command="{x:Bind ActivateCommand}"
                                         IsEnabled="{x:Bind CanActivate, Mode=OneWay}"
@@ -65,7 +101,7 @@
 
             <Button x:Uid="SuiteAppsResetDismissalsBtn"
                     Command="{x:Bind ViewModel.ResetDismissalsCommand}"
-                    Visibility="{x:Bind ViewModel.HasDismissedSuggestions, Mode=OneWay}"
+                    Visibility="{x:Bind ViewModel.ShowResetDismissals, Mode=OneWay}"
                     HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />

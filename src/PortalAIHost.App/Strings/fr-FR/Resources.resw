@@ -2222,4 +2222,11 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Vérification des applications Portal installées...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Aucune application compagnon n&apos;est disponible pour le moment. Actualisez pour vérifier à nouveau.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Toutes les applications Portal sont installées et prêtes à être ouvertes.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Ouvrez les applications installées ou obtenez-en d&apos;autres dans le Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Vérifier à nouveau quelles applications Portal sont installées sur ce PC.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Vérification des applications installées déjà en cours.</value></data>
 </root>

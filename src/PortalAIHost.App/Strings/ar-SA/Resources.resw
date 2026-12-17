@@ -2219,4 +2219,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>جارٍ التحقق من تطبيقات Portal المثبتة...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>لا تتوفر تطبيقات مرافقة حاليًا. حدّث للتحقق مرة أخرى.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>جميع تطبيقات Portal مثبتة وجاهزة للفتح.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>افتح التطبيقات المثبتة أو احصل على المزيد من Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>تحقق مرة أخرى من تطبيقات Portal المثبتة على هذا الكمبيوتر.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>جارٍ التحقق من التطبيقات المثبتة بالفعل.</value></data>
 </root>

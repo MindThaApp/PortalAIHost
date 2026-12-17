@@ -2219,4 +2219,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>กำลังตรวจสอบแอป Portal ที่ติดตั้งอยู่...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>ยังไม่มีแอปเสริมที่พร้อมใช้งานในขณะนี้ รีเฟรชเพื่อตรวจสอบอีกครั้ง</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>ติดตั้งแอป Portal ทั้งหมดแล้วและพร้อมเปิดใช้งาน</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>เปิดแอปที่ติดตั้งไว้หรือรับเพิ่มเติมจาก Microsoft Store</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่ามีแอป Portal ใดติดตั้งอยู่บนพีซีเครื่องนี้</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>กำลังตรวจสอบแอปที่ติดตั้งอยู่แล้ว</value></data>
 </root>

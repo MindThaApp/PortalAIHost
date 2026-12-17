@@ -2219,4 +2219,11 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Installierte Portal-Apps werden geprüft...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Derzeit sind keine Begleit-Apps verfügbar. Aktualisieren Sie, um erneut zu prüfen.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Alle Portal-Apps sind installiert und bereit zum Öffnen.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Installierte Apps öffnen oder weitere aus dem Microsoft Store holen.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Erneut prüfen, welche Portal-Apps auf diesem PC installiert sind.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Installierte Apps werden bereits geprüft.</value></data>
 </root>

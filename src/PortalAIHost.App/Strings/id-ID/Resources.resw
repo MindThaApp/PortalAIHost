@@ -2222,4 +2222,11 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Memeriksa aplikasi Portal yang terpasang...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Tidak ada aplikasi pendamping yang tersedia saat ini. Muat ulang untuk memeriksa lagi.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Semua aplikasi Portal sudah terpasang dan siap dibuka.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Buka aplikasi yang terpasang atau dapatkan lainnya dari Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Muat ulang</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Periksa lagi aplikasi Portal mana yang terpasang di PC ini.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Sedang memeriksa aplikasi yang terpasang.</value></data>
 </root>

@@ -125,6 +125,7 @@ public sealed partial class SuiteAppsViewModel : ObservableObject, IDisposable
         _s = strings;
         _service.StateChanged += OnServiceStateChanged;
         RebuildRows();
+        UpdatePageState();
     }
 
     public ObservableCollection<SuiteAppRowViewModel> Apps { get; } = [];
@@ -135,6 +136,26 @@ public sealed partial class SuiteAppsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _hasDismissedSuggestions;
 
     public bool HasApps => Apps.Count > 0;
+    public SuiteAppsStateView PageState { get; private set; } = SuiteAppsStateModel.Evaluate(false, null, 0, 0, false);
+    public string StateStatusText => PageState.State == SuiteAppsPageState.LaunchError
+        ? PageState.DefaultStatusText
+        : ResolveText(PageState.StatusKey, PageState.DefaultStatusText);
+    public bool ShowStatusBar => PageState.ShowStatusBar;
+    public bool IsStatusError => PageState.IsStatusError;
+    public bool CanRefresh => PageState.CanRefresh;
+    public string RefreshTooltip => ResolveText(PageState.RefreshTooltipKey, PageState.DefaultRefreshTooltip);
+    public bool ShowAppsList => PageState.ShowAppsList;
+    public bool ShowEmptyState => PageState.ShowEmptyState;
+    public bool ShowResetDismissals => PageState.ShowResetDismissals;
+    public bool HasPrimaryAction => PageState.HasPrimaryAction;
+    public string PrimaryActionLabel => PageState.PrimaryActionKey is { } key
+        ? ResolveText(key, PageState.DefaultPrimaryActionText ?? "")
+        : "";
+
+    partial void OnIsDetectingChanged(bool value) => UpdatePageState();
+    partial void OnHasErrorChanged(bool value) => UpdatePageState();
+    partial void OnErrorMessageChanged(string value) => UpdatePageState();
+    partial void OnHasDismissedSuggestionsChanged(bool value) => UpdatePageState();
 
     public async Task LoadAsync()
     {
@@ -146,6 +167,7 @@ public sealed partial class SuiteAppsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task RefreshAsync()
     {
+        if (!CanRefresh) return;
         _ui.Post(() =>
         {
             ErrorMessage = "";
@@ -182,6 +204,35 @@ public sealed partial class SuiteAppsViewModel : ObservableObject, IDisposable
                 row.SyncState();
             }
         }
+        UpdatePageState();
+    }
+
+    private void UpdatePageState()
+    {
+        var installedCount = Apps.Count(a => a.IsInstalled);
+        PageState = SuiteAppsStateModel.Evaluate(
+            isDetecting: IsDetecting,
+            errorMessage: HasError ? ErrorMessage : null,
+            appCount: Apps.Count,
+            installedCount: installedCount,
+            hasDismissedSuggestions: HasDismissedSuggestions);
+        OnPropertyChanged(nameof(PageState));
+        OnPropertyChanged(nameof(StateStatusText));
+        OnPropertyChanged(nameof(ShowStatusBar));
+        OnPropertyChanged(nameof(IsStatusError));
+        OnPropertyChanged(nameof(CanRefresh));
+        OnPropertyChanged(nameof(RefreshTooltip));
+        OnPropertyChanged(nameof(ShowAppsList));
+        OnPropertyChanged(nameof(ShowEmptyState));
+        OnPropertyChanged(nameof(ShowResetDismissals));
+        OnPropertyChanged(nameof(HasPrimaryAction));
+        OnPropertyChanged(nameof(PrimaryActionLabel));
+    }
+
+    private string ResolveText(string key, string fallback)
+    {
+        var value = _s.Get(key);
+        return !string.IsNullOrEmpty(value) && !string.Equals(value, key, StringComparison.Ordinal) ? value : fallback;
     }
 
     private void SetError(string message)

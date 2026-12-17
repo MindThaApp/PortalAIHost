@@ -2219,4 +2219,11 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Sprawdzanie zainstalowanych aplikacji Portal...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>Obecnie nie ma dostępnych aplikacji towarzyszących. Odśwież, aby sprawdzić ponownie.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Wszystkie aplikacje Portal są zainstalowane i gotowe do otwarcia.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Otwórz zainstalowane aplikacje lub pobierz więcej z Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Odśwież</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Sprawdź ponownie, które aplikacje Portal są zainstalowane na tym komputerze.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Trwa już sprawdzanie zainstalowanych aplikacji.</value></data>
 </root>

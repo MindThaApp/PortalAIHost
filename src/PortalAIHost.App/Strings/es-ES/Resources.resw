@@ -2219,4 +2219,11 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="SuiteAppsState_Detecting" xml:space="preserve"><value>Comprobando qué aplicaciones de Portal están instaladas...</value></data>
+  <data name="SuiteAppsState_Empty" xml:space="preserve"><value>No hay aplicaciones complementarias disponibles ahora mismo. Actualiza para volver a comprobar.</value></data>
+  <data name="SuiteAppsState_AllInstalled" xml:space="preserve"><value>Todas las aplicaciones de Portal están instaladas y listas para abrirse.</value></data>
+  <data name="SuiteAppsState_Ready" xml:space="preserve"><value>Abre las aplicaciones instaladas u obtén más en Microsoft Store.</value></data>
+  <data name="SuiteAppsState_Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="SuiteAppsState_RefreshTip" xml:space="preserve"><value>Volver a comprobar qué aplicaciones de Portal están instaladas en este PC.</value></data>
+  <data name="SuiteAppsState_RefreshDisabledTip" xml:space="preserve"><value>Ya se están comprobando las aplicaciones instaladas.</value></data>
 </root>
