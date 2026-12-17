@@ -2219,4 +2219,19 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Controlla di nuovo</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Ripeti la scansione di schede grafiche e motori.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host non è in esecuzione. Avvia l&apos;host per modificare velocità, memoria e hardware.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Verifica di schede grafiche e motori.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Avvia AI Host prima di modificare l&apos;hardware.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Gestisci schede grafiche e motori.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Verifica delle prestazioni e dell&apos;hardware grafico...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Nessuna scheda grafica supportata rilevata. I modelli verranno eseguiti sulla CPU.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Verifica delle impostazioni di prestazioni con l&apos;host.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Avvia AI Host prima di modificare le prestazioni.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Regola i limiti di velocità, memoria e sospensione.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Le impostazioni di velocità, memoria e hardware sono pronte.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Riprova</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Controlla di nuovo se AI Host è in esecuzione.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control blocca i motori GPU non firmati. I modelli verranno eseguiti su CPU finché rimane attivo.</value></data>
 </root>

@@ -328,6 +328,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public async Task LoadAsync()
     {
+        _ui.Post(() => { _speedLoading = true; RefreshSpeedState(); });
         try
         {
             var s = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
@@ -382,7 +383,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => { Available = false; Say(_s.Get("Vm_NoHostTitle"), MessageError); });
+            _ui.Post(() => { Available = false; PerformanceAvailable = false; HardwareAvailable = false; Say(_s.Get("Vm_NoHostTitle"), MessageError); });
+        }
+        finally
+        {
+            _ui.Post(() => { _speedLoading = false; RefreshSpeedState(); });
         }
     }
 

@@ -2219,4 +2219,19 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Kontrollera igen</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Skanna grafikkort och motortillgänglighet igen.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host körs inte. Starta värden för att ändra hastighets-, minnes- och maskinvaruinställningar.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Kontrollerar grafikkort och motorer.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Starta AI Host innan du ändrar maskinvaruinställningar.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Hantera grafikkort och motorinställningar.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Kontrollerar prestanda och grafikmaskinvara...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Inget grafikkort som stöds hittades. Modeller körs på din CPU.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Kontrollerar prestandainställningar med värden.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Starta AI Host innan du ändrar prestandainställningar.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Justera gränser för hastighet, minne och nedvarvning.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Inställningar för hastighet, minne och maskinvara är redo.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Kontrollera igen om AI Host körs.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control blockerar osignerade GPU-motorer. Modeller körs på CPU tills det stängs av.</value></data>
 </root>

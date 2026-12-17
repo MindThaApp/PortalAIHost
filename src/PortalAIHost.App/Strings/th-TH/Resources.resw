@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>สแกนการ์ดจอและความพร้อมของเอนจินอีกครั้ง</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host ไม่ได้ทำงานอยู่ เริ่มโฮสต์เพื่อเปลี่ยนการตั้งค่าความเร็ว หน่วยความจำ และฮาร์ดแวร์</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>กำลังตรวจสอบการ์ดจอและเอนจิน</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>เริ่ม AI Host ก่อนเปลี่ยนการตั้งค่าฮาร์ดแวร์</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>จัดการการ์ดจอและการตั้งค่าเอนจิน</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>กำลังตรวจสอบประสิทธิภาพและฮาร์ดแวร์กราฟิก...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>ไม่พบการ์ดจอที่รองรับ โมเดลจะทำงานบน CPU ของคุณ</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>กำลังตรวจสอบการตั้งค่าประสิทธิภาพกับโฮสต์</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>เริ่ม AI Host ก่อนเปลี่ยนการตั้งค่าประสิทธิภาพ</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>ปรับขีดจำกัดความเร็ว หน่วยความจำ และการผ่อนกำลัง</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>การตั้งค่าความเร็ว หน่วยความจำ และฮาร์ดแวร์พร้อมแล้ว</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่า AI Host กำลังทำงานอยู่หรือไม่</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control กำลังบล็อกเอนจิน GPU ที่ไม่ได้ลงนาม โมเดลจะทำงานบน CPU จนกว่าจะปิด</value></data>
 </root>

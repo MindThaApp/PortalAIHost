@@ -2222,4 +2222,19 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Periksa lagi</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Pindai ulang kartu grafis dan ketersediaan mesin.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host tidak berjalan. Jalankan host untuk mengubah pengaturan kecepatan, memori, dan perangkat keras.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Memeriksa kartu grafis dan mesin.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Jalankan AI Host sebelum mengubah pengaturan perangkat keras.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Kelola kartu grafis dan pengaturan mesin.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Memeriksa performa dan perangkat keras grafis...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Tidak ada kartu grafis yang didukung terdeteksi. Model akan berjalan di CPU Anda.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Memeriksa pengaturan performa dengan host.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Jalankan AI Host sebelum mengubah pengaturan performa.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Sesuaikan batas kecepatan, memori, dan jeda.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Pengaturan kecepatan, memori, dan perangkat keras siap.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Periksa lagi apakah AI Host sedang berjalan.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control memblokir mesin GPU yang tidak ditandatangani. Model akan berjalan di CPU hingga dinonaktifkan.</value></data>
 </root>

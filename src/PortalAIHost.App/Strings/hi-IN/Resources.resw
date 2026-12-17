@@ -2222,4 +2222,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>फिर से जांचें</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>ग्राफिक्स कार्ड और इंजन उपलब्धता फिर से स्कैन करें।</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host नहीं चल रहा है। गति, मेमोरी और हार्डवेयर सेटिंग्स बदलने के लिए होस्ट शुरू करें।</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>ग्राफिक्स कार्ड और इंजन जांचे जा रहे हैं।</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>हार्डवेयर सेटिंग्स बदलने से पहले AI Host शुरू करें।</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>ग्राफिक्स कार्ड और इंजन सेटिंग्स प्रबंधित करें।</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>प्रदर्शन और ग्राफिक्स हार्डवेयर की जांच हो रही है...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>कोई समर्थित ग्राफिक्स कार्ड नहीं मिला। मॉडल आपके CPU पर चलेंगे।</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>होस्ट के साथ प्रदर्शन सेटिंग्स जांची जा रही हैं।</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>प्रदर्शन सेटिंग्स बदलने से पहले AI Host शुरू करें।</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>गति, मेमोरी और विराम सीमाएं समायोजित करें।</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>गति, मेमोरी और हार्डवेयर सेटिंग्स तैयार हैं।</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>फिर से जांचें कि AI Host चल रहा है या नहीं।</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control अहस्ताक्षरित GPU इंजन को रोक रहा है। बंद होने तक मॉडल CPU पर चलेंगे।</value></data>
 </root>

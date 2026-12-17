@@ -2217,4 +2217,19 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Re-scan graphics cards and engine availability.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host is not running. Start the host to change speed, memory and hardware settings.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Checking graphics cards and engines.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Start AI Host before changing hardware settings.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Manage graphics cards and engine settings.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Checking performance and graphics hardware...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>No supported graphics card was detected. Models will run on your CPU.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Checking performance settings with the host.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Start AI Host before changing performance settings.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Adjust speed, memory and ease-off limits.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Speed, memory and hardware settings are ready.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Check again whether AI Host is running.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control is blocking unsigned GPU engines. Models will run on CPU until it is turned off.</value></data>
 </root>

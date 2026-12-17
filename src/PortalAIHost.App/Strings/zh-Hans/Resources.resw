@@ -2222,4 +2222,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此设备可以使用此电脑的外部模型。</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>重新检查</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>重新扫描显卡和引擎可用性。</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host 未运行。请先启动主机以更改速度、内存和硬件设置。</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>正在检查显卡和引擎。</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>更改硬件设置前请先启动 AI Host。</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>管理显卡和引擎设置。</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>正在检查性能和图形硬件...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>未检测到受支持的显卡。模型将在您的 CPU 上运行。</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>正在与主机核对性能设置。</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>更改性能设置前请先启动 AI Host。</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>调整速度、内存和避让限制。</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>速度、内存和硬件设置已就绪。</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>再次检查 AI Host 是否正在运行。</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows 智能应用控制正在阻止未签名的 GPU 引擎。关闭前模型将在 CPU 上运行。</value></data>
 </root>

@@ -5,9 +5,24 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="12">
+        <InfoBar x:Name="SpeedStateBar"
+                 IsOpen="{x:Bind ViewModel.ShowSpeedStateStatusBar, Mode=OneWay}"
+                 Message="{x:Bind ViewModel.SpeedStateStatusText, Mode=OneWay}"
+                 IsClosable="False">
+            <InfoBar.ActionButton>
+                <Button Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind ViewModel.HasSpeedPrimaryAction, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.RunSpeedPrimaryActionCommand}"
+                        Content="{x:Bind ViewModel.SpeedPrimaryActionLabel, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.SpeedPrimaryActionTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind ViewModel.SpeedPrimaryActionTooltip, Mode=OneWay}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
         <!-- Performance: the preset and what it means for the loaded model. -->
-        <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+        <Border Style="{StaticResource SettingsCard}"
+                ToolTipService.ToolTip="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}"
+                AutomationProperties.HelpText="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.CanEditSpeedPerformance, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -36,8 +51,10 @@
         </Border>
 
         <!-- Ease off: when the AI should give way to what the person is doing. -->
-        <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+        <Border Style="{StaticResource SettingsCard}"
+                ToolTipService.ToolTip="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}"
+                AutomationProperties.HelpText="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.CanEditSpeedPerformance, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="8">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -65,8 +82,10 @@
         </Border>
 
         <!-- Graphics cards and the engines that run on them. -->
-        <Border Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+        <Border Style="{StaticResource SettingsCard}"
+                ToolTipService.ToolTip="{x:Bind ViewModel.SpeedHardwareTooltip, Mode=OneWay}"
+                AutomationProperties.HelpText="{x:Bind ViewModel.SpeedHardwareTooltip, Mode=OneWay}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.CanEditSpeedHardware, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -79,7 +98,12 @@
                         </Grid>
                         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                             <ProgressRing IsActive="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" Width="16" Height="16" Visibility="{x:Bind ViewModel.CheckingHardware, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
-                            <Button x:Uid="SettingsHardwareCheckAgain" Command="{x:Bind ViewModel.CheckHardwareCommand}" IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind SettingsHardwareCheckAgainText}">
+                            <Button x:Uid="SettingsHardwareCheckAgain"
+                                    Command="{x:Bind ViewModel.CheckHardwareCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanCheckSpeedHardware, Mode=OneWay}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.SpeedCheckHardwareTooltip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind ViewModel.SpeedCheckHardwareTooltip, Mode=OneWay}"
+                                    AutomationProperties.LabeledBy="{x:Bind SettingsHardwareCheckAgainText}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <FontIcon Glyph="&#xE72C;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                                     <TextBlock x:Name="SettingsHardwareCheckAgainText" x:Uid="SettingsHardwareCheckAgainText" />
@@ -236,8 +260,10 @@
         </Border>
 
         <!-- Capability-gated llama-server features (vision mmproj, tools/grammar, embeddings/rerank, router, speculative). -->
-        <Border x:Name="SettingsLlamaFeaturesCard" Style="{StaticResource SettingsCard}">
-            <ContentControl IsEnabled="{x:Bind ViewModel.HardwareAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+        <Border x:Name="SettingsLlamaFeaturesCard" Style="{StaticResource SettingsCard}"
+                ToolTipService.ToolTip="{x:Bind ViewModel.SpeedHardwareTooltip, Mode=OneWay}"
+                AutomationProperties.HelpText="{x:Bind ViewModel.SpeedHardwareTooltip, Mode=OneWay}">
+            <ContentControl IsEnabled="{x:Bind ViewModel.CanEditSpeedHardware, Mode=OneWay}" HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="12">
                     <ctl:SettingRow>
                         <Grid ColumnSpacing="12">
@@ -297,7 +323,10 @@
                     <TextBlock x:Uid="SettingsFineTuneText" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" VerticalAlignment="Center" />
                 </Grid>
             </Expander.Header>
-            <ContentControl IsEnabled="{x:Bind ViewModel.PerformanceAvailable, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+            <ContentControl IsEnabled="{x:Bind ViewModel.CanEditSpeedPerformance, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}"
+                            AutomationProperties.HelpText="{x:Bind ViewModel.SpeedPerformanceTooltip, Mode=OneWay}"
+                            HorizontalContentAlignment="Stretch">
                 <StackPanel Spacing="16">
                     <ctl:TipRow HelpKey="SettingsMemoryHelp" SubjectKey="SettingsMemory">
                         <StackPanel Spacing="4">

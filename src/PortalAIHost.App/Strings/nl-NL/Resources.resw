@@ -2219,4 +2219,19 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Opnieuw controleren</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Scan grafische kaarten en enginebeschikbaarheid opnieuw.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host wordt niet uitgevoerd. Start de host om snelheids-, geheugen- en hardware-instellingen te wijzigen.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Grafische kaarten en engines controleren.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Start AI Host voordat u hardware-instellingen wijzigt.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Beheer grafische kaarten en engine-instellingen.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Prestaties en grafische hardware controleren...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Geen ondersteunde grafische kaart gedetecteerd. Modellen worden op uw CPU uitgevoerd.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Prestatie-instellingen controleren bij de host.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Start AI Host voordat u prestatie-instellingen wijzigt.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Pas snelheids-, geheugen- en spaarlimieten aan.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Instellingen voor snelheid, geheugen en hardware zijn gereed.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Controleer opnieuw of AI Host wordt uitgevoerd.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control blokkeert niet-ondertekende GPU-engines. Modellen draaien op de CPU tot dit wordt uitgeschakeld.</value></data>
 </root>

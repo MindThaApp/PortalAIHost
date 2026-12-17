@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>فحص مجددًا</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>إعادة فحص بطاقات الرسومات وتوفر المحركات.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host غير قيد التشغيل. شغّل المضيف لتغيير إعدادات السرعة والذاكرة والأجهزة.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>جارٍ فحص بطاقات الرسومات والمحركات.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>شغّل AI Host قبل تغيير إعدادات الأجهزة.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>إدارة بطاقات الرسومات وإعدادات المحركات.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>جارٍ فحص الأداء وبطاقات الرسومات...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>لم يتم اكتشاف بطاقة رسومات مدعومة. ستعمل النماذج على المعالج.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>جارٍ فحص إعدادات الأداء مع المضيف.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>شغّل AI Host قبل تغيير إعدادات الأداء.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>اضبط حدود السرعة والذاكرة والتخفيف.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>إعدادات السرعة والذاكرة والأجهزة جاهزة.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>تحقق مجددًا مما إذا كان AI Host قيد التشغيل.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>يحظر Windows Smart App Control محركات GPU غير الموقعة. ستعمل النماذج على المعالج حتى يتم إيقافه.</value></data>
 </root>

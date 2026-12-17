@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Проверить снова</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Повторно просканировать видеокарты и доступность движков.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host не запущен. Запустите хост, чтобы изменить настройки скорости, памяти и оборудования.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Проверка видеокарт и движков.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Запустите AI Host перед изменением настроек оборудования.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Управление видеокартами и настройками движков.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Проверка производительности и графического оборудования...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Поддерживаемая видеокарта не обнаружена. Модели будут работать на ЦП.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Проверка настроек производительности с хостом.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Запустите AI Host перед изменением настроек производительности.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Настройте лимиты скорости, памяти и снижения нагрузки.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Настройки скорости, памяти и оборудования готовы.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Проверить снова, запущен ли AI Host.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control блокирует неподписанные движки GPU. Модели будут работать на ЦП, пока он не отключен.</value></data>
 </root>

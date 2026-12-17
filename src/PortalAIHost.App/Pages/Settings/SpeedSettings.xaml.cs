@@ -14,6 +14,7 @@ public sealed partial class SpeedSettings : UserControl, ISettingsTopic
         viewModel.PropertyChanged += OnViewModelChanged;
         Unloaded += (_, _) => viewModel.PropertyChanged -= OnViewModelChanged;
         ShowPerformanceSeverity();
+        ShowSpeedStateSeverity();
     }
 
     public SettingsViewModel ViewModel { get; }
@@ -23,7 +24,14 @@ public sealed partial class SpeedSettings : UserControl, ISettingsTopic
     private void OnViewModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(SettingsViewModel.PerformanceMessageKind)) ShowPerformanceSeverity();
+        if (e.PropertyName is nameof(SettingsViewModel.IsSpeedStateStatusError) or nameof(SettingsViewModel.IsSpeedStateStatusWarning)) ShowSpeedStateSeverity();
     }
+
+    private void ShowSpeedStateSeverity() => SpeedStateBar.Severity = ViewModel.IsSpeedStateStatusError
+        ? InfoBarSeverity.Error
+        : ViewModel.IsSpeedStateStatusWarning
+            ? InfoBarSeverity.Warning
+            : InfoBarSeverity.Informational;
 
     private void ShowPerformanceSeverity() => PerformanceResultBar.Severity = ViewModel.PerformanceMessageKind switch
     {

@@ -2211,4 +2211,19 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>再確認</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>グラフィックスカードとエンジンの利用状況を再スキャンします。</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host が実行されていません。速度・メモリ・ハードウェア設定を変更するにはホストを起動してください。</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>グラフィックスカードとエンジンを確認しています。</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>ハードウェア設定を変更する前に AI Host を起動してください。</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>グラフィックスカードとエンジンの設定を管理します。</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>パフォーマンスとグラフィックスハードウェアを確認しています...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>対応するグラフィックスカードが検出されませんでした。モデルは CPU で実行されます。</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>ホストでパフォーマンス設定を確認しています。</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>パフォーマンス設定を変更する前に AI Host を起動してください。</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>速度、メモリ、負荷軽減の上限を調整します。</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>速度、メモリ、ハードウェアの設定の準備ができました。</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>再試行</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>AI Host が実行中か再確認します。</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control が未署名の GPU エンジンをブロックしています。オフにするまでモデルは CPU で実行されます。</value></data>
 </root>

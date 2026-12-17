@@ -2219,4 +2219,19 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Kiểm tra lại</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Quét lại card đồ họa và tình trạng engine.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host chưa chạy. Khởi động máy chủ để thay đổi cài đặt tốc độ, bộ nhớ và phần cứng.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Đang kiểm tra card đồ họa và engine.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Khởi động AI Host trước khi thay đổi cài đặt phần cứng.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Quản lý card đồ họa và cài đặt engine.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Đang kiểm tra hiệu năng và phần cứng đồ họa...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Không phát hiện card đồ họa được hỗ trợ. Mô hình sẽ chạy trên CPU của bạn.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Đang kiểm tra cài đặt hiệu năng với máy chủ.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Khởi động AI Host trước khi thay đổi cài đặt hiệu năng.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Điều chỉnh giới hạn tốc độ, bộ nhớ và giảm tải.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Cài đặt tốc độ, bộ nhớ và phần cứng đã sẵn sàng.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>Kiểm tra lại xem AI Host có đang chạy không.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control đang chặn các engine GPU chưa ký. Mô hình sẽ chạy trên CPU cho đến khi tắt.</value></data>
 </root>

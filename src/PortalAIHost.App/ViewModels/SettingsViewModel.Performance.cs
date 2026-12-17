@@ -125,6 +125,7 @@ public sealed partial class SettingsViewModel
             _s.Format("Vm_Perf_Par_Slots", 4),
         ];
         RefreshPerformanceLabels();
+        RefreshSpeedState();
     }
 
     // ---- loading ------------------------------------------------------------------------------

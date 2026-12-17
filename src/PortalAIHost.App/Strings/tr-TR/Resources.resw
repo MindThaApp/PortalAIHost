@@ -2219,4 +2219,19 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="SpeedState_CheckAgain" xml:space="preserve"><value>Tekrar kontrol et</value></data>
+  <data name="SpeedState_CheckAgainTip" xml:space="preserve"><value>Ekran kartlarını ve motor kullanılabilirliğini yeniden tara.</value></data>
+  <data name="SpeedState_HostUnavailable" xml:space="preserve"><value>AI Host çalışmıyor. Hız, bellek ve donanım ayarlarını değiştirmek için ana bilgisayarı başlatın.</value></data>
+  <data name="SpeedState_HwLoadingTip" xml:space="preserve"><value>Ekran kartları ve motorlar kontrol ediliyor.</value></data>
+  <data name="SpeedState_HwNoHostTip" xml:space="preserve"><value>Donanım ayarlarını değiştirmeden önce AI Host&apos;u başlatın.</value></data>
+  <data name="SpeedState_HwReadyTip" xml:space="preserve"><value>Ekran kartlarını ve motor ayarlarını yönetin.</value></data>
+  <data name="SpeedState_Loading" xml:space="preserve"><value>Performans ve grafik donanımı kontrol ediliyor...</value></data>
+  <data name="SpeedState_NoGpu" xml:space="preserve"><value>Desteklenen bir ekran kartı algılanmadı. Modeller CPU üzerinde çalışacaktır.</value></data>
+  <data name="SpeedState_PerfLoadingTip" xml:space="preserve"><value>Ana bilgisayarla performans ayarları kontrol ediliyor.</value></data>
+  <data name="SpeedState_PerfNoHostTip" xml:space="preserve"><value>Performans ayarlarını değiştirmeden önce AI Host&apos;u başlatın.</value></data>
+  <data name="SpeedState_PerfReadyTip" xml:space="preserve"><value>Hız, bellek ve yavaşlatma sınırlarını ayarlayın.</value></data>
+  <data name="SpeedState_Ready" xml:space="preserve"><value>Hız, bellek ve donanım ayarları hazır.</value></data>
+  <data name="SpeedState_Retry" xml:space="preserve"><value>Tekrar dene</value></data>
+  <data name="SpeedState_RetryTip" xml:space="preserve"><value>AI Host&apos;un çalışıp çalışmadığını tekrar kontrol et.</value></data>
+  <data name="SpeedState_SacBlocked" xml:space="preserve"><value>Windows Smart App Control imzasız GPU motorlarını engelliyor. Kapatılana kadar modeller CPU üzerinde çalışır.</value></data>
 </root>
