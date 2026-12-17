@@ -2211,4 +2211,37 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>カメラを追加</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>録画先を確認</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Home Assistant に接続</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>ハブに再接続</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>この操作を使うには Home Assistant に再接続してください。</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>先にハブまたはカメラを接続してください。</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>録画先は現在利用できません。</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant に接続できないか、アクセストークンが拒否されました。</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>スマートホームハブまたはカメラがまだ接続されていません。</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>スマートホームハブ、カメラ、録画先の準備が完了しました。</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>録画先に接続できません — この PC にローカル一時保存しています。</value>
+  </data>
 </root>

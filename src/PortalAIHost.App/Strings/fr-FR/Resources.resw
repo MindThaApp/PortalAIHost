@@ -2222,4 +2222,37 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Ajouter une caméra</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Vérifier l&apos;emplacement</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Connecter Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Reconnecter le hub</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Reconnectez Home Assistant pour utiliser cette commande.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Connectez d&apos;abord un hub ou une caméra.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>L&apos;emplacement d&apos;enregistrement est actuellement inaccessible.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant est inaccessible ou le jeton d&apos;accès a été refusé.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Aucun hub domotique ni aucune caméra n&apos;est encore connecté.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>Le hub domotique, les caméras et l&apos;emplacement d&apos;enregistrement sont prêts.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Emplacement d&apos;enregistrement inaccessible — mise en mémoire tampon locale sur ce PC.</value>
+  </data>
 </root>

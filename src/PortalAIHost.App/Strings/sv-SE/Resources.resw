@@ -2219,4 +2219,37 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Lägg till kamera</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Kontrollera inspelningsplats</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Anslut Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Återanslut hubb</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Återanslut Home Assistant för att använda den här kontrollen.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Anslut en hubb eller kamera först.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>Inspelningsplatsen kan inte nås just nu.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant kan inte nås eller så avvisades åtkomsttoken.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Ingen smart hem-hubb eller kamera är ansluten ännu.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>Smart hem-hubb, kameror och inspelningsplats är redo.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Inspelningsplatsen kan inte nås — buffrar lokalt på den här datorn.</value>
+  </data>
 </root>

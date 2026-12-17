@@ -2219,4 +2219,37 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Añadir cámara</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Comprobar ubicación</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Conectar Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Reconectar concentrador</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Reconecta Home Assistant para usar este control.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Conecta primero un concentrador o una cámara.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>La ubicación de grabación no está disponible.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>No se puede acceder a Home Assistant o el token de acceso fue rechazado.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Aún no hay ningún concentrador ni cámara conectada.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>El concentrador, las cámaras y la ubicación de grabación están listos.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Ubicación de grabación inaccesible — guardando temporalmente en este PC.</value>
+  </data>
 </root>

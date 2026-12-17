@@ -2222,4 +2222,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>कैमरा जोड़ें</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>रिकॉर्डिंग स्थान जाँचें</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Home Assistant कनेक्ट करें</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>हब फिर से कनेक्ट करें</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>इस नियंत्रण का उपयोग करने के लिए Home Assistant फिर से कनेक्ट करें।</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>पहले कोई हब या कैमरा कनेक्ट करें।</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>रिकॉर्डिंग स्थान अभी उपलब्ध नहीं है।</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant तक पहुँचा नहीं जा सका या एक्सेस टोकन अस्वीकार कर दिया गया।</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>अभी तक कोई स्मार्ट होम हब या कैमरा कनेक्ट नहीं है।</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>स्मार्ट होम हब, कैमरे और रिकॉर्डिंग स्थान तैयार हैं।</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>रिकॉर्डिंग स्थान उपलब्ध नहीं है — इस पीसी पर स्थानीय रूप से बफ़र किया जा रहा है।</value>
+  </data>
 </root>

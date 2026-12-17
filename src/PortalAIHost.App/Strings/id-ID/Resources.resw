@@ -2222,4 +2222,37 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Tambah kamera</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Periksa lokasi rekaman</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Hubungkan Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Hubungkan ulang hub</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Hubungkan ulang Home Assistant untuk menggunakan kontrol ini.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Hubungkan hub atau kamera terlebih dahulu.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>Lokasi rekaman sedang tidak dapat dijangkau.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant tidak dapat dijangkau atau token akses ditolak.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Belum ada hub rumah pintar atau kamera yang terhubung.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>Hub rumah pintar, kamera, dan lokasi rekaman siap.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Lokasi rekaman tidak dapat dijangkau — menyangga secara lokal di PC ini.</value>
+  </data>
 </root>

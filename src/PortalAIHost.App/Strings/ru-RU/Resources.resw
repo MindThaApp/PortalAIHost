@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Добавить камеру</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Проверить хранилище</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Подключить Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Переподключить хаб</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Переподключите Home Assistant, чтобы использовать этот элемент.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Сначала подключите хаб или камеру.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>Хранилище записей сейчас недоступно.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant недоступен или токен доступа отклонён.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Хаб умного дома и камеры ещё не подключены.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>Хаб умного дома, камеры и хранилище записей готовы.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Хранилище записей недоступно — идёт локальная буферизация на этом ПК.</value>
+  </data>
 </root>

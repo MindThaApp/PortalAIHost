@@ -2219,4 +2219,37 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>Kamera hinzufügen</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>Aufnahmeort prüfen</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>Home Assistant verbinden</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>Hub erneut verbinden</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant erneut verbinden, um diese Steuerung zu nutzen.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>Zuerst einen Hub oder eine Kamera verbinden.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>Aufnahmeort ist derzeit nicht erreichbar.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>Home Assistant ist nicht erreichbar oder das Zugriffstoken wurde abgelehnt.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>Noch kein Smart-Home-Hub und keine Kamera verbunden.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>Smart-Home-Hub, Kameras und Aufnahmeort sind bereit.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>Aufnahmeort nicht erreichbar — lokale Zwischenspeicherung auf diesem PC.</value>
+  </data>
 </root>

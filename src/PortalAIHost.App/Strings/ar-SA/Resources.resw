@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>إضافة كاميرا</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>فحص موقع التسجيل</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>توصيل Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>إعادة توصيل المركز</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>أعد توصيل Home Assistant لاستخدام هذا التحكم.</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>قم بتوصيل مركز أو كاميرا أولاً.</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>موقع التسجيل غير متاح حالياً.</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى Home Assistant أو تم رفض رمز الوصول.</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>لم يتم توصيل أي مركز منزل ذكي أو كاميرا بعد.</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>مركز المنزل الذكي والكاميرات وموقع التسجيل جاهزة.</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>موقع التسجيل غير قابل للوصول — يتم التخزين المؤقت محلياً على هذا الكمبيوتر.</value>
+  </data>
 </root>

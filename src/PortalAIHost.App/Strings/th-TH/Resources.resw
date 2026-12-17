@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SmartHome_Action_AddCamera" xml:space="preserve">
+    <value>เพิ่มกล้อง</value>
+  </data>
+  <data name="SmartHome_Action_CheckRecording" xml:space="preserve">
+    <value>ตรวจสอบตำแหน่งบันทึก</value>
+  </data>
+  <data name="SmartHome_Action_ConnectHub" xml:space="preserve">
+    <value>เชื่อมต่อ Home Assistant</value>
+  </data>
+  <data name="SmartHome_Action_ReconnectHub" xml:space="preserve">
+    <value>เชื่อมต่อฮับอีกครั้ง</value>
+  </data>
+  <data name="SmartHome_Disabled_HubUnreachable" xml:space="preserve">
+    <value>เชื่อมต่อ Home Assistant อีกครั้งเพื่อใช้การควบคุมนี้</value>
+  </data>
+  <data name="SmartHome_Disabled_NotConfigured" xml:space="preserve">
+    <value>เชื่อมต่อฮับหรือกล้องก่อน</value>
+  </data>
+  <data name="SmartHome_Disabled_RecordingUnavailable" xml:space="preserve">
+    <value>ไม่สามารถเข้าถึงตำแหน่งบันทึกได้ในขณะนี้</value>
+  </data>
+  <data name="SmartHome_State_HubUnreachable" xml:space="preserve">
+    <value>ไม่สามารถเชื่อมต่อ Home Assistant หรือโทเค็นการเข้าถึงถูกปฏิเสธ</value>
+  </data>
+  <data name="SmartHome_State_NotConfigured" xml:space="preserve">
+    <value>ยังไม่ได้เชื่อมต่อฮับสมาร์ทโฮมหรือกล้อง</value>
+  </data>
+  <data name="SmartHome_State_Ready" xml:space="preserve">
+    <value>ฮับสมาร์ทโฮม กล้อง และตำแหน่งบันทึกพร้อมใช้งานแล้ว</value>
+  </data>
+  <data name="SmartHome_State_RecordingUnavailable" xml:space="preserve">
+    <value>ไม่สามารถเข้าถึงตำแหน่งบันทึกได้ — กำลังบัฟเฟอร์ในเครื่องพีซีนี้</value>
+  </data>
 </root>
