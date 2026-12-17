@@ -372,3 +372,4 @@ encoders and upscale; the corrected What's new text; Store build fails when x64 
 Scheduling by kind (GPU upscale gate versus the generation slot) is documented in `docs/design/scheduling.md` and the section 5.4 text matches the code.
 
 - **Strix Halo LAN media server (ledger 310):** see `docs/media-server-spec.md` for the reuse map, gaps, phased plan (WhisperX + TTS splice, lip-sync, video queue), and verified code/weights licence table.
+- **Browser interface, Windows apps & Linux AI Max specs (ledger 311):** see `docs/media-server-spec.md` §5 (browser UI), `docs/media-server-windows.md` (Windows apps reuse & packaging), and `docs/media-server-linux.md` (Linux/ROCm `gfx1151` services, memory budgets & install order).

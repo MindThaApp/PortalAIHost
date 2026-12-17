@@ -146,3 +146,55 @@ Store build rule: permissive code AND permissive commercial-use weights only; GP
 | **Audapolis** (`bugbakery/audapolis`) | AGPL-3.0 | N/A | No (Personal build only; ideas only for Studio) | https://github.com/bugbakery/audapolis |
 | **autocut** (`mli/autocut`) | Apache-2.0 | N/A (uses Whisper) | Yes | https://github.com/mli/autocut |
 | **FFmpeg** (LGPL vs GPL build) | LGPL-2.1+ (default) / GPL-2.0+ (`--enable-gpl`) | N/A | LGPL build: Yes (dynamic link + notices); GPL build: separate process only | https://ffmpeg.org/legal.html |
+
+---
+
+## 5. Browser interface (Ledger 311)
+
+Portal AI Host serves a responsive browser interface on the home network so any device (phone, tablet, or another PC) can monitor jobs, edit transcripts, generate media, manage models, and check backend health without installing a native client.
+
+### 5.1 Screens
+1. **Jobs queue & progress:** Live active/queued/completed jobs with tabular-nums progress (`3 of 8`), ETA, cancel, retry, and clear-finished actions.
+2. **Transcript editor:** Word-level transcript view synced to audio/video playback; edit text, mark overdub spans, approve overdubs, and play before/after audio/video previews non-destructively.
+3. **Generation (image, video, music, voice):** Unified generate view with saved presets, simple defaults visible, and advanced parameters behind a `More` toggle.
+4. **Downloads:** Completed outputs grouped by job/date with one-click download and copy-path; never overwrites user files.
+5. **Models:** Installed and remote AI Max models with size, licence badge (Store-safe vs Personal-only), load/unload, and refresh.
+6. **Backend health:** Per-backend status cards (ComfyUI, Speaches/WhisperX, LM Studio/`llama-server`, TTS, Lip-sync) with live latency, memory usage, and Restart buttons.
+7. **Settings:** Appearance (Light/Dark/High-Contrast, motion preference), LAN/relay status, guest read-only toggle, and NAS path display.
+8. **Pairing:** QR code / 6-digit pairing code flow backed by `PairingService`, active paired devices list, and revoke controls.
+
+### 5.2 SwarmUI frontend reuse & Portal design alignment
+- **Verified frontend licence:** `https://github.com/mcmonkeyprojects/SwarmUI` is licensed under the **MIT License** (`LICENSE.txt`, covering `src/wwwroot/` and `src/Pages/`). Retain the MIT copyright and licence notice in adapted files and in `THIRD-PARTY-NOTICES.md`.
+- **Files to copy and adapt:**
+  - `src/Pages/_Layout.cshtml` and `src/Pages/Text2Image.cshtml` (layout shell and generate-page structure, adapted to our static/Razor shell).
+  - `src/wwwroot/js/util.js` and `src/wwwroot/js/site.js` (DOM helpers and API request wrapper, re-pointed at Portal AI Host endpoints).
+  - `src/wwwroot/js/genpage/gentab/layout.js`, `params.js`, `models.js`, `presets.js`, and `src/wwwroot/js/genpage/helpers/browser.js` (split-pane layout, parameter binding, model browser, presets, and output grid).
+  - `src/wwwroot/css/themes/modern.css` and `src/wwwroot/css/genpage.css` (structural layout rules only, re-skinned with Portal design tokens).
+- **Leave out:** ComfyUI graph editor tabs, SwarmUI multi-tenant `Server`/`User` admin pages, extension loaders, and non-Portal themes.
+- **Portal design system (`portal-design.md`):**
+  - **Tokens:** Map Light/Dark/High-Contrast palette, `Segoe UI Variable` + `Cascadia Mono`, 12 px minimum font size, 4 px spacing grid, 4 px control / 8 px card radii, and `tabular-nums` for live counts to CSS custom properties.
+  - **Motion:** `fast` 83 ms, `normal` 167 ms, `nav` 250 ms, `slow` 333 ms, settle curve `cubic-bezier(0.45, 0, 0.1, 1)`, compositor-only animations (`transform`, `opacity`), and `prefers-reduced-motion: reduce`.
+  - **Controls rule:** Buttons, menu items, and tool lists show **icon + short label (1–3 words) only** — no description text under buttons; explanations and shortcuts go in tooltips (`title`/`aria-describedby`).
+  - **No blocking modals** for pickers, filters, or model browsers (use inline panes or light-dismiss flyouts); reserve modals strictly for irreversible destructive confirmations.
+
+### 5.3 Security & destructive-action guardrails
+- **Home network only by default:** Bound to LAN interfaces via `LanServer`; never opens UPnP or advises router port forwarding.
+- **Authentication:** Sign-in uses the existing `PairingService` (PAKE/X25519 + scoped session token).
+- **Outside access:** Only via `RelayBridge` (E2E-encrypted relay) or Tailscale.
+- **Guest read-only mode:** Optional toggle issuing a read-only session token (can view jobs, transcripts, and downloads; cannot submit, edit, restart, or delete).
+- **Destructive actions:** Deleting a job, clearing an output cache, or removing a model always requires explicit confirmation, operates only on app-managed staging/cache files, and **never** deletes or overwrites the user's own source media.
+
+### 5.4 Explicit state models (every screen)
+Every browser screen has **one explicit, unit-tested C# state model** (shared with the backend API and tested in `Portal.AiHost.Server.Tests` / `PortalAIHost.App.Tests`):
+- Each state exposes **one honest status line** naming the real cause (never reusing one status string for different causes).
+- Each state exposes **one primary action** that fixes or advances it.
+- Controls that cannot work in the current state are **hidden** or **disabled with a reason tooltip**.
+- Every state (unpaired, guest read-only, offline, loading, empty, error, busy, ready) is unit-tested before handover.
+
+### 5.5 Hosting choice: static HTML/JS + JSON/WebSocket API inside `LanServer` (Recommended)
+- **Recommendation:** Serve static HTML/CSS/JS assets (adapted from SwarmUI's MIT vanilla JS) directly from Portal AI Host's existing `LanServer` (ASP.NET Core / Kestrel) alongside the existing REST + WebSocket APIs, rather than adding Blazor Server or Blazor WebAssembly.
+- **Reasons:**
+  1. **Zero extra runtime weight:** Keeps MSIX package size small (no Blazor WASM `.NET` runtime download to phones/tablets) and avoids persistent SignalR circuit memory per browser tab (critical on 16 GB Windows hosts).
+  2. **Direct SwarmUI reuse:** SwarmUI's `genpage/*.js` and `browser.js` are already vanilla JS; adapting them into static files served by `LanServer` avoids rewriting them into Razor components.
+  3. **Clean offline/mobile resilience:** Phones sleeping on Wi-Fi reconnect cleanly to stateless REST + WebSocket progress streams without Blazor Server circuit-expired reload screens.
+  4. **Single auth & test boundary:** All state transitions remain pure C# state models serialized as JSON from `LanServer`, giving 100% C# unit-test coverage without headless browser overhead.
