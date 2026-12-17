@@ -16,42 +16,76 @@ public sealed class RouterManagerCoreTests
     }
 
     [Fact]
-    public void LeaseAndMemoryPolicy_EnforcesHeadroomTargetedEvictionAndExclusiveLease()
+    public async Task RouteClassifier_SmallClassifierFailsSafeToBigModelOnTimeoutOrError()
     {
-        const long GB = 1024L * 1024 * 1024;
-        var now = new DateTimeOffset(2026, 12, 17, 12, 30, 0, TimeSpan.Zero);
-        var loaded = new[]
-        {
-            new LoadedModelInfo("default-7b", RouterModelRole.Default, 5 * GB),
-            new LoadedModelInfo("extra-14b", RouterModelRole.OnDemand, 10 * GB),
-        };
+        var req = new RouteRequestFeatures("auto", false, false, 20, "Hello there");
 
-        // Active unexpired lease blocks another on-demand load.
-        var activeLease = new ActiveLease("extra-14b", "client-1", now.AddMinutes(-1), now.AddSeconds(-10));
-        var blocked = LeaseAndMemoryPolicy.PlanLoad("big-32b", 20 * GB, 12 * GB, 16 * GB, loaded, activeLease, now, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(20));
-        Assert.False(blocked.Allowed);
+        var timedOut = await RouteClassifier.ClassifyWithFallbackAsync(
+            req, "fast", "big", "vis",
+            async (_, ct) => { await Task.Delay(500, ct); return false; },
+            classifierTimeout: TimeSpan.FromMilliseconds(20));
+        Assert.Equal("big", timedOut.SelectedModel);
+        Assert.Equal("classifier-timeout-failsafe", timedOut.Reason);
 
-        // Once expired, targeted eviction unloads extra-14b (not default-7b) to meet 16 GB headroom.
-        var expiredLease = new ActiveLease("extra-14b", "client-1", now.AddMinutes(-30), now.AddMinutes(-10));
-        var ok = LeaseAndMemoryPolicy.PlanLoad("big-14b", 10 * GB, 20 * GB, 16 * GB, loaded, expiredLease, now, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(20));
-        Assert.True(ok.Allowed);
-        Assert.Equal(["extra-14b"], ok.ModelsToUnloadFirst);
+        var errored = await RouteClassifier.ClassifyWithFallbackAsync(
+            req, "fast", "big", "vis",
+            (_, _) => throw new InvalidOperationException("boom"));
+        Assert.Equal("big", errored.SelectedModel);
+        Assert.Equal("classifier-error-failsafe", errored.Reason);
     }
 
     [Fact]
-    public void RulesInjector_CapsLengthAndProducesDeterministicHash()
+    public void LeaseAndMemoryPolicy_AlongsideThenSwapThen409WithNumbers()
     {
-        var empty = RulesInjector.Prepare("   ");
-        Assert.Null(empty.SystemMessage);
-        Assert.Equal("none", empty.VersionHash);
+        const long GB = 1024L * 1024 * 1024;
+        var now = new DateTimeOffset(2026, 12, 17, 13, 50, 0, TimeSpan.Zero);
+        var loaded = new[]
+        {
+            new LoadedModelInfo("default-7b", RouterModelRole.Default, new(5 * GB, 2 * GB)),
+            new LoadedModelInfo("extra-14b", RouterModelRole.OnDemand, new(10 * GB, 2 * GB)),
+        };
 
-        var a = RulesInjector.Prepare("Be concise.", maxChars: 100);
-        var b = RulesInjector.Prepare("Be concise.", maxChars: 100);
-        Assert.Equal(a.VersionHash, b.VersionHash);
-        Assert.False(a.Truncated);
+        // 1. Alongside after targeted eviction of extra-14b (weights + KV = 12 GB).
+        var alongside = LeaseAndMemoryPolicy.PlanLoad("mid-14b", new(8 * GB, 2 * GB), 18 * GB, 16 * GB, loaded, null, now, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(20));
+        Assert.Equal(LoadPlanKind.LoadAlongside, alongside.Kind);
+        Assert.Equal(["extra-14b"], alongside.ModelsToUnloadFirst);
 
-        var longRule = RulesInjector.Prepare(new string('x', 50), maxChars: 20);
-        Assert.True(longRule.Truncated);
-        Assert.Equal(20, longRule.SystemMessage!.Length);
+        // 2. SwapDefault when unloading extra-14b alone isn't enough, but unloading default-7b too meets headroom.
+        var swap = LeaseAndMemoryPolicy.PlanLoad("big-24b", new(14 * GB, 4 * GB), 18 * GB, 16 * GB, loaded, null, now, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(20));
+        Assert.Equal(LoadPlanKind.SwapDefault, swap.Kind);
+        Assert.Equal(["extra-14b", "default-7b"], swap.ModelsToUnloadFirst);
+
+        // 3. RejectConflict409 with exact byte numbers when even swap isn't enough.
+        var conflict = LeaseAndMemoryPolicy.PlanLoad("huge-70b", new(40 * GB, 8 * GB), 10 * GB, 16 * GB, loaded, null, now, TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(20));
+        Assert.Equal(LoadPlanKind.RejectConflict409, conflict.Kind);
+        Assert.Contains("409 Conflict", conflict.RejectReason);
+        Assert.Equal(64 * GB, conflict.RequiredBytes);
+        Assert.Equal(10 * GB, conflict.FreeBytes);
+    }
+
+    [Fact]
+    public void LeaseAndMemoryPolicy_RuntimeMemoryGuardThresholds()
+    {
+        const long GB = 1024L * 1024 * 1024;
+        Assert.Equal(MemoryGuardLevel.Ok, LeaseAndMemoryPolicy.EvaluateRuntimeMemory(20 * GB));
+        Assert.Equal(MemoryGuardLevel.Warn16Gb, LeaseAndMemoryPolicy.EvaluateRuntimeMemory(14 * GB));
+        Assert.Equal(MemoryGuardLevel.UnloadNonCore8Gb, LeaseAndMemoryPolicy.EvaluateRuntimeMemory(7 * GB));
+    }
+
+    [Fact]
+    public void RulesInjector_WarnsAt1200CapsAt2000AndSkipsEmbeddingsAndClassifier()
+    {
+        Assert.False(RulesInjector.ShouldInject("/v1/embeddings"));
+        Assert.False(RulesInjector.ShouldInject("/v1/chat/completions", isClassifierCall: true));
+        Assert.True(RulesInjector.ShouldInject("/v1/chat/completions"));
+
+        var warned = RulesInjector.Prepare(new string('a', 1_300));
+        Assert.True(warned.WarningExceeded);
+        Assert.False(warned.Truncated);
+
+        var capped = RulesInjector.Prepare(new string('b', 2_500));
+        Assert.True(capped.WarningExceeded);
+        Assert.True(capped.Truncated);
+        Assert.Equal(2_000, capped.SystemMessage!.Length);
     }
 }
