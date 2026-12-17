@@ -147,8 +147,8 @@ public static class ComfyUiWebSocketProgress
 
                 case "progress":
                 {
-                    var hasValue = data.TryGetProperty("value", out var valueEl) && TryReadDouble(valueEl, out var rawValue);
-                    var hasMax = data.TryGetProperty("max", out var maxEl) && TryReadDouble(maxEl, out var rawMax);
+                    double rawValue = 0; var hasValue = data.TryGetProperty("value", out var valueEl) && TryReadDouble(valueEl, out rawValue);
+                    double rawMax = 0; var hasMax = data.TryGetProperty("max", out var maxEl) && TryReadDouble(maxEl, out rawMax);
                     if (!hasValue || !hasMax)
                     {
                         return false;
