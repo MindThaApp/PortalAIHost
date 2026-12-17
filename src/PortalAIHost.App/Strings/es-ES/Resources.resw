@@ -2219,4 +2219,67 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="ArenaStatusNoModels" xml:space="preserve">
+    <value>No models installed for comparison yet.</value>
+  </data>
+  <data name="ArenaStatusSingleModel" xml:space="preserve">
+    <value>Add a second model to compare side by side.</value>
+  </data>
+  <data name="ArenaStatusReady" xml:space="preserve">
+    <value>Ready to compare two models.</value>
+  </data>
+  <data name="ArenaStatusRunning" xml:space="preserve">
+    <value>Running comparison...</value>
+  </data>
+  <data name="ArenaStatusPausedForGame" xml:space="preserve">
+    <value>Paused while a game is running.</value>
+  </data>
+  <data name="ArenaStatusAwaitingVote" xml:space="preserve">
+    <value>Both models finished. Pick the better answer.</value>
+  </data>
+  <data name="ArenaStatusVoted" xml:space="preserve">
+    <value>Vote saved locally.</value>
+  </data>
+  <data name="ArenaStatusCancelled" xml:space="preserve">
+    <value>Comparison stopped.</value>
+  </data>
+  <data name="ArenaStatusError" xml:space="preserve">
+    <value>Comparison could not finish.</value>
+  </data>
+  <data name="ArenaActionGetModels" xml:space="preserve">
+    <value>Get models</value>
+  </data>
+  <data name="ArenaActionAddSecondModel" xml:space="preserve">
+    <value>Add model</value>
+  </data>
+  <data name="ArenaActionCompare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="ArenaActionStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="ArenaActionResumeWhenReady" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="ArenaActionVote" xml:space="preserve">
+    <value>Vote</value>
+  </data>
+  <data name="ArenaRunDisabledSelectTwo" xml:space="preserve">
+    <value>Select two models to compare.</value>
+  </data>
+  <data name="ArenaVoteDisabledRunning" xml:space="preserve">
+    <value>Wait until both models finish before voting.</value>
+  </data>
+  <data name="ArenaVoteDisabledAlreadyVoted" xml:space="preserve">
+    <value>You already voted on this round.</value>
+  </data>
+  <data name="ArenaVoteDisabledCancelled" xml:space="preserve">
+    <value>Stopped rounds cannot be voted on.</value>
+  </data>
+  <data name="ArenaVoteDisabledError" xml:space="preserve">
+    <value>Failed rounds cannot be voted on.</value>
+  </data>
+  <data name="ArenaVoteDisabledNotRun" xml:space="preserve">
+    <value>Run a comparison before voting.</value>
+  </data>
 </root>
