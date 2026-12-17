@@ -118,7 +118,7 @@ public class DevicesStateModelTests
         Assert.False(vm.ShowGamingCard);
         Assert.False(vm.ShowCards);
 
-        rig.Host.Reachable = true;
+        rig.Host.HostStarted();
         await vm.RetryCommand.ExecuteAsync(null);
         Assert.Equal(DevicesPageState.Empty, vm.PageState);
         Assert.Equal(DevicesPrimaryAction.PairDevice, vm.PrimaryAction);
