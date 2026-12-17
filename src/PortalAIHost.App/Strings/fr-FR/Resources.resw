@@ -2222,4 +2222,19 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Le service hôte est indisponible. Les modifications d&apos;apparence s&apos;appliquent immédiatement en local.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>L&apos;apparence personnalisée est active.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>L&apos;apparence utilise les paramètres par défaut.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Les paramètres d&apos;apparence sont déjà par défaut.</value>
+  </data>
 </root>

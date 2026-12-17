@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>主機服務無法使用。外觀變更會立即在本機套用。</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>已啟用自訂外觀。</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>外觀正在使用預設設定。</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>外觀設定已為預設值。</value>
+  </data>
 </root>

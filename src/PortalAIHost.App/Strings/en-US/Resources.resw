@@ -2217,4 +2217,19 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Host service is unavailable. Appearance changes apply locally right away.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>Custom appearance is active.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>Appearance is using the default settings.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Appearance settings are already at their defaults.</value>
+  </data>
 </root>

@@ -2222,4 +2222,19 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Layanan host tidak tersedia. Perubahan tampilan langsung diterapkan secara lokal.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>Tampilan kustom aktif.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>Tampilan menggunakan pengaturan default.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Pengaturan tampilan sudah pada nilai default.</value>
+  </data>
 </root>

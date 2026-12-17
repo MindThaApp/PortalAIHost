@@ -2219,4 +2219,19 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Ana bilgisayar hizmeti kullanılamıyor. Görünüm değişiklikleri yerel olarak hemen uygulanır.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>Özel görünüm etkin.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>Görünüm varsayılan ayarları kullanıyor.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Görünüm ayarları zaten varsayılan değerlerde.</value>
+  </data>
 </root>

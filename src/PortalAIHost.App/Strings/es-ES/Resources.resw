@@ -2219,4 +2219,19 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>El servicio host no está disponible. Los cambios de apariencia se aplican localmente al instante.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>La apariencia personalizada está activa.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>La apariencia usa la configuración predeterminada.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>La configuración de apariencia ya está en sus valores predeterminados.</value>
+  </data>
 </root>

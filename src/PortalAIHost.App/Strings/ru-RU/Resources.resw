@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Служба хоста недоступна. Изменения оформления применяются локально сразу.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>Активно пользовательское оформление.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>Оформление использует настройки по умолчанию.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Настройки оформления уже имеют значения по умолчанию.</value>
+  </data>
 </root>

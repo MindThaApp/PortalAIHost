@@ -2211,4 +2211,19 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>ホスト サービスを利用できません。外観の変更はローカルにすぐ適用されます。</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>カスタム外観が有効です。</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>外観は既定の設定を使用しています。</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>外観の設定はすでに既定値です。</value>
+  </data>
 </root>

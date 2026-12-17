@@ -2219,4 +2219,19 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>Usługa hosta jest niedostępna. Zmiany wyglądu działają od razu lokalnie.</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>Aktywny jest niestandardowy wygląd.</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>Wygląd korzysta z ustawień domyślnych.</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>Ponów próbę</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Ustawienia wyglądu mają już wartości domyślne.</value>
+  </data>
 </root>

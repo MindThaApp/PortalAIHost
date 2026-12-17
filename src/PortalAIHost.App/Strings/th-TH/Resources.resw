@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SettingsLook_State_HostUnavailable" xml:space="preserve">
+    <value>บริการโฮสต์ไม่พร้อมใช้งาน การเปลี่ยนรูปลักษณ์จะมีผลในเครื่องทันที</value>
+  </data>
+  <data name="SettingsLook_State_Customized" xml:space="preserve">
+    <value>กำลังใช้รูปลักษณ์แบบกำหนดเอง</value>
+  </data>
+  <data name="SettingsLook_State_Default" xml:space="preserve">
+    <value>รูปลักษณ์กำลังใช้การตั้งค่าเริ่มต้น</value>
+  </data>
+  <data name="SettingsLook_Action_Reconnect" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="SettingsLook_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>การตั้งค่ารูปลักษณ์เป็นค่าเริ่มต้นอยู่แล้ว</value>
+  </data>
 </root>

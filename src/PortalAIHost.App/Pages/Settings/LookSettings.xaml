@@ -5,6 +5,22 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="12">
+        <InfoBar
+            x:Name="LookStateBar"
+            IsOpen="{x:Bind ViewModel.LookStatusBarVisible, Mode=OneWay}"
+            Severity="Informational"
+            Message="{x:Bind ViewModel.LookStatusText, Mode=OneWay}"
+            IsClosable="False">
+            <InfoBar.ActionButton>
+                <Button
+                    Content="{x:Bind ViewModel.LookStatusPrimaryActionLabel, Mode=OneWay}"
+                    Command="{x:Bind ViewModel.RunLookPrimaryActionCommand}"
+                    Visibility="{x:Bind ViewModel.LookStatusHasPrimaryAction, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.LookStatusText, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind ViewModel.LookStatusText, Mode=OneWay}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="16">
                 <ctl:SettingRow>
@@ -19,16 +35,23 @@
                 </ctl:SettingRow>
                 <ctl:LanguagePicker />
                 <Border Style="{StaticResource SettingsDivider}" />
-                <ComboBox x:Name="Anchor_theme" x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Name="Anchor_material" x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Name="Anchor_corners" x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Name="Anchor_density" x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Name="Anchor_textsize" x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
-                <ComboBox x:Name="Anchor_motion" x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_theme" x:Uid="SettingsTheme" ItemsSource="{x:Bind ViewModel.ThemeChoices}" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_material" x:Uid="SettingsMaterial" ItemsSource="{x:Bind ViewModel.MaterialChoices}" SelectedIndex="{x:Bind ViewModel.MaterialIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_corners" x:Uid="SettingsCorners" ItemsSource="{x:Bind ViewModel.CornerChoices}" SelectedIndex="{x:Bind ViewModel.CornersIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_density" x:Uid="SettingsDensity" ItemsSource="{x:Bind ViewModel.DensityChoices}" SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_textsize" x:Uid="SettingsTextSize" ItemsSource="{x:Bind ViewModel.TextChoices}" SelectedIndex="{x:Bind ViewModel.TextIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
+                <ComboBox x:Name="Anchor_motion" x:Uid="SettingsMotion" ItemsSource="{x:Bind ViewModel.MotionChoices}" SelectedIndex="{x:Bind ViewModel.MotionIndex, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.LookAppearanceControlsEnabled, Mode=OneWay}" MinWidth="200" MaxWidth="360" HorizontalAlignment="Left" />
             </StackPanel>
         </Border>
 
-        <Button x:Uid="SettingsRestoreDefaults" Command="{x:Bind ViewModel.RestorePageCommand}" CommandParameter="look" HorizontalAlignment="Right">
+        <Button
+            x:Uid="SettingsRestoreDefaults"
+            Command="{x:Bind ViewModel.RestorePageCommand}"
+            CommandParameter="look"
+            IsEnabled="{x:Bind ViewModel.LookRestoreDefaultsEnabled, Mode=OneWay}"
+            ToolTipService.ToolTip="{x:Bind ViewModel.LookRestoreDisabledReason, Mode=OneWay}"
+            AutomationProperties.HelpText="{x:Bind ViewModel.LookRestoreDisabledReason, Mode=OneWay}"
+            HorizontalAlignment="Right">
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <FontIcon Glyph="&#xE777;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Uid="SettingsRestoreDefaultsText" />

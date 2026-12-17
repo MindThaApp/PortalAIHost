@@ -260,6 +260,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         TextIndex = Math.Clamp(p.TextStep, 0, 2);
         MotionIndex = (int)p.Motion;
         _appearanceLoading = false;
+        NotifyLookStateChanged();
     }
 
     private AppearancePrefs ReadAppearance() => new()
@@ -278,6 +279,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         var prefs = ReadAppearance();
         _shell.State.SaveAppearance(prefs);
         _applier?.Apply(prefs);
+        NotifyLookStateChanged();
     }
 
     partial void OnThemeIndexChanged(int value) => AppearanceEdited();
