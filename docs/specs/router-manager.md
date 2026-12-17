@@ -30,12 +30,25 @@
    - Per-model defaults (temperature, top_p, max_tokens, context cap) applied when omitted by the caller.
    - Live status endpoint/DTO reports: loaded models + roles, active on-demand lease (model, holder, idle/max remaining), free memory, and in-flight request count.
 
-## 4. Memory & Concurrency Safety Rules (Binding)
-1. **Pre-load free-memory check**: before every model load, verify free memory >= `modelFootprint + headroom` (configurable headroom; default **16 GB** on unified memory / UMA systems).
-2. **Targeted eviction only**: unload extra non-default models first to reclaim headroom; **never** run "unload all" to fix one model load failure.
-3. **Exclusive on-demand lease**: at most one on-demand model lease at a time; on lease release/expiry, reload and health-verify the `default` model.
-4. **Request size cap**: cap incoming prompt/context size because `llama.cpp` parallel slots share one KV cache; reject oversized requests with a clear `413`/`400` message rather than OOMing.
-5. **Short rules**: cap injected user rules length (default <= 2,000 chars) and warn in the editor when approaching the cap.
+## 4. Memory, Lease & Concurrency Safety Rules (Binding — Spec v2)
+1. **Single Load/Unload Lock**: **ONE** exclusive lock serialises every model load and unload across all backends so concurrent requests never race on memory or eviction.
+2. **Footprint & Platform-Defined Free Memory**:
+   - **Footprint = weights + KV cache** (never weights alone).
+   - **"Free memory"** is defined per platform: on Windows UMA use the **DXGI memory budget**, and count **NPU-locked memory** as used.
+3. **Swap-the-Default Decision Order**:
+   - Decision order for an on-demand load: **(1) load alongside** (if `freeMemory >= footprint + headroom`) → **(2) swap the default** (if unloading non-core + default frees enough) → **(3) reject with `409 Conflict`** including exact byte numbers (`required`, `free`, `headroom`).
+   - Swap sequence: persist lease to disk **first** (crash-safe expiry) → return `503 Service Unavailable` with `Retry-After` to incoming requests while swapping → pause the default-model keeper **only** during a real swap → drain in-flight requests with a bounded timeout → unload by explicit model ID (never "unload all") → load target.
+   - On lease release or expiry: unload on-demand model by ID → reload `default` → run a **1-token verification** (retry once on failure) → resume default-model keeper.
+4. **No Silent JIT Loads**: requesting an unloaded `on-demand` model ID directly returns `409 Conflict` (must acquire a lease explicitly; disable LM Studio silent JIT loading).
+5. **Runtime Memory Guard**: continuously monitor free memory; **warn at 16 GB** free and **automatically unload non-core models at 8 GB** free.
+6. **Classifier Fail-Safe**: small classifier runs with a **5 s timeout** and **fails safe to the big model** on timeout or error.
+7. **Rules Injection Cap & Exclusions**:
+   - Measured on the **injected text**: **warn at 1,200 chars**, **hard cap at 2,000 chars**.
+   - **Skip** rules injection for `/v1/embeddings` and internal classifier calls.
+   - Missing rules file = clean **pass-through** (`X-Portal-Rules-Version: none`).
+8. **Request Size Cap & Per-Model Reasoning Defaults**:
+   - Cap incoming prompt/context size because `llama.cpp` parallel slots share one KV cache; reject oversized requests with `413`/`400`.
+   - Per-model defaults include **reasoning/thinking** effort/budget alongside temperature, `top_p`, and `max_tokens`.
 
 ## 5. Store-Safe vs Personal-Build Split
 - **Store-safe**: pure-core route classifier, rules injection, lease/memory policy, AI Portal Settings UI talking to a paired Host or in-app local engine, external-server routing (opt-in localhost/LAN).
