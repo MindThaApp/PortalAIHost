@@ -146,7 +146,9 @@ public static class SdCppArgs
     public static bool Supports(string family, string kind) => kind switch
     {
         "image" => family is GenerationFamilies.Sd15 or GenerationFamilies.Sd2 or GenerationFamilies.Sdxl
-            or GenerationFamilies.Sd3 or GenerationFamilies.Flux or GenerationFamilies.ZImage,
+            or GenerationFamilies.Sd3 or GenerationFamilies.Flux or GenerationFamilies.Flux2
+            or GenerationFamilies.QwenImage or GenerationFamilies.ZImage
+            or GenerationFamilies.Chroma or GenerationFamilies.HiDream,
         "video" => family is GenerationFamilies.Wan or GenerationFamilies.Wan22_5B or GenerationFamilies.Ltx,
         _ => false,
     };
