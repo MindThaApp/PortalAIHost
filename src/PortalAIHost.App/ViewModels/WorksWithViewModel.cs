@@ -70,14 +70,17 @@ public sealed partial class WorksWithViewModel : ObservableObject
     [ObservableProperty] private string _titleText;
     [ObservableProperty] private string _detectedNote;
 
+    /// <summary>Explicit page-level state from <see cref="WorksWithStateModel"/>.</summary>
+    public WorksWithPageStatus PageState => WorksWithStateModel.EvaluatePage(IsLoading, Available, Enabled, Probing, Backends.Count);
+
     /// <summary>True while the switch is off (shows what that means).</summary>
     public bool IsOff => !Enabled;
 
     /// <summary>The page body is drawn once the first answer is in.</summary>
-    public bool IsReady => !IsLoading;
+    public bool IsReady => PageState.IsReady;
 
     /// <summary>The empty state: loaded, the host answers, and no app added yet.</summary>
-    public bool ShowEmpty => !IsLoading && Available && Backends.Count == 0;
+    public bool ShowEmpty => PageState.ShowEmpty;
 
     public bool HasPeerHosts => PeerHosts.Count > 0;
 
@@ -88,7 +91,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
     /// <summary>The line that says what to do (or that nothing answered) while no app is listed.</summary>
     public bool ShowDetectedNote => !HasDetected;
 
-    public bool CanProbe => Available && !Probing;
+    public bool CanProbe => PageState.CanProbe;
 
     partial void OnEnabledChanged(bool value)
     {
