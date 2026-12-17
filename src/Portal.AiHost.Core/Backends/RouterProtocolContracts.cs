@@ -169,3 +169,41 @@ public sealed record RouterMemoryConflict409(
         }
     }
 }
+
+/// <summary>Strict Server-Sent Events line parser: accepts only <c>data:</c>, <c>event:</c>, <c>id:</c>, <c>retry:</c>, or comments (<c>:</c>); ignores all stray lines.</summary>
+public static class SseLineParser
+{
+    public static bool TryParseLine(string? rawLine, out string field, out string value)
+    {
+        field = string.Empty;
+        value = string.Empty;
+        if (string.IsNullOrEmpty(rawLine)) return false;
+        var line = rawLine.TrimEnd('\r', '\n');
+        if (line.Length == 0 || line[0] == ':')
+        {
+            return false; // blank or comment
+        }
+
+        var colon = line.IndexOf(':');
+        if (colon <= 0)
+        {
+            return false; // stray line (e.g. hex chunk size)
+        }
+
+        var name = line[..colon];
+        if (name is not ("data" or "event" or "id" or "retry"))
+        {
+            return false;
+        }
+
+        var rest = line[(colon + 1)..];
+        if (rest.StartsWith(' '))
+        {
+            rest = rest[1..];
+        }
+
+        field = name;
+        value = rest;
+        return true;
+    }
+}

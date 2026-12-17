@@ -68,4 +68,21 @@ public sealed class RouterProtocolContractsTests
         Assert.Contains("14.2 GB available", conflict.HonestStatusLine);
         Assert.Contains("need 23.5 GB", conflict.HonestStatusLine);
     }
+
+    [Fact]
+    public void SseLineParser_AcceptsStandardFields_AndIgnoresStrayLines()
+    {
+        Assert.True(SseLineParser.TryParseLine("data: {\"ok\":true}", out var f1, out var v1));
+        Assert.Equal("data", f1);
+        Assert.Equal("{\"ok\":true}", v1);
+
+        Assert.True(SseLineParser.TryParseLine("event: message", out var f2, out var v2));
+        Assert.Equal("event", f2);
+        Assert.Equal("message", v2);
+
+        Assert.False(SseLineParser.TryParseLine(": keepalive comment", out _, out _));
+        Assert.False(SseLineParser.TryParseLine("115\r\n", out _, out _));
+        Assert.False(SseLineParser.TryParseLine("stray-header: nope", out _, out _));
+        Assert.False(SseLineParser.TryParseLine("", out _, out _));
+    }
 }
