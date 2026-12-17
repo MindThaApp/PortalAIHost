@@ -637,6 +637,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             "models" => typeof(ModelsPage),
             "apps" => typeof(AppsPage),
             "homelab" => typeof(HomeLabPage),
+            "router" => typeof(RouterPage),
             "suiteapps" => typeof(SuiteAppsPage),
             "devices" => typeof(DevicesPage),
             "tryit" => typeof(TryItPage),

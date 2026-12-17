@@ -82,6 +82,10 @@
                 <NavigationViewItem x:Uid="NavHomeLab" Tag="homelab">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE968;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem x:Name="NavRouter" Content="Router" Tag="router"
+                                    ToolTipService.ToolTip="LLM router manager, health, loaded models and failover">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE969;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="NavSuiteApps" Tag="suiteapps">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE71D;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
