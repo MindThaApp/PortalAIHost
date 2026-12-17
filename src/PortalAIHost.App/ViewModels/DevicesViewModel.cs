@@ -243,6 +243,8 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     private readonly CancellationTokenSource _cts = new();
     private int _refreshQueued;
     private bool _loading;
+    private bool _hostUnavailable;
+    private bool _loadFailed;
 
     public DevicesViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
         LanNetworkMonitor? networkMonitor = null, Func<Uri, Task<bool>>? launchUri = null)
@@ -258,6 +260,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         {
             _networkMonitor.NetworkChanged += OnRemoteChanged;
         }
+        ApplyState();
     }
 
     public IHostControl Host => _shell.Host;
@@ -267,6 +270,13 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
     /// <summary>True until the first answer arrives (the page shows a placeholder, not an empty state).</summary>
     [ObservableProperty] private bool _isLoading = true;
     [ObservableProperty] private bool _hasDevices;
+    [ObservableProperty] private DevicesPageState _pageState = DevicesPageState.Loading;
+    [ObservableProperty] private DevicesPrimaryAction _primaryAction = DevicesPrimaryAction.None;
+    [ObservableProperty] private bool _showGamingCard;
+    [ObservableProperty] private bool _canToggleGamingMode;
+    [ObservableProperty] private bool _showRetry;
+    [ObservableProperty] private bool _showEmpty;
+    [ObservableProperty] private bool _showCards;
     [ObservableProperty] private bool _gamingMode;
     [ObservableProperty] private string _gamingStatusText = "";
     [ObservableProperty] private string _message = "";
@@ -278,12 +288,17 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
 
     partial void OnMessageChanged(string value) => OnPropertyChanged(nameof(HasMessage));
 
-    /// <summary>The empty state shows once the first answer says there is no device.</summary>
-    public bool ShowEmpty => !IsLoading && !HasDevices;
-
-    partial void OnIsLoadingChanged(bool value) => OnPropertyChanged(nameof(ShowEmpty));
-
-    partial void OnHasDevicesChanged(bool value) => OnPropertyChanged(nameof(ShowEmpty));
+    private void ApplyState()
+    {
+        var status = DevicesStateModel.Evaluate(IsLoading, _hostUnavailable, _loadFailed, HasDevices);
+        PageState = status.State;
+        PrimaryAction = status.PrimaryAction;
+        ShowGamingCard = status.ShowGamingCard;
+        CanToggleGamingMode = status.CanToggleGamingMode;
+        ShowRetry = status.ShowRetry;
+        ShowEmpty = status.ShowEmpty;
+        ShowCards = status.ShowCards;
+    }
 
     partial void OnGamingModeChanged(bool value)
     {
@@ -329,13 +344,30 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => IsLoading = false);
+            _ui.Post(() =>
+            {
+                _hostUnavailable = true;
+                _loadFailed = false;
+                Message = _s.Get("Vm_NoHostTitle");
+                IsLoading = false;
+                ApplyState();
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => { Message = ex.Message; IsLoading = false; });
+            _ui.Post(() =>
+            {
+                _hostUnavailable = false;
+                _loadFailed = true;
+                Message = ex.Message;
+                IsLoading = false;
+                ApplyState();
+            });
         }
     }
+
+    [RelayCommand]
+    private Task RetryAsync() => RefreshAsync(_cts.Token);
 
     private void Show(RemoteStatus status, HostSettings settings, IReadOnlyList<CatalogueModelSummary> models)
     {
@@ -363,6 +395,8 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
             card.Update(new CardData(d, status.LoadedModels, models));
         }
 
+        _hostUnavailable = false;
+        _loadFailed = false;
         HasDevices = Cards.Count > 0;
         HasPublicNetworkWarning = status.Enabled && string.Equals(status.NetworkProfile, NetworkProfileNames.Public, StringComparison.OrdinalIgnoreCase);
         PublicNetworkWarningText = HasPublicNetworkWarning ? _s.Get("Vm_LanPublicNetworkWarning") : "";
@@ -371,6 +405,7 @@ public sealed partial class DevicesViewModel : ObservableObject, IDisposable
             : LanNetworkMonitor.InferActiveAdapterKind();
         Message = "";
         IsLoading = false;
+        ApplyState();
     }
 
     /// <summary>Opens Windows network settings (Ethernet or Wi-Fi) so the user can switch the profile from Public to Private.</summary>
