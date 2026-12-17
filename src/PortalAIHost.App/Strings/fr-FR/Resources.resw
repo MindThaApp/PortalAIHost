@@ -2222,4 +2222,37 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Associer un PC domestique</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Attendez la fin de la requête actuelle du PC domestique.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Associez d&apos;abord un PC domestique pour configurer le repli, le relais et la dissociation.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Démarrez le service hôte pour modifier les paramètres d&apos;IA et du PC domestique.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Le démarrage avec Windows est géré par Windows ou le mode d&apos;installation et ne peut pas être modifié ici.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Mise à jour de la connexion au PC domestique. Les contrôles se déverrouilleront à la fin de la requête.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Aucun PC domestique n&apos;est encore associé. Associez un PC domestique pour configurer le repli, le relais et la dissociation.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Le service hôte est indisponible. Démarrez l&apos;hôte pour modifier le démarrage, la mémoire inactive, les notifications et le PC domestique.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Tous les paramètres d&apos;IA et du PC domestique sont prêts.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Le démarrage avec Windows ne peut pas être modifié ici (géré par Windows ou le mode d&apos;installation). Les autres paramètres sont prêts.</value>
+  </data>
 </root>

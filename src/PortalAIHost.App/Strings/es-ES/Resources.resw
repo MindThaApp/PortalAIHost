@@ -2219,4 +2219,37 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Vincular PC doméstica</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Espera a que finalice la solicitud actual de la PC doméstica.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Vincula primero una PC doméstica para configurar respaldo, retransmisión y desvincular.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Inicia el servicio host para cambiar los ajustes de IA y PC doméstica.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Iniciar con Windows lo gestiona Windows o tu modo de instalación y no puede cambiarse aquí.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Actualizando la conexión con la PC doméstica. Los controles se desbloquearán al finalizar la solicitud.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Aún no hay ninguna PC doméstica vinculada. Vincula una PC doméstica para configurar respaldo, retransmisión y desvincular.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>El servicio host no está disponible. Inicia el host para cambiar inicio, memoria inactiva, notificaciones y PC doméstica.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Todos los ajustes de IA y PC doméstica están listos.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Iniciar con Windows no se puede cambiar aquí (lo gestiona Windows o tu modo de instalación). El resto de ajustes están listos.</value>
+  </data>
 </root>

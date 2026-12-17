@@ -2217,4 +2217,37 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Pair Home PC</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Wait for the current Home PC request to finish.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Pair a Home PC first to configure fallback, relay, and unpair options.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Start the host service to change AI and Home PC settings.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Start with Windows is managed by Windows or your install mode and cannot be changed here.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Updating Home PC connection. Home PC controls will unlock once the request finishes.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>No Home PC is paired yet. Pair a Home PC to configure fallback, relay, and unpair options.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Host service is unavailable. Start the host to change startup, idle memory, notification, and Home PC settings.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>All AI and Home PC settings are ready.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Start with Windows cannot be changed here (managed by Windows or your install mode). Other AI settings are ready.</value>
+  </data>
 </root>

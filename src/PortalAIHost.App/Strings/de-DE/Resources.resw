@@ -2219,4 +2219,37 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Heim-PC koppeln</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Warten Sie, bis die aktuelle Heim-PC-Anfrage abgeschlossen ist.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Koppeln Sie zuerst einen Heim-PC, um Fallback-, Relay- und Entkopplungsoptionen zu konfigurieren.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Starten Sie den Hostdienst, um KI- und Heim-PC-Einstellungen zu ändern.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Mit Windows starten wird von Windows oder dem Installationsmodus verwaltet und kann hier nicht geändert werden.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Heim-PC-Verbindung wird aktualisiert. Heim-PC-Steuerelemente werden nach Abschluss wieder freigegeben.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Noch kein Heim-PC gekoppelt. Koppeln Sie einen Heim-PC, um Fallback-, Relay- und Entkopplungsoptionen zu konfigurieren.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Der Hostdienst ist nicht verfügbar. Starten Sie den Host, um Autostart-, Leerlauf-, Benachrichtigungs- und Heim-PC-Einstellungen zu ändern.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Alle KI- und Heim-PC-Einstellungen sind bereit.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Mit Windows starten kann hier nicht geändert werden (von Windows oder dem Installationsmodus verwaltet). Andere KI-Einstellungen sind bereit.</value>
+  </data>
 </root>

@@ -2219,4 +2219,37 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Associa PC di casa</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Attendi il completamento della richiesta corrente del PC di casa.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Associa prima un PC di casa per configurare fallback, relay e dissociazione.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Avvia il servizio host per modificare le impostazioni IA e PC di casa.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>L&apos;avvio con Windows è gestito da Windows o dalla modalità di installazione e non può essere modificato qui.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Aggiornamento della connessione al PC di casa. I controlli si sbloccheranno al termine della richiesta.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Nessun PC di casa ancora associato. Associa un PC di casa per configurare fallback, relay e dissociazione.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Il servizio host non è disponibile. Avvia l&apos;host per modificare avvio, memoria inattiva, notifiche e PC di casa.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Tutte le impostazioni IA e PC di casa sono pronte.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>L&apos;avvio con Windows non può essere modificato qui (gestito da Windows o dalla modalità di installazione). Le altre impostazioni sono pronte.</value>
+  </data>
 </root>

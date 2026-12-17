@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>配對家用電腦</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>請等待目前家用電腦請求完成。</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>請先配對家用電腦以設定備援、中繼與取消配對選項。</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>請啟動主機服務以變更 AI 與家用電腦設定。</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>隨 Windows 啟動由 Windows 或安裝模式管理，無法在此變更。</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>正在更新家用電腦連線。請求完成後將解鎖相關控制項。</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>尚未配對家用電腦。請先配對家用電腦以設定備援、中繼與取消配對選項。</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>主機服務無法使用。請啟動主機以變更開機啟動、閒置記憶體、通知與家用電腦設定。</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>所有 AI 與家用電腦設定均已就緒。</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>無法在此變更隨 Windows 啟動（由 Windows 或安裝模式管理）。其他 AI 設定已就緒。</value>
+  </data>
 </root>

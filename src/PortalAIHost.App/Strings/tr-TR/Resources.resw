@@ -2219,4 +2219,37 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Ev Bilgisayarı eşleştir</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Geçerli Ev Bilgisayarı isteğinin tamamlanmasını bekleyin.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Yedekleme, aktarım ve eşleştirmeyi kaldırma seçenekleri için önce bir Ev Bilgisayarı eşleştirin.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>YZ ve Ev Bilgisayarı ayarlarını değiştirmek için ana bilgisayar hizmetini başlatın.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Windows ile başlat Windows veya kurulum modu tarafından yönetilir ve burada değiştirilemez.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Ev Bilgisayarı bağlantısı güncelleniyor. İstek tamamlandığında denetimler yeniden açılır.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Henüz eşleştirilmiş Ev Bilgisayarı yok. Yedekleme, aktarım ve eşleştirmeyi kaldırma için bir Ev Bilgisayarı eşleştirin.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Ana bilgisayar hizmeti kullanılamıyor. Başlangıç, boşta bellek, bildirim ve Ev Bilgisayarı ayarlarını değiştirmek için hizmeti başlatın.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Tüm YZ ve Ev Bilgisayarı ayarları hazır.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Windows ile başlat burada değiştirilemez (Windows veya kurulum modu tarafından yönetilir). Diğer YZ ayarları hazır.</value>
+  </data>
 </root>

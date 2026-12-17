@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>إقران جهاز منزلي</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>انتظر حتى ينتهي طلب جهاز الكمبيوتر المنزلي الحالي.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>أقرن جهاز كمبيوتر منزلي أولًا لضبط خيارات الاحتياطي والترحيل وإلغاء الإقران.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>شغّل خدمة المضيف لتغيير إعدادات الذكاء الاصطناعي وجهاز الكمبيوتر المنزلي.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>تتم إدارة البدء مع Windows بواسطة النظام أو وضع التثبيت ولا يمكن تغييره هنا.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>جارٍ تحديث اتصال جهاز الكمبيوتر المنزلي. ستُفتح عناصر التحكم عند انتهاء الطلب.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>لم يتم إقران جهاز كمبيوتر منزلي بعد. أقرن جهازًا لضبط خيارات الاحتياطي والترحيل وإلغاء الإقران.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>خدمة المضيف غير متوفرة. شغّل المضيف لتغيير إعدادات بدء التشغيل والذاكرة الخاملة والإشعارات وجهاز الكمبيوتر المنزلي.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>جميع إعدادات الذكاء الاصطناعي وجهاز الكمبيوتر المنزلي جاهزة.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>لا يمكن تغيير البدء مع Windows هنا (تُدار بواسطة Windows أو وضع التثبيت). الإعدادات الأخرى جاهزة.</value>
+  </data>
 </root>

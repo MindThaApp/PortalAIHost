@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>จับคู่พีซีที่บ้าน</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>รอให้คำขอพีซีที่บ้านปัจจุบันเสร็จสิ้น</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>จับคู่พีซีที่บ้านก่อนเพื่อตั้งค่าสำรอง รีเลย์ และยกเลิกการจับคู่</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>เริ่มบริการโฮสต์เพื่อเปลี่ยนการตั้งค่า AI และพีซีที่บ้าน</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>การเริ่มพร้อม Windows จัดการโดย Windows หรือโหมดติดตั้ง จึงไม่สามารถเปลี่ยนที่นี่ได้</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>กำลังอัปเดตการเชื่อมต่อพีซีที่บ้าน ตัวควบคุมจะปลดล็อกเมื่อคำขอเสร็จสิ้น</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>ยังไม่ได้จับคู่พีซีที่บ้าน จับคู่พีซีที่บ้านเพื่อตั้งค่าสำรอง รีเลย์ และยกเลิกการจับคู่</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>บริการโฮสต์ไม่พร้อมใช้งาน เริ่มโฮสต์เพื่อเปลี่ยนการตั้งค่าเริ่มระบบ หน่วยความจำ การแจ้งเตือน และพีซีที่บ้าน</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>การตั้งค่า AI และพีซีที่บ้านทั้งหมดพร้อมใช้งานแล้ว</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>ไม่สามารถเปลี่ยนการเริ่มพร้อม Windows ที่นี่ได้ (จัดการโดย Windows หรือโหมดติดตั้ง) การตั้งค่า AI อื่นๆ พร้อมใช้งาน</value>
+  </data>
 </root>

@@ -2219,4 +2219,37 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Sparuj komputer domowy</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Ponów</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Poczekaj na zakończenie bieżącego żądania komputera domowego.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Najpierw sparuj komputer domowy, aby skonfigurować tryb awaryjny, przekaźnik i rozparowanie.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Uruchom usługę hosta, aby zmienić ustawienia AI i komputera domowego.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Opcją Uruchamiaj z Windows zarządza Windows lub tryb instalacji i nie można jej tu zmienić.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Aktualizowanie połączenia z komputerem domowym. Kontrolki odblokują się po zakończeniu żądania.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Nie sparowano jeszcze komputera domowego. Sparuj go, aby skonfigurować tryb awaryjny, przekaźnik i rozparowanie.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Usługa hosta jest niedostępna. Uruchom hosta, aby zmienić ustawienia autostartu, pamięci, powiadomień i komputera domowego.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Wszystkie ustawienia AI i komputera domowego są gotowe.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Opcji Uruchamiaj z Windows nie można tu zmienić (zarządza nią Windows lub tryb instalacji). Pozostałe ustawienia AI są gotowe.</value>
+  </data>
 </root>

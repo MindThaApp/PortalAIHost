@@ -2219,4 +2219,37 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Ghép nối PC tại nhà</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Hãy đợi yêu cầu PC tại nhà hiện tại hoàn tất.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Hãy ghép nối PC tại nhà trước để cấu hình dự phòng, chuyển tiếp và hủy ghép nối.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Hãy khởi động dịch vụ máy chủ để thay đổi cài đặt AI và PC tại nhà.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Khởi động cùng Windows do Windows hoặc chế độ cài đặt quản lý và không thể thay đổi tại đây.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Đang cập nhật kết nối PC tại nhà. Các điều khiển sẽ mở khóa khi yêu cầu hoàn tất.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Chưa ghép nối PC tại nhà nào. Hãy ghép nối PC tại nhà để cấu hình dự phòng, chuyển tiếp và hủy ghép nối.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Dịch vụ máy chủ không khả dụng. Hãy khởi động máy chủ để thay đổi khởi động, bộ nhớ nhàn rỗi, thông báo và PC tại nhà.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Tất cả cài đặt AI và PC tại nhà đã sẵn sàng.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Không thể thay đổi Khởi động cùng Windows tại đây (do Windows hoặc chế độ cài đặt quản lý). Các cài đặt AI khác đã sẵn sàng.</value>
+  </data>
 </root>

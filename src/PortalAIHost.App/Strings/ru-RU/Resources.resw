@@ -2219,4 +2219,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Подключить домашний ПК</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Дождитесь завершения текущего запроса к домашнему ПК.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Сначала подключите домашний ПК, чтобы настроить резервный режим, ретрансляцию и отключение.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Запустите службу хоста, чтобы изменить настройки ИИ и домашнего ПК.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Запуск с Windows управляется системой или режимом установки и не может быть изменён здесь.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Обновление подключения к домашнему ПК. Элементы управления разблокируются после завершения запроса.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Домашний ПК ещё не подключён. Подключите домашний ПК, чтобы настроить резервный режим, ретрансляцию и отключение.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Служба хоста недоступна. Запустите хост, чтобы изменить автозапуск, память в простое, уведомления и настройки домашнего ПК.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Все настройки ИИ и домашнего ПК готовы.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Запуск с Windows нельзя изменить здесь (управляется Windows или режимом установки). Остальные настройки ИИ готовы.</value>
+  </data>
 </root>

@@ -2219,4 +2219,37 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Thuis-pc koppelen</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Wacht tot het huidige Thuis-pc-verzoek is voltooid.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Koppel eerst een Thuis-pc om fallback, relay en ontkoppelen in te stellen.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Start de hostservice om AI- en Thuis-pc-instellingen te wijzigen.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Starten met Windows wordt beheerd door Windows of je installatiemodus en kan hier niet worden gewijzigd.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Verbinding met Thuis-pc wordt bijgewerkt. Besturingselementen worden ontgrendeld zodra het verzoek klaar is.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Er is nog geen Thuis-pc gekoppeld. Koppel een Thuis-pc om fallback, relay en ontkoppelen in te stellen.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>De hostservice is niet beschikbaar. Start de host om opstart-, geheugen-, meldings- en Thuis-pc-instellingen te wijzigen.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Alle AI- en Thuis-pc-instellingen zijn gereed.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Starten met Windows kan hier niet worden gewijzigd (beheerd door Windows of je installatiemodus). Andere AI-instellingen zijn gereed.</value>
+  </data>
 </root>

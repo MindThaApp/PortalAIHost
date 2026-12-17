@@ -2211,4 +2211,37 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>ホーム PC をペアリング</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>現在のホーム PC リクエストが完了するまでお待ちください。</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>フォールバック、リレー、ペアリング解除を設定するには先にホーム PC をペアリングしてください。</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>AI およびホーム PC 設定を変更するにはホスト サービスを起動してください。</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Windows 起動時に開始は Windows またはインストール方式で管理されているためここでは変更できません。</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>ホーム PC 接続を更新中です。リクエストが完了するとコントロールが有効になります。</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>ホーム PC がまだペアリングされていません。フォールバック、リレー、ペアリング解除を設定するにはホーム PC をペアリングしてください。</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>ホスト サービスを利用できません。スタートアップ、待機メモリ、通知、ホーム PC の設定を変更するにはホストを起動してください。</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>すべての AI およびホーム PC 設定が利用可能です。</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Windows 起動時に開始はここでは変更できません（Windows またはインストール方式で管理されています）。その他の AI 設定は利用可能です。</value>
+  </data>
 </root>

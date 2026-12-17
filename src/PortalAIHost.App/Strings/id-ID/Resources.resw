@@ -2222,4 +2222,37 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="SettingsAi_Action_PairHomePc" xml:space="preserve">
+    <value>Pasangkan PC Rumah</value>
+  </data>
+  <data name="SettingsAi_Action_Reconnect" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcBusy" xml:space="preserve">
+    <value>Tunggu hingga permintaan PC Rumah saat ini selesai.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HomePcNotPaired" xml:space="preserve">
+    <value>Pasangkan PC Rumah terlebih dahulu untuk mengatur fallback, relai, dan lepas pasangan.</value>
+  </data>
+  <data name="SettingsAi_Disabled_HostUnavailable" xml:space="preserve">
+    <value>Mulai layanan host untuk mengubah pengaturan AI dan PC Rumah.</value>
+  </data>
+  <data name="SettingsAi_Disabled_StartupLocked" xml:space="preserve">
+    <value>Mulai bersama Windows dikelola oleh Windows atau mode instalasi dan tidak dapat diubah di sini.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcBusy" xml:space="preserve">
+    <value>Memperbarui koneksi PC Rumah. Kontrol PC Rumah akan terbuka setelah permintaan selesai.</value>
+  </data>
+  <data name="SettingsAi_State_HomePcNotPaired" xml:space="preserve">
+    <value>Belum ada PC Rumah yang dipasangkan. Pasangkan PC Rumah untuk mengatur fallback, relai, dan lepas pasangan.</value>
+  </data>
+  <data name="SettingsAi_State_HostUnavailable" xml:space="preserve">
+    <value>Layanan host tidak tersedia. Mulai host untuk mengubah pengaturan startup, memori siaga, notifikasi, dan PC Rumah.</value>
+  </data>
+  <data name="SettingsAi_State_Ready" xml:space="preserve">
+    <value>Semua pengaturan AI dan PC Rumah siap.</value>
+  </data>
+  <data name="SettingsAi_State_StartupLocked" xml:space="preserve">
+    <value>Mulai bersama Windows tidak dapat diubah di sini (dikelola Windows atau mode instalasi). Pengaturan AI lainnya siap.</value>
+  </data>
 </root>
