@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>There is nothing to free up. Unfinished downloads you can still resume are kept for a week.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Freeing up space...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Remove these files?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>This permanently removes:&#10;{0}&#10;Your other models are not touched.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>This permanently removes:
+{0}
+Your other models are not touched.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Freed up {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Freed up {0}. Some items were left where they are:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Freed up {0}. Some items were left where they are:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Space was not freed up: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Could not remove the model</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Move my models there</value></data>
@@ -628,11 +631,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HealthFixModels" xml:space="preserve"><value>Choose a model</value></data>
   <data name="Vm_HealthFixFailed" xml:space="preserve"><value>The fix could not be done. {0}</value></data>
   <data name="SettingsRemoteHeader.Text" xml:space="preserve"><value>Other devices</value></data>
-  <data name="SettingsRemoteEnabled.Header" xml:space="preserve"><value>Let other devices use this PC&apos;s AI</value></data>
+  <data name="SettingsRemoteEnabled.Header" xml:space="preserve"><value>Let other devices use this PC's AI</value></data>
   <data name="SettingsRemoteEnabled.OnContent" xml:space="preserve"><value>On</value></data>
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Let other devices use this PC&apos;s AI</value></data>
-  <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Off by default. When on, your own phone, laptop or tablet on this home network can ask to use this PC&apos;s AI. A device must be paired with a code first, and each app on it still needs your approval. You can remove a device at any time.</value></data>
+  <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Let other devices use this PC's AI</value></data>
+  <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Off by default. When on, your own phone, laptop or tablet on this home network can ask to use this PC's AI. A device must be paired with a code first, and each app on it still needs your approval. You can remove a device at any time.</value></data>
   <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Pair a device</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pair a device</value></data>
   <data name="SettingsPairingSteps.Text" xml:space="preserve"><value>On the other device, open its Portal app, choose to connect to a PC, then scan this code or type the letters and numbers. It checks it is talking to this PC before it sends anything. The code works once, for 5 minutes.</value></data>
@@ -682,7 +685,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsRemoteRelayHelp.Text" xml:space="preserve"><value>This PC connects out to a small relay, so a paired device can reach it from anywhere. The relay only passes along scrambled bytes it cannot read, and each device still has to be paired and sign every request.</value></data>
   <data name="Vm_RelayAway" xml:space="preserve"><value>Reachable away from home</value></data>
   <data name="Vm_RelayHomeOnly" xml:space="preserve"><value>Home network only</value></data>
-  <data name="Vm_RelayUnreachable" xml:space="preserve"><value>Can&apos;t reach the relay</value></data>
+  <data name="Vm_RelayUnreachable" xml:space="preserve"><value>Can't reach the relay</value></data>
   <data name="Vm_RelayConnecting" xml:space="preserve"><value>Connecting to the relay...</value></data>
   <data name="Vm_RemoteAddress" xml:space="preserve"><value>This PC can be reached at {0}, port {1}.</value></data>
   <data name="Vm_RemoteLastSeen" xml:space="preserve"><value>Last used {0}</value></data>
@@ -695,11 +698,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_PairingAddress" xml:space="preserve"><value>Address: {0}:{1}</value></data>
   <data name="Vm_PairingFingerprint" xml:space="preserve"><value>Certificate check: {0}</value></data>
   <data name="Vm_RemoveDeviceTitle" xml:space="preserve"><value>Remove {0}?</value></data>
-  <data name="Vm_RemoveDeviceBody" xml:space="preserve"><value>{0} loses access to this PC&apos;s AI at once. Its apps stop working until you pair it again.</value></data>
+  <data name="Vm_RemoveDeviceBody" xml:space="preserve"><value>{0} loses access to this PC's AI at once. Its apps stop working until you pair it again.</value></data>
   <data name="Vm_RemoveDeviceConfirm" xml:space="preserve"><value>Remove device</value></data>
   <data name="Vm_AppOnDevice" xml:space="preserve"><value>{0} on {1}</value></data>
-  <data name="NavDevices.Content" xml:space="preserve"><value>This PC&apos;s devices</value></data>
-  <data name="NavDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>This PC&apos;s devices</value></data>
+  <data name="NavDevices.Content" xml:space="preserve"><value>This PC's devices</value></data>
+  <data name="NavDevices.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>This PC's devices</value></data>
   <data name="DevicesTitle.Text" xml:space="preserve"><value>Devices on this PC</value></data>
   <data name="DevicesGamingTitle.Text" xml:space="preserve"><value>Gaming mode</value></data>
   <data name="DevicesGamingText.Text" xml:space="preserve"><value>While a full-screen game is running, calls from other devices are told this PC is busy. Off by default.</value></data>
@@ -709,8 +712,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DevicesForget.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this device. Its access stops at once and its usage history is deleted. Models are not touched.</value></data>
   <data name="DevicesForget.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this device. Its access stops at once and its usage history is deleted. Models are not touched.</value></data>
   <data name="DevicesTakeBackLabel.Text" xml:space="preserve"><value>Take back</value></data>
-  <data name="DevicesTakeBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Unload the model this device loaded. This PC&apos;s own choice comes back. No model file is touched.</value></data>
-  <data name="DevicesTakeBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Unload the model this device loaded. This PC&apos;s own choice comes back. No model file is touched.</value></data>
+  <data name="DevicesTakeBack.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Unload the model this device loaded. This PC's own choice comes back. No model file is touched.</value></data>
+  <data name="DevicesTakeBack.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Unload the model this device loaded. This PC's own choice comes back. No model file is touched.</value></data>
   <data name="DevicesRenameLabel.Text" xml:space="preserve"><value>Rename</value></data>
   <data name="DevicesRename.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Change the name shown for this device</value></data>
   <data name="DevicesRename.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Change the name shown for this device</value></data>
@@ -719,12 +722,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="DevicesLimitsLabel.Text" xml:space="preserve"><value>Limits</value></data>
   <data name="DevicesLimits.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Priority, daily limits, quiet hours and the models this device may use</value></data>
   <data name="DevicesLimits.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Priority, daily limits, quiet hours and the models this device may use</value></data>
-  <data name="DevicesPriorityEqual.Header" xml:space="preserve"><value>Same priority as this PC&apos;s apps</value></data>
-  <data name="DevicesPriorityEqual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Off: this PC&apos;s own apps go first. On: this device waits in the same line.</value></data>
+  <data name="DevicesPriorityEqual.Header" xml:space="preserve"><value>Same priority as this PC's apps</value></data>
+  <data name="DevicesPriorityEqual.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Off: this PC's own apps go first. On: this device waits in the same line.</value></data>
   <data name="DevicesRequestLimit.Header" xml:space="preserve"><value>Requests per day</value></data>
   <data name="DevicesTokenLimit.Header" xml:space="preserve"><value>Tokens per day</value></data>
   <data name="DevicesQuiet.Header" xml:space="preserve"><value>Quiet hours</value></data>
-  <data name="DevicesQuiet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>The device gets no answers between these times (this PC&apos;s time)</value></data>
+  <data name="DevicesQuiet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>The device gets no answers between these times (this PC's time)</value></data>
   <data name="DevicesQuietFrom.Header" xml:space="preserve"><value>From</value></data>
   <data name="DevicesQuietTo.Header" xml:space="preserve"><value>Until</value></data>
   <data name="DevicesModelsHeader.Text" xml:space="preserve"><value>Models this device may use</value></data>
@@ -834,17 +837,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_LinkRepair" xml:space="preserve"><value>Pair again</value></data>
   <data name="Vm_LinkRtt" xml:space="preserve"><value>{0} - {1} ms</value></data>
   <data name="Vm_LinkLastSeen" xml:space="preserve"><value>Last seen {0}</value></data>
-  <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Using this laptop&apos;s model</value></data>
+  <data name="Vm_LinkUsingLaptop" xml:space="preserve"><value>Using this laptop's model</value></data>
   <data name="Vm_LinkUnreachableHelp" xml:space="preserve"><value>{0} cannot be reached. Check that it is on and on the same network, or turn on the relay.</value></data>
   <data name="Vm_LinkRevokedHelp" xml:space="preserve"><value>{0} no longer lets this laptop in. Pair again to keep using it.</value></data>
   <data name="Vm_LinkRepairHelp" xml:space="preserve"><value>The identity of {0} changed, so this laptop stopped trusting it. If you did not expect this, do not pair again. Otherwise unpair, then pair again.</value></data>
   <data name="Vm_TrayLink" xml:space="preserve"><value>{0} - {1}</value></data>
-  <data name="Vm_DeviceAlertPaired" xml:space="preserve"><value>{0} was paired and can now use this PC&apos;s AI.</value></data>
+  <data name="Vm_DeviceAlertPaired" xml:space="preserve"><value>{0} was paired and can now use this PC's AI.</value></data>
   <data name="Vm_DeviceAlertRelay" xml:space="preserve"><value>{0} connected through the relay from away.</value></data>
   <data name="Vm_HomeModeThisPc" xml:space="preserve"><value>This PC</value></data>
   <data name="Vm_HomeModeHomePc" xml:space="preserve"><value>Use my home PC</value></data>
   <data name="Vm_HomeFallbackNone" xml:space="preserve"><value>None</value></data>
-  <data name="Vm_HomeFallbackLocal" xml:space="preserve"><value>Use this laptop&apos;s model</value></data>
+  <data name="Vm_HomeFallbackLocal" xml:space="preserve"><value>Use this laptop's model</value></data>
   <data name="Vm_HomeRelayAuto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Vm_HomeRelayManual" xml:space="preserve"><value>Manual</value></data>
   <data name="Vm_HomeNeedsPair" xml:space="preserve"><value>Pair a PC first.</value></data>
@@ -951,11 +954,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pick the new location of this linked model file on disk</value></data>
   <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Relink...</value></data>
   <data name="Vm_AutoRelink" xml:space="preserve"><value>Relink {0}</value></data>
-  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copy into Host&apos;s folder</value></data>
-  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copy {0} ({1}) into Portal AI Host&apos;s own models folder? The original file stays where it is.</value></data>
-  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copy into Host&apos;s folder ({0})</value></data>
-  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Make a separate copy inside Portal AI Host&apos;s own models folder. The original file stays untouched.</value></data>
-  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copy into Host&apos;s folder?</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copy into Host's folder</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copy {0} ({1}) into Portal AI Host's own models folder? The original file stays where it is.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copy into Host's folder ({0})</value></data>
+  <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Make a separate copy inside Portal AI Host's own models folder. The original file stays untouched.</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copy into Host's folder?</value></data>
   <data name="Vm_LinkDone" xml:space="preserve"><value>Linked {0} in place without copying.</value></data>
   <data name="Vm_LinkRunning" xml:space="preserve"><value>Linking your model in place...</value></data>
   <data name="Vm_LinkedBadge" xml:space="preserve"><value>Linked</value></data>
@@ -1014,7 +1017,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_UnpairCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Vm_FallbackTitle" xml:space="preserve"><value>Your home PC is not reachable</value></data>
   <data name="Vm_FallbackBody" xml:space="preserve"><value>{0} cannot be reached right now. While it is away, should this laptop answer with its own model? You can change this in Settings, under Home PC.</value></data>
-  <data name="Vm_FallbackLocal" xml:space="preserve"><value>Use this laptop&apos;s model</value></data>
+  <data name="Vm_FallbackLocal" xml:space="preserve"><value>Use this laptop's model</value></data>
   <data name="Vm_FallbackNone" xml:space="preserve"><value>None</value></data>
   <data name="Vm_PairTitle" xml:space="preserve"><value>Use my home PC</value></data>
   <data name="Vm_PairIntro" xml:space="preserve"><value>On the other PC, open Settings and choose Pair a device, then copy the link. Paste it here.</value></data>
@@ -1097,7 +1100,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Uses the matching Lightning LoRA ({0} steps, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Found in your local LoRA folder (read-only)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>For {0} base models (read-only)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; targets {1} and cannot be used with a {2} base model.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' targets {1} and cannot be used with a {2} base model.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Read-only</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Speech</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Other models</value></data>
@@ -1328,15 +1331,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download a fresh copy of this damaged model</value></data>
   <data name="ModelRedownloadBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Download a fresh copy of this damaged model</value></data>
   <data name="ModelRedownloadLabel.Text" xml:space="preserve"><value>Download again</value></data>
-  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop checking this model&apos;s files</value></data>
-  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop checking this model&apos;s files</value></data>
+  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stop checking this model's files</value></data>
+  <data name="ModelCancelCheckBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Stop checking this model's files</value></data>
   <data name="ModelCancelCheckLabel.Text" xml:space="preserve"><value>Stop checking</value></data>
   <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>More model actions</value></data>
   <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>More actions</value></data>
   <data name="ModelMoreBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Check files, show in folder, or remove this model</value></data>
   <data name="ModelCheckMenuItem.Text" xml:space="preserve"><value>Check files</value></data>
-  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verify this model&apos;s files against the signed catalogue</value></data>
-  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verify this model&apos;s files against the signed catalogue</value></data>
+  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Verify this model's files against the signed catalogue</value></data>
+  <data name="ModelCheckMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Verify this model's files against the signed catalogue</value></data>
   <data name="ModelShowInFolderMenuItem.Text" xml:space="preserve"><value>Show in folder</value></data>
   <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open File Explorer with this model selected</value></data>
   <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Open File Explorer with this model selected</value></data>
@@ -1344,8 +1347,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Remove this model from the list without deleting the file</value></data>
   <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Delete model</value></data>
-  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
-  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model&apos;s files to the Recycle Bin</value></data>
+  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Send this model's files to the Recycle Bin</value></data>
+  <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Send this model's files to the Recycle Bin</value></data>
   <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task-aware model profiles</value></data>
   <data name="ModelsProfilesTitle.Text" xml:space="preserve"><value>Task profiles</value></data>
   <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Prefer the fastest, lightest installed model</value></data>
@@ -1384,7 +1387,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Find a page, model profile, or command… (&gt; commands, @ pages)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Command palette search</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Use Up/Down to choose, Enter to run, Esc to close. Type &gt; for commands or @ for pages.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No matching command for &apos;{0}&apos;. Press Esc to close or clear your search.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No matching command for '{0}'. Press Esc to close or clear your search.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pages</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Task profiles</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Actions</value></data>
@@ -1395,7 +1398,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_PalettePageTryIt" xml:space="preserve"><value>Go to Try it</value></data>
   <data name="Vm_PalettePageSettings" xml:space="preserve"><value>Go to Settings</value></data>
   <data name="Vm_PalettePageAbout" xml:space="preserve"><value>Go to About</value></data>
-  <data name="Vm_PalettePageWhatsNew" xml:space="preserve"><value>What&apos;s new</value></data>
+  <data name="Vm_PalettePageWhatsNew" xml:space="preserve"><value>What's new</value></data>
   <data name="Vm_PaletteSetProfile" xml:space="preserve"><value>Set {0} profile to {1}</value></data>
   <data name="Vm_PaletteLoadModel" xml:space="preserve"><value>Load chat model</value></data>
   <data name="Vm_PaletteUnloadModel" xml:space="preserve"><value>Unload chat model</value></data>
@@ -1852,11 +1855,11 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>New</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>New in this version</value></data>
   <data name="SettingsMcpHeader.Text" xml:space="preserve"><value>Editors and chat apps (MCP)</value></data>
-  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP lets editors and chat apps that support it use your models. They start a small program (portal-ai-host-mcp) and use a tool token to ask the Host. Create a token with the chat and embeddings scopes, copy the setup into the app&apos;s MCP settings, then put your token where the snippet says.</value></data>
+  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP lets editors and chat apps that support it use your models. They start a small program (portal-ai-host-mcp) and use a tool token to ask the Host. Create a token with the chat and embeddings scopes, copy the setup into the app's MCP settings, then put your token where the snippet says.</value></data>
   <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>Let an editor or chat app on this PC use your models through the Host. Copy the setup into its MCP settings.</value></data>
   <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copy config</value></data>
-  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
-  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copies the setup text for an editor&apos;s MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copies the setup text for an editor's MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
+  <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copies the setup text for an editor's MCP settings. It holds the program path and a spot for your tool token. No token is included.</value></data>
   <data name="SettingsMcpCopyText.Text" xml:space="preserve"><value>Copy config</value></data>
   <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Create token for MCP</value></data>
   <data name="SettingsMcpToken.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the create dialog with chat and embeddings ticked. You check it before the token is made.</value></data>
@@ -1867,7 +1870,7 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opens the online user guide in your browser.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Server program: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>The MCP server program is not next to this app. It comes with the personal build.</value></data>
-  <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app&apos;s MCP settings and add your tool token.</value></data>
+  <data name="Vm_McpCopied" xml:space="preserve"><value>Copied. Paste it into the app's MCP settings and add your tool token.</value></data>
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>Recent jobs</value>
   </data>
@@ -1953,13 +1956,13 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="Vm_WwStatusOffline" xml:space="preserve"><value>Offline</value></data>
   <data name="SettingsWwFallback.Header" xml:space="preserve"><value>Fall back to this PC</value></data>
   <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fall back to this PC</value></data>
-  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
-  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC's local engine instead of returning an error.</value></data>
+  <data name="SettingsWwFallback.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC's local engine instead of returning an error.</value></data>
   <data name="SettingsWwFallback.OnContent" xml:space="preserve"><value>On</value></data>
   <data name="SettingsWwFallback.OffContent" xml:space="preserve"><value>Off</value></data>
-  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC&apos;s local engine instead of returning an error.</value></data>
+  <data name="SettingsWwFallbackHelp.Text" xml:space="preserve"><value>When a remote backend on your local network is offline, run the job on this PC's local engine instead of returning an error.</value></data>
   <data name="Vm_MemVgm" xml:space="preserve"><value>Variable Graphics Memory: {0}</value></data>
-  <data name="Vm_MemVgmHint" xml:space="preserve"><value>You can raise Variable Graphics Memory in AMD Adrenalin or your PC&apos;s BIOS to let larger models run on the GPU.</value></data>
+  <data name="Vm_MemVgmHint" xml:space="preserve"><value>You can raise Variable Graphics Memory in AMD Adrenalin or your PC's BIOS to let larger models run on the GPU.</value></data>
   <data name="Vm_HomeFailed" xml:space="preserve"><value>Failed: {0}</value></data>
   <data name="Vm_TrayFailed" xml:space="preserve"><value>Failed · {0}: {1}</value></data>
   <data name="Vm_ModelState_Selected" xml:space="preserve"><value>Selected</value></data>
@@ -2116,11 +2119,11 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Close this panel</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Another app is using the graphics card, so the host is easing off.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2217,4 +2220,4 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI-compatible server</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Local LLM router (OpenAI-compatible)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>An app on this PC or on your home network that serves the OpenAI API. Enter its address and, if it needs one, its key.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Running on the backup connection; some models are unavailable.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Main and backup connections are unreachable. Check the servers and select Retry.</value></data></root>

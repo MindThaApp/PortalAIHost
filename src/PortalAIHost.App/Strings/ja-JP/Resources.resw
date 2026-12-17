@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -356,7 +356,15 @@ F1: このアプリについて</value></data>
   <data name="Vm_ThirdParty" xml:space="preserve"><value>Portal AI Host には、PC 上で AI モデルを実行する llama.cpp (MIT ライセンス) が含まれています。モデルは Hugging Face から、それぞれのライセンス (Apache 2.0、MIT、または使用制限が適用される CreativeML OpenRAIL-M) に基づいてダウンロードされます。画像と動画の生成には、stable-diffusion.cpp (MIT ライセンス) と ggml (MIT ライセンス) を使用します。動画ツールには FFmpeg (LGPL 3.0 以降) を使用します。音声機能には、sherpa-onnx (Apache 2.0)、Kokoro の音声 (Apache 2.0)、Kyutai の Pocket TTS (CC-BY 4.0、クレジット: Kyutai) を使用します。このアプリは、Windows App SDK、.NET、Community Toolkit MVVM ライブラリを使用して構築されており、いずれも MIT ライセンスです。</value></data>
   <data name="AboutLlamaLink.Content" xml:space="preserve"><value>GitHub の llama.cpp</value></data>
   <data name="AboutLlamaExpander.Header" xml:space="preserve"><value>llama.cpp のライセンス テキスト</value></data>
-  <data name="Vm_LlamaLicence" xml:space="preserve"><value>MIT License&#10;&#10;Copyright (c) 2023-2026 The ggml authors&#10;&#10;Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:&#10;&#10;The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.&#10;&#10;THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</value></data>
+  <data name="Vm_LlamaLicence" xml:space="preserve"><value>MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</value></data>
   <data name="Vm_WhatsNewHeading" xml:space="preserve"><value>Portal AI Host {0} の新機能</value></data>
   <data name="Vm_Wn1Title" xml:space="preserve"><value>ありがとうございます</value></data>
   <data name="Vm_Wn1Body" xml:space="preserve"><value>フィードバックやレポートをお寄せいただき、ありがとうございます。今回の更新に役立ちました。</value></data>
@@ -483,9 +491,12 @@ F1: このアプリについて</value></data>
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>解放できるものはありません。再開できる未完了のダウンロードは 1 週間保持されます。</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>空き領域を増やしています...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>これらのファイルを削除しますか?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>次のファイルが完全に削除されます。&#10;{0}&#10;その他のモデルには影響しません。</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>次のファイルが完全に削除されます。
+{0}
+その他のモデルには影響しません。</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>{0} を解放しました。</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} を解放しました。一部の項目はそのまま残されました。&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} を解放しました。一部の項目はそのまま残されました。
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>空き領域を増やせませんでした: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>モデルを削除できませんでした</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>モデルをそこへ移動</value></data>
@@ -1080,7 +1091,7 @@ F1: このアプリについて</value></data>
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>対応する Lightning LoRA を使用します ({0} ステップ、CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>ローカルの LoRA フォルダーで検出されました (読み取り専用)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} ベースモデル用 (読み取り専用)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; は {1} 用であり、{2} ベースモデルでは使用できません。</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' は {1} 用であり、{2} ベースモデルでは使用できません。</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>読み取り専用</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>音声</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>その他のモデル</value></data>
@@ -1351,7 +1362,7 @@ F1: このアプリについて</value></data>
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>ページ、モデル プロファイル、コマンドを検索... (&gt; コマンド、@ ページ)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>コマンド パレットの検索</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Up/Down キーで選択し、Enter で実行、Esc で閉じます。&gt; を入力するとコマンド、@ を入力するとページが表示されます。</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>&apos;{0}&apos; に一致するコマンドがありません。Esc キーを押して閉じるか、検索をクリアしてください。</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>'{0}' に一致するコマンドがありません。Esc キーを押して閉じるか、検索をクリアしてください。</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>ページ</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>タスク プロファイル</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>アクション</value></data>
@@ -2110,11 +2121,11 @@ F1: このアプリについて</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>このパネルを閉じます</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>別のアプリがグラフィックスカードを使用しているため、ホストは動作を控えめにしています。</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2211,4 +2222,4 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI 互換サーバー</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>ローカル LLM ルーター (OpenAI 互換)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>この PC またはホームネットワーク上で OpenAI API を提供するアプリです。アドレスと、必要な場合はキーを入力してください。</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>バックアップ接続で実行中です。一部のモデルは利用できません。</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>メイン接続とバックアップ接続の両方に到達できません。サーバーを確認して再試行してください。</value></data></root>

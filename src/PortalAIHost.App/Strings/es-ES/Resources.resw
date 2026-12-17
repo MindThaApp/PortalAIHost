@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>No hay nada que liberar. Las descargas sin terminar que aún puede reanudar se conservan durante una semana.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Liberando espacio...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>¿Quitar estos archivos?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Esto elimina de forma permanente:&#10;{0}&#10;El resto de sus modelos no se toca.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Esto elimina de forma permanente:
+{0}
+El resto de sus modelos no se toca.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Se han liberado {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Se han liberado {0}. Algunos elementos siguen donde estaban:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Se han liberado {0}. Algunos elementos siguen donde estaban:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>No se pudo liberar espacio: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>No se pudo quitar el modelo</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Mover mis modelos allí</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Usa el LoRA Lightning correspondiente ({0} pasos, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Encontrado en tu carpeta local de LoRA (solo lectura)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Para modelos base {0} (solo lectura)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>El LoRA &apos;{0}&apos; es para {1} y no puede usarse con un modelo base {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>El LoRA '{0}' es para {1} y no puede usarse con un modelo base {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Solo lectura</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Voz</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Otros modelos</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Buscar una página, un perfil de modelo o un comando… (&gt; comandos, @ páginas)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar en la paleta de comandos</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Usa Arriba/Abajo para elegir, Intro para ejecutar y Esc para cerrar. Escribe &gt; para comandos o @ para páginas.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No hay ningún comando que coincida con &apos;{0}&apos;. Pulsa Esc para cerrar o borra la búsqueda.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No hay ningún comando que coincida con '{0}'. Pulsa Esc para cerrar o borra la búsqueda.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Páginas</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Perfiles de tareas</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Acciones</value></data>
@@ -2118,11 +2121,11 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Cerrar este panel</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Otra aplicación está usando la tarjeta gráfica, así que el host reduce su actividad.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Otra aplicación está usando la tarjeta gráfica, así que el host reduce su actividad.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Otra aplicación está usando la tarjeta gráfica, así que el host reduce su actividad.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>Servidor compatible con OpenAI</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Enrutador LLM local (compatible con OpenAI)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>Una aplicación en este PC o en tu red doméstica que ofrece la API de OpenAI. Introduce su dirección y, si la necesita, su clave.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Ejecutándose en la conexión de respaldo; algunos modelos no están disponibles.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Las conexiones principal y de respaldo no están disponibles. Comprueba los servidores y selecciona Reintentar.</value></data></root>

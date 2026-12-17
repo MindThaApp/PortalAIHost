@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1091,7 +1091,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Menggunakan Lightning LoRA yang cocok ({0} langkah, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Ditemukan di folder LoRA lokal Anda (hanya-baca)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Untuk model dasar {0} (hanya-baca)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; ditujukan untuk {1} dan tidak dapat digunakan dengan model dasar {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' ditujukan untuk {1} dan tidak dapat digunakan dengan model dasar {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Hanya-baca</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Ucapan</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Model lainnya</value></data>
@@ -1362,7 +1362,7 @@ Model Anda yang lain tidak disentuh.</value></data>
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Temukan halaman, profil model, atau perintah… (&gt; perintah, @ halaman)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pencarian palet perintah</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Gunakan Atas/Bawah untuk memilih, Enter untuk menjalankan, Esc untuk menutup. Ketik &gt; untuk perintah atau @ untuk halaman.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Tidak ada perintah yang cocok untuk &apos;{0}&apos;. Tekan Esc untuk menutup atau menghapus pencarian.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Tidak ada perintah yang cocok untuk '{0}'. Tekan Esc untuk menutup atau menghapus pencarian.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Halaman</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Profil tugas</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Tindakan</value></data>
@@ -2121,11 +2121,11 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Tutup panel ini</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aplikasi lain sedang memakai kartu grafis, jadi host mengurangi aktivitasnya.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2222,4 +2222,4 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>Server kompatibel OpenAI</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Router LLM lokal (kompatibel OpenAI)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>Aplikasi di PC ini atau di jaringan rumah Anda yang menyediakan API OpenAI. Masukkan alamat dan kuncinya jika diperlukan.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Berjalan pada koneksi cadangan; beberapa model tidak tersedia.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Koneksi utama dan cadangan tidak dapat dijangkau. Periksa server lalu pilih Coba lagi.</value></data></root>

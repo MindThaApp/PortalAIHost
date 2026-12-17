@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Nie ma nic do zwolnienia. Niedokończone pobrania, które nadal możesz wznowić, są zachowywane przez tydzień.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Zwalnianie miejsca...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Usunąć te pliki?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Trwale zostanie usunięte:&#10;{0}&#10;Pozostałe modele nie zostaną ruszone.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Trwale zostanie usunięte:
+{0}
+Pozostałe modele nie zostaną ruszone.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Zwolniono {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Zwolniono {0}. Niektóre elementy zostały w miejscu:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Zwolniono {0}. Niektóre elementy zostały w miejscu:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Nie udało się zwolnić miejsca: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Nie udało się usunąć modelu</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Przenieś tam moje modele</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Używa pasującej wagi Lightning LoRA ({0} kroków, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Znaleziono w lokalnym folderze LoRA (tylko do odczytu)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Dla modeli bazowych {0} (tylko do odczytu)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; jest przeznaczona dla {1} i nie może być używana z modelem bazowym {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' jest przeznaczona dla {1} i nie może być używana z modelem bazowym {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Tylko do odczytu</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Mowa</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Inne modele</value></data>
@@ -2118,11 +2121,11 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Zamknij ten panel</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Inna aplikacja korzysta z karty graficznej, więc host zwalnia.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Inna aplikacja korzysta z karty graficznej, więc host zwalnia.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Inna aplikacja korzysta z karty graficznej, więc host zwalnia.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>Serwer zgodny z OpenAI</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Lokalny router LLM (zgodny z OpenAI)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>Aplikacja na tym komputerze lub w sieci domowej udostępniająca API OpenAI. Wpisz jej adres i klucz, jeśli jest wymagany.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Działa na połączeniu zapasowym; część modeli jest niedostępna.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Połączenie główne i zapasowe są nieosiągalne. Sprawdź serwery i wybierz Ponów próbę.</value></data></root>

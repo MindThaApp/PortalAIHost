@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>沒有可釋放的項目。您仍可繼續的未完成下載會保留一週。</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>正在釋放空間...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>要移除這些檔案嗎?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>這會永久移除:&#10;{0}&#10;您的其他模型不會被動到。</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>這會永久移除:
+{0}
+您的其他模型不會被動到。</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>已釋放 {0}。</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>已釋放 {0}。部分項目留在原處:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>已釋放 {0}。部分項目留在原處:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>未能釋放空間:{0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>無法移除模型</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>將我的模型移到那裡</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>使用相符的 Lightning LoRA（{0} 步，CFG {1}）</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>在本機 LoRA 資料夾中找到（唯讀）</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>適用於 {0} 基礎模型（唯讀）</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; 適用於 {1}，無法與 {2} 基礎模型搭配使用。</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' 適用於 {1}，無法與 {2} 基礎模型搭配使用。</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>唯讀</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>語音</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>其他模型</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>尋找頁面、模型設定檔或命令… (&gt; 命令、@ 頁面)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>命令面板搜尋</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>使用向上/向下鍵選取，Enter 執行，Esc 關閉。輸入 &gt; 可搜尋命令，或輸入 @ 可搜尋頁面。</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>找不到與 &apos;{0}&apos; 相符的命令。請按 Esc 關閉或清除搜尋內容。</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>找不到與 '{0}' 相符的命令。請按 Esc 關閉或清除搜尋內容。</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>頁面</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>任務設定檔</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>動作</value></data>
@@ -2118,11 +2121,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>關閉此面板</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>另一個應用程式正在使用顯示卡，因此主機正在放慢運作。</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI 相容伺服器</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>本機 LLM 路由器（OpenAI 相容）</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>此電腦或家庭網路中提供 OpenAI API 的應用程式。請輸入位址，如需金鑰請一併填寫。</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>正在使用備援連線執行；部分模型無法使用。</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>主連線與備援連線皆無法連線。請檢查伺服器後選擇重試。</value></data></root>

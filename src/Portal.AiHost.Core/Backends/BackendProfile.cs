@@ -207,7 +207,7 @@ public static class BuiltInProfiles
         Name = "OpenAI-compatible server",
         Auth = BackendAuthKinds.Bearer,
         EmbeddingSupport = true,
-        Notes = "Any app on this PC that serves the OpenAI API. Enter its address and, if it needs one, its key.",
+        Notes = "An app on this PC or on your home network that serves the OpenAI API. Enter its address and, if it needs one, its key.",
     };
 
     /// <summary>Every built-in profile that passed validation (all of them do; a failing one is left out, never trusted).</summary>

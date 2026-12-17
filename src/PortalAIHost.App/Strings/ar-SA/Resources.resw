@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>لا يوجد ما يمكن تحريره. تُحفظ التنزيلات غير المكتملة التي يمكنك استئنافها لمدة أسبوع.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>جارٍ تحرير المساحة...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>هل تريد إزالة هذه الملفات؟</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>يؤدي هذا إلى إزالة ما يلي نهائيًا:&#10;{0}&#10;لا تتأثر نماذجك الأخرى.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>يؤدي هذا إلى إزالة ما يلي نهائيًا:
+{0}
+لا تتأثر نماذجك الأخرى.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>تم تحرير {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>تم تحرير {0}. تُركت بعض العناصر في أماكنها:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>تم تحرير {0}. تُركت بعض العناصر في أماكنها:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>لم يتم تحرير المساحة: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>تعذّرت إزالة النموذج</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>نقل نماذجي إلى هناك</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>يستخدم ملف Lightning LoRA المطابق ({0} خطوات، CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>تم العثور عليه في مجلد LoRA المحلي (للقراءة فقط)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>لنماذج {0} الأساسية (للقراءة فقط)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>ملف LoRA &apos;{0}&apos; مخصص لـ {1} ولا يمكن استخدامه مع نموذج {2} الأساسي.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>ملف LoRA '{0}' مخصص لـ {1} ولا يمكن استخدامه مع نموذج {2} الأساسي.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>للقراءة فقط</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>الكلام</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>نماذج أخرى</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>ابحث عن صفحة أو ملف تعريف نموذج أو أمر… (&gt; للأوامر، @ للصفحات)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>البحث في لوحة الأوامر</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>استخدم سهمي أعلى/أسفل للاختيار، وEnter للتنفيذ، وEsc للإغلاق. اكتب &gt; للأوامر أو @ للصفحات.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>لا يوجد أمر مطابق لـ &apos;{0}&apos;. اضغط Esc للإغلاق أو امسح بحثك.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>لا يوجد أمر مطابق لـ '{0}'. اضغط Esc للإغلاق أو امسح بحثك.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>الصفحات</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>ملفات تعريف المهام</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>الإجراءات</value></data>
@@ -2118,11 +2121,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>إغلاق هذه اللوحة</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>هناك تطبيق آخر يستخدم بطاقة الرسوميات، لذلك يخفف المضيف من نشاطه.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>خادم متوافق مع OpenAI</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>موجّه LLM محلي (متوافق مع OpenAI)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>تطبيق على هذا الكمبيوتر أو على شبكتك المنزلية يوفّر واجهة OpenAI API. أدخل عنوانه والمفتاح إن لزم.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>يعمل عبر الاتصال الاحتياطي؛ بعض النماذج غير متاحة.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>تعذر الوصول إلى الاتصالين الرئيسي والاحتياطي. تحقق من الخوادم ثم اختر إعادة المحاولة.</value></data></root>

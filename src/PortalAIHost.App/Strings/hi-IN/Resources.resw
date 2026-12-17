@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1091,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>मिलान करने वाले Lightning LoRA का उपयोग करता है ({0} चरण, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>आपके स्थानीय LoRA फ़ोल्डर में मिला (केवल पढ़ने के लिए)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} बेस मॉडल के लिए (केवल पढ़ने के लिए)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; {1} के लिए है और इसे {2} बेस मॉडल के साथ उपयोग नहीं किया जा सकता।</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' {1} के लिए है और इसे {2} बेस मॉडल के साथ उपयोग नहीं किया जा सकता।</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>केवल पढ़ने के लिए</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>वाणी</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>अन्य मॉडल</value></data>
@@ -1362,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>पेज, मॉडल प्रोफ़ाइल या कमांड खोजें… (&gt; कमांड, @ पेज)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कमांड पैलेट खोज</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>चुनने के लिए Up/Down, चलाने के लिए Enter और बंद करने के लिए Esc दबाएँ। कमांड के लिए &gt; या पेज के लिए @ टाइप करें।</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>&apos;{0}&apos; के लिए कोई मेल खाता कमांड नहीं है। बंद करने या खोज साफ़ करने के लिए Esc दबाएँ।</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>'{0}' के लिए कोई मेल खाता कमांड नहीं है। बंद करने या खोज साफ़ करने के लिए Esc दबाएँ।</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>पेज</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>कार्य प्रोफ़ाइल</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>क्रियाएँ</value></data>
@@ -2121,11 +2121,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>इस पैनल को बंद करें</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>कोई दूसरा ऐप ग्राफ़िक्स कार्ड का उपयोग कर रहा है, इसलिए होस्ट अपना काम धीमा कर रहा है।</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2222,4 +2222,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI-संगत सर्वर</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>लोकल LLM राउटर (OpenAI-संगत)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>इस पीसी या आपके होम नेटवर्क पर OpenAI API देने वाला ऐप। इसका पता और आवश्यक होने पर कुंजी दर्ज करें।</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>बैकअप कनेक्शन पर चल रहा है; कुछ मॉडल उपलब्ध नहीं हैं।</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>मुख्य और बैकअप दोनों कनेक्शन उपलब्ध नहीं हैं। सर्वर जांचें और पुनः प्रयास चुनें।</value></data></root>

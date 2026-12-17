@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Es gibt nichts freizugeben. Unvollständige Downloads, die Sie noch fortsetzen können, werden eine Woche lang aufbewahrt.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Speicherplatz wird freigegeben...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Diese Dateien entfernen?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Dadurch werden die folgenden Dateien dauerhaft entfernt:&#10;{0}&#10;Ihre anderen Modelle bleiben unberührt.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Dadurch werden die folgenden Dateien dauerhaft entfernt:
+{0}
+Ihre anderen Modelle bleiben unberührt.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>{0} freigegeben.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} freigegeben. Einige Elemente wurden am bisherigen Ort belassen:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} freigegeben. Einige Elemente wurden am bisherigen Ort belassen:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Speicherplatz wurde nicht freigegeben: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Das Modell konnte nicht entfernt werden</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Meine Modelle dorthin verschieben</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Verwendet das passende Lightning-LoRA ({0} Schritte, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Im lokalen LoRA-Ordner gefunden (schreibgeschützt)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Für {0}-Basismodelle (schreibgeschützt)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; ist für {1} gedacht und kann nicht mit einem {2}-Basismodell verwendet werden.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' ist für {1} gedacht und kann nicht mit einem {2}-Basismodell verwendet werden.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Schreibgeschützt</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Sprache</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Andere Modelle</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Seite, Modellprofil oder Befehl suchen… (&gt; Befehle, @ Seiten)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Suche in der Befehlspalette</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Mit Auf/Ab auswählen, mit Enter ausführen und mit Esc schließen. &gt; für Befehle oder @ für Seiten eingeben.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Kein passender Befehl für &apos;{0}&apos;. Drücken Sie Esc, um zu schließen, oder löschen Sie Ihre Suche.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Kein passender Befehl für '{0}'. Drücken Sie Esc, um zu schließen, oder löschen Sie Ihre Suche.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Seiten</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Aufgabenprofile</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Aktionen</value></data>
@@ -2118,11 +2121,11 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Dieses Fenster schließen</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eine andere App nutzt die Grafikkarte, deshalb fährt der Host seine Last zurück.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI-kompatibler Server</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Lokaler LLM-Router (OpenAI-kompatibel)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>Eine App auf diesem PC oder in Ihrem Heimnetzwerk, die die OpenAI-API bereitstellt. Geben Sie die Adresse und bei Bedarf den Schlüssel ein.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Läuft über die Backup-Verbindung; einige Modelle sind nicht verfügbar.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Haupt- und Backup-Verbindung sind nicht erreichbar. Prüfen Sie die Server und wählen Sie Erneut versuchen.</value></data></root>

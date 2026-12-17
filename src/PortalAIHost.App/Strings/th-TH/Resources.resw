@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>ไม่มีอะไรให้เพิ่มพื้นที่ว่าง การดาวน์โหลดที่ไม่เสร็จซึ่งยังทำต่อได้จะถูกเก็บไว้หนึ่งสัปดาห์</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>กำลังเพิ่มพื้นที่ว่าง...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>ลบไฟล์เหล่านี้หรือไม่</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>การดำเนินการนี้จะลบถาวร:&#10;{0}&#10;โมเดลอื่นของคุณจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>การดำเนินการนี้จะลบถาวร:
+{0}
+โมเดลอื่นของคุณจะไม่ถูกแตะต้อง</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว บางรายการถูกเก็บไว้ที่เดิม:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว บางรายการถูกเก็บไว้ที่เดิม:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>ไม่ได้เพิ่มพื้นที่ว่าง: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>ไม่สามารถลบโมเดลได้</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>ย้ายโมเดลของฉันไปที่นั่น</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>ใช้ Lightning LoRA ที่ตรงกัน ({0} ขั้นตอน, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>พบในโฟลเดอร์ LoRA ในเครื่องของคุณ (อ่านอย่างเดียว)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>สำหรับโมเดลพื้นฐาน {0} (อ่านอย่างเดียว)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; ใช้สำหรับ {1} และไม่สามารถใช้ร่วมกับโมเดลพื้นฐาน {2} ได้</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' ใช้สำหรับ {1} และไม่สามารถใช้ร่วมกับโมเดลพื้นฐาน {2} ได้</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>อ่านอย่างเดียว</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>เสียงพูด</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>โมเดลอื่น ๆ</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>ค้นหาหน้า โปรไฟล์โมเดล หรือคำสั่ง… (&gt; คำสั่ง, @ หน้า)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาในพาเลทคำสั่ง</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>ใช้ปุ่มขึ้น/ลงเพื่อเลือก Enter เพื่อรัน Esc เพื่อปิด พิมพ์ &gt; สำหรับคำสั่งหรือ @ สำหรับหน้า</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>ไม่พบคำสั่งที่ตรงกับ &apos;{0}&apos; กด Esc เพื่อปิดหรือล้างคำค้นหา</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>ไม่พบคำสั่งที่ตรงกับ '{0}' กด Esc เพื่อปิดหรือล้างคำค้นหา</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>หน้า</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>โปรไฟล์งาน</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>การกระทำ</value></data>
@@ -2118,11 +2121,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>ปิดแผงนี้</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>มีแอปอื่นกำลังใช้การ์ดจอ โฮสต์จึงลดการทำงานลง</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI-compatible server</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Local LLM router (OpenAI-compatible)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>An app on this PC or on your home network that serves the OpenAI API. Enter its address and, if it needs one, its key.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Running on the backup connection; some models are unavailable.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Main and backup connections are unreachable. Check the servers and select Retry.</value></data></root>

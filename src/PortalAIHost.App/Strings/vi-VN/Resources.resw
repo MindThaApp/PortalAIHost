@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Không có gì để giải phóng. Các lần tải chưa xong mà bạn vẫn có thể tiếp tục sẽ được giữ trong một tuần.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Đang giải phóng dung lượng...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Xóa các tệp này?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Thao tác này xóa vĩnh viễn:&#10;{0}&#10;Các mô hình khác của bạn không bị động đến.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Thao tác này xóa vĩnh viễn:
+{0}
+Các mô hình khác của bạn không bị động đến.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Đã giải phóng {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Đã giải phóng {0}. Một số mục được giữ nguyên vị trí:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Đã giải phóng {0}. Một số mục được giữ nguyên vị trí:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Chưa giải phóng được dung lượng: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Không thể xóa mô hình</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Chuyển mô hình của tôi đến đó</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Dùng Lightning LoRA tương ứng ({0} bước, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Tìm thấy trong thư mục LoRA cục bộ của bạn (chỉ đọc)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Cho mô hình gốc {0} (chỉ đọc)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; dành cho {1} và không thể dùng với mô hình gốc {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' dành cho {1} và không thể dùng với mô hình gốc {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Chỉ đọc</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Giọng nói</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Mô hình khác</value></data>
@@ -1359,7 +1362,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Tìm trang, hồ sơ mô hình hoặc lệnh… (&gt; lệnh, @ trang)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tìm kiếm trong bảng lệnh</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Dùng Phím lên/xuống để chọn, Enter để chạy, Esc để đóng. Gõ &gt; để tìm lệnh hoặc @ để tìm trang.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Không có lệnh nào khớp với &apos;{0}&apos;. Nhấn Esc để đóng hoặc xóa nội dung tìm kiếm.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Không có lệnh nào khớp với '{0}'. Nhấn Esc để đóng hoặc xóa nội dung tìm kiếm.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Trang</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Hồ sơ tác vụ</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Hành động</value></data>
@@ -2118,11 +2121,11 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Đóng bảng này</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Một ứng dụng khác đang dùng card đồ họa, nên máy chủ đang giảm tải.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>OpenAI-compatible server</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Local LLM router (OpenAI-compatible)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>An app on this PC or on your home network that serves the OpenAI API. Enter its address and, if it needs one, its key.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Running on the backup connection; some models are unavailable.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Main and backup connections are unreachable. Check the servers and select Retry.</value></data></root>

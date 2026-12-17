@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Освобождать нечего. Незавершённые загрузки, которые ещё можно продолжить, хранятся неделю.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Освобождение места...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Удалить эти файлы?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Будет безвозвратно удалено:&#10;{0}&#10;Другие ваши модели не затрагиваются.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Будет безвозвратно удалено:
+{0}
+Другие ваши модели не затрагиваются.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Освобождено: {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Освобождено: {0}. Некоторые элементы оставлены на месте:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Освобождено: {0}. Некоторые элементы оставлены на месте:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Место не освобождено: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Не удалось удалить модель</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Переместить туда мои модели</value></data>
@@ -1088,7 +1091,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Использует совместимую Lightning LoRA ({0} шагов, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Найдено в локальной папке LoRA (только чтение)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Для базовых моделей {0} (только чтение)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; предназначена для {1} и несовместима с базовой моделью {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' предназначена для {1} и несовместима с базовой моделью {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Только чтение</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Речь</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Другие модели</value></data>
@@ -2118,11 +2121,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="InfoFlyoutHeaderCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>Закрыть эту панель</value>
   </data>
-  <!-- GPU busy note -->
+  
   <data name="Vm_Perf_GpuBusy" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
   <data name="SettingsGpuBusyBar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Другое приложение использует видеокарту, поэтому хост снижает нагрузку.</value></data>
-  <!-- HomeLab tab -->
+  
   <data name="NavHomeLab.Content" xml:space="preserve"><value>HomeLab</value></data>
   <data name="NavHomeLab.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>HomeLab</value></data>
   <data name="Vm_PalettePageHomeLab" xml:space="preserve"><value>HomeLab</value></data>
@@ -2219,4 +2222,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
-</root>
+<data name="Backend_GenericServerLabel" xml:space="preserve"><value>Сервер, совместимый с OpenAI</value></data><data name="Backend_LocalRouterLabel" xml:space="preserve"><value>Локальный LLM-маршрутизатор (совместимый с OpenAI)</value></data><data name="Backend_GenericNote" xml:space="preserve"><value>Приложение на этом ПК или в домашней сети, предоставляющее OpenAI API. Введите его адрес и ключ, если требуется.</value></data><data name="Backend_BackupBanner" xml:space="preserve"><value>Работает резервное подключение; часть моделей недоступна.</value></data><data name="Backend_BothDownBanner" xml:space="preserve"><value>Основное и резервное подключения недоступны. Проверьте серверы и нажмите «Повторить».</value></data></root>
