@@ -21,6 +21,7 @@ public enum MainProbeOutcomeKind
     ConnectionRefused,
     ServerError5xx,
     Timeout,
+    RequestTooLarge413,
 }
 
 /// <summary>Decision returned by <see cref="LanFailoverCircuitBreaker.EvaluateMainProbe"/>.</summary>
@@ -246,6 +247,14 @@ public sealed class LanFailoverCircuitBreaker
                         RetryMainOnce: true,
                         WaitBeforeRetry: wait,
                         WarningLine: $"Local LLM router is swapping models; retrying in {Math.Ceiling(wait.TotalSeconds):0} s.");
+
+                case MainProbeOutcomeKind.RequestTooLarge413:
+                    // 413 is a client-side size error: never retry and never fail over to backup.
+                    return new MainProbeDecision(
+                        State,
+                        RetryMainOnce: false,
+                        WaitBeforeRetry: null,
+                        WarningLine: "Request too long for the selected model; trim or split the prompt.");
 
                 default:
                     _mainDegraded = false;
