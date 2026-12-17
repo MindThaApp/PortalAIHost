@@ -1,3 +1,4 @@
+using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
 namespace PortalAIHost.App.Tests;
