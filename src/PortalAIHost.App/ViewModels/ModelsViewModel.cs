@@ -661,6 +661,61 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _catalogueUnavailable;
     [ObservableProperty] private bool _hasDownloaded;
     [ObservableProperty] private bool _canOpenFolder;
+    [ObservableProperty] private bool _isLoading;
+    [ObservableProperty] private bool _isHostUnavailable;
+
+    public ModelsStateView PageState => ModelsStateModel.Evaluate(
+        IsLoading,
+        IsHostUnavailable,
+        string.IsNullOrWhiteSpace(ErrorLine) ? null : ErrorLine,
+        CatalogueUnavailable,
+        Downloaded.Count,
+        Catalogue.Count,
+        ProfileRows.Count > 0);
+
+    public string StateStatusText => PageState.State == ModelsPageState.Error
+        ? PageState.DefaultStatusText
+        : ResolveString(PageState.StatusKey, PageState.DefaultStatusText);
+
+    public string StatePrimaryActionLabel => PageState.PrimaryActionKey is { Length: > 0 } key
+        ? ResolveString(key, PageState.DefaultPrimaryActionText ?? "")
+        : PageState.DefaultPrimaryActionText ?? "";
+
+    public bool ShowStateStatusBar => PageState.ShowStatusBar;
+    public bool CanRetry => PageState.CanRetry;
+    public bool ShowStorageCard => PageState.ShowStorageCard;
+    public bool ShowProfilesExpander => PageState.ShowProfilesExpander;
+    public bool ShowBrowseControls => PageState.ShowBrowseControls;
+    public bool ShowMoreHeader => PageState.ShowMoreHeader;
+
+    private string ResolveString(string key, string fallback)
+    {
+        var value = _s.Get(key);
+        return string.IsNullOrWhiteSpace(value) || string.Equals(value, key, StringComparison.Ordinal)
+            ? fallback
+            : value;
+    }
+
+    private void NotifyPageStateChanged()
+    {
+        OnPropertyChanged(nameof(PageState));
+        OnPropertyChanged(nameof(StateStatusText));
+        OnPropertyChanged(nameof(StatePrimaryActionLabel));
+        OnPropertyChanged(nameof(ShowStateStatusBar));
+        OnPropertyChanged(nameof(CanRetry));
+        OnPropertyChanged(nameof(ShowStorageCard));
+        OnPropertyChanged(nameof(ShowProfilesExpander));
+        OnPropertyChanged(nameof(ShowBrowseControls));
+        OnPropertyChanged(nameof(ShowMoreHeader));
+    }
+
+    partial void OnIsLoadingChanged(bool value) => NotifyPageStateChanged();
+    partial void OnIsHostUnavailableChanged(bool value) => NotifyPageStateChanged();
+    partial void OnErrorLineChanged(string value) => NotifyPageStateChanged();
+    partial void OnCatalogueUnavailableChanged(bool value) => NotifyPageStateChanged();
+
+    [RelayCommand]
+    private Task RetryAsync() => LoadAsync();
 
     /// <summary>Why the last removal failed; the row was put back as it was.</summary>
     [ObservableProperty] private string _removeFailure = "";
@@ -770,6 +825,12 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
     public async Task LoadAsync()
     {
+        _ui.Post(() =>
+        {
+            IsLoading = true;
+            IsHostUnavailable = false;
+            ErrorLine = "";
+        });
         try
         {
             var view = await _shell.Host.ListModelsAsync().ConfigureAwait(false);
@@ -777,11 +838,25 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => { Clear(); ErrorLine = _s.Get("Vm_NoHostTitle"); });
+            _ui.Post(() =>
+            {
+                Clear();
+                IsLoading = false;
+                IsHostUnavailable = true;
+                ErrorLine = _s.Get("Vm_NoHostTitle");
+                NotifyPageStateChanged();
+            });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => { Clear(); ErrorLine = ex.Message; });
+            _ui.Post(() =>
+            {
+                Clear();
+                IsLoading = false;
+                IsHostUnavailable = false;
+                ErrorLine = ex.Message;
+                NotifyPageStateChanged();
+            });
         }
     }
 
@@ -796,6 +871,8 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
 
     private void Fill(ModelCatalogView view)
     {
+        IsLoading = false;
+        IsHostUnavailable = false;
         ErrorLine = "";
         CatalogueUnavailable = !view.CatalogueAvailable;
         Clear();
@@ -830,6 +907,7 @@ public sealed partial class ModelsViewModel : ObservableObject, IDisposable
         HasExisting = ExistingCopyLine.Length > 0;
         HasUpgrade = UpgradeLine.Length > 0;
         ApplyOrphanSplits(view.OrphanSplitCount);
+        NotifyPageStateChanged();
     }
 
     private void OnProgress(DownloadProgressEvent e) => _ui.Post(() =>

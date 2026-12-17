@@ -444,7 +444,11 @@
                     </StackPanel>
                 </Grid>
             </Border>
-            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" TextWrapping="Wrap" />
+            <InfoBar x:Name="ModelsStateBar" IsOpen="{x:Bind ViewModel.ShowStateStatusBar, Mode=OneWay}" Message="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" Severity="Warning" IsClosable="False">
+                <InfoBar.ActionButton>
+                    <Button Content="{x:Bind ViewModel.StatePrimaryActionLabel, Mode=OneWay}" Command="{x:Bind ViewModel.RetryCommand}" Visibility="{x:Bind ViewModel.CanRetry, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
             <InfoBar
                 x:Uid="ModelsRemoveFailedBar"
                 Severity="Error"
@@ -502,11 +506,6 @@
                 </InfoBar.ActionButton>
             </InfoBar>
             <InfoBar
-                x:Uid="ModelsCatalogueBar"
-                Severity="Warning"
-                IsClosable="False"
-                IsOpen="{x:Bind ViewModel.CatalogueUnavailable, Mode=OneWay}" />
-            <InfoBar
                 x:Uid="ModelsExistingBar"
                 Severity="Success"
                 IsClosable="False"
@@ -541,7 +540,7 @@
                 IsOpen="{x:Bind ViewModel.HasOrphanSplitFixed, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.OrphanSplitFixedLine, Mode=OneWay}" />
 
-            <Border Style="{StaticResource CardBorder}">
+            <Border Style="{StaticResource CardBorder}" Visibility="{x:Bind ViewModel.ShowStorageCard, Mode=OneWay}">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind ViewModel.StorageLine, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <ctl:ChipWrap Spacing="8">
@@ -621,7 +620,7 @@
                 </StackPanel>
             </Border>
 
-            <Expander x:Uid="ModelsProfilesExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False">
+            <Expander x:Uid="ModelsProfilesExpander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="False" Visibility="{x:Bind ViewModel.ShowProfilesExpander, Mode=OneWay}">
                 <Expander.Header>
                     <Grid ColumnSpacing="10" Padding="0,6">
                         <Grid.ColumnDefinitions>
@@ -655,19 +654,21 @@
                 </ItemsControl>
             </StackPanel>
 
-            <TextBox x:Uid="ModelsSearch" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <ItemsRepeater x:Name="ModelCategoryChips" ItemsSource="{x:Bind ViewModel.Chips}" ItemTemplate="{StaticResource ModelChipTemplate}" ctl:ListWrapNavigation.IsEnabled="True">
-                <ItemsRepeater.Layout>
-                    <UniformGridLayout MinItemWidth="104" MinRowSpacing="6" MinColumnSpacing="6" ItemsStretch="None" />
-                </ItemsRepeater.Layout>
-            </ItemsRepeater>
-            <TextBlock x:Uid="ModelsNoMatches" Visibility="{x:Bind ViewModel.NoMatches, Mode=OneWay}" TextWrapping="Wrap" />
+            <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.ShowBrowseControls, Mode=OneWay}">
+                <TextBox x:Uid="ModelsSearch" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ItemsRepeater x:Name="ModelCategoryChips" ItemsSource="{x:Bind ViewModel.Chips}" ItemTemplate="{StaticResource ModelChipTemplate}" ctl:ListWrapNavigation.IsEnabled="True">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout MinItemWidth="104" MinRowSpacing="6" MinColumnSpacing="6" ItemsStretch="None" />
+                    </ItemsRepeater.Layout>
+                </ItemsRepeater>
+                <TextBlock x:Uid="ModelsNoMatches" Visibility="{x:Bind ViewModel.NoMatches, Mode=OneWay}" TextWrapping="Wrap" />
 
-            <TextBlock x:Uid="ModelsDownloadedHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasDownloadedShown, Mode=OneWay}" AutomationProperties.HeadingLevel="Level2" />
-            <ItemsControl x:Name="DownloadedModelsList" ItemsSource="{x:Bind ViewModel.DownloadedShown}" ItemTemplate="{StaticResource ModelRowTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
+                <TextBlock x:Uid="ModelsDownloadedHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.HasDownloadedShown, Mode=OneWay}" AutomationProperties.HeadingLevel="Level2" />
+                <ItemsControl x:Name="DownloadedModelsList" ItemsSource="{x:Bind ViewModel.DownloadedShown}" ItemTemplate="{StaticResource ModelRowTemplate}" ctl:ListWrapNavigation.IsEnabled="True" />
 
-            <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}" ItemTemplate="{StaticResource ModelGroupTemplate}" />
+                <TextBlock x:Uid="ModelsMoreHeader" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="{x:Bind ViewModel.ShowMoreHeader, Mode=OneWay}" AutomationProperties.HeadingLevel="Level2" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Groups}" ItemTemplate="{StaticResource ModelGroupTemplate}" />
+            </StackPanel>
             </StackPanel>
 
             <ctl:ContextualAppSuggestionBar Suggestions="{x:Bind ViewModel.ContextualApps}" />
