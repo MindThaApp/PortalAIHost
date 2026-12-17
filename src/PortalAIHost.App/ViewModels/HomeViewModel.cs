@@ -72,7 +72,18 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     /// <summary>The "All good" / "N things need attention" card.</summary>
     public HealthViewModel Health { get; }
 
-    // Which block is on screen.
+    // Which block is on screen (derived from HomeStateModel).
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanTryIt))]
+    private HomePageStatus _pageStatus = HomeStateModel.Evaluate(
+        hostConnected: false,
+        hostStarting: false,
+        hideLocalModel: false,
+        hasInstalledChatModel: false,
+        loadingCatalogue: true,
+        catalogueUnavailable: false,
+        hasRecommendation: false);
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanTryIt))]
     private bool _noHost;
@@ -233,6 +244,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             {
                 CatalogueUnavailable = true;
                 HasRecommendation = false;
+                RefreshPageStatus();
                 return;
             }
             Fill(view);
@@ -266,6 +278,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         }
 
         UpdateDownloadsChip();
+        RefreshPageStatus();
     }
 
     private void UpdateDownloadsChip()
@@ -298,6 +311,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     {
         CatalogueUnavailable = false;
         LoadingCatalogue = true;
+        RefreshPageStatus();
         return LoadAsync();
     }
 
@@ -313,6 +327,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         }
 
         UpdateDownloadsChip();
+        RefreshPageStatus();
     });
 
     /// <summary>An app was allowed or denied: read the connected apps again so the count is right straight away.</summary>
@@ -328,21 +343,44 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         if (hadModel != ShowInstalled || (!_loaded && _shell.Snapshot.Connected)) _ = LoadAsync();
     }
 
+    private void RefreshPageStatus()
+    {
+        var snap = _shell.Snapshot;
+        var hasModel = false;
+        if (snap.Status is { } st)
+        {
+            st.Models.TryGetValue(ModelKinds.Chat, out var chat);
+            hasModel = chat is not null && chat.State != ModelStates.NotInstalled && !string.IsNullOrEmpty(chat.DisplayName);
+        }
+
+        var status = HomeStateModel.Evaluate(
+            hostConnected: snap.Connected,
+            hostStarting: _shell.Starting,
+            hideLocalModel: Link.HideLocalModel,
+            hasInstalledChatModel: hasModel,
+            loadingCatalogue: LoadingCatalogue,
+            catalogueUnavailable: CatalogueUnavailable,
+            hasRecommendation: HasRecommendation);
+
+        PageStatus = status;
+        NoHost = status.ShowNoHostCard;
+        CanStart = status.CanStartHost;
+        ShowOnboarding = status.ShowOnboardingCard;
+        ShowInstalled = status.ShowInstalledCard;
+    }
+
     private void Update()
     {
         var snap = _shell.Snapshot;
         if (snap.Connected || _eventsFeedSource is not null) RefreshEventsFeed();
         else if (_eventsFeedSource is null) ApplyEventsFeed(false, []);
-        NoHost = !snap.Connected;
         SafeMode = snap.Connected && snap.SafeMode;
         StoreProblem = snap.Connected ? snap.StoreProblem ?? "" : "";
         HasStoreProblem = StoreProblem.Length > 0;
         StartMessage = _shell.StartMessage;
-        CanStart = !_shell.Starting;
+        RefreshPageStatus();
         if (snap.Status is not { } st)
         {
-            ShowOnboarding = false;
-            ShowInstalled = false;
             UpgradeAvailable = false;
             StatusTitle = _s.Get("Vm_NoHostTitle");
             StatusDetail = _s.Get("Vm_NoHostBody");
@@ -350,9 +388,6 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         }
         st.Models.TryGetValue(ModelKinds.Chat, out var chat);
         var hasModel = chat is not null && chat.State != ModelStates.NotInstalled && !string.IsNullOrEmpty(chat.DisplayName);
-        var hideLocal = Link.HideLocalModel;
-        ShowInstalled = hasModel && !hideLocal;
-        ShowOnboarding = !hasModel && !hideLocal;
         UpgradeAvailable = hasModel && st.UpgradeAvailable;
         StatusTitle = _s.Get(st.State switch
         {
