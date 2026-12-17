@@ -46,54 +46,84 @@ public sealed class LanBackendFailoverTests
         Assert.DoesNotContain("AI Max", byHealth, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
-    public void CircuitBreaker_TripsAfterTwoFailures_AndRestoresAfterThreeHealthyPolls()
+    [Theory]
+    [InlineData(MainProbeOutcomeKind.ConnectionRefused)]
+    [InlineData(MainProbeOutcomeKind.ServerError5xx)]
+    [InlineData(MainProbeOutcomeKind.Timeout)]
+    public void Failover_Refused5xxOrTimeout_RetriesOnceAfter2s_ThenSwitchesToBackup(MainProbeOutcomeKind failure)
     {
         var breaker = new LanFailoverCircuitBreaker();
-        Assert.Equal(LanFailoverState.Main, breaker.State);
-        Assert.Equal(TimeSpan.FromSeconds(15), breaker.NextPollInterval);
 
-        // 1st failure stays Main
-        Assert.Equal(LanFailoverState.Main, breaker.RecordMainFailure(backupHealthy: true));
-        // 2nd failure trips to Backup + backoff increases
-        Assert.Equal(LanFailoverState.Backup, breaker.RecordMainFailure(backupHealthy: true));
+        var first = breaker.EvaluateMainProbe(failure, backupHealthy: true, backupLoadedModelCount: 1);
+        Assert.Equal(LanFailoverState.Main, first.NextState);
+        Assert.True(first.RetryMainOnce);
+        Assert.Equal(TimeSpan.FromSeconds(2), first.WaitBeforeRetry);
+
+        var second = breaker.EvaluateMainProbe(failure, backupHealthy: true, backupLoadedModelCount: 1);
+        Assert.Equal(LanFailoverState.Backup, second.NextState);
+        Assert.False(second.RetryMainOnce);
         Assert.True(breaker.NextPollInterval > LanFailoverCircuitBreaker.BasePollInterval);
+    }
 
-        // 1st and 2nd healthy polls keep Backup
-        Assert.Equal(LanFailoverState.Backup, breaker.RecordMainSuccess());
-        Assert.Equal(LanFailoverState.Backup, breaker.RecordMainSuccess());
-        // 3rd consecutive healthy poll restores Main
-        Assert.Equal(LanFailoverState.Main, breaker.RecordMainSuccess());
+    [Fact]
+    public void RouterHealth_Degraded_StaysMainWithWarningLine()
+    {
+        var payload = RouterHealthPayload.TryParse("""{"status":"degraded","default_loaded":true,"npu_ok":false,"mem_available_gb":18.4,"rules_version":"v3","uptime_s":420}""");
+        Assert.NotNull(payload);
+        Assert.Equal(MainProbeOutcomeKind.Degraded, payload!.ToOutcomeKind());
+
+        var breaker = new LanFailoverCircuitBreaker();
+        var decision = breaker.EvaluateMainProbe(payload.ToOutcomeKind());
+        Assert.Equal(LanFailoverState.Main, decision.NextState);
+        Assert.False(decision.RetryMainOnce);
+        Assert.NotNull(decision.WarningLine);
+
+        var status = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
+        Assert.Equal(LanFailoverState.Main, status.State);
+        Assert.Contains("degraded", status.StatusLine, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void RouterHealth_SwappingWithRetryAfter_WaitsWithoutFailingOver()
+    {
+        var payload = RouterHealthPayload.TryParse("""{"status":"swapping","default_loaded":false,"npu_ok":true,"lease":"vision-1"}""");
+        Assert.NotNull(payload);
+        Assert.Equal(MainProbeOutcomeKind.Swapping, payload!.ToOutcomeKind());
+
+        var breaker = new LanFailoverCircuitBreaker();
+        var decision = breaker.EvaluateMainProbe(payload.ToOutcomeKind(), retryAfterHeader: "6");
+        Assert.Equal(LanFailoverState.Main, decision.NextState);
+        Assert.True(decision.RetryMainOnce);
+        Assert.Equal(TimeSpan.FromSeconds(6), decision.WaitBeforeRetry);
+    }
+
+    [Fact]
+    public void Recovery_RestoresMainAfterThreeConsecutiveHealthyPolls()
+    {
+        var breaker = new LanFailoverCircuitBreaker();
+        breaker.EvaluateMainProbe(MainProbeOutcomeKind.ConnectionRefused);
+        breaker.EvaluateMainProbe(MainProbeOutcomeKind.ConnectionRefused);
+        Assert.Equal(LanFailoverState.Backup, breaker.State);
+
+        Assert.Equal(LanFailoverState.Backup, breaker.EvaluateMainProbe(MainProbeOutcomeKind.Up).NextState);
+        Assert.Equal(LanFailoverState.Backup, breaker.EvaluateMainProbe(MainProbeOutcomeKind.Up).NextState);
+        Assert.Equal(LanFailoverState.Main, breaker.EvaluateMainProbe(MainProbeOutcomeKind.Up).NextState);
         Assert.Equal(LanFailoverCircuitBreaker.BasePollInterval, breaker.NextPollInterval);
     }
 
     [Fact]
-    public void CircuitBreaker_StatusCoversAllFourStates()
+    public void BackupWithNoLoadedModels_ReportsBothDownWithHonestCause()
     {
         var breaker = new LanFailoverCircuitBreaker();
-        var mainStatus = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
-        Assert.Equal(LanFailoverState.Main, mainStatus.State);
-        Assert.True(mainStatus.CanSendRequests);
-        Assert.True(mainStatus.AllowModelLoadOrSwap);
+        breaker.EvaluateMainProbe(MainProbeOutcomeKind.ConnectionRefused, backupHealthy: true, backupLoadedModelCount: 0);
+        var tripped = breaker.EvaluateMainProbe(MainProbeOutcomeKind.ConnectionRefused, backupHealthy: true, backupLoadedModelCount: 0);
 
-        breaker.BeginSwitch();
-        var switching = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
-        Assert.Equal(LanFailoverState.Switching, switching.State);
-        Assert.False(switching.CanSendRequests);
-        breaker.EndSwitch();
-
-        breaker.RecordMainFailure(backupHealthy: true);
-        breaker.RecordMainFailure(backupHealthy: true);
-        var backup = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
-        Assert.Equal(LanFailoverState.Backup, backup.State);
-        Assert.Contains("Running on the backup connection", backup.BannerText);
-        Assert.False(backup.AllowModelLoadOrSwap);
-
-        breaker.SetBackupHealth(false);
-        var down = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
-        Assert.Equal(LanFailoverState.BothDown, down.State);
-        Assert.False(down.CanSendRequests);
-        Assert.True(down.CanRetry);
+        Assert.Equal(LanFailoverState.BothDown, tripped.NextState);
+        var status = breaker.GetStatus(BackendDisplayNaming.LocalRouterLabel, "LM Studio");
+        Assert.Equal(LanFailoverState.BothDown, status.State);
+        Assert.False(status.CanSendRequests);
+        Assert.True(status.CanRetry);
+        Assert.Contains("no models loaded", status.StatusLine, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -101,6 +131,9 @@ public sealed class LanBackendFailoverTests
     {
         using var guard = new SafeModeBackupGuard(maxPromptChars: 1000);
         string[] loaded = ["qwen2.5-7b"];
+
+        Assert.False(guard.TryValidateRequest("qwen2.5-7b", [], 100, out var noneErr));
+        Assert.Contains("no models loaded", noneErr, StringComparison.OrdinalIgnoreCase);
 
         Assert.True(guard.TryValidateRequest("qwen2.5-7b", loaded, 500, out var okErr));
         Assert.Null(okErr);

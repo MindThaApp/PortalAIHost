@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace Portal.AiHost.Core.Backends;
 
@@ -9,6 +10,71 @@ public enum LanFailoverState
     Switching,
     Backup,
     BothDown,
+}
+
+/// <summary>Failure / health probe outcomes from the main LAN OpenAI-compatible server.</summary>
+public enum MainProbeOutcomeKind
+{
+    Up,
+    Degraded,
+    Swapping,
+    ConnectionRefused,
+    ServerError5xx,
+    Timeout,
+}
+
+/// <summary>Decision returned by <see cref="LanFailoverCircuitBreaker.EvaluateMainProbe"/>.</summary>
+public sealed record MainProbeDecision(
+    LanFailoverState NextState,
+    bool RetryMainOnce,
+    TimeSpan? WaitBeforeRetry,
+    string? WarningLine);
+
+/// <summary>Parsed <c>GET /aimax/health</c> payload (HTTP 200 always).</summary>
+public sealed record RouterHealthPayload(
+    string Status,
+    bool DefaultLoaded,
+    bool NpuOk,
+    string? Lease,
+    double? MemAvailableGb,
+    string? RulesVersion,
+    double? UptimeSeconds)
+{
+    public MainProbeOutcomeKind ToOutcomeKind() => Status.Trim().ToLowerInvariant() switch
+    {
+        "up" => MainProbeOutcomeKind.Up,
+        "degraded" => MainProbeOutcomeKind.Degraded,
+        "swapping" => MainProbeOutcomeKind.Swapping,
+        _ => MainProbeOutcomeKind.Degraded,
+    };
+
+    public static RouterHealthPayload? TryParse(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object) return null;
+            if (!root.TryGetProperty("status", out var statusEl) || statusEl.ValueKind != JsonValueKind.String)
+            {
+                return null;
+            }
+
+            return new RouterHealthPayload(
+                Status: statusEl.GetString() ?? "degraded",
+                DefaultLoaded: root.TryGetProperty("default_loaded", out var dl) && dl.ValueKind == JsonValueKind.True,
+                NpuOk: root.TryGetProperty("npu_ok", out var npu) && npu.ValueKind == JsonValueKind.True,
+                Lease: root.TryGetProperty("lease", out var lease) && lease.ValueKind == JsonValueKind.String ? lease.GetString() : null,
+                MemAvailableGb: root.TryGetProperty("mem_available_gb", out var mem) && mem.ValueKind == JsonValueKind.Number ? mem.GetDouble() : null,
+                RulesVersion: root.TryGetProperty("rules_version", out var rv) && rv.ValueKind == JsonValueKind.String ? rv.GetString() : null,
+                UptimeSeconds: root.TryGetProperty("uptime_s", out var up) && up.ValueKind == JsonValueKind.Number ? up.GetDouble() : null);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
 }
 
 /// <summary>Snapshot of the failover status for UI binding and status lines.</summary>
@@ -45,7 +111,7 @@ public static class BackendDisplayNaming
     }
 }
 
-/// <summary>Parses HTTP <c>Retry-After</c> header values (delta-seconds) for 503 failover backoff.</summary>
+/// <summary>Parses HTTP <c>Retry-After</c> header values (delta-seconds) for 503 / swapping wait.</summary>
 public static class RetryAfterPolicy
 {
     public static readonly TimeSpan DefaultMaxWait = TimeSpan.FromSeconds(15);
@@ -70,13 +136,17 @@ public static class RetryAfterPolicy
 
 /// <summary>
 /// Circuit breaker for a main LAN OpenAI-compatible backend with a safe-mode backup (e.g. direct LM Studio).
-/// Polls every 15 s; 2 consecutive main failures trip to Backup; 3 consecutive main successes restore Main;
-/// exponential backoff on repeated failures so the host never hammers a down server.
+/// Measured router timings:
+/// - <c>GET /aimax/health</c>: <c>up</c> stays Main; <c>degraded</c> stays Main with a warning line; <c>swapping</c> waits (honours <c>Retry-After</c>) without failing over.
+/// - Connection refused / 5xx / timeout: retry once after 2 s (router crash recovery ~1.3 s), then switch to Backup.
+/// - On Backup: if backup has 0 loaded models, state is <c>BothDown</c> with the real cause.
+/// - Recovery: 15 s poll; 3 consecutive healthy polls restore Main; exponential backoff on repeated failures.
 /// </summary>
 public sealed class LanFailoverCircuitBreaker
 {
     public static readonly TimeSpan BasePollInterval = TimeSpan.FromSeconds(15);
     public static readonly TimeSpan MaxBackoffInterval = TimeSpan.FromMinutes(2);
+    public static readonly TimeSpan RetryOnceDelay = TimeSpan.FromSeconds(2);
     public const int FailuresToTrip = 2;
     public const int SuccessesToRestore = 3;
 
@@ -84,7 +154,9 @@ public sealed class LanFailoverCircuitBreaker
     private int _consecutiveMainFailures;
     private int _consecutiveMainSuccesses;
     private bool _mainUp = true;
+    private bool _mainDegraded;
     private bool _backupUp = true;
+    private int _backupLoadedModelCount = 1;
     private bool _switching;
 
     public LanFailoverState State
@@ -95,7 +167,9 @@ public sealed class LanFailoverCircuitBreaker
             {
                 if (_switching) return LanFailoverState.Switching;
                 if (_mainUp) return LanFailoverState.Main;
-                return _backupUp ? LanFailoverState.Backup : LanFailoverState.BothDown;
+                return _backupUp && _backupLoadedModelCount > 0
+                    ? LanFailoverState.Backup
+                    : LanFailoverState.BothDown;
             }
         }
     }
@@ -119,51 +193,92 @@ public sealed class LanFailoverCircuitBreaker
         }
     }
 
-    public LanFailoverState RecordMainFailure(bool backupHealthy = true)
+    /// <summary>
+    /// Evaluates one probe/request outcome from the main backend using measured router timings:
+    /// - <c>Up</c>: healthy (3 consecutive healthy polls restore Main from Backup).
+    /// - <c>Degraded</c>: stays on Main with a warning line (does not trip to Backup).
+    /// - <c>Swapping</c>: waits for <c>Retry-After</c> (default 2 s), does not fail over.
+    /// - <c>ConnectionRefused</c> / <c>ServerError5xx</c> / <c>Timeout</c>: 1st hit retries once after 2 s; 2nd hit switches to Backup (or BothDown if backup is down or has 0 loaded models).
+    /// </summary>
+    public MainProbeDecision EvaluateMainProbe(
+        MainProbeOutcomeKind outcome,
+        string? retryAfterHeader = null,
+        bool backupHealthy = true,
+        int backupLoadedModelCount = 1)
     {
         lock (_gate)
         {
             _backupUp = backupHealthy;
-            _consecutiveMainSuccesses = 0;
-            _consecutiveMainFailures++;
-            if (_consecutiveMainFailures >= FailuresToTrip)
-            {
-                _mainUp = false;
-                _switching = false;
-            }
+            _backupLoadedModelCount = Math.Max(0, backupLoadedModelCount);
 
-            return State;
+            switch (outcome)
+            {
+                case MainProbeOutcomeKind.Up:
+                    _mainDegraded = false;
+                    _consecutiveMainFailures = 0;
+                    if (!_mainUp)
+                    {
+                        _consecutiveMainSuccesses++;
+                        if (_consecutiveMainSuccesses >= SuccessesToRestore)
+                        {
+                            _mainUp = true;
+                            _switching = false;
+                            _consecutiveMainSuccesses = 0;
+                        }
+                    }
+
+                    return new MainProbeDecision(State, RetryMainOnce: false, WaitBeforeRetry: null, WarningLine: null);
+
+                case MainProbeOutcomeKind.Degraded:
+                    _mainDegraded = true;
+                    _consecutiveMainFailures = 0;
+                    return new MainProbeDecision(
+                        State,
+                        RetryMainOnce: false,
+                        WaitBeforeRetry: null,
+                        WarningLine: "Local LLM router is degraded; staying on main connection.");
+
+                case MainProbeOutcomeKind.Swapping:
+                    _consecutiveMainFailures = 0;
+                    var wait = RetryAfterPolicy.ParseDelay(retryAfterHeader) ?? RetryOnceDelay;
+                    return new MainProbeDecision(
+                        State,
+                        RetryMainOnce: true,
+                        WaitBeforeRetry: wait,
+                        WarningLine: $"Local LLM router is swapping models; retrying in {Math.Ceiling(wait.TotalSeconds):0} s.");
+
+                default:
+                    _mainDegraded = false;
+                    _consecutiveMainSuccesses = 0;
+                    _consecutiveMainFailures++;
+                    if (_consecutiveMainFailures < FailuresToTrip)
+                    {
+                        return new MainProbeDecision(
+                            State,
+                            RetryMainOnce: true,
+                            WaitBeforeRetry: RetryOnceDelay,
+                            WarningLine: null);
+                    }
+
+                    _mainUp = false;
+                    _switching = false;
+                    return new MainProbeDecision(State, RetryMainOnce: false, WaitBeforeRetry: null, WarningLine: null);
+            }
         }
     }
 
-    public LanFailoverState RecordMainSuccess()
-    {
-        lock (_gate)
-        {
-            _consecutiveMainFailures = 0;
-            if (_mainUp)
-            {
-                _consecutiveMainSuccesses = 0;
-                return LanFailoverState.Main;
-            }
+    public LanFailoverState RecordMainFailure(bool backupHealthy = true, int backupLoadedModelCount = 1) =>
+        EvaluateMainProbe(MainProbeOutcomeKind.ConnectionRefused, null, backupHealthy, backupLoadedModelCount).NextState;
 
-            _consecutiveMainSuccesses++;
-            if (_consecutiveMainSuccesses >= SuccessesToRestore)
-            {
-                _mainUp = true;
-                _switching = false;
-                _consecutiveMainSuccesses = 0;
-            }
+    public LanFailoverState RecordMainSuccess() =>
+        EvaluateMainProbe(MainProbeOutcomeKind.Up).NextState;
 
-            return State;
-        }
-    }
-
-    public void SetBackupHealth(bool healthy)
+    public void SetBackupHealth(bool healthy, int loadedModelCount = 1)
     {
         lock (_gate)
         {
             _backupUp = healthy;
+            _backupLoadedModelCount = Math.Max(0, loadedModelCount);
         }
     }
 
@@ -185,14 +300,25 @@ public sealed class LanFailoverCircuitBreaker
 
     public LanFailoverStatus GetStatus(string mainLabel, string backupLabel)
     {
-        var state = State;
+        LanFailoverState state;
+        bool degraded;
+        bool backupUp;
+        int backupLoaded;
+        lock (_gate)
+        {
+            state = State;
+            degraded = _mainDegraded;
+            backupUp = _backupUp;
+            backupLoaded = _backupLoadedModelCount;
+        }
+
         return state switch
         {
             LanFailoverState.Main => new LanFailoverStatus(
                 state,
                 mainLabel,
-                $"Connected to {mainLabel}.",
-                BannerText: null,
+                degraded ? $"Connected to {mainLabel} (degraded)." : $"Connected to {mainLabel}.",
+                BannerText: degraded ? "Local LLM router is degraded; staying on main connection." : null,
                 CanSendRequests: true,
                 CanRetry: false,
                 AllowModelLoadOrSwap: true),
@@ -218,8 +344,12 @@ public sealed class LanFailoverCircuitBreaker
             _ => new LanFailoverStatus(
                 LanFailoverState.BothDown,
                 string.Empty,
-                "Main and backup connections are unreachable.",
-                BannerText: "Both connections are down. Check the servers and select Retry.",
+                backupUp && backupLoaded == 0
+                    ? $"Main connection is unavailable and {backupLabel} has no models loaded."
+                    : "Main and backup connections are unreachable.",
+                BannerText: backupUp && backupLoaded == 0
+                    ? $"Load a model in {backupLabel} or check the main server, then select Retry."
+                    : "Both connections are down. Check the servers and select Retry.",
                 CanSendRequests: false,
                 CanRetry: true,
                 AllowModelLoadOrSwap: false),
@@ -229,7 +359,7 @@ public sealed class LanFailoverCircuitBreaker
 
 /// <summary>
 /// Safe-mode guard for the backup connection (direct LM Studio):
-/// never loads/unloads/swaps models, refuses requests for models not already loaded,
+/// never loads/unloads/swaps models, lists <c>/v1/models</c> first and offers only already-loaded models,
 /// caps prompt size, and runs at most one request at a time.
 /// </summary>
 public sealed class SafeModeBackupGuard : IDisposable
@@ -250,6 +380,12 @@ public sealed class SafeModeBackupGuard : IDisposable
         int promptChars,
         out string? refusalReason)
     {
+        if (alreadyLoadedModelIds.Count == 0)
+        {
+            refusalReason = "The backup connection has no models loaded; safe mode does not load models on demand.";
+            return false;
+        }
+
         if (string.IsNullOrWhiteSpace(requestedModelId) ||
             !alreadyLoadedModelIds.Contains(requestedModelId, StringComparer.OrdinalIgnoreCase))
         {
