@@ -15,6 +15,7 @@ public sealed partial class DevicesSettings : UserControl, ISettingsTopic
         viewModel.PropertyChanged += OnViewModelChanged;
         Unloaded += (_, _) => viewModel.PropertyChanged -= OnViewModelChanged;
         ShowSeverity();
+        ShowStateSeverity();
         ShowQr();
     }
 
@@ -25,8 +26,14 @@ public sealed partial class DevicesSettings : UserControl, ISettingsTopic
     private void OnViewModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(SettingsViewModel.MessageKind)) ShowSeverity();
+        if (e.PropertyName is nameof(SettingsViewModel.IsDevicesStateStatusError) or nameof(SettingsViewModel.IsDevicesStateStatusWarning)) ShowStateSeverity();
         if (e.PropertyName == nameof(SettingsViewModel.PairingQrText)) ShowQr();
     }
+
+    private void ShowStateSeverity() => DevicesStateStatusBar.Severity =
+        ViewModel.IsDevicesStateStatusError ? InfoBarSeverity.Error
+        : ViewModel.IsDevicesStateStatusWarning ? InfoBarSeverity.Warning
+        : InfoBarSeverity.Informational;
 
     private void ShowSeverity() => RemoteResultBar.Severity = ViewModel.MessageKind switch
     {

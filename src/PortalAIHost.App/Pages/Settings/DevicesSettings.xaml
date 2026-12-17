@@ -5,6 +5,21 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="12">
+        <InfoBar x:Name="DevicesStateStatusBar"
+                 IsOpen="{x:Bind ViewModel.ShowDevicesStateStatusBar, Mode=OneWay}"
+                 Message="{x:Bind ViewModel.DevicesStateStatusText, Mode=OneWay}"
+                 IsClosable="False">
+            <InfoBar.ActionButton>
+                <Button x:Name="DevicesStatePrimaryBtn"
+                        Content="{x:Bind ViewModel.DevicesPrimaryActionLabel, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.RunDevicesPrimaryActionCommand}"
+                        Visibility="{x:Bind ViewModel.HasDevicesPrimaryAction, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.DevicesPrimaryActionTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind ViewModel.DevicesPrimaryActionTooltip, Mode=OneWay}"
+                        Style="{StaticResource AccentButtonStyle}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
         <!-- Let other devices use this PC, and pair a new one. -->
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="16">
@@ -16,7 +31,12 @@
                     </Grid>
                 </ctl:SettingRow>
                 <ctl:TipRow HelpKey="SettingsRemoteHelp" SubjectKey="SettingsRemoteEnabled">
-                    <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsRemoteEnabled" IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.Available, Mode=OneWay}" />
+                    <Border Background="Transparent" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesRemoteToggleTooltip, Mode=OneWay}">
+                        <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsRemoteEnabled"
+                                      IsOn="{x:Bind ViewModel.RemoteEnabled, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.CanToggleDevicesRemote, Mode=OneWay}"
+                                      AutomationProperties.HelpText="{x:Bind ViewModel.DevicesRemoteToggleTooltip, Mode=OneWay}" />
+                    </Border>
                 </ctl:TipRow>
                 <InfoBar x:Name="RemotePublicNetworkBar"
                          IsOpen="{x:Bind ViewModel.HasPublicNetworkWarning, Mode=OneWay}"
@@ -31,13 +51,20 @@
                 <TextBlock Text="{x:Bind ViewModel.RemoteAddressText, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" />
                 <TextBlock x:Name="RemoteFirewallStatusText" Text="{x:Bind ViewModel.FirewallStatusText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasFirewallStatus, Mode=OneWay}" Style="{StaticResource SettingsCardDescription}" TextWrapping="Wrap" />
                 <InfoBar x:Name="RemoteResultBar" IsOpen="{x:Bind ViewModel.HasRemoteMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" IsClosable="False" />
-                <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
-                        Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}" HorizontalAlignment="Left">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock x:Uid="SettingsPairDeviceText" />
-                    </StackPanel>
-                </Button>
+                <Border Background="Transparent" HorizontalAlignment="Left"
+                        Visibility="{x:Bind ViewModel.HasDevices, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.DevicesPairTooltip, Mode=OneWay}">
+                    <Button x:Name="Anchor_pair" x:Uid="SettingsPairDevice"
+                            Command="{x:Bind ViewModel.PairDeviceCommand}"
+                            IsEnabled="{x:Bind ViewModel.CanPairDevicesSettings, Mode=OneWay}"
+                            AutomationProperties.HelpText="{x:Bind ViewModel.DevicesPairTooltip, Mode=OneWay}"
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Uid="SettingsPairDeviceText" />
+                        </StackPanel>
+                    </Button>
+                </Border>
 
                 <StackPanel x:Name="PairingPanel" Spacing="8" Visibility="{x:Bind ViewModel.PairingOpen, Mode=OneWay}">
                     <Border Style="{StaticResource SettingsDivider}" Margin="0,0,0,8" />
@@ -79,13 +106,18 @@
                     <FontIcon Glyph="&#xE772;" FontSize="48" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                               AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsNoDevices" Style="{StaticResource SettingsGroupLabel}" TextAlignment="Center" HorizontalAlignment="Center" />
-                    <Button x:Uid="SettingsPairDevice" Command="{x:Bind ViewModel.PairDeviceCommand}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}"
-                            HorizontalAlignment="Center" Style="{StaticResource AccentButtonStyle}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                            <TextBlock x:Uid="SettingsPairDeviceText" />
-                        </StackPanel>
-                    </Button>
+                    <Border Background="Transparent" HorizontalAlignment="Center" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesPairTooltip, Mode=OneWay}">
+                        <Button x:Uid="SettingsPairDevice"
+                                Command="{x:Bind ViewModel.PairDeviceCommand}"
+                                IsEnabled="{x:Bind ViewModel.CanPairDevicesSettings, Mode=OneWay}"
+                                AutomationProperties.HelpText="{x:Bind ViewModel.DevicesPairTooltip, Mode=OneWay}"
+                                HorizontalAlignment="Center" Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock x:Uid="SettingsPairDeviceText" />
+                            </StackPanel>
+                        </Button>
+                    </Border>
                 </StackPanel>
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Devices}">
                     <ItemsControl.ItemTemplate>
@@ -137,23 +169,44 @@
             </Expander.Header>
             <StackPanel Spacing="16">
                 <ctl:TipRow HelpKey="SettingsRemoteRelayHelp" SubjectKey="SettingsRemoteRelay">
-                    <ToggleSwitch x:Name="Anchor_relay" x:Uid="SettingsRemoteRelay" IsOn="{x:Bind ViewModel.RemoteRelay, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
+                    <Border Background="Transparent" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesFineTuneTooltip, Mode=OneWay}">
+                        <ToggleSwitch x:Name="Anchor_relay" x:Uid="SettingsRemoteRelay"
+                                      IsOn="{x:Bind ViewModel.RemoteRelay, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.CanEditDevicesFineTune, Mode=OneWay}"
+                                      AutomationProperties.HelpText="{x:Bind ViewModel.DevicesFineTuneTooltip, Mode=OneWay}" />
+                    </Border>
                 </ctl:TipRow>
                 <ctl:TipRow HelpKey="SettingsRelayAdmissionHelp" SubjectKey="SettingsRelayAdmission">
-                    <ToggleSwitch x:Name="Anchor_relaykey" x:Uid="SettingsRelayAdmission" IsOn="{x:Bind ViewModel.RelayAdmission, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteRelay, Mode=OneWay}" />
+                    <Border Background="Transparent" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesRelayAdmissionTooltip, Mode=OneWay}">
+                        <ToggleSwitch x:Name="Anchor_relaykey" x:Uid="SettingsRelayAdmission"
+                                      IsOn="{x:Bind ViewModel.RelayAdmission, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.CanEditDevicesRelayAdmission, Mode=OneWay}"
+                                      AutomationProperties.HelpText="{x:Bind ViewModel.DevicesRelayAdmissionTooltip, Mode=OneWay}" />
+                    </Border>
                 </ctl:TipRow>
-                <Button x:Uid="SettingsRotateRelayKey" Command="{x:Bind ViewModel.RotateRelayKeyCommand}" IsEnabled="{x:Bind ViewModel.RelayAdmission, Mode=OneWay}" HorizontalAlignment="Left">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE72C;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock x:Uid="SettingsRotateRelayKeyText" />
-                    </StackPanel>
-                </Button>
+                <Border Background="Transparent" HorizontalAlignment="Left" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesRotateRelayKeyTooltip, Mode=OneWay}">
+                    <Button x:Uid="SettingsRotateRelayKey"
+                            Command="{x:Bind ViewModel.RotateRelayKeyCommand}"
+                            IsEnabled="{x:Bind ViewModel.CanRotateDevicesRelayKey, Mode=OneWay}"
+                            AutomationProperties.HelpText="{x:Bind ViewModel.DevicesRotateRelayKeyTooltip, Mode=OneWay}"
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE72C;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Uid="SettingsRotateRelayKeyText" />
+                        </StackPanel>
+                    </Button>
+                </Border>
                 <Border Style="{StaticResource StatusPill}" Visibility="{x:Bind ViewModel.HasRelayStatus, Mode=OneWay}">
                     <TextBlock Text="{x:Bind ViewModel.RelayStatusText, Mode=OneWay}" Style="{StaticResource StatusPillText}" />
                 </Border>
                 <Border Style="{StaticResource SettingsDivider}" />
                 <ctl:TipRow HelpKey="SettingsAllowReplaceHelp" SubjectKey="SettingsAllowReplace">
-                    <ToggleSwitch x:Name="Anchor_allowreplace" x:Uid="SettingsAllowReplace" IsOn="{x:Bind ViewModel.AllowReplaceModels, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.RemoteEnabled, Mode=OneWay}" />
+                    <Border Background="Transparent" ToolTipService.ToolTip="{x:Bind ViewModel.DevicesFineTuneTooltip, Mode=OneWay}">
+                        <ToggleSwitch x:Name="Anchor_allowreplace" x:Uid="SettingsAllowReplace"
+                                      IsOn="{x:Bind ViewModel.AllowReplaceModels, Mode=TwoWay}"
+                                      IsEnabled="{x:Bind ViewModel.CanEditDevicesFineTune, Mode=OneWay}"
+                                      AutomationProperties.HelpText="{x:Bind ViewModel.DevicesFineTuneTooltip, Mode=OneWay}" />
+                    </Border>
                 </ctl:TipRow>
             </StackPanel>
         </Expander>

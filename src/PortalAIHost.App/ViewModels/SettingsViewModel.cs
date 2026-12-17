@@ -69,6 +69,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         InitLlamaFeatures();
         InitHomePc();
         InitEngines();
+        RefreshDevicesState();
     }
 
     public void Dispose()
@@ -328,6 +329,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public async Task LoadAsync()
     {
+        _ui.Post(() => { _devicesLoading = true; RefreshDevicesState(); });
         try
         {
             var s = await _shell.Host.GetSettingsAsync().ConfigureAwait(false);
@@ -376,13 +378,14 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 _loading = false;
             });
             await RefreshRemoteAsync().ConfigureAwait(false);
+            _ui.Post(() => { _devicesLoading = false; RefreshDevicesState(); });
             await LoadHomePcAsync().ConfigureAwait(false);
             await LoadEnginesAsync().ConfigureAwait(false);
             await LoadMusicAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => { Available = false; Say(_s.Get("Vm_NoHostTitle"), MessageError); });
+            _ui.Post(() => { _devicesLoading = false; Available = false; RefreshDevicesState(); Say(_s.Get("Vm_NoHostTitle"), MessageError); });
         }
     }
 

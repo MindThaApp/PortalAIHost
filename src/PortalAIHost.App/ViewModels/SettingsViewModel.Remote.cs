@@ -58,7 +58,11 @@ public sealed partial class SettingsViewModel
     /// <summary>True while no device is paired (shows the hint).</summary>
     public bool NoDevices => !HasDevices;
 
-    partial void OnHasDevicesChanged(bool value) => OnPropertyChanged(nameof(NoDevices));
+    partial void OnHasDevicesChanged(bool value)
+    {
+        OnPropertyChanged(nameof(NoDevices));
+        RefreshDevicesState();
+    }
 
     /// <summary>True while the relay status has words to show (the pill is hidden otherwise).</summary>
     public bool HasRelayStatus => RelayStatusText.Length > 0;
@@ -67,18 +71,21 @@ public sealed partial class SettingsViewModel
 
     partial void OnRemoteEnabledChanged(bool value)
     {
+        RefreshDevicesState();
         if (_loading) return;
         _ = SetRemoteEnabledAsync();
     }
 
     partial void OnRemoteRelayChanged(bool value)
     {
+        RefreshDevicesState();
         if (_loading) return;
         _ = SetRemoteEnabledAsync();
     }
 
     partial void OnRelayAdmissionChanged(bool value)
     {
+        RefreshDevicesState();
         if (_loading) return;
         _ = SetRemoteEnabledAsync();
     }
@@ -206,6 +213,8 @@ public sealed partial class SettingsViewModel
             PairingQrText = "";
             PairingLinkText = "";
         }
+
+        RefreshDevicesState();
     }
 
     private void ShowOffer(PairingOfferInfo offer)
