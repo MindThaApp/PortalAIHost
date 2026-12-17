@@ -2219,4 +2219,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>正在向主機檢查工具存取權限...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host 尚未執行。請先啟動主機，再管理工具存取權限與權杖。</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>工具存取已關閉。開啟後，本機工具與 MCP 用戶端即可連線。</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>工具存取已開啟，但尚未建立任何權杖。請建立權杖以連線工具。</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>工具存取已開啟，可供已連線的工具使用。</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>重試</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>重新檢查 AI Host 是否正在執行。</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>開啟</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>開啟工具存取，讓本機工具可以使用權杖。</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>建立權杖</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>正在向主機檢查工具存取權限。</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>變更工具存取前請先啟動 AI Host。</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>為本機工具與 MCP 用戶端開啟或關閉工具存取。</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>正在向主機檢查工具存取權限。</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>建立權杖前請先啟動 AI Host。</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>建立權杖前請先開啟工具存取。</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>為本機工具或 MCP 用戶端建立新的存取權杖。</value></data>
 </root>

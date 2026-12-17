@@ -2222,4 +2222,21 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Vérification de l&apos;accès aux outils auprès de l&apos;hôte...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host n&apos;est pas en cours d&apos;exécution. Démarrez l&apos;hôte pour gérer l&apos;accès aux outils et les jetons.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>L&apos;accès aux outils est désactivé. Activez-le pour autoriser les outils locaux et les clients MCP à se connecter.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>L&apos;accès aux outils est activé, mais aucun jeton n&apos;existe encore. Créez un jeton pour connecter un outil.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>L&apos;accès aux outils est activé et prêt pour les outils connectés.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>Vérifier à nouveau si AI Host est en cours d&apos;exécution.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Activer</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Activer l&apos;accès aux outils pour que les outils locaux puissent utiliser des jetons.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Créer un jeton</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Vérification de l&apos;accès aux outils auprès de l&apos;hôte.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Démarrez AI Host avant de modifier l&apos;accès aux outils.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Activer ou désactiver l&apos;accès aux outils pour les outils locaux et les clients MCP.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Vérification de l&apos;accès aux outils auprès de l&apos;hôte.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Démarrez AI Host avant de créer un jeton.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Activez l&apos;accès aux outils avant de créer un jeton.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Créer un nouveau jeton d&apos;accès pour un outil local ou un client MCP.</value></data>
 </root>

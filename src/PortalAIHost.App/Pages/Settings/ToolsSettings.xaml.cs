@@ -52,10 +52,14 @@ public sealed partial class ToolsSettings : UserControl, ISettingsTopic
 
     private void OnToolsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ToolAccessViewModel.MessageIsError)) ShowSeverity();
+        if (e.PropertyName is nameof(ToolAccessViewModel.MessageIsError) or nameof(ToolAccessViewModel.IsStateStatusError)) ShowSeverity();
     }
 
-    private void ShowSeverity() => ToolsResultBar.Severity = Tools.MessageIsError ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
+    private void ShowSeverity()
+    {
+        ToolsResultBar.Severity = Tools.MessageIsError ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
+        ToolsStateBar.Severity = Tools.IsStateStatusError ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Informational;
+    }
 
     // A panel hands the focus back to the control that opened it when still on this page, so a keyboard user carries on where they were.
     private async void OnCreate(object sender, RoutedEventArgs e)

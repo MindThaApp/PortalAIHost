@@ -2222,4 +2222,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>이 기기는 이 PC의 외부 모델을 사용할 수 있습니다.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>호스트에서 도구 액세스를 확인하는 중...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host가 실행되고 있지 않습니다. 도구 액세스와 토큰을 관리하려면 호스트를 시작하세요.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>도구 액세스가 꺼져 있습니다. 로컬 도구와 MCP 클라이언트가 연결할 수 있도록 켜세요.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>도구 액세스가 켜져 있지만 아직 토큰이 없습니다. 도구를 연결하려면 토큰을 만드세요.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>도구 액세스가 켜져 있으며 연결된 도구에 사용할 준비가 되었습니다.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>다시 시도</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>AI Host가 실행 중인지 다시 확인합니다.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>켜기</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>로컬 도구가 토큰을 사용할 수 있도록 도구 액세스를 켭니다.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>토큰 만들기</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>호스트에서 도구 액세스를 확인하는 중입니다.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>도구 액세스를 변경하기 전에 AI Host를 시작하세요.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>로컬 도구 및 MCP 클라이언트의 도구 액세스를 켜거나 끕니다.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>호스트에서 도구 액세스를 확인하는 중입니다.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>토큰을 만들기 전에 AI Host를 시작하세요.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>토큰을 만들기 전에 도구 액세스를 켜세요.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>로컬 도구 또는 MCP 클라이언트용 새 액세스 토큰을 만듭니다.</value></data>
 </root>

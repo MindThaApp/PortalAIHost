@@ -2219,4 +2219,21 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Ana bilgisayarda araç erişimi denetleniyor...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host çalışmıyor. Araç erişimini ve belirteçleri yönetmek için ana bilgisayarı başlatın.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>Araç erişimi kapalı. Yerel araçların ve MCP istemcilerinin bağlanması için açın.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>Araç erişimi açık ancak henüz belirteç yok. Bir araç bağlamak için belirteç oluşturun.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>Araç erişimi açık ve bağlı araçlar için hazır.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>AI Host&apos;un çalışıp çalışmadığını yeniden denetleyin.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Aç</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Yerel araçların belirteç kullanabilmesi için araç erişimini açın.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Belirteç oluştur</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Ana bilgisayarda araç erişimi denetleniyor.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Araç erişimini değiştirmeden önce AI Host&apos;u başlatın.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Yerel araçlar ve MCP istemcileri için araç erişimini açın veya kapatın.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Ana bilgisayarda araç erişimi denetleniyor.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Belirteç oluşturmadan önce AI Host&apos;u başlatın.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Belirteç oluşturmadan önce araç erişimini açın.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Yerel bir araç veya MCP istemcisi için yeni bir erişim belirteci oluşturun.</value></data>
 </root>

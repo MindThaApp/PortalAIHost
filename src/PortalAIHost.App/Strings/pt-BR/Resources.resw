@@ -2219,4 +2219,21 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo pode usar os modelos externos deste PC.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Verificando acesso de ferramentas com o host...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>O AI Host não está em execução. Inicie o host para gerenciar o acesso de ferramentas e os tokens.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>O acesso de ferramentas está desativado. Ative-o para permitir que ferramentas locais e clientes MCP se conectem.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>O acesso de ferramentas está ativado, mas ainda não há tokens. Crie um token para conectar uma ferramenta.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>O acesso de ferramentas está ativado e pronto para ferramentas conectadas.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Tentar novamente</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>Verificar novamente se o AI Host está em execução.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Ativar</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Ative o acesso de ferramentas para que ferramentas locais possam usar tokens.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Criar token</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Verificando acesso de ferramentas com o host.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Inicie o AI Host antes de alterar o acesso de ferramentas.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Ative ou desative o acesso de ferramentas para ferramentas locais e clientes MCP.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Verificando acesso de ferramentas com o host.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Inicie o AI Host antes de criar um token.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Ative o acesso de ferramentas antes de criar um token.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Crie um novo token de acesso para uma ferramenta local ou cliente MCP.</value></data>
 </root>

@@ -50,35 +50,81 @@ public sealed partial class ToolAccessViewModel : ObservableObject
 
     [ObservableProperty] private bool _enabled;
     [ObservableProperty] private bool _available;
+    [ObservableProperty] private bool _isLoading;
     [ObservableProperty] private bool _hasMessage;
     [ObservableProperty] private bool _messageIsError;
     [ObservableProperty] private string _message = "";
 
-    /// <summary>True when the switch is on and the host answers: a token can be made.</summary>
-    public bool CanCreate => Enabled && Available;
+    public ToolAccessStateView StateView => ToolAccessStateModel.Evaluate(IsLoading, Available, Enabled, Tokens.Count);
 
-    /// <summary>True while the switch is off (shows why nothing works).</summary>
-    public bool IsOff => !Enabled;
+    public ToolAccessPageState PageState => StateView.State;
+
+    public string StateStatusText => Localize(StateView.StatusKey, StateView.DefaultStatusText);
+
+    public bool ShowStateStatusBar => StateView.ShowStatusBar;
+
+    public bool IsStateStatusError => StateView.IsStatusError;
+
+    public bool HasPrimaryAction => StateView.HasPrimaryAction;
+
+    public string PrimaryActionLabel => StateView.PrimaryActionKey is { } key
+        ? Localize(key, StateView.DefaultPrimaryActionText ?? "")
+        : "";
+
+    public string PrimaryActionTooltip => StateView.PrimaryActionTooltipKey is { } key
+        ? Localize(key, StateView.DefaultPrimaryActionTooltip ?? "")
+        : "";
+
+    public bool CanToggle => StateView.CanToggle;
+
+    public string ToggleTooltip => Localize(StateView.ToggleTooltipKey, StateView.DefaultToggleTooltip);
+
+    /// <summary>True when the switch is on and the host answers: a token can be made.</summary>
+    public bool CanCreate => StateView.CanCreate;
+
+    public string CreateTooltip => Localize(StateView.CreateTooltipKey, StateView.DefaultCreateTooltip);
+
+    /// <summary>True while the host is available and the switch is off (shows why nothing works).</summary>
+    public bool IsOff => StateView.ShowOffNote;
 
     public bool HasTokens => Tokens.Count > 0;
 
     /// <summary>The empty state: switch on, no tokens yet.</summary>
-    public bool ShowEmpty => Enabled && Tokens.Count == 0;
+    public bool ShowEmpty => StateView.ShowEmptyState;
+
+    public bool ShowTokenList => StateView.ShowTokenList;
 
     partial void OnEnabledChanged(bool value)
     {
-        OnPropertyChanged(nameof(CanCreate));
-        OnPropertyChanged(nameof(IsOff));
-        OnPropertyChanged(nameof(ShowEmpty));
+        NotifyStateChanged();
         if (_loading) return;
         _ = SetEnabledAsync(value);
     }
 
-    partial void OnAvailableChanged(bool value) => OnPropertyChanged(nameof(CanCreate));
+    partial void OnAvailableChanged(bool value) => NotifyStateChanged();
+
+    partial void OnIsLoadingChanged(bool value) => NotifyStateChanged();
+
+    [RelayCommand]
+    private Task RunPrimaryActionAsync() => StateView.PrimaryAction switch
+    {
+        ToolAccessPrimaryAction.Retry => LoadAsync(),
+        ToolAccessPrimaryAction.Enable => EnableFromPrimaryActionAsync(),
+        ToolAccessPrimaryAction.CreateToken => CreateAsync(),
+        _ => Task.CompletedTask,
+    };
+
+    private Task EnableFromPrimaryActionAsync()
+    {
+        if (!CanToggle || Enabled) return Task.CompletedTask;
+        Enabled = true;
+        return Task.CompletedTask;
+    }
 
     /// <summary>Reads the switch and the tokens from the host. Says so when the host is not running.</summary>
     public async Task LoadAsync()
     {
+        _ui.Post(() => IsLoading = true);
         try
         {
             Show(await _shell.Host.GetToolAccessAsync().ConfigureAwait(false));
@@ -87,13 +133,18 @@ public sealed partial class ToolAccessViewModel : ObservableObject
         {
             _ui.Post(() =>
             {
+                IsLoading = false;
                 Available = false;
                 Say(_s.Get("Vm_NoHostTitle"), true);
             });
         }
         catch (HostRequestException ex)
         {
-            _ui.Post(() => Say(ex.Message, true));
+            _ui.Post(() =>
+            {
+                IsLoading = false;
+                Say(ex.Message, true);
+            });
         }
     }
 
@@ -191,14 +242,42 @@ public sealed partial class ToolAccessViewModel : ObservableObject
     private void Show(ToolTokenListing listing) => _ui.Post(() =>
     {
         _loading = true;
+        IsLoading = false;
         Available = true;
         Enabled = listing.Enabled;
         _loading = false;
         Tokens.Clear();
         foreach (var t in listing.Tokens.OrderBy(t => t.Revoked).ThenByDescending(t => t.CreatedAt)) Tokens.Add(ToRow(t, listing.Enabled));
         OnPropertyChanged(nameof(HasTokens));
-        OnPropertyChanged(nameof(ShowEmpty));
+        NotifyStateChanged();
     });
+
+    private void NotifyStateChanged()
+    {
+        OnPropertyChanged(nameof(StateView));
+        OnPropertyChanged(nameof(PageState));
+        OnPropertyChanged(nameof(StateStatusText));
+        OnPropertyChanged(nameof(ShowStateStatusBar));
+        OnPropertyChanged(nameof(IsStateStatusError));
+        OnPropertyChanged(nameof(HasPrimaryAction));
+        OnPropertyChanged(nameof(PrimaryActionLabel));
+        OnPropertyChanged(nameof(PrimaryActionTooltip));
+        OnPropertyChanged(nameof(CanToggle));
+        OnPropertyChanged(nameof(ToggleTooltip));
+        OnPropertyChanged(nameof(CanCreate));
+        OnPropertyChanged(nameof(CreateTooltip));
+        OnPropertyChanged(nameof(IsOff));
+        OnPropertyChanged(nameof(ShowEmpty));
+        OnPropertyChanged(nameof(ShowTokenList));
+    }
+
+    private string Localize(string key, string fallback)
+    {
+        var value = _s.Get(key);
+        return string.IsNullOrWhiteSpace(value) || string.Equals(value, key, StringComparison.Ordinal)
+            ? fallback
+            : value;
+    }
 
     private ToolTokenRow ToRow(ToolTokenSummary t, bool accessOn)
     {

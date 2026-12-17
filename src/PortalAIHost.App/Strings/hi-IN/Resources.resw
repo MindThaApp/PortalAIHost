@@ -2222,4 +2222,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>होस्ट के साथ टूल एक्सेस की जाँच हो रही है...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host नहीं चल रहा है। टूल एक्सेस और टोकन प्रबंधित करने के लिए होस्ट शुरू करें।</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>टूल एक्सेस बंद है। स्थानीय टूल और MCP क्लाइंट को कनेक्ट करने के लिए इसे चालू करें।</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>टूल एक्सेस चालू है, लेकिन अभी कोई टोकन नहीं है। किसी टूल को कनेक्ट करने के लिए टोकन बनाएँ।</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>टूल एक्सेस चालू है और कनेक्टेड टूल के लिए तैयार है।</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>फिर से जाँचें कि AI Host चल रहा है या नहीं।</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>चालू करें</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>टूल एक्सेस चालू करें ताकि स्थानीय टूल टोकन का उपयोग कर सकें।</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>टोकन बनाएँ</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>होस्ट के साथ टूल एक्सेस की जाँच हो रही है।</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>टूल एक्सेस बदलने से पहले AI Host शुरू करें।</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>स्थानीय टूल और MCP क्लाइंट के लिए टूल एक्सेस चालू या बंद करें।</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>होस्ट के साथ टूल एक्सेस की जाँच हो रही है।</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>टोकन बनाने से पहले AI Host शुरू करें।</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>टोकन बनाने से पहले टूल एक्सेस चालू करें।</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>स्थानीय टूल या MCP क्लाइंट के लिए नया एक्सेस टोकन बनाएँ।</value></data>
 </root>

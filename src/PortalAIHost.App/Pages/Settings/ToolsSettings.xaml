@@ -5,6 +5,16 @@
     xmlns:vm="using:PortalAIHost.App.ViewModels"
     xmlns:ctl="using:PortalAIHost.App.Controls">
     <StackPanel Spacing="16">
+        <InfoBar x:Name="ToolsStateBar" IsOpen="{x:Bind Tools.ShowStateStatusBar, Mode=OneWay}" Message="{x:Bind Tools.StateStatusText, Mode=OneWay}" IsClosable="False">
+            <InfoBar.ActionButton>
+                <Button Style="{StaticResource AccentButtonStyle}"
+                        Visibility="{x:Bind Tools.HasPrimaryAction, Mode=OneWay}"
+                        Command="{x:Bind Tools.RunPrimaryActionCommand}"
+                        Content="{x:Bind Tools.PrimaryActionLabel, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind Tools.PrimaryActionTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind Tools.PrimaryActionTooltip, Mode=OneWay}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
         <InfoBar x:Name="ToolsResultBar" IsOpen="{x:Bind Tools.HasMessage, Mode=OneWay}" Message="{x:Bind Tools.Message, Mode=OneWay}" IsClosable="False" />
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="12">
@@ -13,7 +23,11 @@
                     <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE943;" />
                     <TextBlock x:Name="Anchor_access" x:Uid="SettingsToolsHeader" Grid.Column="1" Style="{StaticResource SettingsCardTitle}" />
                 </Grid>
-                <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsToolsEnable" IsOn="{x:Bind Tools.Enabled, Mode=TwoWay}" IsEnabled="{x:Bind Tools.Available, Mode=OneWay}" />
+                <ToggleSwitch x:Name="Anchor_enable" x:Uid="SettingsToolsEnable"
+                              IsOn="{x:Bind Tools.Enabled, Mode=TwoWay}"
+                              IsEnabled="{x:Bind Tools.CanToggle, Mode=OneWay}"
+                              ToolTipService.ToolTip="{x:Bind Tools.ToggleTooltip, Mode=OneWay}"
+                              AutomationProperties.HelpText="{x:Bind Tools.ToggleTooltip, Mode=OneWay}" />
                 <TextBlock x:Uid="SettingsToolsEnableHelp" Style="{StaticResource SettingsCardDescription}" />
                 <TextBlock x:Uid="SettingsToolsOffNote" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="{x:Bind Tools.IsOff, Mode=OneWay}" />
             </StackPanel>
@@ -40,7 +54,10 @@
                             <TextBlock x:Uid="SettingsMcpCopyText" />
                         </StackPanel>
                     </Button>
-                    <Button x:Uid="SettingsMcpToken" Command="{x:Bind Mcp.CreateTokenCommand}" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
+                    <Button x:Uid="SettingsMcpToken" Command="{x:Bind Mcp.CreateTokenCommand}"
+                            IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind Tools.CreateTooltip, Mode=OneWay}"
+                            AutomationProperties.HelpText="{x:Bind Tools.CreateTooltip, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="SettingsMcpTokenText" />
@@ -55,7 +72,10 @@
 
         <ctl:SettingRow TextMinWidth="180" Spacing="12">
             <TextBlock x:Name="Anchor_list" x:Uid="SettingsToolsListHeader" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level2" />
-            <Button x:Name="Anchor_create" x:Uid="SettingsToolsCreate" Click="OnCreate" IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}">
+            <Button x:Name="Anchor_create" x:Uid="SettingsToolsCreate" Click="OnCreate"
+                    IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind Tools.CreateTooltip, Mode=OneWay}"
+                    AutomationProperties.HelpText="{x:Bind Tools.CreateTooltip, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Uid="SettingsToolsCreateText" />
@@ -64,10 +84,22 @@
         </ctl:SettingRow>
 
         <Border Style="{StaticResource SettingsCard}" Visibility="{x:Bind Tools.ShowEmpty, Mode=OneWay}">
-            <TextBlock x:Uid="SettingsToolsEmpty" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <StackPanel Spacing="12">
+                <TextBlock Text="{x:Bind Tools.StateStatusText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Button Style="{StaticResource AccentButtonStyle}"
+                        Command="{x:Bind Tools.RunPrimaryActionCommand}"
+                        IsEnabled="{x:Bind Tools.CanCreate, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind Tools.PrimaryActionTooltip, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind Tools.PrimaryActionTooltip, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                        <TextBlock Text="{x:Bind Tools.PrimaryActionLabel, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
         </Border>
 
-        <ItemsControl x:Name="TokenList" ItemsSource="{x:Bind Tools.Tokens}" IsTabStop="False">
+        <ItemsControl x:Name="TokenList" ItemsSource="{x:Bind Tools.Tokens}" Visibility="{x:Bind Tools.ShowTokenList, Mode=OneWay}" IsTabStop="False">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Spacing="8" />

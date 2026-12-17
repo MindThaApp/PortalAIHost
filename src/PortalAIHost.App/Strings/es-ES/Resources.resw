@@ -2219,4 +2219,21 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Comprobando el acceso de herramientas con el host...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host no está en ejecución. Inicia el host para administrar el acceso de herramientas y los tokens.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>El acceso de herramientas está desactivado. Actívalo para que las herramientas locales y los clientes MCP puedan conectarse.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>El acceso de herramientas está activado, pero aún no hay tokens. Crea un token para conectar una herramienta.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>El acceso de herramientas está activado y listo para las herramientas conectadas.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>Comprobar de nuevo si AI Host está en ejecución.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Activar</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Activa el acceso de herramientas para que las herramientas locales puedan usar tokens.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Crear token</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Comprobando el acceso de herramientas con el host.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Inicia AI Host antes de cambiar el acceso de herramientas.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Activa o desactiva el acceso de herramientas para herramientas locales y clientes MCP.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Comprobando el acceso de herramientas con el host.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Inicia AI Host antes de crear un token.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Activa el acceso de herramientas antes de crear un token.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Crea un nuevo token de acceso para una herramienta local o un cliente MCP.</value></data>
 </root>

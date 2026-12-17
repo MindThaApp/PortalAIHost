@@ -2217,4 +2217,21 @@ Your files, models and paired devices are not touched.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>This device can use this PC's external models.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Checking tool access with the host...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host is not running. Start the host to manage tool access and tokens.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>Tool access is off. Turn it on to let local tools and MCP clients connect.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>Tool access is on, but no tokens exist yet. Create a token to connect a tool.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>Tool access is on and ready for connected tools.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>Check again whether AI Host is running.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Turn on</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Turn on tool access so local tools can use tokens.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Create token</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Checking tool access with the host.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Start AI Host before changing tool access.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Turn tool access on or off for local tools and MCP clients.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Checking tool access with the host.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Start AI Host before creating a token.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Turn on tool access before creating a token.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Create a new access token for a local tool or MCP client.</value></data>
 </root>

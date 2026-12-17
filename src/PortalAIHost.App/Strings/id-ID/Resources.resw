@@ -2222,4 +2222,21 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="ToolsState_Loading" xml:space="preserve"><value>Memeriksa akses alat dengan host...</value></data>
+  <data name="ToolsState_HostUnavailable" xml:space="preserve"><value>AI Host tidak berjalan. Mulai host untuk mengelola akses alat dan token.</value></data>
+  <data name="ToolsState_Disabled" xml:space="preserve"><value>Akses alat nonaktif. Aktifkan agar alat lokal dan klien MCP dapat terhubung.</value></data>
+  <data name="ToolsState_Empty" xml:space="preserve"><value>Akses alat aktif, tetapi belum ada token. Buat token untuk menghubungkan alat.</value></data>
+  <data name="ToolsState_Ready" xml:space="preserve"><value>Akses alat aktif dan siap untuk alat yang terhubung.</value></data>
+  <data name="ToolsState_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="ToolsState_RetryTip" xml:space="preserve"><value>Periksa lagi apakah AI Host sedang berjalan.</value></data>
+  <data name="ToolsState_Enable" xml:space="preserve"><value>Aktifkan</value></data>
+  <data name="ToolsState_EnableTip" xml:space="preserve"><value>Aktifkan akses alat agar alat lokal dapat menggunakan token.</value></data>
+  <data name="ToolsState_CreateToken" xml:space="preserve"><value>Buat token</value></data>
+  <data name="ToolsState_ToggleLoadingTip" xml:space="preserve"><value>Memeriksa akses alat dengan host.</value></data>
+  <data name="ToolsState_ToggleNoHostTip" xml:space="preserve"><value>Mulai AI Host sebelum mengubah akses alat.</value></data>
+  <data name="ToolsState_ToggleReadyTip" xml:space="preserve"><value>Aktifkan atau nonaktifkan akses alat untuk alat lokal dan klien MCP.</value></data>
+  <data name="ToolsState_CreateLoadingTip" xml:space="preserve"><value>Memeriksa akses alat dengan host.</value></data>
+  <data name="ToolsState_CreateNoHostTip" xml:space="preserve"><value>Mulai AI Host sebelum membuat token.</value></data>
+  <data name="ToolsState_CreateDisabledTip" xml:space="preserve"><value>Aktifkan akses alat sebelum membuat token.</value></data>
+  <data name="ToolsState_CreateReadyTip" xml:space="preserve"><value>Buat token akses baru untuk alat lokal atau klien MCP.</value></data>
 </root>
