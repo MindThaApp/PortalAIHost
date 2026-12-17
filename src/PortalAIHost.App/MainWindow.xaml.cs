@@ -36,7 +36,7 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         Bindings?.Initialize();
         _hwnd = WindowNative.GetWindowHandle(this);
         UiDirection.Apply(this);
-        AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "portalaihost.ico"));
+        WindowIcon.Apply(AppWindow);
         Title = AppServices.Strings.Get("Vm_AppTitle");
         TitleText.Text = Title;
         Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(AppMenuButton, AppServices.Strings.Get("Vm_AppMenuTip"));
