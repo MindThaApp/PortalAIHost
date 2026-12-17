@@ -70,15 +70,15 @@ public sealed record LeasePlan(
 /// <summary>
 /// Pure-core LLM router manager for Portal AI Host (Ledger 293):
 /// auto-routing, rules/parameter injection, on-demand model leases with memory headroom,
-/// and an explicit Controls-rule state model. Reuses <see cref="LanHealthState"/> from
-/// <see cref="LanBackendFailoverPolicy"/>.
+/// and an explicit Controls-rule state model. Reuses <see cref="MainProbeOutcomeKind"/> from
+/// <see cref="LanFailoverCircuitBreaker"/>.
 /// </summary>
 public static class LlmRouterManager
 {
     public static RouterManagerSnapshot EvaluateState(
         bool isEnabled,
         bool hasEndpoint,
-        LanHealthState health,
+        MainProbeOutcomeKind health,
         int loadedModelCount,
         double usedVramGb,
         double budgetVramGb,
@@ -107,7 +107,8 @@ public static class LlmRouterManager
                 SendDisabledReason: "Add a router endpoint first.");
         }
 
-        if (health == LanHealthState.Down || !string.IsNullOrWhiteSpace(lastError))
+        if (health is MainProbeOutcomeKind.ConnectionRefused or MainProbeOutcomeKind.ServerError5xx or MainProbeOutcomeKind.Timeout
+            || !string.IsNullOrWhiteSpace(lastError))
         {
             return new RouterManagerSnapshot(
                 RouterManagerState.Unreachable,
@@ -120,7 +121,7 @@ public static class LlmRouterManager
                 SendDisabledReason: "Router endpoint is not reachable.");
         }
 
-        if (health == LanHealthState.Swapping)
+        if (health == MainProbeOutcomeKind.Swapping)
         {
             return new RouterManagerSnapshot(
                 RouterManagerState.SwappingModel,

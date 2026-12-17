@@ -9,13 +9,13 @@ public sealed class LlmRouterManagerTests
     [Fact]
     public void EvaluateState_AllStatesHaveDistinctHonestStatusLines()
     {
-        var disabled = LlmRouterManager.EvaluateState(false, true, LanHealthState.Up, 1, 8, 64, 8);
-        var noEp = LlmRouterManager.EvaluateState(true, false, LanHealthState.Up, 1, 8, 64, 8);
-        var down = LlmRouterManager.EvaluateState(true, true, LanHealthState.Down, 1, 8, 64, 8);
-        var swapping = LlmRouterManager.EvaluateState(true, true, LanHealthState.Swapping, 1, 8, 64, 8);
-        var noModels = LlmRouterManager.EvaluateState(true, true, LanHealthState.Up, 0, 0, 64, 8);
-        var pressure = LlmRouterManager.EvaluateState(true, true, LanHealthState.Up, 2, 60, 64, 8);
-        var ready = LlmRouterManager.EvaluateState(true, true, LanHealthState.Up, 2, 24, 64, 8);
+        var disabled = LlmRouterManager.EvaluateState(false, true, MainProbeOutcomeKind.Up, 1, 8, 64, 8);
+        var noEp = LlmRouterManager.EvaluateState(true, false, MainProbeOutcomeKind.Up, 1, 8, 64, 8);
+        var down = LlmRouterManager.EvaluateState(true, true, MainProbeOutcomeKind.ConnectionRefused, 1, 8, 64, 8);
+        var swapping = LlmRouterManager.EvaluateState(true, true, MainProbeOutcomeKind.Swapping, 1, 8, 64, 8);
+        var noModels = LlmRouterManager.EvaluateState(true, true, MainProbeOutcomeKind.Up, 0, 0, 64, 8);
+        var pressure = LlmRouterManager.EvaluateState(true, true, MainProbeOutcomeKind.Up, 2, 60, 64, 8);
+        var ready = LlmRouterManager.EvaluateState(true, true, MainProbeOutcomeKind.Up, 2, 24, 64, 8);
 
         Assert.Equal(RouterManagerState.Disabled, disabled.State);
         Assert.Equal(RouterManagerState.NoEndpoint, noEp.State);

@@ -58,7 +58,7 @@ public sealed class RouterPage : Page
             LlmRouterManager.EvaluateState(
                 isEnabled: true,
                 hasEndpoint: false,
-                health: LanHealthState.Down,
+                health: MainProbeOutcomeKind.ConnectionRefused,
                 loadedModelCount: 0,
                 usedVramGb: 0,
                 budgetVramGb: 0,
