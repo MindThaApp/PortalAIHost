@@ -2222,4 +2222,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>पुनः प्रयास करें</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>गोपनीयता सेटिंग्स पहले से ही डिफ़ॉल्ट पर हैं।</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>क्रैश रिपोर्ट बंद हैं। कोई डायग्नोस्टिक रिपोर्ट नहीं भेजी जाती।</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>होस्ट सेवा उपलब्ध नहीं है। क्रैश रिपोर्ट के बदलाव स्थानीय रूप से सहेजे जाते हैं और होस्ट शुरू होने पर सिंक हो जाएंगे।</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>क्रैश रिपोर्ट चालू हैं (डिफ़ॉल्ट)।</value>
+  </data>
 </root>

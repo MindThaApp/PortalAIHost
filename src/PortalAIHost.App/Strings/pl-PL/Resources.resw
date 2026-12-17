@@ -2219,4 +2219,19 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Ustawienia prywatności mają już wartości domyślne.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Raporty o awariach są wyłączone. Żadne raporty diagnostyczne nie są wysyłane.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Usługa hosta jest niedostępna. Zmiany raportów o awariach są zapisywane lokalnie i zostaną zsynchronizowane po uruchomieniu hosta.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Raporty o awariach są włączone (domyślnie).</value>
+  </data>
 </root>

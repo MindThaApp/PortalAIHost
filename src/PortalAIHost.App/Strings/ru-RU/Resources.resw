@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Настройки конфиденциальности уже установлены по умолчанию.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Отчёты о сбоях отключены. Диагностические отчёты не отправляются.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Служба хоста недоступна. Изменения отчётов о сбоях сохраняются локально и синхронизируются при запуске хоста.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Отчёты о сбоях включены (по умолчанию).</value>
+  </data>
 </root>

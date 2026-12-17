@@ -435,7 +435,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         await SaveAsync().ConfigureAwait(false);
     }
 
-    partial void OnSendCrashReportsChanged(bool value) { if (!_loading) _ = _shell.SetSendCrashReportsAsync(value); }
+    partial void OnSendCrashReportsChanged(bool value)
+    {
+        NotifyPrivacyStateChanged();
+        if (!_loading) _ = _shell.SetSendCrashReportsAsync(value);
+    }
 
     /// <summary>Puts the privacy choices back to their defaults (crash reports on).</summary>
     [RelayCommand]

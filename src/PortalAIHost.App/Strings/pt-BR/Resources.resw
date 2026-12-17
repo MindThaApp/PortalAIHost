@@ -2219,4 +2219,19 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo pode usar os modelos externos deste PC.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>As configurações de privacidade já estão nos padrões.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Os relatórios de falhas estão desativados. Nenhum relatório de diagnóstico é enviado.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>O serviço de host não está disponível. As alterações nos relatórios de falhas são salvas localmente e serão sincronizadas quando o host iniciar.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Os relatórios de falhas estão ativados (padrão).</value>
+  </data>
 </root>

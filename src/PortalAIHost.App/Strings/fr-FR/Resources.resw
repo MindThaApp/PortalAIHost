@@ -2222,4 +2222,19 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Les paramètres de confidentialité sont déjà aux valeurs par défaut.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Les rapports de plantage sont désactivés. Aucun rapport de diagnostic n&apos;est envoyé.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Le service hôte est indisponible. Les modifications des rapports de plantage sont enregistrées localement et seront synchronisées au démarrage de l&apos;hôte.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Les rapports de plantage sont activés (par défaut).</value>
+  </data>
 </root>

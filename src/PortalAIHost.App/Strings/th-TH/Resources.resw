@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>การตั้งค่าความเป็นส่วนตัวเป็นค่าเริ่มต้นอยู่แล้ว</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>ปิดรายงานข้อขัดข้องแล้ว จะไม่มีการส่งรายงานการวินิจฉัย</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>บริการโฮสต์ไม่พร้อมใช้งาน การเปลี่ยนแปลงรายงานข้อขัดข้องจะถูกบันทึกไว้ในเครื่องและซิงค์เมื่อโฮสต์เริ่มทำงาน</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>เปิดรายงานข้อขัดข้องอยู่ (ค่าเริ่มต้น)</value>
+  </data>
 </root>

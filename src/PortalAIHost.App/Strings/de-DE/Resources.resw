@@ -2219,4 +2219,19 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Die Datenschutzeinstellungen entsprechen bereits den Standardwerten.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Absturzberichte sind deaktiviert. Es werden keine Diagnoseberichte gesendet.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Der Host-Dienst ist nicht verfügbar. Änderungen an Absturzberichten werden lokal gespeichert und synchronisiert, sobald der Host startet.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Absturzberichte sind aktiviert (Standard).</value>
+  </data>
 </root>

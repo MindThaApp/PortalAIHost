@@ -2219,4 +2219,19 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Privacy-instellingen staan al op de standaardwaarden.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Crashrapporten staan uit. Er worden geen diagnostische rapporten verzonden.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>De hostservice is niet beschikbaar. Wijzigingen in crashrapporten worden lokaal opgeslagen en gesynchroniseerd zodra de host start.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Crashrapporten staan aan (standaard).</value>
+  </data>
 </root>

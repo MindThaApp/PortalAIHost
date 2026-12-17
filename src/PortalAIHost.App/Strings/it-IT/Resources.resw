@@ -2219,4 +2219,19 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Le impostazioni sulla privacy sono già ai valori predefiniti.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>I rapporti sugli arresti anomali sono disattivati. Non viene inviato alcun rapporto diagnostico.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Il servizio host non è disponibile. Le modifiche ai rapporti sugli arresti anomali vengono salvate localmente e sincronizzate all&apos;avvio dell&apos;host.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>I rapporti sugli arresti anomali sono attivi (predefinito).</value>
+  </data>
 </root>

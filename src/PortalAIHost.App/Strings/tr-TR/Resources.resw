@@ -2219,4 +2219,19 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Gizlilik ayarları zaten varsayılan değerlerde.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Çökme raporları kapalı. Hiçbir tanılama raporu gönderilmez.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Ana bilgisayar hizmeti kullanılamıyor. Çökme raporu değişiklikleri yerel olarak kaydedilir ve ana bilgisayar başladığında eşitlenir.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Çökme raporları açık (varsayılan).</value>
+  </data>
 </root>

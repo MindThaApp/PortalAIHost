@@ -2219,4 +2219,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>إعدادات الخصوصية مضبوطة بالفعل على الإعدادات الافتراضية.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>تقارير الأعطال متوقفة. لا يتم إرسال أي تقارير تشخيصية.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>خدمة المضيف غير متوفرة. يتم حفظ تغييرات تقارير الأعطال محليًا وستتم مزامنتها عند بدء تشغيل المضيف.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>تقارير الأعطال مفعّلة (الإعداد الافتراضي).</value>
+  </data>
 </root>

@@ -2219,4 +2219,19 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="SettingsPrivacy_Action_Reconnect" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="SettingsPrivacy_Disabled_AlreadyDefault" xml:space="preserve">
+    <value>Cài đặt quyền riêng tư đã ở giá trị mặc định.</value>
+  </data>
+  <data name="SettingsPrivacy_State_CrashReportsOff" xml:space="preserve">
+    <value>Báo cáo sự cố đang tắt. Không có báo cáo chẩn đoán nào được gửi.</value>
+  </data>
+  <data name="SettingsPrivacy_State_HostUnavailable" xml:space="preserve">
+    <value>Dịch vụ máy chủ không khả dụng. Thay đổi báo cáo sự cố được lưu cục bộ và sẽ đồng bộ khi máy chủ khởi động.</value>
+  </data>
+  <data name="SettingsPrivacy_State_Ready" xml:space="preserve">
+    <value>Báo cáo sự cố đang bật (mặc định).</value>
+  </data>
 </root>
