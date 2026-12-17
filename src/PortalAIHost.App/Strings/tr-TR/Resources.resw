@@ -2219,4 +2219,12 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Bu cihaz bu bilgisayarın harici modellerini kullanabilir.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Pano meşgul. Aşağıdaki sürüm metnini seçin veya tekrar kopyalamayı deneyin.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Uygulama veri klasörü henüz oluşturulmadı. Ayarları kaydettiğinizde veya bir model indirdiğinizde görünür.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Taşınabilir modda çalışıyor. Veriler uygulamanın yanında saklanır.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host hazır.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Tekrar dene</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Uygulama veri klasörü henüz mevcut değil.</value></data>
 </root>

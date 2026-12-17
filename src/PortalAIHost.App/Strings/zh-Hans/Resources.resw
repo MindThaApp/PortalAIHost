@@ -2222,4 +2222,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此设备可以使用此电脑的外部模型。</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>剪贴板正忙。请选择下方的版本文本，或重试复制。</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>应用数据文件夹尚未创建。保存设置或下载模型后将会出现。</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>正在便携模式下运行。数据存储在应用旁边。</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host 已就绪。</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>重试</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>应用数据文件夹尚不存在。</value></data>
 </root>

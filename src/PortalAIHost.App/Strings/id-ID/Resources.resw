@@ -2222,4 +2222,12 @@ File, model, dan perangkat yang dipasangkan tidak disentuh.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Perangkat ini dapat menggunakan model eksternal PC ini.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Papan klip sedang sibuk. Pilih teks versi di bawah, atau coba salin lagi.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Folder data aplikasi belum dibuat. Folder ini muncul setelah Anda menyimpan pengaturan atau mengunduh model.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Berjalan dalam mode portabel. Data disimpan di samping aplikasi.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host siap.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Buka folder</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Folder data aplikasi belum ada.</value></data>
 </root>

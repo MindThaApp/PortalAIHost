@@ -2219,4 +2219,12 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Thiết bị này có thể dùng mô hình ngoài của PC này.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Bảng nhớ tạm đang bận. Hãy chọn văn bản phiên bản bên dưới hoặc thử sao chép lại.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Thư mục dữ liệu ứng dụng chưa được tạo. Thư mục sẽ xuất hiện sau khi bạn lưu cài đặt hoặc tải xuống mô hình.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Đang chạy ở chế độ di động. Dữ liệu được lưu ngay cạnh ứng dụng.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host đã sẵn sàng.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Thư mục dữ liệu ứng dụng chưa tồn tại.</value></data>
 </root>

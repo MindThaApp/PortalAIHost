@@ -2211,4 +2211,12 @@ F1: このアプリについて</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>このデバイスはこのPCの外部モデルを使用できます。</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>クリップボードが使用中です。下のバージョンテキストを選択するか、もう一度コピーしてみてください。</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>アプリデータフォルダーはまだ作成されていません。設定を保存するかモデルをダウンロードすると表示されます。</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>ポータブルモードで実行中です。データはアプリの横に保存されます。</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host の準備ができました。</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>再試行</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>アプリデータフォルダーはまだ存在しません。</value></data>
 </root>

@@ -2219,4 +2219,12 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>El portapapeles está ocupado. Selecciona el texto de la versión abajo o intenta copiar de nuevo.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>La carpeta de datos de la aplicación aún no se ha creado. Aparecerá después de guardar ajustes o descargar un modelo.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Ejecutando en modo portátil. Los datos se guardan junto a la aplicación.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host está listo.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Intentar de nuevo</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>La carpeta de datos de la aplicación aún no existe.</value></data>
 </root>

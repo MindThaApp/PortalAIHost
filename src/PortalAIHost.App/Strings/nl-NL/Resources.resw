@@ -2219,4 +2219,12 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dit apparaat kan de externe modellen van deze pc gebruiken.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Het klembord is bezet. Selecteer de versietekst hieronder of probeer opnieuw te kopiëren.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>De map met app-gegevens is nog niet aangemaakt. Deze verschijnt nadat je instellingen opslaat of een model downloadt.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Draait in draagbare modus. Gegevens worden naast de app opgeslagen.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host is gereed.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Map openen</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>De map met app-gegevens bestaat nog niet.</value></data>
 </root>

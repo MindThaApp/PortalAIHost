@@ -2219,4 +2219,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>คลิปบอร์ดไม่ว่าง เลือกข้อความเวอร์ชันด้านล่าง หรือลองคัดลอกอีกครั้ง</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>ยังไม่ได้สร้างโฟลเดอร์ข้อมูลแอป โฟลเดอร์จะปรากฏหลังจากบันทึกการตั้งค่าหรือดาวน์โหลดโมเดล</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>กำลังทำงานในโหมดพกพา ข้อมูลจะถูกเก็บไว้ข้างแอป</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host พร้อมใช้งาน</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>เปิดโฟลเดอร์</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>ยังไม่มีโฟลเดอร์ข้อมูลแอป</value></data>
 </root>

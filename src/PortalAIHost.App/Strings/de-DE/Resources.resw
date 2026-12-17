@@ -2219,4 +2219,12 @@ Ihre Dateien, Modelle und gekoppelten Geräte bleiben unberührt.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Dieses Gerät kann die externen Modelle dieses PCs verwenden.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Die Zwischenablage ist beschäftigt. Wählen Sie den Versionstext unten aus oder versuchen Sie es erneut.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Der Anwendungsdatenordner wurde noch nicht erstellt. Er erscheint, nachdem Sie Einstellungen gespeichert oder ein Modell heruntergeladen haben.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Läuft im portablen Modus. Daten werden neben der App gespeichert.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host ist bereit.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Der Anwendungsdatenordner existiert noch nicht.</value></data>
 </root>

@@ -2219,4 +2219,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>يمكن لهذا الجهاز استخدام النماذج الخارجية لهذا الكمبيوتر.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>الحافظة مشغولة. حدد نص الإصدار أدناه أو حاول النسخ مرة أخرى.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>لم يتم إنشاء مجلد بيانات التطبيق بعد. سيظهر بعد حفظ الإعدادات أو تنزيل نموذج.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>يعمل في الوضع المحمول. يتم تخزين البيانات بجوار التطبيق.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host جاهز.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>مجلد بيانات التطبيق غير موجود بعد.</value></data>
 </root>
