@@ -2222,4 +2222,31 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="Vm_WwPeerStateChecking" xml:space="preserve"><value>Checking connection...</value></data>
+  <data name="Vm_WwPeerStateUnpaired" xml:space="preserve"><value>Not paired</value></data>
+  <data name="Vm_WwPeerStateOffline" xml:space="preserve"><value>Offline — host is unreachable</value></data>
+  <data name="Vm_WwPeerStateAwaitingApproval" xml:space="preserve"><value>Waiting for approval on the other PC</value></data>
+  <data name="Vm_WwPeerErrorGeneric" xml:space="preserve"><value>Connection error</value></data>
+  <data name="Vm_WwPeerErrorRevoked" xml:space="preserve"><value>Removed on the other PC</value></data>
+  <data name="Vm_WwPeerErrorCertChanged" xml:space="preserve"><value>Security certificate changed</value></data>
+  <data name="Vm_WwPeerSectionHostUnavailable" xml:space="preserve"><value>Host service is not running</value></data>
+  <data name="Vm_WwPeerSectionPairing" xml:space="preserve"><value>Pairing with host...</value></data>
+  <data name="Vm_WwPeerSectionUnpaired" xml:space="preserve"><value>Not paired</value></data>
+  <data name="Vm_WwPeerSectionError" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Vm_WwPeerSectionOfflineOne" xml:space="preserve"><value>{0} is offline</value></data>
+  <data name="Vm_WwPeerSectionOfflineMany" xml:space="preserve"><value>{0} paired hosts are offline</value></data>
+  <data name="Vm_WwPeerSectionAwaiting" xml:space="preserve"><value>Waiting for approval on {0}</value></data>
+  <data name="Vm_WwPeerSectionPairedOne" xml:space="preserve"><value>Connected to {0}</value></data>
+  <data name="Vm_WwPeerSectionPairedMany" xml:space="preserve"><value>{0} paired hosts connected</value></data>
+  <data name="Vm_WwPeerSectionPairedOff" xml:space="preserve"><value>Paired host is turned off</value></data>
+  <data name="Vm_WwPeerActionPair" xml:space="preserve"><value>Pair host</value></data>
+  <data name="Vm_WwPeerActionPairTip" xml:space="preserve"><value>अपने नेटवर्क पर किसी अन्य Portal AI Host पीसी को पेयर करें</value></data>
+  <data name="Vm_WwPeerActionPairing" xml:space="preserve"><value>Pairing...</value></data>
+  <data name="Vm_WwPeerActionRetryPair" xml:space="preserve"><value>Try pairing again</value></data>
+  <data name="Vm_WwPeerActionRetryPairTip" xml:space="preserve"><value>फिर से प्रयास करने के लिए पेयरिंग संवाद खोलें</value></data>
+  <data name="Vm_WwPeerActionRetry" xml:space="preserve"><value>Retry connection</value></data>
+  <data name="Vm_WwPeerActionRetryTip" xml:space="preserve"><value>पेयर किए गए Portal AI Host से कनेक्शन जांचें</value></data>
+  <data name="Vm_WwPeerActionCheckApproval" xml:space="preserve"><value>Check approval</value></data>
+  <data name="Vm_WwPeerActionCheckApprovalTip" xml:space="preserve"><value>जांचें कि दूसरे पीसी ने इस पेयरिंग को स्वीकृति दी है या नहीं</value></data>
+  <data name="Vm_WwPeerTestTip" xml:space="preserve"><value>Test connection to this paired host</value></data>
 </root>

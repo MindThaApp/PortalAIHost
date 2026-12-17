@@ -49,7 +49,7 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
 
     private async void OnPairPeer(object sender, RoutedEventArgs e)
     {
-        await WorksWith.PairPeerHostCommand.ExecuteAsync(null);
+        await WorksWith.PeerPrimaryActionCommand.ExecuteAsync(null);
         DispatcherQueue.TryEnqueue(() =>
         {
             if (PairPeerButton.IsLoaded && PairPeerButton.XamlRoot is not null)

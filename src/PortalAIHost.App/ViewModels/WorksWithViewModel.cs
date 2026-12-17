@@ -47,6 +47,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
         _detectedNote = strings.Get("Vm_WwProbeIdle");
         ComfyUi = new ComfyUiViewModel(shell, ui, strings);
         A1111 = new A1111ViewModel(shell, ui, strings);
+        RefreshPeerSectionState();
     }
 
     public ComfyUiViewModel ComfyUi { get; }
@@ -69,6 +70,20 @@ public sealed partial class WorksWithViewModel : ObservableObject
     [ObservableProperty] private string _message = "";
     [ObservableProperty] private string _titleText;
     [ObservableProperty] private string _detectedNote;
+    [ObservableProperty] private bool _isPairingPeer;
+    [ObservableProperty] private PeerPairingState _peerSectionState = PeerPairingState.Unpaired;
+    [ObservableProperty] private string _peerSectionStatusText = "";
+    [ObservableProperty] private bool _peerSectionIsGood;
+    [ObservableProperty] private bool _peerSectionNeedsAttention;
+    [ObservableProperty] private bool _peerSectionIsError;
+    [ObservableProperty] private bool _peerSectionIsQuiet = true;
+    [ObservableProperty] private PeerPairingPrimaryAction _peerPrimaryAction = PeerPairingPrimaryAction.PairHost;
+    [ObservableProperty] private string _peerPrimaryActionLabel = "";
+    [ObservableProperty] private string _peerPrimaryActionTooltip = "";
+    [ObservableProperty] private bool _peerPrimaryActionEnabled = true;
+
+    private List<PeerHostSummary> _lastPeers = [];
+    private string? _peerPairingError;
 
     /// <summary>True while the switch is off (shows what that means).</summary>
     public bool IsOff => !Enabled;
@@ -115,7 +130,10 @@ public sealed partial class WorksWithViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowEmpty));
         OnPropertyChanged(nameof(ShowNoPeers));
         OnPropertyChanged(nameof(CanProbe));
+        RefreshPeerSectionState();
     }
+
+    partial void OnIsPairingPeerChanged(bool value) => RefreshPeerSectionState();
 
     partial void OnProbingChanged(bool value) => OnPropertyChanged(nameof(CanProbe));
 
@@ -438,6 +456,29 @@ public sealed partial class WorksWithViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private Task PeerPrimaryActionAsync() => PeerPrimaryAction switch
+    {
+        PeerPairingPrimaryAction.PairHost or PeerPairingPrimaryAction.PairAnother => PairPeerHostAsync(),
+        PeerPairingPrimaryAction.RetryConnection or PeerPairingPrimaryAction.FixError => RetryPeerHostsAsync(),
+        _ => Task.CompletedTask,
+    };
+
+    private async Task RetryPeerHostsAsync()
+    {
+        var targets = PeerHosts.Where(p => p.IsOn && p.State is PeerPairingState.Offline or PeerPairingState.Error or PeerPairingState.Pairing).ToList();
+        if (targets.Count == 0)
+        {
+            await PairPeerHostAsync().ConfigureAwait(false);
+            return;
+        }
+
+        foreach (var row in targets)
+        {
+            await TestPeerHostAsync(row).ConfigureAwait(false);
+        }
+    }
+
+    [RelayCommand]
     private async Task PairPeerHostAsync()
     {
         var draft = new PeerHostDraft();
@@ -451,9 +492,20 @@ public sealed partial class WorksWithViewModel : ObservableObject
                     continue;
                 }
 
+                _ui.Post(() =>
+                {
+                    _peerPairingError = null;
+                    IsPairingPeer = true;
+                });
+
                 try
                 {
                     var listing = await _shell.Host.PairPeerHostAsync(draft.ToCommand()).ConfigureAwait(false);
+                    _ui.Post(() =>
+                    {
+                        _peerPairingError = null;
+                        IsPairingPeer = false;
+                    });
                     ShowPeers(listing);
                     var added = listing.Peers.LastOrDefault()?.Name ?? "";
                     _ui.Post(() => Say(_s.Format("Vm_WwPeerAdded", added), false));
@@ -462,10 +514,20 @@ public sealed partial class WorksWithViewModel : ObservableObject
                 catch (HostRequestException ex)
                 {
                     draft.Error = ex.Message;
+                    _ui.Post(() =>
+                    {
+                        _peerPairingError = ex.Message;
+                        IsPairingPeer = false;
+                    });
                 }
                 catch (HostUnavailableException)
                 {
-                    _ui.Post(() => Say(_s.Get("Vm_NoHostTitle"), true));
+                    _ui.Post(() =>
+                    {
+                        _peerPairingError = _s.Get("Vm_NoHostTitle");
+                        IsPairingPeer = false;
+                        Say(_s.Get("Vm_NoHostTitle"), true);
+                    });
                     return;
                 }
             }
@@ -473,6 +535,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
         finally
         {
             draft.Clear();
+            _ui.Post(() => IsPairingPeer = false);
         }
     }
 
@@ -553,6 +616,7 @@ public sealed partial class WorksWithViewModel : ObservableObject
 
     private void ShowPeers(PeerHostListing listing) => _ui.Post(() =>
     {
+        _lastPeers = listing.Peers.ToList();
         var kept = PeerHosts.ToDictionary(p => p.Id);
         var next = new List<PeerHostRowViewModel>();
         foreach (var p in listing.Peers)
@@ -570,5 +634,21 @@ public sealed partial class WorksWithViewModel : ObservableObject
 
         OnPropertyChanged(nameof(HasPeerHosts));
         OnPropertyChanged(nameof(ShowNoPeers));
+        RefreshPeerSectionState();
     });
+
+    private void RefreshPeerSectionState()
+    {
+        var eval = PeerPairingStateModel.EvaluateSection(_lastPeers, IsPairingPeer, Available, _peerPairingError, _s);
+        PeerSectionState = eval.State;
+        PeerSectionStatusText = eval.StatusText;
+        PeerSectionIsGood = eval.StatusIsGood;
+        PeerSectionNeedsAttention = eval.StatusNeedsAttention;
+        PeerSectionIsError = eval.StatusIsError;
+        PeerSectionIsQuiet = eval.StatusIsQuiet;
+        PeerPrimaryAction = eval.PrimaryAction;
+        PeerPrimaryActionLabel = eval.PrimaryActionLabel;
+        PeerPrimaryActionTooltip = eval.PrimaryActionTooltip;
+        PeerPrimaryActionEnabled = eval.PrimaryActionEnabled;
+    }
 }
