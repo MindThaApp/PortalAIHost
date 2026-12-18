@@ -111,6 +111,9 @@ public sealed class AiHostRuntimeOptions
     /// </summary>
     public Portal.AiHost.Core.Backends.ExternalBackendHub? ExternalBackends { get; init; }
 
+    /// <summary>Cloud routing policy, cap and state. Null: no routing layer and every request is answered exactly as before.</summary>
+    public Portal.AiHost.Core.Routing.CloudRoutingService? CloudRouting { get; init; }
+
     /// <summary>Paired Portal AI Host peer backends on the LAN (all job types). Null when peer backends are not enabled.</summary>
     public Portal.AiHost.Core.Remote.Peers.PeerHostHub? PeerHosts { get; init; }
 

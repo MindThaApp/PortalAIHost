@@ -38,6 +38,13 @@ public interface ICloudKeyAvailability
     bool HasKey(string providerId);
 }
 
+/// <summary>Used while the host has no cloud key store: no provider has a key.</summary>
+public sealed class NoCloudKeys : ICloudKeyAvailability
+{
+    public static NoCloudKeys Instance { get; } = new();
+    public bool HasKey(string providerId) => false;
+}
+
 /// <summary>Pure spend-versus-cap state model.</summary>
 public static class SpendCapMath
 {
