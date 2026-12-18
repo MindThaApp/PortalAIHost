@@ -41,10 +41,10 @@ public sealed class WebUiSecurityAndGuardTests
     public void LanOnlyGuard_OffNetworkBlocksPairingEvenWhenCodeIsOpen()
     {
         var state = WebPairingStateModel.Evaluate(new WebPairingInput(
-            IsOnAllowedNetwork: false,
+            IsHomeNetwork: false,
             SessionMode: WebSessionMode.Unauthenticated,
             PairingCodeOpen: true,
-            GuestReadOnlyAllowed: true,
+            GuestModeAllowed: true,
             HostName: "DeskPC"));
 
         Assert.Equal(WebPairingStatus.OffNetworkBlocked, state.Status);
