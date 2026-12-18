@@ -78,7 +78,18 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
     /// <summary>Shown on the last step after "Choose later", unless a download was started.</summary>
     public bool ShowLaterNote => ChoseLater && !DownloadStarted;
 
-    partial void OnChoseLaterChanged(bool value) => OnPropertyChanged(nameof(ShowLaterNote));
+    /// <summary>Explicit state model snapshot for the current welcome step and download/host state.</summary>
+    public FirstRunStatus Status => FirstRunStateModel.Evaluate(
+        Step,
+        Checking,
+        HasError,
+        HasModel,
+        DownloadStarted,
+        DownloadDone,
+        DownloadFailed,
+        ChoseLater);
+
+    partial void OnChoseLaterChanged(bool value) { OnPropertyChanged(nameof(ShowLaterNote)); OnPropertyChanged(nameof(Status)); }
     partial void OnModelNameChanged(string value) => OnPropertyChanged(nameof(ModelDetail));
     partial void OnModelSizeChanged(string value) => OnPropertyChanged(nameof(ModelDetail));
 
@@ -98,13 +109,15 @@ public sealed partial class FirstRunViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(CanGoBack));
         OnPropertyChanged(nameof(IsLast));
         OnPropertyChanged(nameof(NextText));
+        OnPropertyChanged(nameof(Status));
     }
 
-    partial void OnCheckingChanged(bool value) { OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowNoModel)); }
-    partial void OnHasModelChanged(bool value) { OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowNoModel)); }
-    partial void OnDownloadStartedChanged(bool value) { OnPropertyChanged(nameof(ShowLaterNote)); OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowProgress)); }
-    partial void OnErrorChanged(string value) => OnPropertyChanged(nameof(HasError));
-    partial void OnDownloadFailedChanged(bool value) => OnPropertyChanged(nameof(ShowRetry));
+    partial void OnCheckingChanged(bool value) { OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowNoModel)); OnPropertyChanged(nameof(Status)); }
+    partial void OnHasModelChanged(bool value) { OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowNoModel)); OnPropertyChanged(nameof(Status)); }
+    partial void OnDownloadStartedChanged(bool value) { OnPropertyChanged(nameof(ShowLaterNote)); OnPropertyChanged(nameof(ShowOffer)); OnPropertyChanged(nameof(ShowProgress)); OnPropertyChanged(nameof(Status)); }
+    partial void OnDownloadDoneChanged(bool value) => OnPropertyChanged(nameof(Status));
+    partial void OnErrorChanged(string value) { OnPropertyChanged(nameof(HasError)); OnPropertyChanged(nameof(Status)); }
+    partial void OnDownloadFailedChanged(bool value) { OnPropertyChanged(nameof(ShowRetry)); OnPropertyChanged(nameof(Status)); }
 
     public async Task LoadAsync()
     {
