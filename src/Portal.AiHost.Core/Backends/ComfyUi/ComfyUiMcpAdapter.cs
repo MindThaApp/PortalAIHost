@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Portal.AiHost.Core.Backends.ComfyUi;
 
@@ -31,6 +32,15 @@ public interface IComfyUiMcpClient
     Task<bool> CancelJobAsync(string jobId, CancellationToken ct);
 }
 
+/// <summary>Result of cancelling a ComfyUI workflow job via MCP.</summary>
+public sealed record ComfyUiMcpCancelResult(string JobId, bool Cancelled);
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower)]
+[JsonSerializable(typeof(List<ComfyUiMcpWorkflowInfo>))]
+[JsonSerializable(typeof(ComfyUiMcpJobStatus))]
+[JsonSerializable(typeof(ComfyUiMcpCancelResult))]
+internal sealed partial class ComfyUiMcpJsonContext : JsonSerializerContext;
+
 /// <summary>
 /// Host chat tool-calling adapter for the standalone ComfyUI MCP server.
 /// Exposes <c>list_workflows</c>, <c>run_workflow</c>, <c>job_status</c>, and <c>cancel</c>.
@@ -41,8 +51,6 @@ public sealed class ComfyUiMcpChatAdapter
     public const string ToolRunWorkflow = "run_workflow";
     public const string ToolJobStatus = "job_status";
     public const string ToolCancel = "cancel";
-
-    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
 
     public static IReadOnlyList<ComfyUiMcpToolSchema> ToolSchemas { get; } =
     [
@@ -72,7 +80,10 @@ public sealed class ComfyUiMcpChatAdapter
             case ToolListWorkflows:
             {
                 var list = await _client.ListWorkflowsAsync(ct).ConfigureAwait(false);
-                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(list, JsonOptions));
+                var payload = JsonSerializer.Serialize(
+                    list as List<ComfyUiMcpWorkflowInfo> ?? [.. list],
+                    ComfyUiMcpJsonContext.Default.ListComfyUiMcpWorkflowInfo);
+                return new ComfyUiMcpToolResult(true, payload);
             }
 
             case ToolRunWorkflow:
@@ -96,7 +107,7 @@ public sealed class ComfyUiMcpChatAdapter
                 }
 
                 var status = await _client.RunWorkflowAsync(workflowId, inputs, ct).ConfigureAwait(false);
-                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(status, JsonOptions));
+                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(status, ComfyUiMcpJsonContext.Default.ComfyUiMcpJobStatus));
             }
 
             case ToolJobStatus:
@@ -107,7 +118,7 @@ public sealed class ComfyUiMcpChatAdapter
                 }
 
                 var status = await _client.GetJobStatusAsync(jobId, ct).ConfigureAwait(false);
-                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(status, JsonOptions));
+                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(status, ComfyUiMcpJsonContext.Default.ComfyUiMcpJobStatus));
             }
 
             case ToolCancel:
@@ -118,7 +129,10 @@ public sealed class ComfyUiMcpChatAdapter
                 }
 
                 var cancelled = await _client.CancelJobAsync(jobId, ct).ConfigureAwait(false);
-                return new ComfyUiMcpToolResult(true, JsonSerializer.Serialize(new { job_id = jobId, cancelled }, JsonOptions));
+                var cancelPayload = JsonSerializer.Serialize(
+                    new ComfyUiMcpCancelResult(jobId, cancelled),
+                    ComfyUiMcpJsonContext.Default.ComfyUiMcpCancelResult);
+                return new ComfyUiMcpToolResult(true, cancelPayload);
             }
 
             default:
