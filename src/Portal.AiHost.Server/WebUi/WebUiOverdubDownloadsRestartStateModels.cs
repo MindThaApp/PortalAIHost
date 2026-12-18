@@ -12,7 +12,8 @@ public sealed record WebGuardedControl(bool IsEnabled, string? DisabledReason = 
 
 /// <summary>The one primary action of a page state.</summary>
 public sealed record WebPageAction(string Id, string Label, bool Enabled, string? DisabledReason = null);
-`r`npublic enum WebOverdubReviewState
+
+public enum WebOverdubReviewState
 {
     Unpaired,
     BackendOffline,
