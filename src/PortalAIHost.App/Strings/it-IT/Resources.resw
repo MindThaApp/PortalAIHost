@@ -278,7 +278,7 @@ Ctrl+4: Dispositivi
 Ctrl+5: Provalo
 Ctrl+K: Palette comandi
 Ctrl+,: Impostazioni
-Ctrl+F: Trova un&apos;impostazione
+Ctrl+F: Trova un'impostazione
 F1: Info</value></data>
   <data name="Vm_Close" xml:space="preserve"><value>Chiudi</value></data>
   <data name="SettingsGeneralHeader.Text" xml:space="preserve"><value>Generali</value></data>
@@ -403,7 +403,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Più chiaro dove vengono eseguite le chat</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Le app possono ora sapere se a rispondere a una chat è questo PC o un PC associato.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Accesso degli strumenti</value></data>
-  <data name="Vm_Wn19Body" xml:space="preserve"><value>Anche altri strumenti di questo PC possono essere autorizzati a usare l&apos;host tramite un token che crei e approvi in Impostazioni &gt; Accesso strumenti. L&apos;opzione è disattivata per impostazione predefinita, ogni token ha dei limiti e puoi revocarlo immediatamente.</value></data>
+  <data name="Vm_Wn19Body" xml:space="preserve"><value>Anche altri strumenti di questo PC possono essere autorizzati a usare l'host tramite un token che crei e approvi in Impostazioni &gt; Accesso strumenti. L'opzione è disattivata per impostazione predefinita, ogni token ha dei limiti e puoi revocarlo immediatamente.</value></data>
   <data name="Vm_Wn20Title" xml:space="preserve"><value>Impostazioni più facili da trovare</value></data>
   <data name="Vm_Wn20Body" xml:space="preserve"><value>Le impostazioni sono ora un breve elenco di argomenti invece di un'unica pagina lunga: IA di questo PC, Velocità e memoria, Modelli e archiviazione, Altri dispositivi, Aspetto e stile, Privacy, Accesso degli strumenti. Sono state corrette anche le descrizioni per lo screen reader di due interruttori.</value></data>
   <data name="Vm_Wn21Title" xml:space="preserve"><value>Tenere una richiesta su questo PC</value></data>
@@ -470,7 +470,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelDetails.Header" xml:space="preserve"><value>Dettagli</value></data>
   <data name="ModelsOpenFolder.Content" xml:space="preserve"><value>Apri cartella</value></data>
   <data name="ModelsAddOwn.Content" xml:space="preserve"><value>Aggiungi un tuo modello...</value></data>
-  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Scegli un file .gguf che hai già. L&apos;host lo collega nella posizione originale senza copiarlo; il file originale non viene modificato, spostato o eliminato.</value></data>
+  <data name="ModelsAddOwnHint.Text" xml:space="preserve"><value>Scegli un file .gguf che hai già. L'host lo collega nella posizione originale senza copiarlo; il file originale non viene modificato, spostato o eliminato.</value></data>
   <data name="Vm_UserAddedBadge" xml:space="preserve"><value>Aggiunto da te</value></data>
   <data name="Vm_UserAddedReason" xml:space="preserve"><value>Adattamento sconosciuto: l'host non può stabilire quanta memoria serve a questo modello sul tuo PC. Provalo e verifica.</value></data>
   <data name="Vm_RemoveUserBody" xml:space="preserve"><value>{0} verrà rimosso dalla cartella dei modelli dell'host. Questa è la copia dell'host: il file originale che hai scelto non viene toccato.</value></data>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Non c'è spazio da liberare. I download incompleti che puoi ancora riprendere vengono conservati per una settimana.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Liberazione dello spazio in corso...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Rimuovere questi file?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Verrà rimosso in modo permanente:&#10;{0}&#10;Gli altri modelli non vengono toccati.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Verrà rimosso in modo permanente:
+{0}
+Gli altri modelli non vengono toccati.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Spazio liberato: {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Spazio liberato: {0}. Alcuni elementi sono rimasti dove sono:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Spazio liberato: {0}. Alcuni elementi sono rimasti dove sono:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Impossibile liberare spazio: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Impossibile rimuovere il modello</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Sposta lì i miei modelli</value></data>
@@ -619,10 +622,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_HealthFixModels" xml:space="preserve"><value>Scegli un modello</value></data>
   <data name="Vm_HealthFixFailed" xml:space="preserve"><value>La correzione non è stata possibile. {0}</value></data>
   <data name="SettingsRemoteHeader.Text" xml:space="preserve"><value>Altri dispositivi</value></data>
-  <data name="SettingsRemoteEnabled.Header" xml:space="preserve"><value>Consenti ad altri dispositivi di usare l&apos;AI di questo PC</value></data>
+  <data name="SettingsRemoteEnabled.Header" xml:space="preserve"><value>Consenti ad altri dispositivi di usare l'AI di questo PC</value></data>
   <data name="SettingsRemoteEnabled.OnContent" xml:space="preserve"><value>Attivo</value></data>
   <data name="SettingsRemoteEnabled.OffContent" xml:space="preserve"><value>Disattivato</value></data>
-  <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Consenti ad altri dispositivi di usare l&apos;AI di questo PC</value></data>
+  <data name="SettingsRemoteEnabled.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Consenti ad altri dispositivi di usare l'AI di questo PC</value></data>
   <data name="SettingsRemoteHelp.Text" xml:space="preserve"><value>Disattivato per impostazione predefinita. Quando è attivo, il tuo telefono, portatile o tablet su questa rete domestica può chiedere di usare l'AI di questo PC. Un dispositivo deve prima essere associato con un codice, e ogni app su di esso richiede comunque la tua approvazione. Puoi rimuovere un dispositivo in qualsiasi momento.</value></data>
   <data name="SettingsPairDeviceText.Text" xml:space="preserve"><value>Associa un dispositivo</value></data>
   <data name="SettingsPairDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Associa un dispositivo</value></data>
@@ -925,7 +928,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_DiscoveryProgressFound" xml:space="preserve"><value>Ricerca modelli... {0} trovato/i</value></data>
   <data name="Vm_DiscoveryScanning" xml:space="preserve"><value>Ricerca modelli...</value></data>
   <data name="Vm_MissingBadge" xml:space="preserve"><value>Mancante, ricollega o rimuovi</value></data>
-  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Questo file del modello non si trova più nel percorso originale su disco. Scegli Ricollega per selezionare la nuova posizione o Rimuovi dall&apos;elenco per dimenticarlo.</value></data>
+  <data name="Vm_MissingTooltip" xml:space="preserve"><value>Questo file del modello non si trova più nel percorso originale su disco. Scegli Ricollega per selezionare la nuova posizione o Rimuovi dall'elenco per dimenticarlo.</value></data>
   <data name="Vm_RemoveWatchedFolderAuto" xml:space="preserve"><value>Rimuovi cartella monitorata {0}</value></data>
   <data name="Vm_Source_ComfyUi" xml:space="preserve"><value>Da ComfyUI</value></data>
   <data name="Vm_Source_DriveScan" xml:space="preserve"><value>Trovato su questo PC</value></data>
@@ -935,18 +938,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Source_LmStudio" xml:space="preserve"><value>Da LM Studio</value></data>
   <data name="Vm_Source_Ollama" xml:space="preserve"><value>Da Ollama</value></data>
   <data name="Vm_Source_Watched" xml:space="preserve"><value>Cartella monitorata</value></data>
-  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuovi questo modello dall&apos;elenco senza eliminare o modificare alcun file su disco</value></data>
-  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuovi questo modello dall&apos;elenco senza eliminare o modificare alcun file su disco</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuovi questo modello dall'elenco senza eliminare o modificare alcun file su disco</value></data>
+  <data name="ModelMissingRemoveBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuovi questo modello dall'elenco senza eliminare o modificare alcun file su disco</value></data>
   <data name="ModelMissingRemoveLabel.Text" xml:space="preserve"><value>Rimuovi</value></data>
   <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli la nuova posizione su disco per questo file di modello collegato</value></data>
   <data name="ModelRelinkBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Scegli la nuova posizione su disco per questo file di modello collegato</value></data>
   <data name="ModelRelinkLabel.Text" xml:space="preserve"><value>Ricollega...</value></data>
   <data name="Vm_AutoRelink" xml:space="preserve"><value>Ricollega {0}</value></data>
-  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copia nella cartella dell&apos;Host</value></data>
-  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copiare {0} ({1}) nella cartella dei modelli di Portal AI Host? Il file originale rimane dov&apos;è.</value></data>
-  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copia nella cartella dell&apos;Host ({0})</value></data>
+  <data name="Vm_CopyIntoHost" xml:space="preserve"><value>Copia nella cartella dell'Host</value></data>
+  <data name="Vm_CopyIntoHostBody" xml:space="preserve"><value>Copiare {0} ({1}) nella cartella dei modelli di Portal AI Host? Il file originale rimane dov'è.</value></data>
+  <data name="Vm_CopyIntoHostFormat" xml:space="preserve"><value>Copia nella cartella dell'Host ({0})</value></data>
   <data name="Vm_CopyIntoHostTip" xml:space="preserve"><value>Crea una copia separata nella cartella dei modelli di Portal AI Host. Il file originale resta intatto.</value></data>
-  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copiare nella cartella dell&apos;Host?</value></data>
+  <data name="Vm_CopyIntoHostTitle" xml:space="preserve"><value>Copiare nella cartella dell'Host?</value></data>
   <data name="Vm_LinkDone" xml:space="preserve"><value>{0} collegato sul posto senza copia.</value></data>
   <data name="Vm_LinkRunning" xml:space="preserve"><value>Collegamento del modello sul posto...</value></data>
   <data name="Vm_LinkedBadge" xml:space="preserve"><value>Collegato</value></data>
@@ -962,7 +965,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="AppDir_Tagline_AiHost" xml:space="preserve"><value>Motore IA locale e gestore di modelli condiviso per il tuo PC.</value></data>
   <data name="AppDir_Tagline_AiPortal" xml:space="preserve"><value>Assistente privato per chat e documenti basato sul tuo PC.</value></data>
   <data name="AppDir_Tagline_FilesPortal" xml:space="preserve"><value>Esplora file moderno con anteprima istantanea e strumenti IA locali.</value></data>
-  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Genera immagini, clip video e cortometraggi con l&apos;IA locale.</value></data>
+  <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Genera immagini, clip video e cortometraggi con l'IA locale.</value></data>
   <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Registra riunioni in locale e trasforma le trascrizioni in note chiare.</value></data>
   <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Crea ed esplora musica in locale sul tuo PC.</value></data>
   <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Leggi, annota, firma e modifica PDF offline sul tuo PC.</value></data>
@@ -977,7 +980,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scopri e apri le app complementari di Portal</value></data>
   <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>App</value></data>
   <data name="NavSuiteApps.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>App</value></data>
-  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Impossibile aprire l&apos;app</value></data>
+  <data name="SuiteAppsErrorBar.Title" xml:space="preserve"><value>Impossibile aprire l'app</value></data>
   <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Controlla di nuovo quali app Portal sono installate su questo PC</value></data>
   <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aggiorna</value></data>
   <data name="SuiteAppsRefreshBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Controlla di nuovo quali app Portal sono installate su questo PC</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Mostra i modelli di ogni tipo</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Tutti</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Elimina automaticamente il dataset copiato al termine dell'addestramento</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Queste immagini sono mie o dispongo del consenso esplicito di ogni persona raffigurata.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Comprendo che l'addestramento viene eseguito interamente in locale su questo PC. Le mie immagini, i volti personali e i dataset non vengono mai caricati.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Nessun minore, nessuna persona reale senza consenso e nessuna raffigurazione esplicita.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Il runtime del trainer LoRA locale non è ancora installato.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>Per l'addestramento LoRA locale è richiesta una GPU NVIDIA CUDA supportata (8 GB+ di VRAM).</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>L'addestramento LoRA locale è disponibile solo nelle build Personal.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Riduci l'intensità a 0,5-0,7 in LoRAs oppure riaddestra con meno passaggi.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Usa 15-30 immagini varie con buona illuminazione e includi la parola trigger nel prompt.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Programmazione</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Ragionamento</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Visione</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Usa il LoRA Lightning corrispondente ({0} passaggi, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Trovato nella cartella LoRA locale (sola lettura)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Per modelli base {0} (sola lettura)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>Il LoRA &apos;{0}&apos; è per {1} e non può essere usato con un modello base {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>Il LoRA '{0}' è per {1} e non può essere usato con un modello base {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Sola lettura</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Voce</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Altri modelli</value></data>
@@ -1161,7 +1207,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanto spazio c'è tra gli elementi</value></data>
   <data name="SettingsTextSize.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanto è grande il testo</value></data>
   <data name="SettingsIdle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Quanto a lungo l'host attende senza richieste prima di liberare la memoria del modello</value></data>
-  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Riduci la priorità dell&apos;IA e l&apos;uso del processore mentre un&apos;app di Portal è impegnata in un&apos;attività in tempo reale</value></data>
+  <data name="SettingsEaseOffAppBusy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Riduci la priorità dell'IA e l'uso del processore mentre un'app di Portal è impegnata in un'attività in tempo reale</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuovi questo dispositivo. Deve associarsi di nuovo per connettersi.</value></data>
   <data name="SettingsRemoveDevice.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuovi questo dispositivo. Deve associarsi di nuovo per connettersi.</value></data>
   <data name="SettingsMoveCancel.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Interrompi lo spostamento dei modelli</value></data>
@@ -1224,7 +1270,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli il backend preferito dal motore per immagini e video. Automatico usa CUDA, quindi Vulkan e infine il processore.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Download del motore</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Multimedia</value></data>
-  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Impostazioni predefinite del codificatore video e della qualità per l&apos;output MP4 e l&apos;unione di video.</value></data>
+  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Impostazioni predefinite del codificatore video e della qualità per l'output MP4 e l'unione di video.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Gli strumenti video non sono disponibili su questo dispositivo.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Codificatore</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scegli Automatico o un codificatore specifico verificato su questo PC</value></data>
@@ -1262,7 +1308,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Hw_RemoveTitle" xml:space="preserve"><value>Rimuovere la variante del motore?</value></data>
   <data name="Vm_Hw_RemoveBody" xml:space="preserve"><value>Verranno rimossi i file scaricati per {0}. I motori integrati non vengono interessati.</value></data>
   <data name="Vm_Hw_CudaNoticeTitle" xml:space="preserve"><value>Avviso sul runtime NVIDIA CUDA</value></data>
-  <data name="Vm_Hw_CudaNoticeBody" xml:space="preserve"><value>Questo download include le librerie runtime NVIDIA CUDA ridistribuite secondo l&apos;EULA NVIDIA CUDA. Continuare con il download?</value></data>
+  <data name="Vm_Hw_CudaNoticeBody" xml:space="preserve"><value>Questo download include le librerie runtime NVIDIA CUDA ridistribuite secondo l'EULA NVIDIA CUDA. Continuare con il download?</value></data>
   <data name="Vm_Media_Encoder_Auto" xml:space="preserve"><value>Automatico</value></data>
   <data name="Vm_Media_Codec_H264" xml:space="preserve"><value>H.264</value></data>
   <data name="Vm_Media_Codec_Hevc" xml:space="preserve"><value>HEVC</value></data>
@@ -1316,12 +1362,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apre File Explorer con questo modello selezionato</value></data>
   <data name="ModelShowInFolderMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Apre File Explorer con questo modello selezionato</value></data>
   <data name="ModelStopUsingMenuItem.Text" xml:space="preserve"><value>Non usare più</value></data>
-  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuove questo modello dall&apos;elenco senza eliminare il file</value></data>
-  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuove questo modello dall&apos;elenco senza eliminare il file</value></data>
+  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rimuove questo modello dall'elenco senza eliminare il file</value></data>
+  <data name="ModelStopUsingMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Rimuove questo modello dall'elenco senza eliminare il file</value></data>
   <data name="ModelRemoveMenuItem.Text" xml:space="preserve"><value>Elimina modello</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Invia i file di questo modello al Cestino</value></data>
   <data name="ModelRemoveMenuItem.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Invia i file di questo modello al Cestino</value></data>
-  <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Profili modello in base all&apos;attività</value></data>
+  <data name="ModelsProfilesExpander.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Profili modello in base all'attività</value></data>
   <data name="ModelsProfilesTitle.Text" xml:space="preserve"><value>Profili attività</value></data>
   <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Preferisce il modello installato più veloce e leggero</value></data>
   <data name="ModelsProfileFastBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Preferisce il modello installato più veloce e leggero</value></data>
@@ -1359,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Trova una pagina, un profilo di modello o un comando… (&gt; comandi, @ pagine)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ricerca della palette dei comandi</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Usa Su/Giù per scegliere, Invio per eseguire, Esc per chiudere. Digita &gt; per i comandi o @ per le pagine.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Nessun comando corrispondente a &apos;{0}&apos;. Premi Esc per chiudere o cancella la ricerca.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Nessun comando corrispondente a '{0}'. Premi Esc per chiudere o cancella la ricerca.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pagine</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Profili attività</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Azioni</value></data>
@@ -1389,10 +1435,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_TrayActiveJob" xml:space="preserve"><value>{0}</value></data>
   <data name="Vm_TrayActiveJobDetail" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Vm_TrayPauseAppTip" xml:space="preserve"><value>Metti in pausa {0}</value></data>
-  <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Metti in pausa l&apos;app attiva</value></data>
+  <data name="Vm_TrayPauseGenericTip" xml:space="preserve"><value>Metti in pausa l'app attiva</value></data>
   <data name="Vm_TrayCancelJobTip" xml:space="preserve"><value>Annulla la generazione attiva</value></data>
   <data name="Vm_LivePendingPause" xml:space="preserve"><value>Messa in pausa…</value></data>
-  <data name="Vm_LivePauseFailed" xml:space="preserve"><value>Non è stato possibile mettere in pausa l&apos;app: {0}</value></data>
+  <data name="Vm_LivePauseFailed" xml:space="preserve"><value>Non è stato possibile mettere in pausa l'app: {0}</value></data>
   <data name="Vm_LivePendingCancel" xml:space="preserve"><value>Annullamento…</value></data>
   <data name="Vm_LiveCancelFailed" xml:space="preserve"><value>Non è stato possibile annullare la generazione: {0}</value></data>
   <data name="SettingsEnginesHeader.Text" xml:space="preserve"><value>Download dei motori</value></data>
@@ -1692,13 +1738,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwPeerFieldAddress" xml:space="preserve"><value>Indirizzo host</value></data>
   <data name="Vm_WwPeerFieldAddressHint" xml:space="preserve"><value>192.168.1.50</value></data>
   <data name="Vm_WwPeerFieldCode" xml:space="preserve"><value>Codice di associazione</value></data>
-  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Codice di 6 caratteri mostrato sull&apos;altro PC</value></data>
+  <data name="Vm_WwPeerFieldCodeHint" xml:space="preserve"><value>Codice di 6 caratteri mostrato sull'altro PC</value></data>
   <data name="Vm_WwPeerFieldLink" xml:space="preserve"><value>Link di associazione (facoltativo)</value></data>
   <data name="Vm_WwPeerFieldLinkHint" xml:space="preserve"><value>Incolla un link di associazione oppure inserisci codice e indirizzo qui sotto</value></data>
   <data name="Vm_WwPeerFieldName" xml:space="preserve"><value>Nome (facoltativo)</value></data>
   <data name="Vm_WwPeerFieldNameHint" xml:space="preserve"><value>Ad esempio: PC Studio</value></data>
   <data name="Vm_WwPeerFieldPort" xml:space="preserve"><value>Porta</value></data>
-  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Incolla un link di associazione oppure inserisci l&apos;indirizzo e il codice di associazione.</value></data>
+  <data name="Vm_WwPeerNeedInput" xml:space="preserve"><value>Incolla un link di associazione oppure inserisci l'indirizzo e il codice di associazione.</value></data>
   <data name="Vm_WwPeerPairConfirm" xml:space="preserve"><value>Associa</value></data>
   <data name="Vm_WwPeerPairTitle" xml:space="preserve"><value>Associa un Portal AI Host</value></data>
   <data name="Vm_WwPeerRemoveBody" xml:space="preserve"><value>Questo dissocia {0} da questo PC. Nulla viene eliminato da {0} e puoi associarlo di nuovo in qualsiasi momento.</value></data>
@@ -1707,7 +1753,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwPeerRemoveTitle" xml:space="preserve"><value>Rimuovere «{0}»?</value></data>
   <data name="Vm_WwPeerTestNot" xml:space="preserve"><value>«{0}» non è disponibile: {1}.</value></data>
   <data name="Vm_WwPeerTestOk" xml:space="preserve"><value>«{0}» è connesso ({1}).</value></data>
-  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>«{0}» è in attesa di approvazione sull&apos;altro PC.</value></data>
+  <data name="Vm_WwPeerTestPending" xml:space="preserve"><value>«{0}» è in attesa di approvazione sull'altro PC.</value></data>
   <data name="SettingsWwEnable.OnContent" xml:space="preserve"><value>Attivo</value></data>
   <data name="SettingsWwEnable.OffContent" xml:space="preserve"><value>Disattivato</value></data>
   <data name="SettingsWwBackendSwitch.OnContent" xml:space="preserve"><value>Attivo</value></data>
@@ -1844,9 +1890,9 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="AppsGuide.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Apre la guida utente online nel browser.</value></data>
   <data name="AppsGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apre la guida utente online nel browser.</value></data>
   <data name="Vm_Wn24Title" xml:space="preserve"><value>La pagina «Funziona con»</value></data>
-  <data name="Vm_Wn24Body" xml:space="preserve"><value>Le impostazioni hanno una nuova pagina «Funziona con». Trova le app di IA su questo PC, come Ollama, Jan, LM Studio e Open WebUI, così altre app possono usare i loro modelli tramite l&apos;host.</value></data>
+  <data name="Vm_Wn24Body" xml:space="preserve"><value>Le impostazioni hanno una nuova pagina «Funziona con». Trova le app di IA su questo PC, come Ollama, Jan, LM Studio e Open WebUI, così altre app possono usare i loro modelli tramite l'host.</value></data>
   <data name="Vm_Wn25Title" xml:space="preserve"><value>Chiamate agli strumenti e dove girano le chat</value></data>
-  <data name="Vm_Wn25Body" xml:space="preserve"><value>I modelli di altre app ora possono partecipare alle chiamate agli strumenti tramite l&apos;host, entro limiti di dimensione rigorosi. Ogni modello indica anche se gira su questo PC o su un PC associato.</value></data>
+  <data name="Vm_Wn25Body" xml:space="preserve"><value>I modelli di altre app ora possono partecipare alle chiamate agli strumenti tramite l'host, entro limiti di dimensione rigorosi. Ogni modello indica anche se gira su questo PC o su un PC associato.</value></data>
   <data name="Vm_Wn26Title" xml:space="preserve"><value>Collega gli editor con MCP</value></data>
   <data name="Vm_Wn26Body" xml:space="preserve"><value>La versione personale include un server MCP, così editor e app di chat possono usare i tuoi modelli. Una nuova scheda in Impostazioni, Accesso agli strumenti, copia la configurazione e avvia un token.</value></data>
   <data name="Vm_NewBadgeName" xml:space="preserve"><value>Novità: {0}</value></data>
@@ -1854,8 +1900,8 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Novità</value></data>
   <data name="NewBadgeRoot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Novità di questa versione</value></data>
   <data name="SettingsMcpHeader.Text" xml:space="preserve"><value>Editor e app di chat (MCP)</value></data>
-  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP consente agli editor e alle app di chat che lo supportano di usare i tuoi modelli. Avviano un piccolo programma (portal-ai-host-mcp) e usano un token per strumenti per interrogare l&apos;Host. Crea un token con gli ambiti chat ed embeddings, copia la configurazione nelle impostazioni MCP dell&apos;app, poi inserisci il token dove indicato nel frammento.</value></data>
-  <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>Consenti a un editor o a un&apos;app di chat su questo PC di usare i tuoi modelli tramite l&apos;Host. Copia la configurazione nelle relative impostazioni MCP.</value></data>
+  <data name="SettingsMcpHelp.Text" xml:space="preserve"><value>MCP consente agli editor e alle app di chat che lo supportano di usare i tuoi modelli. Avviano un piccolo programma (portal-ai-host-mcp) e usano un token per strumenti per interrogare l'Host. Crea un token con gli ambiti chat ed embeddings, copia la configurazione nelle impostazioni MCP dell'app, poi inserisci il token dove indicato nel frammento.</value></data>
+  <data name="SettingsMcpDescription.Text" xml:space="preserve"><value>Consenti a un editor o a un'app di chat su questo PC di usare i tuoi modelli tramite l'Host. Copia la configurazione nelle relative impostazioni MCP.</value></data>
   <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copia configurazione</value></data>
   <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copia il testo di configurazione per le impostazioni MCP di un editor. Contiene il percorso del programma e un punto in cui inserire il token per strumenti. Non include alcun token.</value></data>
   <data name="SettingsMcpCopy.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copia il testo di configurazione per le impostazioni MCP di un editor. Contiene il percorso del programma e un punto in cui inserire il token per strumenti. Non include alcun token.</value></data>
@@ -1869,7 +1915,7 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsMcpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Apre la guida utente online nel browser.</value></data>
   <data name="Vm_McpFound" xml:space="preserve"><value>Programma server: {0}</value></data>
   <data name="Vm_McpMissing" xml:space="preserve"><value>Il programma server MCP non si trova accanto a questa app. È incluso nella build personale.</value></data>
-  <data name="Vm_McpCopied" xml:space="preserve"><value>Copiato. Incollalo nelle impostazioni MCP dell&apos;app e aggiungi il token del tuo strumento.</value></data>
+  <data name="Vm_McpCopied" xml:space="preserve"><value>Copiato. Incollalo nelle impostazioni MCP dell'app e aggiungi il token del tuo strumento.</value></data>
   <data name="HomeRecentJobsTitle.Text" xml:space="preserve">
     <value>Attività recenti</value>
   </data>
@@ -2219,4 +2265,12 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Gli appunti sono occupati. Seleziona il testo della versione qui sotto o riprova a copiare.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>La cartella dei dati dell&apos;app non è ancora stata creata. Appare dopo aver salvato le impostazioni o scaricato un modello.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>In esecuzione in modalità portatile. I dati sono archiviati accanto all&apos;app.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host è pronto.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Riprova</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>La cartella dei dati dell&apos;app non esiste ancora.</value></data>
 </root>

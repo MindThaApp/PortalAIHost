@@ -145,25 +145,14 @@
                                                   VerticalAlignment="Top" MinWidth="0" />
                                 </Grid>
 
-                                <!-- Test, Refresh models, Remove: equal columns whose labels wrap, so a large text size never clips. -->
+                                <!-- Refresh models and Remove: equal columns whose labels wrap, so a large text size never clips. -->
                                 <Grid ColumnSpacing="8">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Button x:Uid="SettingsWwTest" Command="{x:Bind TestCommand}" IsEnabled="{x:Bind NotBusy, Mode=OneWay}" HorizontalAlignment="Stretch"
-                                            AutomationProperties.Name="{x:Bind AutoTest, Mode=OneWay}">
-                                        <Grid ColumnSpacing="8">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <FontIcon Glyph="&#xE9D9;" FontSize="16" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
-                                            <TextBlock x:Uid="SettingsWwTestText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
-                                        </Grid>
-                                    </Button>
-                                    <Button Grid.Column="1" x:Uid="SettingsWwRefresh" Command="{x:Bind RefreshCommand}" IsEnabled="{x:Bind NotBusy, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                    <Button x:Uid="SettingsWwRefresh" Command="{x:Bind RefreshCommand}" IsEnabled="{x:Bind CanCheck, Mode=OneWay}" HorizontalAlignment="Stretch"
+                                            ToolTipService.ToolTip="{x:Bind CheckTooltip, Mode=OneWay}"
                                             AutomationProperties.Name="{x:Bind AutoRefresh, Mode=OneWay}">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>
@@ -174,7 +163,7 @@
                                             <TextBlock x:Uid="SettingsWwRefreshText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
-                                    <Button Grid.Column="2" x:Uid="SettingsWwRemove" Tag="{x:Bind}" Click="OnRemove" HorizontalAlignment="Stretch"
+                                    <Button Grid.Column="1" x:Uid="SettingsWwRemove" Tag="{x:Bind}" Click="OnRemove" HorizontalAlignment="Stretch"
                                             AutomationProperties.Name="{x:Bind AutoRemove, Mode=OneWay}">
                                         <Grid ColumnSpacing="8">
                                             <Grid.ColumnDefinitions>

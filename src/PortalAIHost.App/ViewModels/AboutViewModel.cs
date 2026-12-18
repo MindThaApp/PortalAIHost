@@ -16,15 +16,28 @@ public sealed partial class AboutViewModel : ObservableObject
 {
     private readonly IStrings _s;
     private readonly Action<string> _copy;
+    private readonly Func<bool> _dataFolderExists;
+    private readonly bool _isPortableMode;
+    private readonly Action? _openDataFolder;
+    private bool _copyFailed;
 
-    public AboutViewModel(IStrings strings, Action<string> copyToClipboard)
+    public AboutViewModel(
+        IStrings strings,
+        Action<string> copyToClipboard,
+        Func<bool>? dataFolderExists = null,
+        bool isPortableMode = false,
+        Action? openDataFolder = null)
     {
         _s = strings;
         _copy = copyToClipboard;
+        _dataFolderExists = dataFolderExists ?? (() => true);
+        _isPortableMode = isPortableMode;
+        _openDataFolder = openDataFolder;
         VersionLine = _s.Format("Vm_AboutVersion", Links.AppVersion);
         LicenceState = _s.Get("Vm_AboutLicenceState");
         LlamaLicence = _s.Get("Vm_LlamaLicence");
         ThirdParty = _s.Get("Vm_ThirdParty");
+        RefreshAboutState();
     }
 
     public string VersionLine { get; }
@@ -34,12 +47,91 @@ public sealed partial class AboutViewModel : ObservableObject
 
     [ObservableProperty] private string _copyNote = "";
 
+    public AboutStatus AboutStatus { get; private set; } = AboutStateModel.Evaluate(true, false, false);
+
+    public bool StatusBarVisible => AboutStatus.ShowStatusBar;
+
+    public string StatusText => ResolveText(AboutStatus.StatusKey, AboutStatus.DefaultStatusText);
+
+    public bool StatusHasPrimaryAction => AboutStatus.PrimaryAction != AboutPrimaryAction.None;
+
+    public string StatusPrimaryActionLabel =>
+        ResolveText(AboutStatus.PrimaryActionKey, AboutStatus.DefaultPrimaryActionLabel);
+
+    public bool CopyVersionEnabled => AboutStatus.CopyVersionEnabled;
+
+    public bool DataFolderEnabled => AboutStatus.DataFolderEnabled;
+
+    public string DataFolderDisabledReason =>
+        ResolveText(AboutStatus.DataFolderDisabledReasonKey, AboutStatus.DefaultDataFolderDisabledReason);
+
+    private string ResolveText(string key, string fallback)
+    {
+        if (string.IsNullOrEmpty(key)) return "";
+        var value = _s.Get(key);
+        return string.IsNullOrEmpty(value) || string.Equals(value, key, StringComparison.Ordinal)
+            ? fallback
+            : value;
+    }
+
+    public void RefreshAboutState()
+    {
+        AboutStatus = AboutStateModel.Evaluate(
+            dataFolderExists: _dataFolderExists(),
+            isPortableMode: _isPortableMode,
+            copyFailed: _copyFailed);
+
+        OnPropertyChanged(nameof(AboutStatus));
+        OnPropertyChanged(nameof(StatusBarVisible));
+        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(StatusHasPrimaryAction));
+        OnPropertyChanged(nameof(StatusPrimaryActionLabel));
+        OnPropertyChanged(nameof(CopyVersionEnabled));
+        OnPropertyChanged(nameof(DataFolderEnabled));
+        OnPropertyChanged(nameof(DataFolderDisabledReason));
+    }
+
     /// <summary>Puts the version text on the clipboard so it can be pasted into a message to support.</summary>
     [RelayCommand]
     private void CopyVersion()
     {
-        _copy(_s.Format("Vm_AboutCopyText", Links.AppVersion));
-        CopyNote = _s.Get("Vm_AboutCopied");
+        try
+        {
+            _copy(_s.Format("Vm_AboutCopyText", Links.AppVersion));
+            _copyFailed = false;
+            CopyNote = _s.Get("Vm_AboutCopied");
+        }
+        catch (Exception)
+        {
+            _copyFailed = true;
+            CopyNote = "";
+        }
+
+        RefreshAboutState();
+    }
+
+    [RelayCommand]
+    private void RunPrimaryAction()
+    {
+        switch (AboutStatus.PrimaryAction)
+        {
+            case AboutPrimaryAction.RetryCopy:
+                CopyVersion();
+                break;
+            case AboutPrimaryAction.Refresh:
+                RefreshAboutState();
+                break;
+            case AboutPrimaryAction.OpenDataFolder:
+                if (_dataFolderExists())
+                {
+                    _openDataFolder?.Invoke();
+                }
+                else
+                {
+                    RefreshAboutState();
+                }
+                break;
+        }
     }
 }
 

@@ -52,6 +52,7 @@ public sealed partial class HealthViewModel : ObservableObject
     private readonly TimeProvider _time;
     private int _version;
     private DateTimeOffset _lastRead = DateTimeOffset.MinValue;
+    private bool _hostUnavailable;
 
     public HealthViewModel(IHostControl host, IUiDispatcher ui, IStrings strings, TimeProvider? time = null)
     {
@@ -79,8 +80,31 @@ public sealed partial class HealthViewModel : ObservableObject
     private bool _busy;
     [ObservableProperty] private bool _hasError;
     [ObservableProperty] private string _error = "";
+    [ObservableProperty] private HealthStateView _stateView = HealthStateModel.Evaluate(
+        isBusy: false,
+        hostUnavailable: false,
+        hasReport: false,
+        errorMessage: null,
+        failCount: 0,
+        warnCount: 0,
+        fixableCount: 0);
 
-    public bool CanCheck => !Busy;
+    public bool CanCheck => StateView.CanCheck;
+
+    partial void OnBusyChanged(bool value) => UpdateStateView();
+
+    private void UpdateStateView()
+    {
+        StateView = HealthStateModel.Evaluate(
+            isBusy: Busy,
+            hostUnavailable: _hostUnavailable,
+            hasReport: HasReport,
+            errorMessage: HasError ? Error : null,
+            failCount: Rows.Count(r => r.IsFail),
+            warnCount: Rows.Count(r => r.IsWarn),
+            fixableCount: Rows.Count(r => r.HasFix));
+        OnPropertyChanged(nameof(CanCheck));
+    }
 
     /// <summary>Runs the checks. Without <paramref name="force"/> a read less than five seconds after the last is skipped.</summary>
     public async Task RefreshAsync(bool force = false)
@@ -90,12 +114,14 @@ public sealed partial class HealthViewModel : ObservableObject
         _lastRead = now;
         var version = Interlocked.Increment(ref _version);
         HealthReport? report = null;
+        var hostUnavailable = false;
         try
         {
             report = await _host.GetHealthAsync().ConfigureAwait(false);
         }
         catch (HostUnavailableException)
         {
+            hostUnavailable = true;
         }
         catch (HostRequestException)
         {
@@ -104,9 +130,11 @@ public sealed partial class HealthViewModel : ObservableObject
         _ui.Post(() =>
         {
             if (version != _version) return;
+            _hostUnavailable = hostUnavailable;
             if (report is null)
             {
                 HasReport = false;
+                UpdateStateView();
                 return;
             }
 
@@ -131,6 +159,7 @@ public sealed partial class HealthViewModel : ObservableObject
             : needs == 1 ? _s.Get("Vm_HealthOne")
             : _s.Format("Vm_HealthMany", needs);
         HasReport = true;
+        UpdateStateView();
     }
 
     private string? LabelFor(string? fix) => fix switch
@@ -199,10 +228,14 @@ public sealed partial class HealthViewModel : ObservableObject
 
         _ui.Post(() =>
         {
+            if (failure is not null)
+            {
+                Error = _s.Format("Vm_HealthFixFailed", failure);
+                HasError = true;
+            }
+
             Busy = false;
-            if (failure is null) return;
-            Error = _s.Format("Vm_HealthFixFailed", failure);
-            HasError = true;
+            UpdateStateView();
         });
         if (failure is not null) return;
 

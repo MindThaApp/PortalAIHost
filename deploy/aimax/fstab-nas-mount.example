@@ -1,0 +1,18 @@
+# /etc/fstab snippet for NAS mount on the Linux media server.
+# Uses systemd automount so boot never hangs if the NAS is offline.
+#
+# Replace <NAS_IP>, <EXPORT_PATH>, and <SHARE_NAME> before appending to /etc/fstab.
+# After editing /etc/fstab:
+#   sudo mkdir -p /mnt/nas
+#   sudo systemctl daemon-reload
+#   sudo systemctl restart mnt-nas.automount
+
+# --- Option A (Preferred): NFSv4 over the direct point-to-point NAS link ---
+<NAS_IP>:/<EXPORT_PATH>  /mnt/nas  nfs4  noauto,x-systemd.automount,_netdev,x-systemd.device-timeout=10,x-systemd.idle-timeout=300,rw,relatime,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2  0  0
+
+# --- Option B (Fallback if share is SMB-only): SMB3 / CIFS ---
+# Create /etc/samba/nas-creds (chmod 600) with:
+#   username=<NAS_USER>
+#   password=<NAS_PASSWORD>
+#
+# //<NAS_IP>/<SHARE_NAME>  /mnt/nas  cifs  noauto,x-systemd.automount,_netdev,x-systemd.device-timeout=10,credentials=/etc/samba/nas-creds,vers=3.1.1,uid=1000,gid=1000,file_mode=0660,dir_mode=0770  0  0

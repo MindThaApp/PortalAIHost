@@ -187,13 +187,30 @@ public sealed partial class BackendRowViewModel : ObservableObject
     [ObservableProperty] private string _autoRemoveKey = "";
     [ObservableProperty] private string _autoModels = "";
 
+    private string _rawStatus = "";
+
     /// <summary>The empty line of an open Models list (no model found).</summary>
     public bool ShowNoModels => ModelsExpanded && !HasModels;
 
     /// <summary>False while a check of this app runs, so a second one cannot start.</summary>
     public bool NotBusy => !Busy;
 
-    partial void OnBusyChanged(bool value) => OnPropertyChanged(nameof(NotBusy));
+    /// <summary>Explicit row-level state from <see cref="WorksWithStateModel"/>.</summary>
+    public BackendRowStatus RowState => WorksWithStateModel.EvaluateRow(_rawStatus, IsOn, IsRemote, Busy);
+
+    /// <summary>True only when the backend is enabled and not currently checking.</summary>
+    public bool CanCheck => RowState.CanCheck;
+
+    /// <summary>Tooltip for the check/refresh action: explains why it is disabled when <see cref="CanCheck"/> is false.</summary>
+    public string CheckTooltip => RowState.CheckDisabledReasonKey.Length > 0 ? _s.Get(RowState.CheckDisabledReasonKey) : AutoRefresh;
+
+    partial void OnBusyChanged(bool value)
+    {
+        OnPropertyChanged(nameof(NotBusy));
+        OnPropertyChanged(nameof(RowState));
+        OnPropertyChanged(nameof(CanCheck));
+        OnPropertyChanged(nameof(CheckTooltip));
+    }
 
     partial void OnModelsExpandedChanged(bool value) => OnPropertyChanged(nameof(ShowNoModels));
 
@@ -201,31 +218,29 @@ public sealed partial class BackendRowViewModel : ObservableObject
 
     partial void OnIsOnChanged(bool value)
     {
+        OnPropertyChanged(nameof(RowState));
+        OnPropertyChanged(nameof(CanCheck));
+        OnPropertyChanged(nameof(CheckTooltip));
         if (!_applying) _ = _owner.SetBackendEnabledAsync(this, value);
     }
 
     internal void Apply(BackendSummary b)
     {
         _applying = true;
+        _rawStatus = b.Status;
         Name = b.Name;
         Address = b.Address;
         IsRemote = b.IsRemote;
-        IsOffline = b.IsRemote && b.Enabled && b.Status is BackendStatuses.NotRunning or BackendStatuses.Error;
-        (StatusText, StatusIsGood, StatusNeedsAttention, StatusIsQuiet) = IsOffline
-            ? (_s.Get("Vm_WwStatusOffline"), false, false, true)
-            : b.Status switch
-            {
-                BackendStatuses.Running => (_s.Get("Vm_WwStatusRunning"), true, false, false),
-                BackendStatuses.NotRunning => (_s.Get("Vm_WwStatusNotRunning"), false, false, true),
-                BackendStatuses.Disabled => (_s.Get("Vm_WwStatusOff"), false, false, true),
-                BackendStatuses.NeedsKey => (_s.Get("Vm_WwStatusNeedsKey"), false, true, false),
-                BackendStatuses.Error => (_s.Get("Vm_WwStatusError"), false, true, false),
-                _ => (_s.Get("Vm_WwStatusUnknown"), false, false, true),
-            };
+        IsOn = b.Enabled;
+        var evaluated = WorksWithStateModel.EvaluateRow(b.Status, b.Enabled, b.IsRemote, Busy);
+        IsOffline = evaluated.IsOffline;
+        StatusText = _s.Get(evaluated.StatusKey);
+        StatusIsGood = evaluated.StatusIsGood;
+        StatusNeedsAttention = evaluated.StatusNeedsAttention;
+        StatusIsQuiet = evaluated.StatusIsQuiet;
         ModelCountText = WorksWithViewModel.CountText(_s, b.Models.Count);
         HasVersion = !string.IsNullOrWhiteSpace(b.Version);
         DetailText = HasVersion ? _s.Format("Vm_WwCountVersion", ModelCountText, b.Version!) : ModelCountText;
-        IsOn = b.Enabled;
         HasKey = b.HasKey;
         KeyStateText = _s.Get(b.HasKey ? "Vm_WwKeySaved" : "Vm_WwKeyNone");
         ModelsToggleText = _s.Format("Vm_WwModelsToggle", b.Models.Count);
@@ -239,6 +254,9 @@ public sealed partial class BackendRowViewModel : ObservableObject
         AutoSaveKey = _s.Format("Vm_WwAutoSaveKey", b.Name);
         AutoRemoveKey = _s.Format("Vm_WwAutoRemoveKey", b.Name);
         AutoModels = _s.Format("Vm_WwAutoModels", b.Name);
+        OnPropertyChanged(nameof(RowState));
+        OnPropertyChanged(nameof(CanCheck));
+        OnPropertyChanged(nameof(CheckTooltip));
         ApplyModels(b.Models, IsOffline);
         _applying = false;
     }

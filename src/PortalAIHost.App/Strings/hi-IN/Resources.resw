@@ -1069,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>हर तरह के मॉडल दिखाएँ</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>सभी</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>चैट</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>प्रशिक्षण समाप्त होने पर कॉपी किया गया डेटासेट स्वतः हटाएं</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>ये छवियां मेरी हैं, या इनमें दिखाए गए प्रत्येक व्यक्ति से मेरे पास स्पष्ट अनुमति है।</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>मैं समझता/समझती हूं कि प्रशिक्षण पूरी तरह से इस पीसी पर स्थानीय रूप से चलता है। मेरी छवियां, व्यक्तिगत चेहरे और प्रशिक्षण डेटासेट कभी अपलोड नहीं होते।</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>कोई नाबालिग नहीं, बिना सहमति के कोई वास्तविक व्यक्ति नहीं, और कोई अश्लील चित्रण नहीं।</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>स्थानीय LoRA ट्रेनर रनटाइम अभी स्थापित नहीं है।</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>स्थानीय LoRA प्रशिक्षण के लिए समर्थित NVIDIA CUDA GPU (8 GB+ VRAM) आवश्यक है।</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>स्थानीय LoRA प्रशिक्षण केवल Personal बिल्ड में उपलब्ध है।</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>LoRAs में स्ट्रेंथ को 0.5-0.7 तक कम करें, या कम चरणों के साथ पुनः प्रशिक्षित करें।</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>स्पष्ट रोशनी के साथ 15-30 विविध छवियों का उपयोग करें और अपने प्रॉम्प्ट में ट्रिगर शब्द शामिल करें।</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>कोडिंग</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>तर्क</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>विज़न</value></data>
@@ -1091,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>मिलान करने वाले Lightning LoRA का उपयोग करता है ({0} चरण, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>आपके स्थानीय LoRA फ़ोल्डर में मिला (केवल पढ़ने के लिए)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} बेस मॉडल के लिए (केवल पढ़ने के लिए)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; {1} के लिए है और इसे {2} बेस मॉडल के साथ उपयोग नहीं किया जा सकता।</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' {1} के लिए है और इसे {2} बेस मॉडल के साथ उपयोग नहीं किया जा सकता।</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>केवल पढ़ने के लिए</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>वाणी</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>अन्य मॉडल</value></data>
@@ -1362,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>पेज, मॉडल प्रोफ़ाइल या कमांड खोजें… (&gt; कमांड, @ पेज)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>कमांड पैलेट खोज</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>चुनने के लिए Up/Down, चलाने के लिए Enter और बंद करने के लिए Esc दबाएँ। कमांड के लिए &gt; या पेज के लिए @ टाइप करें।</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>&apos;{0}&apos; के लिए कोई मेल खाता कमांड नहीं है। बंद करने या खोज साफ़ करने के लिए Esc दबाएँ।</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>'{0}' के लिए कोई मेल खाता कमांड नहीं है। बंद करने या खोज साफ़ करने के लिए Esc दबाएँ।</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>पेज</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>कार्य प्रोफ़ाइल</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>क्रियाएँ</value></data>
@@ -2222,4 +2265,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>यह डिवाइस इस पीसी के बाहरी मॉडल उपयोग कर सकता है।</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>क्लिपबोर्ड व्यस्त है। नीचे संस्करण टेक्स्ट चुनें, या फिर से कॉपी करने का प्रयास करें।</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>ऐप डेटा फ़ोल्डर अभी तक नहीं बनाया गया है। सेटिंग्स सहेजने या मॉडल डाउनलोड करने के बाद यह दिखाई देता है।</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>पोर्टेबल मोड में चल रहा है। डेटा ऐप के पास सहेजा जाता है।</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host तैयार है।</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>पुनः प्रयास करें</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>रिफ़्रेश करें</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>फ़ोल्डर खोलें</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>ऐप डेटा फ़ोल्डर अभी मौजूद नहीं है।</value></data>
 </root>

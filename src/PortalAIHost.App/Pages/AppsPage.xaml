@@ -15,7 +15,11 @@
                     <Button x:Uid="AppsUndo" Command="{x:Bind ViewModel.UndoCommand}" AutomationProperties.Name="{x:Bind ViewModel.UndoLabel, Mode=OneWay}" />
                 </InfoBar.ActionButton>
             </InfoBar>
-            <TextBlock Text="{x:Bind ViewModel.ErrorLine, Mode=OneWay}" TextWrapping="Wrap" />
+            <InfoBar IsOpen="{x:Bind ViewModel.ShowStateStatusBar, Mode=OneWay}" Message="{x:Bind ViewModel.StateStatusText, Mode=OneWay}" Severity="Warning" IsClosable="False">
+                <InfoBar.ActionButton>
+                    <Button Content="{x:Bind ViewModel.StatePrimaryActionLabel, Mode=OneWay}" Command="{x:Bind ViewModel.RetryCommand}" Visibility="{x:Bind ViewModel.CanRetry, Mode=OneWay}" Style="{StaticResource AccentButtonStyle}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
             <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasPending, Mode=OneWay}">
                 <TextBlock x:Uid="AppsWaitingHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                 <ItemsControl x:Name="AppsPendingList" ItemsSource="{x:Bind ViewModel.Pending}" ctl:ListWrapNavigation.IsEnabled="True">
@@ -37,8 +41,8 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-            <TextBlock x:Uid="AppsApprovedHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
-            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.NoClients, Mode=OneWay}">
+            <TextBlock x:Uid="AppsApprovedHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Visibility="{x:Bind ViewModel.ShowApprovedSection, Mode=OneWay}" />
+            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.ShowEmptyState, Mode=OneWay}">
                 <TextBlock x:Uid="AppsNone" TextWrapping="Wrap" />
                 <ctl:ChipWrap Spacing="8">
                     <Button x:Uid="AppsCreateToken" Click="OnCreateToken" Style="{StaticResource AccentButtonStyle}">
@@ -50,7 +54,7 @@
                     <HyperlinkButton x:Name="GuideLink" x:Uid="AppsGuide" />
                 </ctl:ChipWrap>
             </StackPanel>
-            <ItemsControl x:Name="AppsClientsList" ItemsSource="{x:Bind ViewModel.Clients}" ctl:ListWrapNavigation.IsEnabled="True">
+            <ItemsControl x:Name="AppsClientsList" ItemsSource="{x:Bind ViewModel.Clients}" Visibility="{x:Bind ViewModel.ShowClientsList, Mode=OneWay}" ctl:ListWrapNavigation.IsEnabled="True">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:ClientRowViewModel">
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">

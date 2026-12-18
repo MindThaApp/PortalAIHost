@@ -25,6 +25,7 @@ public sealed partial class ComfyUiViewModel : ObservableObject
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private bool _loading;
+    private string? _backendStatus;
 
     public ComfyUiViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
     {
@@ -57,13 +58,34 @@ public sealed partial class ComfyUiViewModel : ObservableObject
     public bool ShowNoWorkflows => Workflows.Count == 0;
     public bool CanTest => !Testing;
 
+    public ComfyUiStatus StateModel => ComfyUiStateModel.Evaluate(
+        hostConnected: _shell.Connected,
+        enabled: Enabled,
+        url: Url,
+        testing: Testing,
+        hasError: HasError,
+        errorMessage: ErrorMessage,
+        backendStatus: _backendStatus,
+        workflowCount: Workflows.Count,
+        hasImportInput: !string.IsNullOrWhiteSpace(ImportName) && !string.IsNullOrWhiteSpace(ImportJson));
+
     partial void OnEnabledChanged(bool value)
     {
+        OnPropertyChanged(nameof(StateModel));
         if (_loading) return;
         _ = SaveAsync();
     }
 
-    partial void OnTestingChanged(bool value) => OnPropertyChanged(nameof(CanTest));
+    partial void OnUrlChanged(string value) => OnPropertyChanged(nameof(StateModel));
+    partial void OnTestingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanTest));
+        OnPropertyChanged(nameof(StateModel));
+    }
+    partial void OnHasErrorChanged(bool value) => OnPropertyChanged(nameof(StateModel));
+    partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(StateModel));
+    partial void OnImportNameChanged(string value) => OnPropertyChanged(nameof(StateModel));
+    partial void OnImportJsonChanged(string value) => OnPropertyChanged(nameof(StateModel));
 
     public async Task LoadAsync()
     {
@@ -114,16 +136,19 @@ public sealed partial class ComfyUiViewModel : ObservableObject
                 Testing = false;
                 if (result.Reachable)
                 {
+                    _backendStatus = BackendStatuses.Running;
                     StatusText = _s.Get("Vm_ComfyStatusConnected");
                 }
                 else
                 {
+                    _backendStatus = BackendStatuses.NotRunning;
                     StatusText = _s.Get("Vm_ComfyStatusOffline");
                     if (!string.IsNullOrWhiteSpace(result.Message))
                     {
                         SetError(result.Message);
                     }
                 }
+                OnPropertyChanged(nameof(StateModel));
             });
         }
         catch (HostRequestException ex)
@@ -217,6 +242,7 @@ public sealed partial class ComfyUiViewModel : ObservableObject
             {
                 Enabled = cfg.Enabled;
                 Url = cfg.Url;
+                _backendStatus = cfg.Status;
                 StatusText = cfg.Status switch
                 {
                     BackendStatuses.Running => _s.Get("Vm_ComfyStatusConnected"),
@@ -232,6 +258,7 @@ public sealed partial class ComfyUiViewModel : ObservableObject
 
                 OnPropertyChanged(nameof(HasWorkflows));
                 OnPropertyChanged(nameof(ShowNoWorkflows));
+                OnPropertyChanged(nameof(StateModel));
             }
             finally
             {

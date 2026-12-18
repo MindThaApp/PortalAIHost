@@ -147,7 +147,7 @@ public sealed partial class GenerationService
         var input = ResolveUpscaleInput(owner, request.Source);
         var (w, h) = PictureSize(input);
         var megapixels = (double)w * scale * h * scale / 1_000_000d;
-        var rate = _o.UpscaleRate?.Invoke(tier, gpu) ?? DefaultRate(tier, gpu);
+        var rate = _o.UpscaleRate?.Invoke(tier, gpu) ?? _o.UpscaleRates?.Median(tier, gpu) ?? DefaultRate(tier, gpu);
         var seconds = Math.Round(megapixels / Math.Max(rate, 0.0001), 1);
         var blocker = UpscaleBlocker();
         return new UpscaleEstimate
@@ -202,7 +202,7 @@ public sealed partial class GenerationService
             throw new ApiException(ErrorCodes.QueueFull, "This app has too many upscales waiting. Try again later.", retryAfterMs: 10_000);
         }
 
-        var job = new UpscaleJob(restoredId ?? NewJobId(), owner.AppId, owner.DeviceId, restoredCreatedAt ?? _o.Time.GetUtcNow(), input, scale, gpu, device)
+        var job = new UpscaleJob(restoredId ?? NewJobId(), owner.AppId, owner.DeviceId, restoredCreatedAt ?? _o.Time.GetUtcNow(), input, tier, scale, gpu, device)
         {
             Model = FirstUpscaleModel()!,
         };
@@ -252,6 +252,9 @@ public sealed partial class GenerationService
 
             // Dashboard: one finished upscale (kind, model id and times only; no steps, so no seconds per step).
             _o.Dashboard?.RecordGenerationJob(DashboardUpscaleKind, DashboardUpscaleModel(job), 0, null, wall.ElapsedMilliseconds, 1, 0);
+
+            var (outW, outH) = PictureSize(partial);
+            _o.UpscaleRates?.RecordJob(job.Tier, job.Gpu, (double)outW * outH / 1_000_000d, wall.Elapsed.TotalSeconds);
 
             _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
             var final = _o.Output.Publish(partial, ModelKinds.Image, job.Id, job.CreatedAt); // New unique name, never overwrites.
@@ -389,7 +392,7 @@ public sealed partial class GenerationService
     }
 
     private sealed class UpscaleJob(string id, string appId, string deviceId, DateTimeOffset createdAt, string input,
-        int scale, bool gpu, string device)
+        string tier, int scale, bool gpu, string device)
     {
         private readonly Lock _lock = new();
 
@@ -398,6 +401,7 @@ public sealed partial class GenerationService
         public string DeviceId { get; } = deviceId;
         public DateTimeOffset CreatedAt { get; } = createdAt;
         public string Input { get; } = input;
+        public string Tier { get; } = tier;
         public int Scale { get; } = scale;
         public bool Gpu { get; } = gpu;
         public string Device { get; } = device;

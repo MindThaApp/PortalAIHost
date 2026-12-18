@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>沒有可釋放的項目。您仍可繼續的未完成下載會保留一週。</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>正在釋放空間...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>要移除這些檔案嗎?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>這會永久移除:&#10;{0}&#10;您的其他模型不會被動到。</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>這會永久移除:
+{0}
+您的其他模型不會被動到。</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>已釋放 {0}。</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>已釋放 {0}。部分項目留在原處:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>已釋放 {0}。部分項目留在原處:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>未能釋放空間:{0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>無法移除模型</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>將我的模型移到那裡</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>顯示所有類型的模型</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>全部</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>聊天</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>訓練完成後自動刪除複製的資料集</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>這些影像歸我所有，或者我已取得影像中每位人物的明確許可。</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>我了解訓練完全在此電腦本機執行。我的影像、個人臉部與訓練資料集絕不會上傳。</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>不包含未成年人、未經同意的真實人物以及露骨內容。</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>本機 LoRA 訓練器執行階段尚未安裝。</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>本機 LoRA 訓練需要受支援的 NVIDIA CUDA GPU（8 GB+ 視訊記憶體）。</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>本機 LoRA 訓練僅於 Personal 版本提供。</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>在 LoRAs 中將強度調降至 0.5-0.7，或減少步數重新訓練。</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>使用 15-30 張光線清晰、變化多樣的影像，並在提示詞中加入觸發詞。</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>程式設計</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>推理</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>視覺</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>使用相符的 Lightning LoRA（{0} 步，CFG {1}）</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>在本機 LoRA 資料夾中找到（唯讀）</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>適用於 {0} 基礎模型（唯讀）</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; 適用於 {1}，無法與 {2} 基礎模型搭配使用。</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' 適用於 {1}，無法與 {2} 基礎模型搭配使用。</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>唯讀</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>語音</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>其他模型</value></data>
@@ -1359,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>尋找頁面、模型設定檔或命令… (&gt; 命令、@ 頁面)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>命令面板搜尋</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>使用向上/向下鍵選取，Enter 執行，Esc 關閉。輸入 &gt; 可搜尋命令，或輸入 @ 可搜尋頁面。</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>找不到與 &apos;{0}&apos; 相符的命令。請按 Esc 關閉或清除搜尋內容。</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>找不到與 '{0}' 相符的命令。請按 Esc 關閉或清除搜尋內容。</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>頁面</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>任務設定檔</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>動作</value></data>
@@ -2219,4 +2265,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>此裝置可以使用此電腦的外部模型。</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>剪貼簿忙碌中。請選取下方的版本文字，或重試複製。</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>尚未建立應用程式資料夾。儲存設定或下載模型後便會出現。</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>正在可攜模式下執行。資料儲存在應用程式旁。</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host 已就緒。</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>重試</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>開啟資料夾</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>應用程式資料夾尚未存在。</value></data>
 </root>

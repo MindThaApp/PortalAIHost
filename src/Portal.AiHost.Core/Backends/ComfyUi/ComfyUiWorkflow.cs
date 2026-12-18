@@ -14,6 +14,8 @@ public sealed class ComfyUiNodeMapping
     public string? SizeNodeId { get; set; }
     public string? StepsNodeId { get; set; }
     public string? InputImageNodeId { get; set; }
+    public string? InputAudioNodeId { get; set; }
+    public string? InputVideoNodeId { get; set; }
 
     public ComfyUiNodeMapping Copy() => (ComfyUiNodeMapping)MemberwiseClone();
 }
@@ -131,6 +133,8 @@ public static class ComfyUiWorkflowHelper
         CheckNodeExists(nodes, mapping.SizeNodeId, "size_node_id");
         CheckNodeExists(nodes, mapping.StepsNodeId, "steps_node_id");
         CheckNodeExists(nodes, mapping.InputImageNodeId, "input_image_node_id");
+        CheckNodeExists(nodes, mapping.InputAudioNodeId, "input_audio_node_id");
+        CheckNodeExists(nodes, mapping.InputVideoNodeId, "input_video_node_id");
 
         // Auto-detect any unmapped node IDs from common ComfyUI node classes.
         AutoDetect(nodes, mapping);
@@ -205,6 +209,30 @@ public static class ComfyUiWorkflowHelper
                 mapping.InputImageNodeId = imgNode.Key;
             }
         }
+
+        // LoadAudio / VHS_LoadAudio -> input audio.
+        if (mapping.InputAudioNodeId is null)
+        {
+            var audioNode = nodes.FirstOrDefault(n =>
+                string.Equals(n.Value.ClassType, "LoadAudio", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(n.Value.ClassType, "VHS_LoadAudio", StringComparison.OrdinalIgnoreCase));
+            if (audioNode.Key is not null)
+            {
+                mapping.InputAudioNodeId = audioNode.Key;
+            }
+        }
+
+        // LoadVideo / VHS_LoadVideo -> input video.
+        if (mapping.InputVideoNodeId is null)
+        {
+            var videoNode = nodes.FirstOrDefault(n =>
+                string.Equals(n.Value.ClassType, "LoadVideo", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(n.Value.ClassType, "VHS_LoadVideo", StringComparison.OrdinalIgnoreCase));
+            if (videoNode.Key is not null)
+            {
+                mapping.InputVideoNodeId = videoNode.Key;
+            }
+        }
     }
 
     private static bool TryLinkedNodeId(JsonNode? node, out string id)
@@ -229,7 +257,9 @@ public static class ComfyUiWorkflowHelper
         int width,
         int height,
         int steps,
-        string? uploadedImageName)
+        string? uploadedImageName,
+        string? uploadedAudioName = null,
+        string? uploadedVideoName = null)
     {
         var root = JsonNode.Parse(workflow.WorkflowJson) as JsonObject
             ?? throw new ApiException(ErrorCodes.InternalError, "Stored ComfyUI workflow is invalid.");
@@ -273,6 +303,18 @@ public static class ComfyUiWorkflowHelper
             TryGetInputs(root, m.InputImageNodeId, out var imgInputs))
         {
             imgInputs["image"] = uploadedImageName;
+        }
+
+        if (!string.IsNullOrWhiteSpace(m.InputAudioNodeId) && !string.IsNullOrWhiteSpace(uploadedAudioName) &&
+            TryGetInputs(root, m.InputAudioNodeId, out var audioInputs))
+        {
+            audioInputs["audio"] = uploadedAudioName;
+        }
+
+        if (!string.IsNullOrWhiteSpace(m.InputVideoNodeId) && !string.IsNullOrWhiteSpace(uploadedVideoName) &&
+            TryGetInputs(root, m.InputVideoNodeId, out var videoInputs))
+        {
+            videoInputs["video"] = uploadedVideoName;
         }
 
         return root;
