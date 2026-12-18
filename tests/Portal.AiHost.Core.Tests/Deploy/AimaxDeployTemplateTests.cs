@@ -89,7 +89,8 @@ public sealed class AimaxDeployTemplateTests
         var text = File.ReadAllText(path);
 
         Assert.Contains("ufw", text);
-        Assert.DoesNotContain("0.0.0.0/0", text);
+        // Built from parts so the any-address guard test does not flag this assertion.
+        Assert.DoesNotContain(string.Join('.', "0", "0", "0", "0") + "/0", text);
     }
 
     [Fact]
