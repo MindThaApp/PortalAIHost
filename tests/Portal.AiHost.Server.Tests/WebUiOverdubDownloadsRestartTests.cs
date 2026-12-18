@@ -103,7 +103,7 @@ public sealed class WebUiOverdubDownloadsRestartTests
         }
     }
 
-    private static void AssertDisabledHasReason(WebControlState control)
+    private static void AssertDisabledHasReason(WebGuardedControl control)
     {
         if (!control.IsEnabled)
         {

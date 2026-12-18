@@ -2,7 +2,17 @@ namespace Portal.AiHost.Server.WebUi;
 
 #region Overdub Span Approval & Before/After Playback
 
-public enum WebOverdubReviewState
+/// <summary>A page control with an explicit enabled flag; a disabled control always carries the reason shown in its tooltip.</summary>
+public sealed record WebGuardedControl(bool IsEnabled, string? DisabledReason = null)
+{
+    public static WebGuardedControl Enabled() => new(true);
+
+    public static WebGuardedControl Disabled(string reason) => new(false, reason);
+}
+
+/// <summary>The one primary action of a page state.</summary>
+public sealed record WebPageAction(string Id, string Label, bool Enabled, string? DisabledReason = null);
+`r`npublic enum WebOverdubReviewState
 {
     Unpaired,
     BackendOffline,
@@ -26,12 +36,12 @@ public sealed record WebOverdubReviewInput(
 public sealed record WebOverdubReviewSnapshot(
     WebOverdubReviewState State,
     string StatusLine,
-    WebPrimaryAction PrimaryAction,
-    WebControlState ApproveSpanControl,
-    WebControlState RejectSpanControl,
-    WebControlState PlayBeforeControl,
-    WebControlState PlayAfterControl,
-    WebControlState ExportUniqueCopyControl);
+    WebPageAction PrimaryAction,
+    WebGuardedControl ApproveSpanControl,
+    WebGuardedControl RejectSpanControl,
+    WebGuardedControl PlayBeforeControl,
+    WebGuardedControl PlayAfterControl,
+    WebGuardedControl ExportUniqueCopyControl);
 
 public static class WebOverdubReviewStateModel
 {
@@ -45,12 +55,12 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.Unpaired,
                 "This device is not paired with the host.",
-                new WebPrimaryAction("pair", "Pair device", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason));
+                new WebPageAction("pair", "Pair device", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason));
         }
 
         if (!input.BackendOnline)
@@ -59,12 +69,12 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.BackendOffline,
                 "Host is offline; overdub review is unavailable.",
-                new WebPrimaryAction("reconnect", "Reconnect", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason));
+                new WebPageAction("reconnect", "Reconnect", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason));
         }
 
         if (input.IsGuestReadOnly)
@@ -73,13 +83,13 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.GuestReadOnly,
                 "Connected in read-only guest mode; overdub playback is view-only.",
-                new WebPrimaryAction("play-before-after", "Play preview", input.HasBeforeAudio && input.HasAfterPreviewAudio,
+                new WebPageAction("play-before-after", "Play preview", input.HasBeforeAudio && input.HasAfterPreviewAudio,
                     input.HasBeforeAudio && input.HasAfterPreviewAudio ? null : "Preview audio is not ready yet."),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                input.HasBeforeAudio ? WebControlState.Enabled() : WebControlState.Disabled("Original source audio is unavailable."),
-                input.HasAfterPreviewAudio ? WebControlState.Enabled() : WebControlState.Disabled("Overdub preview audio is unavailable."),
-                WebControlState.Disabled(reason));
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                input.HasBeforeAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Original source audio is unavailable."),
+                input.HasAfterPreviewAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Overdub preview audio is unavailable."),
+                WebGuardedControl.Disabled(reason));
         }
 
         if (input.IsSynthesizingPreview)
@@ -88,12 +98,12 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.SynthesizingPreview,
                 "Synthesizing overdub preview audio...",
-                new WebPrimaryAction("wait-preview", "Synthesizing", false, reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                input.HasBeforeAudio ? WebControlState.Enabled() : WebControlState.Disabled("Original source audio is unavailable."),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason));
+                new WebPageAction("wait-preview", "Synthesizing", false, reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                input.HasBeforeAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Original source audio is unavailable."),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason));
         }
 
         if (input.PendingSpanCount > 0)
@@ -101,15 +111,15 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.AwaitingDecision,
                 $"{input.PendingSpanCount} overdub span(s) awaiting approval.",
-                new WebPrimaryAction("approve-span", "Approve span", input.HasAfterPreviewAudio,
+                new WebPageAction("approve-span", "Approve span", input.HasAfterPreviewAudio,
                     input.HasAfterPreviewAudio ? null : "Generate or load the preview before approving."),
-                input.HasAfterPreviewAudio ? WebControlState.Enabled() : WebControlState.Disabled("Preview audio is required before approving."),
-                WebControlState.Enabled(),
-                input.HasBeforeAudio ? WebControlState.Enabled() : WebControlState.Disabled("Original source audio is unavailable."),
-                input.HasAfterPreviewAudio ? WebControlState.Enabled() : WebControlState.Disabled("Overdub preview audio is unavailable."),
+                input.HasAfterPreviewAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Preview audio is required before approving."),
+                WebGuardedControl.Enabled(),
+                input.HasBeforeAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Original source audio is unavailable."),
+                input.HasAfterPreviewAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Overdub preview audio is unavailable."),
                 input.ApprovedSpanCount > 0
-                    ? WebControlState.Enabled()
-                    : WebControlState.Disabled("Approve at least one overdub span before exporting."));
+                    ? WebGuardedControl.Enabled()
+                    : WebGuardedControl.Disabled("Approve at least one overdub span before exporting."));
         }
 
         if (input.ApprovedSpanCount > 0)
@@ -117,23 +127,23 @@ public static class WebOverdubReviewStateModel
             return new WebOverdubReviewSnapshot(
                 WebOverdubReviewState.ReadyToExport,
                 $"{input.ApprovedSpanCount} overdub span(s) approved; ready to export a new copy.",
-                new WebPrimaryAction("export-copy", "Export copy", true),
-                WebControlState.Disabled("All pending spans have already been decided."),
-                WebControlState.Disabled("No pending spans left to reject."),
-                input.HasBeforeAudio ? WebControlState.Enabled() : WebControlState.Disabled("Original source audio is unavailable."),
-                input.HasAfterPreviewAudio ? WebControlState.Enabled() : WebControlState.Disabled("Overdub preview audio is unavailable."),
-                WebControlState.Enabled());
+                new WebPageAction("export-copy", "Export copy", true),
+                WebGuardedControl.Disabled("All pending spans have already been decided."),
+                WebGuardedControl.Disabled("No pending spans left to reject."),
+                input.HasBeforeAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Original source audio is unavailable."),
+                input.HasAfterPreviewAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Overdub preview audio is unavailable."),
+                WebGuardedControl.Enabled());
         }
 
         return new WebOverdubReviewSnapshot(
             WebOverdubReviewState.NoPendingSpans,
             "No overdub spans are pending review.",
-            new WebPrimaryAction("edit-transcript", "Edit transcript", true),
-            WebControlState.Disabled("Edit the transcript to create an overdub span first."),
-            WebControlState.Disabled("No pending spans to reject."),
-            input.HasBeforeAudio ? WebControlState.Enabled() : WebControlState.Disabled("Original source audio is unavailable."),
-            WebControlState.Disabled("No overdub preview audio is available."),
-            WebControlState.Disabled("Approve an overdub span before exporting."));
+            new WebPageAction("edit-transcript", "Edit transcript", true),
+            WebGuardedControl.Disabled("Edit the transcript to create an overdub span first."),
+            WebGuardedControl.Disabled("No pending spans to reject."),
+            input.HasBeforeAudio ? WebGuardedControl.Enabled() : WebGuardedControl.Disabled("Original source audio is unavailable."),
+            WebGuardedControl.Disabled("No overdub preview audio is available."),
+            WebGuardedControl.Disabled("Approve an overdub span before exporting."));
     }
 }
 
@@ -162,9 +172,9 @@ public sealed record WebExportDownloadsInput(
 public sealed record WebExportDownloadsSnapshot(
     WebExportDownloadsState State,
     string StatusLine,
-    WebPrimaryAction PrimaryAction,
-    WebControlState DownloadFileControl,
-    WebControlState ClearCacheControl,
+    WebPageAction PrimaryAction,
+    WebGuardedControl DownloadFileControl,
+    WebGuardedControl ClearCacheControl,
     bool NeverDeletesUserMedia);
 
 public static class WebExportDownloadsStateModel
@@ -208,9 +218,9 @@ public static class WebExportDownloadsStateModel
             return new WebExportDownloadsSnapshot(
                 WebExportDownloadsState.Unpaired,
                 "This device is not paired with the host.",
-                new WebPrimaryAction("pair", "Pair device", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
+                new WebPageAction("pair", "Pair device", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
                 NeverDeletesUserMedia: true);
         }
 
@@ -220,9 +230,9 @@ public static class WebExportDownloadsStateModel
             return new WebExportDownloadsSnapshot(
                 WebExportDownloadsState.BackendOffline,
                 "Host is offline; downloads are unavailable.",
-                new WebPrimaryAction("reconnect", "Reconnect", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
+                new WebPageAction("reconnect", "Reconnect", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
                 NeverDeletesUserMedia: true);
         }
 
@@ -231,11 +241,11 @@ public static class WebExportDownloadsStateModel
             return new WebExportDownloadsSnapshot(
                 WebExportDownloadsState.Exporting,
                 "Exporting a new unique output file...",
-                new WebPrimaryAction("wait-export", "Exporting", false, "Wait for the current export to finish."),
+                new WebPageAction("wait-export", "Exporting", false, "Wait for the current export to finish."),
                 input.AvailableFileCount > 0
-                    ? WebControlState.Enabled()
-                    : WebControlState.Disabled("No completed downloads are ready yet."),
-                WebControlState.Disabled("Cannot clear host cache while an export is running."),
+                    ? WebGuardedControl.Enabled()
+                    : WebGuardedControl.Disabled("No completed downloads are ready yet."),
+                WebGuardedControl.Disabled("Cannot clear host cache while an export is running."),
                 NeverDeletesUserMedia: true);
         }
 
@@ -244,12 +254,12 @@ public static class WebExportDownloadsStateModel
             return new WebExportDownloadsSnapshot(
                 WebExportDownloadsState.GuestReadOnly,
                 $"Guest read-only mode ({input.AvailableFileCount} download(s) available).",
-                new WebPrimaryAction("download", "Download", input.AvailableFileCount > 0,
+                new WebPageAction("download", "Download", input.AvailableFileCount > 0,
                     input.AvailableFileCount > 0 ? null : "No files available to download."),
                 input.AvailableFileCount > 0
-                    ? WebControlState.Enabled()
-                    : WebControlState.Disabled("No files available to download."),
-                WebControlState.Disabled("Guest read-only mode cannot clear the host output cache."),
+                    ? WebGuardedControl.Enabled()
+                    : WebGuardedControl.Disabled("No files available to download."),
+                WebGuardedControl.Disabled("Guest read-only mode cannot clear the host output cache."),
                 NeverDeletesUserMedia: true);
         }
 
@@ -258,22 +268,22 @@ public static class WebExportDownloadsStateModel
             return new WebExportDownloadsSnapshot(
                 WebExportDownloadsState.Empty,
                 "No generated downloads yet.",
-                new WebPrimaryAction("go-generate", "Generate", true),
-                WebControlState.Disabled("No files available to download."),
+                new WebPageAction("go-generate", "Generate", true),
+                WebGuardedControl.Disabled("No files available to download."),
                 input.HostCacheFileCount > 0
-                    ? WebControlState.Enabled()
-                    : WebControlState.Disabled("Host output cache is already empty."),
+                    ? WebGuardedControl.Enabled()
+                    : WebGuardedControl.Disabled("Host output cache is already empty."),
                 NeverDeletesUserMedia: true);
         }
 
         return new WebExportDownloadsSnapshot(
             WebExportDownloadsState.Ready,
             $"{input.AvailableFileCount} generated file(s) ready to download.",
-            new WebPrimaryAction("download", "Download", true),
-            WebControlState.Enabled(),
+            new WebPageAction("download", "Download", true),
+            WebGuardedControl.Enabled(),
             input.HostCacheFileCount > 0
-                ? WebControlState.Enabled()
-                : WebControlState.Disabled("Host output cache is already empty."),
+                ? WebGuardedControl.Enabled()
+                : WebGuardedControl.Disabled("Host output cache is already empty."),
             NeverDeletesUserMedia: true);
     }
 }
@@ -306,11 +316,11 @@ public sealed record WebBackendRestartInput(
 public sealed record WebBackendRestartSnapshot(
     WebBackendRestartState State,
     string StatusLine,
-    WebPrimaryAction PrimaryAction,
-    WebControlState RestartButtonControl,
-    WebControlState ConfirmRestartControl,
-    WebControlState CancelRestartControl,
-    WebControlState RefreshHealthControl,
+    WebPageAction PrimaryAction,
+    WebGuardedControl RestartButtonControl,
+    WebGuardedControl ConfirmRestartControl,
+    WebGuardedControl CancelRestartControl,
+    WebGuardedControl RefreshHealthControl,
     bool RequiresConfirmationDialog,
     string? ConfirmDialogMessage);
 
@@ -326,11 +336,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.Unpaired,
                 "This device is not paired with the host.",
-                new WebPrimaryAction("pair", "Pair device", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
+                new WebPageAction("pair", "Pair device", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
                 RequiresConfirmationDialog: false,
                 ConfirmDialogMessage: null);
         }
@@ -341,11 +351,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.GuestReadOnly,
                 "Backend health is view-only in guest mode.",
-                new WebPrimaryAction("refresh-health", "Refresh", true),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Enabled(),
+                new WebPageAction("refresh-health", "Refresh", true),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Enabled(),
                 RequiresConfirmationDialog: false,
                 ConfirmDialogMessage: null);
         }
@@ -356,11 +366,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.Restarting,
                 "Restarting backend service...",
-                new WebPrimaryAction("restarting", "Restarting", false, reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
-                WebControlState.Disabled(reason),
+                new WebPageAction("restarting", "Restarting", false, reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
+                WebGuardedControl.Disabled(reason),
                 RequiresConfirmationDialog: false,
                 ConfirmDialogMessage: null);
         }
@@ -373,11 +383,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.ConfirmRestart,
                 "Confirm backend restart before proceeding.",
-                new WebPrimaryAction("confirm-restart", "Confirm restart", true),
-                WebControlState.Disabled("Confirm or cancel the pending restart dialog."),
-                WebControlState.Enabled(),
-                WebControlState.Enabled(),
-                WebControlState.Disabled("Close the restart dialog before refreshing."),
+                new WebPageAction("confirm-restart", "Confirm restart", true),
+                WebGuardedControl.Disabled("Confirm or cancel the pending restart dialog."),
+                WebGuardedControl.Enabled(),
+                WebGuardedControl.Enabled(),
+                WebGuardedControl.Disabled("Close the restart dialog before refreshing."),
                 RequiresConfirmationDialog: true,
                 ConfirmDialogMessage: warning);
         }
@@ -387,11 +397,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.Offline,
                 "Backend is offline and not responding to health checks.",
-                new WebPrimaryAction("restart-backend", "Restart", true),
-                WebControlState.Enabled(),
-                WebControlState.Disabled("Click Restart to open the confirmation dialog."),
-                WebControlState.Disabled("No restart confirmation dialog is open."),
-                WebControlState.Enabled(),
+                new WebPageAction("restart-backend", "Restart", true),
+                WebGuardedControl.Enabled(),
+                WebGuardedControl.Disabled("Click Restart to open the confirmation dialog."),
+                WebGuardedControl.Disabled("No restart confirmation dialog is open."),
+                WebGuardedControl.Enabled(),
                 RequiresConfirmationDialog: false,
                 ConfirmDialogMessage: null);
         }
@@ -404,11 +414,11 @@ public static class WebBackendRestartStateModel
             return new WebBackendRestartSnapshot(
                 WebBackendRestartState.Degraded,
                 detail,
-                new WebPrimaryAction("restart-backend", "Restart", true),
-                WebControlState.Enabled(),
-                WebControlState.Disabled("Click Restart to open the confirmation dialog."),
-                WebControlState.Disabled("No restart confirmation dialog is open."),
-                WebControlState.Enabled(),
+                new WebPageAction("restart-backend", "Restart", true),
+                WebGuardedControl.Enabled(),
+                WebGuardedControl.Disabled("Click Restart to open the confirmation dialog."),
+                WebGuardedControl.Disabled("No restart confirmation dialog is open."),
+                WebGuardedControl.Enabled(),
                 RequiresConfirmationDialog: false,
                 ConfirmDialogMessage: null);
         }
@@ -416,11 +426,11 @@ public static class WebBackendRestartStateModel
         return new WebBackendRestartSnapshot(
             WebBackendRestartState.Healthy,
             "All configured media backends are healthy.",
-            new WebPrimaryAction("refresh-health", "Refresh", true),
-            WebControlState.Enabled(),
-            WebControlState.Disabled("Click Restart to open the confirmation dialog."),
-            WebControlState.Disabled("No restart confirmation dialog is open."),
-            WebControlState.Enabled(),
+            new WebPageAction("refresh-health", "Refresh", true),
+            WebGuardedControl.Enabled(),
+            WebGuardedControl.Disabled("Click Restart to open the confirmation dialog."),
+            WebGuardedControl.Disabled("No restart confirmation dialog is open."),
+            WebGuardedControl.Enabled(),
             RequiresConfirmationDialog: false,
             ConfirmDialogMessage: null);
     }
