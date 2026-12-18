@@ -26,9 +26,9 @@ public sealed class VideoQueuePhase3Tests
     }
 
     [Fact]
-    public void ToRequestPriority_MapsDraftToNormalAndOvernightToBatch()
+    public void ToRequestPriority_MapsDraftToInteractiveAndOvernightToBatch()
     {
-        Assert.Equal(RequestPriority.Normal, VideoQueuePlanner.ToRequestPriority(VideoQueueTier.Draft));
+        Assert.Equal(RequestPriority.Interactive, VideoQueuePlanner.ToRequestPriority(VideoQueueTier.Draft));
         Assert.Equal(RequestPriority.Batch, VideoQueuePlanner.ToRequestPriority(VideoQueueTier.OvernightFinal));
     }
 

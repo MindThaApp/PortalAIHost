@@ -55,7 +55,7 @@ public static class VideoQueuePlanner
 {
     /// <summary>Maps a video queue tier to the host scheduler's <see cref="RequestPriority"/>.</summary>
     public static RequestPriority ToRequestPriority(VideoQueueTier tier) =>
-        tier == VideoQueueTier.Draft ? RequestPriority.Normal : RequestPriority.Batch;
+        tier == VideoQueueTier.Draft ? RequestPriority.Interactive : RequestPriority.Batch;
 
     /// <summary>
     /// Orders queued video jobs deterministically: <see cref="VideoQueueTier.Draft"/> first, then
