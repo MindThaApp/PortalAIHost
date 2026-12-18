@@ -18,13 +18,20 @@ public sealed class PolicyRoutingBackend(
     CloudSpendStore store,
     Func<InferenceRoute, ApiContext, RouteRequest> describe) : IInferenceBackend
 {
-    public const string BlockedCode = "cloud_routing_blocked";
+    public const string BlockedCode = ErrorCodes.CloudRoutingBlocked;
 
     /// <summary>The latest decision, for the status screen.</summary>
     public RouteDecision? Last { get; private set; }
 
     public async Task HandleAsync(InferenceRoute route, ApiContext context)
     {
+        // Only chat can leave the PC; capabilities, health, embeddings and the rest always answer locally.
+        if (route != InferenceRoute.ChatCompletions)
+        {
+            await local.HandleAsync(route, context).ConfigureAwait(false);
+            return;
+        }
+
         var decision = planner.Decide(describe(route, context));
         Last = decision;
         switch (decision.Target)

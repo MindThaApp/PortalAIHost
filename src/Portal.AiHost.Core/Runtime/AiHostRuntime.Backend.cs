@@ -9,7 +9,17 @@ public sealed partial class AiHostRuntime
     private int _localInFlight;
 
     /// <summary>The backend behind the model routes: this machine's engine unless client mode swapped it.</summary>
-    public IInferenceBackend Backend => _backend ?? _local;
+    public IInferenceBackend Backend
+    {
+        get
+        {
+            var inner = _backend ?? _local;
+            return _o.CloudRouting is { } routing ? routing.Wrap(inner, () => !_active.IsEmpty) : inner;
+        }
+    }
+
+    /// <summary>Cloud routing policy, cap and panel state, or null when this host has none.</summary>
+    public Portal.AiHost.Core.Routing.CloudRoutingService? CloudRouting => _o.CloudRouting;
 
     /// <summary>This machine's own engine as a backend, for the laptop-model fallback in client mode.</summary>
     public IInferenceBackend LocalInferenceBackend => _local;

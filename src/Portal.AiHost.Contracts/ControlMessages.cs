@@ -371,6 +371,13 @@ public static class ControlTypes
     public const string DiscoverAddFolder = "models.discover_add_folder";
     public const string DiscoverRemoveFolder = "models.discover_remove_folder";
     // Paired Peer Host backends (all job types over paired E2E channel).
+    // Cloud routing policy, monthly cap and the state of the Cloud accounts panel.
+    /// <summary>Reads the Cloud accounts panel. Answers <see cref="CloudRoutingInfo"/>.</summary>
+    public const string CloudRoutingGet = "cloud_routing.get";
+    /// <summary>Sets the routing policy. Payload <see cref="CloudRoutingPolicyCommand"/>; answers <see cref="CloudRoutingInfo"/>.</summary>
+    public const string CloudRoutingSetPolicy = "cloud_routing.set_policy";
+    /// <summary>Sets the monthly cap (must be above zero). Payload <see cref="CloudRoutingCapCommand"/>; answers <see cref="CloudRoutingInfo"/>.</summary>
+    public const string CloudRoutingSetCap = "cloud_routing.set_cap";
     public const string PeerHostsGet = "peers.get";
     public const string PeerHostsPair = "peers.pair";
     public const string PeerHostsRemove = "peers.remove";
@@ -1896,6 +1903,46 @@ public sealed class WatchedFoldersResult
 }
 
 // ---- Paired Peer Host backends ---------------------------------------------------------------------------------
+
+/// <summary>Payload of cloud_routing.set_policy: "local_first", "cloud_first" or "local_only".</summary>
+public sealed class CloudRoutingPolicyCommand
+{
+    public string Policy { get; set; } = "local_first";
+}
+
+/// <summary>Payload of cloud_routing.set_cap: the monthly cap, above zero.</summary>
+public sealed class CloudRoutingCapCommand
+{
+    public decimal MonthlyCap { get; set; }
+}
+
+/// <summary>One provider row of the Cloud accounts panel. Never carries a key.</summary>
+public sealed class CloudRoutingProviderInfo
+{
+    public string ProviderId { get; set; } = "";
+    public bool HasKey { get; set; }
+    public decimal SpentThisMonth { get; set; }
+}
+
+/// <summary>The Cloud accounts panel: one state, one status line, one primary action, and which controls work now.</summary>
+public sealed class CloudRoutingInfo
+{
+    public string Policy { get; set; } = "local_first";
+    public decimal MonthlyCap { get; set; }
+    public decimal SpentThisMonth { get; set; }
+    /// <summary>local_only, no_keys, prices_missing, paused, warning or ready.</summary>
+    public string State { get; set; } = "no_keys";
+    public string StatusLine { get; set; } = "";
+    /// <summary>none, add_cloud_key, set_prices, raise_cap, change_policy or start_local_model.</summary>
+    public string PrimaryAction { get; set; } = "none";
+    public string PrimaryActionLabel { get; set; } = "";
+    public string PrimaryActionTooltip { get; set; } = "";
+    public bool PolicyPickerEnabled { get; set; }
+    public bool CapEditorEnabled { get; set; }
+    /// <summary>False when this host has no cloud connection, so the policy is saved but nothing can run in the cloud yet.</summary>
+    public bool CloudConnected { get; set; }
+    public List<CloudRoutingProviderInfo> Providers { get; set; } = new();
+}
 
 /// <summary>Paired Portal AI Host backends configured on this host (admin pipe only).</summary>
 public sealed class PeerHostListing

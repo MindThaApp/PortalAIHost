@@ -197,6 +197,7 @@ public sealed partial class HostShell : IAsyncDisposable
     private FairScheduler? _scheduler;
     private Portal.AiHost.Core.Voice.VoiceService? _voice;
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
+    private Portal.AiHost.Core.Routing.CloudRoutingService? _cloudRouting;
     private Portal.AiHost.Core.Remote.Peers.PeerHostHub? _peerHosts;
     public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
     public Portal.AiHost.Core.Backends.A1111.A1111Backend? A1111 { get; private set; }
@@ -552,6 +553,11 @@ public sealed partial class HostShell : IAsyncDisposable
         _voice = _o.CreateVoice?.Invoke(root, voiceHardware);
         Portal.AiHost.Core.Backends.BuiltInProfiles.UseCustom(Portal.AiHost.Core.Backends.CustomBackendProfiles.Load(root,
             line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line)));
+        // No cloud connection exists in this host yet: the policy and cap are saved and shown, and requests stay local.
+        _cloudRouting = new Portal.AiHost.Core.Routing.CloudRoutingService(
+            new Portal.AiHost.Core.Routing.CloudSpendStore(root),
+            Portal.AiHost.Core.Routing.NoCloudKeys.Instance,
+            () => Portal.AiHost.Core.Dashboard.CloudPriceEstimates.Load(root));
         _externalBackends = new Portal.AiHost.Core.Backends.ExternalBackendHub(
             new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
             _o.ExternalBackendOptions ?? new Portal.AiHost.Core.Backends.ExternalBackendHubOptions
@@ -606,6 +612,7 @@ public sealed partial class HostShell : IAsyncDisposable
             EaseOffSensors = _o.EaseOffSensors,
             Voice = _voice,
             ExternalBackends = _externalBackends,
+            CloudRouting = _cloudRouting,
             PeerHosts = _peerHosts,
             LlamaEngineCapabilitiesProvider = _o.LlamaFeatures,
             ModelsDirectoryProvider = () => _store?.Location.Path,

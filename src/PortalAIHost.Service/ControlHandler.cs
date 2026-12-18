@@ -210,6 +210,29 @@ internal sealed class ControlHandler(HostShell shell)
                 return Ok(id, Backends(runtime).SetModelFlags(Payload(r, AiHostJsonContext.Default.BackendModelFlagsCommand)!),
                     AiHostJsonContext.Default.BackendListing);
 
+            case ControlTypes.CloudRoutingGet:
+                return Ok(id, CloudRouting(runtime).GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
+
+            case ControlTypes.CloudRoutingSetPolicy:
+            {
+                var routing = CloudRouting(runtime);
+                var command = Payload(r, AiHostJsonContext.Default.CloudRoutingPolicyCommand)!;
+                if (!Portal.AiHost.Core.Routing.CloudRoutingService.TryParsePolicy(command.Policy, out var policy))
+                {
+                    throw new ApiException(ErrorCodes.InvalidRequest, "The routing policy must be local_first, cloud_first or local_only.", "policy");
+                }
+
+                routing.SetPolicy(policy);
+                return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
+            }
+
+            case ControlTypes.CloudRoutingSetCap:
+            {
+                var routing = CloudRouting(runtime);
+                routing.SetMonthlyCap(Payload(r, AiHostJsonContext.Default.CloudRoutingCapCommand)!.MonthlyCap);
+                return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
+            }
+
             case ControlTypes.PeerHostsGet:
                 return Ok(id, PeerHosts(runtime).GetListing(), AiHostJsonContext.Default.PeerHostListing);
 
@@ -1153,6 +1176,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private static Portal.AiHost.Core.Backends.ExternalBackendHub Backends(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.ExternalBackends ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Working with other apps is not available.");
+
+    private static Portal.AiHost.Core.Routing.CloudRoutingService CloudRouting(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
+        runtime.CloudRouting ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud routing is not available.");
 
     private static Portal.AiHost.Core.Remote.Peers.PeerHostHub PeerHosts(Portal.AiHost.Core.Runtime.AiHostRuntime runtime) =>
         runtime.PeerHosts ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Paired peer host backends are not available.");
