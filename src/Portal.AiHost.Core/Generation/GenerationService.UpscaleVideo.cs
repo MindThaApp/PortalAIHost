@@ -160,7 +160,7 @@ public sealed partial class GenerationService
         var outHeight = p.TargetHeight ?? info.Height * p.Scale;
         var outWidth = (double)info.Width * outHeight / Math.Max(info.Height, 1);
         var megapixels = outWidth * outHeight / 1_000_000d;
-        var rate = _o.UpscaleRate?.Invoke(p.Tier, p.Gpu) ?? DefaultRate(p.Tier, p.Gpu);
+        var rate = _o.UpscaleRate?.Invoke(p.Tier, p.Gpu) ?? _o.UpscaleRates?.Median(p.Tier, p.Gpu) ?? DefaultRate(p.Tier, p.Gpu);
         var perFrame = Math.Round(megapixels / Math.Max(rate, 0.0001), 2);
         return new UpscaleEstimate
         {

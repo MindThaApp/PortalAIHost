@@ -70,8 +70,11 @@ public sealed class GenerationServiceOptions
     /// <summary>True while the Best add-on is installed. Null: not installed.</summary>
     public Func<bool>? UpscaleBestInstalled { get; init; }
 
-    /// <summary>Output megapixels per second for a tier on GPU (true) or CPU (false). Null: built-in defaults.</summary>
+    /// <summary>Output megapixels per second for a tier on GPU (true) or CPU (false). Null: learned rates or built-in defaults.</summary>
     public Func<string, bool, double>? UpscaleRate { get; init; }
+
+    /// <summary>Learned upscale throughput store persisted in the Host's data folder. Null: defaults only.</summary>
+    public UpscaleRateStore? UpscaleRates { get; init; }
 
     /// <summary>The WAV bytes of a finished speech job of the app (the soundtrack of a join), or null. Null delegate: no speech source.</summary>
     public Func<string, string, byte[]?>? SpeechAudio { get; init; }
