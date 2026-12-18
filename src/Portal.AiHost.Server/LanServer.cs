@@ -16,6 +16,7 @@ using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Remote;
 using Portal.AiHost.Core.Runtime;
+using Portal.AiHost.Server.WebUi;
 
 namespace Portal.AiHost.Server;
 
@@ -64,6 +65,12 @@ public sealed class LanServerOptions
     public DeviceGate? Gate { get; init; }
 
     public TimeProvider? Time { get; init; }
+
+    /// <summary>When true, the home-network browser UI offers an optional read-only guest mode.</summary>
+    public bool AllowGuestReadOnly { get; init; }
+
+    /// <summary>Optional display name of the host PC for the browser UI.</summary>
+    public string? HostName { get; init; }
 }
 
 /// <summary>
@@ -81,6 +88,7 @@ public sealed class LanServer : IAsyncDisposable
     private readonly DeviceRequestVerifier _verifier;
     private readonly DeviceSessions _sessions;
     private readonly LanServerOptions _options;
+    private readonly WebUiHandler _webUi;
     private WebApplication? _app;
 
     /// <summary>Open TCP connections allowed at once.</summary>
@@ -94,6 +102,7 @@ public sealed class LanServer : IAsyncDisposable
         _pairing = pairing;
         _verifier = verifier;
         _options = options;
+        _webUi = new WebUiHandler(runtime, pairing, options, () => Port);
         BridgeTokens = new BridgeTokens(options.Time);
     }
 
@@ -260,6 +269,13 @@ public sealed class LanServer : IAsyncDisposable
             return;
         }
 
+        var path = request.Path.HasValue ? request.Path.Value! : "/";
+        if (WebUiHandler.IsWebUiPath(path))
+        {
+            await _webUi.HandleAsync(http, path, viaBridge).ConfigureAwait(false);
+            return;
+        }
+
         if (RequestGuard.IsBrowserRequest(request))
         {
             await AiHostServer.WriteErrorAsync(http, ErrorCodes.ForbiddenOrigin, "Browser requests are not accepted.")
@@ -267,7 +283,6 @@ public sealed class LanServer : IAsyncDisposable
             return;
         }
 
-        var path = request.Path.HasValue ? request.Path.Value! : "/";
         var isPairing = path is RemoteApi.PairStartPath or RemoteApi.PairFinishPath;
         var limit = isPairing ? MaxPairingBodyBytes : _options.MaxRequestBytes;
 

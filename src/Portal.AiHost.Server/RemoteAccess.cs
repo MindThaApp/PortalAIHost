@@ -508,6 +508,7 @@ public sealed class RemoteAccess : IAsyncDisposable
                 EnableBridgeEndpoint = bridgeEndpoint,
                 Gate = Gate,
                 Time = _time,
+                HostName = _hostName,
             }, ct).ConfigureAwait(false);
             _serverHasBridge = bridgeEndpoint;
         }
