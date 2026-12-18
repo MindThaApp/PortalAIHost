@@ -277,4 +277,48 @@ public sealed class ResidencyPoolTests
         Assert.Equal(RouteClass.Unlisted, RouteCapabilities.Classify("POST", Routes.LoadedModels));
         Assert.Equal(RouteClass.Unlisted, RouteCapabilities.Classify("DELETE", Routes.LoadedModels));
     }
+
+    [Fact]
+    public void Pin_tracks_per_slot_state_independently()
+    {
+        var pool = new ModelResidencyPool(new ManualTimeProvider(T0));
+        Assert.False(pool.IsPinned("chat"));
+        Assert.False(pool.IsPinned("embedding"));
+
+        pool.SetPinned("chat", true);
+        Assert.True(pool.IsPinned("chat"));
+        Assert.False(pool.IsPinned("embedding"));
+
+        pool.SetPinned("chat", false);
+        Assert.False(pool.IsPinned("chat"));
+    }
+
+    [Fact]
+    public void Thrash_health_counts_recent_evictions_and_expires_after_window()
+    {
+        var clock = new ManualTimeProvider(T0);
+        var pool = new ModelResidencyPool(clock);
+
+        Assert.Equal(0, pool.RecentEvictions());
+        Assert.False(pool.IsThrashing());
+
+        pool.RecordEviction();
+        clock.Advance(TimeSpan.FromMinutes(1));
+        pool.RecordEviction();
+        Assert.Equal(2, pool.RecentEvictions());
+        Assert.False(pool.IsThrashing());
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        pool.RecordEviction();
+        Assert.Equal(3, pool.RecentEvictions());
+        Assert.True(pool.IsThrashing());
+
+        // Shorter custom window only counts evictions within the last 30 seconds.
+        Assert.Equal(1, pool.RecentEvictions(TimeSpan.FromSeconds(30)));
+
+        // Advance past the 5-minute window from the first eviction: count drops below threshold.
+        clock.Advance(TimeSpan.FromMinutes(3).Add(TimeSpan.FromSeconds(1)));
+        Assert.Equal(2, pool.RecentEvictions());
+        Assert.False(pool.IsThrashing());
+    }
 }

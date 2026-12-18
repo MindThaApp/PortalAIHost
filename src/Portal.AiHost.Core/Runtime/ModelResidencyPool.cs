@@ -195,8 +195,16 @@ public sealed class ModelResidencyPool(TimeProvider time)
     /// <summary>Most margin one model can collect.</summary>
     public const long MaxOomMarginBytes = 8L << 30;
 
+    /// <summary>Default sliding window over which repeated evictions indicate pool thrashing.</summary>
+    public static readonly TimeSpan DefaultThrashWindow = TimeSpan.FromMinutes(5);
+
+    /// <summary>Minimum evictions within the thrash window to report thrashing.</summary>
+    public const int DefaultThrashThreshold = 3;
+
     private readonly ConcurrentDictionary<string, SlotUse> _slots = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, long> _margins = new(StringComparer.Ordinal);
+    private readonly object _evictionGate = new();
+    private readonly Queue<long> _recentEvictionTicks = new();
     private long _evictions;
     private long _oomRetries;
 
@@ -229,8 +237,68 @@ public sealed class ModelResidencyPool(TimeProvider time)
             ? new DateTimeOffset(t, TimeSpan.Zero)
             : null;
 
-    /// <summary>Counts one eviction.</summary>
-    public void RecordEviction() => Interlocked.Increment(ref _evictions);
+    /// <summary>Counts one eviction and records its timestamp for thrash detection.</summary>
+    public void RecordEviction()
+    {
+        Interlocked.Increment(ref _evictions);
+        var now = Time.GetUtcNow().UtcTicks;
+        var cutoff = now - DefaultThrashWindow.Ticks;
+        lock (_evictionGate)
+        {
+            _recentEvictionTicks.Enqueue(now);
+            while (_recentEvictionTicks.Count > 0 && _recentEvictionTicks.Peek() < cutoff)
+            {
+                _recentEvictionTicks.Dequeue();
+            }
+        }
+    }
+
+    /// <summary>Number of pool evictions recorded within <paramref name="window"/> (default 5 minutes).</summary>
+    public int RecentEvictions(TimeSpan? window = null)
+    {
+        var span = window ?? DefaultThrashWindow;
+        if (span <= TimeSpan.Zero)
+        {
+            return 0;
+        }
+
+        var now = Time.GetUtcNow().UtcTicks;
+        var cutoff = now - span.Ticks;
+        var pruneCutoff = now - DefaultThrashWindow.Ticks;
+        lock (_evictionGate)
+        {
+            while (_recentEvictionTicks.Count > 0 && _recentEvictionTicks.Peek() < pruneCutoff)
+            {
+                _recentEvictionTicks.Dequeue();
+            }
+
+            if (span >= DefaultThrashWindow)
+            {
+                return _recentEvictionTicks.Count;
+            }
+
+            var count = 0;
+            foreach (var tick in _recentEvictionTicks)
+            {
+                if (tick >= cutoff)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+    }
+
+    /// <summary>True when at least <paramref name="threshold"/> evictions happened within <paramref name="window"/>.</summary>
+    public bool IsThrashing(TimeSpan? window = null, int threshold = DefaultThrashThreshold) =>
+        threshold > 0 && RecentEvictions(window) >= threshold;
+
+    /// <summary>Pins or unpins <paramref name="slot"/> so LRU eviction skips it while pinned.</summary>
+    public void SetPinned(string slot, bool pinned) => Volatile.Write(ref Use(slot).Pinned, pinned);
+
+    /// <summary>True when <paramref name="slot"/> is explicitly pinned in the pool.</summary>
+    public bool IsPinned(string slot) => _slots.TryGetValue(slot, out var u) && Volatile.Read(ref u.Pinned);
 
     /// <summary>
     /// Records that <paramref name="modelId"/> failed to start for lack of memory although the planner said it fits:
@@ -372,6 +440,7 @@ public sealed class ModelResidencyPool(TimeProvider time)
         public int? HolderRank;
         public DateTimeOffset HolderSince;
         public int? RequesterRank;
+        public bool Pinned;
     }
 
     private sealed class LeaseScope(ModelResidencyPool pool, SlotUse use) : IDisposable
