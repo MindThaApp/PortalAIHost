@@ -9,8 +9,8 @@ public sealed class WebUiSecurityAndGuardTests
     public void PairingSignInEnforcement_UnauthenticatedSessionsRequireSignInAcrossAllPages()
     {
         var jobs = WebJobsPageStateModel.Evaluate(new WebJobsInput(WebSessionMode.Unauthenticated, true, false, null, 2, 1, 3));
-        var downloads = WebDownloadsPageStateModel.Evaluate(new WebDownloadsInput(WebSessionMode.Unauthenticated, true, 3, false, 1));
-        var health = WebHealthPageStateModel.Evaluate(new WebHealthInput(WebSessionMode.Unauthenticated, true, true, 0, 0));
+        var downloads = WebDownloadsPageStateModel.Evaluate(new WebDownloadsInput(WebSessionMode.Unauthenticated, true, false, 1, 0, 0));
+        var health = WebHealthPageStateModel.Evaluate(new WebHealthInput(WebSessionMode.Unauthenticated, true, 1));
 
         Assert.Equal(WebJobsStatus.SignInRequired, jobs.Status);
         Assert.Equal(WebDownloadsStatus.SignInRequired, downloads.Status);
@@ -25,8 +25,8 @@ public sealed class WebUiSecurityAndGuardTests
     public void GuestReadOnlyMode_BlocksMutatingActionsAcrossJobsDownloadsAndHealth()
     {
         var jobs = WebJobsPageStateModel.Evaluate(new WebJobsInput(WebSessionMode.GuestReadOnly, true, false, null, 2, 1, 3));
-        var downloads = WebDownloadsPageStateModel.Evaluate(new WebDownloadsInput(WebSessionMode.GuestReadOnly, true, 3, false, 1));
-        var health = WebHealthPageStateModel.Evaluate(new WebHealthInput(WebSessionMode.GuestReadOnly, true, true, 0, 0));
+        var downloads = WebDownloadsPageStateModel.Evaluate(new WebDownloadsInput(WebSessionMode.GuestReadOnly, true, false, 1, 0, 0));
+        var health = WebHealthPageStateModel.Evaluate(new WebHealthInput(WebSessionMode.GuestReadOnly, true, 1));
 
         Assert.Equal(WebJobsStatus.GuestReadOnly, jobs.Status);
         Assert.Equal(WebDownloadsStatus.GuestReadOnly, downloads.Status);
