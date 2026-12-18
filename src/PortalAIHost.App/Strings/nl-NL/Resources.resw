@@ -398,8 +398,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Wn15Body" xml:space="preserve"><value>Apps op deze pc kunnen nu een nieuwe stem maken van een korte opname van iemand die spreekt, inclusief die van jezelf, maar alleen als die persoon toestemming heeft gegeven. Beschikbaar op Intel- en AMD-pc's, nog niet op Arm-pc's.</value></data>
   <data name="Vm_Wn16Title" xml:space="preserve"><value>Geluid in MP4-video's</value></data>
   <data name="Vm_Wn16Body" xml:space="preserve"><value>Geluid in MP4-video's wordt nu gemaakt met de audiocodec die bij Windows wordt geleverd. Als een pc deze niet heeft, wordt u gevraagd het Windows Media Feature Pack toe te voegen.</value></data>
-  <data name="Vm_Wn17Title" xml:space="preserve"><value>Foto&apos;s vinden op wat erop staat</value></data>
-  <data name="Vm_Wn17Body" xml:space="preserve"><value>Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen. Alles blijft op deze pc. Beschikbaar op Intel- en AMD-pc&apos;s, niet op Arm-pc&apos;s.</value></data>
+  <data name="Vm_Wn17Title" xml:space="preserve"><value>Foto's vinden op wat erop staat</value></data>
+  <data name="Vm_Wn17Body" xml:space="preserve"><value>Apps op deze pc kunnen nu een fotobibliotheek doorzoeken op wat de afbeeldingen laten zien, met woorden in veel talen. Alles blijft op deze pc. Beschikbaar op Intel- en AMD-pc's, niet op Arm-pc's.</value></data>
   <data name="Vm_Wn18Title" xml:space="preserve"><value>Duidelijker waar uw chats draaien</value></data>
   <data name="Vm_Wn18Body" xml:space="preserve"><value>Apps kunnen nu zien of deze pc of een gekoppelde pc een chat beantwoordt.</value></data>
   <data name="Vm_Wn19Title" xml:space="preserve"><value>Toegang voor tools</value></data>
@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Er is niets om vrij te maken. Onafgemaakte downloads die je nog kunt hervatten, worden een week bewaard.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Ruimte wordt vrijgemaakt...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Deze bestanden verwijderen?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Hiermee wordt permanent verwijderd:&#10;{0}&#10;Je andere modellen worden niet aangeraakt.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Hiermee wordt permanent verwijderd:
+{0}
+Je andere modellen worden niet aangeraakt.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>{0} vrijgemaakt.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} vrijgemaakt. Sommige items zijn blijven staan waar ze staan:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>{0} vrijgemaakt. Sommige items zijn blijven staan waar ze staan:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Er is geen ruimte vrijgemaakt: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Het model kon niet worden verwijderd</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Mijn modellen daarheen verplaatsen</value></data>
@@ -965,7 +968,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="AppDir_Tagline_MediaStudio" xml:space="preserve"><value>Genereer afbeeldingen, videoclips en korte films met lokale AI.</value></data>
   <data name="AppDir_Tagline_MeetingPortal" xml:space="preserve"><value>Neem vergaderingen lokaal op en zet transcripties om in heldere notities.</value></data>
   <data name="AppDir_Tagline_MusicPortal" xml:space="preserve"><value>Maak en verken muziek lokaal op uw pc.</value></data>
-  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Lees, annoteer, onderteken en bewerk PDF&apos;s offline op uw pc.</value></data>
+  <data name="AppDir_Tagline_PdfEditor" xml:space="preserve"><value>Lees, annoteer, onderteken en bewerk PDF's offline op uw pc.</value></data>
   <data name="AppDir_Tagline_PortalPlans" xml:space="preserve"><value>Annoteer en meet bouwtekeningen in PDF op uw pc.</value></data>
   <data name="AppDir_Tagline_Takeoff" xml:space="preserve"><value>Meet hoeveelheden en aantallen op bouwtekeningen in PDF.</value></data>
   <data name="AppDir_Tagline_VoicePortal" xml:space="preserve"><value>Snel offline dicteren en transcriberen in al uw apps.</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Modellen van alle soorten tonen</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Alle</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Auto-delete copied dataset when training finishes</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>These images are my own, or I have explicit permission from every person shown in them.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>I understand training runs completely locally on this PC. My images, personal faces, and training datasets are never uploaded.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>No minors, no real person without their consent, and no explicit likeness.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Local LoRA trainer runtime is not installed yet.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>A supported NVIDIA CUDA GPU (8 GB+ VRAM) is required for local LoRA training.</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Local LoRA training is only available in Personal builds.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Lower strength to 0.5-0.7 in LoRAs, or retrain with fewer steps.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Use 15-30 varied images with clear lighting and include the trigger word in your prompt.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Programmeren</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Redeneren</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Beeld</value></data>
@@ -1081,14 +1127,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_Cat_search" xml:space="preserve"><value>Zoeken &amp; embeddings</value></data>
   <data name="Vm_Cat_image" xml:space="preserve"><value>Beeldgeneratie</value></data>
   <data name="Vm_Cat_video" xml:space="preserve"><value>Videogeneratie</value></data>
-  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA&apos;s</value></data>
-  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA&apos;s</value></data>
+  <data name="Vm_Cat_lora" xml:space="preserve"><value>LoRA's</value></data>
+  <data name="Vm_CatChip_lora" xml:space="preserve"><value>LoRA's</value></data>
   <data name="Vm_FastLightningAuto" xml:space="preserve"><value>Snelle (Lightning) voorinstelling voor {0}</value></data>
   <data name="Vm_FastLightningLabel" xml:space="preserve"><value>Snel (Lightning)</value></data>
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Gebruikt de bijbehorende Lightning-LoRA ({0} stappen, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Gevonden in uw lokale LoRA-map (alleen-lezen)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Voor {0}-basismodellen (alleen-lezen)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; is voor {1} en kan niet worden gebruikt met een {2}-basismodel.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' is voor {1} en kan niet worden gebruikt met een {2}-basismodel.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Alleen-lezen</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Spraak</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Overige modellen</value></data>
@@ -1224,13 +1270,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsGenerationBackend.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies welke backend de engine voor afbeeldingen en video verkiest. Automatisch gebruikt CUDA, daarna Vulkan en daarna de processor.</value></data>
   <data name="SettingsEngineDownloadsHeader.Text" xml:space="preserve"><value>Engine-downloads</value></data>
   <data name="SettingsMediaHeader.Text" xml:space="preserve"><value>Media</value></data>
-  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Standaardvideo-encoder en -kwaliteitsinstellingen voor MP4-output en het samenvoegen van video&apos;s.</value></data>
+  <data name="SettingsMediaHelp.Text" xml:space="preserve"><value>Standaardvideo-encoder en -kwaliteitsinstellingen voor MP4-output en het samenvoegen van video's.</value></data>
   <data name="SettingsMediaUnavailable.Text" xml:space="preserve"><value>Videohulpmiddelen zijn niet beschikbaar op dit apparaat.</value></data>
   <data name="SettingsMediaEncoder.Header" xml:space="preserve"><value>Encoder</value></data>
   <data name="SettingsMediaEncoder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Kies Automatisch of een specifieke encoder die op deze pc is geverifieerd</value></data>
   <data name="SettingsMediaCodec.Header" xml:space="preserve"><value>Codec</value></data>
-  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>H.264 wordt overal afgespeeld. HEVC-bestanden hebben mogelijk de HEVC Video Extensions nodig op sommige pc&apos;s met Windows.</value></data>
-  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>H.264 wordt overal afgespeeld. HEVC-bestanden hebben mogelijk de HEVC Video Extensions nodig op sommige pc&apos;s met Windows.</value></data>
+  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>H.264 wordt overal afgespeeld. HEVC-bestanden hebben mogelijk de HEVC Video Extensions nodig op sommige pc's met Windows.</value></data>
+  <data name="SettingsMediaCodec.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>H.264 wordt overal afgespeeld. HEVC-bestanden hebben mogelijk de HEVC Video Extensions nodig op sommige pc's met Windows.</value></data>
   <data name="SettingsMediaPreset.Header" xml:space="preserve"><value>Voorinstelling</value></data>
   <data name="SettingsMediaPreset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Balanceer de encodingsnelheid tegen bestandsgrootte en kwaliteit</value></data>
   <data name="SettingsMediaRateMode.Header" xml:space="preserve"><value>Bitratebeheer</value></data>
@@ -1340,7 +1386,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_ProfileCapCoding" xml:space="preserve"><value>Coderen</value></data>
   <data name="Vm_ProfileCapCodingTip" xml:space="preserve"><value>Code-review, codegeneratie en technische uitleg</value></data>
   <data name="Vm_ProfileCapVision" xml:space="preserve"><value>Beeldherkenning</value></data>
-  <data name="Vm_ProfileCapVisionTip" xml:space="preserve"><value>Het lezen van afbeeldingen, schermafbeeldingen en gescande pagina&apos;s</value></data>
+  <data name="Vm_ProfileCapVisionTip" xml:space="preserve"><value>Het lezen van afbeeldingen, schermafbeeldingen en gescande pagina's</value></data>
   <data name="Vm_ProfileCapSearch" xml:space="preserve"><value>Embeddings</value></data>
   <data name="Vm_ProfileCapSearchTip" xml:space="preserve"><value>Snelle semantische zoekopdracht en documentmatching</value></data>
   <data name="Vm_ProfileChoose" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -1354,13 +1400,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="MenuFeedback.Text" xml:space="preserve"><value>Feedback verzenden</value></data>
   <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open het opdrachtenpalette (Ctrl+K)</value></data>
   <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opdrachtenpalette</value></data>
-  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek pagina&apos;s, taakprofielen en acties (Ctrl+K)</value></data>
+  <data name="PaletteTriggerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Zoek pagina's, taakprofielen en acties (Ctrl+K)</value></data>
   <data name="PaletteTriggerLabel.Text" xml:space="preserve"><value>Opdrachten zoeken</value></data>
-  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Zoek een pagina, modelprofiel of opdracht… (&gt; opdrachten, @ pagina&apos;s)</value></data>
+  <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Zoek een pagina, modelprofiel of opdracht… (&gt; opdrachten, @ pagina's)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken in opdrachtenpalette</value></data>
-  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Gebruik Omhoog/Omlaag om te kiezen, Enter om uit te voeren en Esc om te sluiten. Typ &gt; voor opdrachten of @ voor pagina&apos;s.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Geen opdracht gevonden voor &apos;{0}&apos;. Druk op Esc om te sluiten of wis je zoekopdracht.</value></data>
-  <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pagina&apos;s</value></data>
+  <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Gebruik Omhoog/Omlaag om te kiezen, Enter om uit te voeren en Esc om te sluiten. Typ &gt; voor opdrachten of @ voor pagina's.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Geen opdracht gevonden voor '{0}'. Druk op Esc om te sluiten of wis je zoekopdracht.</value></data>
+  <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Pagina's</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Taakprofielen</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Acties</value></data>
   <data name="Vm_PalettePageHome" xml:space="preserve"><value>Ga naar Start</value></data>
@@ -1664,7 +1710,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_WwAutoShow" xml:space="preserve"><value>{0} tonen aan apps</value></data>
   <data name="Vm_WwAutoTick" xml:space="preserve"><value>{0} voor {1}, door u ingesteld</value></data>
   <data name="Vm_AutoExternalModels" xml:space="preserve"><value>Modellen gebruiken van apps die u uitvoert, voor {0}</value></data>
-  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Er zijn nog geen Portal AI Host-pc&apos;s gekoppeld.</value></data>
+  <data name="SettingsPeerEmpty.Text" xml:space="preserve"><value>Er zijn nog geen Portal AI Host-pc's gekoppeld.</value></data>
   <data name="SettingsPeerHostsHeader.Text" xml:space="preserve"><value>Gekoppelde Portal AI Hosts</value></data>
   <data name="SettingsPeerHostsHelp.Text" xml:space="preserve"><value>Gebruik een andere gekoppelde Portal AI Host-pc op je netwerk voor chat, afbeeldingen, video en spraak.</value></data>
   <data name="SettingsPeerPair.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Koppel een andere Portal AI Host-pc in je lokale netwerk met de koppelingslink of -code</value></data>

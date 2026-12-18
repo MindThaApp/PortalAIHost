@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Training;
 
 namespace Portal.AiHost.Core.Generation;
 
@@ -11,7 +13,10 @@ public sealed record DiscoveredLoraFile(
     string FullPath,
     long SizeBytes,
     string? BaseModelFamily,
-    string SourceFolder);
+    string SourceFolder,
+    string? Licence = null,
+    string? TriggerWord = null,
+    double? RecommendedStrength = null);
 
 /// <summary>
 /// Read-only in-place scanner for external LoRA folders (for example ComfyUI <c>models/loras</c> or user watched folders).
@@ -175,13 +180,31 @@ public static class LoraFolderScanner
             var rel = Path.GetRelativePath(root, file);
             var family = LoraBaseFamilies.Normalize(null, rel);
             var name = Path.GetFileNameWithoutExtension(file);
+            var sidecar = TryReadSidecar(file);
+            if (sidecar is not null)
+            {
+                if (!string.IsNullOrWhiteSpace(sidecar.Name))
+                {
+                    name = sidecar.Name;
+                }
+
+                var sidecarFamily = LoraBaseFamilies.Normalize(sidecar.BaseModelFamily);
+                if (!string.IsNullOrEmpty(sidecarFamily))
+                {
+                    family = sidecarFamily;
+                }
+            }
+
             results.Add(new DiscoveredLoraFile(
                 Id: StableId(file),
                 DisplayName: name,
                 FullPath: file,
                 SizeBytes: size,
                 BaseModelFamily: family,
-                SourceFolder: root));
+                SourceFolder: root,
+                Licence: sidecar?.Licence,
+                TriggerWord: sidecar?.TriggerWord,
+                RecommendedStrength: sidecar?.RecommendedStrength));
         }
 
         if (depth == MaxDepth)
@@ -221,6 +244,41 @@ public static class LoraFolderScanner
     {
         var ext = Path.GetExtension(path);
         return Extensions.Any(e => string.Equals(ext, e, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static LoraSidecarMetadata? TryReadSidecar(string loraFilePath)
+    {
+        var sidecarPath = loraFilePath + ".lora.json";
+        if (!File.Exists(sidecarPath))
+        {
+            var dir = Path.GetDirectoryName(loraFilePath);
+            var stem = Path.GetFileNameWithoutExtension(loraFilePath);
+            if (!string.IsNullOrEmpty(dir))
+            {
+                sidecarPath = Path.Combine(dir, stem + ".lora.json");
+            }
+        }
+
+        if (!File.Exists(sidecarPath))
+        {
+            return null;
+        }
+
+        try
+        {
+            var info = new FileInfo(sidecarPath);
+            if ((info.Attributes & FileAttributes.ReparsePoint) != 0 || info.Length <= 0 || info.Length > 64 * 1024)
+            {
+                return null;
+            }
+
+            using var stream = new FileStream(sidecarPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return JsonSerializer.Deserialize(stream, TrainingJsonContext.Default.LoraSidecarMetadata);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return null;
+        }
     }
 
     private static string StableId(string fullPath)

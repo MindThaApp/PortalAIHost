@@ -1069,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>모든 종류의 모델 표시</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>전체</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>채팅</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Auto-delete copied dataset when training finishes</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>These images are my own, or I have explicit permission from every person shown in them.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>I understand training runs completely locally on this PC. My images, personal faces, and training datasets are never uploaded.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>No minors, no real person without their consent, and no explicit likeness.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Local LoRA trainer runtime is not installed yet.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>A supported NVIDIA CUDA GPU (8 GB+ VRAM) is required for local LoRA training.</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Local LoRA training is only available in Personal builds.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Lower strength to 0.5-0.7 in LoRAs, or retrain with fewer steps.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Use 15-30 varied images with clear lighting and include the trigger word in your prompt.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>코딩</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>추론</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>비전</value></data>
@@ -1091,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>일치하는 Lightning LoRA를 사용합니다({0}단계, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>로컬 LoRA 폴더에서 발견됨(읽기 전용)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>{0} 기본 모델용(읽기 전용)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos;은(는) {1}용이므로 {2} 기본 모델과 함께 사용할 수 없습니다.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}'은(는) {1}용이므로 {2} 기본 모델과 함께 사용할 수 없습니다.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>읽기 전용</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>음성</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>기타 모델</value></data>
@@ -1362,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>페이지, 모델 프로필 또는 명령 찾기…(&gt; 명령, @ 페이지)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>명령 팔레트 검색</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>위/아래 키로 선택하고, Enter 키로 실행하며, Esc 키로 닫습니다. &gt;를 입력하면 명령, @를 입력하면 페이지로 이동합니다.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>&apos;{0}&apos;에 일치하는 명령이 없습니다. Esc 키를 눌러 닫거나 검색어를 지우세요.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>'{0}'에 일치하는 명령이 없습니다. Esc 키를 눌러 닫거나 검색어를 지우세요.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>페이지</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>작업 프로필</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>동작</value></data>
