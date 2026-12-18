@@ -2219,4 +2219,12 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Questo dispositivo può usare i modelli esterni di questo PC.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Gli appunti sono occupati. Seleziona il testo della versione qui sotto o riprova a copiare.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>La cartella dei dati dell&apos;app non è ancora stata creata. Appare dopo aver salvato le impostazioni o scaricato un modello.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>In esecuzione in modalità portatile. I dati sono archiviati accanto all&apos;app.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host è pronto.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Riprova</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Apri cartella</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>La cartella dei dati dell&apos;app non esiste ancora.</value></data>
 </root>

@@ -2222,4 +2222,12 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Cet appareil peut utiliser les modèles externes de ce PC.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Le presse-papiers est occupé. Sélectionnez le texte de version ci-dessous ou réessayez de copier.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Le dossier de données de l&apos;application n&apos;a pas encore été créé. Il apparaît après avoir enregistré les paramètres ou téléchargé un modèle.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Exécution en mode portable. Les données sont stockées à côté de l&apos;application.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host est prêt.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Le dossier de données de l&apos;application n&apos;existe pas encore.</value></data>
 </root>

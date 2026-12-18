@@ -2219,4 +2219,12 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>To urządzenie może używać zewnętrznych modeli tego komputera.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Schowek jest zajęty. Zaznacz tekst wersji poniżej lub spróbuj skopiować ponownie.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Folder danych aplikacji nie został jeszcze utworzony. Pojawi się po zapisaniu ustawień lub pobraniu modelu.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Działa w trybie przenośnym. Dane są przechowywane obok aplikacji.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host jest gotowy.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Spróbuj ponownie</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Odśwież</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Otwórz folder</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Folder danych aplikacji jeszcze nie istnieje.</value></data>
 </root>

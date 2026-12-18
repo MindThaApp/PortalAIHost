@@ -2219,4 +2219,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Буфер обмена занят. Выделите текст версии ниже или попробуйте скопировать снова.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Папка данных приложения ещё не создана. Она появится после сохранения настроек или загрузки модели.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Запущено в портативном режиме. Данные хранятся рядом с приложением.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host готов к работе.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Повторить</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Папка данных приложения ещё не существует.</value></data>
 </root>

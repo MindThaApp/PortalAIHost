@@ -2219,4 +2219,12 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Urklipp är upptaget. Markera versionstexten nedan eller försök kopiera igen.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Appens datamapp har inte skapats än. Den visas när du sparar inställningar eller laddar ner en modell.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Körs i portabelt läge. Data lagras bredvid appen.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host är redo.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Öppna mapp</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Appens datamapp finns inte än.</value></data>
 </root>
