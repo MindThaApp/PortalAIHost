@@ -1081,11 +1081,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
   <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
   <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
-  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Auto-delete copied dataset when training finishes</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Автоматически удалять скопированный набор данных после завершения обучения</value></data>
   <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
-  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>These images are my own, or I have explicit permission from every person shown in them.</value></data>
-  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>I understand training runs completely locally on this PC. My images, personal faces, and training datasets are never uploaded.</value></data>
-  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>No minors, no real person without their consent, and no explicit likeness.</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Эти изображения принадлежат мне, или у меня есть явное разрешение каждого человека, изображённого на них.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Я понимаю, что обучение выполняется полностью локально на этом ПК. Мои изображения, лица и наборы данных никогда не загружаются в сеть.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Без несовершеннолетних, без реальных людей без их согласия и без откровенного контента.</value></data>
   <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
   <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
   <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
@@ -1101,16 +1101,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
   <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
   <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
-  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Local LoRA trainer runtime is not installed yet.</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Среда выполнения локального тренера LoRA ещё не установлена.</value></data>
   <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
   <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
   <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
   <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
-  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>A supported NVIDIA CUDA GPU (8 GB+ VRAM) is required for local LoRA training.</value></data>
-  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Local LoRA training is only available in Personal builds.</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>Для локального обучения LoRA требуется поддерживаемая видеокарта NVIDIA CUDA (8 ГБ+ VRAM).</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Локальное обучение LoRA доступно только в сборках Personal.</value></data>
   <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
-  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Lower strength to 0.5-0.7 in LoRAs, or retrain with fewer steps.</value></data>
-  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Use 15-30 varied images with clear lighting and include the trigger word in your prompt.</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Снизьте силу до 0.5-0.7 в LoRAs или переобучите модель с меньшим числом шагов.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Используйте 15-30 разнообразных изображений с хорошим освещением и укажите триггерное слово в запросе.</value></data>
   <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Программирование</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Рассуждения</value></data>
