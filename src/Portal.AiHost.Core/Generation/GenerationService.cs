@@ -1045,11 +1045,18 @@ public sealed partial class GenerationService : IAsyncDisposable
                 });
                 Raise(job);
 
+                var progressComfy = new SyncProgress<GenerationProgress>(p => job.Update(j =>
+                {
+                    j.Stage = p.Stage;
+                    j.Fraction = Math.Max(j.Fraction, p.Fraction);
+                    j.Step = p.Steps > 0 ? p.Step : null;
+                    j.Steps = p.Steps > 0 ? p.Steps : null;
+                }));
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
                 var sComfy = job.Settings;
                 var outputFile = await comfy.RunWorkflowAsync(
                     comfyWorkflow, job.Id, sComfy.Prompt, sComfy.NegativePrompt, sComfy.Seed,
-                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct).ConfigureAwait(false);
+                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct, progressComfy).ConfigureAwait(false);
                 partial = GenerationOutputFolder.PartialPath(job.WorkDir!, outputFile.Extension);
                 await File.WriteAllBytesAsync(partial, outputFile.Bytes, ct).ConfigureAwait(false);
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);

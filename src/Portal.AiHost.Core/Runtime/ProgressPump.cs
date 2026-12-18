@@ -1,5 +1,6 @@
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Core.Api;
+using Portal.AiHost.Core.Backends.ComfyUi;
 
 namespace Portal.AiHost.Core.Runtime;
 
@@ -33,6 +34,16 @@ internal sealed class ProgressPump : IAsyncDisposable
 
         Volatile.Write(ref _latest, e);
         _ = SendAsync(e);
+    }
+
+    /// <summary>Forwards a parsed ComfyUI WebSocket progress message to the SSE progress pump when applicable.</summary>
+    public void ReportComfyUi(ComfyUiWsMessage message)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        if (ComfyUiWebSocketProgress.ToPortalProgressEvent(message) is { } progressEvent)
+        {
+            Report(progressEvent);
+        }
     }
 
     /// <summary>Stops the pump and writes one final event (for example "started").</summary>
