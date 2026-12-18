@@ -71,6 +71,12 @@ public interface IMediaTools
     Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, IProgress<double>? progress,
         CancellationToken ct) => ConvertToMp4Async(inputPath, outputPath, progress, ct);
 
+    /// <summary>Like the call above, and cuts <paramref name="trimStartSeconds"/> from the start of the new file. A tool that cannot trim refuses a trim.</summary>
+    Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, double trimStartSeconds,
+        IProgress<double>? progress, CancellationToken ct) => trimStartSeconds > 0
+        ? throw new NotSupportedException("This media tool cannot trim the start of a clip.")
+        : ConvertToMp4Async(inputPath, outputPath, encode, progress, ct);
+
     /// <summary>
     /// Encodes a WAV file into a new <c>flac</c> (24-bit) or <c>mp3</c> (320 kbps) file. Never overwrites; metadata is not copied.
     /// Throws <see cref="EngineException"/> (<c>audio_encoder_missing</c> when this ffmpeg has no such encoder).

@@ -337,6 +337,13 @@ public sealed partial class GenerationService : IAsyncDisposable
             pipeline.Map("POST", root, async c =>
             {
                 var body = c.ReadJson(json.GenerationJobRequest);
+                if (c.Request.Query.TryGetValue("dry_run", out var dry) && string.Equals(dry, "true", StringComparison.OrdinalIgnoreCase))
+                {
+                    await c.WriteJsonAsync(200, await EstimateAsync(kind, Owner(c), body, c.Aborted).ConfigureAwait(false),
+                        json.GenerationEstimate).ConfigureAwait(false);
+                    return;
+                }
+
                 var job = await CreateAsync(kind, Owner(c), body, c.Aborted).ConfigureAwait(false);
                 c.ResponseHeaders["Location"] = root + "/" + job.Id;
                 await c.WriteJsonAsync(202, job, json.GenerationJob).ConfigureAwait(false);
@@ -379,7 +386,7 @@ public sealed partial class GenerationService : IAsyncDisposable
 
     /// <summary>Creates a job; after a restart, a queued job from before is created again under its own id and time.</summary>
     private async Task<GenerationJob> CreateCoreAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
-        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt)
+        CancellationToken ct, string? restoredId, DateTimeOffset? restoredCreatedAt, bool dryRun = false)
     {
         ArgumentNullException.ThrowIfNull(request);
         if (_o.Runtime.IsStopping || Volatile.Read(ref _disposed) != 0)
@@ -388,6 +395,8 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         var video = kind == ModelKinds.Video;
+        VideoQueuePlan.Validate(request, video);
+        VideoQueuePlan.ApplyDraft(request);
         ValidateShape(request, video);
         ValidateContainer(request, video);
         ValidateEncode(request, video);
@@ -511,7 +520,17 @@ public sealed partial class GenerationService : IAsyncDisposable
         var inputs = video
             ? await ResolveInputsAsync(owner, request, model, video, ct).ConfigureAwait(false)
             : new JobInputs(init is null ? null : (init.Bytes, init.Extension), null, [], null, null, false);
-        var settings = Resolve(request, model, family, video, init, _o.LoraFolders, _o.IsStoreBuild) with { Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false) };
+        var settings = Resolve(request, model, family, video, init, _o.LoraFolders, _o.IsStoreBuild) with
+        {
+            Encode = await ResolveEncodeAsync(request.Encode, ct).ConfigureAwait(false),
+            Draft = video && VideoQueuePlan.IsDraft(request.Priority),
+            TrimStartSeconds = video && request.TrimStartSeconds is > 0 ? request.TrimStartSeconds : null,
+        };
+        if (dryRun)
+        {
+            throw new DryRunEstimate(VideoQueuePlan.Estimate(model.Id, request.Priority, settings.Width, settings.Height, settings.Steps,
+                settings.Frames, settings.Fps, settings.TrimStartSeconds));
+        }
 
         if (comfyWorkflow is null && a1111Model is null)
         {
@@ -853,7 +872,30 @@ public sealed partial class GenerationService : IAsyncDisposable
     /// <summary>Request values, then the catalogue's defaults, then the engine's per-family defaults.</summary>
     internal sealed record JobSettings(string Prompt, string? NegativePrompt, int Width, int Height, int Steps, long Seed,
         double CfgScale, string? Sampler, double? FlowShift, int Frames, int Fps, double? Strength, string Container = GenerationContainers.Avi,
-        MediaEncodeSettings? Encode = null, string? BaseModelFamily = null, IReadOnlyList<GenerationLora>? Loras = null);
+        MediaEncodeSettings? Encode = null, string? BaseModelFamily = null, IReadOnlyList<GenerationLora>? Loras = null,
+        bool Draft = false, double? TrimStartSeconds = null);
+
+    /// <summary>Carries the estimate of a dry run out of the shared creation path; no job exists.</summary>
+    private sealed class DryRunEstimate(GenerationEstimate estimate) : Exception("dry run")
+    {
+        public GenerationEstimate Estimate { get; } = estimate;
+    }
+
+    /// <summary>What a video job would do and roughly how long it takes, without queueing it (<c>POST .../jobs?dry_run=true</c>).</summary>
+    public async Task<GenerationEstimate> EstimateAsync(string kind, (string AppId, string DeviceId) owner, GenerationJobRequest request,
+        CancellationToken ct)
+    {
+        try
+        {
+            await CreateCoreAsync(kind, owner, request, ct, null, null, dryRun: true).ConfigureAwait(false);
+        }
+        catch (DryRunEstimate done)
+        {
+            return done.Estimate;
+        }
+
+        throw new InvalidOperationException("A dry run must not create a job.");
+    }
 
     private static JobSettings Resolve(GenerationJobRequest r, GenerationModel model, string family, bool video, ImageInput? init = null,
         IReadOnlyList<string>? loraFolders = null, bool isStoreBuild = false)
@@ -1020,7 +1062,7 @@ public sealed partial class GenerationService : IAsyncDisposable
                 {
                     AppId = job.AppId,
                     Kind = SchedulerKind,
-                    Priority = RequestPriority.Batch,
+                    Priority = job.Settings.Draft ? RequestPriority.Interactive : RequestPriority.Batch, // A draft preview goes ahead of final jobs.
                     Deadline = job.CreatedAt + _o.QueueDeadline,
                 }, queued, ct).ConfigureAwait(false);
                 if (!holdsForGame || !Pause.IsPaused)

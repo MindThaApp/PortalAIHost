@@ -180,6 +180,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(DashboardExportDocument))]
 [JsonSerializable(typeof(DashboardPricesStatus))]
 [JsonSerializable(typeof(GenerationJobRequest))]
+[JsonSerializable(typeof(GenerationEstimate))]
 [JsonSerializable(typeof(GenerationJob))]
 [JsonSerializable(typeof(GenerationJobList))]
 [JsonSerializable(typeof(InboxList))]

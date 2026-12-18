@@ -149,14 +149,17 @@ public sealed class FfmpegRunner : IMediaTools
     public Task ConvertToMp4Async(string inputPath, string outputPath, IProgress<double>? progress, CancellationToken ct) =>
         ConvertToMp4Async(inputPath, outputPath, null, progress, ct);
 
-    public async Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, IProgress<double>? progress,
-        CancellationToken ct)
+    public Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, IProgress<double>? progress,
+        CancellationToken ct) => ConvertToMp4Async(inputPath, outputPath, encode, 0, progress, ct);
+
+    public async Task ConvertToMp4Async(string inputPath, string outputPath, MediaEncodeSettings? encode, double trimStartSeconds,
+        IProgress<double>? progress, CancellationToken ct)
     {
         RequireAvailable();
         RequireNew(outputPath);
         var total = (await ProbeAsync(inputPath, ct).ConfigureAwait(false))?.DurationSeconds ?? 0;
-        await RunToFileAsync(FfmpegArgs.ConvertToMp4(inputPath, outputPath, encode), outputPath, total, progress, _o.ConvertTimeout, ct)
-            .ConfigureAwait(false);
+        await RunToFileAsync(FfmpegArgs.ConvertToMp4(inputPath, outputPath, encode, trimStartSeconds), outputPath,
+            Math.Max(0, total - Math.Max(0, trimStartSeconds)), progress, _o.ConvertTimeout, ct).ConfigureAwait(false);
     }
 
     public async Task EncodeAudioAsync(string wavPath, string outputPath, string format, CancellationToken ct)
