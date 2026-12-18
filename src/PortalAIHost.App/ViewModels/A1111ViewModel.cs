@@ -24,6 +24,7 @@ public sealed partial class A1111ViewModel : ObservableObject
     private readonly IUiDispatcher _ui;
     private readonly IStrings _s;
     private bool _loading;
+    private string? _backendStatus;
 
     public A1111ViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings)
     {
@@ -52,11 +53,24 @@ public sealed partial class A1111ViewModel : ObservableObject
     public bool ShowNoModels => Models.Count == 0;
     public bool CanTest => !Testing;
 
+    public A1111Status StateModel => A1111StateModel.Evaluate(
+        hostConnected: _shell.Connected,
+        enabled: Enabled,
+        url: Url,
+        testing: Testing,
+        hasError: HasError,
+        errorMessage: ErrorMessage,
+        backendStatus: _backendStatus,
+        modelCount: Models.Count);
+
     partial void OnEnabledChanged(bool value)
     {
+        OnPropertyChanged(nameof(StateModel));
         if (_loading) return;
         _ = SaveAsync();
     }
+
+    partial void OnUrlChanged(string value) => OnPropertyChanged(nameof(StateModel));
 
     partial void OnIsOnlineChanged(bool value)
     {
@@ -64,7 +78,14 @@ public sealed partial class A1111ViewModel : ObservableObject
         OnPropertyChanged(nameof(StatusIsQuiet));
     }
 
-    partial void OnTestingChanged(bool value) => OnPropertyChanged(nameof(CanTest));
+    partial void OnTestingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanTest));
+        OnPropertyChanged(nameof(StateModel));
+    }
+
+    partial void OnHasErrorChanged(bool value) => OnPropertyChanged(nameof(StateModel));
+    partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(StateModel));
 
     public async Task LoadAsync()
     {
@@ -115,6 +136,7 @@ public sealed partial class A1111ViewModel : ObservableObject
                 Testing = false;
                 if (result.Reachable)
                 {
+                    _backendStatus = BackendStatuses.Running;
                     IsOnline = true;
                     IsOffline = false;
                     StatusText = OnlineText(result.ModelCount);
@@ -122,6 +144,7 @@ public sealed partial class A1111ViewModel : ObservableObject
                 }
                 else
                 {
+                    _backendStatus = result.Status;
                     IsOnline = false;
                     IsOffline = result.Status is BackendStatuses.NotRunning or BackendStatuses.Error;
                     StatusText = _s.Get("Vm_A1111StatusOffline");
@@ -132,6 +155,7 @@ public sealed partial class A1111ViewModel : ObservableObject
                         SetError(friendly);
                     }
                 }
+                OnPropertyChanged(nameof(StateModel));
             });
         }
         catch (HostRequestException ex)
@@ -139,10 +163,12 @@ public sealed partial class A1111ViewModel : ObservableObject
             _ui.Post(() =>
             {
                 Testing = false;
+                _backendStatus = BackendStatuses.Error;
                 IsOnline = false;
                 IsOffline = true;
                 StatusText = _s.Get("Vm_A1111StatusOffline");
                 SetError(ex.Message);
+                OnPropertyChanged(nameof(StateModel));
             });
         }
         catch (HostUnavailableException)
@@ -164,6 +190,7 @@ public sealed partial class A1111ViewModel : ObservableObject
             {
                 Enabled = cfg.Enabled;
                 Url = cfg.Url;
+                _backendStatus = cfg.Status;
                 IsOnline = cfg.Enabled && cfg.Status == BackendStatuses.Running;
                 IsOffline = cfg.Enabled && cfg.Status is BackendStatuses.NotRunning or BackendStatuses.Error;
                 StatusText = !cfg.Enabled
@@ -193,6 +220,7 @@ public sealed partial class A1111ViewModel : ObservableObject
 
         OnPropertyChanged(nameof(HasModels));
         OnPropertyChanged(nameof(ShowNoModels));
+        OnPropertyChanged(nameof(StateModel));
     }
 
     private string OnlineText(int count) =>
