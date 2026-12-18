@@ -135,7 +135,7 @@ public sealed partial class GenerationService
         var temp = GenerationOutputFolder.ConvertingPath(job.WorkDir!);
         try
         {
-            await media.ConvertToMp4Async(aviPartial, temp, job.Settings.Encode, null, ct).ConfigureAwait(false);
+            await media.ConvertToMp4Async(aviPartial, temp, job.Settings.Encode, job.Settings.TrimStartSeconds ?? 0, null, ct).ConfigureAwait(false);
             var mp4 = GenerationOutputFolder.PartialPath(job.WorkDir!, ".mp4");
             File.Move(temp, mp4, overwrite: false); // Same folder, a new name.
             _o.Output.DeletePartial(aviPartial); // The job's own AVI; the MP4 replaces it.

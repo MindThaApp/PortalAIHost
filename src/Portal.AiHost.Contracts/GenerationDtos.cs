@@ -212,6 +212,51 @@ public sealed class GenerationJobRequest
 
     /// <summary>Optional speed preset (see <see cref="GenerationSpeedPresets"/>), e.g. <c>fast_lightning</c>.</summary>
     public string? SpeedPreset { get; set; }
+
+    /// <summary>
+    /// Video only: <c>final</c> (the default) or <c>draft</c>. A draft is a quick preview: it caps steps, frames and size (see
+    /// <see cref="GenerationPriorities"/>) and is queued ahead of final jobs.
+    /// </summary>
+    public string? Priority { get; set; }
+
+    /// <summary>Video with <c>container: "mp4"</c> only: seconds cut from the start of the finished clip.</summary>
+    public double? TrimStartSeconds { get; set; }
+}
+
+/// <summary>Values of <see cref="GenerationJobRequest.Priority"/> and the caps a draft applies to values the request sets.</summary>
+public static class GenerationPriorities
+{
+    public const string Draft = "draft";
+    public const string Final = "final";
+    public const int DraftMaxSteps = 12;
+    public const int DraftMaxFrames = 33;
+    public const int DraftMaxSide = 512;
+}
+
+/// <summary>
+/// The answer of <c>POST /host/video/jobs?dry_run=true</c>: what the job would do and a rough time, with no job queued.
+/// The time comes from a built-in rate, not from a measurement on this PC, so <see cref="Basis"/> says so.
+/// </summary>
+public sealed class GenerationEstimate
+{
+    public string Model { get; init; } = "";
+    public string Priority { get; init; } = GenerationPriorities.Final;
+    public int Width { get; init; }
+    public int Height { get; init; }
+    public int Steps { get; init; }
+    public int Frames { get; init; }
+    public int Fps { get; init; }
+
+    /// <summary>Length of the clip after any <c>trim_start_seconds</c>.</summary>
+    public double OutputSeconds { get; init; }
+
+    public double? TrimStartSeconds { get; init; }
+
+    /// <summary>Rough seconds of work once the job runs (not counting time in the queue).</summary>
+    public double SecondsTotal { get; init; }
+
+    /// <summary><c>built_in_rate</c>: a fixed rate, not measured on this PC.</summary>
+    public string Basis { get; init; } = "built_in_rate";
 }
 
 /// <summary>Where the work runs, as planned against the memory left on this PC.</summary>

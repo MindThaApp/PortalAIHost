@@ -123,10 +123,16 @@ public static partial class FfmpegArgs
     }
 
     /// <summary>AVI (motion JPEG) to MP4: even sides, 4:2:0, index at the front so a viewer can start at once. No sound is added.</summary>
-    public static IReadOnlyList<string> ConvertToMp4(string input, string output, MediaEncodeSettings? encode = null)
+    public static IReadOnlyList<string> ConvertToMp4(string input, string output, MediaEncodeSettings? encode = null, double trimStartSeconds = 0)
     {
         var a = new List<string>(Quiet) { "-n" };
         Input(a, input);
+        if (trimStartSeconds > 0)
+        {
+            // After -i: an exact cut of the start of the new file; the input clip is never touched.
+            a.AddRange(["-ss", trimStartSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)]);
+        }
+
         a.AddRange(["-an", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p"]);
         VideoOut(a, encode);
         a.AddRange(["-movflags", "+faststart", Full(output)]);
