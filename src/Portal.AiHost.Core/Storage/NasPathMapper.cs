@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Portal.AiHost.Core.Settings;
 
 namespace Portal.AiHost.Core.Storage;
@@ -250,10 +251,13 @@ public static class NasPathMapper
     }
 }
 
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(List<NasPathMapping>))]
+internal sealed partial class NasPathMappingJsonContext : JsonSerializerContext;
+
 /// <summary>Persists NAS path mappings in a host-owned JSON file via <see cref="AtomicFile"/>.</summary>
 public sealed class NasPathMappingStore
 {
-    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     private readonly string _filePath;
 
     public NasPathMappingStore(string filePath)
@@ -270,13 +274,14 @@ public sealed class NasPathMappingStore
         }
 
         var json = File.ReadAllText(_filePath);
-        return JsonSerializer.Deserialize<List<NasPathMapping>>(json, JsonOptions) ?? [];
+        return JsonSerializer.Deserialize(json, NasPathMappingJsonContext.Default.ListNasPathMapping) ?? [];
     }
 
     public void Save(IReadOnlyList<NasPathMapping> mappings)
     {
         ArgumentNullException.ThrowIfNull(mappings);
-        var bytes = JsonSerializer.SerializeToUtf8Bytes(mappings, JsonOptions);
+        var list = mappings as List<NasPathMapping> ?? [.. mappings];
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(list, NasPathMappingJsonContext.Default.ListNasPathMapping);
         AtomicFile.WriteAllBytes(_filePath, bytes);
     }
 }
