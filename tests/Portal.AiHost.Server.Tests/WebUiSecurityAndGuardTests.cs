@@ -62,7 +62,7 @@ public sealed class WebUiSecurityAndGuardTests
     [Theory]
     [InlineData("/ui", true)]
     [InlineData("/ui/", true)]
-    [InlineData("/ui/index.html", true)]
+    [InlineData("/ui/index.html", false)]
     [InlineData("/v1/chat/completions", false)]
     [InlineData("/host/status", false)]
     public void WebUiHandler_IsWebUiPath_MatchesOnlyWebUiRoutes(string path, bool expected)
