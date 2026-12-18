@@ -4,7 +4,7 @@ namespace Portal.AiHost.Server.Tests;
 
 public class WebUiPhase2StateModelTests
 {
-    private static void AssertControlInvariant(WebControlState control)
+    private static void AssertControlInvariant(WebControlEnablement control)
     {
         if (control.IsEnabled)
         {

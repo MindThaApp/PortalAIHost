@@ -1,11 +1,11 @@
 namespace Portal.AiHost.Server.WebUi;
 
 /// <summary>Explicit enablement and disabled-reason tooltip for a browser UI control.</summary>
-public sealed record WebControlState(bool IsEnabled, string? DisabledReason = null)
+public sealed record WebControlEnablement(bool IsEnabled, string? DisabledReason = null)
 {
-    public static WebControlState Enabled() => new(true, null);
+    public static WebControlEnablement Enabled() => new(true, null);
 
-    public static WebControlState Disabled(string reason)
+    public static WebControlEnablement Disabled(string reason)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(reason);
         return new(false, reason);
@@ -40,10 +40,10 @@ public sealed record WebTranscriptPageSnapshot(
     WebTranscriptPageState State,
     string StatusLine,
     WebPrimaryAction PrimaryAction,
-    WebControlState EditTextControl,
-    WebControlState ApproveOverdubControl,
-    WebControlState PlayBeforeAfterControl,
-    WebControlState SaveTranscriptControl);
+    WebControlEnablement EditTextControl,
+    WebControlEnablement ApproveOverdubControl,
+    WebControlEnablement PlayBeforeAfterControl,
+    WebControlEnablement SaveTranscriptControl);
 
 public static class WebTranscriptPageStateModel
 {
@@ -65,10 +65,10 @@ public static class WebTranscriptPageStateModel
                 State: WebTranscriptPageState.BackendOffline,
                 StatusLine: "Host is offline. Transcript editing and playback are unavailable.",
                 PrimaryAction: new WebPrimaryAction("reconnect", "Reconnect", true),
-                EditTextControl: WebControlState.Disabled(OfflineReason),
-                ApproveOverdubControl: WebControlState.Disabled(OfflineReason),
-                PlayBeforeAfterControl: WebControlState.Disabled(OfflineReason),
-                SaveTranscriptControl: WebControlState.Disabled(OfflineReason));
+                EditTextControl: WebControlEnablement.Disabled(OfflineReason),
+                ApproveOverdubControl: WebControlEnablement.Disabled(OfflineReason),
+                PlayBeforeAfterControl: WebControlEnablement.Disabled(OfflineReason),
+                SaveTranscriptControl: WebControlEnablement.Disabled(OfflineReason));
         }
 
         if (!input.HasMedia)
@@ -77,10 +77,10 @@ public static class WebTranscriptPageStateModel
                 State: WebTranscriptPageState.NoMediaSelected,
                 StatusLine: "No media item selected. Choose a recording to view or edit its transcript.",
                 PrimaryAction: new WebPrimaryAction("select-media", "Select media", true),
-                EditTextControl: WebControlState.Disabled(NoMediaReason),
-                ApproveOverdubControl: WebControlState.Disabled(NoMediaReason),
-                PlayBeforeAfterControl: WebControlState.Disabled(NoMediaReason),
-                SaveTranscriptControl: WebControlState.Disabled(NoMediaReason));
+                EditTextControl: WebControlEnablement.Disabled(NoMediaReason),
+                ApproveOverdubControl: WebControlEnablement.Disabled(NoMediaReason),
+                PlayBeforeAfterControl: WebControlEnablement.Disabled(NoMediaReason),
+                SaveTranscriptControl: WebControlEnablement.Disabled(NoMediaReason));
         }
 
         if (input.IsTranscribing)
@@ -90,15 +90,15 @@ public static class WebTranscriptPageStateModel
                 StatusLine: "Transcribing selected media. Editing and playback will unlock when finished.",
                 PrimaryAction: new WebPrimaryAction("cancel-transcription", "Cancel", !input.IsGuestReadOnly,
                     input.IsGuestReadOnly ? GuestReadOnlyReason : null),
-                EditTextControl: WebControlState.Disabled(TranscribingReason),
-                ApproveOverdubControl: WebControlState.Disabled(TranscribingReason),
-                PlayBeforeAfterControl: WebControlState.Disabled(TranscribingReason),
-                SaveTranscriptControl: WebControlState.Disabled(TranscribingReason));
+                EditTextControl: WebControlEnablement.Disabled(TranscribingReason),
+                ApproveOverdubControl: WebControlEnablement.Disabled(TranscribingReason),
+                PlayBeforeAfterControl: WebControlEnablement.Disabled(TranscribingReason),
+                SaveTranscriptControl: WebControlEnablement.Disabled(TranscribingReason));
         }
 
         var playBeforeAfter = input.HasOverdubPreviewAudio
-            ? WebControlState.Enabled()
-            : WebControlState.Disabled(NoOverdubAudioReason);
+            ? WebControlEnablement.Enabled()
+            : WebControlEnablement.Disabled(NoOverdubAudioReason);
 
         if (input.IsGuestReadOnly)
         {
@@ -107,15 +107,15 @@ public static class WebTranscriptPageStateModel
                 StatusLine: "Guest read-only mode is active. You can review and play audio, but editing and overdub approval are disabled.",
                 PrimaryAction: new WebPrimaryAction("play-before-after", "Play before/after",
                     playBeforeAfter.IsEnabled, playBeforeAfter.DisabledReason),
-                EditTextControl: WebControlState.Disabled(GuestReadOnlyReason),
-                ApproveOverdubControl: WebControlState.Disabled(GuestReadOnlyReason),
+                EditTextControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                ApproveOverdubControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
                 PlayBeforeAfterControl: playBeforeAfter,
-                SaveTranscriptControl: WebControlState.Disabled(GuestReadOnlyReason));
+                SaveTranscriptControl: WebControlEnablement.Disabled(GuestReadOnlyReason));
         }
 
         var saveControl = input.HasUnsavedEdits
-            ? WebControlState.Enabled()
-            : WebControlState.Disabled(NoUnsavedEditsReason);
+            ? WebControlEnablement.Enabled()
+            : WebControlEnablement.Disabled(NoUnsavedEditsReason);
 
         if (input.PendingOverdubSpanCount > 0)
         {
@@ -124,8 +124,8 @@ public static class WebTranscriptPageStateModel
                 State: WebTranscriptPageState.PendingOverdubApproval,
                 StatusLine: $"{input.PendingOverdubSpanCount} overdub {spanWord} waiting for review and approval.",
                 PrimaryAction: new WebPrimaryAction("approve-overdub", "Approve overdub", true),
-                EditTextControl: WebControlState.Enabled(),
-                ApproveOverdubControl: WebControlState.Enabled(),
+                EditTextControl: WebControlEnablement.Enabled(),
+                ApproveOverdubControl: WebControlEnablement.Enabled(),
                 PlayBeforeAfterControl: playBeforeAfter,
                 SaveTranscriptControl: saveControl);
         }
@@ -135,8 +135,8 @@ public static class WebTranscriptPageStateModel
             StatusLine: "Transcript is ready for editing and playback.",
             PrimaryAction: new WebPrimaryAction("save-transcript", "Save",
                 saveControl.IsEnabled, saveControl.DisabledReason),
-            EditTextControl: WebControlState.Enabled(),
-            ApproveOverdubControl: WebControlState.Disabled(NoPendingOverdubReason),
+            EditTextControl: WebControlEnablement.Enabled(),
+            ApproveOverdubControl: WebControlEnablement.Disabled(NoPendingOverdubReason),
             PlayBeforeAfterControl: playBeforeAfter,
             SaveTranscriptControl: saveControl);
     }
@@ -184,10 +184,10 @@ public sealed record WebGeneratePageSnapshot(
     WebGeneratePreset ActivePreset,
     string StatusLine,
     WebPrimaryAction PrimaryAction,
-    WebControlState PromptInputControl,
-    WebControlState PresetSelectorControl,
-    WebControlState GenerateControl,
-    WebControlState CancelControl);
+    WebControlEnablement PromptInputControl,
+    WebControlEnablement PresetSelectorControl,
+    WebControlEnablement GenerateControl,
+    WebControlEnablement CancelControl);
 
 public static class WebGeneratePageStateModel
 {
@@ -242,10 +242,10 @@ public static class WebGeneratePageStateModel
                 ActivePreset: preset,
                 StatusLine: "Generation host is offline. Reconnect to create media.",
                 PrimaryAction: new WebPrimaryAction("reconnect", "Reconnect", true),
-                PromptInputControl: WebControlState.Disabled(OfflineReason),
-                PresetSelectorControl: WebControlState.Disabled(OfflineReason),
-                GenerateControl: WebControlState.Disabled(OfflineReason),
-                CancelControl: WebControlState.Disabled(OfflineReason));
+                PromptInputControl: WebControlEnablement.Disabled(OfflineReason),
+                PresetSelectorControl: WebControlEnablement.Disabled(OfflineReason),
+                GenerateControl: WebControlEnablement.Disabled(OfflineReason),
+                CancelControl: WebControlEnablement.Disabled(OfflineReason));
         }
 
         if (input.IsGuestReadOnly)
@@ -256,10 +256,10 @@ public static class WebGeneratePageStateModel
                 ActivePreset: preset,
                 StatusLine: "Guest read-only mode is active. Starting new generation jobs is disabled.",
                 PrimaryAction: new WebPrimaryAction("switch-owner", "Sign in as owner", true),
-                PromptInputControl: WebControlState.Disabled(GuestReadOnlyReason),
-                PresetSelectorControl: WebControlState.Disabled(GuestReadOnlyReason),
-                GenerateControl: WebControlState.Disabled(GuestReadOnlyReason),
-                CancelControl: WebControlState.Disabled(GuestReadOnlyReason));
+                PromptInputControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                PresetSelectorControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                GenerateControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                CancelControl: WebControlEnablement.Disabled(GuestReadOnlyReason));
         }
 
         if (!input.HasCompatibleModel)
@@ -271,10 +271,10 @@ public static class WebGeneratePageStateModel
                 ActivePreset: preset,
                 StatusLine: $"No {kindName} model is installed. Install one on the Models page to continue.",
                 PrimaryAction: new WebPrimaryAction("open-models", "Open Models", true),
-                PromptInputControl: WebControlState.Disabled(NoModelReason),
-                PresetSelectorControl: WebControlState.Disabled(NoModelReason),
-                GenerateControl: WebControlState.Disabled(NoModelReason),
-                CancelControl: WebControlState.Disabled(NotGeneratingReason));
+                PromptInputControl: WebControlEnablement.Disabled(NoModelReason),
+                PresetSelectorControl: WebControlEnablement.Disabled(NoModelReason),
+                GenerateControl: WebControlEnablement.Disabled(NoModelReason),
+                CancelControl: WebControlEnablement.Disabled(NotGeneratingReason));
         }
 
         if (input.IsGenerating)
@@ -286,15 +286,15 @@ public static class WebGeneratePageStateModel
                 ActivePreset: preset,
                 StatusLine: $"Generating {kindName} with preset '{preset.Label}'.",
                 PrimaryAction: new WebPrimaryAction("cancel-generation", "Cancel", true),
-                PromptInputControl: WebControlState.Disabled(GeneratingReason),
-                PresetSelectorControl: WebControlState.Disabled(GeneratingReason),
-                GenerateControl: WebControlState.Disabled(GeneratingReason),
-                CancelControl: WebControlState.Enabled());
+                PromptInputControl: WebControlEnablement.Disabled(GeneratingReason),
+                PresetSelectorControl: WebControlEnablement.Disabled(GeneratingReason),
+                GenerateControl: WebControlEnablement.Disabled(GeneratingReason),
+                CancelControl: WebControlEnablement.Enabled());
         }
 
         var generateControl = input.HasPrompt
-            ? WebControlState.Enabled()
-            : WebControlState.Disabled(EmptyPromptReason);
+            ? WebControlEnablement.Enabled()
+            : WebControlEnablement.Disabled(EmptyPromptReason);
 
         return new WebGeneratePageSnapshot(
             State: WebGeneratePageState.Ready,
@@ -303,10 +303,10 @@ public static class WebGeneratePageStateModel
             StatusLine: $"Ready to generate {input.SelectedKind.ToString().ToLowerInvariant()} using '{preset.Label}'.",
             PrimaryAction: new WebPrimaryAction("start-generation", "Generate",
                 generateControl.IsEnabled, generateControl.DisabledReason),
-            PromptInputControl: WebControlState.Enabled(),
-            PresetSelectorControl: WebControlState.Enabled(),
+            PromptInputControl: WebControlEnablement.Enabled(),
+            PresetSelectorControl: WebControlEnablement.Enabled(),
             GenerateControl: generateControl,
-            CancelControl: WebControlState.Disabled(NotGeneratingReason));
+            CancelControl: WebControlEnablement.Disabled(NotGeneratingReason));
     }
 }
 
@@ -351,9 +351,9 @@ public sealed record WebModelItemControls(
     string BadgeLabel,
     WebModelLocation Location,
     bool IsLoaded,
-    WebControlState LoadControl,
-    WebControlState UnloadControl,
-    WebControlState RemoveControl,
+    WebControlEnablement LoadControl,
+    WebControlEnablement UnloadControl,
+    WebControlEnablement RemoveControl,
     bool RequiresRemoveConfirmation);
 
 public sealed record WebModelsPageInput(
@@ -367,8 +367,8 @@ public sealed record WebModelsPageSnapshot(
     string StatusLine,
     WebPrimaryAction PrimaryAction,
     string? PendingRemoveModelId,
-    WebControlState ConfirmRemoveControl,
-    WebControlState CancelRemoveControl,
+    WebControlEnablement ConfirmRemoveControl,
+    WebControlEnablement CancelRemoveControl,
     IReadOnlyList<WebModelItemControls> Items);
 
 public static class WebModelsPageStateModel
@@ -398,17 +398,17 @@ public static class WebModelsPageStateModel
         {
             var offlineItems = input.Models.Select(m => BuildItemControls(
                 m,
-                WebControlState.Disabled(OfflineReason),
-                WebControlState.Disabled(OfflineReason),
-                WebControlState.Disabled(OfflineReason))).ToArray();
+                WebControlEnablement.Disabled(OfflineReason),
+                WebControlEnablement.Disabled(OfflineReason),
+                WebControlEnablement.Disabled(OfflineReason))).ToArray();
 
             return new WebModelsPageSnapshot(
                 State: WebModelsPageState.BackendOffline,
                 StatusLine: "Host is offline. Installed and remote model controls are unavailable.",
                 PrimaryAction: new WebPrimaryAction("reconnect", "Reconnect", true),
                 PendingRemoveModelId: null,
-                ConfirmRemoveControl: WebControlState.Disabled(OfflineReason),
-                CancelRemoveControl: WebControlState.Disabled(OfflineReason),
+                ConfirmRemoveControl: WebControlEnablement.Disabled(OfflineReason),
+                CancelRemoveControl: WebControlEnablement.Disabled(OfflineReason),
                 Items: offlineItems);
         }
 
@@ -416,17 +416,17 @@ public static class WebModelsPageStateModel
         {
             var guestItems = input.Models.Select(m => BuildItemControls(
                 m,
-                WebControlState.Disabled(GuestReadOnlyReason),
-                WebControlState.Disabled(GuestReadOnlyReason),
-                WebControlState.Disabled(GuestReadOnlyReason))).ToArray();
+                WebControlEnablement.Disabled(GuestReadOnlyReason),
+                WebControlEnablement.Disabled(GuestReadOnlyReason),
+                WebControlEnablement.Disabled(GuestReadOnlyReason))).ToArray();
 
             return new WebModelsPageSnapshot(
                 State: WebModelsPageState.GuestReadOnly,
                 StatusLine: "Guest read-only mode is active. You can inspect models, but load, unload, and remove are disabled.",
                 PrimaryAction: new WebPrimaryAction("switch-owner", "Sign in as owner", true),
                 PendingRemoveModelId: null,
-                ConfirmRemoveControl: WebControlState.Disabled(GuestReadOnlyReason),
-                CancelRemoveControl: WebControlState.Disabled(GuestReadOnlyReason),
+                ConfirmRemoveControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                CancelRemoveControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
                 Items: guestItems);
         }
 
@@ -440,17 +440,17 @@ public static class WebModelsPageStateModel
         {
             var lockedItems = input.Models.Select(m => BuildItemControls(
                 m,
-                WebControlState.Disabled(ConfirmingOtherReason),
-                WebControlState.Disabled(ConfirmingOtherReason),
-                WebControlState.Disabled(ConfirmingOtherReason))).ToArray();
+                WebControlEnablement.Disabled(ConfirmingOtherReason),
+                WebControlEnablement.Disabled(ConfirmingOtherReason),
+                WebControlEnablement.Disabled(ConfirmingOtherReason))).ToArray();
 
             return new WebModelsPageSnapshot(
                 State: WebModelsPageState.ConfirmingRemove,
                 StatusLine: $"Confirm removal of '{pendingRemoveModel.DisplayName}'. This deletes the local copy after confirmation.",
                 PrimaryAction: new WebPrimaryAction("confirm-remove", "Confirm remove", true),
                 PendingRemoveModelId: pendingRemoveModel.ModelId,
-                ConfirmRemoveControl: WebControlState.Enabled(),
-                CancelRemoveControl: WebControlState.Enabled(),
+                ConfirmRemoveControl: WebControlEnablement.Enabled(),
+                CancelRemoveControl: WebControlEnablement.Enabled(),
                 Items: lockedItems);
         }
 
@@ -464,8 +464,8 @@ public static class WebModelsPageStateModel
                 StatusLine: "A model operation is in progress. Busy items are temporarily locked.",
                 PrimaryAction: new WebPrimaryAction("refresh-models", "Refresh", true),
                 PendingRemoveModelId: null,
-                ConfirmRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
-                CancelRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
+                ConfirmRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
+                CancelRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
                 Items: items);
         }
 
@@ -476,8 +476,8 @@ public static class WebModelsPageStateModel
                 StatusLine: "No installed or remote models were found.",
                 PrimaryAction: new WebPrimaryAction("refresh-models", "Refresh catalog", true),
                 PendingRemoveModelId: null,
-                ConfirmRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
-                CancelRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
+                ConfirmRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
+                CancelRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
                 Items: items);
         }
 
@@ -488,8 +488,8 @@ public static class WebModelsPageStateModel
             StatusLine: $"Showing {installedCount} installed and {remoteCount} remote models.",
             PrimaryAction: new WebPrimaryAction("refresh-models", "Refresh", true),
             PendingRemoveModelId: null,
-            ConfirmRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
-            CancelRemoveControl: WebControlState.Disabled(NoPendingRemoveReason),
+            ConfirmRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
+            CancelRemoveControl: WebControlEnablement.Disabled(NoPendingRemoveReason),
             Items: items);
     }
 
@@ -499,40 +499,40 @@ public static class WebModelsPageStateModel
         {
             return BuildItemControls(
                 model,
-                WebControlState.Disabled(ModelBusyReason),
-                WebControlState.Disabled(ModelBusyReason),
-                WebControlState.Disabled(ModelBusyReason));
+                WebControlEnablement.Disabled(ModelBusyReason),
+                WebControlEnablement.Disabled(ModelBusyReason),
+                WebControlEnablement.Disabled(ModelBusyReason));
         }
 
         if (model.Location == WebModelLocation.Remote)
         {
             return BuildItemControls(
                 model,
-                WebControlState.Disabled(RemoteNotInstalledReason),
-                WebControlState.Disabled(RemoteNotInstalledReason),
-                WebControlState.Disabled(RemoteNotInstalledReason));
+                WebControlEnablement.Disabled(RemoteNotInstalledReason),
+                WebControlEnablement.Disabled(RemoteNotInstalledReason),
+                WebControlEnablement.Disabled(RemoteNotInstalledReason));
         }
 
         var loadControl = model.IsLoaded
-            ? WebControlState.Disabled(AlreadyLoadedReason)
-            : WebControlState.Enabled();
+            ? WebControlEnablement.Disabled(AlreadyLoadedReason)
+            : WebControlEnablement.Enabled();
 
         var unloadControl = model.IsLoaded
-            ? WebControlState.Enabled()
-            : WebControlState.Disabled(NotLoadedReason);
+            ? WebControlEnablement.Enabled()
+            : WebControlEnablement.Disabled(NotLoadedReason);
 
         return BuildItemControls(
             model,
             loadControl,
             unloadControl,
-            WebControlState.Enabled());
+            WebControlEnablement.Enabled());
     }
 
     private static WebModelItemControls BuildItemControls(
         WebModelItemInput model,
-        WebControlState load,
-        WebControlState unload,
-        WebControlState remove) =>
+        WebControlEnablement load,
+        WebControlEnablement unload,
+        WebControlEnablement remove) =>
         new(
             ModelId: model.ModelId,
             DisplayName: model.DisplayName,
@@ -600,11 +600,11 @@ public sealed record WebSettingsPageSnapshot(
     WebMotionPreference Motion,
     WebConnectionMode ConnectionMode,
     string ConnectionSummary,
-    WebControlState ThemeControl,
-    WebControlState MotionControl,
-    WebControlState GuestReadOnlyToggleControl,
-    WebControlState NasPathControl,
-    WebControlState SaveSettingsControl);
+    WebControlEnablement ThemeControl,
+    WebControlEnablement MotionControl,
+    WebControlEnablement GuestReadOnlyToggleControl,
+    WebControlEnablement NasPathControl,
+    WebControlEnablement SaveSettingsControl);
 
 public static class WebSettingsPageStateModel
 {
@@ -620,8 +620,8 @@ public static class WebSettingsPageStateModel
         var connectionSummary = FormatConnectionSummary(connectionMode);
 
         // Theme and motion are local browser preferences and remain adjustable in every state.
-        var themeControl = WebControlState.Enabled();
-        var motionControl = WebControlState.Enabled();
+        var themeControl = WebControlEnablement.Enabled();
+        var motionControl = WebControlEnablement.Enabled();
 
         if (!input.BackendOnline)
         {
@@ -635,9 +635,9 @@ public static class WebSettingsPageStateModel
                 ConnectionSummary: connectionSummary,
                 ThemeControl: themeControl,
                 MotionControl: motionControl,
-                GuestReadOnlyToggleControl: WebControlState.Disabled(OfflineReason),
-                NasPathControl: WebControlState.Disabled(OfflineReason),
-                SaveSettingsControl: WebControlState.Disabled(OfflineReason));
+                GuestReadOnlyToggleControl: WebControlEnablement.Disabled(OfflineReason),
+                NasPathControl: WebControlEnablement.Disabled(OfflineReason),
+                SaveSettingsControl: WebControlEnablement.Disabled(OfflineReason));
         }
 
         if (input.IsGuestReadOnly)
@@ -652,9 +652,9 @@ public static class WebSettingsPageStateModel
                 ConnectionSummary: connectionSummary,
                 ThemeControl: themeControl,
                 MotionControl: motionControl,
-                GuestReadOnlyToggleControl: WebControlState.Disabled(GuestReadOnlyReason),
-                NasPathControl: WebControlState.Disabled(GuestReadOnlyReason),
-                SaveSettingsControl: WebControlState.Disabled(GuestReadOnlyReason));
+                GuestReadOnlyToggleControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                NasPathControl: WebControlEnablement.Disabled(GuestReadOnlyReason),
+                SaveSettingsControl: WebControlEnablement.Disabled(GuestReadOnlyReason));
         }
 
         var hasNasPath = !string.IsNullOrWhiteSpace(input.NasPath);
@@ -670,9 +670,9 @@ public static class WebSettingsPageStateModel
                 ConnectionSummary: connectionSummary,
                 ThemeControl: themeControl,
                 MotionControl: motionControl,
-                GuestReadOnlyToggleControl: WebControlState.Enabled(),
-                NasPathControl: WebControlState.Enabled(),
-                SaveSettingsControl: WebControlState.Disabled(InvalidNasPathReason));
+                GuestReadOnlyToggleControl: WebControlEnablement.Enabled(),
+                NasPathControl: WebControlEnablement.Enabled(),
+                SaveSettingsControl: WebControlEnablement.Disabled(InvalidNasPathReason));
         }
 
         if (input.RelayEnabled && !input.RelayConnected)
@@ -687,9 +687,9 @@ public static class WebSettingsPageStateModel
                 ConnectionSummary: connectionSummary,
                 ThemeControl: themeControl,
                 MotionControl: motionControl,
-                GuestReadOnlyToggleControl: WebControlState.Enabled(),
-                NasPathControl: WebControlState.Enabled(),
-                SaveSettingsControl: WebControlState.Enabled());
+                GuestReadOnlyToggleControl: WebControlEnablement.Enabled(),
+                NasPathControl: WebControlEnablement.Enabled(),
+                SaveSettingsControl: WebControlEnablement.Enabled());
         }
 
         return new WebSettingsPageSnapshot(
@@ -702,9 +702,9 @@ public static class WebSettingsPageStateModel
             ConnectionSummary: connectionSummary,
             ThemeControl: themeControl,
             MotionControl: motionControl,
-            GuestReadOnlyToggleControl: WebControlState.Enabled(),
-            NasPathControl: WebControlState.Enabled(),
-            SaveSettingsControl: WebControlState.Enabled());
+            GuestReadOnlyToggleControl: WebControlEnablement.Enabled(),
+            NasPathControl: WebControlEnablement.Enabled(),
+            SaveSettingsControl: WebControlEnablement.Enabled());
     }
 
     private static WebConnectionMode ResolveConnectionMode(bool backendOnline, bool lanConnected, bool relayConnected)
