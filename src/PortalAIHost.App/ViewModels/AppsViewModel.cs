@@ -287,9 +287,65 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _noClients;
     [ObservableProperty] private bool _hasPending;
     [ObservableProperty] private string _errorLine = "";
+    [ObservableProperty] private bool _isLoading;
+    [ObservableProperty] private bool _isHostUnavailable;
+
+    public AppsStateView PageState => AppsStateModel.Evaluate(
+        IsLoading,
+        IsHostUnavailable,
+        string.IsNullOrWhiteSpace(ErrorLine) ? null : ErrorLine,
+        Clients.Count,
+        Pending.Count);
+
+    public string StateStatusText => PageState.State == AppsPageState.Error
+        ? PageState.DefaultStatusText
+        : ResolveString(PageState.StatusKey, PageState.DefaultStatusText);
+
+    public string StatePrimaryActionLabel => PageState.PrimaryActionKey is { Length: > 0 } key
+        ? ResolveString(key, PageState.DefaultPrimaryActionText ?? "")
+        : PageState.DefaultPrimaryActionText ?? "";
+
+    public bool ShowStateStatusBar => PageState.ShowStatusBar;
+    public bool CanRetry => PageState.CanRetry;
+    public bool ShowApprovedSection => PageState.ShowApprovedSection;
+    public bool ShowEmptyState => PageState.ShowEmptyState;
+    public bool ShowClientsList => PageState.ShowClientsList;
+
+    private string ResolveString(string key, string fallback)
+    {
+        var value = _s.Get(key);
+        return string.IsNullOrWhiteSpace(value) || string.Equals(value, key, StringComparison.Ordinal)
+            ? fallback
+            : value;
+    }
+
+    private void NotifyPageStateChanged()
+    {
+        OnPropertyChanged(nameof(PageState));
+        OnPropertyChanged(nameof(StateStatusText));
+        OnPropertyChanged(nameof(StatePrimaryActionLabel));
+        OnPropertyChanged(nameof(ShowStateStatusBar));
+        OnPropertyChanged(nameof(CanRetry));
+        OnPropertyChanged(nameof(ShowApprovedSection));
+        OnPropertyChanged(nameof(ShowEmptyState));
+        OnPropertyChanged(nameof(ShowClientsList));
+    }
+
+    partial void OnIsLoadingChanged(bool value) => NotifyPageStateChanged();
+    partial void OnIsHostUnavailableChanged(bool value) => NotifyPageStateChanged();
+    partial void OnErrorLineChanged(string value) => NotifyPageStateChanged();
+
+    [RelayCommand]
+    private Task RetryAsync() => LoadAsync();
 
     public async Task LoadAsync()
     {
+        _ui.Post(() =>
+        {
+            IsLoading = true;
+            IsHostUnavailable = false;
+            ErrorLine = "";
+        });
         try
         {
             var clients = await _shell.Host.ListClientsAsync().ConfigureAwait(false);
@@ -299,6 +355,8 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
             catch (Exception ex) when (ex is HostUnavailableException or HostRequestException) { }
             _ui.Post(() =>
             {
+                IsLoading = false;
+                IsHostUnavailable = false;
                 ErrorLine = "";
                 Clients.Clear();
                 // An app waiting out its undo time stays hidden; the host has not been asked yet.
@@ -307,11 +365,28 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
                 foreach (var p in pending) Pending.Add(new PendingRowViewModel(this, _s, p));
                 NoClients = Clients.Count == 0;
                 HasPending = Pending.Count > 0;
+                NotifyPageStateChanged();
             });
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_NoHostTitle"));
+            _ui.Post(() =>
+            {
+                IsLoading = false;
+                IsHostUnavailable = true;
+                ErrorLine = _s.Get("Vm_NoHostTitle");
+                NotifyPageStateChanged();
+            });
+        }
+        catch (HostRequestException ex)
+        {
+            _ui.Post(() =>
+            {
+                IsLoading = false;
+                IsHostUnavailable = false;
+                ErrorLine = ex.Message;
+                NotifyPageStateChanged();
+            });
         }
     }
 
@@ -337,6 +412,7 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
             UndoName = row.Name;
             RevokedLine = _s.Format("Vm_RevokedBar", row.Name);
             HasUndo = true;
+            NotifyPageStateChanged();
         });
         try
         {
@@ -370,6 +446,7 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
             NoClients = false;
             HasUndo = false;
             RevokedLine = "";
+            NotifyPageStateChanged();
         });
     }
 
@@ -400,9 +477,11 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
             // The app still has access, so it comes back into the list with the reason.
             _ui.Post(() =>
             {
+                IsHostUnavailable = ex is HostUnavailableException;
                 ErrorLine = ex is HostRequestException ? ex.Message : _s.Get("Vm_NoHostTitle");
                 Clients.Add(row);
                 NoClients = false;
+                NotifyPageStateChanged();
             });
             return;
         }
@@ -459,7 +538,12 @@ public sealed partial class AppsViewModel : ObservableObject, IDisposable
         }
         catch (HostUnavailableException)
         {
-            ErrorLine = _s.Get("Vm_NoHostTitle");
+            _ui.Post(() =>
+            {
+                IsHostUnavailable = true;
+                ErrorLine = _s.Get("Vm_NoHostTitle");
+                NotifyPageStateChanged();
+            });
             return;
         }
         await LoadAsync();
