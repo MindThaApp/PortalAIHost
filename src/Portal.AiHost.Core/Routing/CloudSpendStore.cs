@@ -1,0 +1,151 @@
+using System.Globalization;
+using System.Text.Json;
+using Portal.AiHost.Core.Settings;
+
+namespace Portal.AiHost.Core.Routing;
+
+/// <summary>
+/// The user's routing policy, monthly cap and per-provider spend. One small file the app itself creates
+/// (<c>cloud-routing.json</c>) in its data directory, written atomically through <see cref="AtomicFile"/>. It holds
+/// provider ids and amounts only: never keys, prompts or answers. A missing or damaged file means defaults
+/// (local first, cap 10) and is replaced on the next change; it is never read as an error that blocks the app.
+/// </summary>
+public sealed class CloudSpendStore
+{
+    public const string FileName = "cloud-routing.json";
+    private const int MonthsKept = 13;
+
+    private readonly string _path;
+    private readonly Func<DateTimeOffset> _now;
+    private readonly object _gate = new();
+    private RoutingStateFile _state;
+
+    public CloudSpendStore(string dataDirectory, Func<DateTimeOffset>? now = null)
+    {
+        _path = Path.Combine(Path.GetFullPath(dataDirectory), FileName);
+        _now = now ?? (() => DateTimeOffset.UtcNow);
+        _state = Load(_path);
+    }
+
+    public event Action? Changed;
+
+    public RoutingPolicy Policy
+    {
+        get { lock (_gate) return ParsePolicy(_state.Policy); }
+    }
+
+    public decimal MonthlyCap
+    {
+        get { lock (_gate) return _state.MonthlyCap; }
+    }
+
+    public void SetPolicy(RoutingPolicy policy)
+    {
+        lock (_gate)
+        {
+            _state.Policy = policy switch { RoutingPolicy.CloudFirst => "cloud_first", RoutingPolicy.LocalOnly => "local_only", _ => "local_first" };
+            Save();
+        }
+        Changed?.Invoke();
+    }
+
+    /// <summary>Sets the cap. Zero or negative amounts are refused (returns false); raising it resumes paused calls.</summary>
+    public bool SetMonthlyCap(decimal cap)
+    {
+        if (cap <= 0m || cap > 1_000_000m) return false;
+        lock (_gate)
+        {
+            _state.MonthlyCap = cap;
+            Save();
+        }
+        Changed?.Invoke();
+        return true;
+    }
+
+    public decimal SpentThisMonth()
+    {
+        lock (_gate) return _state.Spend.TryGetValue(MonthKey(), out var m) ? m.Values.Sum() : 0m;
+    }
+
+    public decimal SpentThisMonth(string providerId)
+    {
+        lock (_gate) return _state.Spend.TryGetValue(MonthKey(), out var m) && m.TryGetValue(providerId, out var v) ? v : 0m;
+    }
+
+    /// <summary>Spend per provider this month, for the status screen.</summary>
+    public IReadOnlyDictionary<string, decimal> PerProviderThisMonth()
+    {
+        lock (_gate)
+        {
+            return _state.Spend.TryGetValue(MonthKey(), out var m)
+                ? new Dictionary<string, decimal>(m, StringComparer.Ordinal)
+                : new Dictionary<string, decimal>(StringComparer.Ordinal);
+        }
+    }
+
+    public SpendLevel Level
+    {
+        get { lock (_gate) return SpendCapMath.Level(SpentThisMonth(), _state.MonthlyCap); }
+    }
+
+    /// <summary>Records the cost of a finished cloud call. Negative or non-finite amounts are ignored.</summary>
+    public void Record(string providerId, decimal amount)
+    {
+        if (string.IsNullOrWhiteSpace(providerId) || amount <= 0m) return;
+        lock (_gate)
+        {
+            var key = MonthKey();
+            if (!_state.Spend.TryGetValue(key, out var month))
+            {
+                month = new Dictionary<string, decimal>(StringComparer.Ordinal);
+                _state.Spend[key] = month;
+            }
+            month[providerId] = (month.TryGetValue(providerId, out var v) ? v : 0m) + amount;
+            foreach (var old in _state.Spend.Keys.OrderBy(k => k, StringComparer.Ordinal).SkipLast(MonthsKept).ToList())
+            {
+                _state.Spend.Remove(old);
+            }
+            Save();
+        }
+        Changed?.Invoke();
+    }
+
+    private string MonthKey() => _now().UtcDateTime.ToString("yyyy-MM", CultureInfo.InvariantCulture);
+
+    private static RoutingPolicy ParsePolicy(string? s) => s switch
+    {
+        "cloud_first" => RoutingPolicy.CloudFirst,
+        "local_only" => RoutingPolicy.LocalOnly,
+        _ => RoutingPolicy.LocalFirst,
+    };
+
+    private void Save()
+    {
+        try
+        {
+            var bytes = JsonSerializer.SerializeToUtf8Bytes(_state, RoutingJsonContext.Default.RoutingStateFile);
+            AtomicFile.WriteAllBytes(_path, bytes);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // The in-memory state stays correct for this run; the next change tries the write again.
+        }
+    }
+
+    private static RoutingStateFile Load(string path)
+    {
+        try
+        {
+            var info = new FileInfo(path);
+            if (!info.Exists || info.Length > 256 * 1024) return new RoutingStateFile();
+            var s = JsonSerializer.Deserialize(File.ReadAllBytes(path), RoutingJsonContext.Default.RoutingStateFile);
+            if (s is null || s.MonthlyCap <= 0m) return new RoutingStateFile();
+            s.Spend ??= new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
+            return s;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return new RoutingStateFile();
+        }
+    }
+}

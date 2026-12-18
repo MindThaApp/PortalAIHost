@@ -1,0 +1,129 @@
+using System.Globalization;
+using Portal.AiHost.Core.Dashboard;
+
+namespace Portal.AiHost.Core.Routing;
+
+public enum RouteTarget { Local, Cloud, None }
+
+/// <summary>Why a request goes where it goes. Each reason has its own status line.</summary>
+public enum RouteReason
+{
+    LocalFirstLocalOk,
+    LocalOnlyLocalOk,
+    LocalOnlyNoLocal,
+    CloudChosen,
+    CloudFallbackFromLocal,
+    CloudBlockedNoKey,
+    CloudBlockedPricesMissing,
+    CloudBlockedCapPaused,
+    CloudBlockedWouldExceedCap,
+    NoLocalNoCloud,
+}
+
+/// <summary>The one button that fixes the current state.</summary>
+public enum RouteAction { None, AddCloudKey, SetPrices, RaiseCap, ChangePolicy, StartLocalModel }
+
+/// <summary>A cloud account that could take the request, with the use it would cost.</summary>
+public sealed record CloudCandidate(string ProviderId, CloudUsage Usage);
+
+public sealed record RouteRequest(bool LocalAvailable, bool LocalFailed, IReadOnlyList<CloudCandidate> Candidates);
+
+public sealed record RouteDecision(
+    RouteTarget Target,
+    RouteReason Reason,
+    string? ProviderId,
+    decimal? Estimate,
+    SpendLevel Level,
+    string StatusLine,
+    RouteAction PrimaryAction)
+{
+    /// <summary>True when the spend is at 80% or more of the cap (and the call is still allowed).</summary>
+    public bool Warn => Level == SpendLevel.Warning;
+}
+
+/// <summary>
+/// Decides local or cloud for one request from the policy, keys, price file and monthly spend. Pure: reads the
+/// <see cref="CloudSpendStore"/> and key availability, changes nothing. Cost comes from the existing
+/// <see cref="CloudPriceEstimates"/> maths; no prices are shipped.
+/// </summary>
+public sealed class CloudRoutePlanner(CloudSpendStore store, ICloudKeyAvailability keys, Func<CloudPriceLoad> prices)
+{
+    public RouteDecision Decide(RouteRequest r)
+    {
+        var policy = store.Policy;
+        var level = store.Level;
+        var localOk = r.LocalAvailable && !r.LocalFailed;
+
+        if (policy == RoutingPolicy.LocalOnly)
+        {
+            return localOk
+                ? Local(RouteReason.LocalOnlyLocalOk, level, "Local only: this request runs on this network.")
+                : new RouteDecision(RouteTarget.None, RouteReason.LocalOnlyNoLocal, null, null, level,
+                    "Local only is on and no local model can take this request.", RouteAction.StartLocalModel);
+        }
+
+        if (policy == RoutingPolicy.LocalFirst && localOk)
+        {
+            return Local(RouteReason.LocalFirstLocalOk, level, "Local first: running on a local model.");
+        }
+
+        var cloud = TryCloud(r, level, policy == RoutingPolicy.LocalFirst ? RouteReason.CloudFallbackFromLocal : RouteReason.CloudChosen);
+        if (cloud.Target == RouteTarget.Cloud) return cloud;
+
+        // Cloud was wanted but is blocked: use a local model if there is one, saying why cloud was skipped.
+        if (policy == RoutingPolicy.CloudFirst && localOk)
+        {
+            return cloud with { Target = RouteTarget.Local, ProviderId = null, Estimate = null };
+        }
+
+        return cloud;
+    }
+
+    private RouteDecision Local(RouteReason reason, SpendLevel level, string line) =>
+        new(RouteTarget.Local, reason, null, null, level, line, RouteAction.None);
+
+    private RouteDecision TryCloud(RouteRequest r, SpendLevel level, RouteReason ok)
+    {
+        var withKey = r.Candidates.Where(c => keys.HasKey(c.ProviderId)).ToList();
+        if (withKey.Count == 0)
+        {
+            return Blocked(RouteReason.CloudBlockedNoKey, level, RouteAction.AddCloudKey,
+                "No cloud account has a key, so cloud cannot take this request.");
+        }
+
+        var load = prices();
+        if (load is not { Valid: true, Configured: true, File: { } file })
+        {
+            return Blocked(RouteReason.CloudBlockedPricesMissing, level, RouteAction.SetPrices,
+                "Cloud prices are not set, so the cost cannot be estimated before the call.");
+        }
+
+        if (level == SpendLevel.Paused)
+        {
+            return Blocked(RouteReason.CloudBlockedCapPaused, level, RouteAction.RaiseCap,
+                $"Cloud is paused: this month's spend reached the cap of {Money(file, store.MonthlyCap)}.");
+        }
+
+        var best = withKey
+            .Select(c => (c.ProviderId, Cost: CloudPriceEstimates.GrossFor(file, c.Usage)))
+            .OrderBy(x => x.Cost).ThenBy(x => x.ProviderId, StringComparer.Ordinal)
+            .First();
+
+        if (!SpendCapMath.Fits(store.SpentThisMonth(), best.Cost, store.MonthlyCap))
+        {
+            return Blocked(RouteReason.CloudBlockedWouldExceedCap, level, RouteAction.RaiseCap,
+                $"This call (about {Money(file, best.Cost)}) would go over the monthly cap of {Money(file, store.MonthlyCap)}.");
+        }
+
+        var line = level == SpendLevel.Warning
+            ? $"Cloud via {best.ProviderId}, about {Money(file, best.Cost)}. Spend is at 80% or more of the monthly cap."
+            : $"Cloud via {best.ProviderId}, about {Money(file, best.Cost)}.";
+        return new RouteDecision(RouteTarget.Cloud, ok, best.ProviderId, best.Cost, level, line, RouteAction.None);
+    }
+
+    private static RouteDecision Blocked(RouteReason reason, SpendLevel level, RouteAction action, string line) =>
+        new(RouteTarget.None, reason, null, null, level, line, action);
+
+    internal static string Money(CloudPriceFile f, decimal v) =>
+        (string.IsNullOrEmpty(f.CurrencySymbol) ? "" : f.CurrencySymbol) + v.ToString("0.00", CultureInfo.InvariantCulture);
+}
