@@ -50,6 +50,18 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _canCancelActiveJob;
     [ObservableProperty] private string _pauseActiveAppTip = "";
     [ObservableProperty] private string _cancelActiveJobTip = "";
+    [ObservableProperty] private TrayPopupStatus _popupStatus = TrayPopupStateModel.Evaluate(
+        hostConnected: false,
+        hostState: null,
+        chatModelFailed: false,
+        isLoadingModel: false,
+        hasActiveJob: false,
+        canLoad: false,
+        canUnload: false,
+        canCancelLoad: false,
+        canPauseActiveApp: false,
+        canCancelActiveJob: false,
+        isClientMode: false);
 
     /// <summary>Starts reading the host (every 1.5 s). Call when the pop-up is shown.</summary>
     public void Show() => Live.Start();
@@ -89,6 +101,18 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
         CancelActiveJobTip = _s.Get("Vm_TrayCancelJobTip");
         if (status is null)
         {
+            PopupStatus = TrayPopupStateModel.Evaluate(
+                hostConnected: false,
+                hostState: null,
+                chatModelFailed: false,
+                isLoadingModel: false,
+                hasActiveJob: false,
+                canLoad: false,
+                canUnload: false,
+                canCancelLoad: false,
+                canPauseActiveApp: false,
+                canCancelActiveJob: false,
+                isClientMode: Link is { IsClientMode: true });
             Header = _s.Get("Vm_TrayOff");
             ModelName = "";
             MemoryLine = "";
@@ -98,6 +122,19 @@ public sealed partial class TrayPopupViewModel : ObservableObject, IDisposable
         }
 
         status.Models.TryGetValue(ModelKinds.Chat, out var chat);
+        var chatFailed = chat?.State == ModelStates.Failed && !string.IsNullOrWhiteSpace(chat.Error);
+        PopupStatus = TrayPopupStateModel.Evaluate(
+            hostConnected: true,
+            hostState: status.State,
+            chatModelFailed: chatFailed,
+            isLoadingModel: Live.IsLoadingModel,
+            hasActiveJob: Live.HasActiveJob,
+            canLoad: Live.CanLoad,
+            canUnload: Live.CanUnload,
+            canCancelLoad: Live.CanCancelLoad,
+            canPauseActiveApp: Live.CanPauseActiveApp,
+            canCancelActiveJob: Live.CanCancelActiveJob,
+            isClientMode: Link is { IsClientMode: true });
         var name = chat?.DisplayName ?? "";
         var busyApps = Live.IsGenerating ? Live.ActivityTitleApps : "";
         Header = status.State switch

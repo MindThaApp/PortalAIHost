@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Освобождать нечего. Незавершённые загрузки, которые ещё можно продолжить, хранятся неделю.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Освобождение места...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Удалить эти файлы?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Будет безвозвратно удалено:&#10;{0}&#10;Другие ваши модели не затрагиваются.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Будет безвозвратно удалено:
+{0}
+Другие ваши модели не затрагиваются.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Освобождено: {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Освобождено: {0}. Некоторые элементы оставлены на месте:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Освобождено: {0}. Некоторые элементы оставлены на месте:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Место не освобождено: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Не удалось удалить модель</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Переместить туда мои модели</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Показать модели всех типов</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Все</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Автоматически удалять скопированный набор данных после завершения обучения</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Эти изображения принадлежат мне, или у меня есть явное разрешение каждого человека, изображённого на них.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Я понимаю, что обучение выполняется полностью локально на этом ПК. Мои изображения, лица и наборы данных никогда не загружаются в сеть.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Без несовершеннолетних, без реальных людей без их согласия и без откровенного контента.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Среда выполнения локального тренера LoRA ещё не установлена.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>Для локального обучения LoRA требуется поддерживаемая видеокарта NVIDIA CUDA (8 ГБ+ VRAM).</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Локальное обучение LoRA доступно только в сборках Personal.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Снизьте силу до 0.5-0.7 в LoRAs или переобучите модель с меньшим числом шагов.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Используйте 15-30 разнообразных изображений с хорошим освещением и укажите триггерное слово в запросе.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Программирование</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Рассуждения</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Зрение</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Использует совместимую Lightning LoRA ({0} шагов, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Найдено в локальной папке LoRA (только чтение)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Для базовых моделей {0} (только чтение)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; предназначена для {1} и несовместима с базовой моделью {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' предназначена для {1} и несовместима с базовой моделью {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Только чтение</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Речь</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Другие модели</value></data>
@@ -2219,4 +2265,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Это устройство может использовать внешние модели этого ПК.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Буфер обмена занят. Выделите текст версии ниже или попробуйте скопировать снова.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Папка данных приложения ещё не создана. Она появится после сохранения настроек или загрузки модели.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Запущено в портативном режиме. Данные хранятся рядом с приложением.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host готов к работе.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Повторить</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Папка данных приложения ещё не существует.</value></data>
 </root>

@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>Det finns inget att frigöra. Ofullständiga hämtningar du fortfarande kan återuppta behålls i en vecka.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Frigör utrymme...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>Ta bort dessa filer?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Detta tar permanent bort:&#10;{0}&#10;Dina andra modeller berörs inte.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Detta tar permanent bort:
+{0}
+Dina andra modeller berörs inte.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Frigjorde {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Frigjorde {0}. Vissa objekt lämnades kvar där de är:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Frigjorde {0}. Vissa objekt lämnades kvar där de är:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>Utrymmet frigjordes inte: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>Det gick inte att ta bort modellen</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Flytta mina modeller dit</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Visa modeller av alla slag</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Alla</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Ta automatiskt bort kopierat dataset när träningen är klar</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Dessa bilder är mina egna, eller så har jag uttryckligt tillstånd från varje person som syns på dem.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Jag förstår att träningen körs helt lokalt på den här datorn. Mina bilder, personliga ansikten och träningsdataset laddas aldrig upp.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Inga minderåriga, inga verkliga personer utan deras samtycke och inga explicita avbildningar.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>Körtidsmiljön för lokal LoRA-träning är inte installerad ännu.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>En NVIDIA CUDA-GPU som stöds (8 GB+ VRAM) krävs för lokal LoRA-träning.</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>Lokal LoRA-träning är endast tillgänglig i Personal-versioner.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Sänk styrkan till 0,5-0,7 i LoRAs eller träna om med färre steg.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Använd 15-30 varierade bilder med tydlig belysning och inkludera triggerordet i din prompt.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Kodning</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Resonemang</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Bildförståelse</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Använder matchande Lightning LoRA ({0} steg, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Hittades i din lokala LoRA-mapp (skrivskyddad)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>För {0}-basmodeller (skrivskyddad)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; är för {1} och kan inte användas med en {2}-basmodell.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' är för {1} och kan inte användas med en {2}-basmodell.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Skrivskyddad</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Tal</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Övriga modeller</value></data>
@@ -1359,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Hitta en sida, en modellprofil eller ett kommando… (&gt; kommandon, @ sidor)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sök i kommandopaletten</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Använd upp/ner för att välja, Enter för att köra och Esc för att stänga. Skriv &gt; för kommandon eller @ för sidor.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Det finns inget matchande kommando för &apos;{0}&apos;. Tryck på Esc för att stänga eller rensa sökningen.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>Det finns inget matchande kommando för '{0}'. Tryck på Esc för att stänga eller rensa sökningen.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Sidor</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Profiler för uppgifter</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Åtgärder</value></data>
@@ -2219,4 +2265,12 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Enheten kan använda den här datorns externa modeller.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>Urklipp är upptaget. Markera versionstexten nedan eller försök kopiera igen.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>Appens datamapp har inte skapats än. Den visas när du sparar inställningar eller laddar ner en modell.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Körs i portabelt läge. Data lagras bredvid appen.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host är redo.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Öppna mapp</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>Appens datamapp finns inte än.</value></data>
 </root>

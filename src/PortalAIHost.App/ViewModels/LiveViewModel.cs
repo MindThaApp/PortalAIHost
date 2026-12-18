@@ -113,6 +113,20 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _desktopReserveWarningMessage = "";
     [ObservableProperty] private bool _hasTeardownStalledWarning;
     [ObservableProperty] private string _teardownStalledMessage = "";
+    [ObservableProperty] private LiveStatus _liveStatus = LiveStateModel.Evaluate(
+        hostConnected: false,
+        chatModelState: null,
+        isLoadingModel: false,
+        actionPending: false,
+        isGenerating: false,
+        hasActiveJob: false,
+        hasActiveJobAppId: false,
+        hasMemory: false,
+        hasActionError: false,
+        hasErrorDetails: false,
+        hasDesktopReserveWarning: false,
+        hasTeardownStalledWarning: false,
+        canCancelLoad: false);
 
     private volatile bool _loadCancelledByUser;
     private volatile bool _cancellingLoad;
@@ -314,7 +328,27 @@ public sealed partial class LiveViewModel : ObservableObject, IDisposable
         NoToday = !HasToday;
         TodayEmptyText = _s.Get("Vm_TodayNone");
         LastRequest = activity.Where(a => a.Requests > 0 && a.LastSeen is not null).MaxBy(a => a.LastSeen);
+        UpdateLiveStatus();
         Updated?.Invoke();
+    }
+
+    private void UpdateLiveStatus()
+    {
+        var chat = ChatOf(Status);
+        LiveStatus = LiveStateModel.Evaluate(
+            hostConnected: Status is not null,
+            chatModelState: chat?.State,
+            isLoadingModel: IsLoadingModel,
+            actionPending: ActionPending,
+            isGenerating: IsGenerating,
+            hasActiveJob: HasActiveJob,
+            hasActiveJobAppId: !string.IsNullOrEmpty(ActiveJobAppId),
+            hasMemory: HasMemory,
+            hasActionError: HasActionError,
+            hasErrorDetails: !string.IsNullOrWhiteSpace(ErrorDetails),
+            hasDesktopReserveWarning: HasDesktopReserveWarning,
+            hasTeardownStalledWarning: HasTeardownStalledWarning,
+            canCancelLoad: CanCancelLoad);
     }
 
     private static ModelStatus? ChatOf(HostStatus? status) =>

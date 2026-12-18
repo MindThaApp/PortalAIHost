@@ -244,7 +244,9 @@ public sealed class ComfyUiBackend : IDisposable
         int height,
         int steps,
         string? initImagePath,
-        CancellationToken ct)
+        CancellationToken ct,
+        IProgress<GenerationProgress>? progress = null,
+        Action<PortalProgressEvent>? portalProgress = null)
     {
         var data = _store.Snapshot();
         var address = ComfyUiGuard.Parse(data.Url, out var error)
@@ -261,8 +263,52 @@ public sealed class ComfyUiBackend : IDisposable
             workflow, prompt, negativePrompt, seed, width, height, steps, uploadedName);
 
         var promptId = await QueuePromptAsync(address, patched, clientId, ct).ConfigureAwait(false);
-        var (filename, subfolder, type) = await PollHistoryAsync(address, promptId, ct).ConfigureAwait(false);
-        return await FetchViewAsync(address, filename, subfolder, type, ct).ConfigureAwait(false);
+
+        using var wsCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        Task? wsTask = null;
+        if (progress is not null || portalProgress is not null)
+        {
+            wsTask = ComfyUiWebSocketProgress.ConnectAndListenAsync(
+                address,
+                clientId,
+                promptId,
+                msg =>
+                {
+                    if (progress is not null && ComfyUiWebSocketProgress.ToGenerationProgress(msg) is { } gp)
+                    {
+                        progress.Report(gp);
+                    }
+
+                    if (portalProgress is not null && ComfyUiWebSocketProgress.ToPortalProgressEvent(msg) is { } pe)
+                    {
+                        portalProgress(pe);
+                    }
+                },
+                _o.ConnectTimeout,
+                wsCts.Token);
+        }
+
+        (string Filename, string Subfolder, string Type) output;
+        try
+        {
+            output = await PollHistoryAsync(address, promptId, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            await wsCts.CancelAsync().ConfigureAwait(false);
+            if (wsTask is not null)
+            {
+                try
+                {
+                    await wsTask.ConfigureAwait(false);
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        return await FetchViewAsync(address, output.Filename, output.Subfolder, output.Type, ct).ConfigureAwait(false);
     }
 
     private async Task<string> UploadImageAsync(BackendAddress address, string filePath, CancellationToken ct)

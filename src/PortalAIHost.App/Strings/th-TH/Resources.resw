@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>ไม่มีอะไรให้เพิ่มพื้นที่ว่าง การดาวน์โหลดที่ไม่เสร็จซึ่งยังทำต่อได้จะถูกเก็บไว้หนึ่งสัปดาห์</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>กำลังเพิ่มพื้นที่ว่าง...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>ลบไฟล์เหล่านี้หรือไม่</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>การดำเนินการนี้จะลบถาวร:&#10;{0}&#10;โมเดลอื่นของคุณจะไม่ถูกแตะต้อง</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>การดำเนินการนี้จะลบถาวร:
+{0}
+โมเดลอื่นของคุณจะไม่ถูกแตะต้อง</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว บางรายการถูกเก็บไว้ที่เดิม:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>เพิ่มพื้นที่ว่าง {0} แล้ว บางรายการถูกเก็บไว้ที่เดิม:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>ไม่ได้เพิ่มพื้นที่ว่าง: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>ไม่สามารถลบโมเดลได้</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>ย้ายโมเดลของฉันไปที่นั่น</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>แสดงโมเดลทุกประเภท</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>ทั้งหมด</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>แชต</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>ลบชุดข้อมูลที่คัดลอกไว้โดยอัตโนมัติเมื่อการฝึกเสร็จสิ้น</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>ภาพเหล่านี้เป็นของฉันเอง หรือฉันได้รับอนุญาตอย่างชัดแจ้งจากทุกคนที่ปรากฏในภาพแล้ว</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>ฉันเข้าใจว่าการฝึกทำงานแบบโลคัลทั้งหมดบนพีซีเครื่องนี้ ภาพ ใบหน้าส่วนบุคคล และชุดข้อมูลการฝึกของฉันจะไม่ถูกอัปโหลด</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>ไม่มีผู้เยาว์ ไม่มีบุคคลจริงที่ไม่ได้รับความยินยอม และไม่มีภาพที่ไม่เหมาะสม</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>ยังไม่ได้ติดตั้งรันไทม์สำหรับตัวฝึก LoRA แบบโลคัล</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>ต้องใช้ GPU NVIDIA CUDA ที่รองรับ (VRAM 8 GB ขึ้นไป) สำหรับการฝึก LoRA แบบโลคัล</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>การฝึก LoRA แบบโลคัลมีให้ใช้งานเฉพาะในรุ่น Personal เท่านั้น</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>ลดค่าความแรงเป็น 0.5-0.7 ใน LoRAs หรือฝึกใหม่ด้วยจำนวนขั้นตอนที่น้อยลง</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>ใช้ภาพที่หลากหลาย 15-30 ภาพที่มีแสงสว่างชัดเจน และใส่คำกระตุ้นลงในพรอมต์ของคุณ</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>การเขียนโค้ด</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>การให้เหตุผล</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>การมองเห็น</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>ใช้ Lightning LoRA ที่ตรงกัน ({0} ขั้นตอน, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>พบในโฟลเดอร์ LoRA ในเครื่องของคุณ (อ่านอย่างเดียว)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>สำหรับโมเดลพื้นฐาน {0} (อ่านอย่างเดียว)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA &apos;{0}&apos; ใช้สำหรับ {1} และไม่สามารถใช้ร่วมกับโมเดลพื้นฐาน {2} ได้</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>LoRA '{0}' ใช้สำหรับ {1} และไม่สามารถใช้ร่วมกับโมเดลพื้นฐาน {2} ได้</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>อ่านอย่างเดียว</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>เสียงพูด</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>โมเดลอื่น ๆ</value></data>
@@ -1359,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>ค้นหาหน้า โปรไฟล์โมเดล หรือคำสั่ง… (&gt; คำสั่ง, @ หน้า)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ค้นหาในพาเลทคำสั่ง</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>ใช้ปุ่มขึ้น/ลงเพื่อเลือก Enter เพื่อรัน Esc เพื่อปิด พิมพ์ &gt; สำหรับคำสั่งหรือ @ สำหรับหน้า</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>ไม่พบคำสั่งที่ตรงกับ &apos;{0}&apos; กด Esc เพื่อปิดหรือล้างคำค้นหา</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>ไม่พบคำสั่งที่ตรงกับ '{0}' กด Esc เพื่อปิดหรือล้างคำค้นหา</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>หน้า</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>โปรไฟล์งาน</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>การกระทำ</value></data>
@@ -2219,4 +2265,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>อุปกรณ์นี้สามารถใช้โมเดลภายนอกของพีซีนี้ได้</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>คลิปบอร์ดไม่ว่าง เลือกข้อความเวอร์ชันด้านล่าง หรือลองคัดลอกอีกครั้ง</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>ยังไม่ได้สร้างโฟลเดอร์ข้อมูลแอป โฟลเดอร์จะปรากฏหลังจากบันทึกการตั้งค่าหรือดาวน์โหลดโมเดล</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>กำลังทำงานในโหมดพกพา ข้อมูลจะถูกเก็บไว้ข้างแอป</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host พร้อมใช้งาน</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>เปิดโฟลเดอร์</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>ยังไม่มีโฟลเดอร์ข้อมูลแอป</value></data>
 </root>

@@ -123,6 +123,9 @@ public sealed partial class HomeLabViewModel : ObservableObject
     private readonly Func<string> _newId;
     private List<HomeLabServiceStatusInfo> _services = [];
     private string _signature = "";
+    private bool _hostUnavailable;
+    private bool _fileRejected;
+    private bool _loadFailed;
 
     public HomeLabViewModel(ShellViewModel shell, IUiDispatcher ui, IStrings strings, IDialogService dialogs,
         Func<DateTimeOffset>? now = null, Func<string>? newId = null)
@@ -133,6 +136,7 @@ public sealed partial class HomeLabViewModel : ObservableObject
         _dialogs = dialogs;
         _now = now ?? (() => DateTimeOffset.Now);
         _newId = newId ?? (() => Guid.NewGuid().ToString("N")[..12]);
+        RefreshState();
     }
 
     public ObservableCollection<HomeLabGroupViewModel> Groups { get; } = [];
@@ -144,12 +148,21 @@ public sealed partial class HomeLabViewModel : ObservableObject
     [ObservableProperty] private string _draftError = "";
     [ObservableProperty] private bool _hasServices;
     [ObservableProperty] private bool _isChecking;
+    [ObservableProperty] private HomeLabPageStatus _pageStatus = HomeLabStateModel.Evaluate(false, false, false, false, false);
 
-    public bool ShowEmpty => !HasServices && !HasError;
+    public HomeLabPageState PageState => PageStatus.State;
+    public bool CanAdd => PageStatus.CanAdd;
+    public bool CanCheckNow => PageStatus.CanCheckNow;
+    public bool ShowCheckNow => PageStatus.ShowCheckNow;
+    public bool ShowRetry => PageStatus.ShowRetry;
+    public bool ShowGroups => PageStatus.ShowGroups;
+    public bool ShowEmpty => PageStatus.ShowEmpty && !HasError;
     public bool HasError => ErrorLine.Length > 0;
     public bool HasDraftError => DraftError.Length > 0;
 
-    partial void OnHasServicesChanged(bool value) => OnPropertyChanged(nameof(ShowEmpty));
+    partial void OnHasServicesChanged(bool value) => RefreshState();
+
+    partial void OnIsCheckingChanged(bool value) => RefreshState();
 
     partial void OnErrorLineChanged(string value)
     {
@@ -158,6 +171,20 @@ public sealed partial class HomeLabViewModel : ObservableObject
     }
 
     partial void OnDraftErrorChanged(string value) => OnPropertyChanged(nameof(HasDraftError));
+
+    partial void OnPageStatusChanged(HomeLabPageStatus value)
+    {
+        OnPropertyChanged(nameof(PageState));
+        OnPropertyChanged(nameof(CanAdd));
+        OnPropertyChanged(nameof(CanCheckNow));
+        OnPropertyChanged(nameof(ShowCheckNow));
+        OnPropertyChanged(nameof(ShowRetry));
+        OnPropertyChanged(nameof(ShowGroups));
+        OnPropertyChanged(nameof(ShowEmpty));
+    }
+
+    private void RefreshState() =>
+        PageStatus = HomeLabStateModel.Evaluate(_hostUnavailable, _fileRejected, _loadFailed, HasServices, IsChecking);
 
     public static string StateKey(string state) => state switch
     {
@@ -189,18 +216,37 @@ public sealed partial class HomeLabViewModel : ObservableObject
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_NoHostTitle"));
+            _ui.Post(() =>
+            {
+                _hostUnavailable = true;
+                _fileRejected = false;
+                _loadFailed = false;
+                RefreshState();
+                ErrorLine = _s.Get(PageStatus.StatusKey);
+            });
         }
         catch (HostRequestException)
         {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_HomeLabLoadFailed"));
+            _ui.Post(() =>
+            {
+                _hostUnavailable = false;
+                _fileRejected = false;
+                _loadFailed = true;
+                RefreshState();
+                ErrorLine = _s.Get(PageStatus.StatusKey);
+            });
         }
     }
+
+    /// <summary>Primary action in error states: tries loading the HomeLab list again.</summary>
+    [RelayCommand]
+    private Task RetryAsync() => LoadAsync();
 
     /// <summary>The "Check now" button.</summary>
     [RelayCommand]
     private async Task CheckNowAsync()
     {
+        if (!CanCheckNow) return;
         _ui.Post(() => IsChecking = true);
         try
         {
@@ -208,11 +254,25 @@ public sealed partial class HomeLabViewModel : ObservableObject
         }
         catch (HostUnavailableException)
         {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_NoHostTitle"));
+            _ui.Post(() =>
+            {
+                _hostUnavailable = true;
+                _fileRejected = false;
+                _loadFailed = false;
+                RefreshState();
+                ErrorLine = _s.Get(PageStatus.StatusKey);
+            });
         }
         catch (HostRequestException)
         {
-            _ui.Post(() => ErrorLine = _s.Get("Vm_HomeLabLoadFailed"));
+            _ui.Post(() =>
+            {
+                _hostUnavailable = false;
+                _fileRejected = false;
+                _loadFailed = true;
+                RefreshState();
+                ErrorLine = _s.Get(PageStatus.StatusKey);
+            });
         }
         finally
         {
@@ -226,8 +286,12 @@ public sealed partial class HomeLabViewModel : ObservableObject
         _ui.Post(() =>
         {
             _services = listing.Services.ToList();
-            ErrorLine = listing.LoadError is { Length: > 0 } ? _s.Get("Vm_HomeLabFileRejected") : "";
+            _hostUnavailable = false;
+            _loadFailed = false;
+            _fileRejected = listing.LoadError is { Length: > 0 };
             HasServices = _services.Count > 0;
+            RefreshState();
+            ErrorLine = _fileRejected ? _s.Get(PageStatus.StatusKey) : "";
             var order = _services
                 .Select((s, i) => (s, i))
                 .GroupBy(t => GroupName(t.s.Service))

@@ -1843,6 +1843,7 @@ public sealed partial class HostShell : IAsyncDisposable
             Runtime.RefreshInteractiveGpuState();
         }
 
+        var upscaleRates = new UpscaleRateStore(root);
         var service = new GenerationService(new GenerationServiceOptions
         {
             MediaPause = _mediaPause,
@@ -1859,7 +1860,8 @@ public sealed partial class HostShell : IAsyncDisposable
             IsStoreBuild = _o.IsPackaged ?? HostPaths.IsPackaged,
             UpscaleModelFolder = upscaleModelFolder,
             UpscaleBestInstalled = upscaleBestInstalled,
-            UpscaleRate = _o.UpscaleRate ?? DefaultUpscaleRate,
+            UpscaleRates = upscaleRates,
+            UpscaleRate = _o.UpscaleRate ?? ((tier, gpu) => upscaleRates.GetRate(tier, gpu, DefaultUpscaleRate)),
             SpeechAudio = (appId, jobId) => _voice?.Jobs.ReadResult(appId, jobId),
             VideoUpscaler = _o.MediaTools is Portal.AiHost.Engine.FfmpegRunner ffmpeg
                 ? new VideoUpscaleRunner(ffmpeg, Path.Combine(AppContext.BaseDirectory, "engine", "upscale", "portal-upscale.exe"), () => _store,

@@ -123,6 +123,8 @@ public sealed partial class AiHostRuntime
             RamPlannedBytes = ramPlanned,
             IsUnifiedMemory = budget?.IsUnified ?? false,
             GpuBudgetEnforced = budget?.Explicit ?? false,
+            RecentEvictions = _pool.RecentEvictions(),
+            IsThrashing = _pool.IsThrashing(),
             LoadedModels = loaded,
         };
     }
@@ -386,7 +388,7 @@ public sealed partial class AiHostRuntime
         return used is { } u && (ks.LoadedSince is not { } since || u >= since) ? u : ks.LoadedSince;
     }
 
-    private bool KeptLoaded(string slot) => _o.IdlePolicy?.Invoke(slot) is { KeepLoaded: true };
+    private bool KeptLoaded(string slot) => _o.IdlePolicy?.Invoke(slot) is { KeepLoaded: true } || _pool.IsPinned(slot);
 
     /// <summary>Takes a queue slot and counts the request as running on its engine slot until the lease ends.</summary>
     private async Task<ISchedulerLease> AcquireTrackedAsync(SchedulingRequest request, IProgress<QueueEvent>? progress, CancellationToken ct)

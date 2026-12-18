@@ -8,7 +8,11 @@ public static class GenerationFamilies
     public const string Sdxl = "sdxl";
     public const string Sd3 = "sd3";
     public const string Flux = "flux";
+    public const string Flux2 = "flux2";
+    public const string QwenImage = "qwen-image";
     public const string ZImage = "z-image";
+    public const string Chroma = "chroma";
+    public const string HiDream = "hidream";
     public const string Wan = "wan";
     public const string Wan22_5B = "wan2.2-5b";
     public const string Ltx = "ltx";
@@ -46,9 +50,13 @@ public static class GenerationFamilies
             "sd2" or "sd2.1" or "sd21" or "sd-2.1" => Sd2,
             "sdxl" or "sd-xl" or "sdxl-turbo" or "sdxl1.0" => Sdxl,
             "sd3" or "sd3.5" or "sd35" => Sd3,
+            _ when f.StartsWith("flux2", StringComparison.Ordinal) || f.StartsWith("flux-2", StringComparison.Ordinal) || f.StartsWith("flux.2", StringComparison.Ordinal) => Flux2,
             _ when f.StartsWith("flux", StringComparison.Ordinal) => Flux,
+            _ when f.StartsWith("qwen-image", StringComparison.Ordinal) || f.StartsWith("qwenimage", StringComparison.Ordinal) => QwenImage,
             "z-image" or "zimage" or "z-image-turbo" or "zimageturbo" => ZImage,
             _ when f.StartsWith("z-image", StringComparison.Ordinal) || f.StartsWith("zimage", StringComparison.Ordinal) => ZImage,
+            _ when f.StartsWith("chroma", StringComparison.Ordinal) => Chroma,
+            _ when f.StartsWith("hidream", StringComparison.Ordinal) || f.StartsWith("hi-dream", StringComparison.Ordinal) => HiDream,
             _ when f.StartsWith("ltx", StringComparison.Ordinal) => Ltx,
             _ when (f.StartsWith("wan2.2", StringComparison.Ordinal) || f.StartsWith("wan-2.2", StringComparison.Ordinal)) && f.Contains("5b", StringComparison.Ordinal) => Wan22_5B,
             _ when f.StartsWith("wan", StringComparison.Ordinal) => Wan,

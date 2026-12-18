@@ -491,9 +491,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CleanupNothing" xml:space="preserve"><value>No hay nada que liberar. Las descargas sin terminar que aún puede reanudar se conservan durante una semana.</value></data>
   <data name="Vm_CleanupRunning" xml:space="preserve"><value>Liberando espacio...</value></data>
   <data name="Vm_CleanupConfirmTitle" xml:space="preserve"><value>¿Quitar estos archivos?</value></data>
-  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Esto elimina de forma permanente:&#10;{0}&#10;El resto de sus modelos no se toca.</value></data>
+  <data name="Vm_CleanupConfirmBody" xml:space="preserve"><value>Esto elimina de forma permanente:
+{0}
+El resto de sus modelos no se toca.</value></data>
   <data name="Vm_CleanupDone" xml:space="preserve"><value>Se han liberado {0}.</value></data>
-  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Se han liberado {0}. Algunos elementos siguen donde estaban:&#10;{1}</value></data>
+  <data name="Vm_CleanupDoneSkipped" xml:space="preserve"><value>Se han liberado {0}. Algunos elementos siguen donde estaban:
+{1}</value></data>
   <data name="Vm_CleanupFailed" xml:space="preserve"><value>No se pudo liberar espacio: {0}</value></data>
   <data name="ModelsRemoveFailedBar.Title" xml:space="preserve"><value>No se pudo quitar el modelo</value></data>
   <data name="SettingsMoveButtonText.Text" xml:space="preserve"><value>Mover mis modelos allí</value></data>
@@ -1066,6 +1069,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CatAllTip" xml:space="preserve"><value>Mostrar modelos de todos los tipos</value></data>
   <data name="Vm_CatChip_all" xml:space="preserve"><value>Todos</value></data>
   <data name="Vm_CatChip_chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="TrainLora_EntryBtn.Content" xml:space="preserve"><value>Train your own style</value></data>
+  <data name="TrainLora_Title" xml:space="preserve"><value>Train a local LoRA</value></data>
+  <data name="TrainLora_NameHeader" xml:space="preserve"><value>Style name</value></data>
+  <data name="TrainLora_BaseModelHeader" xml:space="preserve"><value>Base model</value></data>
+  <data name="TrainLora_PresetHeader" xml:space="preserve"><value>Preset</value></data>
+  <data name="TrainLora_PresetStyle" xml:space="preserve"><value>Style</value></data>
+  <data name="TrainLora_PresetObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TrainLora_PresetCharacter" xml:space="preserve"><value>Character</value></data>
+  <data name="TrainLora_TriggerHeader" xml:space="preserve"><value>Trigger word</value></data>
+  <data name="TrainLora_FolderBtn" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="TrainLora_ImageCount" xml:space="preserve"><value>{0} images selected</value></data>
+  <data name="TrainLora_AutoCaptionToggle" xml:space="preserve"><value>Auto-caption locally</value></data>
+  <data name="TrainLora_AutoDeleteToggle" xml:space="preserve"><value>Eliminar automáticamente el conjunto de datos copiado al finalizar el entrenamiento</value></data>
+  <data name="TrainLora_ConsentTitle" xml:space="preserve"><value>Consent and privacy</value></data>
+  <data name="TrainLora_ConsentRightsCheck" xml:space="preserve"><value>Estas imágenes son mías o tengo permiso explícito de todas las personas que aparecen en ellas.</value></data>
+  <data name="TrainLora_ConsentLocalCheck" xml:space="preserve"><value>Entiendo que el entrenamiento se ejecuta completamente de forma local en este PC. Mis imágenes, rostros personales y conjuntos de datos nunca se suben.</value></data>
+  <data name="TrainLora_ConsentCharacterCheck" xml:space="preserve"><value>Sin menores, sin personas reales sin su consentimiento y sin contenido explícito.</value></data>
+  <data name="TrainLora_StartNowBtn" xml:space="preserve"><value>Train now</value></data>
+  <data name="TrainLora_QueueOvernightBtn" xml:space="preserve"><value>Queue for overnight</value></data>
+  <data name="TrainLora_PauseBtn" xml:space="preserve"><value>Pause</value></data>
+  <data name="TrainLora_CancelBtn" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TrainLora_InstallTrainerBtn" xml:space="preserve"><value>Install trainer</value></data>
+  <data name="TrainLora_StatusQueued" xml:space="preserve"><value>Queued</value></data>
+  <data name="TrainLora_StatusPreparing" xml:space="preserve"><value>Preparing workspace</value></data>
+  <data name="TrainLora_StatusCaptioning" xml:space="preserve"><value>Captioning locally</value></data>
+  <data name="TrainLora_StatusTraining" xml:space="preserve"><value>Training</value></data>
+  <data name="TrainLora_StatusPaused" xml:space="preserve"><value>Paused</value></data>
+  <data name="TrainLora_StatusExporting" xml:space="preserve"><value>Exporting LoRA</value></data>
+  <data name="TrainLora_StatusCompleted" xml:space="preserve"><value>Training complete</value></data>
+  <data name="TrainLora_StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="TrainLora_StatusFailed" xml:space="preserve"><value>Training failed</value></data>
+  <data name="TrainLora_ReadyStatus" xml:space="preserve"><value>Ready to train locally</value></data>
+  <data name="TrainLora_TrainerMissing" xml:space="preserve"><value>El entorno de ejecución del entrenador local de LoRA aún no está instalado.</value></data>
+  <data name="TrainLora_DatasetInvalid" xml:space="preserve"><value>Select a folder with 10 to 50 images.</value></data>
+  <data name="TrainLora_DeleteWorkspaceBtn" xml:space="preserve"><value>Delete training workspace</value></data>
+  <data name="TrainLora_TryNowBtn" xml:space="preserve"><value>Try in Playground</value></data>
+  <data name="TrainLora_OpenInLorasBtn" xml:space="preserve"><value>Open in Models &gt; LoRAs</value></data>
+  <data name="TrainLora_UnsupportedGpu" xml:space="preserve"><value>Se requiere una GPU NVIDIA CUDA compatible (8 GB+ de VRAM) para el entrenamiento local de LoRA.</value></data>
+  <data name="TrainLora_StoreUnavailable" xml:space="preserve"><value>El entrenamiento local de LoRA solo está disponible en las compilaciones Personal.</value></data>
+  <data name="TrainLora_UserTrainedBadge" xml:space="preserve"><value>User-trained</value></data>
+  <data name="TrainLora_TipOverfit" xml:space="preserve"><value>Reduce la intensidad a 0.5-0.7 en LoRAs o vuelve a entrenar con menos pasos.</value></data>
+  <data name="TrainLora_TipUnderfit" xml:space="preserve"><value>Usa entre 15 y 30 imágenes variadas con buena iluminación e incluye la palabra activadora en tu prompt.</value></data>
+  <data name="TrainLora_RetrainBtn" xml:space="preserve"><value>Retrain with adjusted settings</value></data>
   <data name="Vm_CatChip_coding" xml:space="preserve"><value>Programación</value></data>
   <data name="Vm_CatChip_reasoning" xml:space="preserve"><value>Razonamiento</value></data>
   <data name="Vm_CatChip_vision" xml:space="preserve"><value>Visión</value></data>
@@ -1088,7 +1134,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_FastLightningTip" xml:space="preserve"><value>Usa el LoRA Lightning correspondiente ({0} pasos, CFG {1})</value></data>
   <data name="Vm_LoraDiscoveredReason" xml:space="preserve"><value>Encontrado en tu carpeta local de LoRA (solo lectura)</value></data>
   <data name="Vm_LoraFamilyLine" xml:space="preserve"><value>Para modelos base {0} (solo lectura)</value></data>
-  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>El LoRA &apos;{0}&apos; es para {1} y no puede usarse con un modelo base {2}.</value></data>
+  <data name="Vm_LoraMismatchError" xml:space="preserve"><value>El LoRA '{0}' es para {1} y no puede usarse con un modelo base {2}.</value></data>
   <data name="Vm_LoraReadOnlyBadge" xml:space="preserve"><value>Solo lectura</value></data>
   <data name="Vm_Cat_speech" xml:space="preserve"><value>Voz</value></data>
   <data name="Vm_Cat_other" xml:space="preserve"><value>Otros modelos</value></data>
@@ -1359,7 +1405,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="PaletteSearchInput.PlaceholderText" xml:space="preserve"><value>Buscar una página, un perfil de modelo o un comando… (&gt; comandos, @ páginas)</value></data>
   <data name="PaletteSearchInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar en la paleta de comandos</value></data>
   <data name="Vm_PaletteFooterTip" xml:space="preserve"><value>Usa Arriba/Abajo para elegir, Intro para ejecutar y Esc para cerrar. Escribe &gt; para comandos o @ para páginas.</value></data>
-  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No hay ningún comando que coincida con &apos;{0}&apos;. Pulsa Esc para cerrar o borra la búsqueda.</value></data>
+  <data name="Vm_PaletteNoMatch" xml:space="preserve"><value>No hay ningún comando que coincida con '{0}'. Pulsa Esc para cerrar o borra la búsqueda.</value></data>
   <data name="Vm_PaletteGroupPages" xml:space="preserve"><value>Páginas</value></data>
   <data name="Vm_PaletteGroupProfiles" xml:space="preserve"><value>Perfiles de tareas</value></data>
   <data name="Vm_PaletteGroupActions" xml:space="preserve"><value>Acciones</value></data>
@@ -2219,4 +2265,12 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="SettingsDeviceExtModels_State_On" xml:space="preserve">
     <value>Este dispositivo puede usar los modelos externos de este PC.</value>
   </data>
+  <data name="About_State_ClipboardBusy" xml:space="preserve"><value>El portapapeles está ocupado. Selecciona el texto de la versión abajo o intenta copiar de nuevo.</value></data>
+  <data name="About_State_DataFolderMissing" xml:space="preserve"><value>La carpeta de datos de la aplicación aún no se ha creado. Aparecerá después de guardar ajustes o descargar un modelo.</value></data>
+  <data name="About_State_PortableMode" xml:space="preserve"><value>Ejecutando en modo portátil. Los datos se guardan junto a la aplicación.</value></data>
+  <data name="About_State_Ready" xml:space="preserve"><value>Portal AI Host está listo.</value></data>
+  <data name="About_Action_RetryCopy" xml:space="preserve"><value>Intentar de nuevo</value></data>
+  <data name="About_Action_Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>La carpeta de datos de la aplicación aún no existe.</value></data>
 </root>

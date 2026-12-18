@@ -70,8 +70,11 @@ public sealed class GenerationServiceOptions
     /// <summary>True while the Best add-on is installed. Null: not installed.</summary>
     public Func<bool>? UpscaleBestInstalled { get; init; }
 
-    /// <summary>Output megapixels per second for a tier on GPU (true) or CPU (false). Null: built-in defaults.</summary>
+    /// <summary>Output megapixels per second for a tier on GPU (true) or CPU (false). Null: learned rates or built-in defaults.</summary>
     public Func<string, bool, double>? UpscaleRate { get; init; }
+
+    /// <summary>Learned upscale throughput store persisted in the Host's data folder. Null: defaults only.</summary>
+    public UpscaleRateStore? UpscaleRates { get; init; }
 
     /// <summary>The WAV bytes of a finished speech job of the app (the soundtrack of a join), or null. Null delegate: no speech source.</summary>
     public Func<string, string, byte[]?>? SpeechAudio { get; init; }
@@ -1042,11 +1045,18 @@ public sealed partial class GenerationService : IAsyncDisposable
                 });
                 Raise(job);
 
+                var progressComfy = new SyncProgress<GenerationProgress>(p => job.Update(j =>
+                {
+                    j.Stage = p.Stage;
+                    j.Fraction = Math.Max(j.Fraction, p.Fraction);
+                    j.Step = p.Steps > 0 ? p.Step : null;
+                    j.Steps = p.Steps > 0 ? p.Steps : null;
+                }));
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
                 var sComfy = job.Settings;
                 var outputFile = await comfy.RunWorkflowAsync(
                     comfyWorkflow, job.Id, sComfy.Prompt, sComfy.NegativePrompt, sComfy.Seed,
-                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct).ConfigureAwait(false);
+                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct, progressComfy).ConfigureAwait(false);
                 partial = GenerationOutputFolder.PartialPath(job.WorkDir!, outputFile.Extension);
                 await File.WriteAllBytesAsync(partial, outputFile.Bytes, ct).ConfigureAwait(false);
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
