@@ -64,6 +64,14 @@ public sealed partial class CatalogueEntry
     [JsonIgnore]
     public bool IsStoreAllowed => Licence is { CommercialOk: true } && !string.IsNullOrWhiteSpace(Licence.Spdx);
 
+    /// <summary>True when the model is uncensored or adult-only (excluded from Store builds; gated behind an explicit toggle in Personal builds).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Uncensored { get; init; }
+
+    /// <summary>True when the model licence excludes the United Kingdom (excluded from both Store and Personal builds).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UkExcluded { get; init; }
+
     /// <summary>Comparable quality score (higher is better); includes the quantisation penalty.</summary>
     public double Quality { get; init; }
 
@@ -143,6 +151,9 @@ public sealed partial class CatalogueFile
     /// <summary>True when this file carries an unpinned placeholder hash and must not be treated as verified.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool Placeholder { get; init; }
+
+    /// <summary>Optional SPDX licence identifier when this companion file has a different licence from the parent entry.</summary>
+    public string? LicenceSpdx { get; init; }
 
     /// <summary>HTTPS URLs; the first is the pinned Hugging Face resolve URL, the rest optional mirrors.</summary>
     public List<string> Urls { get; set; } = new();
