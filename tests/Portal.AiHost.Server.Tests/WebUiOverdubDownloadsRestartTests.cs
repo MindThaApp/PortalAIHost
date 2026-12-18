@@ -39,23 +39,23 @@ public sealed class WebUiOverdubDownloadsRestartTests
     public void DownloadsPageStateModel_CoversEveryStateAndGeneratesUniqueNames()
     {
         var existing = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "clip.mp4", "clip (2).mp4" };
-        Assert.Equal("clip (3).mp4", WebDownloadsPageStateModel.MakeUniqueFileName("clip.mp4", existing));
-        Assert.Equal("fresh.wav", WebDownloadsPageStateModel.MakeUniqueFileName("fresh.wav", existing));
+        Assert.Equal("clip (3).mp4", WebExportDownloadsStateModel.MakeUniqueFileName("clip.mp4", existing));
+        Assert.Equal("fresh.wav", WebExportDownloadsStateModel.MakeUniqueFileName("fresh.wav", existing));
 
-        var cases = new (WebDownloadsPageState Expected, WebDownloadsPageInput Input)[]
+        var cases = new (WebExportDownloadsState Expected, WebExportDownloadsInput Input)[]
         {
-            (WebDownloadsPageState.Unpaired, new(false, true, false, false, 1, 1)),
-            (WebDownloadsPageState.BackendOffline, new(true, false, false, false, 1, 1)),
-            (WebDownloadsPageState.Exporting, new(true, true, false, true, 1, 1)),
-            (WebDownloadsPageState.GuestReadOnly, new(false, true, true, false, 2, 1)),
-            (WebDownloadsPageState.Empty, new(true, true, false, false, 0, 0)),
-            (WebDownloadsPageState.Ready, new(true, true, false, false, 3, 2)),
+            (WebExportDownloadsState.Unpaired, new(false, true, false, false, 1, 1)),
+            (WebExportDownloadsState.BackendOffline, new(true, false, false, false, 1, 1)),
+            (WebExportDownloadsState.Exporting, new(true, true, false, true, 1, 1)),
+            (WebExportDownloadsState.GuestReadOnly, new(false, true, true, false, 2, 1)),
+            (WebExportDownloadsState.Empty, new(true, true, false, false, 0, 0)),
+            (WebExportDownloadsState.Ready, new(true, true, false, false, 3, 2)),
         };
 
         var lines = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (expected, input) in cases)
         {
-            var snap = WebDownloadsPageStateModel.Evaluate(input);
+            var snap = WebExportDownloadsStateModel.Evaluate(input);
             Assert.Equal(expected, snap.State);
             Assert.True(snap.NeverDeletesUserMedia);
             Assert.True(lines.Add(snap.StatusLine), $"Duplicate status line: {snap.StatusLine}");

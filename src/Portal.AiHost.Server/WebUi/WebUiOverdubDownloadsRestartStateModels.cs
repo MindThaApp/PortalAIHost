@@ -141,7 +141,7 @@ public static class WebOverdubReviewStateModel
 
 #region Downloads Page
 
-public enum WebDownloadsPageState
+public enum WebExportDownloadsState
 {
     Unpaired,
     BackendOffline,
@@ -151,7 +151,7 @@ public enum WebDownloadsPageState
     Ready,
 }
 
-public sealed record WebDownloadsPageInput(
+public sealed record WebExportDownloadsInput(
     bool IsPaired,
     bool BackendOnline,
     bool IsGuestReadOnly,
@@ -159,15 +159,15 @@ public sealed record WebDownloadsPageInput(
     int AvailableFileCount,
     int HostCacheFileCount);
 
-public sealed record WebDownloadsPageSnapshot(
-    WebDownloadsPageState State,
+public sealed record WebExportDownloadsSnapshot(
+    WebExportDownloadsState State,
     string StatusLine,
     WebPrimaryAction PrimaryAction,
     WebControlState DownloadFileControl,
     WebControlState ClearCacheControl,
     bool NeverDeletesUserMedia);
 
-public static class WebDownloadsPageStateModel
+public static class WebExportDownloadsStateModel
 {
     /// <summary>
     /// Returns a unique filename (e.g. <c>clip (2).mp4</c>) that never collides with <paramref name="existingNames"/>,
@@ -198,15 +198,15 @@ public static class WebDownloadsPageStateModel
         }
     }
 
-    public static WebDownloadsPageSnapshot Evaluate(WebDownloadsPageInput input)
+    public static WebExportDownloadsSnapshot Evaluate(WebExportDownloadsInput input)
     {
         ArgumentNullException.ThrowIfNull(input);
 
         if (!input.IsPaired && !input.IsGuestReadOnly)
         {
             const string reason = "Pair this device to access generated downloads.";
-            return new WebDownloadsPageSnapshot(
-                WebDownloadsPageState.Unpaired,
+            return new WebExportDownloadsSnapshot(
+                WebExportDownloadsState.Unpaired,
                 "This device is not paired with the host.",
                 new WebPrimaryAction("pair", "Pair device", true),
                 WebControlState.Disabled(reason),
@@ -217,8 +217,8 @@ public static class WebDownloadsPageStateModel
         if (!input.BackendOnline)
         {
             const string reason = "Host is offline; reconnect to download files.";
-            return new WebDownloadsPageSnapshot(
-                WebDownloadsPageState.BackendOffline,
+            return new WebExportDownloadsSnapshot(
+                WebExportDownloadsState.BackendOffline,
                 "Host is offline; downloads are unavailable.",
                 new WebPrimaryAction("reconnect", "Reconnect", true),
                 WebControlState.Disabled(reason),
@@ -228,8 +228,8 @@ public static class WebDownloadsPageStateModel
 
         if (input.IsExporting)
         {
-            return new WebDownloadsPageSnapshot(
-                WebDownloadsPageState.Exporting,
+            return new WebExportDownloadsSnapshot(
+                WebExportDownloadsState.Exporting,
                 "Exporting a new unique output file...",
                 new WebPrimaryAction("wait-export", "Exporting", false, "Wait for the current export to finish."),
                 input.AvailableFileCount > 0
@@ -241,8 +241,8 @@ public static class WebDownloadsPageStateModel
 
         if (input.IsGuestReadOnly)
         {
-            return new WebDownloadsPageSnapshot(
-                WebDownloadsPageState.GuestReadOnly,
+            return new WebExportDownloadsSnapshot(
+                WebExportDownloadsState.GuestReadOnly,
                 $"Guest read-only mode ({input.AvailableFileCount} download(s) available).",
                 new WebPrimaryAction("download", "Download", input.AvailableFileCount > 0,
                     input.AvailableFileCount > 0 ? null : "No files available to download."),
@@ -255,8 +255,8 @@ public static class WebDownloadsPageStateModel
 
         if (input.AvailableFileCount <= 0)
         {
-            return new WebDownloadsPageSnapshot(
-                WebDownloadsPageState.Empty,
+            return new WebExportDownloadsSnapshot(
+                WebExportDownloadsState.Empty,
                 "No generated downloads yet.",
                 new WebPrimaryAction("go-generate", "Generate", true),
                 WebControlState.Disabled("No files available to download."),
@@ -266,8 +266,8 @@ public static class WebDownloadsPageStateModel
                 NeverDeletesUserMedia: true);
         }
 
-        return new WebDownloadsPageSnapshot(
-            WebDownloadsPageState.Ready,
+        return new WebExportDownloadsSnapshot(
+            WebExportDownloadsState.Ready,
             $"{input.AvailableFileCount} generated file(s) ready to download.",
             new WebPrimaryAction("download", "Download", true),
             WebControlState.Enabled(),
