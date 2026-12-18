@@ -203,7 +203,7 @@ public sealed class LipSyncSpanRemuxPlannerTests
     [Fact]
     public void CustomEncodeSettingsAreForwardedToTrimSteps()
     {
-        var encode = new MediaEncodeSettings(EncodeValues.H264, "h264_nvenc", EncodeValues.Fast, 70);
+        var encode = new MediaEncodeSettings(Codec: EncodeValues.H264, EncoderId: "h264_nvenc", Preset: EncodeValues.Fast, RateMode: EncodeValues.Quality, Quality: 70, Kbps: null, MaxKbps: null);
         var request = new LipSyncRemuxRequest(
             OriginalVideo,
             OriginalDurationSeconds: 10.0,
