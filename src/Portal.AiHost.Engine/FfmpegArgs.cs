@@ -205,13 +205,37 @@ public static partial class FfmpegArgs
             throw new ArgumentException("The plan needs one transition between each two clips.", nameof(plan));
         }
 
+        var trims = plan.TrimStartSeconds;
+        if (trims is not null && trims.Count != n)
+        {
+            throw new ArgumentException("TrimStartSeconds must match the number of clips.", nameof(plan));
+        }
+
+        var effectiveDurations = new double[n];
+        for (var i = 0; i < n; i++)
+        {
+            var trim = trims is not null ? trims[i] : 0d;
+            if (!double.IsFinite(trim) || trim < 0d || trim >= durations[i])
+            {
+                throw new ArgumentException($"TrimStartSeconds[{i}] must be >= 0 and less than the clip duration.", nameof(plan));
+            }
+
+            effectiveDurations[i] = durations[i] - trim;
+        }
+
         var width = first.Width / 2 * 2;
         var height = first.Height / 2 * 2;
         var rate = RatePattern().IsMatch(first.FrameRate) ? first.FrameRate : "16/1";
         var a = new List<string>(Quiet) { "-n" };
-        foreach (var c in plan.Clips)
+        for (var i = 0; i < n; i++)
         {
-            Input(a, c);
+            var trim = trims is not null ? trims[i] : 0d;
+            if (trim > 0d)
+            {
+                a.AddRange(["-ss", N(trim)]);
+            }
+
+            Input(a, plan.Clips[i]);
         }
 
         foreach (var t in plan.Audio)
@@ -227,22 +251,22 @@ public static partial class FfmpegArgs
         }
 
         var acc = "v0";
-        var length = durations[0];
+        var length = effectiveDurations[0];
         for (var i = 1; i < n; i++)
         {
             var t = plan.Transitions[i - 1];
-            var seconds = Math.Min(t.Seconds, Math.Min(length, durations[i]) / 2);
+            var seconds = Math.Min(t.Seconds, Math.Min(length, effectiveDurations[i]) / 2);
             var next = i == n - 1 ? "vout" : $"x{i}";
             if (t.Kind == MediaTransitions.Crossfade && seconds >= MinCrossfadeSeconds)
             {
                 f.Append(CultureInfo.InvariantCulture,
                     $"[{acc}][v{i}]xfade=transition=fade:duration={N(seconds)}:offset={N(length - seconds)}[{next}];");
-                length += durations[i] - seconds;
+                length += effectiveDurations[i] - seconds;
             }
             else
             {
                 f.Append(CultureInfo.InvariantCulture, $"[{acc}][v{i}]concat=n=2:v=1:a=0[{next}];");
-                length += durations[i];
+                length += effectiveDurations[i];
             }
 
             acc = next;

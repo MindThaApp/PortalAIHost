@@ -32,7 +32,8 @@ public sealed record MediaJoinPlan(
     IReadOnlyList<MediaTransition> Transitions,
     IReadOnlyList<MediaAudioTrack> Audio,
     bool Duck,
-    MediaEncodeSettings? Encode = null);
+    MediaEncodeSettings? Encode = null,
+    IReadOnlyList<double>? TrimStartSeconds = null);
 
 /// <summary>
 /// A resolved <c>encode</c> request: the encoder that will run (never "auto"), the preset and the rate. <see cref="RateMode"/>
