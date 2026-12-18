@@ -1,0 +1,41 @@
+# Podman Quadlet for ComfyUI (port 8188) on AMD Strix Halo (ROCm gfx1151).
+# Place in /etc/containers/systemd/comfyui.container (or ~/.config/containers/systemd/).
+# Heavy tier (Wan 2.2 14B / InfiniteTalk: 24-65+ GB): unload 70B+ LLMs before video queues.
+
+[Unit]
+Description=ComfyUI Media Server (ROCm gfx1151)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=comfyui
+# Replace with your pinned ROCm gfx1151 ComfyUI image tag before enabling.
+Image=localhost/comfyui-rocm-gfx1151:latest
+PublishPort=8188:8188
+
+AddDevice=/dev/kfd
+AddDevice=/dev/dri
+GroupAdd=video
+GroupAdd=render
+PodmanArgs=--ipc=host --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
+
+Volume=/srv/models:/srv/models:ro
+Volume=/srv/cache/hf:/srv/cache/hf:Z
+Volume=/srv/cache/torch:/srv/cache/torch:Z
+Volume=/srv/outputs/comfyui:/app/output:Z
+
+Environment=HF_HOME=/srv/cache/hf
+Environment=TORCH_HOME=/srv/cache/torch
+Environment=PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
+# Temporary fallback only for older ROCm 6.x wheels:
+# Environment=HSA_OVERRIDE_GFX_VERSION=11.0.0
+
+Exec=python3 main.py --listen 0.0.0.0 --port 8188
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target default.target

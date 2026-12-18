@@ -1,0 +1,36 @@
+# Podman Quadlet for Speaches / faster-whisper (port 8000).
+# Place in /etc/containers/systemd/speaches.container (or ~/.config/containers/systemd/).
+# Light tier (2-5 GB, always-on). CTranslate2 runs on CPU (fast on 16 Zen 5 cores);
+# /dev/kfd and /dev/dri are passed through for optional whisper.cpp HIP builds.
+
+[Unit]
+Description=Speaches Speech-to-Text Server (faster-whisper)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=speaches
+# Pin to a specific release tag before enabling.
+Image=ghcr.io/speaches-ai/speaches:latest-cpu
+PublishPort=8000:8000
+
+AddDevice=/dev/kfd
+AddDevice=/dev/dri
+GroupAdd=video
+GroupAdd=render
+PodmanArgs=--ipc=host --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
+
+Volume=/srv/models:/srv/models:ro
+Volume=/srv/cache/hf:/srv/cache/hf:Z
+
+Environment=HF_HOME=/srv/cache/hf
+Environment=WHISPER__INFERENCE_DEVICE=cpu
+Environment=WHISPER__COMPUTE_TYPE=int8
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target default.target
