@@ -8,13 +8,15 @@
 .PARAMETER Root        Folder for the copy and the data (default: %TEMP%\portalaihost-fakecloud).
 .PARAMETER SlotScript  Path of the machine-wide build-slot script; the publish waits for a slot when given.
 .PARAMETER ApproveSeconds  How long to approve access requests (default 600). 0 = do not approve.
+.PARAMETER AllowExternalModels  Also switch on "use models from other apps" for each approved test app (default true), so it can reach a stub chat server.
 .PARAMETER Stop        Stop the instance started from -Root (matched by its command line) and exit.
 #>
 param(
   [string]$Root = (Join-Path $env:TEMP 'portalaihost-fakecloud'),
   [string]$SlotScript = '',
   [int]$ApproveSeconds = 600,
-  [switch]$Stop
+  [switch]$Stop,
+  [bool]$AllowExternalModels = $true
 )
 $ErrorActionPreference = 'Stop'
 $bin = Join-Path $Root 'bin'; $data = Join-Path $Root 'data'
@@ -43,6 +45,8 @@ if (-not (Test-Path (Join-Path $ffDir 'ffmpeg.exe'))) {
 }
 
 New-Item -ItemType Directory -Force $data | Out-Null
+# The Host refuses a test data root without this marker file (so a real folder is never taken for one).
+if (-not (Test-Path (Join-Path $data '.portal-ai-host-test-root'))) { Set-Content -Path (Join-Path $data '.portal-ai-host-test-root') -Value 'test data root' }
 if (-not (Find-Own)) {
   $psi = New-Object Diagnostics.ProcessStartInfo (Join-Path $bin 'PortalAIHost.Service.exe')
   $psi.WorkingDirectory = $bin; $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
@@ -67,11 +71,19 @@ if ($ApproveSeconds -gt 0) {
   $rd = New-Object IO.StreamReader($pipe, [Text.Encoding]::UTF8); $wr = New-Object IO.StreamWriter($pipe, (New-Object Text.UTF8Encoding $false)); $wr.AutoFlush = $true
   "Approving access requests for $ApproveSeconds s (test instance only)..."
   $end = (Get-Date).AddSeconds($ApproveSeconds); $n = 0
+  function Ask($type, $payload) {
+    $script:n++; $id = "m$script:n"
+    $o = @{ id = $id; type = $type }; if ($payload) { $o.payload = $payload }
+    $wr.WriteLine(($o | ConvertTo-Json -Compress -Depth 4))
+    while ($true) {   # events may arrive between requests: wait for the answer with our id
+      $t = $rd.ReadLineAsync(); if (-not $t.Wait(10000) -or $null -eq $t.Result) { return $null }
+      $m = $t.Result | ConvertFrom-Json; if ($m.id -eq $id) { return $m }
+    }
+  }
+  if ($AllowExternalModels) { $cl = Ask 'clients.list' $null; foreach ($c in @($cl.payload.clients)) { if ($c.app_id -and -not $c.use_external_models) { [void](Ask 'apps.set_control' @{ app_id = $c.app_id; use_external_models = $true }) } } }
   while ((Get-Date) -lt $end) {
-    $n++; $wr.WriteLine((@{ id = "s$n"; type = 'status.get' } | ConvertTo-Json -Compress))
-    $line = $rd.ReadLine(); if ($null -eq $line) { break }
-    $msg = $line | ConvertFrom-Json
-    foreach ($p in @($msg.payload.pending)) { if ($p.request_id) { $wr.WriteLine((@{ id = "a$n"; type = 'approvals.approve'; payload = @{ request_id = $p.request_id } } | ConvertTo-Json -Compress -Depth 4)); [void]$rd.ReadLine(); "approved $($p.app_id)" } }
+    $list = Ask 'approvals.list' $null; if ($null -eq $list) { break }
+    foreach ($p in @($list.payload.pending)) { if ($p.request_id) { [void](Ask 'approvals.approve' @{ request_id = $p.request_id }); "approved $($p.app_id)"; if ($AllowExternalModels) { [void](Ask 'apps.set_control' @{ app_id = $p.app_id; use_external_models = $true }) } } }
     Start-Sleep -Seconds 2
   }
   $pipe.Dispose()
