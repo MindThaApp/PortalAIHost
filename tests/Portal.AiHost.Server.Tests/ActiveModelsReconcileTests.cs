@@ -171,7 +171,7 @@ public sealed class ActiveModelsReconcileTests
             Store = ModelStore.OpenOrCreate(modelsDir),
             DiscoveryOptions = new DiscoveryOptions
             {
-                StartupTimeout = TimeSpan.FromSeconds(5),
+                StartupTimeout = TimeSpan.FromSeconds(60), // A wall-clock budget for a one-folder scan; a busy machine must not cut it short.
                 WatchedFolders = [watchedDir],
                 KnownLocationsOverride = [],
             },

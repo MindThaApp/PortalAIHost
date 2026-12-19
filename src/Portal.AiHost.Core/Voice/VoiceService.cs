@@ -135,9 +135,10 @@ public sealed class VoiceService : IAsyncDisposable
         var wall = System.Diagnostics.Stopwatch.StartNew();
         double seconds = 0;
         string? error = null;
+        TranscriptionResponse response;
         try
         {
-            seconds = await TranscribeCoreAsync(ctx).ConfigureAwait(false);
+            (seconds, response) = await TranscribeCoreAsync(ctx).ConfigureAwait(false);
         }
         catch (ApiException ex)
         {
@@ -163,11 +164,13 @@ public sealed class VoiceService : IAsyncDisposable
             }
         }
 
+        // Recorded before the answer goes out, so a client that has its answer always finds the numbers in the dashboard.
         Dashboard?.RecordAudioJob(VoiceDashboard.TranscriptionKind, VoiceDashboard.ModelId, wall.ElapsedMilliseconds, seconds);
+        await ctx.WriteJsonAsync(200, response, AiHostJsonContext.Default.TranscriptionResponse).ConfigureAwait(false);
     }
 
-    /// <summary>Reads, converts and transcribes one recording and writes the answer. Returns the recording's length in seconds.</summary>
-    private async Task<double> TranscribeCoreAsync(ApiContext ctx)
+    /// <summary>Reads, converts and transcribes one recording. Returns the recording's length in seconds and the answer to send.</summary>
+    private async Task<(double Seconds, TranscriptionResponse Response)> TranscribeCoreAsync(ApiContext ctx)
     {
         var recognizer = (ISpeechRecognizer)_engine;
         if (!recognizer.CanTranscribe)
@@ -217,9 +220,7 @@ public sealed class VoiceService : IAsyncDisposable
         var text = seconds < 0.2
             ? ""
             : await recognizer.TranscribeAsync(pcm, language, ctx.Aborted).ConfigureAwait(false);
-        await ctx.WriteJsonAsync(200, new TranscriptionResponse { Text = text.Trim(), DurationSeconds = Math.Round(seconds, 2) },
-            AiHostJsonContext.Default.TranscriptionResponse).ConfigureAwait(false);
-        return seconds;
+        return (seconds, new TranscriptionResponse { Text = text.Trim(), DurationSeconds = Math.Round(seconds, 2) });
     }
 
     public async ValueTask DisposeAsync()
