@@ -158,6 +158,7 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
     public async Task Capabilities_list_the_local_and_the_fake_cloud_backend()
     {
         _models.Empty = true;
+        await _service.RefreshAvailabilityAsync();
         var token = await _host.GetTokenAsync();
         var (status, caps) = await SendAsync(HttpMethod.Get, Routes.Capabilities, token);
         Assert.Equal(HttpStatusCode.OK, status);

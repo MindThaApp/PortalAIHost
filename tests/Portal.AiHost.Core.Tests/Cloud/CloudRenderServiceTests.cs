@@ -295,7 +295,7 @@ public sealed class CloudRenderServiceTests
     {
         using var rig = new CloudRig();
         File.WriteAllText(Path.Combine(rig.Root, CloudRenderStore.FileName),
-            """{"enabled":true,"endpoint_id":"../x","max_job_usd":1e99,"max_day_usd":-5,"price_per_gpu_second_usd":-1,"idle_cancel_seconds":0}""");
+            """{"schema_version":1,"settings":{"enabled":true,"endpoint_id":"../x","max_job_usd":1e99,"max_day_usd":-5,"price_per_gpu_second_usd":-1,"idle_cancel_seconds":0}}""");
         var s = new CloudRenderStore(rig.Root).Snapshot();
         Assert.Equal("", s.EndpointId);
         Assert.Equal(1000, s.MaxJobUsd);

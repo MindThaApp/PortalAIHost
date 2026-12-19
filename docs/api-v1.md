@@ -264,6 +264,7 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 400 | `feature_not_supported` | `invalid_request_error` | no | Models from other apps only: the request needs something the app does not report for that model (`tools`, `json_schema` output, pictures, embeddings, or chat with an embedding model). `param` names the field. Unknown counts as not supported; the user can tick a feature in the host. |
 | 403 | `external_models_not_allowed` | `permission_error` | no | The request names a model from another app, and the user has not allowed your app to use them (off by default, per app). Tool tokens and paired devices never may. Use the host's own model (`default`). |
 | 500 | `interrupted_by_restart` | `server_error` | yes | Only in a job's `error`: the host stopped (crash or restart) while the job was running, or could not queue it again. Start the job again. |
+| 429 | `cloud_cap_reached` | `rate_limit_error` | no | Video jobs only, personal build: a cloud render would pass the per-job or per-day spend cap, so it was refused (`details.reason` is `cap`). Raise the cap in Settings, lower the job, or use `backend: "local"`. |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.
@@ -990,6 +991,18 @@ the engine's defaults for the model family.
   it cannot be (for example `model_not_installed`, or `interrupted_by_restart` when its request held an inline picture
   too large to keep). The request is kept only while the job waits and is dropped once it starts. Video upscales resume
   from their last finished segment (see "Video upscales").
+
+### Video backends: this PC or a cloud GPU (personal build)
+
+Additive. The Store build never lists or accepts a cloud backend; every request stays on this PC.
+
+- `GET /host/capabilities` has `video.backends`: a list of `{ id, available, reason, price_per_gpu_second_usd, max_frames, max_side }`. `id` is `local`, `cloud:runpod` or `cloud:fake` (the in-process test provider, switched on with `PORTALAIHOST_FAKE_CLOUD=1` or in Settings; it costs nothing and returns a short test clip). `reason` is null while available, else a stable word: `no_model`, `disabled`, `no_key`, `no_endpoint`, `cap`, `provider_failing`.
+- `POST /host/video/jobs` takes `backend` (`auto`, the default, `local` or `cloud`) and `max_cost_usd`. `auto` uses this PC when the job can run there and the cloud when it cannot and the cloud is ready. `local` never leaves the PC. `cloud` needs the cloud to be ready, else the answer names the cause (`feature_disabled`, `backend_unavailable` or `cloud_cap_reached`, each with `details.reason`). A cloud job takes at most `max_frames` frames and `max_side` pixels.
+- `?dry_run=true` adds `backend` (the id that would run the job), `estimated_cost_usd` and `cost_basis` (`built_in_rate`: a conservative guess, not a quote). Local estimates carry no cost.
+- A job that would pass the per-job cap, the request's `max_cost_usd` or today's cap is refused at submit with `cloud_cap_reached`. A running job that reaches a cap, or waits for a GPU longer than the idle time, is cancelled at the provider.
+- A job shows `backend`, `cloud_state` (the provider's own state word), `cost_so_far_usd` and, when it failed or was stopped, `reason`: `no_key`, `no_endpoint`, `cap`, `provider_failed`, `timed_out`, `cancelled`, `no_workflow` or `disabled`.
+- The provider key is stored only in its DPAPI-protected form and is never returned, logged or put in an error. Cloud addresses must be https and may only reach the provider's own host; result downloads must be public https addresses. The result is saved in the Host's own output folder under a unique name.
+- A test provider failure can be injected with a prompt word: `[cloud-fail:failed]`, `[cloud-fail:timeout]`, `[cloud-fail:no_output]`, `[cloud-fail:unreachable]`; `[cloud-slow]` makes the run last a minute.
 
 ### Video director modes (start and end frames, extend, references)
 
