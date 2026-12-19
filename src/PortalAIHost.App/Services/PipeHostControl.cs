@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Portal.AiHost.Contracts;
 using Portal.AiHost.Contracts.Control;
+using Portal.AiHost.Core.CloudSettings;
 
 namespace PortalAIHost.App.Services;
 
@@ -513,6 +514,23 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public async Task<A1111TestResult> TestA1111Async(string? url = null, CancellationToken ct = default) =>
         Read(await CallAsync(ControlTypes.A1111Test, JsonSerializer.SerializeToElement(new A1111TestCommand { Url = url }, AiHostJsonContext.Default.A1111TestCommand), ct)
             .ConfigureAwait(false), AiHostJsonContext.Default.A1111TestResult);
+
+    public Task<CloudSettingsAnswer> GetCloudSettingsAsync(CancellationToken ct = default) =>
+        RequestAsync(CloudSettingsMessageTypes.Get, CloudSettingsJsonContext.Default.CloudSettingsAnswer, ct);
+
+    public async Task<CloudSettingsAnswer> SaveCloudSettingsAsync(CloudSettingsSaveCommand command, CancellationToken ct = default) =>
+        Read(await CallAsync(CloudSettingsMessageTypes.Save, JsonSerializer.SerializeToElement(command, CloudSettingsJsonContext.Default.CloudSettingsSaveCommand), ct)
+            .ConfigureAwait(false), CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+    public async Task<CloudSettingsAnswer> SaveCloudKeyAsync(string key, CancellationToken ct = default) =>
+        Read(await CallAsync(CloudSettingsMessageTypes.SaveKey, JsonSerializer.SerializeToElement(new CloudKeyCommand { Key = key }, CloudSettingsJsonContext.Default.CloudKeyCommand), ct)
+            .ConfigureAwait(false), CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+    public Task<CloudSettingsAnswer> ClearCloudKeyAsync(CancellationToken ct = default) =>
+        RequestAsync(CloudSettingsMessageTypes.ClearKey, CloudSettingsJsonContext.Default.CloudSettingsAnswer, ct);
+
+    public Task<CloudSettingsAnswer> TestCloudAsync(CancellationToken ct = default) =>
+        RequestAsync(CloudSettingsMessageTypes.Test, CloudSettingsJsonContext.Default.CloudSettingsAnswer, ct);
 
     public Task<MusicResultsInfo> GetMusicResultsAsync(CancellationToken ct = default) =>
         RequestAsync(ControlTypes.MusicResultsInfoGet, AiHostJsonContext.Default.MusicResultsInfo, ct);

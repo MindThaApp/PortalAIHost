@@ -173,6 +173,12 @@ public sealed class BackendStore
             blob = _data.Backends.FirstOrDefault(b => b.Id == backendId)?.KeyProtected;
         }
 
+        return OpenKey(blob);
+    }
+
+    /// <summary>Opens a key protected by <see cref="ProtectKey"/> (the cloud provider key uses the same DPAPI protector), or null when it cannot be opened.</summary>
+    public string? OpenKey(string? blob)
+    {
         if (blob is null || _protector is null)
         {
             return null;

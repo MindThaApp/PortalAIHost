@@ -20,6 +20,9 @@ public sealed partial class AiHostRuntime
     /// <summary>The generation section of status and capabilities (set by the generation service; null: none).</summary>
     public Func<Contracts.GenerationAvailability?>? GenerationInfo { get; set; }
 
+    /// <summary>The video section of capabilities: where video jobs can run (set by the generation service when a cloud backend exists).</summary>
+    public Func<Contracts.VideoCapabilities?>? VideoInfo { get; set; }
+
     /// <summary>Largest upload this host takes (set by the upload service); 0 while uploads are off.</summary>
     public long UploadMaxBytes { get; set; }
 

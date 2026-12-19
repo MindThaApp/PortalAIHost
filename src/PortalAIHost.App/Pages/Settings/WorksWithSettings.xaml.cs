@@ -13,8 +13,16 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         WorksWith = worksWith;
         InitializeComponent();
         worksWith.PropertyChanged += OnChanged;
-        Unloaded += (_, _) => worksWith.PropertyChanged -= OnChanged;
+        worksWith.Cloud.PropertyChanged += OnCloudChanged;
+        worksWith.Cloud.FocusRequested += OnCloudFocusRequested;
+        Unloaded += (_, _) =>
+        {
+            worksWith.PropertyChanged -= OnChanged;
+            worksWith.Cloud.PropertyChanged -= OnCloudChanged;
+            worksWith.Cloud.FocusRequested -= OnCloudFocusRequested;
+        };
         ShowSeverity();
+        ShowCloudSeverity();
     }
 
     public WorksWithViewModel WorksWith { get; }
@@ -27,6 +35,70 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
     }
 
     private void ShowSeverity() => ResultBar.Severity = WorksWith.MessageIsError ? InfoBarSeverity.Error : InfoBarSeverity.Success;
+
+    public CloudRenderCardViewModel Cloud => WorksWith.Cloud;
+
+    private void ShowCloudSeverity() => CloudResultBar.Severity = Cloud.MessageIsError ? InfoBarSeverity.Error : InfoBarSeverity.Success;
+
+    private void OnCloudChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(CloudRenderCardViewModel.MessageIsError)) ShowCloudSeverity();
+    }
+
+    private void OnCloudFocusRequested(CloudCardFocus where)
+    {
+        Control? target = where switch
+        {
+            CloudCardFocus.Key => CloudKeyBox,
+            CloudCardFocus.Endpoint => CloudEndpointBox,
+            _ => CloudMaxDayBox,
+        };
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (target.IsLoaded && target.IsEnabled) target.Focus(FocusState.Programmatic);
+        });
+    }
+
+    private async void OnCloudPrimary(object sender, RoutedEventArgs e) => await Cloud.RunPrimaryCommand.ExecuteAsync(null);
+
+    private async void OnCloudTest(object sender, RoutedEventArgs e) => await Cloud.TestCommand.ExecuteAsync(null);
+
+    private async void OnCloudSaveEndpoint(object sender, RoutedEventArgs e) => await Cloud.SaveEndpointCommand.ExecuteAsync(null);
+
+    private async void OnCloudSaveCaps(object sender, RoutedEventArgs e) => await Cloud.SaveCapsCommand.ExecuteAsync(null);
+
+    private async void OnCloudClearKey(object sender, RoutedEventArgs e)
+    {
+        await Cloud.ClearKeyCommand.ExecuteAsync(null);
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (CloudKeyBox.IsLoaded && CloudKeyBox.IsEnabled) CloudKeyBox.Focus(FocusState.Programmatic);
+        });
+    }
+
+    private void OnCloudKeyChanged(object sender, RoutedEventArgs e) => Cloud.KeyHasText = CloudKeyBox.Password.Length > 0;
+
+    private async void OnCloudSaveKey(object sender, RoutedEventArgs e) => await SaveCloudKeyFromBoxAsync();
+
+    private async void OnCloudKeyKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        if (e.Key != Windows.System.VirtualKey.Enter) return;
+        e.Handled = true;
+        await SaveCloudKeyFromBoxAsync();
+    }
+
+    // The key goes from the box to the host in one step and the box is emptied at once: no property keeps it.
+    private async Task SaveCloudKeyFromBoxAsync()
+    {
+        if (CloudKeyBox.Password.Length == 0 || !Cloud.CanSaveKey) return;
+        var key = CloudKeyBox.Password;
+        CloudKeyBox.Password = "";
+        await Cloud.SaveKeyCommand.ExecuteAsync(key);
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (CloudKeyBox.IsLoaded && CloudKeyBox.IsEnabled) CloudKeyBox.Focus(FocusState.Programmatic);
+        });
+    }
 
     // Each action hands the focus back to where the user was, so a keyboard user carries on from the same place.
     private async void OnLook(object sender, RoutedEventArgs e)

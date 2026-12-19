@@ -313,6 +313,20 @@ public interface IHostControl
     Task<A1111Config> SaveA1111Async(A1111SaveCommand command, CancellationToken ct = default);
     Task<A1111TestResult> TestA1111Async(string? url = null, CancellationToken ct = default);
 
+    /// <summary>Cloud rendering card: the state, the saved values and whether a key exists (never the key).</summary>
+    Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> GetCloudSettingsAsync(CancellationToken ct = default);
+
+    /// <summary>Saves the switch, endpoint id and caps. A null value stays as it is.</summary>
+    Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> SaveCloudSettingsAsync(Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand command, CancellationToken ct = default);
+
+    /// <summary>Hands the provider key to the host, which protects it. It never comes back.</summary>
+    Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> SaveCloudKeyAsync(string key, CancellationToken ct = default);
+
+    Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> ClearCloudKeyAsync(CancellationToken ct = default);
+
+    /// <summary>One harmless status call to the provider with the saved key and endpoint.</summary>
+    Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> TestCloudAsync(CancellationToken ct = default);
+
     /// <summary>How many music and stem result files the host holds and their size. Deletes nothing.</summary>
     Task<MusicResultsInfo> GetMusicResultsAsync(CancellationToken ct = default);
 

@@ -2096,6 +2096,99 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         Models = _a1111Status == BackendStatuses.Running ? A1111Models.ToList() : [],
     };
 
+    // Cloud rendering card: the real state model over in-memory values, so every state can be scripted.
+    private bool _cloudEnabled;
+    private bool _cloudHasKey;
+    private string _cloudEndpoint = "";
+    private double _cloudMaxJob = 2.0;
+    private double _cloudMaxDay = 10.0;
+    private int _cloudIdle = 600;
+
+    public bool CloudPersonalBuild { get; set; } = true;
+    public bool CloudUsesFake { get; set; }
+    public double CloudSpentTodayUsd { get; set; }
+    public int CloudRecentFailures { get; set; }
+    public string? CloudLastFailure { get; set; }
+    public bool CloudTestReachable { get; set; } = true;
+
+    private Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer CloudNow(bool? testOk = null, string? message = null) => new()
+    {
+        View = Portal.AiHost.Core.Cloud.CloudBackendStateModel.From(new Portal.AiHost.Core.Cloud.CloudBackendFacts(
+            CloudPersonalBuild, _cloudEnabled, CloudUsesFake, _cloudHasKey, _cloudEndpoint.Length > 0, CloudSpentTodayUsd, _cloudMaxDay,
+            CloudRecentFailures, CloudLastFailure)),
+        Enabled = _cloudEnabled,
+        HasKey = _cloudHasKey,
+        EndpointId = _cloudEndpoint,
+        MaxJobUsd = _cloudMaxJob,
+        MaxDayUsd = _cloudMaxDay,
+        IdleCancelSeconds = _cloudIdle,
+        TestOk = testOk,
+        Message = message,
+    };
+
+    public Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> GetCloudSettingsAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate) return Task.FromResult(CloudNow());
+    }
+
+    public Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> SaveCloudSettingsAsync(Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand command, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (!CloudPersonalBuild) throw new HostRequestException(ErrorCodes.FeatureDisabled, CloudNow().View.StatusLine);
+            if (command.Enabled is { } on) _cloudEnabled = on;
+            if (command.EndpointId is { } endpoint) _cloudEndpoint = endpoint.Trim();
+            if (command.MaxJobUsd is { } job) _cloudMaxJob = job;
+            if (command.MaxDayUsd is { } day) _cloudMaxDay = day;
+            if (command.IdleCancelSeconds is { } idle) _cloudIdle = idle;
+            return Task.FromResult(CloudNow());
+        }
+    }
+
+    public Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> SaveCloudKeyAsync(string key, CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (!CloudPersonalBuild) throw new HostRequestException(ErrorCodes.FeatureDisabled, CloudNow().View.StatusLine);
+            _cloudHasKey = !string.IsNullOrWhiteSpace(key);
+            CloudRecentFailures = 0;
+            return Task.FromResult(CloudNow());
+        }
+    }
+
+    public Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> ClearCloudKeyAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            if (!CloudPersonalBuild) throw new HostRequestException(ErrorCodes.FeatureDisabled, CloudNow().View.StatusLine);
+            _cloudHasKey = false;
+            CloudRecentFailures = 0;
+            return Task.FromResult(CloudNow());
+        }
+    }
+
+    public Task<Portal.AiHost.Core.CloudSettings.CloudSettingsAnswer> TestCloudAsync(CancellationToken ct = default)
+    {
+        Require();
+        lock (_gate)
+        {
+            var view = CloudNow().View;
+            if (view.State is Portal.AiHost.Core.Cloud.CloudBackendState.DisabledInStoreBuild or Portal.AiHost.Core.Cloud.CloudBackendState.Off
+                or Portal.AiHost.Core.Cloud.CloudBackendState.NoKey or Portal.AiHost.Core.Cloud.CloudBackendState.NoEndpoint)
+            {
+                return Task.FromResult(CloudNow(false, view.StatusLine));
+            }
+
+            return Task.FromResult(CloudTestReachable
+                ? CloudNow(true, "The provider answers.")
+                : CloudNow(false, "The provider did not answer."));
+        }
+    }
+
     public Task<BackendListing> GetBackendsAsync(CancellationToken ct = default)
     {
         Require();

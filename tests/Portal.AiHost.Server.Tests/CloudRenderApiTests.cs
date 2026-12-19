@@ -1,0 +1,347 @@
+using System.Net;
+using System.Text.Json;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Backends;
+using Portal.AiHost.Core.Cloud;
+using Portal.AiHost.Core.Generation;
+using Portal.AiHost.Core.Remote.Client;
+using Portal.AiHost.Core.Tests.Remote;
+using Portal.AiHost.FakeEngine;
+
+namespace Portal.AiHost.Server.Tests;
+
+/// <summary>Cloud video backend over the loopback API, with the in-process <c>cloud:fake</c> provider only (no network, no cost).</summary>
+public sealed class CloudRenderApiTests : IAsyncLifetime
+{
+    private TestHost _host = null!;
+    private FakeGenerationEngine _engine = null!;
+    private FakeGenerationModels _models = null!;
+    private GenerationOutputFolder _output = null!;
+    private GenerationService _service = null!;
+    private UploadService _uploads = null!;
+    private CloudRenderStore _store = null!;
+    private CloudSpendStore _spend = null!;
+    private CloudRenderService _cloud = null!;
+
+    private const string SmallVideo = """{ "prompt": "a small clip", "width": 512, "height": 512, "steps": 8, "frames": 33, "seed": 7, "backend": "cloud" }""";
+    private const string BigVideo = """{ "prompt": "a big clip", "width": 1280, "height": 704, "steps": 30, "frames": 241, "seed": 7, "backend": "cloud" }""";
+
+    public async ValueTask InitializeAsync() => await StartAsync(personalBuild: true);
+
+    private async Task StartAsync(bool personalBuild)
+    {
+        _host = await TestHost.StartAsync(withModels: false);
+        _engine = new FakeGenerationEngine();
+        _models = new FakeGenerationModels(Path.Combine(_host.RootPath, "models"));
+        _output = new GenerationOutputFolder(Path.Combine(_host.RootPath, "generated"));
+        _uploads = new UploadService(new UploadServiceOptions
+        {
+            Folder = Path.Combine(_host.RootPath, "uploads"),
+            Media = new UploadProbeTools(),
+            SweepInterval = TimeSpan.Zero,
+        });
+        _uploads.MapRoutes(_host.Runtime.Pipeline);
+        var data = Path.Combine(_host.RootPath, "cloud-data");
+        Directory.CreateDirectory(data);
+        _store = new CloudRenderStore(data);
+        _spend = new CloudSpendStore(data);
+        _cloud = new CloudRenderService(_store, _spend, new BackendStore(data, new TestProtector()), new HttpClient(), FindFfmpeg,
+            new CloudRenderOptions
+            {
+                PersonalBuild = () => personalBuild,
+                FakeFromEnvironment = () => true,
+                PollInterval = TimeSpan.FromMilliseconds(20),
+                Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromMilliseconds(50), RunDelay = TimeSpan.FromMilliseconds(100) },
+            });
+        _service = new GenerationService(new GenerationServiceOptions
+        {
+            Uploads = _uploads,
+            Runtime = _host.Runtime,
+            Scheduler = _host.Scheduler,
+            Engine = _engine,
+            Models = _models,
+            Output = _output,
+            Cloud = _cloud,
+            CancelWait = TimeSpan.FromSeconds(5),
+        });
+        _service.MapRoutes(_host.Runtime.Pipeline);
+    }
+
+    public async ValueTask DisposeAsync() => await StopAsync();
+
+    private async Task StopAsync()
+    {
+        _engine.Gate?.TrySetResult();
+        await _service.DisposeAsync();
+        _uploads.Dispose();
+        await _host.DisposeAsync();
+    }
+
+    private sealed class TestProtector : ISecretProtector
+    {
+        public byte[] Protect(byte[] plaintext) => plaintext.Select(b => (byte)(b ^ 0x5A)).ToArray();
+
+        public byte[] Unprotect(byte[] protectedData) => protectedData.Select(b => (byte)(b ^ 0x5A)).ToArray();
+    }
+
+    private static string? FindFfmpeg()
+    {
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        {
+            try
+            {
+                var candidate = Path.Combine(dir.Trim().Trim('"'), "ffmpeg.exe");
+                if (File.Exists(candidate))
+                {
+                    return candidate;
+                }
+            }
+            catch (ArgumentException)
+            {
+            }
+        }
+
+        return null;
+    }
+
+    private async Task<(HttpStatusCode Status, JsonElement Body)> SendAsync(HttpMethod method, string path, string token, string? json = null)
+    {
+        using var response = await _host.Http.SendAsync(_host.Authed(method, path, token, json));
+        var text = await response.Content.ReadAsStringAsync();
+        return (response.StatusCode, text.Length == 0 ? default : JsonDocument.Parse(text).RootElement.Clone());
+    }
+
+    private Task<(HttpStatusCode Status, JsonElement Body)> PostVideoAsync(string token, string body, bool dryRun = false) =>
+        SendAsync(HttpMethod.Post, Routes.VideoJobs + (dryRun ? "?dry_run=true" : ""), token, body);
+
+    private async Task<string> CreateAsync(string token, string body)
+    {
+        var (status, job) = await PostVideoAsync(token, body);
+        Assert.True(status == HttpStatusCode.Accepted, job.ToString());
+        return job.GetProperty("id").GetString()!;
+    }
+
+    private async Task<JsonElement> WaitForAsync(string token, string id, params string[] states)
+    {
+        JsonElement job = default;
+        for (var i = 0; i < 400; i++)
+        {
+            (_, job) = await SendAsync(HttpMethod.Get, $"{Routes.VideoJobs}/{id}", token);
+            if (states.Contains(job.GetProperty("state").GetString()))
+            {
+                return job;
+            }
+
+            await Task.Delay(25);
+        }
+
+        Assert.Fail($"Job {id} never reached {string.Join("/", states)}: {job}");
+        return job;
+    }
+
+    private static void AssertError(HttpStatusCode status, JsonElement body, HttpStatusCode expected, string code)
+    {
+        Assert.Equal(expected, status);
+        Assert.Equal(code, body.GetProperty("error").GetProperty("code").GetString());
+    }
+
+    private async Task<int> JobCountAsync(string token)
+    {
+        var (_, list) = await SendAsync(HttpMethod.Get, Routes.VideoJobs, token);
+        return list.GetProperty("data").GetArrayLength();
+    }
+
+    private static string Prompt(string text) =>
+        $$"""{ "prompt": "{{text}}", "width": 512, "height": 512, "steps": 8, "frames": 33, "seed": 7, "backend": "cloud" }""";
+
+    [Fact]
+    public async Task Capabilities_list_the_local_and_the_fake_cloud_backend()
+    {
+        _models.Empty = true;
+        var token = await _host.GetTokenAsync();
+        var (status, caps) = await SendAsync(HttpMethod.Get, Routes.Capabilities, token);
+        Assert.Equal(HttpStatusCode.OK, status);
+
+        var backends = caps.GetProperty("video").GetProperty("backends").EnumerateArray().ToDictionary(b => b.GetProperty("id").GetString()!);
+        Assert.True(backends.ContainsKey("local"));
+        Assert.True(backends.ContainsKey("cloud:fake"));
+
+        var fake = backends["cloud:fake"];
+        Assert.True(fake.GetProperty("available").GetBoolean());
+        Assert.Equal(0.0005, fake.GetProperty("price_per_gpu_second_usd").GetDouble(), 6);
+        Assert.Equal(241, fake.GetProperty("max_frames").GetInt32());
+        Assert.Equal(1280, fake.GetProperty("max_side").GetInt32());
+
+        var local = backends["local"];
+        Assert.False(local.GetProperty("available").GetBoolean());
+        Assert.Equal("no_model", local.GetProperty("reason").GetString());
+    }
+
+    [Fact]
+    public async Task Dry_run_on_cloud_estimates_the_cost_and_queues_nothing()
+    {
+        var token = await _host.GetTokenAsync();
+        var (status, estimate) = await PostVideoAsync(token, SmallVideo, dryRun: true);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("cloud:fake", estimate.GetProperty("backend").GetString());
+        Assert.True(estimate.GetProperty("estimated_cost_usd").GetDouble() > 0);
+        Assert.Equal("built_in_rate", estimate.GetProperty("cost_basis").GetString());
+
+        Assert.Equal(0, await JobCountAsync(token));
+        Assert.Empty(_engine.Launches);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task Dry_run_on_local_has_no_cost()
+    {
+        var token = await _host.GetTokenAsync();
+        var (status, estimate) = await PostVideoAsync(token, SmallVideo.Replace("\"cloud\"", "\"local\""), dryRun: true);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal("local", estimate.GetProperty("backend").GetString());
+        Assert.False(estimate.TryGetProperty("estimated_cost_usd", out _));
+        Assert.Equal(0, await JobCountAsync(token));
+        Assert.Empty(_engine.Launches);
+    }
+
+    [Fact]
+    public async Task Auto_without_a_local_model_runs_on_the_fake_cloud()
+    {
+        _models.Empty = true;
+        var token = await _host.GetTokenAsync();
+        var id = await CreateAsync(token, SmallVideo.Replace("\"cloud\"", "\"auto\""));
+
+        if (FindFfmpeg() is null)
+        {
+            var failed = await WaitForAsync(token, id, GenerationJobStates.Failed);
+            Assert.Equal("provider_failed", failed.GetProperty("reason").GetString());
+            Assert.Contains("ffmpeg", failed.GetProperty("error").GetProperty("message").GetString()!, StringComparison.OrdinalIgnoreCase);
+            return;
+        }
+
+        var job = await WaitForAsync(token, id, GenerationJobStates.Succeeded, GenerationJobStates.Failed);
+        Assert.True(job.GetProperty("state").GetString() == GenerationJobStates.Succeeded, job.ToString());
+        Assert.Equal("cloud:fake", job.GetProperty("backend").GetString());
+        Assert.True(job.GetProperty("cost_so_far_usd").GetDouble() > 0);
+        Assert.Equal("COMPLETED", job.GetProperty("cloud_state").GetString());
+        Assert.Equal("video/mp4", job.GetProperty("result").GetProperty("content_type").GetString());
+        Assert.Empty(_engine.Launches);
+    }
+
+    [Fact]
+    public async Task A_failing_provider_fails_the_job_with_provider_failed()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateAsync(token, Prompt("x [cloud-fail:failed]"));
+        var job = await WaitForAsync(token, id, GenerationJobStates.Failed, GenerationJobStates.Succeeded);
+        Assert.Equal(GenerationJobStates.Failed, job.GetProperty("state").GetString());
+        Assert.Equal("provider_failed", job.GetProperty("reason").GetString());
+        Assert.Equal(ErrorCodes.BackendUnavailable, job.GetProperty("error").GetProperty("code").GetString());
+        Assert.Equal("cloud:fake", job.GetProperty("backend").GetString());
+    }
+
+    [Fact]
+    public async Task A_provider_timeout_fails_the_job_with_timed_out()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateAsync(token, Prompt("x [cloud-fail:timeout]"));
+        var job = await WaitForAsync(token, id, GenerationJobStates.Failed, GenerationJobStates.Succeeded);
+        Assert.Equal(GenerationJobStates.Failed, job.GetProperty("state").GetString());
+        Assert.Equal("timed_out", job.GetProperty("reason").GetString());
+    }
+
+    [Fact]
+    public async Task A_job_over_the_per_job_cap_is_refused_at_submit()
+    {
+        _store.Update(s => s.MaxJobUsd = 0.01);
+        var token = await _host.GetTokenAsync();
+        var (status, body) = await PostVideoAsync(token, BigVideo);
+        AssertError(status, body, HttpStatusCode.TooManyRequests, ErrorCodes.CloudCapReached);
+        Assert.Equal("cap", body.GetProperty("error").GetProperty("details").GetProperty("reason").GetString());
+        Assert.Equal(0, await JobCountAsync(token));
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_request_cost_limit_below_the_estimate_is_refused()
+    {
+        var token = await _host.GetTokenAsync();
+        var body = BigVideo.Replace("\"backend\": \"cloud\"", "\"backend\": \"cloud\", \"max_cost_usd\": 0.0001");
+        var (status, error) = await PostVideoAsync(token, body);
+        AssertError(status, error, HttpStatusCode.TooManyRequests, ErrorCodes.CloudCapReached);
+        Assert.Equal("cap", error.GetProperty("error").GetProperty("details").GetProperty("reason").GetString());
+        Assert.Equal(0, await JobCountAsync(token));
+    }
+
+    [Fact]
+    public async Task Cloud_in_a_build_without_cloud_is_feature_disabled_and_auto_keeps_the_local_error()
+    {
+        await StopAsync();
+        await StartAsync(personalBuild: false);
+        _models.Empty = true;
+        var token = await _host.GetTokenAsync();
+
+        var (status, body) = await PostVideoAsync(token, SmallVideo);
+        AssertError(status, body, HttpStatusCode.NotFound, ErrorCodes.FeatureDisabled);
+
+        (status, body) = await PostVideoAsync(token, SmallVideo.Replace("\"cloud\"", "\"auto\""));
+        AssertError(status, body, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+        Assert.Equal(0, await JobCountAsync(token));
+    }
+
+    [Fact]
+    public async Task An_unknown_backend_and_a_backend_on_an_image_job_are_invalid()
+    {
+        var token = await _host.GetTokenAsync();
+        var (status, body) = await PostVideoAsync(token, SmallVideo.Replace("\"cloud\"", "\"moon\""));
+        AssertError(status, body, HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest);
+        Assert.Equal("backend", body.GetProperty("error").GetProperty("param").GetString());
+
+        (status, body) = await SendAsync(HttpMethod.Post, Routes.ImageJobs, token,
+            """{ "prompt": "a lighthouse", "width": 512, "height": 512, "steps": 4, "backend": "cloud" }""");
+        AssertError(status, body, HttpStatusCode.BadRequest, ErrorCodes.InvalidRequest);
+        Assert.Equal("backend", body.GetProperty("error").GetProperty("param").GetString());
+    }
+
+    [Fact]
+    public async Task Cancelling_a_running_cloud_job_cancels_it_at_the_provider()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateAsync(token, Prompt("slow [cloud-slow]"));
+        for (var i = 0; i < 400 && _cloud.Fake.Submitted == 0; i++)
+        {
+            await Task.Delay(25);
+        }
+
+        Assert.Equal(1, _cloud.Fake.Submitted);
+        var (status, job) = await SendAsync(HttpMethod.Delete, $"{Routes.VideoJobs}/{id}", token);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(GenerationJobStates.Cancelled, job.GetProperty("state").GetString());
+
+        CloudJobState remote = CloudJobState.Running;
+        for (var i = 0; i < 200 && remote != CloudJobState.Cancelled; i++)
+        {
+            remote = (await _cloud.Fake.GetStatusAsync("fake-1", CancellationToken.None)).State;
+            await Task.Delay(25);
+        }
+
+        Assert.Equal(CloudJobState.Cancelled, remote);
+        Assert.True(_spend.SpentToday() >= 0);
+    }
+
+    [Fact]
+    public async Task A_used_up_day_cap_refuses_cloud_and_never_lets_auto_spend()
+    {
+        _spend.Add(100);
+        _models.Empty = true;
+        var token = await _host.GetTokenAsync();
+
+        var (status, body) = await PostVideoAsync(token, SmallVideo);
+        AssertError(status, body, HttpStatusCode.TooManyRequests, ErrorCodes.CloudCapReached);
+
+        (status, body) = await PostVideoAsync(token, SmallVideo.Replace("\"cloud\"", "\"auto\""));
+        AssertError(status, body, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
+        Assert.Equal(0, await JobCountAsync(token));
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+}

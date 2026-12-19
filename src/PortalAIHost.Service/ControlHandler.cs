@@ -1009,6 +1009,29 @@ internal sealed class ControlHandler(HostShell shell)
                 }, AiHostJsonContext.Default.AppModelList);
             }
 
+            // Settings > Works with > Cloud rendering. The key goes in once and never comes back.
+            case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.Get:
+                return Ok(id, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Answer(CloudRender()),
+                    Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+            case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.Save:
+                return Ok(id, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(CloudRender(),
+                    Payload(r, Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsSaveCommand)!),
+                    Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+            case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.SaveKey:
+                return Ok(id, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.SaveKey(CloudRender(),
+                    Payload(r, Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudKeyCommand)!),
+                    Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+            case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.ClearKey:
+                return Ok(id, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.ClearKey(CloudRender()),
+                    Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
+            case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.Test:
+                return Ok(id, await Portal.AiHost.Core.CloudSettings.CloudSettingsApi.TestAsync(CloudRender(), ct).ConfigureAwait(false),
+                    Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
+
             case ControlTypes.SetTrayLabels:
                 shell.UpdateTrayLabels(Payload(r, AiHostJsonContext.Default.TrayLabelsCommand)!);
                 return ControlPipe.Ok(id);
@@ -1170,6 +1193,9 @@ internal sealed class ControlHandler(HostShell shell)
 
     private Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend ComfyUiBackend() =>
         shell.ComfyUi ?? throw new ApiException(ErrorCodes.FeatureDisabled, "ComfyUI backend is not available.");
+
+    private Portal.AiHost.Core.Cloud.CloudRenderService CloudRender() =>
+        shell.CloudRender ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not available.");
 
     private Portal.AiHost.Core.Backends.A1111.A1111Backend A1111Backend() =>
         shell.A1111 ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Automatic1111 / Forge backend is not available.");

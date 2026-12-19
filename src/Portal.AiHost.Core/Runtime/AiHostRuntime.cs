@@ -747,6 +747,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
             ServesFrom = serves.Value, Route = serves.Route, PairedPcName = serves.PairedPcName,
             HostFeatures = hostFeatures,
             Generation = generation,
+            Video = VideoInfo?.Invoke(),
             Vision = vision,
             Hardware = BuildHardwareCapabilities(deviceId is not null),
             CapabilitiesRevision = CapabilitiesRevision,

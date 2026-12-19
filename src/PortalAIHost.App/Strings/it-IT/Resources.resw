@@ -2273,4 +2273,41 @@ File, modelli e dispositivi associati non vengono toccati.</value></data>
   <data name="About_Action_Refresh" xml:space="preserve"><value>Aggiorna</value></data>
   <data name="About_Action_OpenDataFolder" xml:space="preserve"><value>Apri cartella</value></data>
   <data name="About_Disabled_DataFolderMissing" xml:space="preserve"><value>La cartella dei dati dell&apos;app non esiste ancora.</value></data>
+  <data name="SettingsCloudTitle.Text" xml:space="preserve"><value>Cloud rendering</value></data>
+  <data name="SettingsCloudEnable.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="SettingsCloudEnable.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingsCloudDescription.Text" xml:space="preserve"><value>Run video jobs on a rented cloud GPU.</value></data>
+  <data name="SettingsCloudKey.Header" xml:space="preserve"><value>RunPod API key</value></data>
+  <data name="SettingsCloudSaveKeyText.Text" xml:space="preserve"><value>Save key</value></data>
+  <data name="SettingsCloudClearKeyText.Text" xml:space="preserve"><value>Clear key</value></data>
+  <data name="SettingsCloudEndpoint.Header" xml:space="preserve"><value>RunPod endpoint id</value></data>
+  <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
+  <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
+  <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
+  <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
+  <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
+  <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudLoading" xml:space="preserve"><value>Reading cloud settings...</value></data>
+  <data name="Vm_CloudKeySaved" xml:space="preserve"><value>Key saved</value></data>
+  <data name="Vm_CloudNoKey" xml:space="preserve"><value>No key saved</value></data>
+  <data name="Vm_CloudTypeKey" xml:space="preserve"><value>Type the key first.</value></data>
+  <data name="Vm_CloudNoKeyToClear" xml:space="preserve"><value>No key is saved.</value></data>
+  <data name="Vm_CloudNothingToSave" xml:space="preserve"><value>Nothing has changed.</value></data>
+  <data name="Vm_CloudBadEndpoint" xml:space="preserve"><value>Letters, digits, - and _ only.</value></data>
+  <data name="Vm_CloudBadAmount" xml:space="preserve"><value>Use 0.01 or more, and 30 to 3600 s.</value></data>
+  <data name="Vm_CloudTipSwitch" xml:space="preserve"><value>Use a cloud GPU for video jobs.</value></data>
+  <data name="Vm_CloudTipKey" xml:space="preserve"><value>Paste your key; it is never shown.</value></data>
+  <data name="Vm_CloudTipSaveKey" xml:space="preserve"><value>Protect the key and save it.</value></data>
+  <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
+  <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
+  <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
+  <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
+  <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>
+  <data name="Vm_CloudTipPrimary" xml:space="preserve"><value>Does the next step shown above.</value></data>
+  <data name="Vm_CloudPrimaryTurnOn" xml:space="preserve"><value>Turn on</value></data>
+  <data name="Vm_CloudPrimaryEnterKey" xml:space="preserve"><value>Enter key</value></data>
+  <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
+  <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
+  <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
 </root>

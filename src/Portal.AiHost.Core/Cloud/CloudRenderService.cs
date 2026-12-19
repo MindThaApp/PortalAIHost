@@ -1,0 +1,403 @@
+using System.Globalization;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Backends;
+using Portal.AiHost.Core.Backends.ComfyUi;
+
+namespace Portal.AiHost.Core.Cloud;
+
+public sealed class CloudRenderOptions
+{
+    /// <summary>True in the personal build only. Tests set it directly.</summary>
+    public Func<bool> PersonalBuild { get; init; } = static () => BuildFlavor.IsPersonalBuild;
+
+    /// <summary>True when the environment asks for the test provider (<c>PORTALAIHOST_FAKE_CLOUD=1</c>).</summary>
+    public Func<bool> FakeFromEnvironment { get; init; } = static () =>
+        Environment.GetEnvironmentVariable("PORTALAIHOST_FAKE_CLOUD") == "1";
+
+    public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(3);
+
+    /// <summary>The longest a cloud job may take from submit to result.</summary>
+    public TimeSpan MaxRun { get; init; } = TimeSpan.FromMinutes(60);
+
+    public int MaxFrames { get; init; } = 241;
+    public int MaxSide { get; init; } = 1280;
+    public TimeProvider Time { get; init; } = TimeProvider.System;
+    public FakeCloudOptions Fake { get; init; } = new();
+    public Action<string>? Log { get; init; }
+}
+
+/// <summary>What one cloud run reports while it goes on.</summary>
+public sealed record CloudRunUpdate(string RawState, double CostSoFarUsd, double? Fraction);
+
+/// <summary>What one cloud run needs.</summary>
+public sealed record CloudRunInput(CloudRenderRequest Request, double EstimatedCostUsd, double? MaxCostUsd);
+
+/// <summary>
+/// The cloud video backend: which provider is active, whether it may take a job (state model, caps), the run itself
+/// (submit, poll, idle cancel, cancel, spend) and the cost of an estimate. Nothing here talks to a paid API unless the
+/// personal build has a saved key and endpoint, and the user switched cloud rendering on.
+/// </summary>
+public sealed class CloudRenderService
+{
+    private readonly CloudRenderStore _store;
+    private readonly CloudSpendStore _spend;
+    private readonly BackendStore _keys;
+    private readonly HttpClient _http;
+    private readonly CloudRenderOptions _o;
+    private readonly FakeCloudProvider _fake;
+    private int _failures;
+    private string? _lastFailure;
+
+    public CloudRenderService(CloudRenderStore store, CloudSpendStore spend, BackendStore keys, HttpClient http,
+        Func<string?> ffmpegPath, CloudRenderOptions? options = null)
+    {
+        _store = store;
+        _spend = spend;
+        _keys = keys;
+        _http = http;
+        _o = options ?? new CloudRenderOptions();
+        _fake = new FakeCloudProvider(ffmpegPath, _o.Fake);
+    }
+
+    /// <summary>The test provider, for tests that inject failures.</summary>
+    public FakeCloudProvider Fake => _fake;
+
+    public CloudRenderSettings Settings => _store.Snapshot();
+
+    public bool PersonalBuild => _o.PersonalBuild();
+
+    private bool UsesFake(CloudRenderSettings s) => PersonalBuild && (s.FakeEnabled || _o.FakeFromEnvironment());
+
+    public CloudBackendFacts Facts()
+    {
+        var s = _store.Snapshot();
+        return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
+            _spend.SpentToday(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure));
+    }
+
+    public CloudBackendView State() => CloudBackendStateModel.From(Facts());
+
+    /// <summary>The provider that would take a job now, or null while the state does not allow one.</summary>
+    public ICloudRenderProvider? ActiveProvider()
+    {
+        var s = _store.Snapshot();
+        var view = CloudBackendStateModel.From(Facts());
+        if (!view.Available)
+        {
+            return null;
+        }
+
+        return UsesFake(s) ? _fake : CreateRunPod(s);
+    }
+
+    private RunPodServerlessProvider CreateRunPod(CloudRenderSettings s) =>
+        new(_http, () => _keys.OpenKey(_store.Snapshot().KeyProtected), s.EndpointId, s.PricePerGpuSecondUsd);
+
+    public string ActiveId => UsesFake(_store.Snapshot()) ? CloudBackendIds.Fake : CloudBackendIds.RunPod;
+
+    /// <summary>The <c>video.backends</c> list of /host/capabilities.</summary>
+    public List<VideoBackendInfo> Backends(bool localAvailable, int localMaxFrames, int localMaxSide)
+    {
+        var s = _store.Snapshot();
+        var view = CloudBackendStateModel.From(Facts());
+        var list = new List<VideoBackendInfo>
+        {
+            new()
+            {
+                Id = CloudBackendIds.Local, Available = localAvailable, Reason = localAvailable ? null : "no_model",
+                MaxFrames = localMaxFrames, MaxSide = localMaxSide,
+            },
+        };
+        if (PersonalBuild)
+        {
+            var fake = UsesFake(s);
+            list.Add(new VideoBackendInfo
+            {
+                Id = ActiveId, Available = view.Available, Reason = view.UnavailableReason,
+                PricePerGpuSecondUsd = fake ? _o.Fake.PricePerGpuSecondUsd : s.PricePerGpuSecondUsd,
+                MaxFrames = _o.MaxFrames, MaxSide = _o.MaxSide,
+            });
+        }
+
+        return list;
+    }
+
+    /// <summary>The conservative cost of a job of <paramref name="seconds"/> of GPU work.</summary>
+    public double? EstimateCostUsd(double seconds)
+    {
+        var p = ActiveProviderPrice();
+        return p is null ? null : Math.Round(seconds * p.Value, 4);
+    }
+
+    public double? ActiveProviderPrice()
+    {
+        var s = _store.Snapshot();
+        if (!PersonalBuild)
+        {
+            return null;
+        }
+
+        return UsesFake(s) ? _o.Fake.PricePerGpuSecondUsd : s.PricePerGpuSecondUsd;
+    }
+
+    /// <summary>
+    /// Chooses where a video job runs: <c>local</c>, or the active cloud backend id. <c>cloud</c> needs the cloud ready (else
+    /// the honest reason is thrown); <c>auto</c> is local when it can run the job, else cloud when it is ready.
+    /// </summary>
+    public string Choose(string? requested, bool localCanRun)
+    {
+        var want = string.IsNullOrWhiteSpace(requested) ? VideoBackendChoices.Auto : requested.Trim().ToLowerInvariant();
+        switch (want)
+        {
+            case VideoBackendChoices.Local:
+                return CloudBackendIds.Local;
+            case VideoBackendChoices.Cloud:
+                RequireReady();
+                return ActiveId;
+            case VideoBackendChoices.Auto:
+                if (localCanRun)
+                {
+                    return CloudBackendIds.Local;
+                }
+
+                return State().Available ? ActiveId : CloudBackendIds.Local;
+            default:
+                throw new ApiException(ErrorCodes.InvalidRequest, "backend must be auto, local or cloud.", "backend");
+        }
+    }
+
+    /// <summary>Throws the honest reason when a cloud job cannot start now.</summary>
+    public void RequireReady()
+    {
+        var view = State();
+        if (view.Available)
+        {
+            return;
+        }
+
+        throw view.State == CloudBackendState.CapReached
+            ? new ApiException(ErrorCodes.CloudCapReached, view.StatusLine) { Details = Detail(CloudFailureReasons.Cap) }
+            : new ApiException(view.State == CloudBackendState.DisabledInStoreBuild ? ErrorCodes.FeatureDisabled : ErrorCodes.BackendUnavailable,
+                view.StatusLine) { Details = Detail(view.UnavailableReason ?? CloudFailureReasons.Disabled) };
+    }
+
+    private static Dictionary<string, System.Text.Json.JsonElement> Detail(string reason) =>
+        new() { ["reason"] = System.Text.Json.JsonSerializer.SerializeToElement(reason, AiHostJsonContext.Default.String) };
+
+    /// <summary>Refuses a job at submit when its estimated cost is over a cap.</summary>
+    public void CheckCaps(double? estimatedUsd, double? requestMaxUsd)
+    {
+        var s = _store.Snapshot();
+        var cost = estimatedUsd ?? 0;
+        var jobCap = requestMaxUsd is > 0 ? Math.Min(requestMaxUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
+        if (cost > jobCap)
+        {
+            throw new ApiException(ErrorCodes.CloudCapReached,
+                $"The job would cost about {CloudBackendStateModel.Usd(cost)}, above the per-job cap of {CloudBackendStateModel.Usd(jobCap)}.")
+            { Details = Detail(CloudFailureReasons.Cap) };
+        }
+
+        var spent = _spend.SpentToday();
+        if (spent + cost > s.MaxDayUsd)
+        {
+            throw new ApiException(ErrorCodes.CloudCapReached,
+                $"The job would pass today's cap of {CloudBackendStateModel.Usd(s.MaxDayUsd)} ({CloudBackendStateModel.Usd(spent)} spent).")
+            { Details = Detail(CloudFailureReasons.Cap) };
+        }
+    }
+
+    /// <summary>Checks the frames and side a cloud job asks for against the limits the capabilities promise.</summary>
+    public void CheckLimits(int width, int height, int frames)
+    {
+        if (frames > _o.MaxFrames || Math.Max(width, height) > _o.MaxSide)
+        {
+            throw new ApiException(ErrorCodes.UnsupportedParameter,
+                $"A cloud job takes at most {_o.MaxFrames} frames and {_o.MaxSide} pixels on the long side.");
+        }
+    }
+
+    /// <summary>Tests the saved key and endpoint with one harmless status call. Returns the provider's honest answer.</summary>
+    public async Task<(bool Ok, string Message)> TestAsync(CancellationToken ct)
+    {
+        var s = _store.Snapshot();
+        var view = State();
+        if (view.State is CloudBackendState.DisabledInStoreBuild or CloudBackendState.NoKey or CloudBackendState.NoEndpoint or CloudBackendState.Off)
+        {
+            return (false, view.StatusLine);
+        }
+
+        if (UsesFake(s))
+        {
+            return (true, "The test provider answers.");
+        }
+
+        try
+        {
+            // An unknown job id answers 404 when the key and the endpoint are right; 401 or 403 when the key is not.
+            await CreateRunPod(s).GetStatusAsync("portal-ai-host-connection-test", ct).ConfigureAwait(false);
+            return (true, "The provider answers.");
+        }
+        catch (CloudProviderException ex) when (ex.Reason == CloudFailureReasons.NoKey)
+        {
+            return (false, "The provider refused the key.");
+        }
+        catch (CloudProviderException ex)
+        {
+            // HTTP 404 for the made-up id still proves the key and endpoint were accepted.
+            return ex.Message.EndsWith("HTTP 404.", StringComparison.Ordinal)
+                ? (true, "The provider answers.")
+                : (false, ex.Message);
+        }
+    }
+
+    /// <summary>Changes the saved cloud settings (values are put back into their allowed ranges) and clears the failure count.</summary>
+    public CloudRenderSettings UpdateSettings(Action<CloudRenderSettings> change)
+    {
+        var next = _store.Update(change);
+        ResetHealth();
+        return next;
+    }
+
+    public void SaveKey(string key)
+    {
+        var blob = _keys.ProtectKey(key.Trim());
+        _store.Update(s => s.KeyProtected = blob);
+        ResetHealth();
+    }
+
+    public void ClearKey()
+    {
+        _store.Update(s => s.KeyProtected = null);
+        ResetHealth();
+    }
+
+    public void ResetHealth()
+    {
+        Volatile.Write(ref _failures, 0);
+        Volatile.Write(ref _lastFailure, null);
+    }
+
+    /// <summary>Runs one cloud job to its output file. Spend is recorded once, whatever happens.</summary>
+    public async Task<ComfyUiOutputFile> RunAsync(CloudRunInput input, Action<CloudRunUpdate> onUpdate, CancellationToken ct)
+    {
+        var provider = ActiveProvider();
+        if (provider is null)
+        {
+            RequireReady();
+            throw new CloudProviderException(CloudFailureReasons.Disabled, "Cloud rendering is not available.");
+        }
+
+        var s = _store.Snapshot();
+        var price = provider.PricePerGpuSecondUsd ?? s.PricePerGpuSecondUsd;
+        var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
+        var spentBefore = _spend.SpentToday();
+        var started = _o.Time.GetUtcNow();
+        var cost = 0.0;
+        string? remote = null;
+        var finished = false;
+        try
+        {
+            remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+            var lastChange = started;
+            var lastRaw = "";
+            while (true)
+            {
+                await Task.Delay(_o.PollInterval, _o.Time, ct).ConfigureAwait(false);
+                var now = _o.Time.GetUtcNow();
+                if (now - started > _o.MaxRun)
+                {
+                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    finished = true;
+                    throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
+                }
+
+                var st = await provider.GetStatusAsync(remote, ct).ConfigureAwait(false);
+                cost = Math.Max(cost, (st.ExecutionSeconds ?? 0) * price);
+                if (!string.Equals(st.RawState, lastRaw, StringComparison.Ordinal))
+                {
+                    lastRaw = st.RawState;
+                    lastChange = now;
+                }
+
+                onUpdate(new CloudRunUpdate(st.RawState, cost, null));
+                switch (st.State)
+                {
+                    case CloudJobState.Completed when st.Output is { } output:
+                        var file = await provider.FetchOutputAsync(output, ct).ConfigureAwait(false);
+                        finished = true;
+                        NoteSuccess();
+                        return file;
+                    case CloudJobState.Completed:
+                    case CloudJobState.Failed:
+                        finished = true;
+                        throw new CloudProviderException(CloudFailureReasons.ProviderFailed, st.Error ?? "The provider failed the job.");
+                    case CloudJobState.TimedOut:
+                        finished = true;
+                        throw new CloudProviderException(CloudFailureReasons.TimedOut, "The provider timed the job out.");
+                    case CloudJobState.Cancelled:
+                        finished = true;
+                        throw new CloudProviderException(CloudFailureReasons.Cancelled, "The provider cancelled the job.");
+                }
+
+                if (cost > jobCap || spentBefore + cost > s.MaxDayUsd)
+                {
+                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    finished = true;
+                    throw new CloudProviderException(CloudFailureReasons.Cap, "The job reached a spend cap and was cancelled.");
+                }
+
+                if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
+                {
+                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    finished = true;
+                    throw new CloudProviderException(CloudFailureReasons.TimedOut,
+                        $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled.");
+                }
+            }
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            if (remote is not null && !finished)
+            {
+                await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+            }
+
+            throw;
+        }
+        catch (CloudProviderException ex)
+        {
+            NoteFailure(ex);
+            throw;
+        }
+        finally
+        {
+            _spend.Add(cost);
+        }
+    }
+
+    private void NoteSuccess() => ResetHealth();
+
+    private void NoteFailure(CloudProviderException ex)
+    {
+        // A cap, a cancel and an idle cancel are the user's rules working, not a failing provider.
+        if (ex.Reason is CloudFailureReasons.ProviderFailed or CloudFailureReasons.NoKey)
+        {
+            Interlocked.Increment(ref _failures);
+            Volatile.Write(ref _lastFailure, ex.Message);
+        }
+    }
+
+    private async Task CancelQuietlyAsync(ICloudRenderProvider provider, string remote)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            await provider.CancelAsync(remote, cts.Token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is CloudProviderException or OperationCanceledException or HttpRequestException)
+        {
+            _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
+        }
+    }
+}

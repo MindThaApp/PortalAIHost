@@ -48,6 +48,9 @@ public sealed class FfmpegRunner : IMediaTools
         _o = options;
     }
 
+    /// <summary>The ffmpeg executable this runner uses (empty when none is configured).</summary>
+    public string ExePath => _o.ExePath;
+
     public bool Available => _o.ExePath.Length > 0 && File.Exists(_o.ExePath) && File.Exists(ProbeExe);
 
     private string ProbeExe => _o.ProbePath.Length > 0

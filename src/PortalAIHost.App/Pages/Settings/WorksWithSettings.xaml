@@ -512,6 +512,110 @@
                 </StackPanel>
             </Border>
 
+            <!-- Cloud rendering card: every control shows only what works in the state the host reports; the rest is off with its reason as the tooltip. -->
+            <Border x:Name="Anchor_cloud" Style="{StaticResource SettingsCard}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Style="{StaticResource SettingsCardIcon}" Glyph="&#xE753;" />
+                        <TextBlock x:Name="CloudTitleText" Grid.Column="1" x:Uid="SettingsCloudTitle" Style="{StaticResource SettingsCardTitle}" />
+                        <ToggleSwitch x:Name="CloudSwitch" Grid.Column="2" x:Uid="SettingsCloudEnable" IsOn="{x:Bind Cloud.SwitchOn, Mode=TwoWay}" IsEnabled="{x:Bind Cloud.SwitchEnabled, Mode=OneWay}"
+                                      ToolTipService.ToolTip="{x:Bind Cloud.SwitchTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.SwitchTip, Mode=OneWay}"
+                                      AutomationProperties.LabeledBy="{x:Bind CloudTitleText}" MinWidth="0" />
+                    </Grid>
+                    <TextBlock x:Uid="SettingsCloudDescription" Style="{StaticResource SettingsCardDescription}" />
+
+                    <!-- The one honest status line, and the one button that fixes it. -->
+                    <ctl:SettingRow TextMinWidth="180" Spacing="8">
+                        <TextBlock Text="{x:Bind Cloud.Card.StatusLine, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                        <Button x:Name="CloudPrimaryButton" Click="OnCloudPrimary" Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind Cloud.ShowPrimary, Mode=OneWay}"
+                                IsEnabled="{x:Bind Cloud.CanRunPrimary, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.PrimaryTip}" AutomationProperties.HelpText="{x:Bind Cloud.PrimaryTip}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="{x:Bind Cloud.PrimaryGlyph, Mode=OneWay}" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Text="{x:Bind Cloud.PrimaryLabel, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                    </ctl:SettingRow>
+                    <InfoBar x:Name="CloudResultBar" IsOpen="{x:Bind Cloud.HasMessage, Mode=OneWay}" Message="{x:Bind Cloud.Message, Mode=OneWay}" IsClosable="False" />
+                    <ProgressBar IsIndeterminate="True" Visibility="{x:Bind Cloud.Busy, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+
+                    <!-- Key: write-only. Once saved it is never shown again, only "Key saved". -->
+                    <ctl:SettingRow TextMinWidth="180" Spacing="8">
+                        <StackPanel Spacing="4">
+                            <PasswordBox x:Name="CloudKeyBox" x:Uid="SettingsCloudKey" PasswordChanged="OnCloudKeyChanged" KeyDown="OnCloudKeyKeyDown" IsEnabled="{x:Bind Cloud.KeyBoxEnabled, Mode=OneWay}"
+                                         ToolTipService.ToolTip="{x:Bind Cloud.KeyTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.KeyTip, Mode=OneWay}" />
+                            <TextBlock Text="{x:Bind Cloud.Card.KeyStatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ctl:ChipWrap Spacing="8" VerticalAlignment="Top">
+                            <Button x:Name="CloudSaveKeyButton" Click="OnCloudSaveKey" IsEnabled="{x:Bind Cloud.CanSaveKey, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.SaveKeyTip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind Cloud.SaveKeyTip, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE74E;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock x:Uid="SettingsCloudSaveKeyText" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="CloudClearKeyButton" Click="OnCloudClearKey" IsEnabled="{x:Bind Cloud.CanClearKey, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.ClearKeyTip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind Cloud.ClearKeyTip, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE894;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock x:Uid="SettingsCloudClearKeyText" />
+                                </StackPanel>
+                            </Button>
+                        </ctl:ChipWrap>
+                    </ctl:SettingRow>
+
+                    <!-- Endpoint id. -->
+                    <ctl:SettingRow TextMinWidth="180" Spacing="8">
+                        <TextBox x:Name="CloudEndpointBox" x:Uid="SettingsCloudEndpoint" Text="{x:Bind Cloud.EndpointText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"
+                                 IsEnabled="{x:Bind Cloud.EndpointBoxEnabled, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.EndpointTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.EndpointTip, Mode=OneWay}" />
+                        <ctl:ChipWrap Spacing="8" VerticalAlignment="Bottom">
+                            <Button x:Name="CloudSaveEndpointButton" Click="OnCloudSaveEndpoint" IsEnabled="{x:Bind Cloud.CanSaveEndpoint, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.SaveEndpointTip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind Cloud.SaveEndpointTip, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE74E;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock x:Uid="SettingsCloudSaveEndpointText" />
+                                </StackPanel>
+                            </Button>
+                        </ctl:ChipWrap>
+                    </ctl:SettingRow>
+
+                    <!-- Caps: per job, per day, and how long a job may wait for a GPU. -->
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CloudMaxJobBox" x:Uid="SettingsCloudMaxJob" Text="{x:Bind Cloud.MaxJobText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
+                                 ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
+                        <TextBox x:Name="CloudMaxDayBox" Grid.Column="1" x:Uid="SettingsCloudMaxDay" Text="{x:Bind Cloud.MaxDayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
+                                 ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
+                        <TextBox x:Name="CloudIdleBox" Grid.Column="2" x:Uid="SettingsCloudIdle" Text="{x:Bind Cloud.IdleText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
+                                 ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
+                    </Grid>
+                    <ctl:ChipWrap Spacing="8">
+                        <Button x:Name="CloudSaveCapsButton" Click="OnCloudSaveCaps" IsEnabled="{x:Bind Cloud.CanSaveCaps, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.SaveCapsTip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind Cloud.SaveCapsTip, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE74E;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock x:Uid="SettingsCloudSaveCapsText" />
+                                </StackPanel>
+                            </Button>
+                        <Button x:Name="CloudTestButton" Click="OnCloudTest" IsEnabled="{x:Bind Cloud.CanTest, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Cloud.TestTip, Mode=OneWay}"
+                                    AutomationProperties.HelpText="{x:Bind Cloud.TestTip, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE9D9;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                    <TextBlock x:Uid="SettingsCloudTestText" />
+                                </StackPanel>
+                            </Button>
+                    </ctl:ChipWrap>
+                </StackPanel>
+            </Border>
+
             <TextBlock x:Uid="SettingsWwFooter" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         </ContentControl>
