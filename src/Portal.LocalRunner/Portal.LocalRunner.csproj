@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Hand-written DXGI COM calls (function pointers) live in DxgiGpuAdapterSource.cs. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <IsPackable>true</IsPackable>
+    <PackageId>Portal.LocalRunner</PackageId>
+    <Version>0.1.1</Version>
+    <Authors>MindThaApp</Authors>
+    <Company>MindThaApp</Company>
+    <Description>Local model runner helpers: GPU detection, runner choice, llama-server arguments</Description>
+    <PackageTags>portal;local-ai;gpu;llama-server</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>
