@@ -25,6 +25,7 @@ public sealed class GpuAdapterClassifierTests
         Assert.True(GpuAdapterClassifier.IsSoftware(0x1414, "anything"));
         Assert.True(GpuAdapterClassifier.IsSoftware(0, "Microsoft Basic Render Driver"));
         Assert.True(GpuAdapterClassifier.IsSoftware(0, "WARP Adapter"));
+        Assert.True(GpuAdapterClassifier.IsSoftware(0, "Microsoft Basic Display Adapter"));
         Assert.False(GpuAdapterClassifier.IsSoftware(0x10DE, "NVIDIA GeForce RTX 3070"));
         Assert.True(GpuTestData.Warp.IsSoftware);
         Assert.False(GpuTestData.Warp.IsIntegrated);

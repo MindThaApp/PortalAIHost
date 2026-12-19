@@ -44,6 +44,7 @@ public static class GpuAdapterClassifier
     [
         "Microsoft Basic Render",
         "Basic Render Driver",
+        "Microsoft Basic Display",
         "WARP",
         "SwiftShader",
         "llvmpipe",

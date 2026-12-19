@@ -61,6 +61,23 @@ public static class LlamaServerArgs
     /// <summary>Upper bound on total <c>--ctx-size</c> passed by default across parallel slots.</summary>
     public const int MaxDefaultContextTokens = 524_288;
 
+    /// <summary>
+    /// llama-server refuses --slot-save-path when the folder does not exist (build 12600 and later), so the host makes its own
+    /// folder inside its data root first. When that is not possible the option is left out and the model still loads.
+    /// </summary>
+    private static bool EnsureSlotDirectory(string slotDir)
+    {
+        try
+        {
+            Directory.CreateDirectory(slotDir);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            return false;
+        }
+    }
+
     private static readonly string[] ForbiddenValues = { "0.0.0.0", "::", "[::]", "*" };
     private static readonly string[] ProtectedFlags = { "--host", "--port", "-m", "--model", "--mmproj", "-mm", "--models-dir", "--model-draft", "--spec-draft-model", "-md" };
     private static readonly string[] ForbiddenFlags = { "--api-key", "--api-key-file" };
@@ -246,8 +263,11 @@ public static class LlamaServerArgs
             && (capabilities is null || capabilities.SupportsAny("--slot-save-path")))
         {
             var slotDir = PromptCachePolicy.SlotSaveDirectory(spec.PromptCacheDataDirectory, spec.ModelId);
-            args.Add("--slot-save-path");
-            args.Add(slotDir);
+            if (EnsureSlotDirectory(slotDir))
+            {
+                args.Add("--slot-save-path");
+                args.Add(slotDir);
+            }
         }
 
         if (spec.Kind == ModelKinds.Embedding)

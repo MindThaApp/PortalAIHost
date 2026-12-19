@@ -23,6 +23,10 @@
   Optional README.txt for the tidy root.
 .PARAMETER WhatToCheckPath
   Optional what-to-check note for the tidy root.
+.PARAMETER PersonalBuild
+  Build the personal flavour (cloud video backend, personal-only features) by setting PersonalBuild=true for the publishes.
+.PARAMETER SkipVoiceModels
+  Build the voice helper but do not fetch the speech models into engine\voice\models (the host then reads models from its own data folder).
 .PARAMETER DryRun
   Validate build hardening, project paths, lock/catalogue JSON and engine root without publishing or creating builds\ files.
 #>
@@ -32,6 +36,8 @@ param(
     [string]$EngineRoot,
     [string]$OutputDir,
     [switch]$DryRun,
+    [switch]$PersonalBuild,
+    [switch]$SkipVoiceModels,
     [switch]$Tidy,
     [string]$TidyHelper = '',
     [string]$Version = '',
@@ -54,6 +60,7 @@ foreach ($d in $appDir, $svcDir, $mcpDir) {
     if (-not (Test-Path -LiteralPath $d)) { throw "Required project folder missing: $d" }
 }
 
+if ($PersonalBuild) { $env:PersonalBuild = 'true' }
 if ($Tidy -and (-not $TidyHelper -or -not (Test-Path -LiteralPath $TidyHelper) -or -not $Version)) { throw '-Tidy needs -TidyHelper (existing script) and -Version.' }
 
 if ($DryRun) {
@@ -114,7 +121,11 @@ try {
     }
 
     # Voice: compile the helper from source and fetch the pinned models into engine\voice (no download pin needed).
-    & (Join-Path $PSScriptRoot 'prepare-voice.ps1')
+    if ($SkipVoiceModels) {
+        if (-not (Test-Path (Join-Path $repo 'engine\voice\portal-voice-server.exe'))) { & (Join-Path $PSScriptRoot 'build-voice.ps1') }
+    } else {
+        & (Join-Path $PSScriptRoot 'prepare-voice.ps1')
+    }
 
     $have = @()
     foreach ($e in @(@('vulkan', 'vulkan'), @('cpu', 'cpu'), @('ffmpeg', 'ffmpeg'), @('voice', 'voice'), @('upscale', 'upscale'),
