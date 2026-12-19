@@ -8,7 +8,7 @@
 
     <IsPackable>true</IsPackable>
     <PackageId>Portal.LocalRunner</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>MindThaApp</Authors>
     <Company>MindThaApp</Company>
     <Description>Local model runner helpers: GPU detection, runner choice, llama-server arguments</Description>
