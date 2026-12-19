@@ -100,6 +100,9 @@ public sealed class HostStatus
     /// <summary>Image and video jobs: what can run here and how many jobs are queued or running. Null on older hosts.</summary>
     public GenerationAvailability? Generation { get; set; }
 
+    /// <summary>Where video jobs can run (this PC, a cloud provider). Additive; older hosts leave it out.</summary>
+    public VideoCapabilities? Video { get; set; }
+
     /// <summary>
     /// Where chat requests are served from right now: <see cref="ServesFromValues"/>. Additive. A host without this
     /// field is an older host: read a missing value as <c>unknown</c>, never as <c>this_pc</c>.
@@ -243,6 +246,9 @@ public sealed class HostCapabilities
 
     /// <summary>Image and video jobs: what can run here and how many jobs are queued or running. Null on older hosts.</summary>
     public GenerationAvailability? Generation { get; set; }
+
+    /// <summary>Where video jobs can run (this PC, a cloud provider). Additive; older hosts leave it out.</summary>
+    public VideoCapabilities? Video { get; set; }
 
     /// <summary>Picture captions and OCR (api-v1 section 6, Vision). Additive: older Hosts leave it out.</summary>
     public VisionCapabilities? Vision { get; set; }

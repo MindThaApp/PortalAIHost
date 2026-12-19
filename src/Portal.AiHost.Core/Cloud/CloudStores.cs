@@ -1,0 +1,168 @@
+using System.Globalization;
+using System.Text.Json.Serialization;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Settings;
+
+namespace Portal.AiHost.Core.Cloud;
+
+/// <summary>The content of <c>cloud-render.json</c>. The provider key is only ever stored in its DPAPI-protected form.</summary>
+public sealed class CloudRenderSettings
+{
+    public const double DefaultMaxJobUsd = 2.0;
+    public const double DefaultMaxDayUsd = 10.0;
+    public const double DefaultPricePerGpuSecondUsd = 0.0008;
+    public const int DefaultIdleCancelSeconds = 600;
+
+    /// <summary>The user switched cloud rendering on.</summary>
+    public bool Enabled { get; set; }
+
+    /// <summary>The test provider (<c>cloud:fake</c>) is switched on in settings (the environment variable does the same).</summary>
+    public bool FakeEnabled { get; set; }
+
+    /// <summary>The RunPod Serverless endpoint id.</summary>
+    public string EndpointId { get; set; } = "";
+
+    /// <summary>The provider key protected with DPAPI for the current user (base64); null when none is saved.</summary>
+    public string? KeyProtected { get; set; }
+
+    public double PricePerGpuSecondUsd { get; set; } = DefaultPricePerGpuSecondUsd;
+    public double MaxJobUsd { get; set; } = DefaultMaxJobUsd;
+    public double MaxDayUsd { get; set; } = DefaultMaxDayUsd;
+
+    /// <summary>A job still waiting for a GPU after this many seconds is cancelled.</summary>
+    public int IdleCancelSeconds { get; set; } = DefaultIdleCancelSeconds;
+
+    public CloudRenderSettings Copy() => (CloudRenderSettings)MemberwiseClone();
+
+    /// <summary>Puts every value into its allowed range (a hand-edited file cannot switch the caps off).</summary>
+    public static CloudRenderSettings Sanitize(CloudRenderSettings s)
+    {
+        var c = s.Copy();
+        c.EndpointId = RunPodServerlessProvider.IsValidEndpointId(c.EndpointId) ? c.EndpointId : "";
+        c.PricePerGpuSecondUsd = Finite(c.PricePerGpuSecondUsd, DefaultPricePerGpuSecondUsd, 0, 0.1);
+        c.MaxJobUsd = Finite(c.MaxJobUsd, DefaultMaxJobUsd, 0.01, 1000);
+        c.MaxDayUsd = Finite(c.MaxDayUsd, DefaultMaxDayUsd, 0.01, 10000);
+        c.IdleCancelSeconds = Math.Clamp(c.IdleCancelSeconds, 30, 3600);
+        return c;
+    }
+
+    private static double Finite(double v, double fallback, double min, double max) =>
+        double.IsNaN(v) || double.IsInfinity(v) ? fallback : Math.Clamp(v, min, max);
+}
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+[JsonSerializable(typeof(CloudRenderSettings))]
+[JsonSerializable(typeof(CloudSpendData))]
+internal sealed partial class CloudJsonContext : JsonSerializerContext
+{
+}
+
+/// <summary>Saves <see cref="CloudRenderSettings"/> atomically (the same temp-and-replace writes as settings.json).</summary>
+public sealed class CloudRenderStore
+{
+    public const string FileName = "cloud-render.json";
+    private readonly SettingsStore<CloudRenderSettings> _file;
+    private readonly Lock _gate = new();
+    private CloudRenderSettings _data;
+
+    public CloudRenderStore(string dataDirectory)
+    {
+        _file = new SettingsStore<CloudRenderSettings>(Path.Combine(dataDirectory, FileName),
+            CloudJsonContext.Default.CloudRenderSettings, 1, static () => new CloudRenderSettings());
+        _data = CloudRenderSettings.Sanitize(_file.Load());
+    }
+
+    public CloudRenderSettings Snapshot()
+    {
+        lock (_gate)
+        {
+            return _data.Copy();
+        }
+    }
+
+    public CloudRenderSettings Update(Action<CloudRenderSettings> change)
+    {
+        lock (_gate)
+        {
+            var next = _data.Copy();
+            change(next);
+            next = CloudRenderSettings.Sanitize(next);
+            try
+            {
+                _file.Save(next);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                throw new ApiException(ErrorCodes.InternalError, "The cloud rendering settings could not be saved.");
+            }
+
+            _data = next;
+            return _data.Copy();
+        }
+    }
+}
+
+/// <summary>What was spent per day (UTC date, <c>yyyy-MM-dd</c>) in US dollars.</summary>
+public sealed class CloudSpendData
+{
+    public Dictionary<string, double> Days { get; set; } = new();
+}
+
+/// <summary>The per-day spend ledger (<c>cloud-spend.json</c>): atomic writes, the last 40 days kept.</summary>
+public sealed class CloudSpendStore
+{
+    public const string FileName = "cloud-spend.json";
+    private readonly SettingsStore<CloudSpendData> _file;
+    private readonly TimeProvider _time;
+    private readonly Lock _gate = new();
+    private CloudSpendData _data;
+
+    public CloudSpendStore(string dataDirectory, TimeProvider? time = null)
+    {
+        _time = time ?? TimeProvider.System;
+        _file = new SettingsStore<CloudSpendData>(Path.Combine(dataDirectory, FileName),
+            CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData());
+        _data = _file.Load();
+        _data.Days ??= new();
+    }
+
+    private string Today => _time.GetUtcNow().UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    public double SpentToday()
+    {
+        lock (_gate)
+        {
+            return _data.Days.TryGetValue(Today, out var v) && !double.IsNaN(v) ? v : 0;
+        }
+    }
+
+    public void Add(double usd)
+    {
+        if (double.IsNaN(usd) || double.IsInfinity(usd) || usd <= 0)
+        {
+            return;
+        }
+
+        lock (_gate)
+        {
+            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days) };
+            next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
+            foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
+            {
+                next.Days.Remove(old);
+            }
+
+            try
+            {
+                _file.Save(next);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                // Keep counting in memory: a failed save must never make the next job look free.
+            }
+
+            _data = next;
+        }
+    }
+}

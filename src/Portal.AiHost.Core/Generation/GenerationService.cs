@@ -100,6 +100,9 @@ public sealed class GenerationServiceOptions
     /// <summary>Optional ComfyUI generation backend. Null: no ComfyUI workflows.</summary>
     public ComfyUiBackend? ComfyUi { get; init; }
 
+    /// <summary>Optional cloud video backend (personal build). Null: video jobs run on this PC only.</summary>
+    public Portal.AiHost.Core.Cloud.CloudRenderService? Cloud { get; init; }
+
     /// <summary>Optional Automatic1111 / Forge generation backend. Null: no A1111/Forge engines.</summary>
     public A1111Backend? A1111 { get; init; }
 
@@ -151,6 +154,13 @@ public sealed partial class GenerationService : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(options);
         _o = options;
         _o.Runtime.GenerationInfo = Availability;
+        if (_o.Cloud is { } cloudBackend)
+        {
+            _o.Runtime.VideoInfo = () => new VideoCapabilities
+            {
+                Backends = cloudBackend.Backends(Availability().Video, GenerationLimits.MaxFrames, GenerationLimits.MaxSide),
+            };
+        }
         Pause.Changed += OnMediaPauseChanged;
         if (_o.A1111 is not null)
         {
@@ -407,6 +417,19 @@ public sealed partial class GenerationService : IAsyncDisposable
         var check = _o.Engine.Check();
         GenerationModel? model = null;
         string? family = null;
+        var choice = ParseBackendChoice(request.Backend, video);
+        var cloud = _o.Cloud;
+        if (choice == VideoBackendChoices.Cloud && cloud is null)
+        {
+            throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not part of this version.", "backend");
+        }
+
+        var autoCloud = choice == VideoBackendChoices.Auto && cloud is not null;
+        string? cloudBackend = choice == VideoBackendChoices.Cloud ? cloud!.Choose(choice, false) : null;
+        if (cloudBackend is null)
+        {
+            try
+            {
         if (comfyWorkflow is not null)
         {
             model = new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", []);
@@ -477,6 +500,36 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
         }
 
+            }
+            catch (ApiException e) when (autoCloud && e.Code is ErrorCodes.EngineMissing or ErrorCodes.ModelNotInstalled &&
+                                         cloud!.State().Available)
+            {
+                cloudBackend = cloud.Choose(VideoBackendChoices.Cloud, false);
+                model = null;
+            }
+        }
+
+        if (cloudBackend is not null && model is null)
+        {
+            comfyWorkflow ??= ResolveComfyUiWorkflow(request.Model, kind) ?? _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault();
+            if (comfyWorkflow is null && cloudBackend != Portal.AiHost.Core.Cloud.CloudBackendIds.Fake)
+            {
+                throw new ApiException(ErrorCodes.BackendUnavailable,
+                    "Cloud rendering needs a ComfyUI video workflow. Import one in the ComfyUI settings first.", "model")
+                { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.NoWorkflow, AiHostJsonContext.Default.String) } };
+            }
+
+            model = comfyWorkflow is not null
+                ? new GenerationModel(ComfyUiWorkflowHelper.ModelIdFor(comfyWorkflow.Id), comfyWorkflow.Name, kind, "comfyui", [])
+                : new GenerationModel("cloud-test-clip", "Test clip", kind, "comfyui", []);
+            family = "comfyui";
+        }
+
+        if (model is null || family is null)
+        {
+            throw new ApiException(ErrorCodes.InternalError, "No model could be chosen for the job.");
+        }
+
         if (owner.DeviceId != ClientPrincipal.LocalDevice)
         {
             var granted = _o.DeviceGranted ?? _o.Runtime.DeviceModelControl;
@@ -526,13 +579,44 @@ public sealed partial class GenerationService : IAsyncDisposable
             Draft = video && VideoQueuePlan.IsDraft(request.Priority),
             TrimStartSeconds = video && request.TrimStartSeconds is > 0 ? request.TrimStartSeconds : null,
         };
-        if (dryRun)
+        async Task<GenerationPlan> PlanLocalAsync()
         {
-            throw new DryRunEstimate(VideoQueuePlan.Estimate(model.Id, request.Priority, settings.Width, settings.Height, settings.Steps,
-                settings.Frames, settings.Fps, settings.TrimStartSeconds));
+            var needsNow = Needs(model, family, video, settings);
+            return await _o.Runtime.PlanGenerationAsync(needsNow, check.GpuBuild, (long)settings.Width * settings.Height, ct,
+                ignoreGenerationJobs: true, minVramBytes: MinVram(model),
+                ignoreSlot: video && _o.Runtime.DirectorCanYield ? ModelSlots.Second(ModelKinds.Chat) : null).ConfigureAwait(false);
         }
 
-        if (comfyWorkflow is null && a1111Model is null)
+        // auto: this PC when the job fits, else the cloud when it is ready (and has a workflow to send).
+        if (autoCloud && cloudBackend is null && comfyWorkflow is null && a1111Model is null && cloud!.State().Available &&
+            (_o.ComfyUi?.ListWorkflows(kind).Count > 0 || cloud.ActiveId == Portal.AiHost.Core.Cloud.CloudBackendIds.Fake) &&
+            !(await PlanLocalAsync().ConfigureAwait(false)).Fits)
+        {
+            cloudBackend = cloud.ActiveId;
+            comfyWorkflow = _o.ComfyUi?.ListWorkflows(kind).FirstOrDefault();
+        }
+
+        if (cloudBackend is not null)
+        {
+            cloud!.CheckLimits(settings.Width, settings.Height, settings.Frames);
+        }
+
+        if (dryRun)
+        {
+            var backendId = cloudBackend ?? Portal.AiHost.Core.Cloud.CloudBackendIds.Local;
+            throw new DryRunEstimate(VideoQueuePlan.Estimate(model.Id, request.Priority, settings.Width, settings.Height, settings.Steps,
+                settings.Frames, settings.Fps, settings.TrimStartSeconds, video ? backendId : null,
+                cloudBackend is null ? null : cloud!.EstimateCostUsd));
+        }
+
+        if (cloudBackend is not null)
+        {
+            var seconds = VideoQueuePlan.Estimate(model.Id, request.Priority, settings.Width, settings.Height, settings.Steps,
+                settings.Frames, settings.Fps, null).SecondsTotal;
+            cloud!.CheckCaps(cloud.EstimateCostUsd(seconds), request.MaxCostUsd);
+        }
+
+        if (comfyWorkflow is null && a1111Model is null && cloudBackend is null)
         {
             // Refuse at once when the run cannot fit even with no other image or video job running.
             var needs = Needs(model, family, video, settings);
@@ -552,6 +636,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             ComfyUiWorkflow = comfyWorkflow,
             A1111Model = a1111Model,
             ExplicitSampler = request.Sampler,
+            CloudBackend = cloudBackend,
+            CloudMaxCostUsd = request.MaxCostUsd,
         };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
@@ -875,6 +961,74 @@ public sealed partial class GenerationService : IAsyncDisposable
         MediaEncodeSettings? Encode = null, string? BaseModelFamily = null, IReadOnlyList<GenerationLora>? Loras = null,
         bool Draft = false, double? TrimStartSeconds = null);
 
+    /// <summary>Reads <c>backend</c> of a request: auto (default), local or cloud. Only video jobs take it.</summary>
+    private static string ParseBackendChoice(string? backend, bool video)
+    {
+        if (string.IsNullOrWhiteSpace(backend))
+        {
+            return video ? VideoBackendChoices.Auto : VideoBackendChoices.Local;
+        }
+
+        if (!video)
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "backend applies to video jobs only.", "backend");
+        }
+
+        var value = backend.Trim().ToLowerInvariant();
+        return value is VideoBackendChoices.Auto or VideoBackendChoices.Local or VideoBackendChoices.Cloud
+            ? value
+            : throw new ApiException(ErrorCodes.InvalidRequest, "backend must be auto, local or cloud.", "backend");
+    }
+
+    /// <summary>
+    /// Renders a video job on the cloud provider with the same patched ComfyUI workflow a local ComfyUI would get. The
+    /// start picture is sent with the request and only ever read. The result is returned to the caller, which writes it
+    /// to the job's own work folder under a unique name.
+    /// </summary>
+    private async Task<ComfyUiOutputFile> RunCloudAsync(Job job, StoredComfyUiWorkflow? workflow, CancellationToken ct)
+    {
+        var cloud = _o.Cloud ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not part of this version.");
+        var s = job.Settings;
+        System.Text.Json.Nodes.JsonObject? patched = null;
+        var images = new List<Portal.AiHost.Core.Cloud.CloudInputImage>();
+        if (workflow is not null)
+        {
+            string? uploaded = null;
+            if (!string.IsNullOrWhiteSpace(job.InitPath) && !string.IsNullOrWhiteSpace(workflow.Mapping.InputImageNodeId) &&
+                File.Exists(job.InitPath))
+            {
+                uploaded = Path.GetFileName(job.InitPath);
+                images.Add(new Portal.AiHost.Core.Cloud.CloudInputImage(uploaded, await File.ReadAllBytesAsync(job.InitPath, ct).ConfigureAwait(false)));
+            }
+
+            patched = ComfyUiWorkflowHelper.PatchWorkflow(workflow, s.Prompt, s.NegativePrompt, s.Seed, s.Width, s.Height, s.Steps, uploaded);
+        }
+
+        var seconds = VideoQueuePlan.Estimate(job.Model.Id, null, s.Width, s.Height, s.Steps, s.Frames, s.Fps, null).SecondsTotal;
+        var input = new Portal.AiHost.Core.Cloud.CloudRunInput(
+            new Portal.AiHost.Core.Cloud.CloudRenderRequest(patched, images, s.Prompt, s.Width, s.Height, s.Frames, s.Fps, s.Steps),
+            cloud.EstimateCostUsd(seconds) ?? 0, job.CloudMaxCostUsd);
+        try
+        {
+            return await cloud.RunAsync(input, u => job.Update(j =>
+            {
+                j.CloudState = u.RawState;
+                j.CostSoFarUsd = u.CostSoFarUsd;
+                j.Fraction = Math.Max(j.Fraction, u.RawState.Equals("IN_QUEUE", StringComparison.OrdinalIgnoreCase) ? 0.05 : 0.5);
+            }), ct).ConfigureAwait(false);
+        }
+        catch (Portal.AiHost.Core.Cloud.CloudProviderException ex)
+        {
+            job.Update(j => j.CloudReason = ex.Reason);
+            throw new ApiException(ex.Reason == CloudFailureReasons.Cap ? ErrorCodes.CloudCapReached : ErrorCodes.BackendUnavailable, ex.Message);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            job.Update(j => j.CloudReason = CloudFailureReasons.Cancelled);
+            throw;
+        }
+    }
+
     /// <summary>Carries the estimate of a dry run out of the shared creation path; no job exists.</summary>
     private sealed class DryRunEstimate(GenerationEstimate estimate) : Exception("dry run")
     {
@@ -1075,9 +1229,9 @@ public sealed partial class GenerationService : IAsyncDisposable
 
             await using var held = lease;
 
-            if (job.ComfyUiWorkflow is { } comfyWorkflow)
+            if (job.CloudBackend is not null || job.ComfyUiWorkflow is not null)
             {
-                var comfy = _o.ComfyUi ?? throw new ApiException(ErrorCodes.BackendUnavailable, "ComfyUI is not configured.");
+                var comfyWorkflow = job.ComfyUiWorkflow;
                 job.Update(j =>
                 {
                     j.State = GenerationJobStates.Running;
@@ -1096,9 +1250,11 @@ public sealed partial class GenerationService : IAsyncDisposable
                 }));
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateRunning);
                 var sComfy = job.Settings;
-                var outputFile = await comfy.RunWorkflowAsync(
-                    comfyWorkflow, job.Id, sComfy.Prompt, sComfy.NegativePrompt, sComfy.Seed,
-                    sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct, progressComfy).ConfigureAwait(false);
+                var outputFile = job.CloudBackend is not null
+                    ? await RunCloudAsync(job, comfyWorkflow, ct).ConfigureAwait(false)
+                    : await (_o.ComfyUi ?? throw new ApiException(ErrorCodes.BackendUnavailable, "ComfyUI is not configured.")).RunWorkflowAsync(
+                        comfyWorkflow!, job.Id, sComfy.Prompt, sComfy.NegativePrompt, sComfy.Seed,
+                        sComfy.Width, sComfy.Height, sComfy.Steps, job.InitPath, ct, progressComfy).ConfigureAwait(false);
                 partial = GenerationOutputFolder.PartialPath(job.WorkDir!, outputFile.Extension);
                 await File.WriteAllBytesAsync(partial, outputFile.Bytes, ct).ConfigureAwait(false);
                 _o.Output.MarkState(job.WorkDir!, GenerationOutputFolder.StateFinished);
@@ -1623,6 +1779,13 @@ public sealed partial class GenerationService : IAsyncDisposable
         public A1111Model? A1111Model { get; init; }
         public string? ExplicitSampler { get; init; }
 
+        /// <summary>The cloud backend id when the job renders in the cloud, else null.</summary>
+        public string? CloudBackend { get; init; }
+        public double? CloudMaxCostUsd { get; init; }
+        public string? CloudState { get; set; }
+        public double? CostSoFarUsd { get; set; }
+        public string? CloudReason { get; set; }
+
         /// <summary>extend_from: the id given, and the file of that clip (read only; the new part is joined after it).</summary>
         public string? ExtendFromId { get; set; }
         public string? ExtendClipPath { get; set; }
@@ -1719,6 +1882,10 @@ public sealed partial class GenerationService : IAsyncDisposable
                         Joined = ExtendClipPath is not null && JoinPrevious ? Joined : null,
                     } : null,
                     Error = Error,
+                    Backend = Kind == ModelKinds.Video ? CloudBackend ?? Portal.AiHost.Core.Cloud.CloudBackendIds.Local : null,
+                    CloudState = CloudBackend is null ? null : CloudState,
+                    CostSoFarUsd = CloudBackend is null ? null : CostSoFarUsd ?? 0,
+                    Reason = CloudBackend is null ? null : CloudReason,
                 };
             }
         }

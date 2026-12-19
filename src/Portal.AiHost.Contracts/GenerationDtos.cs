@@ -221,6 +221,12 @@ public sealed class GenerationJobRequest
 
     /// <summary>Video with <c>container: "mp4"</c> only: seconds cut from the start of the finished clip.</summary>
     public double? TrimStartSeconds { get; set; }
+
+    /// <summary>Video only: <c>auto</c> (default: this PC if the job fits, else the cloud when it is ready), <c>local</c> or <c>cloud</c>.</summary>
+    public string? Backend { get; set; }
+
+    /// <summary>Video, cloud backend: refuse the job at submit when its estimated cost is above this many US dollars.</summary>
+    public double? MaxCostUsd { get; set; }
 }
 
 /// <summary>Values of <see cref="GenerationJobRequest.Priority"/> and the caps a draft applies to values the request sets.</summary>
@@ -257,6 +263,15 @@ public sealed class GenerationEstimate
 
     /// <summary><c>built_in_rate</c>: a fixed rate, not measured on this PC.</summary>
     public string Basis { get; init; } = "built_in_rate";
+
+    /// <summary>Video: the backend id the job would use (<c>local</c>, <c>cloud:runpod</c>, <c>cloud:fake</c>).</summary>
+    public string? Backend { get; init; }
+
+    /// <summary>Cloud backends only: the rough cost in US dollars (a conservative guess), else null.</summary>
+    public double? EstimatedCostUsd { get; init; }
+
+    /// <summary><c>built_in_rate</c> or <c>provider_quote</c>; null when there is no cost.</summary>
+    public string? CostBasis { get; init; }
 }
 
 /// <summary>Where the work runs, as planned against the memory left on this PC.</summary>
@@ -346,6 +361,18 @@ public sealed class GenerationJob
 
     /// <summary>Set when the state is failed (or cancelled by the host): the same body as an API error.</summary>
     public ApiErrorBody? Error { get; set; }
+
+    /// <summary>Video: the backend that ran or will run the job (<c>local</c>, <c>cloud:runpod</c>, <c>cloud:fake</c>).</summary>
+    public string? Backend { get; set; }
+
+    /// <summary>Cloud jobs: the provider's own state word (IN_QUEUE, IN_PROGRESS, COMPLETED ...).</summary>
+    public string? CloudState { get; set; }
+
+    /// <summary>Cloud jobs: what the job has cost so far, in US dollars.</summary>
+    public double? CostSoFarUsd { get; set; }
+
+    /// <summary>A failed or stopped cloud job: the honest cause, see <see cref="CloudFailureReasons"/>.</summary>
+    public string? Reason { get; set; }
 }
 
 /// <summary>The <c>generation</c> section of /host/status and /host/capabilities.</summary>
@@ -636,4 +663,47 @@ public sealed class UploadInfo
 
     /// <summary>Additive, audio uploads only: the length in seconds.</summary>
     public double? DurationS { get; set; }
+}
+
+/// <summary>Values of <see cref="GenerationJob.Reason"/> for cloud jobs.</summary>
+public static class CloudFailureReasons
+{
+    public const string NoKey = "no_key";
+    public const string NoEndpoint = "no_endpoint";
+    public const string Cap = "cap";
+    public const string ProviderFailed = "provider_failed";
+    public const string TimedOut = "timed_out";
+    public const string Cancelled = "cancelled";
+    public const string Disabled = "disabled";
+    public const string NoWorkflow = "no_workflow";
+}
+
+/// <summary>Values of <see cref="GenerationJobRequest.Backend"/>.</summary>
+public static class VideoBackendChoices
+{
+    public const string Auto = "auto";
+    public const string Local = "local";
+    public const string Cloud = "cloud";
+}
+
+/// <summary>Where a video job can run, one entry of <c>video.backends</c> in /host/capabilities.</summary>
+public sealed class VideoBackendInfo
+{
+    /// <summary><c>local</c>, <c>cloud:runpod</c> or <c>cloud:fake</c>.</summary>
+    public string Id { get; init; } = "";
+
+    public bool Available { get; init; }
+
+    /// <summary>Why it is not available (a short stable word such as no_key, cap, disabled); null while available.</summary>
+    public string? Reason { get; init; }
+
+    public double? PricePerGpuSecondUsd { get; init; }
+    public int MaxFrames { get; init; }
+    public int MaxSide { get; init; }
+}
+
+/// <summary>The <c>video</c> section of /host/capabilities.</summary>
+public sealed class VideoCapabilities
+{
+    public List<VideoBackendInfo> Backends { get; init; } = [];
 }

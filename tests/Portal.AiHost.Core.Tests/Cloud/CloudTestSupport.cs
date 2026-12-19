@@ -1,0 +1,164 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Text;
+using Portal.AiHost.Core.Cloud;
+using Portal.AiHost.Core.Tests.Backends;
+using Portal.AiHost.Core.Backends;
+
+namespace Portal.AiHost.Core.Tests.Cloud;
+
+/// <summary>A scripted RunPod: no network. Records every request (path, method, body) and never sees a real key.</summary>
+internal sealed class ScriptedRunPod : HttpMessageHandler
+{
+    public ConcurrentQueue<string> Statuses { get; } = new();
+    public string FinalStatus { get; set; } = "COMPLETED";
+    public double ExecutionMsPerStatus { get; set; } = 1000;
+    public string? OutputJson { get; set; }
+    public HttpStatusCode RunStatus { get; set; } = HttpStatusCode.OK;
+    public HttpStatusCode StatusStatus { get; set; } = HttpStatusCode.OK;
+    public List<(HttpMethod Method, string Path, string Body, string? Auth)> Calls { get; } = [];
+    private int _polls;
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var body = request.Content is null ? "" : await request.Content.ReadAsStringAsync(ct);
+        lock (Calls)
+        {
+            Calls.Add((request.Method, request.RequestUri!.AbsolutePath, body, request.Headers.Authorization?.ToString()));
+        }
+
+        var path = request.RequestUri!.AbsolutePath;
+        if (path.EndsWith("/run", StringComparison.Ordinal))
+        {
+            return Json(RunStatus, """{"id":"job-1","status":"IN_QUEUE"}""");
+        }
+
+        if (path.Contains("/cancel/", StringComparison.Ordinal))
+        {
+            return Json(HttpStatusCode.OK, """{"id":"job-1","status":"CANCELLED"}""");
+        }
+
+        if (path.Contains("/status/", StringComparison.Ordinal))
+        {
+            if (StatusStatus != HttpStatusCode.OK)
+            {
+                return Json(StatusStatus, "{}");
+            }
+
+            var n = Interlocked.Increment(ref _polls);
+            var status = Statuses.TryDequeue(out var s) ? s : FinalStatus;
+            var exec = status == "IN_QUEUE" ? 0 : ExecutionMsPerStatus * n;
+            var output = status == "COMPLETED" ? OutputJson ?? "null" : "null";
+            return Json(HttpStatusCode.OK, $$"""{"id":"job-1","status":"{{status}}","executionTime":{{exec.ToString(System.Globalization.CultureInfo.InvariantCulture)}},"output":{{output}}}""");
+        }
+
+        return Json(HttpStatusCode.NotFound, "{}");
+    }
+
+    public int CallsTo(string part) { lock (Calls) { return Calls.Count(c => c.Path.Contains(part, StringComparison.Ordinal)); } }
+
+    private static HttpResponseMessage Json(HttpStatusCode code, string json) =>
+        new(code) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+}
+
+/// <summary>A clock that moves forward by exactly the delay each timer asks for, so waits cost no real time.</summary>
+internal sealed class AutoAdvanceTime : TimeProvider
+{
+    private long _ticks = new DateTimeOffset(2026, 12, 19, 12, 0, 0, TimeSpan.Zero).UtcTicks;
+
+    public override DateTimeOffset GetUtcNow() => new(Interlocked.Read(ref _ticks), TimeSpan.Zero);
+
+    public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
+    {
+        Interlocked.Add(ref _ticks, dueTime.Ticks);
+        _ = Task.Run(() => callback(state));
+        return new NullTimer();
+    }
+
+    private sealed class NullTimer : ITimer
+    {
+        public bool Change(TimeSpan dueTime, TimeSpan period) => true;
+
+        public void Dispose()
+        {
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+}
+
+/// <summary>A temp data folder, a store pair and a service wired to a scripted RunPod.</summary>
+internal sealed class CloudRig : IDisposable
+{
+    public string Root { get; } = Path.Combine(Path.GetTempPath(), "cloud-rig-" + Guid.NewGuid().ToString("N"));
+    public ScriptedRunPod Handler { get; } = new();
+    public CloudRenderStore Store { get; }
+    public CloudSpendStore Spend { get; }
+    public CloudRenderService Service { get; }
+    public AutoAdvanceTime Time { get; } = new();
+    public HttpClient Http { get; }
+
+    public CloudRig(bool personal = true, bool fakeEnv = false, bool enable = true, string key = "rpa_TESTKEY_1234", string endpoint = "ep123",
+        Action<CloudRenderSettings>? tweak = null)
+    {
+        Directory.CreateDirectory(Root);
+        Store = new CloudRenderStore(Root);
+        Spend = new CloudSpendStore(Root, Time);
+        Http = new HttpClient(Handler);
+        var keys = new BackendStore(Root, new XorKeyProtector());
+        Service = new CloudRenderService(Store, Spend, keys, Http, () => FindFfmpeg(), new CloudRenderOptions
+        {
+            PersonalBuild = () => personal,
+            FakeFromEnvironment = () => fakeEnv,
+            PollInterval = TimeSpan.FromSeconds(1),
+            Time = Time,
+            Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromSeconds(2), RunDelay = TimeSpan.FromSeconds(2), Time = Time },
+        });
+        if (key.Length > 0)
+        {
+            Service.SaveKey(key);
+        }
+
+        Store.Update(s =>
+        {
+            s.Enabled = enable;
+            s.EndpointId = endpoint;
+            tweak?.Invoke(s);
+        });
+    }
+
+    public static string? FindFfmpeg()
+    {
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+        {
+            try
+            {
+                var p = Path.Combine(dir, "ffmpeg.exe");
+                if (File.Exists(p))
+                {
+                    return p;
+                }
+            }
+            catch (ArgumentException)
+            {
+            }
+        }
+
+        return null;
+    }
+
+    public static CloudRenderRequest Request(string prompt = "a lighthouse", int frames = 33) =>
+        new(new System.Text.Json.Nodes.JsonObject { ["1"] = new System.Text.Json.Nodes.JsonObject { ["class_type"] = "KSampler" } }, [], prompt, 512, 320, frames, 16, 8);
+
+    public void Dispose()
+    {
+        Http.Dispose();
+        try
+        {
+            Directory.Delete(Root, true); // this test's own temp folder
+        }
+        catch (IOException)
+        {
+        }
+    }
+}

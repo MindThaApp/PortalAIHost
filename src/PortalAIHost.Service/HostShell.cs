@@ -199,6 +199,11 @@ public sealed partial class HostShell : IAsyncDisposable
     private Portal.AiHost.Core.Backends.ExternalBackendHub? _externalBackends;
     private Portal.AiHost.Core.Remote.Peers.PeerHostHub? _peerHosts;
     public Portal.AiHost.Core.Backends.ComfyUi.ComfyUiBackend? ComfyUi { get; private set; }
+
+    /// <summary>The cloud video backend (personal build; off until the user adds a key, or the test provider is switched on).</summary>
+    public Portal.AiHost.Core.Cloud.CloudRenderService? CloudRender { get; private set; }
+
+    private System.Net.Http.HttpClient? _cloudHttp;
     public Portal.AiHost.Core.Backends.A1111.A1111Backend? A1111 { get; private set; }
     private SettingsStore<HostSettings> _settings = null!;
     private SafeModeMarker? _marker;
@@ -573,6 +578,14 @@ public sealed partial class HostShell : IAsyncDisposable
             {
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             });
+        _cloudHttp = new System.Net.Http.HttpClient(new System.Net.Http.SocketsHttpHandler { AllowAutoRedirect = false }) { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+        CloudRender = new Portal.AiHost.Core.Cloud.CloudRenderService(
+            new Portal.AiHost.Core.Cloud.CloudRenderStore(root),
+            new Portal.AiHost.Core.Cloud.CloudSpendStore(root),
+            new Portal.AiHost.Core.Backends.BackendStore(root, _o.BackendKeyProtector),
+            _cloudHttp,
+            () => (_o.MediaTools as Portal.AiHost.Engine.FfmpegRunner)?.ExePath,
+            new Portal.AiHost.Core.Cloud.CloudRenderOptions { Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line) });
         A1111 = new Portal.AiHost.Core.Backends.A1111.A1111Backend(
             new Portal.AiHost.Core.Backends.A1111.A1111Store(root),
             new Portal.AiHost.Core.Backends.A1111.A1111BackendOptions
@@ -1042,6 +1055,7 @@ public sealed partial class HostShell : IAsyncDisposable
         Guard(() => _externalBackends?.Dispose());
         Guard(() => _peerHosts?.Dispose());
         Guard(() => ComfyUi?.Dispose());
+        Guard(() => _cloudHttp?.Dispose());
         Guard(() => A1111?.Dispose());
         Guard(StopDashboard); // last: the final loaded time and unloads of the engines above are written too
 
@@ -1873,6 +1887,7 @@ public sealed partial class HostShell : IAsyncDisposable
                 Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),
             },
             ComfyUi = ComfyUi,
+            Cloud = CloudRender,
             A1111 = A1111,
             FallbackToLocal = () => _externalBackends?.FallbackToLocal == true,
             Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line),

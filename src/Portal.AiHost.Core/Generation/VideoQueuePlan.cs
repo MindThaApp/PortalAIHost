@@ -79,7 +79,7 @@ public static class VideoQueuePlan
     }
 
     public static GenerationEstimate Estimate(string model, string? priority, int width, int height, int steps, int frames, int fps,
-        double? trimStartSeconds)
+        double? trimStartSeconds, string? backend = null, Func<double, double?>? costOf = null)
     {
         var megapixels = (double)width * height / 1_000_000d;
         var seconds = Math.Round(megapixels * Math.Max(frames, 1) * Math.Max(steps, 1) * BuiltInSecondsPerUnit, 1);
@@ -95,6 +95,9 @@ public static class VideoQueuePlan
             OutputSeconds = OutputSeconds(frames, fps, trimStartSeconds),
             TrimStartSeconds = trimStartSeconds is > 0 ? trimStartSeconds : null,
             SecondsTotal = seconds,
+            Backend = backend,
+            EstimatedCostUsd = costOf?.Invoke(seconds),
+            CostBasis = costOf is null ? null : "built_in_rate",
         };
     }
 

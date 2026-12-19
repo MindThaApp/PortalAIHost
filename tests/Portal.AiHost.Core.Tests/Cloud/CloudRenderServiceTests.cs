@@ -1,0 +1,318 @@
+using System.Net;
+using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
+using Portal.AiHost.Core.Cloud;
+using Xunit;
+
+namespace Portal.AiHost.Core.Tests.Cloud;
+
+public sealed class CloudRenderServiceTests
+{
+    private static CloudRunInput Input(double? maxCost = null, string prompt = "a lighthouse") =>
+        new(CloudRig.Request(prompt), 0.01, maxCost);
+
+    private static readonly Action<CloudRunUpdate> Ignore = _ => { };
+
+    private static void Script(ScriptedRunPod h, params string[] statuses)
+    {
+        foreach (var s in statuses)
+        {
+            h.Statuses.Enqueue(s);
+        }
+    }
+
+    private static string OutputWithMp4()
+    {
+        var mp4 = new byte[64];
+        System.Text.Encoding.ASCII.GetBytes("ftypisom").CopyTo(mp4, 4);
+        return $$"""{"images":[{"filename":"c.mp4","type":"base64","data":"{{Convert.ToBase64String(mp4)}}"}]}""";
+    }
+
+    [Fact]
+    public async Task A_job_runs_queue_progress_complete_and_the_spend_is_recorded_once()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.OutputJson = OutputWithMp4();
+        Script(rig.Handler, "IN_QUEUE", "IN_PROGRESS", "COMPLETED");
+        var seen = new List<string>();
+        var file = await rig.Service.RunAsync(Input(), u => seen.Add(u.RawState), CancellationToken.None);
+        Assert.Equal(".mp4", file.Extension);
+        Assert.Equal(["IN_QUEUE", "IN_PROGRESS", "COMPLETED"], seen);
+        Assert.Equal(3 * 0.0008, rig.Spend.SpentToday(), 6); // 3 s of GPU time at the saved price
+        Assert.Equal(1, rig.Handler.CallsTo("/run"));
+        Assert.Equal(0, rig.Handler.CallsTo("/cancel/"));
+    }
+
+    [Fact]
+    public async Task A_job_that_passes_the_per_job_cap_is_cancelled_with_reason_cap()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.0008; });
+        rig.Handler.ExecutionMsPerStatus = 10_000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.True(rig.Spend.SpentToday() > 0.01);
+    }
+
+    [Fact]
+    public async Task The_request_can_lower_the_cap_but_never_raise_it()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.0008; });
+        rig.Handler.ExecutionMsPerStatus = 10_000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        // A request asking for 100 dollars still runs under the saved 0.01 cap.
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(maxCost: 100), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+    }
+
+    [Fact]
+    public async Task A_job_that_would_pass_the_day_cap_is_cancelled()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
+        rig.Spend.Add(9.95);
+        rig.Handler.ExecutionMsPerStatus = 1000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+    }
+
+    [Fact]
+    public async Task A_job_stuck_in_the_queue_is_cancelled_after_the_idle_time()
+    {
+        using var rig = new CloudRig(tweak: s => s.IdleCancelSeconds = 30);
+        rig.Handler.FinalStatus = "IN_QUEUE";
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.TimedOut, ex.Reason);
+        Assert.Contains("30 seconds", ex.Message);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.Equal(0, rig.Spend.SpentToday());
+    }
+
+    [Fact]
+    public async Task Cancelling_the_job_cancels_it_at_the_provider_too()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        using var cts = new CancellationTokenSource();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            rig.Service.RunAsync(Input(), u => { if (u.RawState == "IN_PROGRESS") { cts.Cancel(); } }, cts.Token));
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        Assert.True(rig.Spend.SpentToday() > 0); // the GPU time already used is still counted
+    }
+
+    [Fact]
+    public async Task A_provider_that_fails_three_jobs_in_a_row_flips_the_state_and_a_success_flips_it_back()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.FinalStatus = "FAILED";
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+            var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+            Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        }
+
+        Assert.Equal(CloudBackendState.ProviderFailing, rig.Service.State().State);
+        Assert.Null(rig.Service.ActiveProvider());
+        Assert.Contains("failed the last 3 jobs", rig.Service.State().StatusLine);
+
+        rig.Service.ResetHealth(); // what the Test connection button does after a good answer
+        Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+    }
+
+    [Fact]
+    public async Task A_cap_a_cancel_and_an_idle_cancel_are_not_counted_as_a_failing_provider()
+    {
+        using var rig = new CloudRig(tweak: s => s.IdleCancelSeconds = 30);
+        rig.Handler.FinalStatus = "IN_QUEUE";
+        for (var i = 0; i < 4; i++)
+        {
+            await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        }
+
+        Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+    }
+
+    [Fact]
+    public async Task A_refused_key_during_a_run_counts_as_a_failure_with_the_key_reason()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.RunStatus = HttpStatusCode.Unauthorized;
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.NoKey, ex.Reason);
+        Assert.DoesNotContain("rpa_TESTKEY", ex.ToString());
+    }
+
+    [Fact]
+    public void Choose_follows_the_request_and_the_state()
+    {
+        using var rig = new CloudRig();
+        Assert.Equal("local", rig.Service.Choose(null, localCanRun: true));
+        Assert.Equal("local", rig.Service.Choose("auto", localCanRun: true));
+        Assert.Equal("cloud:runpod", rig.Service.Choose("auto", localCanRun: false));
+        Assert.Equal("cloud:runpod", rig.Service.Choose("cloud", localCanRun: true));
+        Assert.Equal("local", rig.Service.Choose("local", localCanRun: false));
+        var bad = Assert.Throws<ApiException>(() => rig.Service.Choose("moon", true));
+        Assert.Equal(ErrorCodes.InvalidRequest, bad.Code);
+    }
+
+    [Fact]
+    public void Choose_cloud_when_the_cloud_is_not_ready_gives_the_honest_reason_and_auto_falls_back_to_local()
+    {
+        using var rig = new CloudRig(key: "");
+        var ex = Assert.Throws<ApiException>(() => rig.Service.Choose("cloud", true));
+        Assert.Equal(ErrorCodes.BackendUnavailable, ex.Code);
+        Assert.Contains("No RunPod key", ex.Message);
+        Assert.Equal("no_key", ex.Details!["reason"].GetString());
+        Assert.Equal("local", rig.Service.Choose("auto", localCanRun: false));
+    }
+
+    [Fact]
+    public void Choose_cloud_when_the_day_cap_is_used_up_is_a_cap_refusal()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.Add(11);
+        var ex = Assert.Throws<ApiException>(() => rig.Service.Choose("cloud", false));
+        Assert.Equal(ErrorCodes.CloudCapReached, ex.Code);
+        Assert.Equal("cap", ex.Details!["reason"].GetString());
+    }
+
+    [Fact]
+    public void The_store_build_refuses_cloud_as_a_disabled_feature()
+    {
+        using var rig = new CloudRig(personal: false);
+        var ex = Assert.Throws<ApiException>(() => rig.Service.Choose("cloud", true));
+        Assert.Equal(ErrorCodes.FeatureDisabled, ex.Code);
+        Assert.Equal("local", rig.Service.Choose("auto", false));
+        var backends = rig.Service.Backends(true, 241, 2048);
+        Assert.Equal("local", Assert.Single(backends).Id);
+    }
+
+    [Fact]
+    public void Capabilities_list_this_pc_and_the_cloud_with_price_limits_and_the_reason_when_off()
+    {
+        using var rig = new CloudRig(enable: false);
+        var list = rig.Service.Backends(localAvailable: false, 241, 2048);
+        Assert.Equal(2, list.Count);
+        Assert.Equal("local", list[0].Id);
+        Assert.False(list[0].Available);
+        Assert.Equal("no_model", list[0].Reason);
+        Assert.Equal("cloud:runpod", list[1].Id);
+        Assert.False(list[1].Available);
+        Assert.Equal("disabled", list[1].Reason);
+        Assert.Equal(0.0008, list[1].PricePerGpuSecondUsd);
+        Assert.Equal(241, list[1].MaxFrames);
+        Assert.Equal(1280, list[1].MaxSide);
+
+        rig.Store.Update(s => s.Enabled = true);
+        Assert.True(rig.Service.Backends(true, 241, 2048)[1].Available);
+    }
+
+    [Fact]
+    public void Submit_caps_refuse_a_job_over_the_per_job_or_per_day_cap_with_reason_cap()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 1; s.MaxDayUsd = 5; });
+        rig.Service.CheckCaps(0.5, null);
+        var job = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(1.5, null));
+        Assert.Equal(ErrorCodes.CloudCapReached, job.Code);
+        Assert.Contains("per-job cap", job.Message);
+        var request = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(0.5, 0.25));
+        Assert.Equal(ErrorCodes.CloudCapReached, request.Code);
+        rig.Spend.Add(4.8);
+        var day = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(0.5, null));
+        Assert.Contains("today's cap", day.Message);
+        Assert.Equal("cap", day.Details!["reason"].GetString());
+    }
+
+    [Fact]
+    public void Limits_refuse_more_frames_or_pixels_than_the_capabilities_promise()
+    {
+        using var rig = new CloudRig();
+        rig.Service.CheckLimits(1280, 720, 241);
+        Assert.Equal(ErrorCodes.UnsupportedParameter, Assert.Throws<ApiException>(() => rig.Service.CheckLimits(1280, 720, 242)).Code);
+        Assert.Equal(ErrorCodes.UnsupportedParameter, Assert.Throws<ApiException>(() => rig.Service.CheckLimits(1920, 1080, 33)).Code);
+    }
+
+    [Fact]
+    public void The_cost_estimate_is_seconds_times_the_saved_price_and_absent_in_the_store_build()
+    {
+        using var rig = new CloudRig();
+        Assert.Equal(0.8, rig.Service.EstimateCostUsd(1000));
+        using var store = new CloudRig(personal: false);
+        Assert.Null(store.Service.EstimateCostUsd(1000));
+    }
+
+    [Fact]
+    public async Task Test_connection_accepts_a_404_for_the_made_up_job_and_refuses_a_bad_key()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.StatusStatus = HttpStatusCode.NotFound;
+        Assert.True((await rig.Service.TestAsync(CancellationToken.None)).Ok);
+        rig.Handler.StatusStatus = HttpStatusCode.Unauthorized;
+        var (ok, message) = await rig.Service.TestAsync(CancellationToken.None);
+        Assert.False(ok);
+        Assert.Equal("The provider refused the key.", message);
+        rig.Handler.StatusStatus = HttpStatusCode.BadGateway;
+        Assert.Contains("502", (await rig.Service.TestAsync(CancellationToken.None)).Message);
+    }
+
+    [Fact]
+    public async Task Test_connection_without_a_key_makes_no_call_and_repeats_the_state_line()
+    {
+        using var rig = new CloudRig(key: "");
+        var (ok, message) = await rig.Service.TestAsync(CancellationToken.None);
+        Assert.False(ok);
+        Assert.Contains("No RunPod key", message);
+        Assert.Empty(rig.Handler.Calls);
+    }
+
+    [Fact]
+    public void The_key_is_stored_protected_and_never_in_the_settings_file_or_a_status_line()
+    {
+        using var rig = new CloudRig(key: "rpa_PLAINTEXT_KEY_777");
+        var file = File.ReadAllText(Path.Combine(rig.Root, CloudRenderStore.FileName));
+        Assert.DoesNotContain("PLAINTEXT_KEY", file);
+        Assert.Contains("key_protected", file);
+        Assert.DoesNotContain("PLAINTEXT_KEY", rig.Service.State().StatusLine);
+        Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+        rig.Service.ClearKey();
+        Assert.Equal(CloudBackendState.NoKey, rig.Service.State().State);
+    }
+
+    [Fact]
+    public void A_key_that_is_too_long_or_has_spaces_is_refused_and_not_saved()
+    {
+        using var rig = new CloudRig(key: "");
+        Assert.Throws<ApiException>(() => rig.Service.SaveKey("has space"));
+        Assert.Throws<ApiException>(() => rig.Service.SaveKey(new string('a', 600)));
+        Assert.Equal(CloudBackendState.NoKey, rig.Service.State().State);
+    }
+
+    [Fact]
+    public void A_hand_edited_settings_file_cannot_switch_the_caps_off()
+    {
+        using var rig = new CloudRig();
+        File.WriteAllText(Path.Combine(rig.Root, CloudRenderStore.FileName),
+            """{"schema_version":1,"settings":{"enabled":true,"endpoint_id":"../x","max_job_usd":1e99,"max_day_usd":-5,"price_per_gpu_second_usd":-1,"idle_cancel_seconds":0}}""");
+        var s = new CloudRenderStore(rig.Root).Snapshot();
+        Assert.Equal("", s.EndpointId);
+        Assert.Equal(1000, s.MaxJobUsd);
+        Assert.Equal(0.01, s.MaxDayUsd);
+        Assert.Equal(0, s.PricePerGpuSecondUsd);
+        Assert.Equal(30, s.IdleCancelSeconds);
+    }
+
+    [Fact]
+    public void The_spend_ledger_adds_per_day_survives_a_reload_and_ignores_nonsense()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.Add(1.25);
+        rig.Spend.Add(double.NaN);
+        rig.Spend.Add(-3);
+        rig.Spend.Add(0.5);
+        Assert.Equal(1.75, rig.Spend.SpentToday(), 6);
+        Assert.Equal(1.75, new CloudSpendStore(rig.Root, rig.Time).SpentToday(), 6);
+    }
+}
