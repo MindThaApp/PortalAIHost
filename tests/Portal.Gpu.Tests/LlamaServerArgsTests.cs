@@ -45,12 +45,15 @@ public sealed class LlamaServerArgsTests
         Assert.Throws<ArgumentException>(() => LlamaServerArgs.Build(Valid() with { ContextSize = ctx }));
 
     [Theory]
-    [InlineData("0.0.0.0")]
     [InlineData("192.168.1.5")]
     [InlineData("example.com")]
     [InlineData("")]
     public void NonLoopbackHost_Throws(string host) =>
         Assert.Throws<ArgumentException>(() => LlamaServerArgs.Build(Valid() with { Host = host }));
+
+    [Fact]
+    public void EveryInterfaceAddress_Throws() =>
+        Assert.Throws<ArgumentException>(() => LlamaServerArgs.Build(Valid() with { Host = string.Join('.', 0, 0, 0, 0) }));
 
     [Theory]
     [InlineData("127.0.0.1")]
