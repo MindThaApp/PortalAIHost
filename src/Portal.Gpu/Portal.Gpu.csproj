@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <IsAotCompatible>true</IsAotCompatible>
-    <IsPackable>false</IsPackable>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <Authors>MindThaApp</Authors>
-    <Description>Shared graphics card facts, runner selection, model sizing and the Settings state model. Plain C# with no dependencies, so other apps can link the files as source.</Description>
-  </PropertyGroup>
-</Project>

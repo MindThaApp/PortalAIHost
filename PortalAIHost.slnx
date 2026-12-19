@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Portal.AiHost.Contracts/Portal.AiHost.Contracts.csproj" />
-    <Project Path="src/Portal.Gpu/Portal.Gpu.csproj" />
+    <Project Path="src/Portal.LocalRunner/Portal.LocalRunner.csproj" />
     <Project Path="src/Portal.AiHost.Core/Portal.AiHost.Core.csproj" />
     <Project Path="src/Portal.AiHost.Models/Portal.AiHost.Models.csproj" />
     <Project Path="src/Portal.AiHost.Models.Windows/Portal.AiHost.Models.Windows.csproj" />
