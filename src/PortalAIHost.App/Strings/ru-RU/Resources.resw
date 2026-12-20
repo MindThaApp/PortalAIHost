@@ -187,10 +187,12 @@
   <data name="Vm_Later" xml:space="preserve"><value>Решить позже</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Отправить это видеозадание в облако за {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} хочет создать видео на арендованном облачном GPU. Показанная цена — около {1}. Ничего не отправляется и не списывается, пока вы не подтвердите.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Приложение задало для этого задания лимит {0}.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Это задание может стоить не более {0}; на этом оно останавливается.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Облако: загружает ваш запрос и изображения.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Отправить и оплатить</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Не отправлять</value></data>
+  <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>Задание не отправлено</value></data>
+  <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Ничего не отправлено и ничего не списано. {0}</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Не выгружать модель</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Через 5 минут</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Через 10 минут</value></data>

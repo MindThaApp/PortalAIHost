@@ -187,10 +187,12 @@
   <data name="Vm_Later" xml:space="preserve"><value>稍後決定</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>以 {0} 傳送此雲端影片工作？</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} 想在租用的雲端 GPU 上轉譯影片。顯示的價格約為 {1}。在你確認之前，不會傳送或收費。</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>應用程式為此工作設定了 {0} 的上限。</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>此工作最多花費 {0}，達到該金額即停止。</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>雲端：會上傳你的提示詞和圖片。</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>傳送並付款</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>不傳送</value></data>
+  <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>工作未傳送</value></data>
+  <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>未傳送任何內容，也未收費。{0}</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>讓模型保持載入</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5 分鐘後</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10 分鐘後</value></data>

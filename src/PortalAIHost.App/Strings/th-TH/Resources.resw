@@ -187,10 +187,12 @@
   <data name="Vm_Later" xml:space="preserve"><value>ตัดสินใจภายหลัง</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>ส่งงานวิดีโอบนคลาวด์นี้ในราคา {0} หรือไม่</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} ต้องการเรนเดอร์วิดีโอบน GPU คลาวด์ที่เช่า ราคาที่แสดงประมาณ {1} จะไม่มีการส่งหรือเรียกเก็บเงินจนกว่าคุณจะยืนยัน</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>แอปตั้งวงเงิน {0} สำหรับงานนี้</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>งานนี้มีค่าใช้จ่ายสูงสุด {0} และจะหยุดที่ค่านั้น</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>คลาวด์: อัปโหลดพรอมต์และรูปภาพของคุณ</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>ส่งและชำระเงิน</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>ไม่ส่ง</value></data>
+  <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>งานไม่ได้ถูกส่ง</value></data>
+  <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>ไม่มีการส่งและไม่มีการเรียกเก็บเงิน {0}</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>คงโมเดลไว้ในหน่วยความจำ</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>หลังจาก 5 นาที</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>หลังจาก 10 นาที</value></data>

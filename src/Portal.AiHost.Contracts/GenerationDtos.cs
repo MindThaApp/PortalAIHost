@@ -688,6 +688,9 @@ public static class CloudFailureReasons
 
     /// <summary>The owner did not confirm the shown price in time; nothing was sent to the provider and nothing was charged.</summary>
     public const string ConfirmationExpired = "confirmation_expired";
+
+    /// <summary>The provider, the price or the cap changed after the owner confirmed; nothing was sent and nothing was charged. Submit again to confirm the new price.</summary>
+    public const string ConfirmationStale = "confirmation_stale";
     public const string Cancelled = "cancelled";
     public const string Disabled = "disabled";
     public const string NoWorkflow = "no_workflow";

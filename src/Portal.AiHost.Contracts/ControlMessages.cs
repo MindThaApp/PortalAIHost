@@ -513,7 +513,7 @@ public sealed class CloudConfirmRequest
     /// <summary>The price shown, in US dollars. Confirming sends this figure back; a different current price is refused.</summary>
     public double EstimateUsd { get; set; }
 
-    /// <summary>The per-request cap the app asked for, when it set one.</summary>
+    /// <summary>The most this job can cost, in US dollars: the job is stopped at this figure whatever the run time turns out to be.</summary>
     public double? MaxCostUsd { get; set; }
 
     public DateTimeOffset ExpiresAt { get; set; }

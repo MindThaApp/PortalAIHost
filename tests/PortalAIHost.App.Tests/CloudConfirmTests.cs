@@ -89,4 +89,46 @@ public sealed class CloudConfirmTests
         Assert.Empty(rig.Host.CloudConfirmed);
         Assert.Equal(1, rig.Shell.CloudConfirm.PendingCount);
     }
+
+    [Fact]
+    public async Task A_confirm_that_does_not_reach_a_waiting_job_is_reported_not_taken_for_a_send()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        var reasons = new List<string>();
+        rig.Shell.CloudConfirm.ConfirmFailed += reasons.Add;
+        rig.Shell.CloudConfirm.Presenter = _ => Task.FromResult<bool?>(true);
+        await rig.Shell.InitializeAsync();
+
+        rig.Host.CloudWaiting.Clear();
+        rig.Shell.CloudConfirm.Enqueue(new Portal.AiHost.Contracts.Control.CloudConfirmRequest
+        {
+            JobId = "gone", EstimateUsd = 0.1, ExpiresAt = DateTimeOffset.UtcNow.AddMinutes(5),
+        });
+        await rig.Shell.CloudConfirm.PumpAsync();
+
+        Assert.Single(reasons);
+        Assert.Empty(rig.Host.CloudConfirmed);
+    }
+
+    [Fact]
+    public async Task A_prompt_postponed_or_not_shown_comes_back_while_the_job_still_waits()
+    {
+        using var rig = new Rig(FakeScenario.Loaded);
+        rig.Shell.CloudConfirm.ReaskDelay = TimeSpan.FromMilliseconds(20);
+        var calls = 0;
+        rig.Shell.CloudConfirm.Presenter = _ =>
+        {
+            calls++;
+            if (calls == 1) throw new InvalidOperationException("no window");
+            return Task.FromResult<bool?>(calls == 2 ? null : true);
+        };
+        await rig.Shell.InitializeAsync();
+        rig.Host.RaiseCloudConfirm("job-1", 0.12);
+        await rig.Shell.CloudConfirm.PumpAsync();
+
+        for (var i = 0; i < 200 && rig.Host.CloudConfirmed.Count == 0; i++) await Task.Delay(20);
+
+        Assert.Equal(3, calls);
+        Assert.Equal(new[] { ("job-1", 0.12) }, rig.Host.CloudConfirmed);
+    }
 }
