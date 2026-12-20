@@ -106,6 +106,7 @@ public static class ErrorCodes
 
     /// <summary>The routing policy, a missing cloud key or price, or the monthly cloud cap leaves no place to run the request; the message names which.</summary>
     public const string CloudRoutingBlocked = "cloud_routing_blocked";
+
     /// <summary>POST .../confirm over the API: a cloud job is confirmed in the Host window only, never with an API token.</summary>
     public const string ConfirmationRequiredInHost = "confirmation_required_in_host";
 
