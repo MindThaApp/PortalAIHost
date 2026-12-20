@@ -110,10 +110,11 @@ if ($AllowMissingHelpers -and -not ($Store -and $PlaceholderIdentity)) { throw '
 Assert-HardenedBuildConfiguration -Repo $repo
 $manifestFacts = Assert-ReswAndManifestParity -Repo $repo -RequireLogos:$Store
 $jsonCount = Assert-LockAndCatalogueJson -Repo $repo
-# Fail early (before the slow publishes) when the x64 helpers are missing. The voice helper is built by prepare-voice.ps1
+# Fail early (before the slow publishes) when the fetched x64 helper (ffmpeg) is missing. The upscale and vision helpers are
+# built from source further down when absent, and are checked right after that build. The voice helper is built by prepare-voice.ps1
 # during the build, so it is checked after that step instead.
 if ($Arch -contains 'x64') {
-    Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('upscale', 'vision', 'ffmpeg')
+    Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('ffmpeg')
 }
 $identity = $m.SelectSingleNode('/f:Package/f:Identity', $ns)
 $effName = if ($IdentityName) { $IdentityName } else { $identity.GetAttribute('Name') }
@@ -338,6 +339,7 @@ try {
             if ($Store) { & (Join-Path $PSScriptRoot 'check-vision-licences.ps1') -Layout $layout }
         }
         elseif ($a -eq 'x64') { Write-Warning 'engine\vision\portal-vision.exe is missing: this package has no face analysis (run scripts\build-vision.ps1).' }
+        if ($a -eq 'x64') { Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('upscale', 'vision') }
 
         # engine\ffmpeg\ (fetched by scripts\fetch-ffmpeg.ps1; x64 only): MP4 conversion, last-frame pictures, joins, MP3 samples.
         # Without it those features report themselves off.

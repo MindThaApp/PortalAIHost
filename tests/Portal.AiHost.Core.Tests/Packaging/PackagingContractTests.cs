@@ -584,6 +584,9 @@ public sealed class PackagingContractTests : IDisposable
         var script = File.ReadAllText(Path.Combine(RepoRoot(), "scripts", "build-msix.ps1"));
         Assert.Matches(@"portal-upscale\.exe'\)\)\) \{[^}]*build-upscale\.ps1", script);
         Assert.Matches(@"portal-vision\.exe'\)\)\) \{[^}]*build-vision\.ps1", script);
+        // The early check must not demand helpers the script builds itself; they are checked after the build step.
+        Assert.DoesNotContain("-Check @('upscale', 'vision', 'ffmpeg')", script);
+        Assert.Contains("-Check @('upscale', 'vision')", script);
     }
 
     [Fact]
