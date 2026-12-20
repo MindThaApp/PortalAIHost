@@ -499,6 +499,9 @@ public sealed class CloudJobConfirm
 {
     public string JobId { get; set; } = "";
     public double EstimateUsd { get; set; }
+
+    /// <summary>The ceiling the owner was shown (<see cref="CloudConfirmRequest.MaxCostUsd"/>). Required to confirm: a different current ceiling is refused.</summary>
+    public double? MaxCostUsd { get; set; }
 }
 
 /// <summary>A cloud video job waiting for the owner: what it is, where it would run and the price the owner must confirm.</summary>

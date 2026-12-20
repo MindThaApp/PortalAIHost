@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>稍后决定</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>以 {0} 发送此云端视频任务？</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} 想在租用的云端 GPU 上渲染视频。显示的价格约为 {1}。在你确认之前，不会发送或收费。</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>此任务最多花费 {0}，到达该金额即停止。</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>大约在 {0} 时停止；服务商的实际计费可能略有出入。</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>云端：会上传你的提示词和图片。</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>发送并付款</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>不发送</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>任务未发送</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>未发送任何内容，也未收费。{0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>请检查任务</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>你的回答可能没有送达主机，因此任务可能已确认，也可能没有。请在发起它的应用中查看状态。</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>保持模型加载</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5 分钟后</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10 分钟后</value></data>

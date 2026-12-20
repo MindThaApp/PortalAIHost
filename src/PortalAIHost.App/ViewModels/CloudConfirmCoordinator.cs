@@ -34,6 +34,9 @@ public sealed class CloudConfirmCoordinator
     /// <summary>Raised when an answer did not reach a job (expired, cancelled, cap reached, host gone): the owner must not believe it was sent. Argument: the reason in the host's words.</summary>
     public event Action<string>? ConfirmFailed;
 
+    /// <summary>Raised when the connection to the Host dropped after the answer was sent: the job may or may not have been confirmed.</summary>
+    public event Action? ConfirmUncertain;
+
     /// <summary>The request on screen now, or null.</summary>
     public CloudConfirmRequest? Current { get; private set; }
 
@@ -99,7 +102,7 @@ public sealed class CloudConfirmCoordinator
                 if (answer is null) _ = ReaskLaterAsync(next);
                 try
                 {
-                    if (answer == true) await _host.ConfirmCloudJobAsync(next.JobId, next.EstimateUsd, _ct).ConfigureAwait(false);
+                    if (answer == true) await _host.ConfirmCloudJobAsync(next.JobId, next.EstimateUsd, next.MaxCostUsd ?? 0, _ct).ConfigureAwait(false);
                     else if (answer == false) await _host.DeclineCloudJobAsync(next.JobId, _ct).ConfigureAwait(false);
                 }
                 catch (HostRequestException ex) when (ex.Code == ErrorCodes.PriceChanged)
@@ -112,9 +115,13 @@ public sealed class CloudConfirmCoordinator
                     // Expired, cancelled, or over a cap now: nothing was sent. Say so, so the answer is not taken for a send.
                     ConfirmFailed?.Invoke(ex.Message);
                 }
-                catch (Exception ex) when (ex is HostUnavailableException or OperationCanceledException or IOException)
+                catch (Exception ex) when (ex is HostUnavailableException or IOException)
                 {
-                    ConfirmFailed?.Invoke(ex.Message);
+                    ConfirmUncertain?.Invoke();
+                }
+                catch (OperationCanceledException)
+                {
+                    // The window is closing.
                 }
             }
         }

@@ -31,7 +31,12 @@ public sealed class CloudRenderOptions
 public sealed record CloudRunUpdate(string RawState, double CostSoFarUsd, double? Fraction);
 
 /// <summary>What one cloud run needs.</summary>
-public sealed record CloudRunInput(CloudRenderRequest Request, double EstimatedCostUsd, double? MaxCostUsd);
+public sealed record CloudRunInput(CloudRenderRequest Request, double EstimatedCostUsd, double? MaxCostUsd)
+{
+    /// <summary>What the owner confirmed: when set, the run is refused unless the active provider and its price per GPU second are exactly these.</summary>
+    public string? ExpectedBackend { get; init; }
+    public double? ExpectedPricePerGpuSecondUsd { get; init; }
+}
 
 /// <summary>
 /// The cloud video backend: which provider is active, whether it may take a job (state model, caps), the run itself
@@ -300,6 +305,12 @@ public sealed class CloudRenderService
 
         var s = _store.Snapshot();
         var price = provider.PricePerGpuSecondUsd ?? s.PricePerGpuSecondUsd;
+        if (input.ExpectedBackend is not null && (input.ExpectedBackend != ActiveId ||
+            (input.ExpectedPricePerGpuSecondUsd is { } expectedPrice && Math.Abs(expectedPrice - price) > 1e-9)))
+        {
+            throw new CloudProviderException(CloudFailureReasons.ConfirmationStale, "The provider or the price changed after the owner confirmed.");
+        }
+
         var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
         var spentBefore = _spend.SpentToday();
         var started = _o.Time.GetUtcNow();

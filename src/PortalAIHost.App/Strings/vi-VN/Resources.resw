@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Quyết định sau</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Gửi tác vụ video đám mây này với giá {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} muốn kết xuất video trên GPU đám mây thuê. Giá hiển thị khoảng {1}. Sẽ không có gì được gửi hoặc tính phí cho đến khi bạn xác nhận.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Tác vụ này tốn tối đa {0}; sẽ dừng ở mức đó.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Sẽ dừng ở khoảng {0}; hóa đơn của nhà cung cấp có thể lệch đôi chút.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Đám mây: tải lên lời nhắc và hình ảnh của bạn.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Gửi và thanh toán</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Không gửi</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>Tác vụ chưa được gửi</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Không có gì được gửi và không bị tính phí. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Kiểm tra tác vụ</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Câu trả lời của bạn có thể chưa đến Host, nên tác vụ có thể đã hoặc chưa được xác nhận. Hãy xem trạng thái trong ứng dụng đã yêu cầu nó.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Giữ mô hình được tải</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Sau 5 phút</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Sau 10 phút</value></data>
