@@ -344,6 +344,7 @@ F1: 정보</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Portal AI Host 정보</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host 버전 {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>무료예요. 계정이나 구매가 필요 없어요.</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>버전을 복사했어요.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>버전 복사</value></data>

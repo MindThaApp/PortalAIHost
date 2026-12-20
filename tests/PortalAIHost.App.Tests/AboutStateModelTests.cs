@@ -112,6 +112,30 @@ public sealed class AboutStateModelTests
     }
 
     [Fact]
+    public void ViewModel_StoreBuild_HasNoBuildLine_AndCopyTextIsUnchanged()
+    {
+        var copied = "";
+        var vm = new AboutViewModel(new FakeStrings(), t => copied = t, dataFolderExists: () => true);
+        Assert.False(vm.HasBuildLine);
+        Assert.Equal("", vm.BuildLine);
+        vm.CopyVersionCommand.Execute(null);
+        Assert.DoesNotContain("Vm_AboutPersonalBuild", copied);
+    }
+
+    [Fact]
+    public void ViewModel_PersonalBuild_ShowsCommitAndDate_AndCopiesThem()
+    {
+        var copied = "";
+        var vm = new AboutViewModel(new FakeStrings(), t => copied = t, dataFolderExists: () => true,
+            personalCommit: "33453295", personalBuildDate: "2026-12-20");
+        Assert.True(vm.HasBuildLine);
+        Assert.Equal("Vm_AboutPersonalBuild 33453295 2026-12-20", vm.BuildLine);
+        vm.CopyVersionCommand.Execute(null);
+        Assert.Contains("33453295", copied);
+        Assert.Contains("2026-12-20", copied);
+    }
+
+    [Fact]
     public void ViewModel_CopyFailure_ReportsClipboardBusy_AndRetryRecovers()
     {
         var shouldFail = true;

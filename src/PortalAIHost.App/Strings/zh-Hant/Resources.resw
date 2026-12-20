@@ -344,6 +344,7 @@ F1: 關於</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>關於 Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host 版本 {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>免費。不需要帳戶或購買。</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>已複製版本。</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>複製版本</value></data>

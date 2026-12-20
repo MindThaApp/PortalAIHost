@@ -344,6 +344,7 @@ F1: जानकारी</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Portal AI Host के बारे में</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host संस्करण {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>मुफ़्त। किसी खाते या खरीदारी की ज़रूरत नहीं है।</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>संस्करण कॉपी किया गया।</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>संस्करण कॉपी करें</value></data>

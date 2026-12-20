@@ -344,6 +344,7 @@ F1: Tentang</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Tentang Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host versi {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Gratis. Tidak perlu akun atau pembelian.</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Versi disalin.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Salin versi</value></data>

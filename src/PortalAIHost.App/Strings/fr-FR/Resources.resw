@@ -344,6 +344,7 @@ F1 : À propos</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>À propos de Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Version de Portal AI Host {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Gratuit. Aucun compte ni achat n’est nécessaire.</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Version copiée.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Copier la version</value></data>

@@ -60,7 +60,12 @@ foreach ($d in $appDir, $svcDir, $mcpDir) {
     if (-not (Test-Path -LiteralPath $d)) { throw "Required project folder missing: $d" }
 }
 
-if ($PersonalBuild) { $env:PersonalBuild = 'true' }
+if ($PersonalBuild) {
+    $env:PersonalBuild = 'true'
+    # Shown in About and the tray tooltip so the build says what it is.
+    $env:PersonalBuildCommit = (git -C $PSScriptRoot rev-parse --short HEAD 2>$null)
+    $env:PersonalBuildDate = (Get-Date -Format 'yyyy-MM-dd')
+}
 if ($Tidy -and (-not $TidyHelper -or -not (Test-Path -LiteralPath $TidyHelper) -or -not $Version)) { throw '-Tidy needs -TidyHelper (existing script) and -Version.' }
 
 if ($DryRun) {

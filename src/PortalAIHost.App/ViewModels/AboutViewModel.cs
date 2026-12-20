@@ -26,7 +26,9 @@ public sealed partial class AboutViewModel : ObservableObject
         Action<string> copyToClipboard,
         Func<bool>? dataFolderExists = null,
         bool isPortableMode = false,
-        Action? openDataFolder = null)
+        Action? openDataFolder = null,
+        string personalCommit = "",
+        string personalBuildDate = "")
     {
         _s = strings;
         _copy = copyToClipboard;
@@ -34,6 +36,8 @@ public sealed partial class AboutViewModel : ObservableObject
         _isPortableMode = isPortableMode;
         _openDataFolder = openDataFolder;
         VersionLine = _s.Format("Vm_AboutVersion", Links.AppVersion);
+        // Empty for Store builds: the Store About page stays exactly as it was.
+        BuildLine = string.IsNullOrEmpty(personalCommit) ? "" : _s.Format("Vm_AboutPersonalBuild", personalCommit, personalBuildDate);
         LicenceState = _s.Get("Vm_AboutLicenceState");
         LlamaLicence = _s.Get("Vm_LlamaLicence");
         ThirdParty = _s.Get("Vm_ThirdParty");
@@ -41,6 +45,11 @@ public sealed partial class AboutViewModel : ObservableObject
     }
 
     public string VersionLine { get; }
+
+    /// <summary>"Personal build" with the short commit and build date; empty (and hidden) in Store builds.</summary>
+    public string BuildLine { get; }
+
+    public bool HasBuildLine => BuildLine.Length > 0;
     public string LicenceState { get; }
     public string LlamaLicence { get; }
     public string ThirdParty { get; }
@@ -97,7 +106,9 @@ public sealed partial class AboutViewModel : ObservableObject
     {
         try
         {
-            _copy(_s.Format("Vm_AboutCopyText", Links.AppVersion));
+            _copy(HasBuildLine
+                ? _s.Format("Vm_AboutCopyText", Links.AppVersion) + " (" + BuildLine + ")"
+                : _s.Format("Vm_AboutCopyText", Links.AppVersion));
             _copyFailed = false;
             CopyNote = _s.Get("Vm_AboutCopied");
         }

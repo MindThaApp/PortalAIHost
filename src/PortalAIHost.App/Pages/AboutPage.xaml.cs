@@ -14,7 +14,9 @@ public sealed partial class AboutPage : Page
             CopyText,
             dataFolderExists: () => Directory.Exists(DataFolder),
             isPortableMode: Portal.AiHost.Platform.Windows.Portable.PortableMode.IsPortable,
-            openDataFolder: OpenDataFolder);
+            openDataFolder: OpenDataFolder,
+            personalCommit: Portal.AiHost.Core.BuildFlavor.IsPersonalBuild ? Portal.AiHost.Core.BuildFlavor.Commit : "",
+            personalBuildDate: Portal.AiHost.Core.BuildFlavor.BuildDate);
         InitializeComponent();
         // The addresses live in Links only.
         FeedbackLink.NavigateUri = new Uri(Links.FeedbackUrl);

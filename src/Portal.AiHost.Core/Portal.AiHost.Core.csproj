@@ -6,4 +6,18 @@
     <ProjectReference Include="..\Portal.AiHost.Contracts\Portal.AiHost.Contracts.csproj" />
     <ProjectReference Include="..\Portal.AiHost.Models\Portal.AiHost.Models.csproj" />
   </ItemGroup>
+  <!-- Personal builds only: bake the short commit and the build date (set by scripts/build-portable.ps1) into the app. -->
+  <Target Name="WritePersonalBuildStamp" BeforeTargets="CoreCompile" Condition="'$(PersonalBuild)' == 'true'">
+    <PropertyGroup>
+      <_StampCommit Condition="'$(PersonalBuildCommit)' != ''">$(PersonalBuildCommit)</_StampCommit>
+      <_StampCommit Condition="'$(_StampCommit)' == ''">unknown</_StampCommit>
+      <_StampDate Condition="'$(PersonalBuildDate)' != ''">$(PersonalBuildDate)</_StampDate>
+      <_StampDate Condition="'$(_StampDate)' == ''">unknown</_StampDate>
+      <_StampFile>$(IntermediateOutputPath)BuildStamp.g.cs</_StampFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_StampFile)" Lines="namespace Portal.AiHost.Core { internal static class BuildStamp { public const string Commit = &quot;$(_StampCommit)&quot;; public const string Date = &quot;$(_StampDate)&quot;; } }" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(_StampFile)" />
+    </ItemGroup>
+  </Target>
 </Project>

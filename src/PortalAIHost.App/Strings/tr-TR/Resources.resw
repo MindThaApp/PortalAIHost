@@ -344,6 +344,7 @@ F1: Hakkında</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Portal AI Host hakkında</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host sürümü {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Ücretsiz. Hesap veya satın alma gerekmez.</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Sürüm kopyalandı.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Sürümü kopyala</value></data>

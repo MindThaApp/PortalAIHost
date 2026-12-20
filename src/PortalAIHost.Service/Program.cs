@@ -185,7 +185,7 @@ internal static class Program
         TrayIcon? tray = null;
         try
         {
-            tray = TrayIcon.Start(showIcon: showIcon, allowTestInvoke: allowTestInvoke);
+            tray = TrayIcon.Start(tooltip: Portal.AiHost.Core.BuildFlavor.TrayTooltip("Portal AI Host"), showIcon: showIcon, allowTestInvoke: allowTestInvoke);
             tray.OpenRequested += (_, _) => shell.RequestShow(null);
             tray.PopupRequested += (_, at) =>
             {

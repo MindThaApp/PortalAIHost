@@ -344,6 +344,7 @@ F1: Over</value></data>
   <data name="AboutTitle.Text" xml:space="preserve"><value>Over Portal AI Host</value></data>
   <data name="Vm_AboutVersion" xml:space="preserve"><value>Portal AI Host versie {0}</value></data>
   <data name="Vm_AboutLicenceState" xml:space="preserve"><value>Gratis. Er is geen account of aankoop nodig.</value></data>
+  <data name="Vm_AboutPersonalBuild" xml:space="preserve"><value>Personal build · {0} · {1}</value></data>
   <data name="Vm_AboutCopyText" xml:space="preserve"><value>Portal AI Host {0}</value></data>
   <data name="Vm_AboutCopied" xml:space="preserve"><value>Versie gekopieerd.</value></data>
   <data name="AboutCopyVersion.Content" xml:space="preserve"><value>Versie kopiëren</value></data>
