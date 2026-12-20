@@ -125,6 +125,9 @@ public static class AppOptions
     /// <summary>Check-only: trigger the client-mode fallback prompt InfoBar in fake host mode (debug builds only).</summary>
     public static bool FallbackPrompt { get; private set; }
 
+    /// <summary>Check-only: raise one cloud price confirmation in fake host mode (debug builds only).</summary>
+    public static bool CloudConfirmDemo { get; private set; }
+
     public static void Parse(string[] args)
     {
         foreach (var a in args)
@@ -143,6 +146,7 @@ public static class AppOptions
             else if (a.Equals("--pseudo-loc", StringComparison.OrdinalIgnoreCase)) PseudoLoc = true;
             else if (a.Equals("--skip-first-run", StringComparison.OrdinalIgnoreCase)) SkipFirstRun = true;
             else if (a.Equals("--fallback-prompt", StringComparison.OrdinalIgnoreCase)) FallbackPrompt = true;
+            else if (a.Equals("--cloud-confirm", StringComparison.OrdinalIgnoreCase)) CloudConfirmDemo = true;
             else if (a.Equals("--no-activate", StringComparison.OrdinalIgnoreCase)) NoActivate = true;
             else if (a.StartsWith("--state-dir=", StringComparison.OrdinalIgnoreCase)) StateFolder = a[12..];
             else if (a.StartsWith("--shot-dir=", StringComparison.OrdinalIgnoreCase)) ShotDir = a[11..];
