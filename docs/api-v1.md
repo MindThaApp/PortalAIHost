@@ -1413,6 +1413,22 @@ uses the host's own fit check (the planner that refuses loads and fills `fits_th
   is refused with the same error codes as before (`engine_missing`, `unsupported_model`).
 - An older host answers `404 not_found`: treat that as "unknown, use `GET /host/video/models`".
 
+### Cloud spend this month and the cost of a cloud job (personal build)
+
+Only a personal build with the cloud backend answers these; a Store build omits them. Money is US dollars; the host's
+own ledger is the only source, never a guess from the app's side.
+
+- `GET /host/capabilities` `video.spent_this_month_usd` and `video.month_start`: what cloud renders cost this UTC month
+  so far (the same per-day ledger the day cap uses, so a render that was cancelled or stopped by a cap counts what it
+  used) and the first day of that month (`yyyy-MM-01`, UTC). The day cap and the job cap are unchanged.
+- `GET /host/video/jobs/{id}` `cost_so_far_usd`: on a cloud job it follows the bill while it runs, and once the job has
+  ended (`succeeded`, `failed` or `cancelled`) it is the final cost the host charged for it. There is no separate
+  final-cost field.
+
+```json
+{ "video": { "backends": [ ... ], "spent_this_month_usd": 1.84, "month_start": "2026-12-01" } }
+```
+
 ### Video upscales
 
 Listed as `video.upscales` (and `generation.upscale.video` is `true`) while ffmpeg, the upscale helper and an

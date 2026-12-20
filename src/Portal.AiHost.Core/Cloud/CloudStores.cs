@@ -137,6 +137,19 @@ public sealed class CloudSpendStore
         }
     }
 
+    /// <summary>First day of the current UTC month (<c>yyyy-MM-01</c>): where <see cref="SpentThisMonth"/> starts counting.</summary>
+    public string MonthStart => _time.GetUtcNow().UtcDateTime.ToString("yyyy-MM-01", CultureInfo.InvariantCulture);
+
+    /// <summary>What the per-day ledger holds for the current UTC month so far (the same numbers the day cap uses).</summary>
+    public double SpentThisMonth()
+    {
+        var prefix = _time.GetUtcNow().UtcDateTime.ToString("yyyy-MM-", CultureInfo.InvariantCulture);
+        lock (_gate)
+        {
+            return _data.Days.Where(d => d.Key.StartsWith(prefix, StringComparison.Ordinal) && !double.IsNaN(d.Value)).Sum(d => d.Value);
+        }
+    }
+
     public void Add(double usd)
     {
         if (double.IsNaN(usd) || double.IsInfinity(usd) || usd <= 0)

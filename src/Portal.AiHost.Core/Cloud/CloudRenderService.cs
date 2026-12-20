@@ -96,6 +96,9 @@ public sealed class CloudRenderService
 
     public string ActiveId => UsesFake(_store.Snapshot()) ? CloudBackendIds.Fake : CloudBackendIds.RunPod;
 
+    /// <summary>Money spent on cloud renders this UTC month (from the per-day ledger) and the day the month started.</summary>
+    public (double Usd, string MonthStart) SpentThisMonth() => (_spend.SpentThisMonth(), _spend.MonthStart);
+
     /// <summary>The <c>video.backends</c> list of /host/capabilities.</summary>
     public List<VideoBackendInfo> Backends(bool localAvailable, int localMaxFrames, int localMaxSide)
     {

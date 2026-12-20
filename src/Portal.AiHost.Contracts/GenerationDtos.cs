@@ -706,4 +706,10 @@ public sealed class VideoBackendInfo
 public sealed class VideoCapabilities
 {
     public List<VideoBackendInfo> Backends { get; init; } = [];
+
+    /// <summary>Personal build with a cloud backend: US dollars spent on cloud renders this UTC month (the host's own ledger; a render that was cancelled or hit a cap counts what it used). Omitted otherwise.</summary>
+    public double? SpentThisMonthUsd { get; init; }
+
+    /// <summary>The first day of that month (<c>yyyy-MM-01</c>, UTC); present with <c>spent_this_month_usd</c>.</summary>
+    public string? MonthStart { get; init; }
 }

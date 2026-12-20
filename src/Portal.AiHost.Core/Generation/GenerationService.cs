@@ -162,6 +162,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             _o.Runtime.VideoInfo = () => new VideoCapabilities
             {
                 Backends = cloudBackend.Backends(Availability().Video, GenerationLimits.MaxFrames, GenerationLimits.MaxSide),
+                SpentThisMonthUsd = cloudBackend.PersonalBuild ? cloudBackend.SpentThisMonth().Usd : null,
+                MonthStart = cloudBackend.PersonalBuild ? cloudBackend.SpentThisMonth().MonthStart : null,
             };
         }
         Pause.Changed += OnMediaPauseChanged;
