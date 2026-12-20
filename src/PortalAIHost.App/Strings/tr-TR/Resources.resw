@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>İzin ver</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>İzin verme</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Daha sonra karar ver</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Bu bulut video işi {0} karşılığında gönderilsin mi?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0}, kiralık bir bulut GPU'sunda video oluşturmak istiyor. Gösterilen fiyat yaklaşık {1}. Siz onaylayana kadar hiçbir şey gönderilmez veya ücretlendirilmez.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Uygulama bu iş için {0} sınırı belirledi.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Bulut: istemini ve görsellerini yükler.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Gönder ve öde</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Gönderme</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Modeli yüklü tut</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5 dakika sonra</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10 dakika sonra</value></data>

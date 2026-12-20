@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>允许</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>不允许</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>稍后决定</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>以 {0} 发送此云端视频任务？</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} 想在租用的云端 GPU 上渲染视频。显示的价格约为 {1}。在你确认之前，不会发送或收费。</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>应用为此任务设置了 {0} 的上限。</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>云端：会上传你的提示词和图片。</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>发送并付款</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>不发送</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>保持模型加载</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5 分钟后</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10 分钟后</value></data>

@@ -371,6 +371,63 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         if (finished) StatusChanged?.Invoke(Snapshot());
     }
 
+    // ---- cloud price confirmation (personal build) --------------------------------------------------------------------
+
+    public event Action<CloudConfirmRequest>? CloudConfirmPending;
+
+    /// <summary>The cloud jobs this fake holds as waiting for the owner.</summary>
+    public List<CloudConfirmRequest> CloudWaiting { get; } = new();
+
+    /// <summary>Jobs the owner confirmed (job id and the price sent) and declined, in order.</summary>
+    public List<(string JobId, double Usd)> CloudConfirmed { get; } = new();
+    public List<string> CloudDeclined { get; } = new();
+
+    /// <summary>When set, the next confirm is refused with price_changed and the waiting job gets this new price.</summary>
+    public double? CloudPriceChangesTo { get; set; }
+
+    public CloudConfirmRequest RaiseCloudConfirm(string jobId, double usd)
+    {
+        var r = new CloudConfirmRequest { JobId = jobId, AppId = "demo.app", Backend = "cloud:fake", EstimateUsd = usd, ExpiresAt = DateTimeOffset.UtcNow.AddMinutes(15) };
+        lock (_gate) CloudWaiting.Add(r);
+        CloudConfirmPending?.Invoke(r);
+        return r;
+    }
+
+    public Task<IReadOnlyList<CloudConfirmRequest>> ListCloudConfirmationsAsync(CancellationToken ct = default)
+    {
+        lock (_gate) return Task.FromResult<IReadOnlyList<CloudConfirmRequest>>(CloudWaiting.ToList());
+    }
+
+    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            var w = CloudWaiting.FirstOrDefault(x => x.JobId == jobId) ?? throw new HostRequestException(ErrorCodes.JobNotAwaitingConfirmation, "not waiting");
+            if (CloudPriceChangesTo is { } now)
+            {
+                CloudPriceChangesTo = null;
+                w.EstimateUsd = now;
+                throw new HostRequestException(ErrorCodes.PriceChanged, "The price changed.");
+            }
+
+            CloudWaiting.Remove(w);
+            CloudConfirmed.Add((jobId, estimateUsd));
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task DeclineCloudJobAsync(string jobId, CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            CloudWaiting.RemoveAll(x => x.JobId == jobId);
+            CloudDeclined.Add(jobId);
+        }
+
+        return Task.CompletedTask;
+    }
+
     /// <summary>Raises a new approval request, as if an app had just asked.</summary>
     public PendingApproval RaiseApproval()
     {

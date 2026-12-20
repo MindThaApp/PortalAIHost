@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Autoriser</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Ne pas autoriser</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Décider plus tard</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Envoyer cette tâche vidéo dans le cloud pour {0} ?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} veut générer une vidéo sur un GPU cloud loué. Le prix affiché est d'environ {1}. Rien n'est envoyé ni facturé tant que vous n'avez pas confirmé.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>L'application a fixé une limite de {0} pour cette tâche.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud : envoie votre prompt et vos images.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Envoyer et payer</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Ne pas envoyer</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Garder le modèle chargé</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Après 5 minutes</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Après 10 minutes</value></data>

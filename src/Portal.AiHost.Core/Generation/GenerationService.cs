@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Contracts.Control;
 using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Api;
 using Portal.AiHost.Core.Backends.A1111;
@@ -421,6 +422,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             j.ConfirmExpiresAt = expires;
         });
         Raise(job);
+        CloudConfirmationNeeded?.Invoke(ToConfirmRequest(job));
         using var timeout = new CancellationTokenSource(_o.CloudConfirmationWindow, _o.Time);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, timeout.Token);
         try
@@ -441,6 +443,41 @@ public sealed partial class GenerationService : IAsyncDisposable
             j.ConfirmExpiresAt = null;
         });
         Raise(job);
+    }
+
+    /// <summary>Raised when a cloud job starts waiting for the owner; the Host window shows the price and asks.</summary>
+    public event Action<CloudConfirmRequest>? CloudConfirmationNeeded;
+
+    private static CloudConfirmRequest ToConfirmRequest(Job job) => new()
+    {
+        JobId = job.Id,
+        AppId = job.AppId,
+        Backend = job.CloudBackend ?? "",
+        EstimateUsd = job.EstimateUsd ?? 0,
+        MaxCostUsd = job.CloudMaxCostUsd,
+        ExpiresAt = job.ConfirmExpiresAt ?? default,
+    };
+
+    /// <summary>The cloud jobs waiting for the owner now (for a window that opens after the job was made).</summary>
+    public IReadOnlyList<CloudConfirmRequest> PendingCloudConfirmations() =>
+        _jobs.Values.Where(j => j.StateNow == GenerationJobStates.AwaitingConfirmation).OrderBy(j => j.CreatedAt).Select(ToConfirmRequest).ToList();
+
+    /// <summary>The owner declines a waiting cloud job: it is cancelled and nothing is sent or charged.</summary>
+    public GenerationJob DeclineCloudJob(string id)
+    {
+        var job = _jobs.Values.FirstOrDefault(j => string.Equals(j.Id, id, StringComparison.Ordinal))
+            ?? throw new ApiException(ErrorCodes.NotFound, "No such job.");
+        lock (job.ConfirmLock)
+        {
+            if (job.StateNow != GenerationJobStates.AwaitingConfirmation)
+            {
+                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+            }
+
+            job.Cancel.Cancel();
+        }
+
+        return job.Snapshot(Routes.JobsFor(job.Kind)!);
     }
 
     /// <summary>

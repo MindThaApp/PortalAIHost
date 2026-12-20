@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Cho phép</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Không cho phép</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Quyết định sau</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Gửi tác vụ video đám mây này với giá {0}?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} muốn kết xuất video trên GPU đám mây thuê. Giá hiển thị khoảng {1}. Sẽ không có gì được gửi hoặc tính phí cho đến khi bạn xác nhận.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Ứng dụng đã đặt giới hạn {0} cho tác vụ này.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Đám mây: tải lên lời nhắc và hình ảnh của bạn.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Gửi và thanh toán</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Không gửi</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Giữ mô hình được tải</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Sau 5 phút</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Sau 10 phút</value></data>

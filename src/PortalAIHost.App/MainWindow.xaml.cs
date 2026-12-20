@@ -466,6 +466,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AppServices.Dialogs.NonModalHost = this;
         AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
+        _shell.CloudConfirm.Presenter = AppServices.Dialogs.ShowCloudConfirmAsync;
+        _ = _shell.CloudConfirm.PumpAsync();
         _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
 #if DEBUG
         if (AppOptions.FallbackPrompt && AppServices.Host is FakeHostControl fake)
