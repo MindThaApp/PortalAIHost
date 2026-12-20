@@ -467,6 +467,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         AppServices.FilePicker.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _shell.ApprovalPresenter = AppServices.Dialogs.ShowApprovalAsync;
         _shell.CloudConfirm.Presenter = AppServices.Dialogs.ShowCloudConfirmAsync;
+        _shell.CloudConfirm.ConfirmFailed += reason => _ = AppServices.Dialogs.ShowInfoAsync(
+            AppServices.Strings.Get("Vm_CloudConfirmFailedTitle"), AppServices.Strings.Format("Vm_CloudConfirmFailedBody", reason), AppServices.Strings.Get("Vm_Close"));
         _ = _shell.CloudConfirm.PumpAsync();
         _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
 #if DEBUG

@@ -188,6 +188,13 @@ public sealed class CloudRenderService
     private static Dictionary<string, System.Text.Json.JsonElement> Detail(string reason) =>
         new() { ["reason"] = System.Text.Json.JsonSerializer.SerializeToElement(reason, AiHostJsonContext.Default.String) };
 
+    /// <summary>The most one job can cost now: the smaller of the app's own limit and the per-job cap.</summary>
+    public double EffectiveJobCapUsd(double? requestMaxUsd)
+    {
+        var s = _store.Snapshot();
+        return requestMaxUsd is > 0 ? Math.Min(requestMaxUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
+    }
+
     /// <summary>Refuses a job at submit when its estimated cost is over a cap.</summary>
     public void CheckCaps(double? estimatedUsd, double? requestMaxUsd)
     {

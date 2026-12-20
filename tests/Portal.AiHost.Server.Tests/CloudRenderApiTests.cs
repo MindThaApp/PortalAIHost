@@ -462,4 +462,42 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
         Assert.Equal(GenerationJobStates.Cancelled, job.GetProperty("state").GetString());
         Assert.Equal(0, _cloud.Fake.Submitted);
     }
+
+    [Fact]
+    public async Task A_price_that_changes_after_the_confirmation_stops_the_job_before_anything_is_sent()
+    {
+        var token = await _host.GetTokenAsync();
+        // Another job holds the slot, so the confirmed job waits in the queue for a while.
+        await using var blocker = await _host.Scheduler.AcquireAsync(new SchedulingRequest
+        {
+            AppId = "blocker", Kind = GenerationService.SchedulerKind, Priority = RequestPriority.Interactive, Deadline = DateTimeOffset.UtcNow.AddHours(1),
+        }, null, CancellationToken.None);
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        _service.ConfirmCloudJob(id, job.GetProperty("estimate_usd").GetDouble());
+
+        _fakeOptions.PricePerGpuSecondUsd *= 3;
+        await blocker.DisposeAsync();
+        var failed = await WaitForAsync(token, id, GenerationJobStates.Failed);
+
+        Assert.Equal(CloudFailureReasons.ConfirmationStale, failed.GetProperty("reason").GetString());
+        Assert.Equal(0, _cloud.Fake.Submitted);
+        Assert.Equal(0.0, _spend.SpentToday());
+    }
+
+    [Fact]
+    public async Task A_job_cancelled_while_it_waits_cannot_be_brought_back_by_a_late_confirm()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var shown = (await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation)).GetProperty("estimate_usd").GetDouble();
+        var (status, _) = await SendAsync(HttpMethod.Delete, $"{Routes.VideoJobs}/{id}", token);
+        Assert.Equal(HttpStatusCode.OK, status);
+
+        var late = Assert.Throws<ApiException>(() => _service.ConfirmCloudJob(id, shown));
+        Assert.Equal(ErrorCodes.JobNotAwaitingConfirmation, late.Code);
+        await Task.Delay(300);
+        Assert.Equal(GenerationJobStates.Cancelled, (await GetJobAsync(token, id)).GetProperty("state").GetString());
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
 }

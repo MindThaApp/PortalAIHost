@@ -28,6 +28,12 @@ public sealed class CloudConfirmCoordinator
     /// <summary>Shows the price and asks: true confirms, false declines, null decides later (the job keeps waiting until it expires).</summary>
     public Func<CloudConfirmRequest, Task<bool?>>? Presenter { get; set; }
 
+    /// <summary>How long a prompt the owner postponed ("Decide later") or that could not be shown waits before it is asked again.</summary>
+    public TimeSpan ReaskDelay { get; set; } = TimeSpan.FromMinutes(2);
+
+    /// <summary>Raised when an answer did not reach a job (expired, cancelled, cap reached, host gone): the owner must not believe it was sent. Argument: the reason in the host's words.</summary>
+    public event Action<string>? ConfirmFailed;
+
     /// <summary>The request on screen now, or null.</summary>
     public CloudConfirmRequest? Current { get; private set; }
 
@@ -80,7 +86,17 @@ public sealed class CloudConfirmCoordinator
                 }
 
                 if (next.ExpiresAt != default && next.ExpiresAt < _time.GetUtcNow()) continue;
-                var answer = await Presenter!(next).ConfigureAwait(false);
+                bool? answer;
+                try
+                {
+                    answer = await Presenter!(next).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OutOfMemoryException)
+                {
+                    answer = null; // Could not be shown: treated as "decide later", never as a confirmation.
+                }
+
+                if (answer is null) _ = ReaskLaterAsync(next);
                 try
                 {
                     if (answer == true) await _host.ConfirmCloudJobAsync(next.JobId, next.EstimateUsd, _ct).ConfigureAwait(false);
@@ -91,9 +107,14 @@ public sealed class CloudConfirmCoordinator
                     // The price moved after it was shown: ask again with the new figure, never confirm a price the owner has not seen.
                     await ReaskAsync(next.JobId).ConfigureAwait(false);
                 }
-                catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
+                catch (HostRequestException ex)
                 {
-                    // The job expired, was cancelled or the host is gone: nothing was sent, so nothing more to do.
+                    // Expired, cancelled, or over a cap now: nothing was sent. Say so, so the answer is not taken for a send.
+                    ConfirmFailed?.Invoke(ex.Message);
+                }
+                catch (Exception ex) when (ex is HostUnavailableException or OperationCanceledException or IOException)
+                {
+                    ConfirmFailed?.Invoke(ex.Message);
                 }
             }
         }
@@ -104,6 +125,20 @@ public sealed class CloudConfirmCoordinator
                 Current = null;
                 _pumping = false;
             }
+        }
+    }
+
+    private async Task ReaskLaterAsync(CloudConfirmRequest r)
+    {
+        try
+        {
+            await Task.Delay(ReaskDelay, _time, _ct).ConfigureAwait(false);
+            if (r.ExpiresAt != default && r.ExpiresAt < _time.GetUtcNow()) return;
+            var waiting = (await _host.ListCloudConfirmationsAsync(_ct).ConfigureAwait(false)).FirstOrDefault(x => x.JobId == r.JobId);
+            if (waiting is not null) Enqueue(waiting);
+        }
+        catch (Exception ex) when (ex is HostUnavailableException or HostRequestException or OperationCanceledException or IOException)
+        {
         }
     }
 

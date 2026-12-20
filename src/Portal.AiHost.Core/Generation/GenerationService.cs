@@ -431,10 +431,14 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested && !ct.IsCancellationRequested)
         {
-            job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationExpired);
-            throw new ApiException(ErrorCodes.BackendUnavailable,
-                "The cloud job was not confirmed in time, so nothing was sent and nothing was charged.")
-            { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationExpired, AiHostJsonContext.Default.String) } };
+            // A confirmation that landed just before the timer is honoured: the owner was told it was accepted.
+            if (!job.Confirmation.Task.IsCompletedSuccessfully)
+            {
+                job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationExpired);
+                throw new ApiException(ErrorCodes.BackendUnavailable,
+                    "The cloud job was not confirmed in time, so nothing was sent and nothing was charged.")
+                { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationExpired, AiHostJsonContext.Default.String) } };
+            }
         }
 
         job.Update(j =>
@@ -448,13 +452,13 @@ public sealed partial class GenerationService : IAsyncDisposable
     /// <summary>Raised when a cloud job starts waiting for the owner; the Host window shows the price and asks.</summary>
     public event Action<CloudConfirmRequest>? CloudConfirmationNeeded;
 
-    private static CloudConfirmRequest ToConfirmRequest(Job job) => new()
+    private CloudConfirmRequest ToConfirmRequest(Job job) => new()
     {
         JobId = job.Id,
         AppId = job.AppId,
         Backend = job.CloudBackend ?? "",
         EstimateUsd = job.EstimateUsd ?? 0,
-        MaxCostUsd = job.CloudMaxCostUsd,
+        MaxCostUsd = _o.Cloud?.EffectiveJobCapUsd(job.CloudMaxCostUsd) ?? job.CloudMaxCostUsd,
         ExpiresAt = job.ConfirmExpiresAt ?? default,
     };
 
@@ -512,11 +516,23 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
 
             cloud.CheckCaps(now, job.CloudMaxCostUsd);
+            var confirmed = false;
             job.Update(j =>
             {
+                // Atomic with the run loop's own final state: a job already cancelled, declined or failed is never revived.
+                if (j.State != GenerationJobStates.AwaitingConfirmation || job.Cancel.IsCancellationRequested) return;
                 j.State = GenerationJobStates.Queued; // At once, so a second confirm cannot pass.
                 j.ConfirmExpiresAt = null;
+                confirmed = true;
             });
+            if (!confirmed)
+            {
+                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+            }
+
+            job.ConfirmedUsd = now;
+            job.ConfirmedBackend = job.CloudBackend;
+            job.ConfirmedCapUsd = cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd);
             job.Confirmation.TrySetResult(true);
         }
 
@@ -1148,6 +1164,20 @@ public sealed partial class GenerationService : IAsyncDisposable
     {
         var cloud = _o.Cloud ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not part of this version.");
         var s = job.Settings;
+
+        // The owner confirmed one provider, one price and one ceiling. The job may have waited in the queue since: if any
+        // of the three is different now, nothing is sent and the job fails; submitting again asks for a new confirmation.
+        var estimateNow = cloud.EstimateCostUsd(VideoQueuePlan.Estimate(job.Model.Id, null, s.Width, s.Height, s.Steps, s.Frames, s.Fps, null).SecondsTotal) ?? 0;
+        if (job.ConfirmedUsd is not { } confirmedUsd || job.ConfirmedBackend != cloud.ActiveId ||
+            Math.Abs(estimateNow - confirmedUsd) >= 0.00005 || cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd) > (job.ConfirmedCapUsd ?? 0) + 0.00005)
+        {
+            job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationStale);
+            throw new ApiException(ErrorCodes.BackendUnavailable,
+                "The provider, the price or the cap changed after you confirmed, so nothing was sent and nothing was charged. Submit the job again to confirm the new price.")
+            { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationStale, AiHostJsonContext.Default.String) } };
+        }
+
+        cloud.CheckCaps(estimateNow, job.CloudMaxCostUsd);
         System.Text.Json.Nodes.JsonObject? patched = null;
         var images = new List<Portal.AiHost.Core.Cloud.CloudInputImage>();
         if (workflow is not null)
@@ -1952,6 +1982,11 @@ public sealed partial class GenerationService : IAsyncDisposable
         public double? EstimateSeconds { get; init; }
         public double? EstimateUsd { get; set; }
         public DateTimeOffset? ConfirmExpiresAt { get; set; }
+
+        /// <summary>What the owner confirmed: the price, the provider and the most the job may cost. Checked again when the job is sent.</summary>
+        public double? ConfirmedUsd { get; set; }
+        public string? ConfirmedBackend { get; set; }
+        public double? ConfirmedCapUsd { get; set; }
 
         /// <summary>Completed by the owner's confirmation; a cloud job sends nothing before it.</summary>
         public TaskCompletionSource<bool> Confirmation { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
