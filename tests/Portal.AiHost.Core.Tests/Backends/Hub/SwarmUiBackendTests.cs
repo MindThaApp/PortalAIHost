@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Backends;
 using Portal.AiHost.Core.Backends.SwarmUi;
 using Portal.AiHost.Core.Tests.Support;
