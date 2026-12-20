@@ -78,7 +78,8 @@ public sealed class CloudRenderService
     {
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
-            _spend.SpentToday(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure));
+            _spend.SpentToday() + _spend.InFlightTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
+            _spend.SpentThisMonth() + _spend.InFlightTotal(), s.MaxMonthUsd, _spend.UnresolvedCancels().Count);
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -213,7 +214,15 @@ public sealed class CloudRenderService
             { Details = Detail(CloudFailureReasons.Cap) };
         }
 
-        var spent = _spend.SpentToday();
+        var running = _spend.InFlightTotal();
+        if (s.MaxMonthUsd > 0 && _spend.SpentThisMonth() + running + cost > s.MaxMonthUsd)
+        {
+            throw new ApiException(ErrorCodes.CloudCapReached,
+                $"The job would pass this month's cap of {CloudBackendStateModel.Usd(s.MaxMonthUsd)} ({CloudBackendStateModel.Usd(_spend.SpentThisMonth() + running)} spent or running).")
+            { Details = Detail(CloudFailureReasons.Cap) };
+        }
+
+        var spent = _spend.SpentToday() + running;
         if (spent + cost > s.MaxDayUsd)
         {
             throw new ApiException(ErrorCodes.CloudCapReached,
@@ -312,7 +321,7 @@ public sealed class CloudRenderService
         }
 
         var jobCap = input.MaxCostUsd is > 0 ? Math.Min(input.MaxCostUsd.Value, s.MaxJobUsd) : s.MaxJobUsd;
-        var spentBefore = _spend.SpentToday();
+        var runId = _spend.BeginRun();
         var started = _o.Time.GetUtcNow();
         var cost = 0.0;
         string? remote = null;
@@ -328,13 +337,14 @@ public sealed class CloudRenderService
                 var now = _o.Time.GetUtcNow();
                 if (now - started > _o.MaxRun)
                 {
-                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
                 }
 
                 var st = await provider.GetStatusAsync(remote, ct).ConfigureAwait(false);
                 cost = Math.Max(cost, (st.ExecutionSeconds ?? 0) * price);
+                _spend.Progress(runId, cost);
                 if (!string.Equals(st.RawState, lastRaw, StringComparison.Ordinal))
                 {
                     lastRaw = st.RawState;
@@ -361,16 +371,19 @@ public sealed class CloudRenderService
                         throw new CloudProviderException(CloudFailureReasons.Cancelled, "The provider cancelled the job.");
                 }
 
-                if (cost > jobCap || spentBefore + cost > s.MaxDayUsd)
+                // The day and month figures are read fresh each poll and include every other cloud run in progress.
+                var others = _spend.InFlightTotal(runId);
+                if (cost > jobCap || _spend.SpentToday() + others + cost > s.MaxDayUsd ||
+                    (s.MaxMonthUsd > 0 && _spend.SpentThisMonth() + others + cost > s.MaxMonthUsd))
                 {
-                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.Cap, "The job reached a spend cap and was cancelled.");
                 }
 
                 if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
                 {
-                    await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut,
                         $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled.");
@@ -381,7 +394,7 @@ public sealed class CloudRenderService
         {
             if (remote is not null && !finished)
             {
-                await CancelQuietlyAsync(provider, remote).ConfigureAwait(false);
+                await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
             }
 
             throw;
@@ -394,6 +407,7 @@ public sealed class CloudRenderService
         finally
         {
             _spend.Add(cost);
+            _spend.EndRun(runId);
         }
     }
 
@@ -409,7 +423,11 @@ public sealed class CloudRenderService
         }
     }
 
-    private async Task CancelQuietlyAsync(ICloudRenderProvider provider, string remote)
+    /// <summary>
+    /// Cancels the provider job. A cancel that fails is never swallowed: the job id is kept in the ledger, new cloud jobs
+    /// wait until the owner has checked the provider, and the run ends with <see cref="CloudFailureReasons.CancelFailed"/>.
+    /// </summary>
+    private async Task CancelOrFlagAsync(ICloudRenderProvider provider, string remote)
     {
         try
         {
@@ -419,6 +437,12 @@ public sealed class CloudRenderService
         catch (Exception ex) when (ex is CloudProviderException or OperationCanceledException or HttpRequestException)
         {
             _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
+            _spend.AddUnresolvedCancel(remote);
+            throw new CloudProviderException(CloudFailureReasons.CancelFailed,
+                $"Cancelling the job at the provider failed. It may still be running and billing: check the provider's dashboard (job {remote}).");
         }
     }
+
+    /// <summary>The owner checked the provider: new cloud jobs may run again.</summary>
+    public void AcknowledgeCancelFailures() => _spend.ClearUnresolvedCancels();
 }

@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Chmura: przesyła twój prompt i obrazy.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Wyślij i zapłać</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Nie wysyłaj</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>Dostawca: {0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>dostawca testowy</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>Zadanie nie zostało wysłane</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Nic nie wysłano i nic nie pobrano. {0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Sprawdź zadanie</value></data>
@@ -2329,4 +2331,5 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Sprawdziłem dostawcę</value></data>
 </root>

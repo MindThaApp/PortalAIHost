@@ -16,6 +16,7 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
     public string? OutputJson { get; set; }
     public HttpStatusCode RunStatus { get; set; } = HttpStatusCode.OK;
     public HttpStatusCode StatusStatus { get; set; } = HttpStatusCode.OK;
+    public HttpStatusCode CancelStatus { get; set; } = HttpStatusCode.OK;
     public List<(HttpMethod Method, string Path, string Body, string? Auth)> Calls { get; } = [];
     private int _polls;
 
@@ -35,7 +36,7 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
 
         if (path.Contains("/cancel/", StringComparison.Ordinal))
         {
-            return Json(HttpStatusCode.OK, """{"id":"job-1","status":"CANCELLED"}""");
+            return Json(CancelStatus, CancelStatus == HttpStatusCode.OK ? """{"id":"job-1","status":"CANCELLED"}""" : "{}");
         }
 
         if (path.Contains("/status/", StringComparison.Ordinal))

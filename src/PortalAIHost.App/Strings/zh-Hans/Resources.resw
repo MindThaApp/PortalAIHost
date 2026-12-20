@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>云端：会上传你的提示词和图片。</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>发送并付款</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>不发送</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>服务商：{0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>测试服务商</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>任务未发送</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>未发送任何内容，也未收费。{0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>请检查任务</value></data>
@@ -2329,4 +2331,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已检查服务商</value></data>
 </root>

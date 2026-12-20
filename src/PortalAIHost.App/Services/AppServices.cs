@@ -429,6 +429,7 @@ public sealed partial class WinUiDialogService : IDialogService
                 var price = "$" + r.EstimateUsd.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture);
                 var panel = new StackPanel { Spacing = 10 };
                 panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmBody", r.AppId, price), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmProvider", r.Backend.EndsWith("runpod", StringComparison.Ordinal) ? "RunPod" : r.Backend.EndsWith("fake", StringComparison.Ordinal) ? _s.Get("Vm_CloudConfirmTestProvider") : r.Backend), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 if (r.MaxCostUsd is { } cap)
                     panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmCap", "$" + cap.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture)), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
                 panel.Children.Add(new TextBlock { Text = _s.Get("Vm_CloudConfirmPrivacy"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });

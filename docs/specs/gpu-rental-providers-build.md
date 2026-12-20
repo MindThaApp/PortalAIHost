@@ -95,3 +95,7 @@ price or cannot be cancelled. Nothing runs against a paid API in tests or by me 
 
 - Which provider accounts exist today (RunPod only?). Live tests of an adapter need the owner's key and an OK per run.
 - Is the confirm dialog allowed to show a "remember for this provider for 1 hour" tick? Default in this spec: no.
+
+## 7. Provider terms (read 20/12/2026)
+
+See `gpu-rental-provider-terms.md`. Adapter order: Replicate next (no blocker found); fal.ai only after the owner decides whether to ask fal for written authorisation (its terms bar third-party apps that integrate with the service unless authorised in writing). The owner creates every account and key.

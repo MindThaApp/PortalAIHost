@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>クラウド：プロンプトと画像をアップロードします。</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>送信して支払う</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>送信しない</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>プロバイダー：{0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>テスト用プロバイダー</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>ジョブは送信されませんでした</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>何も送信されず、課金もされていません。{0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>ジョブを確認してください</value></data>
@@ -2329,4 +2331,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>プロバイダーを確認しました</value></data>
 </root>

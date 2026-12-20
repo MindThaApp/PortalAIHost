@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud: uploadt je prompt en afbeeldingen.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Versturen en betalen</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Niet versturen</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>Aanbieder: {0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>testaanbieder</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>De taak is niet verstuurd</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Er is niets verstuurd en niets in rekening gebracht. {0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Controleer de taak</value></data>
@@ -2329,4 +2331,5 @@ Je bestanden, modellen en gekoppelde apparaten blijven ongemoeid.</value></data>
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Ik heb de aanbieder gecontroleerd</value></data>
 </root>

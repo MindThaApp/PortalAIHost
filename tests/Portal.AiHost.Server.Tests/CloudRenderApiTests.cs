@@ -522,4 +522,26 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
 
         Assert.Equal(1, _cloud.Fake.Submitted);
     }
+
+    [Fact]
+    public async Task A_confirm_for_another_provider_than_the_one_shown_is_refused_and_a_closed_wait_stays_closed()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        var shown = job.GetProperty("estimate_usd").GetDouble();
+        var ceiling = _cloud.EffectiveJobCapUsd(null);
+
+        var wrong = Assert.Throws<ApiException>(() => _service.ConfirmCloudJob(id, shown, ceiling, "cloud:runpod"));
+        Assert.Equal(ErrorCodes.PriceChanged, wrong.Code);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+
+        _service.ConfirmCloudJob(id, shown, ceiling, "cloud:fake");
+        for (var i = 0; i < 400 && _cloud.Fake.Submitted == 0; i++)
+        {
+            await Task.Delay(25);
+        }
+
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
 }

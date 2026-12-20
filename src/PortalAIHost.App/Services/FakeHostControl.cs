@@ -398,7 +398,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         lock (_gate) return Task.FromResult<IReadOnlyList<CloudConfirmRequest>>(CloudWaiting.ToList());
     }
 
-    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, CancellationToken ct = default)
+    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, string backend, CancellationToken ct = default)
     {
         lock (_gate)
         {

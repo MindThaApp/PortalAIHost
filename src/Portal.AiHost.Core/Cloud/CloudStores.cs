@@ -30,6 +30,9 @@ public sealed class CloudRenderSettings
     public double MaxJobUsd { get; set; } = DefaultMaxJobUsd;
     public double MaxDayUsd { get; set; } = DefaultMaxDayUsd;
 
+    /// <summary>The per-month cap in US dollars; 0 (the default) means no monthly cap. Counts the per-day ledger of the current UTC month.</summary>
+    public double MaxMonthUsd { get; set; }
+
     /// <summary>A job still waiting for a GPU after this many seconds is cancelled.</summary>
     public int IdleCancelSeconds { get; set; } = DefaultIdleCancelSeconds;
 
@@ -43,6 +46,7 @@ public sealed class CloudRenderSettings
         c.PricePerGpuSecondUsd = Finite(c.PricePerGpuSecondUsd, DefaultPricePerGpuSecondUsd, 0, 0.1);
         c.MaxJobUsd = Finite(c.MaxJobUsd, DefaultMaxJobUsd, 0.01, 1000);
         c.MaxDayUsd = Finite(c.MaxDayUsd, DefaultMaxDayUsd, 0.01, 10000);
+        c.MaxMonthUsd = c.MaxMonthUsd <= 0 || double.IsNaN(c.MaxMonthUsd) ? 0 : Finite(c.MaxMonthUsd, 0, 0.01, 100000);
         c.IdleCancelSeconds = Math.Clamp(c.IdleCancelSeconds, 30, 3600);
         return c;
     }
@@ -107,6 +111,9 @@ public sealed class CloudRenderStore
 public sealed class CloudSpendData
 {
     public Dictionary<string, double> Days { get; set; } = new();
+
+    /// <summary>Provider job ids whose cancel call failed: they may still run and bill. Kept until the owner has checked the provider.</summary>
+    public List<string> UnresolvedCancels { get; set; } = new();
 }
 
 /// <summary>The per-day spend ledger (<c>cloud-spend.json</c>): atomic writes, the last 40 days kept.</summary>
@@ -125,6 +132,86 @@ public sealed class CloudSpendStore
             CloudJsonContext.Default.CloudSpendData, 1, static () => new CloudSpendData());
         _data = _file.Load();
         _data.Days ??= new();
+    }
+
+    private readonly Dictionary<Guid, double> _inFlight = new();
+
+    /// <summary>Registers a cloud run that is starting: its cost so far counts against the caps of every other run.</summary>
+    public Guid BeginRun()
+    {
+        var id = Guid.NewGuid();
+        lock (_gate)
+        {
+            _inFlight[id] = 0;
+        }
+
+        return id;
+    }
+
+    public void Progress(Guid run, double costUsd)
+    {
+        lock (_gate)
+        {
+            if (_inFlight.ContainsKey(run)) _inFlight[run] = costUsd;
+        }
+    }
+
+    public void EndRun(Guid run)
+    {
+        lock (_gate)
+        {
+            _inFlight.Remove(run);
+        }
+    }
+
+    /// <summary>The cost so far of the cloud runs in progress, except <paramref name="except"/>.</summary>
+    public double InFlightTotal(Guid? except = null)
+    {
+        lock (_gate)
+        {
+            return _inFlight.Where(r => r.Key != except).Sum(r => r.Value);
+        }
+    }
+
+    /// <summary>The provider job ids whose cancel failed and that the owner has not checked yet.</summary>
+    public IReadOnlyList<string> UnresolvedCancels()
+    {
+        lock (_gate)
+        {
+            return (_data.UnresolvedCancels ?? new()).ToList();
+        }
+    }
+
+    public void AddUnresolvedCancel(string remoteId)
+    {
+        lock (_gate)
+        {
+            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Append(remoteId).Distinct().ToList() };
+            SaveQuietly(next);
+            _data = next;
+        }
+    }
+
+    public void ClearUnresolvedCancels()
+    {
+        lock (_gate)
+        {
+            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days) };
+            SaveQuietly(next);
+            _data = next;
+        }
+    }
+
+    private void SaveQuietly(CloudSpendData next)
+    {
+        try
+        {
+            _file.Save(next);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            // Keep it in memory: a failed save must never hide a pending problem or make the next job look free.
+        }
     }
 
     private string Today => _time.GetUtcNow().UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -159,7 +246,7 @@ public sealed class CloudSpendStore
 
         lock (_gate)
         {
-            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days) };
+            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), UnresolvedCancels = _data.UnresolvedCancels ?? new() };
             next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
             foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
             {
