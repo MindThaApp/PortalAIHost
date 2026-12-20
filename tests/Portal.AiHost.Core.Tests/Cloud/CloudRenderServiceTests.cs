@@ -227,6 +227,100 @@ public sealed class CloudRenderServiceTests
     }
 
     [Fact]
+    public void There_is_no_monthly_cap_until_one_is_set_and_then_submit_refuses_a_job_over_it()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 1000; });
+        rig.Spend.Add(50);
+        rig.Service.CheckCaps(40, null); // no monthly cap by default
+
+        rig.Service.UpdateSettings(s => s.MaxMonthUsd = 60);
+        rig.Service.CheckCaps(9, null);
+        var month = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(11, null));
+        Assert.Equal(ErrorCodes.CloudCapReached, month.Code);
+        Assert.Contains("this month's cap", month.Message);
+        Assert.Equal("cap", month.Details!["reason"].GetString());
+    }
+
+    [Fact]
+    public async Task A_running_job_that_would_pass_the_monthly_cap_is_cancelled()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.MaxMonthUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
+        rig.Spend.Add(9.95);
+        rig.Handler.ExecutionMsPerStatus = 1000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+    }
+
+    [Fact]
+    public void A_used_up_monthly_cap_is_a_cap_reached_state_with_its_own_sentence()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 1000; s.MaxMonthUsd = 5; });
+        Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+        rig.Spend.Add(5);
+        var v = rig.Service.State();
+        Assert.Equal(CloudBackendState.CapReached, v.State);
+        Assert.Contains("This month's cloud cap", v.StatusLine);
+        Assert.False(v.Available);
+    }
+
+    [Fact]
+    public async Task A_failed_cancel_is_never_swallowed_and_holds_new_cloud_jobs_until_the_owner_has_checked()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 0.01; s.PricePerGpuSecondUsd = 0.0008; });
+        rig.Handler.ExecutionMsPerStatus = 10_000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        rig.Handler.CancelStatus = HttpStatusCode.BadGateway;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.CancelFailed, ex.Reason);
+        Assert.Contains("check the provider", ex.Message);
+        Assert.Contains("job-1", ex.Message);
+        var view = rig.Service.State();
+        Assert.Equal(CloudBackendState.CancelFailed, view.State);
+        Assert.Equal(CloudPrimaryAction.AcknowledgeCancel, view.PrimaryAction);
+        Assert.False(view.Available);
+        Assert.Throws<ApiException>(() => rig.Service.RequireReady());
+        Assert.Equal(new[] { "job-1" }, rig.Spend.UnresolvedCancels());
+
+        // It survives a restart, and only the owner's acknowledgement clears it.
+        var again = new CloudSpendStore(rig.Root, rig.Time);
+        Assert.Equal(new[] { "job-1" }, again.UnresolvedCancels());
+        rig.Service.AcknowledgeCancelFailures();
+        Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
+    }
+
+    [Fact]
+    public void Cloud_runs_in_progress_count_against_the_day_and_month_caps_of_a_new_job()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxJobUsd = 100; s.MaxDayUsd = 10; s.MaxMonthUsd = 100; });
+        var other = rig.Spend.BeginRun();
+        rig.Spend.Progress(other, 9);
+        rig.Service.CheckCaps(0.5, null);
+        var day = Assert.Throws<ApiException>(() => rig.Service.CheckCaps(1.5, null));
+        Assert.Contains("today's cap", day.Message);
+
+        rig.Spend.EndRun(other);
+        rig.Service.CheckCaps(1.5, null);
+    }
+
+    [Fact]
+    public async Task A_running_job_is_cancelled_when_other_runs_in_progress_use_up_the_day_cap()
+    {
+        using var rig = new CloudRig(tweak: s => { s.MaxDayUsd = 10; s.PricePerGpuSecondUsd = 0.1; s.MaxJobUsd = 1000; });
+        var other = rig.Spend.BeginRun();
+        rig.Spend.Progress(other, 9.95);
+        rig.Handler.ExecutionMsPerStatus = 1000;
+        rig.Handler.FinalStatus = "IN_PROGRESS";
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.Equal(CloudFailureReasons.Cap, ex.Reason);
+        Assert.Equal(1, rig.Handler.CallsTo("/cancel/"));
+        rig.Spend.EndRun(other);
+    }
+
+    [Fact]
     public void Limits_refuse_more_frames_or_pixels_than_the_capabilities_promise()
     {
         using var rig = new CloudRig();

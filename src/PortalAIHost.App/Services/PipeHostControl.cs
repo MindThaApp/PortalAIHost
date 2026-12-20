@@ -86,8 +86,8 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
     public async Task<IReadOnlyList<CloudConfirmRequest>> ListCloudConfirmationsAsync(CancellationToken ct = default) =>
         (await RequestAsync(ControlTypes.ListCloudConfirmations, AiHostJsonContext.Default.CloudConfirmList, ct).ConfigureAwait(false)).Pending;
 
-    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, CancellationToken ct = default) =>
-        SendAsync(ControlTypes.ConfirmCloudJob, new CloudJobConfirm { JobId = jobId, EstimateUsd = estimateUsd, MaxCostUsd = maxCostUsd }, AiHostJsonContext.Default.CloudJobConfirm, ct);
+    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, string backend, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ConfirmCloudJob, new CloudJobConfirm { JobId = jobId, EstimateUsd = estimateUsd, MaxCostUsd = maxCostUsd, Backend = backend }, AiHostJsonContext.Default.CloudJobConfirm, ct);
 
     public Task DeclineCloudJobAsync(string jobId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.DeclineCloudJob, new CloudJobConfirm { JobId = jobId }, AiHostJsonContext.Default.CloudJobConfirm, ct);

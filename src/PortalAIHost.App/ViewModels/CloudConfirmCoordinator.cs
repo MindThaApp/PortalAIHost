@@ -102,7 +102,7 @@ public sealed class CloudConfirmCoordinator
                 if (answer is null) _ = ReaskLaterAsync(next);
                 try
                 {
-                    if (answer == true) await _host.ConfirmCloudJobAsync(next.JobId, next.EstimateUsd, next.MaxCostUsd ?? 0, _ct).ConfigureAwait(false);
+                    if (answer == true) await _host.ConfirmCloudJobAsync(next.JobId, next.EstimateUsd, next.MaxCostUsd ?? 0, next.Backend, _ct).ConfigureAwait(false);
                     else if (answer == false) await _host.DeclineCloudJobAsync(next.JobId, _ct).ConfigureAwait(false);
                 }
                 catch (HostRequestException ex) when (ex.Code == ErrorCodes.PriceChanged)

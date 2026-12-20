@@ -125,7 +125,7 @@ public interface IHostControl
         Task.FromResult<IReadOnlyList<CloudConfirmRequest>>([]);
 
     /// <summary>The owner confirms the price they were shown; the host sends the job. Refused when the price changed meanwhile.</summary>
-    Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, CancellationToken ct = default) => Task.CompletedTask;
+    Task ConfirmCloudJobAsync(string jobId, double estimateUsd, double maxCostUsd, string backend, CancellationToken ct = default) => Task.CompletedTask;
 
     /// <summary>The owner declines: the job is cancelled and nothing is sent or charged.</summary>
     Task DeclineCloudJobAsync(string jobId, CancellationToken ct = default) => Task.CompletedTask;

@@ -445,6 +445,17 @@ public sealed partial class GenerationService : IAsyncDisposable
                 }
             }
         }
+        finally
+        {
+            // Any way out other than a confirmation (shutdown, cancel, timeout) closes the wait for good.
+            lock (job.ConfirmLock)
+            {
+                if (!job.Confirmation.Task.IsCompletedSuccessfully)
+                {
+                    job.ConfirmClosed = true;
+                }
+            }
+        }
 
         job.Update(j =>
         {
@@ -494,7 +505,7 @@ public sealed partial class GenerationService : IAsyncDisposable
     /// it. The price must be the one the owner was shown: a changed price answers <c>price_changed</c> with the new
     /// figure and the job keeps waiting. The caps are checked again at this moment.
     /// </summary>
-    public GenerationJob ConfirmCloudJob(string id, double shownUsd, double? shownCapUsd = null)
+    public GenerationJob ConfirmCloudJob(string id, double shownUsd, double? shownCapUsd = null, string? shownBackend = null)
     {
         var job = _jobs.Values.FirstOrDefault(j => string.Equals(j.Id, id, StringComparison.Ordinal))
             ?? throw new ApiException(ErrorCodes.NotFound, "No such job.");
@@ -511,7 +522,22 @@ public sealed partial class GenerationService : IAsyncDisposable
                 throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
             }
 
+            if (job.ConfirmClosed)
+            {
+                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+            }
+
+            // Every value is read once; those exact values are compared with what was shown and recorded as confirmed.
+            var backendNow = cloud.ActiveId;
+            var priceNow = cloud.ActiveProviderPrice();
+            var capNow = cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd);
             var now = cloud.EstimateCostUsd(seconds) ?? 0;
+            if (shownBackend is not null && (shownBackend != job.CloudBackend || shownBackend != backendNow))
+            {
+                throw new ApiException(ErrorCodes.PriceChanged, "The provider changed. Confirm again if that is fine.")
+                { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
+            }
+
             if (Math.Abs(now - shownUsd) >= 0.00005)
             {
                 job.Update(j => j.EstimateUsd = now);
@@ -520,19 +546,21 @@ public sealed partial class GenerationService : IAsyncDisposable
                 { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
             }
 
-            if (shownCapUsd is { } shownCap && Math.Abs(cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd) - shownCap) >= 0.00005)
+            if (shownCapUsd is { } shownCap && Math.Abs(capNow - shownCap) >= 0.00005)
             {
                 throw new ApiException(ErrorCodes.PriceChanged,
                     "The most this job can cost changed. Confirm again if that is fine.")
                 { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
             }
 
-            if (job.ConfirmClosed)
+            cloud.CheckCaps(now, job.CloudMaxCostUsd);
+            if (cloud.ActiveId != backendNow || cloud.ActiveProviderPrice() != priceNow || cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd) != capNow)
             {
-                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+                // A setting changed while this confirmation was being checked: nothing is recorded; ask again.
+                throw new ApiException(ErrorCodes.PriceChanged, "The settings changed. Confirm again if that is fine.")
+                { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
             }
 
-            cloud.CheckCaps(now, job.CloudMaxCostUsd);
             var confirmed = false;
             job.Update(j =>
             {
@@ -548,9 +576,9 @@ public sealed partial class GenerationService : IAsyncDisposable
             }
 
             job.ConfirmedUsd = now;
-            job.ConfirmedBackend = job.CloudBackend;
-            job.ConfirmedCapUsd = cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd);
-            job.ConfirmedPricePerSecondUsd = cloud.ActiveProviderPrice();
+            job.ConfirmedBackend = backendNow;
+            job.ConfirmedCapUsd = capNow;
+            job.ConfirmedPricePerSecondUsd = priceNow;
             job.Confirmation.TrySetResult(true);
         }
 

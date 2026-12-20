@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Nube: sube tu prompt y tus imágenes.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Enviar y pagar</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>No enviar</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>Proveedor: {0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>proveedor de prueba</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>El trabajo no se envió</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>No se envió nada y no se cobró nada. {0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Comprueba el trabajo</value></data>
@@ -2329,4 +2331,5 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>He comprobado el proveedor</value></data>
 </root>

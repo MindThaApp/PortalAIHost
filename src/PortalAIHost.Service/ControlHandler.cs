@@ -120,12 +120,12 @@ internal sealed class ControlHandler(HostShell shell)
             {
                 var confirm = Payload(r, AiHostJsonContext.Default.CloudJobConfirm)!;
                 var gen = shell.Generation ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not part of this version.");
-                if (confirm.MaxCostUsd is null)
+                if (confirm.MaxCostUsd is null || string.IsNullOrEmpty(confirm.Backend))
                 {
-                    throw new ApiException(ErrorCodes.InvalidRequest, "A confirmation names the price and the ceiling the owner was shown.");
+                    throw new ApiException(ErrorCodes.InvalidRequest, "A confirmation names the price, the ceiling and the provider the owner was shown.");
                 }
 
-                return Ok(id, gen.ConfirmCloudJob(confirm.JobId, confirm.EstimateUsd, confirm.MaxCostUsd), AiHostJsonContext.Default.GenerationJob);
+                return Ok(id, gen.ConfirmCloudJob(confirm.JobId, confirm.EstimateUsd, confirm.MaxCostUsd, confirm.Backend), AiHostJsonContext.Default.GenerationJob);
             }
 
             case ControlTypes.DeclineCloudJob:

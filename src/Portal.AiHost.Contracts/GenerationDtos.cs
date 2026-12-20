@@ -692,6 +692,9 @@ public static class CloudFailureReasons
     /// <summary>The provider, the price or the cap changed after the owner confirmed; nothing was sent and nothing was charged. Submit again to confirm the new price.</summary>
     public const string ConfirmationStale = "confirmation_stale";
     public const string Cancelled = "cancelled";
+
+    /// <summary>The cancel call to the provider failed: the remote job may still run and bill. The owner must check the provider.</summary>
+    public const string CancelFailed = "cancel_failed";
     public const string Disabled = "disabled";
     public const string NoWorkflow = "no_workflow";
 }

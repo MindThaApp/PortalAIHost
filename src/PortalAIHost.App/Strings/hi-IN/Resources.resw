@@ -191,6 +191,8 @@
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>क्लाउड: आपका प्रॉम्प्ट और चित्र अपलोड करता है।</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>भेजें और भुगतान करें</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>न भेजें</value></data>
+  <data name="Vm_CloudConfirmProvider" xml:space="preserve"><value>प्रदाता: {0}</value></data>
+  <data name="Vm_CloudConfirmTestProvider" xml:space="preserve"><value>परीक्षण प्रदाता</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>कार्य नहीं भेजा गया</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>कुछ भी नहीं भेजा गया और कोई शुल्क नहीं लिया गया। {0}</value></data>
   <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>कार्य जाँचें</value></data>
@@ -2329,4 +2331,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryEnterEndpoint" xml:space="preserve"><value>Enter endpoint</value></data>
   <data name="Vm_CloudPrimaryRaiseCap" xml:space="preserve"><value>Raise cap</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>मैंने प्रदाता जाँच लिया है</value></data>
 </root>
