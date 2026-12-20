@@ -155,11 +155,23 @@ public class ModelStoreTests
     }
 
     [Theory]
+    [InlineData("wan2.1_t2v_1.3B_fp16.safetensors")]
+    [InlineData("wan_2.1_vae.safetensors")]
+    public async Task SafetensorsFileNamesFromTheCatalogueAreAccepted(string name)
+    {
+        using var root = new TestRoot();
+        var store = ModelStore.OpenOrCreate(Path.Combine(root.Path, "models"), new FakeDisk());
+        await store.BeginFileAsync("m", name, Ct);
+    }
+
+    [Theory]
     [InlineData("..\\evil.gguf")]
     [InlineData("../evil.gguf")]
     [InlineData("sub\\evil.gguf")]
     [InlineData("C:\\Windows\\evil.gguf")]
     [InlineData("store.json")]
+    [InlineData("model.safetensors.exe")]
+    [InlineData("model.pt")]
     public async Task UnsafeFileNamesAreRefused(string name)
     {
         using var root = new TestRoot();
