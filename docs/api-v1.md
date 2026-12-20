@@ -1401,9 +1401,12 @@ uses the host's own fit check (the planner that refuses loads and fills `fits_th
   local video engine is not installed), `not_verified` (listed in the catalogue but not yet run end to end on a host; do
   not offer it), `coming_soon` (the catalogue marks it unavailable) or `too_big`. Only `wan2.1-t2v-1.3b` is verified
   in this version; the others are always `not_verified`.
-- `est_seconds_per_clip` with `est_clip` `{ width, height, frames }` and `est_source: "measured"` appear only after a
-  real timed run on a card of this class. Until then both are omitted and `est_source` is `not_measured`: never show a
-  made-up time.
+- `est_seconds_per_clip` with `est_clip` `{ width, height, frames }` and `est_source: "measured"` come from a real timed run
+  and are quoted only for a card of about the size it was timed on (7 to 10 GiB); any other card gets no time and
+  `est_source: "not_measured"`: never show a made-up time. Measured so far: `wan2.1-t2v-1.3b` on an AMD Radeon RX 6600
+  (8 GB, Vulkan): 832x480, 17 frames (about 1 s at 16 fps), 15 steps = 274 s from a warm start (14.6 s a step plus 45 s
+  of picture decoding), peak card memory 7.45 GiB. A 33-frame clip on the same card spills past the card memory and
+  needs about 170 s a step (close to an hour), so offer short clips on an 8 GB card.
 - `audio_to_video` is false for every model today (no catalogue model makes the picture from a soundtrack).
 - `recommended` is the best verified model whose `fit` is `fits_fully` or `fits_partial` (fully first, then quality); null
   when none. It can be set while its `available` is false: look at that model's row before offering it.

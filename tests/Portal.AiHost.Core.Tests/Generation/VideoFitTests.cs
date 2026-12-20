@@ -57,14 +57,15 @@ public sealed class VideoFitTests
     }
 
     [Fact]
-    public void WithTheEngine_Wan21_IsAvailable_AndNoTimeIsInvented()
+    public void WithTheEngine_Wan21_IsAvailable_WithItsMeasuredTime()
     {
         var r = Build(FitLevels.Tight, FitReasons.VramShort, enginePresent: true, hasGpu: true, Video("wan2.1-t2v-1.3b"));
         var m = Assert.Single(r.Models);
         Assert.True(m.Available);
         Assert.Null(m.UnavailableReason);
-        Assert.Equal("not_measured", m.EstSource);
-        Assert.Null(m.EstSecondsPerClip);
+        Assert.Equal("measured", m.EstSource);
+        Assert.Equal(274, m.EstSecondsPerClip);
+        Assert.Equal(832, m.EstClip!.Width);
         Assert.False(m.AudioToVideo);
         Assert.Equal(6 * GiB, m.DownloadSizeBytes);
     }
@@ -98,6 +99,24 @@ public sealed class VideoFitTests
         Assert.Equal("coming_soon", r.Models.Single().UnavailableReason);
     }
 
+    [Theory]
+    [InlineData(8_541_929_472L, true)]
+    [InlineData(4L << 30, false)]
+    [InlineData(24L << 30, false)]
+    public void TheMeasuredTime_IsQuotedOnlyForACardOfTheSizeItWasTimedOn(long vram, bool quoted)
+    {
+        var r = VideoFit.Build(new VideoFit.Input(
+            [Video("wan2.1-t2v-1.3b")], new HashSet<string>(),
+            new GenerationEngineCheck(true, true, null), _ => true, _ => new FitResult(FitLevels.Tight, FitReasons.VramShort), "Card", vram));
+        var m = r.Models.Single();
+        Assert.Equal(quoted, m.EstSecondsPerClip is not null);
+        Assert.Equal(quoted ? "measured" : "not_measured", m.EstSource);
+        if (quoted)
+        {
+            Assert.Equal(17, m.EstClip!.Frames);
+        }
+    }
+
     [Fact]
     public void Report_RoundTripsThroughTheHostsJsonContext_WithSnakeCaseNames()
     {
@@ -106,6 +125,6 @@ public sealed class VideoFitTests
         Assert.Contains("\"download_size_bytes\"", json);
         Assert.Contains("\"unavailable_reason\":\"engine_missing\"", json);
         Assert.Contains("\"object\":\"video.fit\"", json);
-        Assert.DoesNotContain("est_seconds_per_clip", json);
+        Assert.Contains("\"est_seconds_per_clip\":274", json);
     }
 }

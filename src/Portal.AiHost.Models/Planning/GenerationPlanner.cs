@@ -145,8 +145,11 @@ public static class GenerationPlanner
             {
                 if (gpu <= vram && cpu <= ram)
                 {
-                    // Flash attention always on the card: the runtime's "auto" probe is noisy (it picked "off" on a cold first run, 2x slower).
-                    var p = placement with { FlashAttention = true, MaxVramBytes = vram };
+                    // Flash attention on the card: the runtime's "auto" probe is noisy (it picked "off" on a cold first run, 2x slower).
+                    // Not on AMD cards: measured on an RX 6600 (Vulkan, Wan 2.1 1.3B, 832x480, 17 frames) it ran 9x slower and
+                    // at 33 frames the card reset (device lost); without it the same clip took 14.6 s a step.
+                    var amd = string.Equals(budget.Gpu?.Vendor, "amd", StringComparison.OrdinalIgnoreCase);
+                    var p = placement with { FlashAttention = !amd, MaxVramBytes = vram };
                     return new GenerationPlan(true, p, "", gpu, cpu);
                 }
             }

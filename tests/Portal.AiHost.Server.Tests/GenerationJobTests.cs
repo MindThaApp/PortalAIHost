@@ -651,7 +651,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         Assert.Contains("text_encoder", plan.GetProperty("on_cpu").EnumerateArray().Select(e => e.GetString()));
         var launch = _engine.Launches.Last();
         Assert.True(launch.Placement.ClipOnCpu);
-        Assert.True(launch.Placement.FlashAttention);
+        Assert.False(launch.Placement.FlashAttention); // the test hardware is an AMD card
         Assert.Equal(33, launch.Frames);
     }
 }

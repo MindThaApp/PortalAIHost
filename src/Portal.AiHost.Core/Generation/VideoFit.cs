@@ -14,10 +14,17 @@ public static class VideoFit
     /// <summary>Models that have been run end to end on this host. Everything else is listed but unavailable.</summary>
     public static readonly IReadOnlySet<string> VerifiedModels = new HashSet<string>(StringComparer.Ordinal) { "wan2.1-t2v-1.3b" };
 
-    /// <summary>Measured seconds per clip, keyed by model id; empty until a run has been timed on a real card.</summary>
-    public static readonly IReadOnlyDictionary<string, MeasuredClip> Measured = new Dictionary<string, MeasuredClip>(StringComparer.Ordinal);
+    /// <summary>
+    /// Timed runs, keyed by model id. A run is only quoted for a card of the size it was timed on (MinVramBytes to MaxVramBytes).
+    /// Wan 2.1 1.3B: AMD Radeon RX 6600 (8 GB, Vulkan), 832x480, 17 frames, 15 steps, 274 s wall from a warm start
+    /// (about 14.6 s a step plus 45 s of picture decoding), peak card memory 7.45 GiB.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, MeasuredClip> Measured = new Dictionary<string, MeasuredClip>(StringComparer.Ordinal)
+    {
+        ["wan2.1-t2v-1.3b"] = new(274, 832, 480, 17, 7L << 30, 10L << 30),
+    };
 
-    public sealed record MeasuredClip(int Seconds, int Width, int Height, int Frames);
+    public sealed record MeasuredClip(int Seconds, int Width, int Height, int Frames, long MinVramBytes = 0, long MaxVramBytes = long.MaxValue);
 
     public sealed record Input(
         IReadOnlyList<CatalogueEntry> Catalogue,
@@ -55,7 +62,7 @@ public static class VideoFit
                 Features = FeaturesOf(e),
                 AudioToVideo = false,
             };
-            if (Measured.TryGetValue(e.Id, out var m))
+            if (Measured.TryGetValue(e.Id, out var m) && i.VramBytes is { } card && card >= m.MinVramBytes && card <= m.MaxVramBytes)
             {
                 row.EstSecondsPerClip = m.Seconds;
                 row.EstSource = "measured";

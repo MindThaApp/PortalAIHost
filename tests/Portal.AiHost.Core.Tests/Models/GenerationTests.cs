@@ -28,6 +28,17 @@ public sealed class GenerationPlannerTests
         new(GenerationFileRoles.Vae, @"C:\m\Wan2.2_VAE.safetensors", 1_409_400_960),
     ], GenerationFamilies.Wan, video: true, 832, 480, 33);
 
+    [Theory]
+    [InlineData("amd", false)]
+    [InlineData("nvidia", true)]
+    public void FlashAttention_IsOffOnAmdCards_AndOnElsewhere(string vendor, bool expected)
+    {
+        var budget = new MemoryBudget(16 * GiB, new GpuProfile("Card", vendor, "0x1", "31.0", 12 * GiB, 0), 11 * GiB, false, 250e9);
+        var plan = GenerationPlanner.Plan(Wan13(), budget, "auto", gpuBuild: true, 832 * 480, minVramBytes: 8 * GiB);
+        Assert.True(plan.Fits);
+        Assert.Equal(expected, plan.Placement!.FlashAttention);
+    }
+
     [Fact]
     public void A_Card_Sold_As_8Gb_Meets_An_8Gb_Minimum_But_A_6Gb_Card_Does_Not()
     {
@@ -75,7 +86,7 @@ public sealed class GenerationPlannerTests
         Assert.True(plan.Fits);
         Assert.Equal("vulkan", plan.Placement!.Backend);
         Assert.False(plan.Placement.ClipOnCpu || plan.Placement.VaeOnCpu || plan.Placement.OffloadToCpu || plan.Placement.VaeTiling);
-        Assert.True(plan.Placement.FlashAttention);
+        Assert.False(plan.Placement.FlashAttention); // the budget's card is an AMD one
         Assert.Empty(plan.OnCpu);
     }
 
@@ -88,7 +99,7 @@ public sealed class GenerationPlannerTests
         Assert.Equal("vulkan", p.Backend);
         Assert.True(p.ClipOnCpu);
         Assert.False(p.OffloadToCpu);
-        Assert.True(p.FlashAttention && p.VaeTiling);
+        Assert.True(p.VaeTiling && !p.FlashAttention); // AMD card
         Assert.Equal(["text_encoder"], plan.OnCpu);
         Assert.True(plan.GpuBytes <= (long)(6.7 * GiB));
         Assert.True(plan.CpuBytes >= 6 * GiB);
