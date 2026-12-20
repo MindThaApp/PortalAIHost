@@ -103,6 +103,15 @@ public static class ErrorCodes
     /// <summary>A job's error only: the Host stopped (crash or restart) while the job was running, or could not queue it again.</summary>
     public const string InterruptedByRestart = "interrupted_by_restart";
     public const string CloudCapReached = "cloud_cap_reached";
+
+    /// <summary>POST .../confirm over the API: a cloud job is confirmed in the Host window only, never with an API token.</summary>
+    public const string ConfirmationRequiredInHost = "confirmation_required_in_host";
+
+    /// <summary>The cloud price changed after it was shown: the answer carries the new figure; confirm again if it is fine.</summary>
+    public const string PriceChanged = "price_changed";
+
+    /// <summary>The job is not waiting for a confirmation (already sent, finished or expired).</summary>
+    public const string JobNotAwaitingConfirmation = "job_not_awaiting_confirmation";
 }
 
 /// <summary>Values of the error type field.</summary>
@@ -186,6 +195,9 @@ public static class ErrorCatalog
         [ErrorCodes.ExternalModelsNotAllowed] = new(403, ErrorTypes.Permission, false),
         [ErrorCodes.InterruptedByRestart] = new(500, ErrorTypes.Server, true),
         [ErrorCodes.CloudCapReached] = new(429, ErrorTypes.RateLimit, false),
+        [ErrorCodes.ConfirmationRequiredInHost] = new(403, ErrorTypes.Permission, false),
+        [ErrorCodes.PriceChanged] = new(409, ErrorTypes.Conflict, false),
+        [ErrorCodes.JobNotAwaitingConfirmation] = new(409, ErrorTypes.Conflict, false),
     };
 
     public static IReadOnlyCollection<string> AllCodes => Map.Keys;

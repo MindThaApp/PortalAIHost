@@ -16,7 +16,7 @@ public sealed class FakeCloudOptions
     public TimeSpan RunDelay { get; init; } = TimeSpan.FromSeconds(3);
 
     /// <summary>The made-up price per GPU second, so the cost paths of the Host and its apps get exercised. Nothing is ever charged.</summary>
-    public double PricePerGpuSecondUsd { get; init; } = 0.0005;
+    public double PricePerGpuSecondUsd { get; set; } = 0.0005;
 
     public TimeProvider Time { get; init; } = TimeProvider.System;
 
