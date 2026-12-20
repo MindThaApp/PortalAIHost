@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>나중에 결정</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>이 클라우드 동영상 작업을 {0}에 보낼까요?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0}이(가) 임대한 클라우드 GPU에서 동영상을 렌더링하려고 합니다. 표시된 가격은 약 {1}입니다. 확인하기 전에는 아무것도 전송되거나 청구되지 않습니다.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>이 작업의 비용은 최대 {0}이며, 그 금액에서 중단됩니다.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>약 {0}에서 중단됩니다. 공급업체의 실제 청구액은 조금 다를 수 있습니다.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>클라우드: 프롬프트와 이미지를 업로드합니다.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>보내고 결제</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>보내지 않음</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>작업이 전송되지 않았습니다</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>아무것도 전송되지 않았고 청구되지 않았습니다. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>작업을 확인하세요</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>응답이 호스트에 전달되지 않았을 수 있어 작업이 확인되었는지 알 수 없습니다. 작업을 요청한 앱에서 상태를 확인하세요.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>모델을 계속 로드</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5분 후</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10분 후</value></data>

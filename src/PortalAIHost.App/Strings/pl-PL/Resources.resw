@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Zdecyduję później</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Wysłać to zadanie wideo do chmury za {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} chce wyrenderować wideo na wynajętym procesorze graficznym w chmurze. Pokazana cena to około {1}. Nic nie zostanie wysłane ani pobrane, dopóki nie potwierdzisz.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>To zadanie może kosztować najwyżej {0}; na tym się kończy.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Zostanie zatrzymane przy około {0}; rozliczenie dostawcy może się nieznacznie różnić.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Chmura: przesyła twój prompt i obrazy.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Wyślij i zapłać</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Nie wysyłaj</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>Zadanie nie zostało wysłane</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Nic nie wysłano i nic nie pobrano. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Sprawdź zadanie</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Twoja odpowiedź mogła nie dotrzeć do hosta, więc zadanie może być potwierdzone lub nie. Sprawdź jego stan w aplikacji, która go zleciła.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Trzymaj model załadowany</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Po 5 minutach</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Po 10 minutach</value></data>

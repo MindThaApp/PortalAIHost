@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>後で決める</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>このクラウド動画ジョブを {0} で送信しますか？</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} がレンタルのクラウド GPU で動画をレンダリングしようとしています。表示価格は約 {1} です。確認するまで、何も送信・課金されません。</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>このジョブの費用は最大 {0} で、そこで停止します。</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>約 {0} で停止します。プロバイダー側の請求額とは多少異なる場合があります。</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>クラウド：プロンプトと画像をアップロードします。</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>送信して支払う</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>送信しない</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>ジョブは送信されませんでした</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>何も送信されず、課金もされていません。{0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>ジョブを確認してください</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>回答がホストに届いていない可能性があり、ジョブが確認済みかどうか不明です。依頼元のアプリで状況を確認してください。</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>モデルを読み込んだままにする</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>5 分後</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>10 分後</value></data>

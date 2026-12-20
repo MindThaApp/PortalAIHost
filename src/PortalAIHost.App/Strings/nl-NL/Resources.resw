@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Later beslissen</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Deze cloud-videotaak versturen voor {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} wil een video renderen op een gehuurde cloud-GPU. De getoonde prijs is ongeveer {1}. Er wordt niets verstuurd of in rekening gebracht totdat je bevestigt.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Deze taak kan maximaal {0} kosten; daar wordt hij gestopt.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Hij wordt rond {0} gestopt; de facturering van de aanbieder kan iets afwijken.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud: uploadt je prompt en afbeeldingen.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Versturen en betalen</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Niet versturen</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>De taak is niet verstuurd</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Er is niets verstuurd en niets in rekening gebracht. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Controleer de taak</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Je antwoord heeft de host mogelijk niet bereikt, dus de taak is misschien wel of niet bevestigd. Bekijk de status in de app die hem aanvroeg.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Model geladen houden</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Na 5 minuten</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Na 10 minuten</value></data>

@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>القرار لاحقًا</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>هل ترسل مهمة الفيديو السحابية هذه بسعر {0}؟</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>يريد {0} إنشاء فيديو على وحدة معالجة رسومات سحابية مستأجرة. السعر المعروض حوالي {1}. لن يُرسل أو يُحاسَب أي شيء حتى تؤكد.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>أقصى تكلفة لهذه المهمة {0}؛ وتتوقف عند هذا الحد.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>تتوقف عند نحو {0}؛ وقد تختلف فاتورة المزوّد قليلًا.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>السحابة: ترفع موجّهك وصورك.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>إرسال ودفع</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>لا ترسل</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>لم تُرسل المهمة</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>لم يُرسل أي شيء ولم يُحاسَب أي مبلغ. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>تحقق من المهمة</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>ربما لم تصل إجابتك إلى المضيف، فقد تكون المهمة مؤكدة أو لا. اطّلع على حالتها في التطبيق الذي طلبها.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>إبقاء النموذج محمّلًا</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>بعد 5 دقائق</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>بعد 10 دقائق</value></data>

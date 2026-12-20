@@ -431,13 +431,18 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested && !ct.IsCancellationRequested)
         {
-            // A confirmation that landed just before the timer is honoured: the owner was told it was accepted.
-            if (!job.Confirmation.Task.IsCompletedSuccessfully)
+            // A confirmation that landed just before the timer is honoured: the owner was told it was accepted. Closing the
+            // wait is done under the same lock as a confirm, so a confirm either lands first or is refused afterwards.
+            lock (job.ConfirmLock)
             {
-                job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationExpired);
-                throw new ApiException(ErrorCodes.BackendUnavailable,
-                    "The cloud job was not confirmed in time, so nothing was sent and nothing was charged.")
-                { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationExpired, AiHostJsonContext.Default.String) } };
+                if (!job.Confirmation.Task.IsCompletedSuccessfully)
+                {
+                    job.ConfirmClosed = true;
+                    job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationExpired);
+                    throw new ApiException(ErrorCodes.BackendUnavailable,
+                        "The cloud job was not confirmed in time, so nothing was sent and nothing was charged.")
+                    { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationExpired, AiHostJsonContext.Default.String) } };
+                }
             }
         }
 
@@ -489,7 +494,7 @@ public sealed partial class GenerationService : IAsyncDisposable
     /// it. The price must be the one the owner was shown: a changed price answers <c>price_changed</c> with the new
     /// figure and the job keeps waiting. The caps are checked again at this moment.
     /// </summary>
-    public GenerationJob ConfirmCloudJob(string id, double shownUsd)
+    public GenerationJob ConfirmCloudJob(string id, double shownUsd, double? shownCapUsd = null)
     {
         var job = _jobs.Values.FirstOrDefault(j => string.Equals(j.Id, id, StringComparison.Ordinal))
             ?? throw new ApiException(ErrorCodes.NotFound, "No such job.");
@@ -515,6 +520,18 @@ public sealed partial class GenerationService : IAsyncDisposable
                 { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
             }
 
+            if (shownCapUsd is { } shownCap && Math.Abs(cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd) - shownCap) >= 0.00005)
+            {
+                throw new ApiException(ErrorCodes.PriceChanged,
+                    "The most this job can cost changed. Confirm again if that is fine.")
+                { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
+            }
+
+            if (job.ConfirmClosed)
+            {
+                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+            }
+
             cloud.CheckCaps(now, job.CloudMaxCostUsd);
             var confirmed = false;
             job.Update(j =>
@@ -533,6 +550,7 @@ public sealed partial class GenerationService : IAsyncDisposable
             job.ConfirmedUsd = now;
             job.ConfirmedBackend = job.CloudBackend;
             job.ConfirmedCapUsd = cloud.EffectiveJobCapUsd(job.CloudMaxCostUsd);
+            job.ConfirmedPricePerSecondUsd = cloud.ActiveProviderPrice();
             job.Confirmation.TrySetResult(true);
         }
 
@@ -1196,7 +1214,11 @@ public sealed partial class GenerationService : IAsyncDisposable
         var seconds = VideoQueuePlan.Estimate(job.Model.Id, null, s.Width, s.Height, s.Steps, s.Frames, s.Fps, null).SecondsTotal;
         var input = new Portal.AiHost.Core.Cloud.CloudRunInput(
             new Portal.AiHost.Core.Cloud.CloudRenderRequest(patched, images, s.Prompt, s.Width, s.Height, s.Frames, s.Fps, s.Steps),
-            cloud.EstimateCostUsd(seconds) ?? 0, job.CloudMaxCostUsd);
+            cloud.EstimateCostUsd(seconds) ?? 0, job.ConfirmedCapUsd)
+        {
+            ExpectedBackend = job.ConfirmedBackend,
+            ExpectedPricePerGpuSecondUsd = job.ConfirmedPricePerSecondUsd,
+        };
         try
         {
             return await cloud.RunAsync(input, u => job.Update(j =>
@@ -1987,6 +2009,10 @@ public sealed partial class GenerationService : IAsyncDisposable
         public double? ConfirmedUsd { get; set; }
         public string? ConfirmedBackend { get; set; }
         public double? ConfirmedCapUsd { get; set; }
+        public double? ConfirmedPricePerSecondUsd { get; set; }
+
+        /// <summary>Set under <see cref="ConfirmLock"/> when the wait ended without a confirmation; a later confirm is refused.</summary>
+        public bool ConfirmClosed { get; set; }
 
         /// <summary>Completed by the owner's confirmation; a cloud job sends nothing before it.</summary>
         public TaskCompletionSource<bool> Confirmation { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);

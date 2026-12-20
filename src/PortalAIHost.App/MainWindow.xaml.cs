@@ -469,6 +469,8 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
         _shell.CloudConfirm.Presenter = AppServices.Dialogs.ShowCloudConfirmAsync;
         _shell.CloudConfirm.ConfirmFailed += reason => _ = AppServices.Dialogs.ShowInfoAsync(
             AppServices.Strings.Get("Vm_CloudConfirmFailedTitle"), AppServices.Strings.Format("Vm_CloudConfirmFailedBody", reason), AppServices.Strings.Get("Vm_Close"));
+        _shell.CloudConfirm.ConfirmUncertain += () => _ = AppServices.Dialogs.ShowInfoAsync(
+            AppServices.Strings.Get("Vm_CloudConfirmUncertainTitle"), AppServices.Strings.Get("Vm_CloudConfirmUncertainBody"), AppServices.Strings.Get("Vm_Close"));
         _ = _shell.CloudConfirm.PumpAsync();
         _shell.ClientLink.FallbackPromptRequested += () => ClientFlows.ShowFallbackPromptAsync().Observe("app.fallback_prompt");
 #if DEBUG
@@ -489,6 +491,11 @@ public sealed partial class MainWindow : Window, IAppearanceApplier
             if (AppOptions.FallbackPrompt)
             {
                 await _shell.ClientLink.RefreshAsync();
+            }
+
+            if (AppOptions.CloudConfirmDemo && AppServices.Host is FakeHostControl demo)
+            {
+                demo.RaiseCloudConfirm("demo-job", 0.42);
             }
 #endif
         }

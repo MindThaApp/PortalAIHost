@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Decidir depois</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Enviar este trabalho de vídeo na nuvem por {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} quer gerar um vídeo em uma GPU alugada na nuvem. O preço mostrado é de cerca de {1}. Nada é enviado nem cobrado até você confirmar.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Este trabalho pode custar no máximo {0}; ele é interrompido nesse limite.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Ele é interrompido em cerca de {0}; a cobrança do provedor pode diferir um pouco.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Nuvem: envia seu prompt e suas imagens.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Enviar e pagar</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Não enviar</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>O trabalho não foi enviado</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Nada foi enviado e nada foi cobrado. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Verifique o trabalho</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Sua resposta pode não ter chegado ao Host, então o trabalho pode ou não ter sido confirmado. Veja o status dele no app que o pediu.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Manter o modelo carregado</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Após 5 minutos</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Após 10 minutos</value></data>

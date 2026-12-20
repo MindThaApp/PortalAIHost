@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Décider plus tard</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Envoyer cette tâche vidéo dans le cloud pour {0} ?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} veut générer une vidéo sur un GPU cloud loué. Le prix affiché est d'environ {1}. Rien n'est envoyé ni facturé tant que vous n'avez pas confirmé.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Cette tâche peut coûter au plus {0} ; elle est arrêtée à cette limite.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Elle est arrêtée à environ {0} ; la facturation du fournisseur peut différer légèrement.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud : envoie votre prompt et vos images.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Envoyer et payer</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Ne pas envoyer</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>La tâche n'a pas été envoyée</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Rien n'a été envoyé ni facturé. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Vérifiez la tâche</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Votre réponse n'a peut-être pas atteint l'hôte : la tâche est peut-être confirmée, peut-être pas. Regardez son état dans l'application qui l'a demandée.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Garder le modèle chargé</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Après 5 minutes</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Après 10 minutes</value></data>

@@ -187,12 +187,14 @@
   <data name="Vm_Later" xml:space="preserve"><value>Putuskan nanti</value></data>
   <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Kirim pekerjaan video cloud ini seharga {0}?</value></data>
   <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} ingin merender video di GPU cloud sewaan. Harga yang ditampilkan sekitar {1}. Tidak ada yang dikirim atau ditagih sampai Anda mengonfirmasi.</value></data>
-  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Pekerjaan ini paling mahal {0}; dihentikan di batas itu.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Dihentikan sekitar {0}; tagihan penyedia sendiri bisa sedikit berbeda.</value></data>
   <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud: mengunggah prompt dan gambar Anda.</value></data>
   <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Kirim dan bayar</value></data>
   <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Jangan kirim</value></data>
   <data name="Vm_CloudConfirmFailedTitle" xml:space="preserve"><value>Pekerjaan tidak dikirim</value></data>
   <data name="Vm_CloudConfirmFailedBody" xml:space="preserve"><value>Tidak ada yang dikirim dan tidak ada yang ditagih. {0}</value></data>
+  <data name="Vm_CloudConfirmUncertainTitle" xml:space="preserve"><value>Periksa pekerjaan</value></data>
+  <data name="Vm_CloudConfirmUncertainBody" xml:space="preserve"><value>Jawaban Anda mungkin tidak sampai ke Host, jadi pekerjaan mungkin sudah atau belum dikonfirmasi. Lihat statusnya di aplikasi yang memintanya.</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Tetap muat model</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Setelah 5 menit</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Setelah 10 menit</value></data>
