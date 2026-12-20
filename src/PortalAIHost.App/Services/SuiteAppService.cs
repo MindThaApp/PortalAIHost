@@ -98,8 +98,10 @@ public sealed class SuiteAppService
 
     public static AppDiscoveryDensity ToDensity(DensityChoice density) => density switch
     {
-        DensityChoice.Compact => AppDiscoveryDensity.Compact,
-        DensityChoice.Comfortable => AppDiscoveryDensity.Comfortable,
+        // Four window densities, three discovery levels, in order.
+        DensityChoice.Dense or DensityChoice.Compact => AppDiscoveryDensity.Compact,
+        DensityChoice.Comfortable => AppDiscoveryDensity.Standard,
+        DensityChoice.Spacious => AppDiscoveryDensity.Comfortable,
         _ => AppDiscoveryDensity.Standard,
     };
 

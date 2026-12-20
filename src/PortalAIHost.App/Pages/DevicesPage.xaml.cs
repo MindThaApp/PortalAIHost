@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Portal.Shell.Flyouts;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -12,6 +13,7 @@ public sealed partial class DevicesPage : Page
     {
         ViewModel = new DevicesViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings, AppServices.Dialogs, AppServices.NetworkMonitor, AppServices.UriLauncher);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
     }
 
     public DevicesViewModel ViewModel { get; }

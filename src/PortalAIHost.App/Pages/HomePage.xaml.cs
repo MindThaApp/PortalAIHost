@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -14,6 +15,7 @@ public sealed partial class HomePage : Page
         ViewModel.Health.Navigate = tag => Go(tag, typeof(SettingsPage));
         ViewModel.Live.CopyToClipboard = CopyText;
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
     }
 
     private static void CopyText(string text)

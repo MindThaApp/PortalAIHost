@@ -331,9 +331,17 @@ F1: About</value></data>
   <data name="Vm_Corners_Rounded" xml:space="preserve"><value>Rounded (default)</value></data>
   <data name="Vm_Corners_Square" xml:space="preserve"><value>Square</value></data>
   <data name="Vm_Corners_ExtraRound" xml:space="preserve"><value>Extra round</value></data>
-  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compact</value></data>
-  <data name="Vm_Density_Standard" xml:space="preserve"><value>Standard (default)</value></data>
+  <data name="Vm_Density_Compact" xml:space="preserve"><value>Compact (default)</value></data>
   <data name="Vm_Density_Comfortable" xml:space="preserve"><value>Comfortable</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Switch button and toolbar density</value></data>
+  <data name="MenuDensity.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Button density</value></data>
+  <data name="MenuDensity.Text" xml:space="preserve"><value>Button density</value></data>
+  <data name="SettingsDensity.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>How much space there is between items</value></data>
+  <data name="Vm_Density_Dense" xml:space="preserve"><value>Dense</value></data>
+  <data name="Vm_Density_Spacious" xml:space="preserve"><value>Spacious</value></data>
+  <data name="Vm_DensityMenu_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Vm_DensityMenu_Header" xml:space="preserve"><value>Button density</value></data>
+  <data name="Vm_DensityMenu_ItemHelp" xml:space="preserve"><value>Switch button and toolbar density</value></data>
   <data name="Vm_Text_Normal" xml:space="preserve"><value>Normal (default)</value></data>
   <data name="Vm_Text_Larger" xml:space="preserve"><value>Larger</value></data>
   <data name="Vm_Text_Largest" xml:space="preserve"><value>Largest</value></data>

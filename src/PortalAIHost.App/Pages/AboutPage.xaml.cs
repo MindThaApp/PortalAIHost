@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -18,6 +19,7 @@ public sealed partial class AboutPage : Page
             personalCommit: Portal.AiHost.Core.BuildFlavor.IsPersonalBuild ? Portal.AiHost.Core.BuildFlavor.Commit : "",
             personalBuildDate: Portal.AiHost.Core.BuildFlavor.BuildDate);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
         // The addresses live in Links only.
         FeedbackLink.NavigateUri = new Uri(Links.FeedbackUrl);
         PrivacyLink.NavigateUri = new Uri(Links.PrivacyUrl);
