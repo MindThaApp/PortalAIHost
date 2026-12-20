@@ -135,6 +135,16 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
                 dedicated = dxgiIsReliable
                     ? (vkLocalTotal > 0 ? Math.Min(vkLocalTotal, dxgiDedicated) : dxgiDedicated)
                     : (vkLocalTotal > 0 ? vkLocalTotal : dxgiDedicated);
+                // A small integrated GPU (a desktop CPU's 2 GiB graphics) has its own small carve-out; Windows Vulkan lists half
+                // the system RAM as device-local on top of it. Only a DXGI value at the old 4 GiB cap means "really bigger".
+                if (integrated && dxgiDedicated > 0 && dxgiDedicated < (3L << 30) + (512L << 20))
+                {
+                    dedicated = dxgiDedicated;
+                    vkLocalTotal = dedicated;
+                    vkLocalFree = Math.Min(vkLocalFree, dedicated);
+                }
+
+                if (dxgiIsReliable && vkLocalTotal > dxgiDedicated)
                 if (dxgiIsReliable && vkLocalTotal > dxgiDedicated)
                 {
                     vkLocalFree = Math.Min(vkLocalFree, dedicated);

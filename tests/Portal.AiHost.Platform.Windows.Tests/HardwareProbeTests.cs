@@ -120,6 +120,29 @@ public class HardwareProbeTests
     }
 
     [Fact]
+    public void BuildGpuProfiles_keeps_a_small_integrated_gpu_small_when_vulkan_lists_system_memory_as_device_local()
+    {
+        const long giB = 1L << 30;
+        var dxgi = (long)(1.97 * giB);
+        var adapters = new[]
+        {
+            new DxgiAdapter("AMD Radeon(TM) Graphics", 0x1002, 555, dxgi, 16 * giB, dxgi, 0, "32.0.1", 16 * giB),
+        };
+        var heaps = new[]
+        {
+            new VulkanPhysicalDeviceMemory("AMD Radeon(TM) Graphics", 0x1002, 0x13c0, 555, IsIntegrated: true, HasMemoryBudgetExtension: true,
+            [
+                new VulkanHeapInfo(0, (long)(31.85 * giB), IsDeviceLocal: true, BudgetBytes: (long)(31.85 * giB), UsageBytes: 0),
+                new VulkanHeapInfo(1, 31 * giB, IsDeviceLocal: false, BudgetBytes: 0, UsageBytes: 0),
+            ]),
+        };
+
+        var gpu = Assert.Single(WindowsHardwareProbe.BuildGpuProfiles(adapters, [], heaps));
+        Assert.True(gpu.IsUnifiedMemory);
+        Assert.Equal(dxgi, gpu.DedicatedVramBytes);
+    }
+
+    [Fact]
     public void BuildGpuProfiles_uses_real_dxgi_dedicated_and_shared_without_hardcoding_50_percent()
     {
         const long giB = 1L << 30;
