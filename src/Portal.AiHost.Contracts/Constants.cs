@@ -338,6 +338,9 @@ public static class EndpointNames
     /// <summary>Listed while a video model can run (POST /host/video/jobs).</summary>
     public const string VideoJobs = "video.jobs";
 
+    /// <summary>Listed while the host can answer it, even with no video model installed: GET /host/video/fit, which catalogue video models fit this PC.</summary>
+    public const string VideoFit = "video.fit";
+
     /// <summary>Listed while ffmpeg is installed and a video model can run (POST /host/video/joins).</summary>
     public const string VideoJoins = "video.joins";
 
@@ -439,6 +442,9 @@ public static class Routes
     // GET /{id}/result and /{id}/preview return the file.
     public const string ImageJobs = "/host/image/jobs";
     public const string VideoJobs = "/host/video/jobs";
+
+    /// <summary>Which catalogue video models fit this PC (GET).</summary>
+    public const string VideoFit = "/host/video/fit";
 
     // Joins: POST creates, GET /{id}, DELETE /{id}, GET /{id}/result like a job; GET /host/video/jobs/{id}/last-frame
     // (and /host/video/joins/{id}/last-frame) returns the last picture as PNG.

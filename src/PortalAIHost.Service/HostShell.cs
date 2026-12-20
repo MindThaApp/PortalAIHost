@@ -1867,6 +1867,7 @@ public sealed partial class HostShell : IAsyncDisposable
             Scheduler = _scheduler!,
             Engine = _o.GenerationEngine ?? new MissingGenerationEngine(),
             Models = new ShellGenerationModels(this, id => _notes?.DamagedReason(id)),
+            Catalogue = () => _o.Catalogue ?? [],
             Output = output,
             Media = _o.MediaTools,
             Upscaler = _o.Upscaler,

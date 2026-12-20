@@ -1374,6 +1374,45 @@ Client library: `GetUpscaleAvailabilityAsync`, `HasImageUpscalesAsync`, `Estimat
 `CreateImageUpscaleAsync`, `GetImageUpscaleAsync`, `ListImageUpscalesAsync`, `CancelImageUpscaleAsync`,
 `DownloadImageUpscaleResultAsync`, `WaitForImageUpscaleAsync`.
 
+### Which video model fits this PC (`GET /host/video/fit`)
+
+Read-only, needs a token (an app on this PC or a paired device). Answers for the catalogue's video models, not only the
+installed ones, so an app can say "this PC can make video with X (6 GB download)" before anything is installed. It
+uses the host's own fit check (the planner that refuses loads and fills `fits_this_pc`), so the numbers agree with
+`GET /host/video/models` and the Models page. Listed as `"video.fit"` in `endpoints` of `GET /host/capabilities`.
+
+```json
+{ "object": "video.fit",
+  "hardware": { "gpu_name": "AMD Radeon RX 6600", "vram_bytes": 8573157376, "has_gpu": true },
+  "engine": { "present": false, "gpu_build": false, "reason": "engine_missing" },
+  "recommended": "wan2.1-t2v-1.3b",
+  "models": [
+    { "id": "wan2.1-t2v-1.3b", "display_name": "Wan 2.1 Text-to-Video 1.3B", "family": "wan", "quant": "fp16 + Q4_K_M text encoder",
+      "licence": "Apache-2.0", "installed": false, "download_size_bytes": 6747264190,
+      "download_link": "portal-ai-host:models?category=video",
+      "fit": "fits_partial", "fit_reason": "vram_short", "available": false, "unavailable_reason": "engine_missing",
+      "est_source": "not_measured", "features": [], "audio_to_video": false } ] }
+```
+
+- `fit`: `fits_fully` (all on the card), `fits_partial` (runs, part of the work on the processor or shared memory, slower),
+  `too_big` (would not load), `cpu_only` (no usable graphics card), `unknown` (hardware not read yet). An open set: treat
+  an unknown value like `unknown`. `fit_reason` is a `fits_this_pc_reason` code and is omitted for `fits_fully`.
+- `available`: a job with this model can run on this PC now. When false, `unavailable_reason` is `engine_missing` (the
+  local video engine is not installed), `not_verified` (listed in the catalogue but not yet run end to end on a host; do
+  not offer it), `coming_soon` (the catalogue marks it unavailable) or `too_big`. Only `wan2.1-t2v-1.3b` is verified
+  in this version; the others are always `not_verified`.
+- `est_seconds_per_clip` with `est_clip` `{ width, height, frames }` and `est_source: "measured"` appear only after a
+  real timed run on a card of this class. Until then both are omitted and `est_source` is `not_measured`: never show a
+  made-up time.
+- `audio_to_video` is false for every model today (no catalogue model makes the picture from a soundtrack).
+- `recommended` is the best verified model whose `fit` is `fits_fully` or `fits_partial` (fully first, then quality); null
+  when none. It can be set while its `available` is false: look at that model's row before offering it.
+- `download_size_bytes` is the full catalogue download. No HTTP call starts a video model download yet: send the user to
+  `download_link` (the host's Models page on the video category, started by the host's own downloader, with licence and
+  disk checks). Once `installed` is true, pass `id` as `model` of `POST /host/video/jobs`; a job on an unavailable model
+  is refused with the same error codes as before (`engine_missing`, `unsupported_model`).
+- An older host answers `404 not_found`: treat that as "unknown, use `GET /host/video/models`".
+
 ### Video upscales
 
 Listed as `video.upscales` (and `generation.upscale.video` is `true`) while ffmpeg, the upscale helper and an

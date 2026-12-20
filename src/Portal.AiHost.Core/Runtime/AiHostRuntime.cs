@@ -828,6 +828,7 @@ public sealed partial class AiHostRuntime : IAsyncDisposable
                 .. Pipeline.HasRoute("POST", Routes.ModelsNegotiate) ? [EndpointNames.ModelsNegotiate, EndpointNames.ModelLeases] : Array.Empty<string>(),
                 .. generation is { Image: true } ? [EndpointNames.ImageJobs] : Array.Empty<string>(),
                 .. generation is { Video: true } ? [EndpointNames.VideoJobs] : Array.Empty<string>(),
+                .. Pipeline.HasRoute("GET", Routes.VideoFit) ? [EndpointNames.VideoFit] : Array.Empty<string>(),
                 .. generation is { VideoJoins: true } ? [EndpointNames.VideoJoins] : Array.Empty<string>(),
                 .. generation is { MediaEncoders: true } ? [EndpointNames.MediaEncoders] : Array.Empty<string>(),
                 .. generation is { Upscale.Image: true } ? [EndpointNames.ImageUpscales] : Array.Empty<string>(),

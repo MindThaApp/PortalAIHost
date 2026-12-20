@@ -44,6 +44,9 @@ public sealed class GenerationServiceOptions
     public required IScheduler Scheduler { get; init; }
     public required IGenerationEngine Engine { get; init; }
     public required IGenerationModelSource Models { get; init; }
+
+    /// <summary>The signed catalogue entries (all kinds); <c>GET /host/video/fit</c> lists its video models. Null: none.</summary>
+    public Func<IReadOnlyList<CatalogueEntry>>? Catalogue { get; init; }
     public required GenerationOutputFolder Output { get; init; }
 
     /// <summary>ffmpeg tools (MP4 output, last picture, joins). Null: those features are off.</summary>
@@ -359,6 +362,15 @@ public sealed partial class GenerationService : IAsyncDisposable
                 await c.WriteJsonAsync(202, job, json.GenerationJob).ConfigureAwait(false);
             });
             pipeline.Map("GET", root, c => c.WriteJsonAsync(200, List(kind, Owner(c)), json.GenerationJobList));
+            if (kind == ModelKinds.Video)
+            {
+                pipeline.Map("GET", Routes.VideoFit, async c =>
+                {
+                    _ = Owner(c);
+                    await c.WriteJsonAsync(200, await VideoFitAsync(c.Aborted).ConfigureAwait(false), json.VideoFitReport).ConfigureAwait(false);
+                });
+            }
+
             pipeline.Map("GET", "/host/" + kind + "/models", async c =>
             {
                 _ = Owner(c);
@@ -663,6 +675,21 @@ public sealed partial class GenerationService : IAsyncDisposable
         job.Task = Task.Run(() => RunAsync(job));
         Raise(job);
         return job.Snapshot(Routes.JobsFor(kind)!);
+    }
+
+    /// <summary>Which catalogue video models fit this PC (<c>GET /host/video/fit</c>). Read-only; uses the same fit check as the model list.</summary>
+    public async Task<VideoFitReport> VideoFitAsync(CancellationToken ct)
+    {
+        var installed = (await _o.Models.ListAsync(ModelKinds.Video, ct).ConfigureAwait(false)).Select(m => m.Id).ToHashSet(StringComparer.Ordinal);
+        var (gpu, vram) = _o.Runtime.BestGpuSummary();
+        return VideoFit.Build(new VideoFit.Input(
+            _o.Catalogue?.Invoke() ?? [],
+            installed,
+            _o.Engine.Check(),
+            e => GenerationFamilies.Normalize(e.Family, e.Id + " " + e.DisplayName) is { } fam && _o.Engine.SupportsFamily(fam, ModelKinds.Video),
+            e => _o.Runtime.FitOf(new FitModel(e.Kind, e.Files.Sum(f => f.Size), e, e.MinVramGb)),
+            gpu,
+            vram));
     }
 
     /// <summary>

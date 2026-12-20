@@ -187,6 +187,7 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(GenerationAvailability))]
 [JsonSerializable(typeof(GenerationDetail))]
 [JsonSerializable(typeof(GenerationModelList))]
+[JsonSerializable(typeof(VideoFitReport))]
 [JsonSerializable(typeof(MusicJobRequest))]
 [JsonSerializable(typeof(StemsJobRequest))]
 [JsonSerializable(typeof(MusicJob))]

@@ -34,6 +34,13 @@ public sealed partial class AiHostRuntime
     /// </summary>
     public FitResult FitOf(FitModel model) => ModelFitCheck.Evaluate(model, _hardwareProfile, _o.Hardware?.GetMemory(), CurrentPlanner);
 
+    /// <summary>Name and dedicated memory of the card the planner uses (the same pick as the memory budget); nulls until the hardware is read.</summary>
+    public (string? Name, long? VramBytes) BestGpuSummary()
+    {
+        var best = _hardwareProfile is { } hw ? PerformanceModel.BestGpuProfile(hw) : null;
+        return best is null ? (null, null) : (best.Name, best.DedicatedVramBytes);
+    }
+
     /// <summary>The user's RAM limit for engines: the saved limit, or the share of RAM the planner may use.</summary>
     private long RamLimitBytes(long totalRam)
     {
