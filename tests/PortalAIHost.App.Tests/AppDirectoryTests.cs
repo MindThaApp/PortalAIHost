@@ -202,12 +202,12 @@ public sealed class AppDirectoryTests
         Assert.True(compactHome.ShowCompanionCard);
         Assert.Equal(2, compactHome.CompanionApps.Count);
 
-        rig.State.SaveAppearance(new AppearancePrefs { Density = DensityChoice.Standard });
+        rig.State.SaveAppearance(new AppearancePrefs { Density = DensityChoice.Comfortable });
         using var stdHome = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings, suiteApps: service);
         await stdHome.LoadAsync();
         Assert.Equal(3, stdHome.CompanionApps.Count);
 
-        rig.State.SaveAppearance(new AppearancePrefs { Density = DensityChoice.Comfortable });
+        rig.State.SaveAppearance(new AppearancePrefs { Density = DensityChoice.Spacious });
         using var comfyHome = new HomeViewModel(rig.Shell, rig.Ui, rig.Strings, suiteApps: service);
         await comfyHome.LoadAsync();
         Assert.Equal(4, comfyHome.CompanionApps.Count);

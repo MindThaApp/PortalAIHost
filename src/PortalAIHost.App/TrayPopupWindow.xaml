@@ -48,7 +48,7 @@
                                     ToolTipService.ToolTip="{x:Bind ViewModel.PauseActiveAppTip, Mode=OneWay}"
                                     AutomationProperties.Name="{x:Bind ViewModel.PauseActiveAppTip, Mode=OneWay}"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.PauseActiveAppTip, Mode=OneWay}"
-                                    Width="34" Height="34" Padding="0" CornerRadius="17">
+                                    MinHeight="0" Width="34" Height="34" Padding="0" CornerRadius="17">
                                 <FontIcon Glyph="&#xE769;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                             </Button>
                             <Button x:Name="TrayCancelJobButton"
@@ -57,7 +57,7 @@
                                     ToolTipService.ToolTip="{x:Bind ViewModel.CancelActiveJobTip, Mode=OneWay}"
                                     AutomationProperties.Name="{x:Bind ViewModel.CancelActiveJobTip, Mode=OneWay}"
                                     AutomationProperties.HelpText="{x:Bind ViewModel.CancelActiveJobTip, Mode=OneWay}"
-                                    Width="34" Height="34" Padding="0" CornerRadius="17">
+                                    MinHeight="0" Width="34" Height="34" Padding="0" CornerRadius="17">
                                 <FontIcon Glyph="&#xE711;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                             </Button>
                         </StackPanel>
@@ -139,22 +139,22 @@
         <!-- Pinned footer (always reachable regardless of text scaling or work-area height) -->
         <ctl:ChipWrap Grid.Row="2" Spacing="8">
             <Button x:Name="TrayOpenBtn" x:Uid="TrayOpenBtn" Command="{x:Bind ViewModel.OpenCommand}" AutomationProperties.LabeledBy="{x:Bind TrayOpenLabel}">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE8A7;" FontSize="14" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
+<StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE8A7;" Style="{StaticResource DensityButtonIcon}" MirroredWhenRightToLeft="True" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="TrayOpenLabel" x:Uid="TrayOpenLabel" TextWrapping="Wrap" />
                 </StackPanel>
             </Button>
             <Button x:Name="TrayUnloadBtn" x:Uid="TrayUnloadBtn" Command="{x:Bind ViewModel.Live.UnloadCommand}"
                     Visibility="{x:Bind ViewModel.Live.CanUnload, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind TrayUnloadLabel}">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE71A;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+<StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE71A;" Style="{StaticResource DensityButtonIcon}" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="TrayUnloadLabel" x:Uid="TrayUnloadLabel" TextWrapping="Wrap" />
                 </StackPanel>
             </Button>
             <Button x:Name="TrayLoadBtn" x:Uid="TrayLoadBtn" Command="{x:Bind ViewModel.Live.LoadCommand}"
                     Visibility="{x:Bind ViewModel.Live.CanLoad, Mode=OneWay}" AutomationProperties.LabeledBy="{x:Bind TrayLoadLabel}">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="&#xE768;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+<StackPanel Style="{StaticResource DensityButtonStack}">
+                    <FontIcon Glyph="&#xE768;" Style="{StaticResource DensityButtonIcon}" AutomationProperties.AccessibilityView="Raw" />
                     <TextBlock x:Name="TrayLoadLabel" x:Uid="TrayLoadLabel" TextWrapping="Wrap" />
                 </StackPanel>
             </Button>

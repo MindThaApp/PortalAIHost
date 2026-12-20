@@ -5,11 +5,11 @@
     xmlns:ctl="using:PortalAIHost.App.Controls"
     xmlns:vm="using:PortalAIHost.App.ViewModels">
     <ScrollViewer>
-        <StackPanel Padding="32,24" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
+        <StackPanel Padding="{Binding PagePadding, Source={StaticResource Metrics}}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
             <StackPanel.KeyboardAccelerators>
                 <KeyboardAccelerator Key="Z" Modifiers="Control" Invoked="OnUndoKey" />
             </StackPanel.KeyboardAccelerators>
-            <TextBlock x:Uid="AppsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Name="HeaderBar" x:Uid="AppsTitle" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
             <InfoBar IsOpen="{x:Bind ViewModel.HasUndo, Mode=OneWay}" Message="{x:Bind ViewModel.RevokedLine, Mode=OneWay}" Severity="Informational" IsClosable="False">
                 <InfoBar.ActionButton>
                     <Button x:Uid="AppsUndo" Command="{x:Bind ViewModel.UndoCommand}" AutomationProperties.Name="{x:Bind ViewModel.UndoLabel, Mode=OneWay}" />
@@ -31,8 +31,8 @@
                                         <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                                         <TextBlock Text="{x:Bind IdentityText}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
-                                    <ctl:ChipWrap Spacing="8" VerticalAlignment="Center">
-                                        <Button x:Uid="AppAllow" AutomationProperties.Name="{x:Bind AutoAllow}" Command="{x:Bind AllowCommand}" Style="{StaticResource AccentButtonStyle}" />
+                                    <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}" VerticalAlignment="Center">
+                                        <Button x:Uid="AppAllow" AutomationProperties.Name="{x:Bind AutoAllow}" Command="{x:Bind AllowCommand}" Style="{StaticResource DensityAccentButtonStyle}" />
                                         <Button x:Uid="AppDeny" AutomationProperties.Name="{x:Bind AutoDeny}" Command="{x:Bind DenyCommand}" />
                                     </ctl:ChipWrap>
                                 </ctl:SettingRow>
@@ -44,10 +44,10 @@
             <TextBlock x:Uid="AppsApprovedHeader" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" Visibility="{x:Bind ViewModel.ShowApprovedSection, Mode=OneWay}" />
             <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.ShowEmptyState, Mode=OneWay}">
                 <TextBlock x:Uid="AppsNone" TextWrapping="Wrap" />
-                <ctl:ChipWrap Spacing="8">
-                    <Button x:Uid="AppsCreateToken" Click="OnCreateToken" Style="{StaticResource AccentButtonStyle}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE943;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                <ctl:ChipWrap Spacing="{Binding ButtonSpacing, Source={StaticResource Metrics}}">
+                    <Button x:Uid="AppsCreateToken" Click="OnCreateToken" Style="{StaticResource DensityAccentButtonStyle}">
+<StackPanel Style="{StaticResource DensityButtonStack}">
+                            <FontIcon Glyph="&#xE943;" Style="{StaticResource DensityButtonIcon}" AutomationProperties.AccessibilityView="Raw" />
                             <TextBlock x:Uid="AppsCreateTokenText" TextWrapping="Wrap" />
                         </StackPanel>
                     </Button>

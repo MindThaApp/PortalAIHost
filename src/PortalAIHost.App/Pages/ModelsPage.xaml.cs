@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Portal.Shell.Flyouts;
+using PortalAIHost.App.Controls;
 using PortalAIHost.App.Services;
 using PortalAIHost.App.ViewModels;
 
@@ -17,6 +18,8 @@ public sealed partial class ModelsPage : Page
         Remote = new RemoteModelsViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         Budget = new MemoryBudgetViewModel(AppServices.Shell, AppServices.Ui, AppServices.Strings);
         InitializeComponent();
+        DensityMenu.Attach(HeaderBar, AppServices.Strings);
+        DensityMenu.Attach(ActionsBar, AppServices.Strings);
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(ModelsViewModel.IsBrowseTab) or nameof(ModelsViewModel.IsDownloadsTab))
