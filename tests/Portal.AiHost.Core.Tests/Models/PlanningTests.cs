@@ -127,6 +127,33 @@ public class PlanningTests
     }
 
     [Fact]
+    public void EightBillionModelOnAnEightGibCardKeepsMostLayersOnTheGpuWithAContextThatFitsTheCard()
+    {
+        var model = Seed.Single(m => m.Id == "qwen3-8b-q4km");
+        var plan = PlacementPlanner.Plan(model, Rx6600With64.Hw, Rx6600With64.Mem);
+        var detail = $"fits={plan.Fits} backend={plan.Placement?.Backend} layers={plan.Placement?.GpuLayers}/{model.Memory.NLayers} ctx={plan.Placement?.ContextTokens} slots={plan.Placement?.ParallelSlots} gpu={plan.GpuBytes / (double)GiB:F1}GiB";
+        Assert.True(plan.Fits, detail);
+        Assert.True(plan.Placement!.Backend == "vulkan", detail);
+        Assert.True(plan.Placement.GpuLayers >= model.Memory.NLayers * 2 / 3, detail); // most layers on the card; the planner keeps the desktop's share free
+        Assert.True(plan.Placement.ContextTokens is >= 2048 and <= 16384, detail);
+        // The planner must leave room: model plus context memory has to stay inside the card's 8 GiB.
+        Assert.True(plan.GpuBytes <= 8 * GiB, $"planned {plan.GpuBytes / (double)GiB:F1} GiB on an 8 GiB card");
+    }
+
+    [Fact]
+    public void ACardReportedWithMuchMoreMemoryThanItHasWouldGetAContextThatDoesNotFit()
+    {
+        // Documents why the probe caps the Vulkan figure by DXGI: with 31.8 GiB the planner would pick a larger
+        // context than the real 8 GiB card can hold.
+        var model = Seed.Single(m => m.Id == "qwen3-8b-q4km");
+        var inflated = Pc("RX 6600 misread as 31.8 GiB", 64, 50,
+            new GpuProfile("AMD Radeon RX 6600", "amd", "0x1", "31.0", (long)(31.8 * GiB), (long)(31.8 * GiB)));
+        var real = PlacementPlanner.Plan(model, Rx6600With64.Hw, Rx6600With64.Mem);
+        var wrong = PlacementPlanner.Plan(model, inflated.Hw, inflated.Mem);
+        Assert.True(wrong.Placement!.ContextTokens > real.Placement!.ContextTokens);
+    }
+
+    [Fact]
     public void ContextDoesNotGrowAtTheCostOfGpuLayers()
     {
         var model = Seed.Single(m => m.Id == "qwen3-14b-q4km");

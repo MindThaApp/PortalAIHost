@@ -128,9 +128,21 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
                 var vkSharedTotal = integrated ? vkHeap.SharedTotalBytes : 0;
                 var vkSharedFree = integrated && vkHeap.HasMemoryBudgetExtension ? vkHeap.SharedFreeBytes : 0;
 
-                dedicated = vkLocalTotal > 0 ? vkLocalTotal : dxgiDedicated;
+                // A discrete card has one real amount of memory: DXGI DedicatedVideoMemory. Some Vulkan drivers (AMD with
+                // resizable BAR) also flag a large system-memory heap as DEVICE_LOCAL, so summing the heaps made an 8 GiB
+                // RX 6600 look like 31.8 GiB. Cap the Vulkan figure by DXGI whenever DXGI reports a full-size value.
+                var dxgiIsReliable = !integrated && dxgiDedicated > 0;
+                dedicated = dxgiIsReliable
+                    ? (vkLocalTotal > 0 ? Math.Min(vkLocalTotal, dxgiDedicated) : dxgiDedicated)
+                    : (vkLocalTotal > 0 ? vkLocalTotal : dxgiDedicated);
+                if (dxgiIsReliable && vkLocalTotal > dxgiDedicated)
+                {
+                    vkLocalFree = Math.Min(vkLocalFree, dedicated);
+                    vkLocalTotal = dedicated;
+                }
+
                 budget = vkLocalFree > 0
-                    ? vkLocalFree
+                    ? Math.Min(vkLocalFree, dedicated)
                     : (dxgiDedicatedFree > 0 ? dxgiDedicatedFree : dedicated);
                 shared = integrated ? (vkSharedTotal > 0 ? vkSharedTotal : dxgiShared) : 0;
                 sharedBudget = integrated
@@ -244,7 +256,10 @@ public sealed partial class WindowsHardwareProbe : IHardwareProbe
             var vkHeap = MatchVulkanHeap(a, adapters.Count, vulkanHeaps);
             if (vkHeap is { HasMemoryBudgetExtension: true, DeviceLocalFreeBytes: > 0 })
             {
-                return vkHeap.DeviceLocalFreeBytes;
+                // Same cap as the profile: never report more free memory than the card has (see BuildGpuProfiles).
+                return a.DedicatedVideoMemory > 0 && !vkHeap.IsIntegrated
+                    ? Math.Min(vkHeap.DeviceLocalFreeBytes, a.DedicatedVideoMemory)
+                    : vkHeap.DeviceLocalFreeBytes;
             }
 
             var dxgiFree = a.BudgetBytes > 0 ? Math.Max(1, a.BudgetBytes - a.CurrentUsageBytes) : 0;

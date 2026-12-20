@@ -94,6 +94,32 @@ public class HardwareProbeTests
     }
 
     [Fact]
+    public void BuildGpuProfiles_caps_a_discrete_card_by_dxgi_when_vulkan_flags_a_system_memory_heap_device_local()
+    {
+        const long giB = 1L << 30;
+        var dxgi = (long)(7.96 * giB);
+        var adapters = new[]
+        {
+            new DxgiAdapter("AMD Radeon RX 6600", 0x1002, 777, dxgi, 0, dxgi, 0, "30.0.14023.3004", 0),
+        };
+        var heaps = new[]
+        {
+            new VulkanPhysicalDeviceMemory("AMD Radeon RX 6600", 0x1002, 0x73ff, 777, IsIntegrated: false, HasMemoryBudgetExtension: true,
+            [
+                new VulkanHeapInfo(0, dxgi, IsDeviceLocal: true, BudgetBytes: dxgi, UsageBytes: giB / 2),
+                new VulkanHeapInfo(1, (long)(23.9 * giB), IsDeviceLocal: true, BudgetBytes: (long)(23.9 * giB), UsageBytes: 0),
+                new VulkanHeapInfo(2, 31 * giB, IsDeviceLocal: false, BudgetBytes: 0, UsageBytes: 0),
+            ]),
+        };
+
+        var gpu = Assert.Single(WindowsHardwareProbe.BuildGpuProfiles(adapters, [], heaps));
+        Assert.False(gpu.IsUnifiedMemory);
+        Assert.Equal(dxgi, gpu.DedicatedVramBytes);
+        Assert.True(gpu.DedicatedBudgetBytes <= dxgi, "free budget must never exceed the card's own memory");
+        Assert.True(gpu.VulkanVramBytes <= dxgi);
+    }
+
+    [Fact]
     public void BuildGpuProfiles_uses_real_dxgi_dedicated_and_shared_without_hardcoding_50_percent()
     {
         const long giB = 1L << 30;
