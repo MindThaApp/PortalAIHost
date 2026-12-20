@@ -127,6 +127,9 @@ public sealed class GenerationServiceOptions
     public GenerationJobStore? JobStore { get; init; }
 
     public TimeProvider Time { get; init; } = TimeProvider.System;
+
+    /// <summary>How long a cloud job waits for the owner's confirmation before it expires (nothing was sent, nothing is charged).</summary>
+    public TimeSpan CloudConfirmationWindow { get; init; } = TimeSpan.FromMinutes(15);
 }
 
 /// <summary>
@@ -386,6 +389,13 @@ public sealed partial class GenerationService : IAsyncDisposable
                 var job = await CancelAsync(kind, Owner(c), c.RouteValues["id"]).ConfigureAwait(false);
                 await c.WriteJsonAsync(200, job, json.GenerationJob).ConfigureAwait(false);
             });
+            if (kind == ModelKinds.Video)
+            {
+                // Confirming spends money, so it is a Host window action (control pipe), never an API call: any token gets 403.
+                pipeline.Map("POST", root + "/{id}/confirm", _ => throw new ApiException(ErrorCodes.ConfirmationRequiredInHost,
+                    "A cloud job is confirmed in the AI Host window by its owner; an app cannot confirm it."));
+            }
+
             pipeline.Map("GET", root + "/{id}/result", c => WriteResultAsync(c, kind));
             pipeline.Map("GET", root + "/{id}/preview", c => WritePreviewAsync(c, kind));
             MapMediaRoutes(pipeline, kind, root);
@@ -397,6 +407,83 @@ public sealed partial class GenerationService : IAsyncDisposable
         }
 
         MapInboxRoute(pipeline);
+    }
+
+    // ---- cloud confirmation (the owner's rule: the price is shown before every cloud job, and nothing is sent or
+    // charged until the owner confirms it in the Host window) -----------------------------------------------------
+
+    private async Task WaitForConfirmationAsync(Job job, CancellationToken ct)
+    {
+        var expires = _o.Time.GetUtcNow() + _o.CloudConfirmationWindow;
+        job.Update(j =>
+        {
+            j.State = GenerationJobStates.AwaitingConfirmation;
+            j.ConfirmExpiresAt = expires;
+        });
+        Raise(job);
+        using var timeout = new CancellationTokenSource(_o.CloudConfirmationWindow, _o.Time);
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, timeout.Token);
+        try
+        {
+            await job.Confirmation.Task.WaitAsync(linked.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested && !ct.IsCancellationRequested)
+        {
+            job.Update(j => j.CloudReason = CloudFailureReasons.ConfirmationExpired);
+            throw new ApiException(ErrorCodes.BackendUnavailable,
+                "The cloud job was not confirmed in time, so nothing was sent and nothing was charged.")
+            { Details = new() { ["reason"] = JsonSerializer.SerializeToElement(CloudFailureReasons.ConfirmationExpired, AiHostJsonContext.Default.String) } };
+        }
+
+        job.Update(j =>
+        {
+            j.State = GenerationJobStates.Queued;
+            j.ConfirmExpiresAt = null;
+        });
+        Raise(job);
+    }
+
+    /// <summary>
+    /// The owner confirms the price of a cloud job. Called by the Host window only (the control pipe); no HTTP route reaches
+    /// it. The price must be the one the owner was shown: a changed price answers <c>price_changed</c> with the new
+    /// figure and the job keeps waiting. The caps are checked again at this moment.
+    /// </summary>
+    public GenerationJob ConfirmCloudJob(string id, double shownUsd)
+    {
+        var job = _jobs.Values.FirstOrDefault(j => string.Equals(j.Id, id, StringComparison.Ordinal))
+            ?? throw new ApiException(ErrorCodes.NotFound, "No such job.");
+        var cloud = _o.Cloud;
+        if (job.CloudBackend is null || cloud is null || job.EstimateSeconds is not { } seconds)
+        {
+            throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job does not run in the cloud.");
+        }
+
+        lock (job.ConfirmLock)
+        {
+            if (job.StateNow != GenerationJobStates.AwaitingConfirmation)
+            {
+                throw new ApiException(ErrorCodes.JobNotAwaitingConfirmation, "This job is not waiting for a confirmation.");
+            }
+
+            var now = cloud.EstimateCostUsd(seconds) ?? 0;
+            if (Math.Abs(now - shownUsd) >= 0.00005)
+            {
+                job.Update(j => j.EstimateUsd = now);
+                throw new ApiException(ErrorCodes.PriceChanged,
+                    $"The price changed to about {Portal.AiHost.Core.Cloud.CloudBackendStateModel.Usd(now)}. Confirm again if that is fine.")
+                { Details = new() { ["estimate_usd"] = JsonSerializer.SerializeToElement(now, AiHostJsonContext.Default.Double) } };
+            }
+
+            cloud.CheckCaps(now, job.CloudMaxCostUsd);
+            job.Update(j =>
+            {
+                j.State = GenerationJobStates.Queued; // At once, so a second confirm cannot pass.
+                j.ConfirmExpiresAt = null;
+            });
+            job.Confirmation.TrySetResult(true);
+        }
+
+        return job.Snapshot(Routes.JobsFor(job.Kind)!);
     }
 
     private static (string AppId, string DeviceId) Owner(ApiContext c) =>
@@ -623,11 +710,15 @@ public sealed partial class GenerationService : IAsyncDisposable
                 cloudBackend is null ? null : cloud!.EstimateCostUsd));
         }
 
+        double? cloudSeconds = null;
+        double? cloudEstimate = null;
         if (cloudBackend is not null)
         {
             var seconds = VideoQueuePlan.Estimate(model.Id, request.Priority, settings.Width, settings.Height, settings.Steps,
                 settings.Frames, settings.Fps, null).SecondsTotal;
-            cloud!.CheckCaps(cloud.EstimateCostUsd(seconds), request.MaxCostUsd);
+            cloudSeconds = seconds;
+            cloudEstimate = cloud!.EstimateCostUsd(seconds);
+            cloud.CheckCaps(cloudEstimate, request.MaxCostUsd);
         }
 
         if (comfyWorkflow is null && a1111Model is null && cloudBackend is null)
@@ -652,6 +743,8 @@ public sealed partial class GenerationService : IAsyncDisposable
             ExplicitSampler = request.Sampler,
             CloudBackend = cloudBackend,
             CloudMaxCostUsd = request.MaxCostUsd,
+            EstimateSeconds = cloudSeconds,
+            EstimateUsd = cloudEstimate,
         };
         var work = _o.Output.CreateWorkFolder(job.Id);
         job.WorkDir = work;
@@ -1230,6 +1323,12 @@ public sealed partial class GenerationService : IAsyncDisposable
                     job.Update(j => j.QueuePosition = e.Position);
                 }
             });
+            // A cloud job costs money: it waits here, with nothing sent to the provider, until the owner confirms the price.
+            if (job.CloudBackend is not null)
+            {
+                await WaitForConfirmationAsync(job, ct).ConfigureAwait(false);
+            }
+
             // A video job does not start while a game runs. A running job is never stopped (the engine has no safe
             // point inside one clip); only queued jobs wait, and the slot is given back if a game began during the wait.
             var holdsForGame = job.Kind == ModelKinds.Video;
@@ -1811,6 +1910,16 @@ public sealed partial class GenerationService : IAsyncDisposable
         /// <summary>The cloud backend id when the job renders in the cloud, else null.</summary>
         public string? CloudBackend { get; init; }
         public double? CloudMaxCostUsd { get; init; }
+
+        /// <summary>Cloud jobs: the rough run time the price is based on, and the price shown to the owner (US dollars).</summary>
+        public double? EstimateSeconds { get; init; }
+        public double? EstimateUsd { get; set; }
+        public DateTimeOffset? ConfirmExpiresAt { get; set; }
+
+        /// <summary>Completed by the owner's confirmation; a cloud job sends nothing before it.</summary>
+        public TaskCompletionSource<bool> Confirmation { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public object ConfirmLock { get; } = new();
+        public string StateNow { get { lock (_lock) { return State; } } }
         public string? CloudState { get; set; }
         public double? CostSoFarUsd { get; set; }
         public string? CloudReason { get; set; }
@@ -1914,6 +2023,8 @@ public sealed partial class GenerationService : IAsyncDisposable
                     Backend = Kind == ModelKinds.Video ? CloudBackend ?? Portal.AiHost.Core.Cloud.CloudBackendIds.Local : null,
                     CloudState = CloudBackend is null ? null : CloudState,
                     CostSoFarUsd = CloudBackend is null ? null : CostSoFarUsd ?? 0,
+                    EstimateUsd = CloudBackend is null ? null : EstimateUsd,
+                    ConfirmExpiresAt = CloudBackend is null ? null : ConfirmExpiresAt,
                     Reason = CloudBackend is null ? null : CloudReason,
                 };
             }

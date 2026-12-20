@@ -116,6 +116,13 @@ internal sealed class ControlHandler(HostShell shell)
                     .ConfigureAwait(false);
                 return ControlPipe.Ok(id);
 
+            case ControlTypes.ConfirmCloudJob:
+            {
+                var confirm = Payload(r, AiHostJsonContext.Default.CloudJobConfirm)!;
+                var gen = shell.Generation ?? throw new ApiException(ErrorCodes.FeatureDisabled, "Cloud rendering is not part of this version.");
+                return Ok(id, gen.ConfirmCloudJob(confirm.JobId, confirm.EstimateUsd), AiHostJsonContext.Default.GenerationJob);
+            }
+
             case ControlTypes.Deny:
                 await runtime.Registry.DenyAsync(Payload(r, AiHostJsonContext.Default.ApprovalDecision)!.RequestId, ct)
                     .ConfigureAwait(false);

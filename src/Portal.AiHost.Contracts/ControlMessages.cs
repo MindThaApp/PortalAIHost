@@ -15,6 +15,12 @@ public static class ControlTypes
     public const string GetStatus = "status.get";
     public const string ListApprovals = "approvals.list";
     public const string Approve = "approvals.approve";
+
+    /// <summary>
+    /// The owner confirms the shown price of a cloud video job (payload <see cref="CloudJobConfirm"/>). Sent by the Host
+    /// window over this pipe only; the HTTP route of the same name always answers 403, so no API token can spend money.
+    /// </summary>
+    public const string ConfirmCloudJob = "cloud.job.confirm";
     public const string Deny = "approvals.deny";
     public const string ListClients = "clients.list";
     public const string RevokeClient = "clients.revoke";
@@ -484,6 +490,13 @@ public sealed class ApprovalList
 public sealed class ApprovalDecision
 {
     public string RequestId { get; set; } = "";
+}
+
+/// <summary>Payload of <see cref="ControlTypes.ConfirmCloudJob"/>: the job and the price the owner was shown.</summary>
+public sealed class CloudJobConfirm
+{
+    public string JobId { get; set; } = "";
+    public double EstimateUsd { get; set; }
 }
 
 public sealed class ClientSummary

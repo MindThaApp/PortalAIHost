@@ -12,6 +12,12 @@ public static class GenerationJobStates
     public const string Failed = "failed";
     public const string Cancelled = "cancelled";
 
+    /// <summary>
+    /// A cloud video job that waits for the owner: nothing has been sent to the provider and nothing is charged. Only the
+    /// Host window can confirm it (an API token cannot); an unconfirmed job expires. Not final.
+    /// </summary>
+    public const string AwaitingConfirmation = "awaiting_confirmation";
+
     /// <summary>A video upscale that stopped with its work kept; POST .../resume continues it. Not final.</summary>
     public const string Paused = "paused";
 
@@ -371,6 +377,12 @@ public sealed class GenerationJob
     /// <summary>Cloud jobs: what the job has cost so far, in US dollars.</summary>
     public double? CostSoFarUsd { get; set; }
 
+    /// <summary>Cloud jobs: the price shown to the owner before the job is sent, in US dollars (the same figure the confirmation carries).</summary>
+    public double? EstimateUsd { get; set; }
+
+    /// <summary>Cloud jobs in state <c>awaiting_confirmation</c>: when the job expires if nobody confirms it.</summary>
+    public DateTimeOffset? ConfirmExpiresAt { get; set; }
+
     /// <summary>A failed or stopped cloud job: the honest cause, see <see cref="CloudFailureReasons"/>.</summary>
     public string? Reason { get; set; }
 }
@@ -673,6 +685,9 @@ public static class CloudFailureReasons
     public const string Cap = "cap";
     public const string ProviderFailed = "provider_failed";
     public const string TimedOut = "timed_out";
+
+    /// <summary>The owner did not confirm the shown price in time; nothing was sent to the provider and nothing was charged.</summary>
+    public const string ConfirmationExpired = "confirmation_expired";
     public const string Cancelled = "cancelled";
     public const string Disabled = "disabled";
     public const string NoWorkflow = "no_workflow";

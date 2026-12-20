@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Portal.AiHost.Contracts;
+using Portal.AiHost.Core.Abstractions;
 using Portal.AiHost.Core.Backends;
 using Portal.AiHost.Core.Cloud;
 using Portal.AiHost.Core.Generation;
@@ -14,6 +15,7 @@ namespace Portal.AiHost.Server.Tests;
 public sealed class CloudRenderApiTests : IAsyncLifetime
 {
     private TestHost _host = null!;
+    private FakeCloudOptions _fakeOptions = null!;
     private FakeGenerationEngine _engine = null!;
     private FakeGenerationModels _models = null!;
     private GenerationOutputFolder _output = null!;
@@ -28,7 +30,7 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
 
     public async ValueTask InitializeAsync() => await StartAsync(personalBuild: true);
 
-    private async Task StartAsync(bool personalBuild)
+    private async Task StartAsync(bool personalBuild, TimeSpan? confirmWindow = null)
     {
         _host = await TestHost.StartAsync(withModels: false);
         _engine = new FakeGenerationEngine();
@@ -51,7 +53,7 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
                 PersonalBuild = () => personalBuild,
                 FakeFromEnvironment = () => true,
                 PollInterval = TimeSpan.FromMilliseconds(20),
-                Fake = new FakeCloudOptions { QueueDelay = TimeSpan.FromMilliseconds(50), RunDelay = TimeSpan.FromMilliseconds(100) },
+                Fake = _fakeOptions = new FakeCloudOptions { QueueDelay = TimeSpan.FromMilliseconds(50), RunDelay = TimeSpan.FromMilliseconds(100) },
             });
         _service = new GenerationService(new GenerationServiceOptions
         {
@@ -63,6 +65,7 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
             Output = _output,
             Cloud = _cloud,
             CancelWait = TimeSpan.FromSeconds(5),
+            CloudConfirmationWindow = confirmWindow ?? TimeSpan.FromMinutes(15),
         });
         _service.MapRoutes(_host.Runtime.Pipeline);
     }
@@ -114,12 +117,30 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
     private Task<(HttpStatusCode Status, JsonElement Body)> PostVideoAsync(string token, string body, bool dryRun = false) =>
         SendAsync(HttpMethod.Post, Routes.VideoJobs + (dryRun ? "?dry_run=true" : ""), token, body);
 
+    /// <summary>Creates a job; a cloud job is confirmed the way the owner does it (in the Host window), so it runs.</summary>
     private async Task<string> CreateAsync(string token, string body)
+    {
+        var id = await CreateWaitingAsync(token, body);
+        var job = await GetJobAsync(token, id);
+        if (job.TryGetProperty("backend", out var backend) && backend.GetString()!.StartsWith("cloud", StringComparison.Ordinal))
+        {
+            await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+            _service.ConfirmCloudJob(id, (await GetJobAsync(token, id)).GetProperty("estimate_usd").GetDouble());
+        }
+
+        return id;
+    }
+
+    /// <summary>Creates a job and leaves it as it is (a cloud job waits for its confirmation).</summary>
+    private async Task<string> CreateWaitingAsync(string token, string body)
     {
         var (status, job) = await PostVideoAsync(token, body);
         Assert.True(status == HttpStatusCode.Accepted, job.ToString());
         return job.GetProperty("id").GetString()!;
     }
+
+    private async Task<JsonElement> GetJobAsync(string token, string id) =>
+        (await SendAsync(HttpMethod.Get, $"{Routes.VideoJobs}/{id}", token)).Body;
 
     private async Task<JsonElement> WaitForAsync(string token, string id, params string[] states)
     {
@@ -343,6 +364,102 @@ public sealed class CloudRenderApiTests : IAsyncLifetime
         (status, body) = await PostVideoAsync(token, SmallVideo.Replace("\"cloud\"", "\"auto\""));
         AssertError(status, body, HttpStatusCode.NotFound, ErrorCodes.ModelNotInstalled);
         Assert.Equal(0, await JobCountAsync(token));
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_cloud_job_waits_for_the_owner_and_sends_nothing_until_confirmed()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        Assert.True(job.GetProperty("estimate_usd").GetDouble() > 0);
+        Assert.Equal(JsonValueKind.String, job.GetProperty("confirm_expires_at").ValueKind);
+        Assert.Equal("cloud:fake", job.GetProperty("backend").GetString());
+        await Task.Delay(300);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+        Assert.Equal(0.0, _spend.SpentToday());
+
+        _service.ConfirmCloudJob(id, job.GetProperty("estimate_usd").GetDouble());
+        for (var i = 0; i < 400 && _cloud.Fake.Submitted == 0; i++)
+        {
+            await Task.Delay(25);
+        }
+
+        Assert.Equal(1, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_paired_clients_token_cannot_confirm_a_cloud_job()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        var body = $$"""{ "estimate_usd": {{job.GetProperty("estimate_usd").GetDouble().ToString(System.Globalization.CultureInfo.InvariantCulture)}} }""";
+
+        var (status, error) = await SendAsync(HttpMethod.Post, $"{Routes.VideoJobs}/{id}/confirm", token, body);
+        AssertError(status, error, HttpStatusCode.Forbidden, ErrorCodes.ConfirmationRequiredInHost);
+
+        await Task.Delay(300);
+        Assert.Equal(GenerationJobStates.AwaitingConfirmation, (await GetJobAsync(token, id)).GetProperty("state").GetString());
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task A_changed_price_asks_again_and_a_job_not_waiting_cannot_be_confirmed()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        var shown = job.GetProperty("estimate_usd").GetDouble();
+
+        _fakeOptions.PricePerGpuSecondUsd *= 2;
+        var changed = Assert.Throws<ApiException>(() => _service.ConfirmCloudJob(id, shown));
+        Assert.Equal(ErrorCodes.PriceChanged, changed.Code);
+        var now = (await GetJobAsync(token, id)).GetProperty("estimate_usd").GetDouble();
+        Assert.True(now > shown);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+
+        _service.ConfirmCloudJob(id, now);
+        var again = Assert.Throws<ApiException>(() => _service.ConfirmCloudJob(id, now));
+        Assert.Equal(ErrorCodes.JobNotAwaitingConfirmation, again.Code);
+    }
+
+    [Fact]
+    public async Task The_caps_are_checked_again_when_the_owner_confirms()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+
+        _spend.Add(100);
+        var refused = Assert.Throws<ApiException>(() => _service.ConfirmCloudJob(id, job.GetProperty("estimate_usd").GetDouble()));
+        Assert.Equal(ErrorCodes.CloudCapReached, refused.Code);
+        Assert.Equal(0, _cloud.Fake.Submitted);
+    }
+
+    [Fact]
+    public async Task An_unconfirmed_cloud_job_expires_and_costs_nothing()
+    {
+        await StopAsync();
+        await StartAsync(personalBuild: true, confirmWindow: TimeSpan.FromMilliseconds(300));
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        var job = await WaitForAsync(token, id, GenerationJobStates.Failed);
+        Assert.Equal("confirmation_expired", job.GetProperty("reason").GetString());
+        Assert.Equal(0, _cloud.Fake.Submitted);
+        Assert.Equal(0.0, _spend.SpentToday());
+    }
+
+    [Fact]
+    public async Task Cancelling_a_job_that_waits_for_confirmation_sends_nothing()
+    {
+        var token = await _host.GetTokenAsync();
+        var id = await CreateWaitingAsync(token, SmallVideo);
+        await WaitForAsync(token, id, GenerationJobStates.AwaitingConfirmation);
+        var (status, job) = await SendAsync(HttpMethod.Delete, $"{Routes.VideoJobs}/{id}", token);
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal(GenerationJobStates.Cancelled, job.GetProperty("state").GetString());
         Assert.Equal(0, _cloud.Fake.Submitted);
     }
 }
