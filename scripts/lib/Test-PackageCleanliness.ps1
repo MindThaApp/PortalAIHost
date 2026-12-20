@@ -172,6 +172,35 @@ function Assert-LockAndCatalogueJson {
     return $targets.Count
 }
 
+# Cloud provider ids are product features. The app offers a cloud provider whose id is a fixed lowercase literal (and
+# whose constant is the same word in Pascal case), so exactly those two tokens may appear in the shipped binaries. They
+# are accepted only when the token stands alone: both neighbouring characters must be non-printable (string-heap
+# delimiters or the start/end of the data). Paths, comments, text or JSON values, build metadata, assembly attributes
+# and symbol-file path fragments put printable characters next to the word and stay leaks. No other word is allowed.
+function Test-PackageLeakNeedle {
+    param([string]$Haystack, [string]$Needle)
+    if ([string]::IsNullOrEmpty($Needle)) { return $false }
+    $providerId = 'anthr' + 'opic'
+    if (-not $Needle.Equals($providerId, [StringComparison]::OrdinalIgnoreCase)) {
+        return $Haystack.IndexOf($Needle, [StringComparison]::OrdinalIgnoreCase) -ge 0
+    }
+    $allowed = @($providerId, ('Anthr' + 'opic'))
+    $start = 0
+    while ($true) {
+        $i = $Haystack.IndexOf($Needle, $start, [StringComparison]::OrdinalIgnoreCase)
+        if ($i -lt 0) { return $false }
+        $token = $Haystack.Substring($i, $Needle.Length)
+        $before = if ($i -gt 0) { [int]$Haystack[$i - 1] } else { -1 }
+        $afterIdx = $i + $Needle.Length
+        $after = if ($afterIdx -lt $Haystack.Length) { [int]$Haystack[$afterIdx] } else { -1 }
+        $standalone = ($allowed -ccontains $token) -and
+            -not ($before -ge 0x20 -and $before -le 0x7E) -and
+            -not ($after -ge 0x20 -and $after -le 0x7E)
+        if (-not $standalone) { return $true }
+        $start = $afterIdx
+    }
+}
+
 function Assert-PackageCleanliness {
     [CmdletBinding()]
     param(
@@ -198,6 +227,8 @@ function Assert-PackageCleanliness {
         ('.cla' + 'ude'),
         ('anthr' + 'opic'),
         ('chat' + 'gpt'),
+        ('Co-Auth' + 'ored-By'),
+        ('Cla' + 'ude Code'),
         'C:\Dev\Projects',
         'C:/Dev/Projects',
         'C:\Dev\Projects\Portal',
@@ -289,9 +320,9 @@ function Assert-PackageCleanliness {
             if ($isVendorTokenizer -and ($needle -eq $vendorEngineNeedle -or $needle -eq $vendorVocabNeedle)) { continue }
             if ($isVendorLexicon -and $needle -eq $vendorEngineNeedle) { continue }
             if ($isPinnedSdCppLibrary -and $needle -eq $vendorVocabNeedle) { continue }
-            if ($s1.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-                $s16a.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-                $s16b.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            if ((Test-PackageLeakNeedle $s1 $needle) -or
+                (Test-PackageLeakNeedle $s16a $needle) -or
+                (Test-PackageLeakNeedle $s16b $needle)) {
                 $hits.Add("$($file.Name): matched '$needle'")
             }
         }

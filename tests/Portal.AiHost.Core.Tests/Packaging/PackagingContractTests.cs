@@ -190,7 +190,7 @@ public sealed class PackagingContractTests : IDisposable
         return values;
     }
 
-    private static List<string> ScanDirectoryForLeaks(string dir, string repoRoot, bool allowPdb)
+    internal static List<string> ScanDirectoryForLeaks(string dir, string repoRoot, bool allowPdb)
     {
         var hits = new List<string>();
         var scanExts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -204,6 +204,8 @@ public sealed class PackagingContractTests : IDisposable
             ".cla" + "ude",
             "anthr" + "opic",
             "chat" + "gpt",
+            "Co-Auth"+"ored-By",
+            "Cla"+"ude Code",
             @"C:\Dev\Projects",
             "C:/Dev/Projects",
             @"C:\Dev\Projects\Portal",
@@ -276,9 +278,9 @@ public sealed class PackagingContractTests : IDisposable
                     continue;
                 }
 
-                if (s1.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
-                    s16a.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
-                    s16b.Contains(needle, StringComparison.OrdinalIgnoreCase))
+                if (LeakScanRules.ContainsLeak(s1, needle) ||
+                    LeakScanRules.ContainsLeak(s16a, needle) ||
+                    LeakScanRules.ContainsLeak(s16b, needle))
                 {
                     hits.Add($"{Path.GetFileName(file)}: matched '{needle}'");
                 }
