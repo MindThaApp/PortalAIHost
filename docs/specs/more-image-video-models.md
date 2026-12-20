@@ -30,7 +30,7 @@ A catalogue entry is added only when its model card states the licence. What eac
 
 | Model | Evidence read 20/12/2026 (exact URLs) | Licence id | Rests on |
 |---|---|---|---|
-| FLUX.1 schnell | https://huggingface.co/black-forest-labs/FLUX.1-schnell (card). Its LICENSE path returned 404 | apache-2.0 | Card metadata only. Gated download (agree to share Hugging Face details); no commercial or revenue limit stated |
+| FLUX.1 schnell | https://huggingface.co/black-forest-labs/FLUX.1-schnell (card; its LICENSE path returned 404) and the official repository https://github.com/black-forest-labs/flux (README table lists schnell as apache-2.0 and links https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-schnell, plain Apache 2.0 text, fetched 20/12/2026) | apache-2.0 | Black Forest Labs' own repository: licence text plus README table. Gated download (agree to share Hugging Face details); no commercial or revenue limit stated |
 | FLUX.2 klein 4B | https://huggingface.co/black-forest-labs/FLUX.2-klein-4B (card) and https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md | apache-2.0 | LICENSE file (plain Apache text) plus card. The 4B card says the 9B models use a non-commercial licence: only the 4B is added; the 9B card was not read, so nothing 9B is ever listed |
 | Z-Image Turbo | https://huggingface.co/Tongyi-MAI/Z-Image-Turbo (card; no LICENSE file there, 404) and https://github.com/Tongyi-MAI/Z-Image/blob/main/LICENSE | apache-2.0 | GitHub repo LICENSE file plus card metadata |
 | Qwen-Image 2512 | https://huggingface.co/Qwen/Qwen-Image-2512 (card; no LICENSE file there, 404) and https://github.com/QwenLM/Qwen-Image/blob/main/LICENSE | apache-2.0 | GitHub repo LICENSE file (copyright Alibaba Cloud) plus card metadata |
@@ -38,7 +38,7 @@ A catalogue entry is added only when its model card states the licence. What eac
 | Wan 2.2 TI2V 5B | https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B (card; links LICENSE.txt, not fetched) | apache-2.0 | Card text and metadata; conduct limits only (no harm, misinformation, vulnerable groups) |
 | Wan 2.2 T2V A14B | https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B (card) | apache-2.0 | Same as 5B |
 
-The coordinator accepted this evidence (20/12/2026) to propose the entries. Entries stay in `*.proposed.json`, unsigned and
+Evidence status: the rows above are evidence read on 20/12/2026, not a legal review; where a row rests on card metadata only it is unverified (Wan 2.2 rows). The coordinator asked that schnell stay timing-only (out of the catalogue and any Store build) until the licence text from the official repository is recorded; that is now recorded above, and the owner still decides on signing. Entries stay in `*.proposed.json`, unsigned and
 not offered, until the owner signs; every model download needs the owner's OK. Anything a card does not state stays out.
 
 ## 3. Honest fit figures for 8 GB

@@ -174,7 +174,7 @@
         ],
         "hardware": "Graphics card with 8 GB or more (12 GB recommended), 16–32 GB of system memory"
       },
-      "notes": "Measured once on an RX 6600 (8 GB): 43 s at 512x512 and 198 s at 1024x1024 (4 steps). measured once on an RX 6600 (8 GB) with the pinned stable-diffusion.cpp build, text encoder and VAE decode partly on the processor; the 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. The fp16 T5 text encoder is 9.8 GB: 16 GB of system RAM recommended. Files verified by SHA-256 on 20/12/2026. Licence: Apache-2.0 per the model-card metadata only (no LICENSE file on the model page)."
+      "notes": "Measured once on an RX 6600 (8 GB): 43 s at 512x512 and 198 s at 1024x1024 (4 steps). measured once on an RX 6600 (8 GB) with the pinned stable-diffusion.cpp build, text encoder and VAE decode partly on the processor; the 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. The fp16 T5 text encoder is 9.8 GB: 16 GB of system RAM recommended. Files verified by SHA-256 on 20/12/2026. Licence: Apache-2.0; text at https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-schnell (official repository, read 20/12/2026); the Hugging Face model page has no LICENSE file. Unsigned: owner decides."
     },
     {
       "id": "flux2-klein-4b-q4",
