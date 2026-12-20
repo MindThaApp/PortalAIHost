@@ -29,6 +29,18 @@ public sealed class GenerationPlannerTests
     ], GenerationFamilies.Wan, video: true, 832, 480, 33);
 
     [Fact]
+    public void A_Card_Sold_As_8Gb_Meets_An_8Gb_Minimum_But_A_6Gb_Card_Does_Not()
+    {
+        var rx6600 = new MemoryBudget(16 * GiB, new GpuProfile("AMD Radeon RX 6600", "amd", "0x1", "31.0", 8_541_929_472, 0), 7 * GiB, false, 250e9);
+        Assert.True(GenerationPlanner.Plan(Wan13(), rx6600, "auto", gpuBuild: true, 832 * 480, minVramBytes: 8 * GiB).Fits);
+
+        var rx6500 = new MemoryBudget(16 * GiB, new GpuProfile("AMD Radeon RX 6500 XT", "amd", "0x1", "31.0", 4L * GiB, 0), 3 * GiB, false, 250e9);
+        var small = GenerationPlanner.Plan(Wan13(), rx6500, "auto", gpuBuild: true, 832 * 480, minVramBytes: 8 * GiB);
+        Assert.False(small.Fits);
+        Assert.Contains("at least 8", small.Reason);
+    }
+
+    [Fact]
     public void Wan22FiveBCompactFitsA6GbCardByStreamingAndAn8GbCardWithoutStreaming()
     {
         // Q4_K_M diffusion file: 3,433,116,000 bytes. A 6 GB card leaves about 5 GiB of budget.

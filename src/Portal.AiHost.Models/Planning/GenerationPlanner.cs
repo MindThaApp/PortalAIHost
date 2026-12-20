@@ -104,6 +104,9 @@ public static class GenerationPlanner
         return new GenerationNeeds(diffusion, encoders, vae, compute, video);
     }
 
+    /// <summary>Share of the catalogue's min_vram_gb a card must have: cards sold as N GB report slightly under N GiB.</summary>
+    public const double MarketedSizeSlack = 0.95;
+
     /// <summary>
     /// Plans one run. <paramref name="backend"/> is the user's choice (auto, gpu or cpu); <paramref name="gpuBuild"/> says
     /// whether a graphics-card build of the engine is installed. <paramref name="minVramBytes"/> is the catalogue's
@@ -122,7 +125,8 @@ public static class GenerationPlanner
         var c = needs.ComputeBytes;
         var tiling = needs.Video || pixels > TilingAbovePixels;
         var wantCpu = string.Equals(backend, "cpu", StringComparison.OrdinalIgnoreCase);
-        var cardTooSmall = budget.Gpu is { } card && minVramBytes > 0 && card.EffectiveVramBytes < minVramBytes;
+        // A card sold as "8 GB" reports about 7.9 GiB, so the catalogue's minimum is met with a few percent of slack.
+        var cardTooSmall = budget.Gpu is { } card && minVramBytes > 0 && card.EffectiveVramBytes < (long)(minVramBytes * MarketedSizeSlack);
         var canGpu = !wantCpu && gpuBuild && budget.Gpu is not null && vram > 0 && !cardTooSmall;
 
         if (canGpu)
