@@ -154,6 +154,20 @@ public class PlanningTests
     }
 
     [Fact]
+    public void ASmallIntegratedGpuNeverOutranksARealCard()
+    {
+        // Ryzen desktop: 2 GiB integrated graphics that Vulkan reports with about half the RAM as device-local,
+        // next to an 8 GiB RX 6600. The card must be the one the planner uses.
+        var igpu = new GpuProfile("AMD Radeon(TM) Graphics", "amd", "0x9", "32.0", 2 * GiB, 2 * GiB,
+            SharedMemoryBytes: 16 * GiB, IsIntegrated: true, VulkanVramBytes: (long)(31.8 * GiB), VulkanFreeBytes: 30 * GiB, SharedBudgetBytes: 16 * GiB);
+        var hw = new HardwareProfile("windows", "x64", 24, 62 * GiB, [igpu, Rx6600],
+            [new DriveProfile("C:\\", "NTFS", 2000 * GiB)], "Ryzen + RX 6600");
+        var best = PerformanceModel.BestGpuProfile(hw);
+        Assert.Equal("AMD Radeon RX 6600", best!.Name);
+        Assert.Equal(8 * GiB, best.DedicatedVramBytes);
+    }
+
+    [Fact]
     public void ContextDoesNotGrowAtTheCostOfGpuLayers()
     {
         var model = Seed.Single(m => m.Id == "qwen3-14b-q4km");

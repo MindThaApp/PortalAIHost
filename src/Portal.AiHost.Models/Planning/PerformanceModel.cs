@@ -130,7 +130,12 @@ public static class PerformanceModel
     public static GpuProfile? BestGpuProfile(HardwareProfile hw)
     {
         var bestDiscrete = hw.Gpus.Where(g => !g.IsUnifiedMemory).OrderByDescending(g => g.VramBytes).FirstOrDefault();
-        var bestUnified = hw.Gpus.Where(g => g.IsUnifiedMemory).OrderByDescending(g => g.EffectiveVramBytes).FirstOrDefault();
+        // A small integrated GPU (a desktop CPU's 2 GiB graphics) can report half the system RAM as device-local on Windows.
+        // It must not outrank a real card: an integrated GPU counts as a big-memory machine only with a real dedicated
+        // carve-out (4 GiB or more, as on Strix Halo) or on Apple silicon.
+        var bestUnified = hw.Gpus
+            .Where(g => g.IsUnifiedMemory && (g.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase) || g.VramBytes >= 4 * Gb || hw.Gpus.All(x => x.IsUnifiedMemory)))
+            .OrderByDescending(g => g.EffectiveVramBytes).FirstOrDefault();
         if (bestUnified is not null && (
             bestUnified.Vendor.Equals("apple", StringComparison.OrdinalIgnoreCase)
             || bestDiscrete is null
