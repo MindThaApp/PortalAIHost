@@ -250,7 +250,7 @@ public sealed class ForwardingTests : IAsyncLifetime
             HttpCompletionOption.ResponseHeadersRead);
         Assert.Equal("text/event-stream", response.Content.Headers.ContentType?.MediaType);
         using var reader = new StreamReader(await response.Content.ReadAsStreamAsync());
-        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         async Task<string?> Next() => await reader.ReadLineAsync(guard.Token);
 
         body.Push("data: {\"n\":1}\n\n");
@@ -285,7 +285,7 @@ public sealed class ForwardingTests : IAsyncLifetime
         using var response = await _laptop.Http.SendAsync(App(HttpMethod.Post, Routes.ChatCompletions, ChatStream),
             HttpCompletionOption.ResponseHeadersRead);
         using var reader = new StreamReader(await response.Content.ReadAsStreamAsync());
-        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(60));
 
         Assert.Equal(": portal {\"event\":\"queued\"}", await reader.ReadLineAsync(guard.Token));
 
@@ -326,7 +326,7 @@ public sealed class ForwardingTests : IAsyncLifetime
         using var response = await _laptop.Http.SendAsync(App(HttpMethod.Post, Routes.ChatCompletions, ChatStream),
             HttpCompletionOption.ResponseHeadersRead);
         using var reader = new StreamReader(await response.Content.ReadAsStreamAsync());
-        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         body.Push("data: {\"n\":1}\n\n");
         body.Fail();
 

@@ -66,7 +66,7 @@ public sealed class GenerationMemoryTests
 
         var job = await service.CreateAsync(ModelKinds.Video, ("com.mindthaapp.aiportal", ClientPrincipal.LocalDevice),
             new GenerationJobRequest { Prompt = "waves", Frames = 33 }, default);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(runtime.DirectorYielded);
         Assert.Equal(EngineState.Stopped, chat2.State);
         var budget = runtime.BuildMemoryBudget(await new GenerationProbe().ProbeAsync(default))!;

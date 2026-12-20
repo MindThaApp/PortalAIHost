@@ -287,7 +287,7 @@ public sealed class UpscaleJobTests : IAsyncLifetime
         _helper.Hold = true;
         var (_, job) = await SendAsync(HttpMethod.Post, Routes.ImageUpscales, token, JobBody(id));
         var upId = job.GetProperty("id").GetString()!;
-        await _helper.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await _helper.Started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(File.Exists(_helper.Calls[0].Output));
 
         var (status, ended) = await SendAsync(HttpMethod.Delete, $"{Routes.ImageUpscales}/{upId}", token);

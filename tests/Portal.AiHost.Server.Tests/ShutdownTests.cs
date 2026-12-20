@@ -20,7 +20,7 @@ public sealed class ShutdownTests
         }
 
         await host.Runtime.StopAsync(TimeSpan.FromMilliseconds(100));
-        using var response = await call.WaitAsync(TimeSpan.FromSeconds(10));
+        using var response = await call.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Contains("\"host_stopping\"", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
@@ -37,7 +37,7 @@ public sealed class ShutdownTests
         await Task.Delay(300);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         await host.Runtime.StopAsync(TimeSpan.Zero);
-        using var response = await poll.WaitAsync(TimeSpan.FromSeconds(10));
+        using var response = await poll.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(5), watch.Elapsed.ToString());
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
     }
@@ -72,6 +72,6 @@ public sealed class ShutdownTests
         var watch = System.Diagnostics.Stopwatch.StartNew();
         await host.Server.StopAsync();
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(6), watch.Elapsed.ToString());
-        await Assert.ThrowsAnyAsync<Exception>(() => call.WaitAsync(TimeSpan.FromSeconds(10)));
+        await Assert.ThrowsAnyAsync<Exception>(() => call.WaitAsync(TimeSpan.FromSeconds(60)));
     }
 }

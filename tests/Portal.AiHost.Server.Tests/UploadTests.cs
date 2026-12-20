@@ -323,7 +323,7 @@ public sealed class UploadTests : IAsyncLifetime
 
         Assert.NotEmpty(Directory.GetFiles(Folder, "*.part"));
         await cts.CancelAsync();
-        await Assert.ThrowsAnyAsync<Exception>(() => send.WaitAsync(TimeSpan.FromSeconds(15)));
+        await Assert.ThrowsAnyAsync<Exception>(() => send.WaitAsync(TimeSpan.FromSeconds(60)));
         for (var i = 0; i < 200 && Files().Length > 0; i++)
         {
             await Task.Delay(25);

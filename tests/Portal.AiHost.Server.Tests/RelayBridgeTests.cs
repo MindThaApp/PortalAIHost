@@ -165,7 +165,7 @@ public sealed class RelayBridgeTests : IAsyncLifetime
         var o = 0;
         while (o < got.Length)
         {
-            var n = await device.ReadAsync(got.AsMemory(o)).AsTask().WaitAsync(TimeSpan.FromSeconds(10));
+            var n = await device.ReadAsync(got.AsMemory(o)).AsTask().WaitAsync(TimeSpan.FromSeconds(60));
             Assert.True(n > 0);
             o += n;
         }

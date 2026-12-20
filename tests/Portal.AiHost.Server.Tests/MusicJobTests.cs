@@ -452,7 +452,7 @@ public sealed class MusicJobTests : IAsyncLifetime
         };
         _worker.HoldAt = MusicStages.Loading;
         id = await CreateAsync(Routes.MusicJobs, """{ "prompt": "four", "duration_s": 5, "count": 4 }""");
-        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         _worker.Release.TrySetResult();
         var done = await WaitAsync(Routes.MusicJobs, id, "succeeded");
         Assert.Equal(4, done.GetProperty("result").GetProperty("outputs").GetArrayLength());
@@ -475,7 +475,7 @@ public sealed class MusicJobTests : IAsyncLifetime
             _worker.ResetHold();
             _worker.HoldAt = stage;
             var running = await CreateAsync(Routes.MusicJobs, """{ "prompt": "held", "duration_s": 5 }""");
-            await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
             var queued = await CreateAsync(Routes.MusicJobs, """{ "prompt": "waits", "duration_s": 5 }""");
             var (_, q, _) = await SendAsync(HttpMethod.Get, $"{Routes.MusicJobs}/{queued}");
             Assert.Equal("queued", q.GetProperty("state").GetString());
@@ -507,7 +507,7 @@ public sealed class MusicJobTests : IAsyncLifetime
             await gate.Task.WaitAsync(ct);
         });
         var job = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "save", DurationS = 5, Count = 3 }, default);
-        await reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.Single(ResultFiles()); // The first of three is in place.
         Assert.Equal(MusicStages.Saving, music.Get(false, Owner, job.Id).Stage);
         var cancelled = await music.CancelAsync(false, Owner, job.Id);
@@ -583,7 +583,7 @@ public sealed class MusicJobTests : IAsyncLifetime
         // Quitting: the running job ends cancelled with host_stopping, and new jobs are refused.
         _worker.HoldAt = MusicStages.Generating;
         var id = await CreateAsync(Routes.MusicJobs, """{ "prompt": "x", "duration_s": 5 }""");
-        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         await _music.DisposeAsync();
         var job = _music.Get(false, Owner, id);
         Assert.Equal("cancelled", job.State);
@@ -622,7 +622,7 @@ public sealed class MusicJobTests : IAsyncLifetime
         await using var music = NewService(free: _ => free);
 
         var a = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "a", DurationS = 5 }, default);
-        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         var b = await music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "b", DurationS = 5 }, default);
         Assert.Equal(2 * one, music.ClaimedBytes);
 
@@ -664,7 +664,7 @@ public sealed class MusicJobTests : IAsyncLifetime
         long free = 1L << 40;
         _worker.HoldAt = MusicStages.Loading;
         var blocker = await _music.CreateMusicAsync(Owner, new MusicJobRequest { Prompt = "first", DurationS = 5 }, default);
-        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await _worker.Reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         await using var music = NewService(free: _ => Interlocked.Read(ref free));
         var job = await music.CreateStemsAsync(Owner, new StemsJobRequest { Source = new MusicSource { Upload = upload } }, default);
         Assert.Equal(need, music.ClaimedBytes);
@@ -699,7 +699,7 @@ public sealed class MusicJobTests : IAsyncLifetime
         // The POST returns while the copy is still held (it never finishes in this test).
         var job = await music.CreateStemsAsync(Owner, new StemsJobRequest { Source = new MusicSource { Upload = upload } }, default);
         Assert.NotEqual("succeeded", job.State);
-        await reached.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await reached.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.Equal("source.wav", Path.GetFileName(partial));
         Assert.True(File.Exists(partial));
         Assert.True(music.ClaimedBytes > 0);

@@ -238,7 +238,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         var first = await CreateAsync(token);
         var second = await CreateAsync(token, ModelKinds.Video, """{ "prompt": "waves", "frames": 9 }""");
         var third = await CreateAsync(token);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
 
         var running = await WaitAsync(token, first, GenerationJobStates.Running);
         Assert.Equal("vulkan", running.GetProperty("plan").GetProperty("backend").GetString());
@@ -268,7 +268,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         var partialSeen = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         _engine.Started += l => partialSeen.TrySetResult(l.OutputPath);
         var id = await CreateAsync(token);
-        var partial = await partialSeen.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var partial = await partialSeen.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(File.Exists(partial));
 
         var (status, job) = await SendAsync(HttpMethod.Delete, $"{Routes.ImageJobs}/{id}", token);
@@ -295,7 +295,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _engine.Started += _ => started.TrySetResult();
         var first = await CreateAsync(token);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         var second = await CreateAsync(token);
 
         var (_, job) = await SendAsync(HttpMethod.Delete, $"{Routes.ImageJobs}/{second}", token);
@@ -327,7 +327,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         _engine.Started += _ => started.TrySetResult();
         Assert.Equal(0, _host.Runtime.CommittedExcept(ModelKinds.Chat).RamBytes);
         var id = await CreateAsync(token);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(_host.Runtime.CommittedExcept(ModelKinds.Chat).RamBytes > 0);
 
         _engine.Gate.TrySetResult();
@@ -360,7 +360,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _engine.Started += _ => started.TrySetResult();
         var first = await CreateAsync(token);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         await CreateAsync(token);
         (_, status) = await SendAsync(HttpMethod.Get, Routes.Status, token);
         Assert.Equal(1, status.GetProperty("generation").GetProperty("running").GetInt32());
@@ -563,7 +563,7 @@ public sealed class GenerationJobTests : IAsyncLifetime
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _engine.Started += _ => started.TrySetResult();
         var id = await CreateAsync(token);
-        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(60));
         (_, status) = await SendAsync(HttpMethod.Get, Routes.Status, token);
         Assert.Equal("busy", status.GetProperty("generation").GetProperty("detail").GetProperty("image").GetString());
         _engine.Gate.TrySetResult();

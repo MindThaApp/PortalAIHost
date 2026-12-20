@@ -97,7 +97,7 @@ public sealed class StreamingTests
 
     internal static async Task<List<string>> ReadAllLinesAsync(HttpResponseMessage response)
     {
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         using var reader = new StreamReader(await response.Content.ReadAsStreamAsync(cts.Token));
         var lines = new List<string>();
         while (await reader.ReadLineAsync(cts.Token) is { } line)

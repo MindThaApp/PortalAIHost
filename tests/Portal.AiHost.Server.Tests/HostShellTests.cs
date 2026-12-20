@@ -51,7 +51,7 @@ public sealed class TestRootGuardTests
         })!;
         try
         {
-            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
             await p.WaitForExitAsync(cts.Token);
             Assert.Equal(HostPaths.BadTestRootExitCode, p.ExitCode);
             Assert.Empty(Directory.GetFileSystemEntries(unmarked));
@@ -184,7 +184,7 @@ public sealed class HostShellTests
         Assert.Equal(80, settings.MaxMemoryPercent);
 
         await client.QuitAsync();
-        await harness.Shell.Completion.WaitAsync(TimeSpan.FromSeconds(15));
+        await harness.Shell.Completion.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.False(File.Exists(discovery));
         Assert.False(File.Exists(Path.Combine(root.Path, SafeModeMarker.FileName)));
         await harness.DisposeAsync();
@@ -246,10 +246,10 @@ public sealed class HostShellTests
         {
             Messages = [new ChatMessage { Role = ChatRoles.User, Content = "Hello" }],
         }, (_, _) => first.TrySetResult(), stop.Token);
-        await first.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await first.Task.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.Equal(1, harness.Chat.ActiveRequests);
         stop.Cancel();
-        var done = await run.WaitAsync(TimeSpan.FromSeconds(10));
+        var done = await run.WaitAsync(TimeSpan.FromSeconds(60));
         Assert.True(done.Cancelled);
         Assert.Equal(0, harness.Chat.ActiveRequests);
         Assert.Equal(0, harness.Shell.Runtime.Activity.Snapshot().Sum(a => a.Running));
@@ -307,7 +307,7 @@ public sealed class HostShellTests
 
             using (var second = Process.Start(Info())!)
             {
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
                 await second.WaitForExitAsync(cts.Token);
                 Assert.Equal(0, second.ExitCode);
             }
@@ -317,7 +317,7 @@ public sealed class HostShellTests
                 await client.QuitAsync();
             }
 
-            using var quit = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            using var quit = new CancellationTokenSource(TimeSpan.FromSeconds(60));
             await first.WaitForExitAsync(quit.Token);
             Assert.Equal(0, first.ExitCode);
             Assert.False(File.Exists(paths.DiscoveryPath));

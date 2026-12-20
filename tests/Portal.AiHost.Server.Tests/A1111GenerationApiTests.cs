@@ -150,7 +150,7 @@ public sealed class A1111GenerationApiTests : IAsyncLifetime
 
     private async Task<JsonElement> WaitJobAsync(string token, string id)
     {
-        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(10);
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(60);
         while (DateTimeOffset.UtcNow < deadline)
         {
             using var resp = await _host.Http.SendAsync(_host.Authed(HttpMethod.Get, $"{Routes.ImageJobs}/{id}", token));

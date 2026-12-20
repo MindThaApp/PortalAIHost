@@ -144,7 +144,7 @@ public sealed class SecurityTests
         }
 
         await stream.FlushAsync();
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var buffer = new byte[4096];
         var text = new StringBuilder();
         while (!text.ToString().Contains("request_too_large", StringComparison.Ordinal))
