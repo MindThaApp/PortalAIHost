@@ -15,7 +15,7 @@
       <_StampDate Condition="'$(_StampDate)' == ''">unknown</_StampDate>
       <_StampFile>$(IntermediateOutputPath)BuildStamp.g.cs</_StampFile>
     </PropertyGroup>
-    <WriteLinesToFile File="$(_StampFile)" Lines="namespace Portal.AiHost.Core { internal static class BuildStamp { public const string Commit = &quot;$(_StampCommit)&quot;; public const string Date = &quot;$(_StampDate)&quot;; } }" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_StampFile)" Lines="namespace Portal.AiHost.Core { internal static class BuildStamp { public const string Commit = &quot;$(_StampCommit)&quot;%3B public const string Date = &quot;$(_StampDate)&quot;%3B } }" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
       <Compile Include="$(_StampFile)" />
     </ItemGroup>
