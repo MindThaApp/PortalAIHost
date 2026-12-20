@@ -32,7 +32,7 @@ internal static class Program
             return 2;
         }
 
-        var smoke = new Smoke(Path.GetFullPath(service), Path.GetFullPath(data), Get("--version-prefix") ?? "1.0.12");
+        var smoke = new Smoke(Path.GetFullPath(service), Path.GetFullPath(data), Get("--version-prefix") ?? "1.0.13");
         var failures = smoke.RunAsync().GetAwaiter().GetResult();
         var last = failures == 0 ? "SMOKE PASS" : "SMOKE FAIL " + failures.ToString(CultureInfo.InvariantCulture);
         smoke.Line(last);
