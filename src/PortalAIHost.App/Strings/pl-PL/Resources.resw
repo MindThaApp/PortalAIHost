@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Zezwól</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Nie zezwalaj</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Zdecyduję później</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Wysłać to zadanie wideo do chmury za {0}?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} chce wyrenderować wideo na wynajętym procesorze graficznym w chmurze. Pokazana cena to około {1}. Nic nie zostanie wysłane ani pobrane, dopóki nie potwierdzisz.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Aplikacja ustawiła limit {0} dla tego zadania.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Chmura: przesyła twój prompt i obrazy.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Wyślij i zapłać</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Nie wysyłaj</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Trzymaj model załadowany</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Po 5 minutach</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Po 10 minutach</value></data>

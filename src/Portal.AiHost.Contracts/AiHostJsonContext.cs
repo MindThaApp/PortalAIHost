@@ -105,6 +105,8 @@ namespace Portal.AiHost.Contracts;
 [JsonSerializable(typeof(ApprovalList))]
 [JsonSerializable(typeof(ApprovalDecision))]
 [JsonSerializable(typeof(CloudJobConfirm))]
+[JsonSerializable(typeof(CloudConfirmRequest))]
+[JsonSerializable(typeof(CloudConfirmList))]
 [JsonSerializable(typeof(ClientList))]
 [JsonSerializable(typeof(ClientRevoke))]
 [JsonSerializable(typeof(ToolAccessCommand))]

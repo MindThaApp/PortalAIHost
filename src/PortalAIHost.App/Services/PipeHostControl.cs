@@ -34,6 +34,7 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public event Action<HostSnapshot>? StatusChanged;
     public event Action<PendingApproval>? ApprovalPending;
+    public event Action<CloudConfirmRequest>? CloudConfirmPending;
     public event Action<DownloadProgressEvent>? DownloadProgress;
     public event Action<EngineStateEvent>? EngineStateChanged;
     public event Action<TrayPopupEvent>? TrayPopup;
@@ -81,6 +82,15 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
 
     public Task ApproveAsync(string requestId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.Approve, new ApprovalDecision { RequestId = requestId }, AiHostJsonContext.Default.ApprovalDecision, ct);
+
+    public async Task<IReadOnlyList<CloudConfirmRequest>> ListCloudConfirmationsAsync(CancellationToken ct = default) =>
+        (await RequestAsync(ControlTypes.ListCloudConfirmations, AiHostJsonContext.Default.CloudConfirmList, ct).ConfigureAwait(false)).Pending;
+
+    public Task ConfirmCloudJobAsync(string jobId, double estimateUsd, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.ConfirmCloudJob, new CloudJobConfirm { JobId = jobId, EstimateUsd = estimateUsd }, AiHostJsonContext.Default.CloudJobConfirm, ct);
+
+    public Task DeclineCloudJobAsync(string jobId, CancellationToken ct = default) =>
+        SendAsync(ControlTypes.DeclineCloudJob, new CloudJobConfirm { JobId = jobId }, AiHostJsonContext.Default.CloudJobConfirm, ct);
 
     public Task DenyAsync(string requestId, CancellationToken ct = default) =>
         SendAsync(ControlTypes.Deny, new ApprovalDecision { RequestId = requestId }, AiHostJsonContext.Default.ApprovalDecision, ct);
@@ -750,6 +760,9 @@ public sealed class PipeHostControl : IHostControl, IAsyncDisposable
                     break;
                 case ControlTypes.EventApprovalPending when p.Deserialize(AiHostJsonContext.Default.PendingApproval) is { } a:
                     ApprovalPending?.Invoke(a);
+                    break;
+                case ControlTypes.EventCloudConfirmPending when p.Deserialize(AiHostJsonContext.Default.CloudConfirmRequest) is { } cc:
+                    CloudConfirmPending?.Invoke(cc);
                     break;
                 case ControlTypes.EventDownloadProgress when p.Deserialize(AiHostJsonContext.Default.DownloadProgressEvent) is { } d:
                     DownloadProgress?.Invoke(d);

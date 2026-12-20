@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Toestaan</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Niet toestaan</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Later beslissen</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Deze cloud-videotaak versturen voor {0}?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} wil een video renderen op een gehuurde cloud-GPU. De getoonde prijs is ongeveer {1}. Er wordt niets verstuurd of in rekening gebracht totdat je bevestigt.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>De app heeft een limiet van {0} voor deze taak ingesteld.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud: uploadt je prompt en afbeeldingen.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Versturen en betalen</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Niet versturen</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Model geladen houden</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Na 5 minuten</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Na 10 minuten</value></data>

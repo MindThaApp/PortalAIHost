@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Allow</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Don't allow</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Decide later</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Send this cloud video job for {0}?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} wants to render a video on a rented cloud GPU. The price shown is about {1}. Nothing is sent or charged until you confirm.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>The app set a limit of {0} for this job.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Cloud: uploads your prompt and images.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Send and pay</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Don't send</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Keep the model loaded</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>After 5 minutes</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>After 10 minutes</value></data>

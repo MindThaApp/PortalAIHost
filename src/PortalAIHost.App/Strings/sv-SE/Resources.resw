@@ -185,6 +185,12 @@
   <data name="Vm_Allow" xml:space="preserve"><value>Tillåt</value></data>
   <data name="Vm_Deny" xml:space="preserve"><value>Tillåt inte</value></data>
   <data name="Vm_Later" xml:space="preserve"><value>Bestäm senare</value></data>
+  <data name="Vm_CloudConfirmTitle" xml:space="preserve"><value>Skicka det här molnvideojobbet för {0}?</value></data>
+  <data name="Vm_CloudConfirmBody" xml:space="preserve"><value>{0} vill rendera en video på en hyrd moln-GPU. Det visade priset är cirka {1}. Inget skickas eller debiteras förrän du bekräftar.</value></data>
+  <data name="Vm_CloudConfirmCap" xml:space="preserve"><value>Appen har satt en gräns på {0} för det här jobbet.</value></data>
+  <data name="Vm_CloudConfirmPrivacy" xml:space="preserve"><value>Moln: laddar upp din prompt och dina bilder.</value></data>
+  <data name="Vm_CloudConfirmSend" xml:space="preserve"><value>Skicka och betala</value></data>
+  <data name="Vm_CloudConfirmDecline" xml:space="preserve"><value>Skicka inte</value></data>
   <data name="Vm_Idle_Keep" xml:space="preserve"><value>Behåll modellen laddad</value></data>
   <data name="Vm_Idle_5" xml:space="preserve"><value>Efter 5 minuter</value></data>
   <data name="Vm_Idle_10" xml:space="preserve"><value>Efter 10 minuter</value></data>

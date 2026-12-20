@@ -21,6 +21,12 @@ public static class ControlTypes
     /// window over this pipe only; the HTTP route of the same name always answers 403, so no API token can spend money.
     /// </summary>
     public const string ConfirmCloudJob = "cloud.job.confirm";
+
+    /// <summary>The owner declines a cloud job that waits for confirmation: the job is cancelled and nothing is sent (payload <see cref="CloudJobConfirm"/>, price ignored).</summary>
+    public const string DeclineCloudJob = "cloud.job.decline";
+
+    /// <summary>The cloud jobs waiting for the owner right now; answered with <see cref="CloudConfirmList"/>.</summary>
+    public const string ListCloudConfirmations = "cloud.confirmations.list";
     public const string Deny = "approvals.deny";
     public const string ListClients = "clients.list";
     public const string RevokeClient = "clients.revoke";
@@ -400,6 +406,9 @@ public static class ControlTypes
     // Host -> UI pushes (no request Id).
     public const string EventEngineState = "event.engine_state";
     public const string EventApprovalPending = "event.approval_pending";
+
+    /// <summary>Pushed when a cloud job starts waiting for the owner's confirmation; payload <see cref="CloudConfirmRequest"/>.</summary>
+    public const string EventCloudConfirmPending = "event.cloud_confirm_pending";
     public const string EventDownloadProgress = "event.download_progress";
     public const string EventStatusChanged = "event.status_changed";
 
@@ -497,6 +506,29 @@ public sealed class CloudJobConfirm
 {
     public string JobId { get; set; } = "";
     public double EstimateUsd { get; set; }
+}
+
+/// <summary>A cloud video job waiting for the owner: what it is, where it would run and the price the owner must confirm.</summary>
+public sealed class CloudConfirmRequest
+{
+    public string JobId { get; set; } = "";
+    public string AppId { get; set; } = "";
+
+    /// <summary>The backend id, such as <c>cloud:runpod</c>.</summary>
+    public string Backend { get; set; } = "";
+
+    /// <summary>The price shown, in US dollars. Confirming sends this figure back; a different current price is refused.</summary>
+    public double EstimateUsd { get; set; }
+
+    /// <summary>The per-request cap the app asked for, when it set one.</summary>
+    public double? MaxCostUsd { get; set; }
+
+    public DateTimeOffset ExpiresAt { get; set; }
+}
+
+public sealed class CloudConfirmList
+{
+    public List<CloudConfirmRequest> Pending { get; set; } = new();
 }
 
 public sealed class ClientSummary

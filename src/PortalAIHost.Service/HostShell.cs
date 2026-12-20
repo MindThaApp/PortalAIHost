@@ -673,6 +673,7 @@ public sealed partial class HostShell : IAsyncDisposable
 
         await Runtime.ApplyPerformanceAsync(ct).ConfigureAwait(false);
         Generation = CreateGeneration(root);
+        Generation.CloudConfirmationNeeded += r => _ = PushCloudConfirmAsync(r);
         StartOvernight(root);
 
         // A move that did not finish removing its old copies (crash, locked file) is finished, or named, at every start.
@@ -2108,6 +2109,18 @@ public sealed partial class HostShell : IAsyncDisposable
         try
         {
             await _pipe.BroadcastAsync(ControlTypes.EventRemoteChanged, null).ConfigureAwait(false);
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
+
+    private async Task PushCloudConfirmAsync(CloudConfirmRequest request)
+    {
+        try
+        {
+            await _pipe.BroadcastAsync(ControlTypes.EventCloudConfirmPending,
+                JsonSerializer.SerializeToElement(request, AiHostJsonContext.Default.CloudConfirmRequest)).ConfigureAwait(false);
         }
         catch (ObjectDisposedException)
         {

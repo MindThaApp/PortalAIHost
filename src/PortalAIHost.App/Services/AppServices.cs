@@ -418,6 +418,42 @@ public sealed partial class WinUiDialogService : IDialogService
     public Task ShowInfoAsync(string title, string body, string closeText) =>
         ShowNonModalInfoAsync(title, body, closeText);
 
+    /// <summary>
+    /// The cloud price prompt: the app, the price shown in US dollars, what is uploaded, and "Send and pay" or "Don't send".
+    /// Closing it without a choice leaves the job waiting (it expires on its own and costs nothing).
+    /// </summary>
+    public Task<bool?> ShowCloudConfirmAsync(CloudConfirmRequest r) =>
+        ShowModalQueuedAsync(
+            _ =>
+            {
+                var price = "$" + r.EstimateUsd.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture);
+                var panel = new StackPanel { Spacing = 10 };
+                panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmBody", r.AppId, price), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                if (r.MaxCostUsd is { } cap)
+                    panel.Children.Add(new TextBlock { Text = _s.Format("Vm_CloudConfirmCap", "$" + cap.ToString("0.00##", System.Globalization.CultureInfo.InvariantCulture)), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                panel.Children.Add(new TextBlock { Text = _s.Get("Vm_CloudConfirmPrivacy"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+                var title = _s.Format("Vm_CloudConfirmTitle", price);
+                var dialog = new ContentDialog
+                {
+                    Title = title,
+                    Content = panel,
+                    PrimaryButtonText = _s.Get("Vm_CloudConfirmSend"),
+                    SecondaryButtonText = _s.Get("Vm_CloudConfirmDecline"),
+                    CloseButtonText = _s.Get("Vm_Later"),
+                    DefaultButton = ContentDialogButton.Secondary,
+                };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(dialog, title);
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(dialog, _s.Format("Vm_CloudConfirmBody", r.AppId, price));
+                return dialog;
+            },
+            result => result switch
+            {
+                ContentDialogResult.Primary => (bool?)true,
+                ContentDialogResult.Secondary => false,
+                _ => null,
+            },
+            fallback: (bool?)null);
+
     /// <summary>The access prompt: app name, verified state, Allow or Deny. Closing it without a choice leaves the request waiting.</summary>
     public Task<bool?> ShowApprovalAsync(PendingApproval a) =>
         ShowModalQueuedAsync(

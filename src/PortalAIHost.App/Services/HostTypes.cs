@@ -116,6 +116,19 @@ public interface IHostControl
     Task<IReadOnlyList<PendingApproval>> ListApprovalsAsync(CancellationToken ct = default);
     Task ApproveAsync(string requestId, CancellationToken ct = default);
     Task DenyAsync(string requestId, CancellationToken ct = default);
+
+    /// <summary>A cloud video job started waiting for the owner to confirm its price (personal build).</summary>
+    event Action<CloudConfirmRequest>? CloudConfirmPending { add { } remove { } }
+
+    /// <summary>The cloud jobs waiting for the owner now.</summary>
+    Task<IReadOnlyList<CloudConfirmRequest>> ListCloudConfirmationsAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<CloudConfirmRequest>>([]);
+
+    /// <summary>The owner confirms the price they were shown; the host sends the job. Refused when the price changed meanwhile.</summary>
+    Task ConfirmCloudJobAsync(string jobId, double estimateUsd, CancellationToken ct = default) => Task.CompletedTask;
+
+    /// <summary>The owner declines: the job is cancelled and nothing is sent or charged.</summary>
+    Task DeclineCloudJobAsync(string jobId, CancellationToken ct = default) => Task.CompletedTask;
     Task<IReadOnlyList<ClientSummary>> ListClientsAsync(CancellationToken ct = default);
     Task RevokeClientAsync(string tokenId, CancellationToken ct = default);
 

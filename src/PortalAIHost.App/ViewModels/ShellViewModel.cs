@@ -29,9 +29,14 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         State = state;
         host.StatusChanged += s => _ui.Post(() => Apply(s));
         host.ApprovalPending += a => _ui.Post(() => Enqueue(a));
+        CloudConfirm = new CloudConfirmCoordinator(host, _cts.Token);
+        host.CloudConfirmPending += r => _ui.Post(() => CloudConfirm.Enqueue(r));
         ClientLink = new ClientLinkViewModel(host, ui, strings);
         host.DeviceAlerted += OnDeviceAlert;
     }
+
+    /// <summary>Asks the owner to confirm the price of each cloud video job before it is sent.</summary>
+    public CloudConfirmCoordinator CloudConfirm { get; }
 
     /// <summary>The link to the home PC (client mode), shared by Home, Models, Settings and the tray.</summary>
     public ClientLinkViewModel ClientLink { get; }
@@ -217,7 +222,10 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(ShellStatus));
         SnapshotChanged?.Invoke();
         if (s.Connected && !wasConnected)
+        {
             _ = LoadPendingAsync();
+            _ = CloudConfirm.LoadPendingAsync();
+        }
     }
 
     private async Task LoadPendingAsync()
