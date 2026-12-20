@@ -20,8 +20,26 @@ Video: `wan2.1-t2v-1.3b` (min 8 GB, measured on an RX 6600: 274 s for 832x480x17
 | Wan 2.2 A14B (q4/q8) | sd.cpp | Apache-2.0 | add, but 12 GB+ cards only; honest "no" on 8 GB |
 | LTX-2.5 (22B) | ComfyUI bridge, not sd.cpp | LTX community licence (gated; revenue limit) | Personal build metadata only; never auto-downloaded; Store build shows nothing |
 | HunyuanVideo 1.5 | sd.cpp or ComfyUI | Tencent licence excludes the UK, EU and South Korea | NOT added to any catalogue the owner ships from the UK (see `ltx-video.md` section 3) |
-| Happy Horse | closed, cloud only | proprietary | not a local model; only possible as a cloud provider if a public API exists |
 | Veo 3.1 | cloud only (Gemini API or Vertex) | Google terms, SynthID | a cloud provider under row 112 (adapter after fal/Replicate), with the same confirm-price gate |
+
+Dropped from the list: "Happy Horse". No source for it could be given, so it is not in this spec until the owner supplies a link.
+
+### Licence sources (model cards read 20/12/2026)
+
+A catalogue entry is added only when its model card states the licence. What each card says (page text only):
+
+| Model | Model card | Licence on the card | Note |
+|---|---|---|---|
+| FLUX.1 schnell | https://huggingface.co/black-forest-labs/FLUX.1-schnell | apache-2.0 | Gated download (agree to share your Hugging Face details); no commercial or revenue limit stated |
+| FLUX.2 klein 4B | https://huggingface.co/black-forest-labs/FLUX.2-klein-4B | apache-2.0 | Card: open weights for commercial use. The 4B page says the 9B models use a non-commercial licence: only the 4B is added; the 9B card was not read, so nothing 9B is ever listed |
+| Z-Image Turbo | https://huggingface.co/Tongyi-MAI/Z-Image-Turbo | apache-2.0 (metadata only) | Card has no licence section; the metadata field is all there is |
+| Qwen-Image 2512 | https://huggingface.co/Qwen/Qwen-Image-2512 | apache-2.0 (metadata only) | Same: no licence section on the card |
+| Qwen-Image-Edit 2511 | https://huggingface.co/Qwen/Qwen-Image-Edit-2511 | apache-2.0 | Card has a License Agreement section naming Apache 2.0 |
+| Wan 2.2 TI2V 5B | https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B | apache-2.0 | Card links LICENSE.txt; conduct limits only (no harm, misinformation, vulnerable groups) |
+| Wan 2.2 T2V A14B | https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B | apache-2.0 | Same as 5B |
+
+Z-Image and Qwen-Image rest on the metadata field alone; before their entries are signed, the owner (or a re-read of the
+repository's LICENSE file) confirms them. Anything a card does not state stays out.
 
 ## 3. Honest fit figures for 8 GB
 
