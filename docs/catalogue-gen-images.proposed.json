@@ -75,7 +75,7 @@
     },
     {
       "id": "flux1-schnell-q4",
-      "display_name": "FLUX.1 schnell (Q4_K_M)",
+      "display_name": "FLUX.1 schnell (Q4_0)",
       "family": "flux",
       "maker": "Black Forest Labs",
       "engine": "stable-diffusion-cpp",
@@ -84,60 +84,58 @@
       "available": true,
       "licence": {
         "spdx": "Apache-2.0",
-        "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell/blob/main/LICENSE.md",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
         "commercial_ok": true
       },
       "quality": 76,
       "params_total_b": 12.0,
       "params_active_b": 12.0,
       "quant": "Q4_K_M diffusion + Q4_K_M T5-XXL + CLIP-L",
-      "hf_repo": "city96/FLUX.1-schnell-gguf",
-      "hf_commit": "PLACEHOLDER-COMMIT",
+      "hf_repo": "black-forest-labs/FLUX.1-schnell",
+      "hf_commit": "6aed6e76e52ba97c0050cbb5b595bfb779a19545",
       "files": [
         {
-          "name": "flux1-schnell-Q4_K_M.gguf",
+          "name": "flux1-schnell-q4_0.gguf",
           "role": "diffusion_model",
-          "size": 7000000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "leejet/FLUX.1-schnell-gguf",
+          "hf_commit": "6aed6e76e52ba97c0050cbb5b595bfb779a19545",
+          "size": 6884606880,
+          "sha256": "4f30741d2bfc786c92934ce925fcb0a43df3441e76504b797c3d5d5f0878fa6f",
           "urls": [
-            "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/PLACEHOLDER-COMMIT/flux1-schnell-Q4_K_M.gguf"
-          ]
-        },
-        {
-          "name": "t5-v1_1-xxl-encoder-Q4_K_M.gguf",
-          "role": "t5xxl",
-          "hf_repo": "city96/t5-v1_1-xxl-encoder-gguf",
-          "hf_commit": "PLACEHOLDER-COMMIT",
-          "size": 3600000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
-          "urls": [
-            "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/PLACEHOLDER-COMMIT/t5-v1_1-xxl-encoder-Q4_K_M.gguf"
+            "https://huggingface.co/leejet/FLUX.1-schnell-gguf/resolve/6aed6e76e52ba97c0050cbb5b595bfb779a19545/flux1-schnell-q4_0.gguf"
           ]
         },
         {
           "name": "clip_l.safetensors",
           "role": "clip_l",
           "hf_repo": "comfyanonymous/flux_text_encoders",
-          "hf_commit": "PLACEHOLDER-COMMIT",
+          "hf_commit": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
           "size": 246144152,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "sha256": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
           "urls": [
-            "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/PLACEHOLDER-COMMIT/clip_l.safetensors"
+            "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5/clip_l.safetensors"
+          ]
+        },
+        {
+          "name": "t5xxl_fp16.safetensors",
+          "role": "t5xxl",
+          "hf_repo": "comfyanonymous/flux_text_encoders",
+          "hf_commit": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+          "size": 9787841024,
+          "sha256": "6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635",
+          "urls": [
+            "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5/t5xxl_fp16.safetensors"
           ]
         },
         {
           "name": "ae.safetensors",
           "role": "vae",
-          "hf_repo": "black-forest-labs/FLUX.1-schnell",
-          "hf_commit": "PLACEHOLDER-COMMIT",
+          "hf_repo": "Comfy-Org/Z-Image-Turbo",
+          "hf_commit": "6fc90a3b1b653e935a0d175e260736de25b84df5",
           "size": 335304388,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
           "urls": [
-            "https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
+            "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors"
           ]
         }
       ],
@@ -176,20 +174,20 @@
         ],
         "hardware": "Graphics card with 8 GB or more (12 GB recommended), 16–32 GB of system memory"
       },
-      "notes": "Placeholder draft. Runs on pinned sd.cpp today with zero SdCppArgs changes."
+      "notes": "Measured once on an RX 6600 (8 GB): 43 s at 512x512 and 198 s at 1024x1024 (4 steps). measured once on an RX 6600 (8 GB) with the pinned stable-diffusion.cpp build, text encoder and VAE decode partly on the processor; the 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. The fp16 T5 text encoder is 9.8 GB: 16 GB of system RAM recommended. Files verified by SHA-256 on 20/12/2026. Licence: Apache-2.0 per the model-card metadata only (no LICENSE file on the model page)."
     },
     {
       "id": "flux2-klein-4b-q4",
-      "display_name": "FLUX.2 klein 4B (Fast Default, Q4_K_M)",
+      "display_name": "FLUX.2 klein 4B (Q4_0)",
       "family": "flux2",
       "maker": "Black Forest Labs",
-      "engine": "comfyui",
+      "engine": "stable-diffusion-cpp",
       "kind": "image",
       "category": "image",
       "available": true,
       "licence": {
         "spdx": "Apache-2.0",
-        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
         "commercial_ok": true
       },
       "quality": 78,
@@ -197,41 +195,42 @@
       "params_active_b": 4.0,
       "quant": "Q4_K_M diffusion + Q4_K_M Qwen3-4B",
       "hf_repo": "black-forest-labs/FLUX.2-klein-4B",
-      "hf_commit": "PLACEHOLDER-COMMIT",
+      "hf_commit": "3b1f5a9dc3abb32238b053aeb3d823c30afdacbd",
       "files": [
         {
-          "name": "flux-2-klein-4b-Q4_K_M.gguf",
+          "name": "flux-2-klein-4b-Q4_0.gguf",
           "role": "diffusion_model",
-          "size": 2600000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "leejet/FLUX.2-klein-4B-GGUF",
+          "hf_commit": "3b1f5a9dc3abb32238b053aeb3d823c30afdacbd",
+          "size": 2460378560,
+          "sha256": "d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4",
           "urls": [
-            "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/PLACEHOLDER-COMMIT/flux-2-klein-4b-Q4_K_M.gguf"
+            "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/3b1f5a9dc3abb32238b053aeb3d823c30afdacbd/flux-2-klein-4b-Q4_0.gguf"
           ]
         },
         {
           "name": "Qwen3-4B-Q4_K_M.gguf",
           "role": "llm",
-          "hf_repo": "Qwen/Qwen3-4B-GGUF",
-          "hf_commit": "PLACEHOLDER-COMMIT",
-          "size": 2500000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "unsloth/Qwen3-4B-GGUF",
+          "hf_commit": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+          "size": 2497281312,
+          "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
           "urls": [
-            "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/PLACEHOLDER-COMMIT/Qwen3-4B-Q4_K_M.gguf"
+            "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf"
           ]
         },
         {
-          "name": "flux2_ae.safetensors",
+          "name": "flux2-vae.safetensors",
           "role": "vae",
-          "hf_repo": "black-forest-labs/FLUX.2-klein-4B",
-          "hf_commit": "PLACEHOLDER-COMMIT",
-          "size": 336000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "Comfy-Org/Flux-2-Dev",
+          "hf_commit": "9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7",
+          "size": 336213556,
+          "sha256": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
           "urls": [
-            "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
-          ]
+            "https://huggingface.co/Comfy-Org/Flux-2-Dev/resolve/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7/split_files/vae/flux2-vae.safetensors"
+          ],
+          "placeholder": true,
+          "hold": "Test copy only: this repo is tagged flux-1-dev-non-commercial. Do not sign or ship until the licence of the FLUX.2 VAE from black-forest-labs is read and a copy with a cleared licence is pinned."
         }
       ],
       "memory": {
@@ -269,61 +268,60 @@
         ],
         "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
       },
-      "notes": "Placeholder draft. Switch engine to stable-diffusion-cpp once SdCppArgs maps --llm and family flux2."
+      "notes": "Measured once on an RX 6600 (8 GB): 15 s at 512x512 and 46 s at 1024x1024 (4 steps). measured once on an RX 6600 (8 GB) with the pinned stable-diffusion.cpp build, text encoder and VAE decode partly on the processor; the 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. Files verified by SHA-256 on 20/12/2026. Licence read from the model card (Apache-2.0, 4B only; the 9B variants are non-commercial and are not listed). The VAE entry is on hold (see its hold field)."
     },
     {
       "id": "z-image-turbo-q4",
-      "display_name": "Z-Image Turbo 6B (Q4_K_M)",
+      "display_name": "Z-Image Turbo (Q4_K)",
       "family": "z-image",
       "maker": "Alibaba Tongyi Lab",
-      "engine": "comfyui",
+      "engine": "stable-diffusion-cpp",
       "kind": "image",
       "category": "image",
       "available": true,
       "licence": {
         "spdx": "Apache-2.0",
-        "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/blob/main/LICENSE",
+        "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
         "commercial_ok": true
       },
       "quality": 80,
       "params_total_b": 6.0,
       "params_active_b": 6.0,
       "quant": "Q4_K_M diffusion + Q4_K_M Qwen3-4B",
-      "hf_repo": "leejet/Z-Image-Turbo-GGUF",
-      "hf_commit": "PLACEHOLDER-COMMIT",
+      "hf_repo": "Tongyi-MAI/Z-Image-Turbo",
+      "hf_commit": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
       "files": [
         {
-          "name": "z_image_turbo-Q4_K_M.gguf",
+          "name": "z_image_turbo-Q4_K.gguf",
           "role": "diffusion_model",
-          "size": 4100000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "leejet/Z-Image-Turbo-GGUF",
+          "hf_commit": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+          "size": 3864250304,
+          "sha256": "14b375ab4f226bc5378f68f37e899ef3c2242b8541e61e2bc1aff40976086fbd",
           "urls": [
-            "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/PLACEHOLDER-COMMIT/z_image_turbo-Q4_K_M.gguf"
+            "https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/c61c0e422dc8b541b7548cf33a4ef8302b0f8085/z_image_turbo-Q4_K.gguf"
           ]
         },
         {
-          "name": "Qwen3-4B-Q4_K_M.gguf",
+          "name": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
           "role": "llm",
-          "hf_repo": "Qwen/Qwen3-4B-GGUF",
-          "hf_commit": "PLACEHOLDER-COMMIT",
-          "size": 2500000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "hf_commit": "a06e946bb6b655725eafa393f4a9745d460374c9",
+          "size": 2497281120,
+          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
           "urls": [
-            "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/PLACEHOLDER-COMMIT/Qwen3-4B-Q4_K_M.gguf"
+            "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
           ]
         },
         {
           "name": "ae.safetensors",
           "role": "vae",
-          "hf_repo": "Tongyi-MAI/Z-Image-Turbo",
-          "hf_commit": "PLACEHOLDER-COMMIT",
-          "size": 170000000,
-          "sha256": "PLACEHOLDER-SHA256",
-          "placeholder": true,
+          "hf_repo": "Comfy-Org/Z-Image-Turbo",
+          "hf_commit": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+          "size": 335304388,
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
           "urls": [
-            "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/PLACEHOLDER-COMMIT/ae.safetensors"
+            "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors"
           ]
         }
       ],
@@ -362,7 +360,7 @@
         ],
         "hardware": "Graphics card with 6 GB or more (8 GB recommended), 16 GB of system memory"
       },
-      "notes": "Placeholder draft. Switch engine to stable-diffusion-cpp once SdCppArgs maps --llm and family z-image."
+      "notes": "Measured once on an RX 6600 (8 GB): 22 s at 512x512 and 155 s at 1024x1024 (8 steps). measured once on an RX 6600 (8 GB) with the pinned stable-diffusion.cpp build, text encoder and VAE decode partly on the processor; the 1024 px VAE decode needs about 7.4 GB of system RAM, so PCs with 8 GB RAM are not supported at that size. Files verified by SHA-256 on 20/12/2026. Licence: Apache-2.0 per the GitHub repository LICENSE file and the model-card metadata."
     },
     {
       "id": "qwen-image-2512-q4",
