@@ -579,6 +579,32 @@ public sealed class PackagingContractTests : IDisposable
     }
 
     [Fact]
+    public void BinaryLeakGuard_SdCppLibraryAllowList_IsByHash_NotByName()
+    {
+        var shell = FindPowerShell();
+        Assert.SkipWhen(shell is null, "PowerShell is not on PATH.");
+
+        var lib = Path.Combine(RepoRoot(), "scripts", "lib", "Test-PackageCleanliness.ps1");
+        var vocab = Encoding.ASCII.GetBytes("word list: " + "chat" + "gpt");
+
+        int Run(string dir) => RunPowerShellCommand(
+            shell!,
+            $"$ErrorActionPreference='Stop'; . '{lib}'; Assert-PackageCleanliness -Layout '{dir}'").Code;
+
+        // The right name in the right place, but not the pinned build (different bytes): scanned in full.
+        var otherBuild = Path.Combine(_tempDir, "sdcpp-other-build");
+        Directory.CreateDirectory(Path.Combine(otherBuild, "engine", "sdcpp", "vulkan"));
+        File.WriteAllBytes(Path.Combine(otherBuild, "engine", "sdcpp", "vulkan", "stable-diffusion.dll"), vocab);
+        Assert.NotEqual(0, Run(otherBuild));
+
+        // The same name outside engine\sdcpp\ is scanned in full too.
+        var elsewhere = Path.Combine(_tempDir, "sdcpp-elsewhere");
+        Directory.CreateDirectory(Path.Combine(elsewhere, "engine", "vulkan"));
+        File.WriteAllBytes(Path.Combine(elsewhere, "engine", "vulkan", "stable-diffusion.dll"), vocab);
+        Assert.NotEqual(0, Run(elsewhere));
+    }
+
+    [Fact]
     public void BinaryLeakGuard_Exempts_Only_Vendor_Engine_Binaries_From_The_Vendor_Api_Needle()
     {
         var shell = FindPowerShell();

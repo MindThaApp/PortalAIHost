@@ -243,6 +243,12 @@ function Assert-PackageCleanliness {
         'engine\voice\models\fixed\lexicon-gb-en.txt',
         'engine\voice\models\fixed\lexicon-us-en.txt'
     )
+    # stable-diffusion.dll of the pinned stable-diffusion.cpp release (engine/sdcpp.lock.json, tag master-1206-baf0da0) carries an
+    # English word list in its text tokenizer that includes the product name matched by $vendorVocabNeedle. It is upstream
+    # vocabulary, not a trace of how this project was built. It is exempt from that one needle only, and only while the file
+    # at engine\sdcpp\<flavour>\stable-diffusion.dll has exactly the SHA-256 of the pinned build. A different build of the
+    # library, or the same name anywhere else, is scanned in full. When the pin moves, update this hash with it.
+    $vendorVocabDllSha256 = @('029DDD4C923E710C2DE1AAD3A667BA0FADF000F7C8E2F3F950A4C555B2D6E9B1')
     $layoutRoot = (Resolve-Path -LiteralPath $Layout).Path.TrimEnd('\') + '\'
 
     $scanExts = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
@@ -274,10 +280,15 @@ function Assert-PackageCleanliness {
             ($file.Extension -ieq '.dll' -or $file.Extension -ieq '.exe')
         $isVendorTokenizer = $relEngine.Equals($vendorTokenizerRel, [StringComparison]::OrdinalIgnoreCase)
         $isVendorLexicon = $vendorLexiconRels -contains $relEngine
+        $isPinnedSdCppLibrary = $false
+        if ($isVendorEngineBinary -and $file.Name -ieq 'stable-diffusion.dll' -and $relEngine -like 'engine\sdcpp\*') {
+            $isPinnedSdCppLibrary = $vendorVocabDllSha256 -contains (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        }
         foreach ($needle in $ciNeedles) {
             if ($isVendorEngineBinary -and $needle -eq $vendorEngineNeedle) { continue }
             if ($isVendorTokenizer -and ($needle -eq $vendorEngineNeedle -or $needle -eq $vendorVocabNeedle)) { continue }
             if ($isVendorLexicon -and $needle -eq $vendorEngineNeedle) { continue }
+            if ($isPinnedSdCppLibrary -and $needle -eq $vendorVocabNeedle) { continue }
             if ($s1.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16a.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
                 $s16b.IndexOf($needle, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
