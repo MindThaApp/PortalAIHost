@@ -27,7 +27,7 @@ Demucs from an owner-only folder. Store phase waits on the owner.
 | Row | Status | Evidence | Next / who decides |
 |---|---|---|---|
 | 2a Helper, image and video upscale routes, jobs, client methods | DONE | Image route is wired to the helper (`Program.cs` 101, `UpscaleHelperRunner`); video via `VideoUpscaleRunner`; `UpscaleJobTests`, `VideoUpscaleJobTests`; `AiHostClient.Upscale.cs` has image and video methods | The Host window has no upscale screen; the UI is AI Portal's |
-| 2b Auto-call `build-upscale.ps1` from `build-msix.ps1` | TODO | The `-Store` build now fails when an x64 helper or model is missing (`3e49558`, merge `c05bd28`; see the shipped list), but the script still copies `engine\upscale` only if it is already built and never calls `build-upscale.ps1` (or `build-vision.ps1`). `engine/upscale` is not in git | Make the script build the helpers for x64. UNVERIFIED: open the submitted 1.0.10 package and look for `engine\upscale\portal-upscale.exe` |
+| 2b Auto-call `build-upscale.ps1` and `build-vision.ps1` from `build-msix.ps1` | DONE | `build-msix.ps1` builds either helper for x64 when it is missing, before the Store-helper check; `PackagingContractTests.StorePackageScript_BuildsTheUpscaleAndVisionHelpers_WhenTheyAreMissing` | Still UNVERIFIED: open a built package and look for `engine\upscale\portal-upscale.exe` |
 | 2c Signed `catalogue-upscale.json` in the package | DONE | Real Real-ESRGAN ONNX pins, no PLACEHOLDER; `.sig` present (`ca1936c`); copied by `build-msix.ps1` 226 | - |
 | 2d Real model run through helper and signed list | UNVERIFIED | Tests use fakes | On a PC: download an upscale model, run an image and a video job from the built package |
 | 2e Best tier add-on (Python, `addons/best-upscale`) | UNVERIFIED | `BestTierHardware.cs`, `abff6b4`; personal only | Owner: 12 GB+ NVIDIA test (section 7) |
@@ -47,7 +47,7 @@ Demucs from an owner-only folder. Store phase waits on the owner.
 | 4a Image-to-video, first and last frame, extend, join, reference pictures | DONE | `Constants.cs` 360-366, `GenerationDirectorTests`, `GenerationJobTests`, `api-v1.md` | - |
 | 4b Wan 2.2 5B (Q4, Q8) | DONE | `catalogue-gen.json`: `wan2.2-ti2v-5b-q4`, `-q8` | - |
 | 4c Wan 2.2 14B | TODO | The only 14B entry is Wan 2.1 FLF2V Q4 | Add after 4d |
-| 4d Offload and estimates from measured runs | UNVERIFIED | Placement and `--offload-to-cpu` exist (`GenerationPlanner.cs`, `SdCppArgs.cs`); `scripts/measure-gen.ps1` exists; no measured results are stored in the repo | Run `measure-gen.ps1` on the owner's PC, store the numbers, feed the estimates |
+| 4d Offload and estimates from measured runs | PARTLY DONE | Wan 2.1 1.3B was run on an RX 6600 (8 GB, Vulkan): 832x480, 17 frames, 15 steps = 274 s, peak card memory 7.48 GiB; the number feeds `GET /host/video/fit` (`VideoFit.Measured`, `docs/api-v1.md`). The run also fixed: `.safetensors` downloads (`735d00e5`), the 8 GB minimum (`22e3d1b5`), flash attention off on AMD (`d4202dc0`). Other models (Wan 2.2 5B and the rest) have no measured run | Run the same clip for each other model once the owner approves each download; add its row to `VideoFit.Measured` |
 
 ## 5. On-screen checks for everything since 1.0.10
 

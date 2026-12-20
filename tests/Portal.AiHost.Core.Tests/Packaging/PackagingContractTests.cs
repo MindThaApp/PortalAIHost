@@ -579,6 +579,14 @@ public sealed class PackagingContractTests : IDisposable
     }
 
     [Fact]
+    public void StorePackageScript_BuildsTheUpscaleAndVisionHelpers_WhenTheyAreMissing()
+    {
+        var script = File.ReadAllText(Path.Combine(RepoRoot(), "scripts", "build-msix.ps1"));
+        Assert.Matches(@"portal-upscale\.exe'\)\)\) \{[^}]*build-upscale\.ps1", script);
+        Assert.Matches(@"portal-vision\.exe'\)\)\) \{[^}]*build-vision\.ps1", script);
+    }
+
+    [Fact]
     public void BinaryLeakGuard_SdCppLibraryAllowList_IsByHash_NotByName()
     {
         var shell = FindPowerShell();

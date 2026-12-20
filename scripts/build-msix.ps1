@@ -298,6 +298,11 @@ try {
         elseif ($a -eq 'x64') { Assert-StoreHelpers -Repo $repo -Store:$Store -PlaceholderIdentity:$PlaceholderIdentity -AllowMissingHelpers:$AllowMissingHelpers -Check @('voice') }
 
         # The upscale helper (built by scripts\build-upscale.ps1) is x64 only; without it picture upscaling reports itself off.
+        # Build the helper from source when it is not there yet (a fresh clone has none; engine\upscale is not in git).
+        if ($a -eq 'x64' -and -not (Test-Path (Join-Path $repo 'engine\upscale\portal-upscale.exe'))) {
+            Write-Host 'engine\upscale\portal-upscale.exe is missing: building it (scripts\build-upscale.ps1).'
+            & (Join-Path $PSScriptRoot 'build-upscale.ps1')
+        }
         $upscaleSrc = Join-Path $repo 'engine\upscale'
         if ($a -eq 'x64' -and (Test-Path (Join-Path $upscaleSrc 'portal-upscale.exe'))) {
             $upscaleDest = Join-Path $layout 'engine\upscale'
@@ -310,6 +315,10 @@ try {
         # The vision helper (built by scripts\build-vision.ps1) and its models (scripts\fetch-vision.ps1) are x64 only;
         # without them face analysis reports itself off. A Store package takes only the models whose licence is cleared
         # in engine\vision.lock.json, and check-vision-licences.ps1 fails the build if any other model is staged.
+        if ($a -eq 'x64' -and -not (Test-Path (Join-Path $repo 'engine\vision\portal-vision.exe'))) {
+            Write-Host 'engine\vision\portal-vision.exe is missing: building it (scripts\build-vision.ps1).'
+            & (Join-Path $PSScriptRoot 'build-vision.ps1')
+        }
         $visionSrc = Join-Path $repo 'engine\vision'
         if ($a -eq 'x64' -and (Test-Path (Join-Path $visionSrc 'portal-vision.exe'))) {
             $visionDest = Join-Path $layout 'engine\vision'
