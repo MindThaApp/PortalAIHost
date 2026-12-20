@@ -10,8 +10,13 @@ Builds on what is already on main: `docs/specs/gpu-rental-services.md` (goal and
 
 - Provider-neutral, several providers, not RunPod only.
 - The price is shown before every job. Nothing is charged until the owner confirms that job.
-- Keep the caps already in the Host: per render and per month (dollars in the Host; AI Portal shows pounds) and the
-  `max_cost_usd` request field.
+- Keep the caps already in the Host (dollars in the Host; AI Portal shows pounds): the per-job cap, the per-day cap and
+  the per-request `max_cost_usd` field. What really exists today (`CloudSpendStore`, `CloudRenderService.CheckCaps`):
+  per job (`MaxJobUsd`, default 2.0), per day (`MaxDayUsd`, default 10.0, from the per-day ledger) and per request
+  (`max_cost_usd`, lowered to the job cap). There is NO month cap: the month is only a read-out
+  (`SpentThisMonth`, shown in `/host/capabilities`). The owner asked for a monthly cap, so batch 2 adds a
+  `MaxMonthUsd` setting (default off = no cap; when set, checked in `CheckCaps` next to the day cap, reason
+  `month_cap`, same wording style as the day cap) with unit tests. Batch 1 does not change caps.
 
 ## 2. What exists
 
@@ -32,7 +37,17 @@ Builds on what is already on main: `docs/specs/gpu-rental-services.md` (goal and
    expires after 15 minutes and costs nothing. `backend=auto` may pick the cloud but never skips confirmation;
    there is no setting that does. The confirm must come from a window the owner uses (Host tray prompt or the app's
    own dialog), not be auto-approvable by an API client's token: the `confirm` route needs the Host UI approval
-   channel the pairing flow already uses (`approvals.approve`).
+   channel the pairing flow already uses (`approvals.approve`, the control message the Host UI sends; it is never
+   exposed on the HTTP API). The `confirm` route is therefore not reachable with any API token: a paired client's
+   token, a local-only token and an anonymous call all get `403`, and the app's own dialog is the only caller.
+   Test (batch 1): a paired client's token calling `POST /host/video/jobs/{id}/confirm` gets 403 and the job stays
+   `awaiting_confirmation`; the same call through the approval channel succeeds. An API client therefore cannot spend
+   money alone; it can only create a job that waits for the owner.
+   **Crash and restart between confirm and result.** The confirmed estimate and the provider job id are written to the
+   spend ledger the moment the provider accepts the job (before polling). On Host start, every ledger entry without a
+   final result is reconciled: ask the provider for the job's status, record what it reports (result fetched if still
+   available, otherwise failed with the cost so far). A job is never submitted a second time after a restart; a re-run
+   needs a new job and a new confirm. A job still `awaiting_confirmation` at restart expires (nothing was sent).
 2. **Provider choice.** `cloud_providers` list in `/host/capabilities` (id, name, available, reason, price basis).
    A job names `provider` or takes the cheapest that fits (price basis shown, never hidden).
 3. **Adapters, one at a time, behind the same interface.** Order and why:
@@ -65,7 +80,11 @@ Builds on what is already on main: `docs/specs/gpu-rental-services.md` (goal and
 2. Provider list in capabilities, settings rows, per-provider state models.
 3. fal.ai adapter + fake server tests.
 4. Replicate adapter.
-5. Vast.ai adapter with lifecycle supervisor (only after 1 to 4 are reviewed).
+5. Vast.ai adapter with lifecycle supervisor (only after 1 to 4 are reviewed). Must include: a hard idle limit and a
+   hard maximum runtime per rented instance, after which the Host destroys it (a kill, not a request); and a startup
+   sweep that lists the account's instances carrying this Host's label and destroys any that no job in the ledger owns
+   (orphans from a crash). The price shown includes the instance's per-hour rate for the full permitted runtime. The
+   supervisor test uses a fake server with injected "stuck" and "forgot to stop" cases.
 
 ## 5. Not doing
 
