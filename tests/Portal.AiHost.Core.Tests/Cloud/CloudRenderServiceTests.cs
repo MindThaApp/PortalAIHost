@@ -984,4 +984,22 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(before + 4, rig.Spend.SpentToday(), 6); // it may have run to its ceiling: counted once
         Assert.Equal(4, rig.Spend.OwedToMonth(), 6);
     }
+
+    [Fact]
+    public void Reloading_counts_one_job_estimate_when_the_placeholder_is_on_disk_and_the_real_id_only_in_memory()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPendingStrict("placeholder", 5);
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        var before = rig.Spend.SpentToday();
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            rig.Spend.MarkPending("remote", 5); // neither this write nor the placeholder's clearing reaches the file
+            rig.Spend.ClearPending("placeholder");
+        }
+
+        rig.Spend.Reload();
+        Assert.Equal(before + 5, rig.Spend.SpentToday(), 6); // one job capped at 5: counted once, not twice
+        Assert.Equal(5, rig.Spend.OwedToMonth(), 6);
+    }
 }

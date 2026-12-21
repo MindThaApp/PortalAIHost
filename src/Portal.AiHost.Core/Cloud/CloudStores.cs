@@ -203,8 +203,14 @@ public sealed class CloudSpendStore
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
             var held = _data;
             // A job only memory lists as pending (its write never reached the file) keeps its crash estimate: it may have run to its ceiling.
-            var unwritten = (held.PendingJobs ?? new()).Where(id => !loaded.PendingJobs.Contains(id)).ToList();
-            var unwrittenEstimate = unwritten.Select(id => (held.PendingEstimates ?? new()).GetValueOrDefault(id)).DefaultIfEmpty(0).Max();
+            // They join the file's pending list before the migration, so ONE job estimate (the largest) is counted for all of them.
+            loaded.PendingEstimates ??= new();
+            foreach (var id in (held.PendingJobs ?? new()).Where(id => !loaded.PendingJobs.Contains(id)).ToList())
+            {
+                loaded.PendingJobs.Add(id);
+                loaded.PendingEstimates[id] = Math.Max(loaded.PendingEstimates.GetValueOrDefault(id), (held.PendingEstimates ?? new()).GetValueOrDefault(id));
+            }
+
             _data = loaded;
             MigratePending(); // the crash estimate of what the file still lists as pending is added once, here
 
@@ -220,12 +226,6 @@ public sealed class CloudSpendStore
             }
 
             if (held.OwedToMonthUsd > _data.OwedToMonthUsd) { _data.OwedToMonthUsd = held.OwedToMonthUsd; merged = true; }
-            if (unwrittenEstimate > 0)
-            {
-                _data.Days[Today] = (_data.Days.TryGetValue(Today, out var spentToday) ? spentToday : 0) + unwrittenEstimate;
-                _data.OwedToMonthUsd += unwrittenEstimate;
-                merged = true;
-            }
 
             if (merged || _saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
         }
