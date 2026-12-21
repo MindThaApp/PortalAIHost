@@ -57,6 +57,9 @@ public sealed class CloudSettingsSaveCommand
 
     /// <summary>Read the spend record again after the owner fixed what blocked it.</summary>
     public bool? RecheckLedger { get; init; }
+
+    /// <summary>Write the spend record again after a failed save.</summary>
+    public bool? RetryLedgerSave { get; init; }
     public int? IdleCancelSeconds { get; init; }
 }
 
@@ -126,6 +129,8 @@ public static class CloudSettingsApi
             throw new ApiException(ErrorCodes.InvalidRequest, "The idle cancel time must be between 30 and 3600 seconds.", "idle_cancel_seconds");
         }
 
+        // Everything is checked before anything is written, so a refused request changes nothing.
+        decimal? newMonthlyCap = null;
         if (cmd.MonthlyCapUsd is { } month)
         {
             if (setMonthlyCap is null)
@@ -133,12 +138,22 @@ public static class CloudSettingsApi
                 throw new ApiException(ErrorCodes.FeatureDisabled, "The shared monthly cap cannot be changed here.");
             }
 
-            if (!double.IsFinite(month))
+            if (!double.IsFinite(month) || month <= 0 || month > 1_000_000)
             {
-                throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero.", "monthly_cap_usd");
+                throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero and at most 1,000,000.", "monthly_cap_usd");
             }
 
-            setMonthlyCap((decimal)Math.Min(month, 1_000_001d)); // the routing service refuses zero, negative and absurd amounts and an unreadable spend record, with its own line
+            if (!service.Facts().LedgerUsable)
+            {
+                throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine);
+            }
+
+            newMonthlyCap = (decimal)month;
+        }
+
+        if (cmd.AcknowledgeCancelIds is { Count: 0 })
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "There is nothing to confirm. Reload the card to see the jobs to check.", "acknowledge_cancel_ids");
         }
 
         service.UpdateSettings(s =>
@@ -149,6 +164,16 @@ public static class CloudSettingsApi
             if (cmd.MaxDayUsd is { } day) s.MaxDayUsd = day;
             if (cmd.IdleCancelSeconds is { } idle) s.IdleCancelSeconds = idle;
         });
+        if (newMonthlyCap is { } cap)
+        {
+            setMonthlyCap!(cap); // the routing service still refuses with its own line if the record became unreadable meanwhile
+        }
+
+        if (cmd.RetryLedgerSave == true && !service.RetryLedgerSave())
+        {
+            throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine);
+        }
+
         if (cmd.RecheckLedger == true)
         {
             if (!service.RecheckLedger())

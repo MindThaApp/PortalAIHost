@@ -134,7 +134,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem(), LedgerFileName(), _spend.UnresolvedCancels());
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem(), LedgerFileName(), _spend.UnresolvedCancels(), _spend.SaveFailed);
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -591,6 +591,9 @@ public sealed class CloudRenderService
     }
 
     /// <summary>The owner checked the provider: new cloud jobs may run again.</summary>
+    /// <summary>"Save again" after a failed write of the spend record.</summary>
+    public bool RetryLedgerSave() => _spend.RetrySave();
+
     public void AcknowledgeCancelFailures(IReadOnlyCollection<string> checkedIds) => _spend.ClearUnresolvedCancels(checkedIds);
 
     /// <summary>The job ids the owner is asked to check at the provider (what the card shows and what an acknowledgement may clear).</summary>

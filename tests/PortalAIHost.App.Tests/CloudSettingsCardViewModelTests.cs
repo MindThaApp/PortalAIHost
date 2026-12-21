@@ -40,6 +40,7 @@ public class CloudSettingsCardViewModelTests
         CloudBackendState.ProviderFailing,
         CloudBackendState.CancelFailed,
         CloudBackendState.LedgerUnavailable,
+        CloudBackendState.LedgerNotSaved,
         CloudBackendState.Ready,
     };
 
@@ -53,6 +54,7 @@ public class CloudSettingsCardViewModelTests
         CloudBackendState.ProviderFailing => Answer(Facts(failures: 3, last: "The provider refused the key.")),
         CloudBackendState.CancelFailed => Answer(Facts(unresolved: 1)),
         CloudBackendState.LedgerUnavailable => Answer(Facts(ledger: false)),
+        CloudBackendState.LedgerNotSaved => Answer(Facts() with { LedgerSaveFailed = true }),
         _ => Answer(Facts()),
     };
 
@@ -68,11 +70,11 @@ public class CloudSettingsCardViewModelTests
     }
 
     [Fact]
-    public void The_nine_states_have_nine_different_status_lines()
+    public void The_ten_states_have_ten_different_status_lines()
     {
         var lines = Enum.GetValues<CloudBackendState>().Select(s => Card(ForState(s)).StatusLine).ToList();
-        Assert.Equal(9, lines.Count);
-        Assert.Equal(9, lines.Distinct().Count());
+        Assert.Equal(10, lines.Count);
+        Assert.Equal(10, lines.Distinct().Count());
     }
 
     [Theory]
@@ -84,6 +86,7 @@ public class CloudSettingsCardViewModelTests
     [InlineData(CloudBackendState.ProviderFailing, CloudPrimaryAction.TestConnection)]
     [InlineData(CloudBackendState.CancelFailed, CloudPrimaryAction.AcknowledgeCancel)]
     [InlineData(CloudBackendState.LedgerUnavailable, CloudPrimaryAction.RecheckLedger)]
+    [InlineData(CloudBackendState.LedgerNotSaved, CloudPrimaryAction.SaveLedgerAgain)]
     [InlineData(CloudBackendState.Ready, CloudPrimaryAction.TestConnection)]
     public void Every_state_has_one_primary_action(CloudBackendState state, CloudPrimaryAction action)
     {
@@ -499,5 +502,15 @@ public class CloudSettingsCardViewModelTests
         // The other caps are not held back by the month value when it did not change.
         var other = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxDay = "20" });
         Assert.True(other.CanSaveCaps);
+    }
+
+    [Fact]
+    public void A_cap_shown_rounded_is_not_an_edit_of_the_shared_cap()
+    {
+        Assert.True(CloudSettingsCardModel.SameMoney(7.505, 7.51));
+        Assert.False(CloudSettingsCardModel.SameMoney(7.5, 7.52));
+        var a = Answer(Facts(ledger: false, problem: "damaged"), month: 7.505);
+        var other = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxDay = "20" });
+        Assert.True(other.CanSaveCaps); // the other caps are not held back by a rounded month value
     }
 }

@@ -452,10 +452,25 @@ public sealed class CloudSpendStore
         try
         {
             _file.Save(next);
+            SaveFailed = false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             // Keep it in memory: a failed save must never hide a pending problem or make the next job look free.
+            SaveFailed = true;
+        }
+    }
+
+    /// <summary>True while the last write of the record failed: what is held in memory is not on disk, and a restart would forget it.</summary>
+    public bool SaveFailed { get; private set; }
+
+    /// <summary>Writes what memory holds once more (the owner freed disk space). True when it reached the disk.</summary>
+    public bool RetrySave()
+    {
+        lock (_gate)
+        {
+            SaveQuietly(_data);
+            return !SaveFailed;
         }
     }
 

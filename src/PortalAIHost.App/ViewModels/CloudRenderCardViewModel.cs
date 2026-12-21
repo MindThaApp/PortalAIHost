@@ -90,6 +90,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
         CloudPrimaryAction.TestConnection => _s.Get("Vm_CloudPrimaryTest"),
         CloudPrimaryAction.AcknowledgeCancel => _s.Get("Vm_CloudPrimaryAck"),
         CloudPrimaryAction.RecheckLedger => _s.Get("Vm_CloudPrimaryRecheck"),
+        CloudPrimaryAction.SaveLedgerAgain => _s.Get("Vm_CloudPrimarySaveAgain"),
         _ => Card.PrimaryLabel,
     };
 
@@ -179,7 +180,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
         }
 
         // The shared monthly cap goes along only when it changed: saving the other caps never depends on the spend record.
-        double? monthToSave = _answer is { } a && Math.Abs(month - a.MonthlyCapUsd) < 0.0001 ? null : month;
+        double? monthToSave = _answer is { } a && CloudSettingsCardModel.SameMoney(month, a.MonthlyCapUsd) ? null : month;
         await SaveAsync(new CloudSettingsSaveCommand { MaxJobUsd = job, MaxDayUsd = day, IdleCancelSeconds = idle, MonthlyCapUsd = monthToSave }).ConfigureAwait(false);
     }
 
@@ -232,8 +233,17 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
             case CloudPrimaryAction.RecheckLedger:
                 await SaveAsync(new CloudSettingsSaveCommand { RecheckLedger = true }).ConfigureAwait(false);
                 break;
+            case CloudPrimaryAction.SaveLedgerAgain:
+                await SaveAsync(new CloudSettingsSaveCommand { RetryLedgerSave = true }).ConfigureAwait(false);
+                break;
             case CloudPrimaryAction.AcknowledgeCancel:
-                await SaveAsync(new CloudSettingsSaveCommand { AcknowledgeCancelIds = _answer?.UnresolvedCancelIds.ToList() }).ConfigureAwait(false);
+                if (_answer?.UnresolvedCancelIds is not { Count: > 0 } shown)
+                {
+                    await LoadAsync().ConfigureAwait(false); // a stale card: show the current list instead of confirming nothing
+                    break;
+                }
+
+                await SaveAsync(new CloudSettingsSaveCommand { AcknowledgeCancelIds = shown.ToList() }).ConfigureAwait(false);
                 break;
         }
     }

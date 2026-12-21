@@ -876,4 +876,50 @@ public sealed class CloudRenderServiceTests
         rig.Spend.AddUnresolvedCancel("job-z");
         Assert.Equal(new[] { "job-z" }, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Answer(rig.Service).UnresolvedCancelIds);
     }
+
+    [Fact]
+    public void A_failed_ledger_write_is_shown_holds_the_state_in_memory_and_can_be_saved_again()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("job-1");
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        Assert.False(rig.Spend.SaveFailed);
+
+        CloudBackendView during;
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None)) // the disk refuses the write
+        {
+            rig.Spend.AddUnresolvedCancel("job-2");
+            Assert.True(rig.Spend.SaveFailed);
+            Assert.False(rig.Spend.RetrySave());
+            during = rig.Service.State();
+        }
+
+        Assert.Equal(CloudBackendState.LedgerNotSaved, during.State);
+        Assert.Equal(CloudPrimaryAction.SaveLedgerAgain, during.PrimaryAction);
+        Assert.False(during.Available);
+        Assert.Equal(new[] { "job-1", "job-2" }, rig.Spend.UnresolvedCancels()); // still held in memory
+
+        Assert.True(rig.Service.RetryLedgerSave());
+        Assert.False(rig.Spend.SaveFailed);
+        Assert.Equal(new[] { "job-1", "job-2" }, new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels()); // now on disk
+    }
+
+    [Fact]
+    public void A_refused_save_changes_nothing_and_an_empty_acknowledgement_is_an_error()
+    {
+        using var rig = new CloudRig();
+        var set = new List<decimal>();
+        Assert.Throws<ApiException>(() => Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { MaxDayUsd = 33, MonthlyCapUsd = 0 }, set.Add));
+        Assert.Empty(set);
+        Assert.NotEqual(33, rig.Service.Settings.MaxDayUsd);
+
+        Assert.Throws<ApiException>(() => Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { AcknowledgeCancelIds = new List<string>() }));
+
+        Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { MaxDayUsd = 33, MonthlyCapUsd = 40 }, set.Add);
+        Assert.Equal(new[] { 40m }, set);
+        Assert.Equal(33, rig.Service.Settings.MaxDayUsd);
+    }
 }

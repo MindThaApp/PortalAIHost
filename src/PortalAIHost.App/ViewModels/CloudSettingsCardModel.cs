@@ -117,11 +117,11 @@ public sealed class CloudSettingsCardModel
         {
             saveCapsReason = texts.BadAmount;
         }
-        else if (!monthBoxOn && !Same(month, answer.MonthlyCapUsd))
+        else if (!monthBoxOn && !SameMoney(month, answer.MonthlyCapUsd))
         {
             saveCapsReason = v.StatusLine; // the shared monthly cap cannot be saved while the spend record is unusable: the one honest line
         }
-        else if (Same(job, answer.MaxJobUsd) && Same(day, answer.MaxDayUsd) && idle == answer.IdleCancelSeconds && Same(month, answer.MonthlyCapUsd))
+        else if (Same(job, answer.MaxJobUsd) && Same(day, answer.MaxDayUsd) && idle == answer.IdleCancelSeconds && SameMoney(month, answer.MonthlyCapUsd))
         {
             saveCapsReason = texts.NothingToSave;
         }
@@ -204,6 +204,9 @@ public sealed class CloudSettingsCardModel
 
     public static bool TryIdle(string? text, out int value) =>
         int.TryParse((text ?? "").Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out value) && value is >= 30 and <= 3600;
+
+    /// <summary>Amounts the box shows with two decimals: a cap of 7.505 shown as 7.51 is not an edit.</summary>
+    public static bool SameMoney(double a, double b) => Math.Abs(a - b) < 0.01;
 
     private static bool Same(double a, double b) => Math.Abs(a - b) < 0.0001;
 }

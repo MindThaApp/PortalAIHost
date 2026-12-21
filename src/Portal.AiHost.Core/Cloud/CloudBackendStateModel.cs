@@ -11,6 +11,7 @@ public enum CloudBackendState
     NoEndpoint,
     CapReached,
     LedgerUnavailable,
+    LedgerNotSaved,
     CancelFailed,
     ProviderFailing,
     Ready,
@@ -28,6 +29,7 @@ public enum CloudPrimaryAction
     TestConnection,
     AcknowledgeCancel,
     RecheckLedger,
+    SaveLedgerAgain,
 }
 
 /// <summary>What the model needs to know. No secrets: only whether a key exists.</summary>
@@ -47,7 +49,8 @@ public sealed record CloudBackendFacts(
     bool LedgerUsable = true,
     string? LedgerProblem = null,
     string? LedgerFile = null,
-    IReadOnlyList<string>? UnresolvedIds = null);
+    IReadOnlyList<string>? UnresolvedIds = null,
+    bool LedgerSaveFailed = false);
 
 /// <summary>One control of the Settings card: on or off, and why when off (it becomes the tooltip).</summary>
 public sealed record CloudControl(bool Enabled, string? DisabledReason)
@@ -97,6 +100,15 @@ public static class CloudBackendStateModel
             var line = Portal.AiHost.Core.Routing.CloudLedgerText.CauseLine(f.LedgerProblem, f.LedgerFile);
             return View(CloudBackendState.LedgerUnavailable, line, CloudPrimaryAction.RecheckLedger, "Check again",
                 false, "ledger_unavailable", CloudControl.On, ledgerKey, ledgerEndpoint, CloudControl.On, CloudControl.On);
+        }
+
+        if (f.LedgerSaveFailed)
+        {
+            var unsavedKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
+            var unsavedEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
+            return View(CloudBackendState.LedgerNotSaved,
+                "The spend record could not be written to disk, so cloud jobs are paused. What was spent is still counted while Portal AI Host runs, but a restart would forget it. Free some disk space or check the folder's permissions, then save again.",
+                CloudPrimaryAction.SaveLedgerAgain, "Save again", false, "ledger_unavailable", CloudControl.On, unsavedKey, unsavedEndpoint, CloudControl.On, CloudControl.On);
         }
 
         var ackKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
