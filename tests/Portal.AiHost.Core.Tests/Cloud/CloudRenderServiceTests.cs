@@ -643,4 +643,65 @@ public sealed class CloudRenderServiceTests
         Assert.False(view.Available);
         Assert.Equal(CloudPrimaryAction.RecheckLedger, view.PrimaryAction);
     }
+
+    [Fact]
+    public async Task No_cloud_run_can_start_while_the_records_are_read_again()
+    {
+        using var rig = new CloudRig();
+        Guid? started = null;
+        Task? racer = null;
+        rig.Budget.OnReload = () =>
+        {
+            racer = Task.Run(() => started = rig.Spend.TryBeginExclusiveRun(1));
+            Thread.Sleep(300); // a run that could start now would have started by this point
+            Assert.Null(started);
+        };
+
+        Assert.True(rig.Service.RecheckLedger());
+        await racer!;
+
+        Assert.NotNull(started); // it only got in after the reload finished
+    }
+
+    [Fact]
+    public void Checking_again_is_refused_while_a_cloud_run_is_in_progress_and_says_so()
+    {
+        using var rig = new CloudRig();
+        var run = rig.Spend.TryBeginExclusiveRun(1);
+        Assert.NotNull(run);
+
+        Assert.False(rig.Service.RecheckLedger());
+
+        rig.Spend.EndRun(run!.Value);
+        Assert.True(rig.Service.RecheckLedger());
+    }
+
+    [Fact]
+    public void A_job_that_never_reported_back_counts_at_its_ceiling_after_a_crash()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPendingStrict("submit in progress x", 4.5);
+        rig.Spend.MarkPending("job-1", 4.5);
+        rig.Spend.ClearPending("submit in progress x");
+
+        var restarted = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.Equal(4.5, restarted.SpentToday(), 3); // once, not once per id
+        Assert.Contains("job-1", restarted.UnresolvedCancels());
+        Assert.Equal(4.5, new CloudSpendStore(rig.Root, rig.Time).SpentToday(), 3); // and not again on the next start
+    }
+
+    [Fact]
+    public void A_damaged_spend_record_is_copied_once_however_often_it_is_read()
+    {
+        using var rig = new CloudRig();
+        File.WriteAllText(Path.Combine(rig.Root, CloudSpendStore.FileName), "{ not json");
+
+        var bad = new CloudSpendStore(rig.Root, rig.Time);
+        bad.Reload();
+        bad.Reload();
+        _ = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.Single(Directory.GetFiles(rig.Root, "*.corrupt*.bak"));
+    }
 }

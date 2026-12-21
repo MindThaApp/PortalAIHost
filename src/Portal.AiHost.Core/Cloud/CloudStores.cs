@@ -113,6 +113,9 @@ public sealed class CloudSpendData
 
     /// <summary>Provider job ids that were submitted and not yet seen in a final state or cancelled. A crash leaves them here; the next start treats them as unresolved.</summary>
     public List<string> PendingJobs { get; set; } = new();
+
+    /// <summary>What each pending job may cost at most (its ceiling). A crash adds these to today's spend, so the caps stay honest.</summary>
+    public Dictionary<string, double> PendingEstimates { get; set; } = new();
 }
 
 /// <summary>The per-day spend ledger (<c>cloud-spend.json</c>): atomic writes, the last 40 days kept.</summary>
@@ -160,7 +163,7 @@ public sealed class CloudSpendStore
     }
 
     /// <summary>Saved BEFORE a request that may start a job: throws when it cannot be written, and then nothing may be sent.</summary>
-    public void MarkPendingStrict(string id)
+    public void MarkPendingStrict(string id, double estimateUsd = 0)
     {
         lock (_gate)
         {
@@ -171,6 +174,8 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Append(id).Distinct().ToList(),
             };
+            next.PendingEstimates = KeepEstimates(next);
+            if (estimateUsd > 0) next.PendingEstimates[id] = estimateUsd;
             _file.Save(next);
             _data = next;
         }
@@ -192,6 +197,9 @@ public sealed class CloudSpendStore
         }
     }
 
+    private Dictionary<string, double> KeepEstimates(CloudSpendData next) =>
+        (_data.PendingEstimates ?? new()).Where(e => (next.PendingJobs ?? new()).Contains(e.Key)).ToDictionary(e => e.Key, e => e.Value);
+
     private void MigratePending()
     {
         if (_data.PendingJobs!.Count > 0)
@@ -202,13 +210,16 @@ public sealed class CloudSpendStore
                 Days = new Dictionary<string, double>(_data.Days),
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Concat(_data.PendingJobs).Distinct().ToList(),
             };
+            // A job that never reported back may have run to its ceiling: count that, so the caps are not under-counted after a crash.
+            var estimate = _data.PendingJobs.Select(id => (_data.PendingEstimates ?? new()).GetValueOrDefault(id)).DefaultIfEmpty(0).Max(); // one job runs at a time; the placeholder and the real id are the same job
+            if (estimate > 0) next.Days[Today] = (next.Days.TryGetValue(Today, out var spentToday) ? spentToday : 0) + estimate;
             SaveQuietly(next);
             _data = next;
         }
     }
 
     /// <summary>Written right after a job is submitted, before anything else can fail.</summary>
-    public void MarkPending(string remoteId)
+    public void MarkPending(string remoteId, double estimateUsd = 0)
     {
         lock (_gate)
         {
@@ -218,6 +229,8 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Append(remoteId).Distinct().ToList(),
             };
+            next.PendingEstimates = KeepEstimates(next);
+            if (estimateUsd > 0) next.PendingEstimates[remoteId] = estimateUsd;
             SaveQuietly(next);
             _data = next;
         }
@@ -235,6 +248,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = _data.PendingJobs!.Where(i => i != remoteId).ToList(),
             };
+            next.PendingEstimates = KeepEstimates(next);
             SaveQuietly(next);
             _data = next;
         }
@@ -247,6 +261,20 @@ public sealed class CloudSpendStore
     public bool HasRunInFlight
     {
         get { lock (_gate) return _inFlight.Count > 0; }
+    }
+
+    /// <summary>
+    /// Runs <paramref name="action"/> only when no cloud run is in progress, and no run can start while it executes (same lock as
+    /// <see cref="TryBeginExclusiveRun"/>). False when a run is in flight.
+    /// </summary>
+    public bool TryWhileIdle(Action action)
+    {
+        lock (_gate)
+        {
+            if (_inFlight.Count > 0) return false;
+            action();
+            return true;
+        }
     }
 
     /// <summary>Starts a run only when no other cloud run is in progress (one check and one insert under the lock); null otherwise.</summary>
@@ -336,6 +364,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Append(remoteId).Distinct().ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Where(i => i != remoteId).ToList(),
             };
+            next.PendingEstimates = KeepEstimates(next);
             SaveQuietly(next);
             _data = next;
         }
@@ -346,6 +375,7 @@ public sealed class CloudSpendStore
         lock (_gate)
         {
             var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), PendingJobs = (_data.PendingJobs ?? new()).ToList() };
+            next.PendingEstimates = KeepEstimates(next);
             SaveQuietly(next);
             _data = next;
         }
@@ -403,6 +433,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).ToList(),
             };
+            next.PendingEstimates = KeepEstimates(next);
             next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
             foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
             {

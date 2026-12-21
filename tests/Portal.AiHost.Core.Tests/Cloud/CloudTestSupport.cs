@@ -95,7 +95,8 @@ internal sealed class TestBudget : IMonthlyCloudBudget
     public decimal MonthlyCap { get; set; } = 1_000_000m;
     public bool LedgerUsable { get; set; } = true;
     public string? UnusableReason { get; set; }
-    public void Reload() { }
+    public Action? OnReload { get; set; }
+    public void Reload() => OnReload?.Invoke();
     public decimal Spent { get; set; }
     public List<(string Provider, decimal Usd)> Recorded { get; } = [];
     public decimal SpentThisMonth() => Spent + Recorded.Sum(r => r.Usd);

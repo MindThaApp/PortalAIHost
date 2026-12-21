@@ -113,11 +113,16 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.Equal("{ not json", File.ReadAllText(store.LastBackupPath!));
         Assert.Equal("{ not json", File.ReadAllText(store.FilePath));
 
-        // A second corrupt load never overwrites the first backup.
+        // Reading the same damaged file again keeps the one copy; different damaged content gets its own copy and never overwrites the first.
         var first = store.LastBackupPath;
+        store.Load();
+        Assert.Equal(first, store.LastBackupPath);
+        Assert.Single(Directory.GetFiles(_dir.Path, "*.corrupt*.bak"));
+        File.WriteAllText(store.FilePath, "{ still not json");
         store.Load();
         Assert.NotEqual(first, store.LastBackupPath);
         Assert.True(File.Exists(first));
+        Assert.Equal("{ not json", File.ReadAllText(first!));
 
         store.Save(new HostSettings());
         Assert.Equal(SettingsLoadState.Loaded, HostSettingsFile.Create(_dir.Path).Let(s => { s.Load(); return s.LoadState; }));

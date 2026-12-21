@@ -374,7 +374,7 @@ public sealed class CloudRenderService
             var placeholder = "submit in progress " + runId.ToString("N");
             try
             {
-                _spend.MarkPendingStrict(placeholder);
+                _spend.MarkPendingStrict(placeholder, jobCap);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {
@@ -384,7 +384,7 @@ public sealed class CloudRenderService
             try
             {
                 remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
-                _spend.MarkPending(remote);
+                _spend.MarkPending(remote, jobCap);
                 _spend.ClearPending(placeholder);
             }
             catch (CloudProviderException notSent) when (notSent.NotAccepted)
@@ -571,10 +571,10 @@ public sealed class CloudRenderService
         return p is null ? null : p.Contains("newer", StringComparison.Ordinal) ? "newer version" : p == "locked" ? "locked" : "damaged";
     }
 
-    public void RecheckLedger()
+    /// <summary>Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is touched while it runs.</summary>
+    public bool RecheckLedger() => _spend.TryWhileIdle(() =>
     {
-        if (_spend.HasRunInFlight) return; // never swap the records under a running job
         _spend.Reload();
         _o.Budget?.Reload();
-    }
+    });
 }

@@ -125,7 +125,10 @@ public static class CloudSettingsApi
         });
         if (cmd.RecheckLedger == true)
         {
-            service.RecheckLedger();
+            if (!service.RecheckLedger())
+            {
+                throw new ApiException(ErrorCodes.InvalidRequest, "A cloud job is running, so the spend record is not read again now. Check again when it has finished.");
+            }
         }
 
         if (cmd.AcknowledgeCancelFailures == true)

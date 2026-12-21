@@ -165,7 +165,7 @@ public sealed class SettingsStore<T>
             catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
             {
                 // Keep the unreadable file as a backup before anything can later replace it.
-                LastBackupPath = AtomicFile.CopyToUniqueBackup(_path,
+                LastBackupPath = AtomicFile.CopyToUniqueBackupOnce(_path,
                     Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak");
                 LoadState = SettingsLoadState.Corrupt;
                 _current = _defaults();
