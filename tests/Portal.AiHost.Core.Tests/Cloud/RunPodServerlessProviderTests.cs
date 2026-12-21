@@ -53,11 +53,11 @@ public sealed class RunPodServerlessProviderTests
     }
 
     [Fact]
-    public async Task An_unknown_state_is_a_failure_not_a_success()
+    public async Task An_unknown_state_is_never_read_as_finished_or_as_success()
     {
         var (p, h) = Make();
         h.Statuses.Enqueue("EXPLODED");
-        Assert.Equal(CloudJobState.Failed, (await p.GetStatusAsync("job-1", CancellationToken.None)).State);
+        Assert.Equal(CloudJobState.Running, (await p.GetStatusAsync("job-1", CancellationToken.None)).State);
     }
 
     [Fact]

@@ -12,6 +12,9 @@ namespace Portal.AiHost.Core.Cloud;
 public sealed class CloudProviderException(string reason, string message) : Exception(message)
 {
     public string Reason { get; } = reason;
+
+    /// <summary>True when the provider clearly refused the request (a 4xx answer): no job exists on its side.</summary>
+    public bool NotAccepted { get; init; }
 }
 
 /// <summary>
@@ -64,7 +67,8 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
             input["images"] = images;
         }
 
-        var body = new JsonObject { ["input"] = input };
+        // RunPod itself ends a job that nobody is watching any more (a lost answer, a crash): one hour of work, two hours in all.
+        var body = new JsonObject { ["input"] = input, ["policy"] = new JsonObject { ["executionTimeout"] = 3_600_000, ["ttl"] = 7_200_000 } };
         using var doc = await SendAsync(HttpMethod.Post, "run", body.ToJsonString(), ct).ConfigureAwait(false);
         if (doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("id", out var id) &&
             id.ValueKind == JsonValueKind.String && id.GetString() is { Length: > 0 and <= 128 } remote &&
@@ -190,19 +194,27 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
         {
-            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.");
+            // Only a failure before any request was sent proves that no job exists on the provider's side.
+            var neverSent = ex is HttpRequestException h &&
+                (h.HttpRequestError is HttpRequestError.NameResolutionError or HttpRequestError.SecureConnectionError ||
+                 (h.HttpRequestError == HttpRequestError.ConnectionError && h.InnerException is System.Net.Sockets.SocketException
+                  { SocketErrorCode: System.Net.Sockets.SocketError.ConnectionRefused or System.Net.Sockets.SocketError.NetworkUnreachable or System.Net.Sockets.SocketError.HostUnreachable }));
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.") { NotAccepted = neverSent };
         }
 
         using (resp)
         {
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
             {
-                throw new CloudProviderException(CloudFailureReasons.NoKey, "The provider refused the key.");
+                throw new CloudProviderException(CloudFailureReasons.NoKey, "The provider refused the key.") { NotAccepted = true };
             }
 
             if (!resp.IsSuccessStatusCode)
             {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, $"The provider answered HTTP {(int)resp.StatusCode}.");
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, $"The provider answered HTTP {(int)resp.StatusCode}.")
+                {
+                    NotAccepted = (int)resp.StatusCode is >= 400 and < 500 and not 408 and not 429,
+                };
             }
 
             if (resp.Content.Headers.ContentLength is > MaxResponseBytes)

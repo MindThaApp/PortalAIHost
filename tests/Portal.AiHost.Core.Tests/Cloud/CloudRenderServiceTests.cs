@@ -475,4 +475,44 @@ public sealed class CloudRenderServiceTests
         Assert.DoesNotContain(rig.Handler.Calls, c => c.Path.EndsWith("/run", StringComparison.Ordinal));
         rig.Spend.EndRun(other);
     }
+
+    [Fact]
+    public void Adding_spend_never_drops_the_ids_of_jobs_still_pending_or_flagged()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-b");
+        rig.Spend.AddUnresolvedCancel("job-old");
+        rig.Spend.Add(1.5);
+
+        var restarted = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.Contains("job-b", restarted.UnresolvedCancels());
+        Assert.Contains("job-old", restarted.UnresolvedCancels());
+        Assert.Equal(1.5, restarted.SpentToday(), 3);
+    }
+
+    [Fact]
+    public async Task A_submit_the_provider_never_answered_flags_a_job_that_may_be_running()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.RunStatus = HttpStatusCode.BadGateway;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.CancelFailed, ex.Reason);
+        Assert.Single(rig.Spend.UnresolvedCancels());
+        Assert.Equal(CloudBackendState.CancelFailed, rig.Service.State().State);
+    }
+
+    [Fact]
+    public async Task A_submit_the_provider_clearly_refused_flags_nothing()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.RunStatus = HttpStatusCode.BadRequest;
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(CloudFailureReasons.ProviderFailed, ex.Reason);
+        Assert.Empty(rig.Spend.UnresolvedCancels());
+    }
 }

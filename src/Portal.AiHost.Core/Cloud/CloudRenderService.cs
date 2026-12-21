@@ -103,8 +103,8 @@ public sealed class CloudRenderService
     {
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
-            _spend.SpentToday() + _spend.InFlightTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightTotal(), MonthCap(), _spend.UnresolvedCancels().Count);
+            _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count);
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -361,7 +361,23 @@ public sealed class CloudRenderService
                 throw new CloudProviderException(CloudFailureReasons.Cap, "Other cloud jobs in progress use up the day or month cap. This job was not sent.");
             }
 
-            remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+            if (_spend.UnresolvedCancels().Count > 0)
+            {
+                throw new CloudProviderException(CloudFailureReasons.CancelFailed, "A cloud job's cancel failed meanwhile. New cloud jobs wait until you have checked the provider.");
+            }
+
+            try
+            {
+                remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (!(ex is CloudProviderException { NotAccepted: true }) && !(ex is CloudProviderException { Reason: CloudFailureReasons.CancelFailed }))
+            {
+                // The request may have reached the provider and started a job we never got the id of.
+                _spend.AddUnresolvedCancel(UnknownSubmitId);
+                throw new CloudProviderException(CloudFailureReasons.CancelFailed,
+                    "The provider did not answer the submit, so a job may be running and billing without being listed here. Check the provider's dashboard.");
+            }
+
             _spend.MarkPending(remote); // written before anything else can fail: a crash leaves it to be treated as unresolved
             var lastChange = started;
             var lastRaw = "";
@@ -389,8 +405,9 @@ public sealed class CloudRenderService
                 switch (st.State)
                 {
                     case CloudJobState.Completed when st.Output is { } output:
+                        finished = true; // the provider is done: a failed download must not trigger a cancel
+                        _spend.ClearPending(remote);
                         var file = await provider.FetchOutputAsync(output, ct).ConfigureAwait(false);
-                        finished = true;
                         NoteSuccess();
                         return file;
                     case CloudJobState.Completed:
@@ -438,10 +455,10 @@ public sealed class CloudRenderService
             // A failed status call or any other provider error while the job may still run: cancel it, or flag it.
             if (remote is not null && !finished && ex.Reason != CloudFailureReasons.CancelFailed)
             {
-                finished = true;
                 try
                 {
                     await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                    finished = true;
                 }
                 catch (CloudProviderException cancelFailed)
                 {
@@ -455,35 +472,37 @@ public sealed class CloudRenderService
         }
         catch (Exception) when (remote is not null && !finished)
         {
-            finished = true;
             await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+            finished = true;
             throw;
         }
         finally
         {
             try
             {
-                _spend.Add(cost);
                 try
                 {
+                    _spend.Add(cost);
                     _o.Budget?.Record(CloudBackendIds.GpuVideoLedger, (decimal)cost);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
                 {
-                    _o.Log?.Invoke("Cloud spend could not be written to the monthly ledger: " + ex.GetType().Name);
+                    _o.Log?.Invoke("Cloud spend could not be written to the ledger: " + ex.GetType().Name);
                 }
-            }
-            finally
-            {
+
                 if (remote is not null && finished)
                 {
                     _spend.ClearPending(remote);
                 }
-
+            }
+            finally
+            {
                 _spend.EndRun(runId);
             }
         }
     }
+
+    private const string UnknownSubmitId = "unknown job (submit unanswered)";
 
     private void NoteSuccess() => ResetHealth();
 
@@ -511,8 +530,8 @@ public sealed class CloudRenderService
         }
         catch (Exception ex)
         {
-            _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
             _spend.AddUnresolvedCancel(remote);
+            _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
             throw new CloudProviderException(CloudFailureReasons.CancelFailed,
                 $"Cancelling the job at the provider failed. It may still be running and billing: check the provider's dashboard (job {remote}).");
         }

@@ -212,7 +212,16 @@ public sealed class CloudSpendStore
         }
     }
 
-    /// <summary>The cost so far of the cloud runs in progress, except <paramref name="except"/>.</summary>
+    /// <summary>What the cloud runs in progress have cost so far (without the ceilings reserved for them).</summary>
+    public double InFlightCostTotal()
+    {
+        lock (_gate)
+        {
+            return _inFlight.Where(r => !_reserved.TryGetValue(r.Key, out var reserve) || r.Value > reserve).Sum(r => r.Value);
+        }
+    }
+
+    /// <summary>The cost so far of the cloud runs in progress, except <paramref name="except"/>; a run counts at least its reserved ceiling.</summary>
     public double InFlightTotal(Guid? except = null)
     {
         lock (_gate)
@@ -299,7 +308,12 @@ public sealed class CloudSpendStore
 
         lock (_gate)
         {
-            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), UnresolvedCancels = _data.UnresolvedCancels ?? new() };
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).ToList(),
+            };
             next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
             foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
             {

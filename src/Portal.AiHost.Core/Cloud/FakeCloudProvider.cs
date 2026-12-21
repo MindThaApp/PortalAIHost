@@ -59,7 +59,8 @@ public sealed class FakeCloudProvider(Func<string?> ffmpegPath, FakeCloudOptions
         var mode = FailureIn(request.Prompt) ?? Interlocked.Exchange(ref _failNext, null);
         if (mode == "unreachable")
         {
-            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.");
+            // Models a provider that cannot be reached at all (connection refused): nothing was sent, no job exists.
+            throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The provider did not answer.") { NotAccepted = true };
         }
 
         var id = "fake-" + Interlocked.Increment(ref _next).ToString(CultureInfo.InvariantCulture);
