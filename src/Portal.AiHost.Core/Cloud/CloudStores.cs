@@ -202,12 +202,17 @@ public sealed class CloudSpendStore
             Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
             var held = _data;
+            // A job only memory lists as pending (its write never reached the file) keeps its crash estimate: it may have run to its ceiling.
+            var unwritten = (held.PendingJobs ?? new()).Where(id => !loaded.PendingJobs.Contains(id)).ToList();
+            var unwrittenEstimate = unwritten.Select(id => (held.PendingEstimates ?? new()).GetValueOrDefault(id)).DefaultIfEmpty(0).Max();
             _data = loaded;
             MigratePending(); // the crash estimate of what the file still lists as pending is added once, here
 
             // Money held only in memory (a write failed, or the file was replaced by an older copy) is never dropped: the larger value wins.
             // Done after the migration, so an estimate that memory already counted is not added a second time. This assumes one store
             // object per file (the host creates exactly one); a second writer would be merged by "larger", never summed.
+            // Known, and on the safe side (counts too much, never too little): an owed amount whose "settled" write failed comes back from
+            // disk and is charged to the month again; a migration whose write failed is applied again from the file.
             var merged = false;
             foreach (var (day, usd) in held.Days)
             {
@@ -215,6 +220,13 @@ public sealed class CloudSpendStore
             }
 
             if (held.OwedToMonthUsd > _data.OwedToMonthUsd) { _data.OwedToMonthUsd = held.OwedToMonthUsd; merged = true; }
+            if (unwrittenEstimate > 0)
+            {
+                _data.Days[Today] = (_data.Days.TryGetValue(Today, out var spentToday) ? spentToday : 0) + unwrittenEstimate;
+                _data.OwedToMonthUsd += unwrittenEstimate;
+                merged = true;
+            }
+
             if (merged || _saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
         }
     }

@@ -965,4 +965,23 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(5, rig.Spend.OwedToMonth(), 6);
         Assert.False(rig.Spend.SaveFailed);
     }
+
+    [Fact]
+    public void Reloading_keeps_the_crash_estimate_of_a_job_only_memory_knew_as_pending()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("seed");
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        var before = rig.Spend.SpentToday();
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            rig.Spend.MarkPending("job-7", 4); // the write fails: the file never hears of job-7
+            Assert.True(rig.Spend.SaveFailed);
+        }
+
+        rig.Spend.Reload();
+        Assert.Contains("job-7", rig.Spend.UnresolvedCancels());
+        Assert.Equal(before + 4, rig.Spend.SpentToday(), 6); // it may have run to its ceiling: counted once
+        Assert.Equal(4, rig.Spend.OwedToMonth(), 6);
+    }
 }
