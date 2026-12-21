@@ -24,6 +24,7 @@ public enum CloudPrimaryAction
     EnterKey,
     EnterEndpoint,
     RaiseCap,
+    RaiseMonthlyCap,
     TestConnection,
     AcknowledgeCancel,
     RecheckLedger,
@@ -45,7 +46,8 @@ public sealed record CloudBackendFacts(
     int UnresolvedCancels = 0,
     bool LedgerUsable = true,
     string? LedgerProblem = null,
-    string? LedgerFile = null);
+    string? LedgerFile = null,
+    IReadOnlyList<string>? UnresolvedIds = null);
 
 /// <summary>One control of the Settings card: on or off, and why when off (it becomes the tooltip).</summary>
 public sealed record CloudControl(bool Enabled, string? DisabledReason)
@@ -102,7 +104,7 @@ public static class CloudBackendStateModel
         if (f.UnresolvedCancels > 0)
         {
             return View(CloudBackendState.CancelFailed,
-                $"Cancelling {(f.UnresolvedCancels == 1 ? "a cloud job" : f.UnresolvedCancels.ToString(CultureInfo.InvariantCulture) + " cloud jobs")} at the provider failed or was never confirmed. It may still be running and billing: check the provider's dashboard, then confirm here. New cloud jobs wait until you do.",
+                $"Cancelling {(f.UnresolvedCancels == 1 ? "a cloud job" : f.UnresolvedCancels.ToString(CultureInfo.InvariantCulture) + " cloud jobs")} at the provider failed or was never confirmed. It may still be running and billing: check the provider's dashboard{Listed(f.UnresolvedIds)}, then confirm here. New cloud jobs wait until you do.",
                 CloudPrimaryAction.AcknowledgeCancel, "I checked the provider", false, "cancel_failed", CloudControl.On, ackKey, ackEndpoint, CloudControl.On, CloudControl.On);
         }
 
@@ -131,15 +133,15 @@ public static class CloudBackendStateModel
         if (f.SpentTodayUsd >= f.MaxDayUsd)
         {
             return View(CloudBackendState.CapReached,
-                $"Today's cloud cap of {Usd(f.MaxDayUsd)} is used up ({Usd(f.SpentTodayUsd)} spent). Cloud jobs resume tomorrow, or raise the cap.",
+                $"Today's cloud video cap of {Usd(f.MaxDayUsd)} is used up ({Usd(f.SpentTodayUsd)} spent today on cloud video). Cloud jobs resume tomorrow, or raise the cap.",
                 CloudPrimaryAction.RaiseCap, "Raise cap", false, "cap", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
         }
 
         if (f.MaxMonthUsd > 0 && f.SpentMonthUsd >= f.MaxMonthUsd)
         {
             return View(CloudBackendState.CapReached,
-                $"This month's cloud cap of {Usd(f.MaxMonthUsd)} is used up ({Usd(f.SpentMonthUsd)} spent). Cloud jobs resume next month, or raise the cap.",
-                CloudPrimaryAction.RaiseCap, "Raise cap", false, "cap", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
+                $"This month's cloud cap of {Usd(f.MaxMonthUsd)} is used up ({Usd(f.SpentMonthUsd)} spent this month across chat, images and video, all cloud features together). Cloud jobs resume next month, or raise the monthly cap.",
+                CloudPrimaryAction.RaiseMonthlyCap, "Raise monthly cap", false, "cap", CloudControl.On, key, endpoint, CloudControl.On, CloudControl.On);
         }
 
         if (f.RecentFailures >= FailingAfter)
@@ -158,6 +160,10 @@ public static class CloudBackendStateModel
     private static CloudBackendView View(CloudBackendState s, string line, CloudPrimaryAction a, string label, bool available, string? reason,
         CloudControl enable, CloudControl key, CloudControl endpoint, CloudControl caps, CloudControl test) =>
         new(s, line, a, label, available, reason, enable, key, endpoint, caps, test);
+
+    /// <summary>": job a, job b" for the ids the owner is asked to check (the acknowledgement clears exactly these).</summary>
+    private static string Listed(IReadOnlyList<string>? ids) =>
+        ids is { Count: > 0 } ? " (" + string.Join(", ", ids.Take(5)) + (ids.Count > 5 ? $" and {(ids.Count - 5).ToString(CultureInfo.InvariantCulture)} more" : "") + ")" : "";
 
     public static string Usd(double v) => "$" + v.ToString("0.00", CultureInfo.InvariantCulture);
 }

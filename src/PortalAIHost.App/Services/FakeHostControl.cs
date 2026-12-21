@@ -2159,6 +2159,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
     private string _cloudEndpoint = "";
     private double _cloudMaxJob = 2.0;
     private double _cloudMaxDay = 10.0;
+    private double _cloudMaxMonth = 10.0;
     private int _cloudIdle = 600;
 
     public bool CloudPersonalBuild { get; set; } = true;
@@ -2178,6 +2179,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
         EndpointId = _cloudEndpoint,
         MaxJobUsd = _cloudMaxJob,
         MaxDayUsd = _cloudMaxDay,
+        MonthlyCapUsd = _cloudMaxMonth,
         IdleCancelSeconds = _cloudIdle,
         TestOk = testOk,
         Message = message,
@@ -2199,6 +2201,7 @@ public sealed class FakeHostControl : IHostControl, IDisposable
             if (command.EndpointId is { } endpoint) _cloudEndpoint = endpoint.Trim();
             if (command.MaxJobUsd is { } job) _cloudMaxJob = job;
             if (command.MaxDayUsd is { } day) _cloudMaxDay = day;
+            if (command.MonthlyCapUsd is { } month) _cloudMaxMonth = month;
             if (command.IdleCancelSeconds is { } idle) _cloudIdle = idle;
             return Task.FromResult(CloudNow());
         }

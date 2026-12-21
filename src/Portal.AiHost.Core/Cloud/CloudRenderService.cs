@@ -118,6 +118,9 @@ public sealed class CloudRenderService
 
     public bool PersonalBuild => _o.PersonalBuild();
 
+    /// <summary>The monthly cap all cloud features share (0 while there is no shared budget).</summary>
+    public double MonthlyCapUsd => _o.Budget is { } b ? (double)b.MonthlyCap : 0;
+
     /// <summary>The monthly cap: the shared budget when there is one, else none.</summary>
     private double MonthCap() => _o.Budget is { } b ? (b.MonthlyCap <= 0 ? 0.0000001 : (double)b.MonthlyCap) : 0; // a cap of zero pauses, it never switches the cap off
 
@@ -131,7 +134,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem(), LedgerFileName());
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem(), LedgerFileName(), _spend.UnresolvedCancels());
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -588,7 +591,10 @@ public sealed class CloudRenderService
     }
 
     /// <summary>The owner checked the provider: new cloud jobs may run again.</summary>
-    public void AcknowledgeCancelFailures() => _spend.ClearUnresolvedCancels();
+    public void AcknowledgeCancelFailures(IReadOnlyCollection<string> checkedIds) => _spend.ClearUnresolvedCancels(checkedIds);
+
+    /// <summary>The job ids the owner is asked to check at the provider (what the card shows and what an acknowledgement may clear).</summary>
+    public IReadOnlyList<string> UnresolvedCancelIds() => _spend.UnresolvedCancels();
 
     /// <summary>The owner fixed what blocked the spend record: read it again.</summary>
     private string? LedgerFileName() => _spend.LedgerProblem is not null ? "cloud-spend.json" : _o.Budget?.UnusableReason is not null ? "cloud-routing.json" : null;

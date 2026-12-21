@@ -145,4 +145,28 @@ public sealed class CloudBackendStateModelTests
         all = all with { SpentTodayUsd = 0 };
         Assert.Equal(CloudBackendState.ProviderFailing, CloudBackendStateModel.From(all).State);
     }
+
+    [Fact]
+    public void A_used_up_month_cap_names_the_total_and_offers_the_monthly_cap()
+    {
+        var v = CloudBackendStateModel.From(Facts(f => f with { SpentMonthUsd = 10, MaxMonthUsd = 10 }));
+        Assert.Equal(CloudBackendState.CapReached, v.State);
+        Assert.Contains("across chat, images and video", v.StatusLine);
+        Assert.Equal(CloudPrimaryAction.RaiseMonthlyCap, v.PrimaryAction);
+        Assert.True(v.CapBoxes.Enabled);
+    }
+
+    [Fact]
+    public void A_used_up_day_cap_says_it_counts_cloud_video_only()
+    {
+        var v = CloudBackendStateModel.From(Facts(f => f with { SpentTodayUsd = 10.5, MaxDayUsd = 10 }));
+        Assert.Contains("cloud video", v.StatusLine);
+    }
+
+    [Fact]
+    public void The_cancel_failed_line_lists_the_jobs_to_check()
+    {
+        var v = CloudBackendStateModel.From(Facts(f => f with { UnresolvedCancels = 2, UnresolvedIds = new[] { "job-a", "job-b" } }));
+        Assert.Contains("job-a, job-b", v.StatusLine);
+    }
 }

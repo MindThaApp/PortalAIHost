@@ -589,12 +589,15 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <TextBox x:Name="CloudMaxJobBox" x:Uid="SettingsCloudMaxJob" Text="{x:Bind Cloud.MaxJobText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
                                  ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
                         <TextBox x:Name="CloudMaxDayBox" Grid.Column="1" x:Uid="SettingsCloudMaxDay" Text="{x:Bind Cloud.MaxDayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
                                  ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
-                        <TextBox x:Name="CloudIdleBox" Grid.Column="2" x:Uid="SettingsCloudIdle" Text="{x:Bind Cloud.IdleText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
+                        <TextBox x:Name="CloudMaxMonthBox" Grid.Column="2" x:Uid="SettingsCloudMaxMonth" Text="{x:Bind Cloud.MaxMonthText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.MaxMonthEnabled, Mode=OneWay}"
+                                 ToolTipService.ToolTip="{x:Bind Cloud.MaxMonthTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.MaxMonthTip, Mode=OneWay}" />
+                        <TextBox x:Name="CloudIdleBox" Grid.Column="3" x:Uid="SettingsCloudIdle" Text="{x:Bind Cloud.IdleText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" IsEnabled="{x:Bind Cloud.CapsEnabled, Mode=OneWay}"
                                  ToolTipService.ToolTip="{x:Bind Cloud.CapsTip, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind Cloud.CapsTip, Mode=OneWay}" />
                     </Grid>
                     <ctl:ChipWrap Spacing="8">

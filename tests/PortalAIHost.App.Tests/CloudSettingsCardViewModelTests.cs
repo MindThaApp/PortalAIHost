@@ -11,7 +11,7 @@ public class CloudSettingsCardViewModelTests
 {
     private const string StoreText = "Cloud rendering is only in the personal build of Portal AI Host. This version keeps every request on this PC.";
 
-    private static CloudSettingsAnswer Answer(CloudBackendFacts f, double job = 2, double day = 10, int idle = 600, string endpoint = "") => new()
+    private static CloudSettingsAnswer Answer(CloudBackendFacts f, double job = 2, double day = 10, int idle = 600, string endpoint = "", double month = 10) => new()
     {
         View = CloudBackendStateModel.From(f),
         Enabled = f.Enabled,
@@ -19,6 +19,7 @@ public class CloudSettingsCardViewModelTests
         EndpointId = f.HasEndpoint && endpoint.Length == 0 ? "ep123" : endpoint,
         MaxJobUsd = job,
         MaxDayUsd = day,
+        MonthlyCapUsd = month,
         IdleCancelSeconds = idle,
     };
 
@@ -79,7 +80,7 @@ public class CloudSettingsCardViewModelTests
     [InlineData(CloudBackendState.Off, CloudPrimaryAction.TurnOn)]
     [InlineData(CloudBackendState.NoKey, CloudPrimaryAction.EnterKey)]
     [InlineData(CloudBackendState.NoEndpoint, CloudPrimaryAction.EnterEndpoint)]
-    [InlineData(CloudBackendState.CapReached, CloudPrimaryAction.RaiseCap)]
+    [InlineData(CloudBackendState.CapReached, CloudPrimaryAction.RaiseCap)] // the day cap
     [InlineData(CloudBackendState.ProviderFailing, CloudPrimaryAction.TestConnection)]
     [InlineData(CloudBackendState.CancelFailed, CloudPrimaryAction.AcknowledgeCancel)]
     [InlineData(CloudBackendState.LedgerUnavailable, CloudPrimaryAction.RecheckLedger)]
@@ -470,5 +471,33 @@ public class CloudSettingsCardViewModelTests
         var c = Card(Answer(Facts(ledger: false, problem: problem)));
         Assert.Equal(action, c.PrimaryAction);
         Assert.Contains(words, c.StatusLine);
+    }
+
+    [Fact]
+    public void The_shared_monthly_cap_box_works_when_the_ledger_is_usable_and_saves_only_a_changed_value()
+    {
+        var a = Answer(Facts());
+        var c = Card(a);
+        Assert.True(c.MaxMonthEnabled);
+        Assert.Equal("10", c.MaxMonthText);
+        Assert.False(c.CanSaveCaps);
+        var changed = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxMonth = "25" });
+        Assert.True(changed.CanSaveCaps);
+        var absurd = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxMonth = "0" });
+        Assert.False(absurd.CanSaveCaps);
+    }
+
+    [Fact]
+    public void While_the_spend_record_is_unreadable_the_monthly_cap_box_is_off_with_the_one_line_and_cannot_be_saved()
+    {
+        var a = Answer(Facts(ledger: false, problem: "damaged"));
+        var c = Card(a);
+        Assert.False(c.MaxMonthEnabled);
+        var changed = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxMonth = "25" });
+        Assert.False(changed.CanSaveCaps);
+        Assert.Equal(a.View.StatusLine, changed.SaveCapsReason);
+        // The other caps are not held back by the month value when it did not change.
+        var other = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxDay = "20" });
+        Assert.True(other.CanSaveCaps);
     }
 }

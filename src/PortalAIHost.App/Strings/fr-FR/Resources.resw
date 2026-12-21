@@ -2305,6 +2305,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="SettingsCloudSaveEndpointText.Text" xml:space="preserve"><value>Save endpoint</value></data>
   <data name="SettingsCloudMaxJob.Header" xml:space="preserve"><value>Max per job (USD)</value></data>
   <data name="SettingsCloudMaxDay.Header" xml:space="preserve"><value>Max per day (USD)</value></data>
+  <data name="SettingsCloudMaxMonth.Header" xml:space="preserve"><value>Monthly cap, all cloud features (USD)</value></data>
   <data name="SettingsCloudIdle.Header" xml:space="preserve"><value>Cancel after waiting (s)</value></data>
   <data name="SettingsCloudSaveCapsText.Text" xml:space="preserve"><value>Save caps</value></data>
   <data name="SettingsCloudTestText.Text" xml:space="preserve"><value>Test connection</value></data>
@@ -2322,6 +2323,7 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_CloudTipClearKey" xml:space="preserve"><value>Remove the saved key.</value></data>
   <data name="Vm_CloudTipEndpoint" xml:space="preserve"><value>The id of your RunPod endpoint.</value></data>
   <data name="Vm_CloudTipSaveEndpoint" xml:space="preserve"><value>Save the endpoint id.</value></data>
+  <data name="Vm_CloudTipMaxMonth" xml:space="preserve"><value>Un seul plafond mensuel partagé par le chat, les images et la vidéo. Le Hub affiche et modifie la même valeur.</value></data>
   <data name="Vm_CloudTipCaps" xml:space="preserve"><value>Spending and waiting limits.</value></data>
   <data name="Vm_CloudTipSaveCaps" xml:space="preserve"><value>Save the three limits.</value></data>
   <data name="Vm_CloudTipTest" xml:space="preserve"><value>Ask the provider once. Costs nothing.</value></data>

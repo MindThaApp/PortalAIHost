@@ -428,11 +428,17 @@ public sealed class CloudSpendStore
         }
     }
 
-    public void ClearUnresolvedCancels()
+    /// <summary>The owner checked these job ids at the provider: only they stop being held. A job flagged after the list was shown stays held.</summary>
+    public void ClearUnresolvedCancels(IReadOnlyCollection<string> checkedIds)
     {
         lock (_gate)
         {
-            var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), PendingJobs = (_data.PendingJobs ?? new()).ToList() };
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Where(id => !checkedIds.Contains(id)).ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).ToList(),
+            };
             Carry(next);
             SaveQuietly(next);
             _data = next;

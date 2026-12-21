@@ -292,7 +292,7 @@ public sealed class CloudRenderServiceTests
         // It survives a restart, and only the owner's acknowledgement clears it.
         var again = new CloudSpendStore(rig.Root, rig.Time);
         Assert.Equal(new[] { "job-1" }, again.UnresolvedCancels());
-        rig.Service.AcknowledgeCancelFailures();
+        rig.Service.AcknowledgeCancelFailures(new[] { "job-1" });
         Assert.Equal(CloudBackendState.Ready, rig.Service.State().State);
     }
 
@@ -840,5 +840,40 @@ public sealed class CloudRenderServiceTests
 
         Assert.True(restarted.SpentToday() >= 1.25); // the safe direction: at least the cost, plus the ceiling of the unseen job
         Assert.Contains("job-1", restarted.UnresolvedCancels());
+    }
+
+    [Fact]
+    public void An_acknowledgement_clears_only_the_jobs_that_were_shown()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("job-a");
+        var shown = rig.Service.UnresolvedCancelIds().ToList();
+        Assert.Contains("job-a", rig.Service.State().StatusLine);
+
+        rig.Spend.AddUnresolvedCancel("job-b"); // flagged after the owner was shown the list
+        rig.Service.AcknowledgeCancelFailures(shown);
+
+        Assert.Equal(new[] { "job-b" }, rig.Spend.UnresolvedCancels()); // still held
+        Assert.Equal(CloudBackendState.CancelFailed, rig.Service.State().State);
+        Assert.Equal(new[] { "job-b" }, new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels());
+    }
+
+    [Fact]
+    public void Saving_the_monthly_cap_goes_through_the_routing_setter_and_an_answer_reports_the_unresolved_ids()
+    {
+        using var rig = new CloudRig();
+        decimal? seen = null;
+        var answer = Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { MonthlyCapUsd = 25 }, cap => seen = cap);
+        Assert.Equal(25m, seen);
+        Assert.NotNull(answer);
+
+        Assert.Throws<ApiException>(() => Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { MonthlyCapUsd = 25 }));
+        Assert.Throws<ApiException>(() => Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(rig.Service,
+            new Portal.AiHost.Core.CloudSettings.CloudSettingsSaveCommand { MonthlyCapUsd = double.NaN }, _ => { }));
+
+        rig.Spend.AddUnresolvedCancel("job-z");
+        Assert.Equal(new[] { "job-z" }, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Answer(rig.Service).UnresolvedCancelIds);
     }
 }

@@ -12,6 +12,7 @@ public enum CloudCardFocus
     Key,
     Endpoint,
     MaxDay,
+    MaxMonth,
 }
 
 /// <summary>
@@ -43,6 +44,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
     [ObservableProperty] private string _endpointText = "";
     [ObservableProperty] private string _maxJobText = "";
     [ObservableProperty] private string _maxDayText = "";
+    [ObservableProperty] private string _maxMonthText = "";
     [ObservableProperty] private string _idleText = "";
     [ObservableProperty] private bool _keyHasText;
     [ObservableProperty] private bool _busy;
@@ -73,6 +75,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
     public string EndpointTip => Card.EndpointReason ?? _s.Get("Vm_CloudTipEndpoint");
     public string SaveEndpointTip => Card.SaveEndpointReason ?? _s.Get("Vm_CloudTipSaveEndpoint");
     public string CapsTip => Card.CapsReason ?? _s.Get("Vm_CloudTipCaps");
+    public string MaxMonthTip => Card.MaxMonthEnabled ? _s.Get("Vm_CloudTipMaxMonth") : (Card.CapsReason ?? Card.StatusLine);
     public string SaveCapsTip => Card.SaveCapsReason ?? _s.Get("Vm_CloudTipSaveCaps");
     public string TestTip => Card.TestReason ?? _s.Get("Vm_CloudTipTest");
     public string PrimaryTip => _s.Get("Vm_CloudTipPrimary");
@@ -103,7 +106,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
         _s.Get("Vm_CloudKeySaved"), _s.Get("Vm_CloudNoKey"), _s.Get("Vm_CloudTypeKey"), _s.Get("Vm_CloudNoKeyToClear"),
         _s.Get("Vm_CloudNothingToSave"), _s.Get("Vm_CloudBadEndpoint"), _s.Get("Vm_CloudBadAmount"));
 
-    private CloudCardDraft Draft() => new(KeyHasText, EndpointText, MaxJobText, MaxDayText, IdleText);
+    private CloudCardDraft Draft() => new(KeyHasText, EndpointText, MaxJobText, MaxDayText, IdleText, MaxMonthText);
 
     partial void OnCardChanged(CloudSettingsCardModel value) => RaiseFlags();
     partial void OnBusyChanged(bool value) => RaiseFlags();
@@ -112,6 +115,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
     partial void OnEndpointTextChanged(string value) => Refresh();
     partial void OnMaxJobTextChanged(string value) => Refresh();
     partial void OnMaxDayTextChanged(string value) => Refresh();
+    partial void OnMaxMonthTextChanged(string value) => Refresh();
     partial void OnIdleTextChanged(string value) => Refresh();
 
     partial void OnSwitchOnChanged(bool value)
@@ -127,7 +131,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
             nameof(NotBusy), nameof(SwitchEnabled), nameof(KeyBoxEnabled), nameof(CanSaveKey), nameof(CanClearKey), nameof(EndpointBoxEnabled),
             nameof(CanSaveEndpoint), nameof(CapsEnabled), nameof(CanSaveCaps), nameof(CanTest), nameof(CanRunPrimary), nameof(ShowPrimary),
             nameof(SwitchTip), nameof(KeyTip), nameof(SaveKeyTip), nameof(ClearKeyTip), nameof(EndpointTip), nameof(SaveEndpointTip),
-            nameof(CapsTip), nameof(SaveCapsTip), nameof(TestTip), nameof(PrimaryLabel), nameof(PrimaryGlyph),
+            nameof(CapsTip), nameof(MaxMonthTip), nameof(SaveCapsTip), nameof(TestTip), nameof(PrimaryLabel), nameof(PrimaryGlyph),
         })
         {
             OnPropertyChanged(name);
@@ -169,12 +173,14 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
     {
         if (!CardAllows(Card.CanSaveCaps)) return;
         if (!CloudSettingsCardModel.TryAmount(MaxJobText, 1000, out var job) || !CloudSettingsCardModel.TryAmount(MaxDayText, 10000, out var day)
-            || !CloudSettingsCardModel.TryIdle(IdleText, out var idle))
+            || !CloudSettingsCardModel.TryIdle(IdleText, out var idle) || !CloudSettingsCardModel.TryAmount(MaxMonthText, 1_000_000, out var month))
         {
             return;
         }
 
-        await SaveAsync(new CloudSettingsSaveCommand { MaxJobUsd = job, MaxDayUsd = day, IdleCancelSeconds = idle }).ConfigureAwait(false);
+        // The shared monthly cap goes along only when it changed: saving the other caps never depends on the spend record.
+        double? monthToSave = _answer is { } a && Math.Abs(month - a.MonthlyCapUsd) < 0.0001 ? null : month;
+        await SaveAsync(new CloudSettingsSaveCommand { MaxJobUsd = job, MaxDayUsd = day, IdleCancelSeconds = idle, MonthlyCapUsd = monthToSave }).ConfigureAwait(false);
     }
 
     /// <summary>The key goes from the box to the host in one step. This class keeps no copy of it.</summary>
@@ -217,6 +223,9 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
             case CloudPrimaryAction.RaiseCap:
                 FocusRequested?.Invoke(CloudCardFocus.MaxDay);
                 break;
+            case CloudPrimaryAction.RaiseMonthlyCap:
+                FocusRequested?.Invoke(CloudCardFocus.MaxMonth);
+                break;
             case CloudPrimaryAction.TestConnection:
                 await TestAsync().ConfigureAwait(false);
                 break;
@@ -224,7 +233,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
                 await SaveAsync(new CloudSettingsSaveCommand { RecheckLedger = true }).ConfigureAwait(false);
                 break;
             case CloudPrimaryAction.AcknowledgeCancel:
-                await SaveAsync(new CloudSettingsSaveCommand { AcknowledgeCancelFailures = true }).ConfigureAwait(false);
+                await SaveAsync(new CloudSettingsSaveCommand { AcknowledgeCancelIds = _answer?.UnresolvedCancelIds.ToList() }).ConfigureAwait(false);
                 break;
         }
     }
@@ -311,6 +320,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
                 {
                     MaxJobText = CloudCardDraft.Money(answer.MaxJobUsd);
                     MaxDayText = CloudCardDraft.Money(answer.MaxDayUsd);
+                    MaxMonthText = CloudCardDraft.Money(answer.MonthlyCapUsd);
                     IdleText = answer.IdleCancelSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 }
 

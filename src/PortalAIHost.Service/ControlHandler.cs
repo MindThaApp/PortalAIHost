@@ -1070,7 +1070,8 @@ internal sealed class ControlHandler(HostShell shell)
 
             case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.Save:
                 return Ok(id, Portal.AiHost.Core.CloudSettings.CloudSettingsApi.Save(CloudRender(),
-                    Payload(r, Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsSaveCommand)!),
+                    Payload(r, Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsSaveCommand)!,
+                    cap => CloudRouting(runtime).SetMonthlyCap(cap)),
                     Portal.AiHost.Core.CloudSettings.CloudSettingsJsonContext.Default.CloudSettingsAnswer);
 
             case Portal.AiHost.Core.CloudSettings.CloudSettingsMessageTypes.SaveKey:

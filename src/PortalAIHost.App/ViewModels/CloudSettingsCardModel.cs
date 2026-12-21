@@ -25,11 +25,11 @@ public sealed record CloudCardTexts(
 }
 
 /// <summary>What the user has typed into the card but not saved yet. The key itself is never held, only whether the box has text.</summary>
-public sealed record CloudCardDraft(bool KeyHasText, string Endpoint, string MaxJob, string MaxDay, string Idle)
+public sealed record CloudCardDraft(bool KeyHasText, string Endpoint, string MaxJob, string MaxDay, string Idle, string MaxMonth = "10")
 {
     /// <summary>A draft that equals what is saved, so nothing is pending.</summary>
     public static CloudCardDraft Of(CloudSettingsAnswer a) => new(false, a.EndpointId, Money(a.MaxJobUsd), Money(a.MaxDayUsd),
-        a.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture));
+        a.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture), Money(a.MonthlyCapUsd));
 
     public static string Money(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
 }
@@ -68,6 +68,8 @@ public sealed class CloudSettingsCardModel
 
     public string MaxJobText { get; private init; } = "";
     public string MaxDayText { get; private init; } = "";
+    public string MaxMonthText { get; private init; } = "";
+    public bool MaxMonthEnabled { get; private init; }
     public string IdleText { get; private init; } = "";
     public bool CapsEnabled { get; private init; }
     public string? CapsReason { get; private init; }
@@ -86,6 +88,7 @@ public sealed class CloudSettingsCardModel
         var keyBox = v.KeyBox.Enabled;
         var endpointBox = v.EndpointBox.Enabled;
         var caps = v.CapBoxes.Enabled;
+        var monthBoxOn = caps && v.State != CloudBackendState.LedgerUnavailable;
 
         var saveKeyReason = !keyBox ? v.KeyBox.DisabledReason : draft.KeyHasText ? null : texts.TypeKeyFirst;
         var clearKeyReason = !keyBox ? v.KeyBox.DisabledReason : answer.HasKey ? null : texts.NoKeyToClear;
@@ -109,11 +112,16 @@ public sealed class CloudSettingsCardModel
         {
             saveCapsReason = v.CapBoxes.DisabledReason;
         }
-        else if (!TryAmount(draft.MaxJob, 1000, out var job) || !TryAmount(draft.MaxDay, 10000, out var day) || !TryIdle(draft.Idle, out var idle))
+        else if (!TryAmount(draft.MaxJob, 1000, out var job) || !TryAmount(draft.MaxDay, 10000, out var day) || !TryIdle(draft.Idle, out var idle)
+                 || !TryAmount(draft.MaxMonth, 1_000_000, out var month))
         {
             saveCapsReason = texts.BadAmount;
         }
-        else if (Same(job, answer.MaxJobUsd) && Same(day, answer.MaxDayUsd) && idle == answer.IdleCancelSeconds)
+        else if (!monthBoxOn && !Same(month, answer.MonthlyCapUsd))
+        {
+            saveCapsReason = v.StatusLine; // the shared monthly cap cannot be saved while the spend record is unusable: the one honest line
+        }
+        else if (Same(job, answer.MaxJobUsd) && Same(day, answer.MaxDayUsd) && idle == answer.IdleCancelSeconds && Same(month, answer.MonthlyCapUsd))
         {
             saveCapsReason = texts.NothingToSave;
         }
@@ -141,6 +149,8 @@ public sealed class CloudSettingsCardModel
             SaveEndpointReason = saveEndpointReason,
             MaxJobText = CloudCardDraft.Money(answer.MaxJobUsd),
             MaxDayText = CloudCardDraft.Money(answer.MaxDayUsd),
+            MaxMonthText = CloudCardDraft.Money(answer.MonthlyCapUsd),
+            MaxMonthEnabled = monthBoxOn,
             IdleText = answer.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture),
             CapsEnabled = caps,
             CapsReason = caps ? null : v.CapBoxes.DisabledReason,
@@ -170,6 +180,7 @@ public sealed class CloudSettingsCardModel
             SaveEndpointReason = line,
             MaxJobText = CloudCardDraft.Money(CloudRenderSettings.DefaultMaxJobUsd),
             MaxDayText = CloudCardDraft.Money(CloudRenderSettings.DefaultMaxDayUsd),
+            MaxMonthText = CloudCardDraft.Money(10),
             IdleText = CloudRenderSettings.DefaultIdleCancelSeconds.ToString(CultureInfo.InvariantCulture),
             CapsReason = line,
             SaveCapsReason = line,

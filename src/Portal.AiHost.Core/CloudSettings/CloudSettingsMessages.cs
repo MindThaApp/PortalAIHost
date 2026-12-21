@@ -25,6 +25,9 @@ public sealed class CloudSettingsAnswer
     public double MaxJobUsd { get; init; }
     public double MaxDayUsd { get; init; }
 
+    /// <summary>The monthly cap shared by every cloud feature (the Hub's cap): one value, two editors.</summary>
+    public double MonthlyCapUsd { get; init; }
+
     public int IdleCancelSeconds { get; init; }
 
     /// <summary>Set by the connection test only: whether the provider answered.</summary>
@@ -32,6 +35,9 @@ public sealed class CloudSettingsAnswer
 
     /// <summary>Set by the connection test only: the provider's honest answer in a sentence.</summary>
     public string? Message { get; init; }
+
+    /// <summary>The provider job ids still held after a failed cancel: the card lists them and an acknowledgement names them.</summary>
+    public List<string> UnresolvedCancelIds { get; init; } = [];
 }
 
 /// <summary>Values to save. A null value stays as it is.</summary>
@@ -42,9 +48,12 @@ public sealed class CloudSettingsSaveCommand
     public double? MaxJobUsd { get; init; }
     public double? MaxDayUsd { get; init; }
 
+    /// <summary>The shared monthly cap; saved through the routing service, refused with its per-cause line while the spend record is unreadable.</summary>
+    public double? MonthlyCapUsd { get; init; }
+
 
     /// <summary>The owner checked the provider after a failed cancel: new cloud jobs may run again.</summary>
-    public bool? AcknowledgeCancelFailures { get; init; }
+    public List<string>? AcknowledgeCancelIds { get; init; }
 
     /// <summary>Read the spend record again after the owner fixed what blocked it.</summary>
     public bool? RecheckLedger { get; init; }
@@ -79,9 +88,11 @@ public static class CloudSettingsApi
             EndpointId = s.EndpointId,
             MaxJobUsd = s.MaxJobUsd,
             MaxDayUsd = s.MaxDayUsd,
+            MonthlyCapUsd = service.MonthlyCapUsd,
             IdleCancelSeconds = s.IdleCancelSeconds,
             TestOk = testOk,
             Message = message,
+            UnresolvedCancelIds = service.UnresolvedCancelIds().ToList(),
         };
     }
 
@@ -94,7 +105,7 @@ public static class CloudSettingsApi
         }
     }
 
-    public static CloudSettingsAnswer Save(CloudRenderService service, CloudSettingsSaveCommand cmd)
+    public static CloudSettingsAnswer Save(CloudRenderService service, CloudSettingsSaveCommand cmd, Action<decimal>? setMonthlyCap = null)
     {
         RequirePersonal(service);
         string? endpoint = null;
@@ -115,6 +126,21 @@ public static class CloudSettingsApi
             throw new ApiException(ErrorCodes.InvalidRequest, "The idle cancel time must be between 30 and 3600 seconds.", "idle_cancel_seconds");
         }
 
+        if (cmd.MonthlyCapUsd is { } month)
+        {
+            if (setMonthlyCap is null)
+            {
+                throw new ApiException(ErrorCodes.FeatureDisabled, "The shared monthly cap cannot be changed here.");
+            }
+
+            if (!double.IsFinite(month))
+            {
+                throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero.", "monthly_cap_usd");
+            }
+
+            setMonthlyCap((decimal)Math.Min(month, 1_000_001d)); // the routing service refuses zero, negative and absurd amounts and an unreadable spend record, with its own line
+        }
+
         service.UpdateSettings(s =>
         {
             if (cmd.Enabled is { } on) s.Enabled = on;
@@ -131,9 +157,9 @@ public static class CloudSettingsApi
             }
         }
 
-        if (cmd.AcknowledgeCancelFailures == true)
+        if (cmd.AcknowledgeCancelIds is { Count: > 0 } checkedIds)
         {
-            service.AcknowledgeCancelFailures();
+            service.AcknowledgeCancelFailures(checkedIds); // only what was shown: a job flagged since stays held
         }
 
         return Answer(service);

@@ -51,6 +51,7 @@ public sealed partial class WorksWithSettings : UserControl, ISettingsTopic
         {
             CloudCardFocus.Key => CloudKeyBox,
             CloudCardFocus.Endpoint => CloudEndpointBox,
+            CloudCardFocus.MaxMonth => CloudMaxMonthBox,
             _ => CloudMaxDayBox,
         };
         DispatcherQueue.TryEnqueue(() =>
