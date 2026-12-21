@@ -704,4 +704,19 @@ public sealed class CloudRenderServiceTests
 
         Assert.Single(Directory.GetFiles(rig.Root, "*.corrupt*.bak"));
     }
+
+    [Fact]
+    public void The_routing_check_again_waits_for_a_running_cloud_job_too()
+    {
+        using var rig = new CloudRig();
+        var routing = new Portal.AiHost.Core.Routing.CloudSpendStore(rig.Root);
+        routing.IdleGate = rig.Service.RunWhileIdle;
+        var run = rig.Spend.TryBeginExclusiveRun(1);
+        Assert.NotNull(run);
+
+        Assert.False(routing.ReloadIfIdle());
+
+        rig.Spend.EndRun(run!.Value);
+        Assert.True(routing.ReloadIfIdle());
+    }
 }

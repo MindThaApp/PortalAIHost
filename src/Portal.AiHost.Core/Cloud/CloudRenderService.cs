@@ -571,6 +571,9 @@ public sealed class CloudRenderService
         return p is null ? null : p.Contains("newer", StringComparison.Ordinal) ? "newer version" : p == "locked" ? "locked" : "damaged";
     }
 
+    /// <summary>Runs <paramref name="action"/> only while no cloud job runs, and no job can start meanwhile; false when one runs.</summary>
+    public bool RunWhileIdle(Action action) => _spend.TryWhileIdle(action);
+
     /// <summary>Reads both records again. False when a cloud job is running: no job can start while the records are read, and none is touched while it runs.</summary>
     public bool RecheckLedger() => _spend.TryWhileIdle(() =>
     {

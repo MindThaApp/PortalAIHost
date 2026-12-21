@@ -593,6 +593,7 @@ public sealed partial class HostShell : IAsyncDisposable
             _cloudHttp,
             () => (_o.MediaTools as Portal.AiHost.Engine.FfmpegRunner)?.ExePath,
             new Portal.AiHost.Core.Cloud.CloudRenderOptions { Log = line => System.Diagnostics.Trace.WriteLine("Portal AI Host: " + line), Budget = routingSpend });
+        routingSpend.IdleGate = CloudRender.RunWhileIdle;
         A1111 = new Portal.AiHost.Core.Backends.A1111.A1111Backend(
             new Portal.AiHost.Core.Backends.A1111.A1111Store(root),
             new Portal.AiHost.Core.Backends.A1111.A1111BackendOptions

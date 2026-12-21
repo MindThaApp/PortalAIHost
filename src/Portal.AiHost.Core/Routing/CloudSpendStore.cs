@@ -46,6 +46,25 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
 
     public event Action? Changed;
 
+    /// <summary>
+    /// Set by the host to the cloud render service's "run only while no cloud job runs" gate: the spend record is then read
+    /// again only while no job can start or run. Without a gate (no cloud video), a read is always allowed.
+    /// </summary>
+    public Func<Action, bool>? IdleGate { get; set; }
+
+    /// <summary>Reads the file again if no cloud job is running; false (and nothing read) while one runs.</summary>
+    public bool ReloadIfIdle()
+    {
+        var gate = IdleGate;
+        if (gate is null)
+        {
+            Reload();
+            return true;
+        }
+
+        return gate(Reload);
+    }
+
     public RoutingPolicy Policy
     {
         get { lock (_gate) return ParsePolicy(_state.Policy); }

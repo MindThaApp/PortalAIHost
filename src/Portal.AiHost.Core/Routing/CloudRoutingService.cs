@@ -54,7 +54,11 @@ public sealed class CloudRoutingService(
     /// <summary>The "Check again" action: reads the spend record again. A repaired or restored file is used at once.</summary>
     public CloudRoutingInfo CheckLedgerAgain()
     {
-        store.Reload();
+        if (!store.ReloadIfIdle())
+        {
+            throw new ApiException(ErrorCodes.InvalidRequest, "A cloud job is running, so the spend record is not read again now. Check again when it has finished.");
+        }
+
         return GetInfo();
     }
 
