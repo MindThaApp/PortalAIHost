@@ -169,6 +169,26 @@ public sealed class SettingsStoreTests : IDisposable
             return obj;
         }
     }
+
+    [Fact]
+    public void The_backup_comparison_survives_an_unreadable_older_backup_and_uses_the_bytes_already_read()
+    {
+        var path = Path.Combine(_dir.Path, "x.json");
+        File.WriteAllText(path, "{ not json");
+        var first = AtomicFile.CopyToUniqueBackupOnce(path, "x.corrupt.bak");
+
+        // An older copy that cannot be opened must not stop the next start.
+        using (new FileStream(first, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var second = AtomicFile.CopyToUniqueBackupOnce(path, "x.corrupt.bak", System.Text.Encoding.UTF8.GetBytes("{ not json"));
+            Assert.NotNull(second);
+        }
+
+        // The bytes that were parsed are the bytes compared, even if the file changed since.
+        File.WriteAllText(path, "{ changed after parsing");
+        var again = AtomicFile.CopyToUniqueBackupOnce(path, "x.corrupt.bak", System.Text.Encoding.UTF8.GetBytes("{ not json"));
+        Assert.Equal("{ not json", File.ReadAllText(again));
+    }
 }
 
 internal static class LetExtensions

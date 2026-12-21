@@ -92,6 +92,23 @@ public sealed class CloudRenderService
         _http = http;
         _o = options ?? new CloudRenderOptions();
         _fake = new FakeCloudProvider(ffmpegPath, _o.Fake);
+        SettleOwedToMonth();
+    }
+
+    /// <summary>Tells the shared monthly budget about spend the day ledger counted first (a crash estimate, a failed cancel), once.</summary>
+    private void SettleOwedToMonth()
+    {
+        var owed = _spend.OwedToMonth();
+        if (owed <= 0 || _o.Budget is not { LedgerUsable: true } budget) return;
+        try
+        {
+            budget.Record(CloudBackendIds.GpuVideoLedger, (decimal)owed);
+            _spend.SettledToMonth(owed); // told first, cleared second: a crash between counts it twice, never zero times
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            _o.Log?.Invoke("Cloud spend could not be passed to the monthly budget: " + ex.GetType().Name);
+        }
     }
 
     /// <summary>The test provider, for tests that inject failures.</summary>
@@ -105,7 +122,7 @@ public sealed class CloudRenderService
     private double MonthCap() => _o.Budget is { } b ? (b.MonthlyCap <= 0 ? 0.0000001 : (double)b.MonthlyCap) : 0; // a cap of zero pauses, it never switches the cap off
 
     /// <summary>Everything spent this month: the shared ledger when there is one, else this ledger's own month.</summary>
-    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() : _spend.SpentThisMonth();
+    private double MonthSpent() => _o.Budget is { } b ? (double)b.SpentThisMonth() + _spend.OwedToMonth() : _spend.SpentThisMonth();
 
     private bool UsesFake(CloudRenderSettings s) => PersonalBuild && (s.FakeEnabled || _o.FakeFromEnvironment());
 
@@ -395,7 +412,8 @@ public sealed class CloudRenderService
             catch (Exception ex) when (!(ex is CloudProviderException { Reason: CloudFailureReasons.CancelFailed }))
             {
                 // The request may have reached the provider and started a job we never got the id of.
-                _spend.AddUnresolvedCancel(UnknownSubmitId); // the hold first: if only one write lands, it must be this one
+                _spend.AddUnresolvedCancel(UnknownSubmitId, 0, jobCap); // the hold first: if only one write lands, it must be this one
+                SettleOwedToMonth();
                 _spend.ClearPending(placeholder);
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed,
                     "The provider did not answer the submit, so a job may be running and billing without being listed here. Check the provider's dashboard.");
@@ -409,7 +427,7 @@ public sealed class CloudRenderService
                 var now = _o.Time.GetUtcNow();
                 if (now - started > _o.MaxRun)
                 {
-                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut, "The cloud job ran too long and was cancelled.");
                 }
@@ -449,14 +467,14 @@ public sealed class CloudRenderService
                 if (cost > jobCap || _spend.SpentToday() + others + cost > s.MaxDayUsd ||
                     (MonthCap() > 0 && MonthSpent() + others + cost > MonthCap()))
                 {
-                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.Cap, "The job reached a spend cap and was cancelled.");
                 }
 
                 if (st.State == CloudJobState.Queued && now - lastChange > TimeSpan.FromSeconds(s.IdleCancelSeconds))
                 {
-                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
                     finished = true;
                     throw new CloudProviderException(CloudFailureReasons.TimedOut,
                         $"No GPU became free in {s.IdleCancelSeconds.ToString(CultureInfo.InvariantCulture)} seconds. The job was cancelled.");
@@ -467,7 +485,7 @@ public sealed class CloudRenderService
         {
             if (remote is not null && !finished)
             {
-                await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
             }
 
             throw;
@@ -479,7 +497,7 @@ public sealed class CloudRenderService
             {
                 try
                 {
-                    await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+                    await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
                     finished = true;
                 }
                 catch (CloudProviderException cancelFailed)
@@ -494,7 +512,7 @@ public sealed class CloudRenderService
         }
         catch (Exception) when (remote is not null && !finished)
         {
-            await CancelOrFlagAsync(provider, remote).ConfigureAwait(false);
+            await CancelOrFlagAsync(provider, remote, () => cost).ConfigureAwait(false);
             finished = true;
             throw;
         }
@@ -542,7 +560,7 @@ public sealed class CloudRenderService
     /// Cancels the provider job. A cancel that fails is never swallowed: the job id is kept in the ledger, new cloud jobs
     /// wait until the owner has checked the provider, and the run ends with <see cref="CloudFailureReasons.CancelFailed"/>.
     /// </summary>
-    private async Task CancelOrFlagAsync(ICloudRenderProvider provider, string remote)
+    private async Task CancelOrFlagAsync(ICloudRenderProvider provider, string remote, Func<double> costSoFar)
     {
         try
         {
@@ -552,7 +570,8 @@ public sealed class CloudRenderService
         }
         catch (Exception ex)
         {
-            _spend.AddUnresolvedCancel(remote);
+            _spend.AddUnresolvedCancel(remote, costSoFar()); // the job may run on to its ceiling: that is counted now
+            SettleOwedToMonth();
             _o.Log?.Invoke("Cloud cancel failed: " + ex.GetType().Name);
             throw new CloudProviderException(CloudFailureReasons.CancelFailed,
                 $"Cancelling the job at the provider failed. It may still be running and billing: check the provider's dashboard (job {remote}).");
@@ -579,5 +598,6 @@ public sealed class CloudRenderService
     {
         _spend.Reload();
         _o.Budget?.Reload();
+        SettleOwedToMonth();
     });
 }

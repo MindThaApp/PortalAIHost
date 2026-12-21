@@ -86,13 +86,24 @@ public static class AtomicFile
     /// Like <see cref="CopyToUniqueBackup"/>, but when a backup with exactly the same bytes already exists (same name prefix) it is
     /// returned instead: starting the app or checking again repeatedly must not fill the disk with identical copies.
     /// </summary>
-    public static string CopyToUniqueBackupOnce(string source, string backupFileName)
+    public static string CopyToUniqueBackupOnce(string source, string backupFileName, byte[]? sourceBytes = null)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(source))!;
-        var length = new FileInfo(source).Length;
-        if (length <= 8 * 1024 * 1024)
+        long length;
+        byte[]? bytes = sourceBytes;
+        try
         {
-            var hash = System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(source));
+            length = bytes?.LongLength ?? new FileInfo(source).Length;
+            if (length <= 8 * 1024 * 1024) bytes ??= File.ReadAllBytes(source);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return CopyToUniqueBackup(source, backupFileName); // cannot compare: keep a copy rather than none
+        }
+
+        if (length <= 8 * 1024 * 1024 && bytes is not null)
+        {
+            var hash = System.Security.Cryptography.SHA256.HashData(bytes);
             var stem = Path.GetFileNameWithoutExtension(backupFileName);
             foreach (var existing in Directory.EnumerateFiles(dir, stem + "*" + Path.GetExtension(backupFileName)))
             {
@@ -104,7 +115,7 @@ public static class AtomicFile
                         return existing;
                     }
                 }
-                catch (IOException)
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
                 }
             }

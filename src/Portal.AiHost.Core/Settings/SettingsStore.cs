@@ -166,7 +166,7 @@ public sealed class SettingsStore<T>
             {
                 // Keep the unreadable file as a backup before anything can later replace it.
                 LastBackupPath = AtomicFile.CopyToUniqueBackupOnce(_path,
-                    Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak");
+                    Path.GetFileNameWithoutExtension(_path) + ".corrupt.bak", raw);
                 LoadState = SettingsLoadState.Corrupt;
                 _current = _defaults();
                 return _current;

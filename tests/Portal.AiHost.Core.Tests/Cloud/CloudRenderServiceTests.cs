@@ -719,4 +719,63 @@ public sealed class CloudRenderServiceTests
         rig.Spend.EndRun(run!.Value);
         Assert.True(routing.ReloadIfIdle());
     }
+
+    private CloudRenderService Restart(CloudRig rig) =>
+        new(rig.Store, new CloudSpendStore(rig.Root, rig.Time), new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
+            new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1), Budget = rig.Budget });
+
+    [Fact]
+    public void After_a_crash_the_monthly_cap_counts_the_job_ceiling_once_as_well_as_the_day_cap()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-9", 4.5); // the Host died while job-9 ran
+
+        _ = Restart(rig); // the next start
+
+        Assert.Equal(4.5m, rig.Budget.Recorded.Sum(r => r.Usd)); // the month, not only the day
+        _ = Restart(rig); // and a second restart does not count it again
+        Assert.Equal(4.5m, rig.Budget.Recorded.Sum(r => r.Usd));
+        Assert.Equal(4.5, new CloudSpendStore(rig.Root, rig.Time).SpentToday(), 3);
+    }
+
+    [Fact]
+    public void The_monthly_cap_holds_even_while_the_shared_budget_is_not_readable_after_a_crash()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-9", 4.5);
+        rig.Budget.LedgerUsable = false;
+
+        var service = Restart(rig);
+
+        Assert.Empty(rig.Budget.Recorded); // cannot be told yet
+        Assert.Equal(4.5, new CloudSpendStore(rig.Root, rig.Time).OwedToMonth(), 3); // but remembered
+        rig.Budget.LedgerUsable = true;
+        Assert.True(service.RecheckLedger());
+        Assert.Equal(4.5m, rig.Budget.Recorded.Sum(r => r.Usd));
+    }
+
+    [Fact]
+    public async Task A_failed_cancel_counts_the_job_at_its_ceiling_in_the_day_and_the_month()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.StatusStatus = HttpStatusCode.InternalServerError;
+        rig.Handler.CancelStatus = HttpStatusCode.BadGateway;
+        var jobCap = rig.Store.Snapshot().MaxJobUsd;
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Equal(jobCap, rig.Spend.SpentToday(), 3); // it may run on to its ceiling and bill
+        Assert.Equal((decimal)jobCap, rig.Budget.Recorded.Sum(r => r.Usd));
+        Assert.Equal(0, rig.Spend.OwedToMonth(), 3);
+    }
+
+    [Fact]
+    public void An_unanswered_submit_counts_at_the_ceiling_too()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("unknown job (submit unanswered)", 0, 7);
+
+        Assert.Equal(7, rig.Spend.SpentToday(), 3);
+        Assert.Equal(7, rig.Spend.OwedToMonth(), 3);
+    }
 }

@@ -116,6 +116,12 @@ public sealed class CloudSpendData
 
     /// <summary>What each pending job may cost at most (its ceiling). A crash adds these to today's spend, so the caps stay honest.</summary>
     public Dictionary<string, double> PendingEstimates { get; set; } = new();
+
+    /// <summary>
+    /// Spend counted in the day ledger that the shared monthly budget has not been told about yet (a crash estimate or a failed
+    /// cancel). The service passes it on and clears it, so the monthly cap holds as well as the day cap.
+    /// </summary>
+    public double OwedToMonthUsd { get; set; }
 }
 
 /// <summary>The per-day spend ledger (<c>cloud-spend.json</c>): atomic writes, the last 40 days kept.</summary>
@@ -174,7 +180,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Append(id).Distinct().ToList(),
             };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
             if (estimateUsd > 0) next.PendingEstimates[id] = estimateUsd;
             _file.Save(next);
             _data = next;
@@ -197,8 +203,36 @@ public sealed class CloudSpendStore
         }
     }
 
-    private Dictionary<string, double> KeepEstimates(CloudSpendData next) =>
-        (_data.PendingEstimates ?? new()).Where(e => (next.PendingJobs ?? new()).Contains(e.Key)).ToDictionary(e => e.Key, e => e.Value);
+    /// <summary>Every rebuild of the record keeps the estimates of jobs still pending and what is owed to the monthly budget.</summary>
+    private void Carry(CloudSpendData next)
+    {
+        next.PendingEstimates = (_data.PendingEstimates ?? new()).Where(e => (next.PendingJobs ?? new()).Contains(e.Key)).ToDictionary(e => e.Key, e => e.Value);
+        next.OwedToMonthUsd = _data.OwedToMonthUsd;
+    }
+
+    /// <summary>What the day ledger has counted that the shared monthly budget has not been told about yet.</summary>
+    public double OwedToMonth()
+    {
+        lock (_gate) return _data.OwedToMonthUsd;
+    }
+
+    /// <summary>The monthly budget has been told about <paramref name="usd"/>: stop owing it.</summary>
+    public void SettledToMonth(double usd)
+    {
+        lock (_gate)
+        {
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).ToList(),
+            };
+            Carry(next);
+            next.OwedToMonthUsd = Math.Max(0, _data.OwedToMonthUsd - usd);
+            SaveQuietly(next);
+            _data = next;
+        }
+    }
 
     private void MigratePending()
     {
@@ -213,6 +247,7 @@ public sealed class CloudSpendStore
             // A job that never reported back may have run to its ceiling: count that, so the caps are not under-counted after a crash.
             var estimate = _data.PendingJobs.Select(id => (_data.PendingEstimates ?? new()).GetValueOrDefault(id)).DefaultIfEmpty(0).Max(); // one job runs at a time; the placeholder and the real id are the same job
             if (estimate > 0) next.Days[Today] = (next.Days.TryGetValue(Today, out var spentToday) ? spentToday : 0) + estimate;
+            next.OwedToMonthUsd = _data.OwedToMonthUsd + (estimate > 0 ? estimate : 0);
             SaveQuietly(next);
             _data = next;
         }
@@ -229,7 +264,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Append(remoteId).Distinct().ToList(),
             };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
             if (estimateUsd > 0) next.PendingEstimates[remoteId] = estimateUsd;
             SaveQuietly(next);
             _data = next;
@@ -248,7 +283,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = _data.PendingJobs!.Where(i => i != remoteId).ToList(),
             };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
             SaveQuietly(next);
             _data = next;
         }
@@ -354,17 +389,30 @@ public sealed class CloudSpendStore
         }
     }
 
-    public void AddUnresolvedCancel(string remoteId)
+    /// <summary>
+    /// A cancel failed (or a submit went unanswered): the job may run on to its ceiling. What it may still cost beyond
+    /// <paramref name="costSoFarUsd"/> is counted now, in the day ledger and (through <see cref="OwedToMonth"/>) the month.
+    /// <paramref name="ceilingUsd"/> defaults to the ceiling saved when the job was submitted.
+    /// </summary>
+    public void AddUnresolvedCancel(string remoteId, double costSoFarUsd = 0, double? ceilingUsd = null)
     {
         lock (_gate)
         {
+            var ceiling = ceilingUsd ?? (_data.PendingEstimates ?? new()).GetValueOrDefault(remoteId);
+            var extra = Math.Max(0, ceiling - costSoFarUsd);
             var next = new CloudSpendData
             {
                 Days = new Dictionary<string, double>(_data.Days),
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).Append(remoteId).Distinct().ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).Where(i => i != remoteId).ToList(),
             };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
+            if (extra > 0 && !double.IsNaN(extra))
+            {
+                next.Days[Today] = (next.Days.TryGetValue(Today, out var spentToday) ? spentToday : 0) + extra;
+                next.OwedToMonthUsd += extra;
+            }
+
             SaveQuietly(next);
             _data = next;
         }
@@ -375,7 +423,7 @@ public sealed class CloudSpendStore
         lock (_gate)
         {
             var next = new CloudSpendData { Days = new Dictionary<string, double>(_data.Days), PendingJobs = (_data.PendingJobs ?? new()).ToList() };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
             SaveQuietly(next);
             _data = next;
         }
@@ -433,7 +481,7 @@ public sealed class CloudSpendStore
                 UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
                 PendingJobs = (_data.PendingJobs ?? new()).ToList(),
             };
-            next.PendingEstimates = KeepEstimates(next);
+            Carry(next);
             next.Days[Today] = (next.Days.TryGetValue(Today, out var v) ? v : 0) + usd;
             foreach (var old in next.Days.Keys.OrderDescending(StringComparer.Ordinal).Skip(40).ToList())
             {
