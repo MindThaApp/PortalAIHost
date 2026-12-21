@@ -92,12 +92,7 @@ public static class CloudBackendStateModel
         {
             var ledgerKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
             var ledgerEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
-            var line = f.LedgerProblem switch
-            {
-                "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced. Update the Host; cloud jobs wait until then.",
-                "damaged" => $"The cloud spend record ({f.LedgerFile ?? "cloud-spend.json or cloud-routing.json"}) is damaged, so the spending caps cannot be enforced. Check the provider's dashboard for running jobs first: anything recorded in that file is no longer counted. Then move the file out of the Host's data folder and choose Check again.",
-                _ => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced. Cloud jobs wait until it can: close any program that has the Host's data folder open.",
-            };
+            var line = Portal.AiHost.Core.Routing.CloudLedgerText.CauseLine(f.LedgerProblem, f.LedgerFile);
             return View(CloudBackendState.LedgerUnavailable, line, CloudPrimaryAction.RecheckLedger, "Check again",
                 false, "ledger_unavailable", CloudControl.On, ledgerKey, ledgerEndpoint, CloudControl.On, CloudControl.On);
         }
