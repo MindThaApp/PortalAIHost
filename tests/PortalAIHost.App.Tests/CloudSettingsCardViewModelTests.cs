@@ -509,6 +509,7 @@ public class CloudSettingsCardViewModelTests
     {
         Assert.True(CloudSettingsCardModel.SameMoney(7.505, 7.51));
         Assert.False(CloudSettingsCardModel.SameMoney(7.5, 7.52));
+        Assert.False(CloudSettingsCardModel.SameMoney(7.5, 7.51)); // one cent is an edit
         var a = Answer(Facts(ledger: false, problem: "damaged"), month: 7.505);
         var other = CloudSettingsCardModel.From(a, CloudCardDraft.Of(a) with { MaxDay = "20" });
         Assert.True(other.CanSaveCaps); // the other caps are not held back by a rounded month value

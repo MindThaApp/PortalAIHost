@@ -156,6 +156,11 @@ public static class CloudSettingsApi
             throw new ApiException(ErrorCodes.InvalidRequest, "There is nothing to confirm. Reload the card to see the jobs to check.", "acknowledge_cancel_ids");
         }
 
+        if (cmd.RetryLedgerSave == true && !service.RetryLedgerSave())
+        {
+            throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine); // before anything else is applied
+        }
+
         service.UpdateSettings(s =>
         {
             if (cmd.Enabled is { } on) s.Enabled = on;
@@ -167,11 +172,6 @@ public static class CloudSettingsApi
         if (newMonthlyCap is { } cap)
         {
             setMonthlyCap!(cap); // the routing service still refuses with its own line if the record became unreadable meanwhile
-        }
-
-        if (cmd.RetryLedgerSave == true && !service.RetryLedgerSave())
-        {
-            throw new ApiException(ErrorCodes.CloudRoutingBlocked, service.State().StatusLine);
         }
 
         if (cmd.RecheckLedger == true)

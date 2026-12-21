@@ -184,6 +184,7 @@ public sealed class CloudSpendStore
             Carry(next);
             if (estimateUsd > 0) next.PendingEstimates[id] = estimateUsd;
             _file.Save(next);
+            SaveFailed = false;
             _data = next;
         }
     }
@@ -462,13 +463,16 @@ public sealed class CloudSpendStore
     }
 
     /// <summary>True while the last write of the record failed: what is held in memory is not on disk, and a restart would forget it.</summary>
-    public bool SaveFailed { get; private set; }
+    public bool SaveFailed { get { lock (_gate) return _saveFailed; } private set { lock (_gate) _saveFailed = value; } }
+
+    private bool _saveFailed;
 
     /// <summary>Writes what memory holds once more (the owner freed disk space). True when it reached the disk.</summary>
     public bool RetrySave()
     {
         lock (_gate)
         {
+            if (_file.LoadState is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt) return false;
             SaveQuietly(_data);
             return !SaveFailed;
         }
@@ -520,15 +524,7 @@ public sealed class CloudSpendStore
                 next.Days.Remove(old);
             }
 
-            try
-            {
-                if (_file.LoadState is not (SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt)) _file.Save(next);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
-            {
-                // Keep counting in memory: a failed save must never make the next job look free.
-            }
-
+            SaveQuietly(next); // keeps counting in memory when the write fails, and says so (SaveFailed)
             _data = next;
         }
     }
