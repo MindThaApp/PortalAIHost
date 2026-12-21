@@ -201,22 +201,21 @@ public sealed class CloudSpendStore
             loaded.PendingJobs ??= new();
             Sanitize(loaded);
             loaded.UnresolvedCancels = (loaded.UnresolvedCancels ?? new()).Concat(memory).Distinct().ToList();
-            // Money held only in memory (a write failed, or the file was replaced by an older copy) is never dropped: the larger value wins.
-            foreach (var (day, usd) in _data.Days)
-            {
-                if (!double.IsNaN(usd) && (!loaded.Days.TryGetValue(day, out var onDisk) || double.IsNaN(onDisk) || usd > onDisk)) loaded.Days[day] = usd;
-            }
-
-            loaded.OwedToMonthUsd = Math.Max(loaded.OwedToMonthUsd, _data.OwedToMonthUsd);
-            loaded.PendingEstimates ??= new();
-            foreach (var (id, usd) in _data.PendingEstimates ?? new())
-            {
-                if (!loaded.PendingEstimates.TryGetValue(id, out var onDisk) || usd > onDisk) loaded.PendingEstimates[id] = usd;
-            }
-
+            var held = _data;
             _data = loaded;
-            MigratePending();
-            if (_saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
+            MigratePending(); // the crash estimate of what the file still lists as pending is added once, here
+
+            // Money held only in memory (a write failed, or the file was replaced by an older copy) is never dropped: the larger value wins.
+            // Done after the migration, so an estimate that memory already counted is not added a second time. This assumes one store
+            // object per file (the host creates exactly one); a second writer would be merged by "larger", never summed.
+            var merged = false;
+            foreach (var (day, usd) in held.Days)
+            {
+                if (!double.IsNaN(usd) && (!_data.Days.TryGetValue(day, out var onDisk) || double.IsNaN(onDisk) || usd > onDisk)) { _data.Days[day] = usd; merged = true; }
+            }
+
+            if (held.OwedToMonthUsd > _data.OwedToMonthUsd) { _data.OwedToMonthUsd = held.OwedToMonthUsd; merged = true; }
+            if (merged || _saveFailed) SaveQuietly(_data); // try once more to put what memory holds on disk
         }
     }
 

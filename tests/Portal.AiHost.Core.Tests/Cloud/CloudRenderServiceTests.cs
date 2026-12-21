@@ -946,4 +946,23 @@ public sealed class CloudRenderServiceTests
         Assert.Equal(before + 3.0, fresh.SpentToday(), 6);
         Assert.Equal(3.0, fresh.OwedToMonth(), 6);
     }
+
+    [Fact]
+    public void Reloading_does_not_count_a_crash_estimate_twice_when_memory_already_counted_it()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPending("job-9", 5); // on disk: pending with an estimate of 5
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        var before = rig.Spend.SpentToday();
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            rig.Spend.AddUnresolvedCancel("job-9", 0, 5); // memory counts the ceiling once; the write fails
+            Assert.True(rig.Spend.SaveFailed);
+        }
+
+        rig.Spend.Reload(); // the file still lists job-9 as pending: its estimate must not be added on top of memory's
+        Assert.Equal(before + 5, rig.Spend.SpentToday(), 6);
+        Assert.Equal(5, rig.Spend.OwedToMonth(), 6);
+        Assert.False(rig.Spend.SaveFailed);
+    }
 }
