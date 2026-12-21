@@ -266,6 +266,9 @@ and may be localised later. Each code always comes with the same `type` (OpenAI-
 | 403 | `cloud_routing_blocked` | `permission_error` | no | The routing policy, a missing cloud key or price list, or the monthly cloud cap leaves no place to run the request. The message names the real cause; the user fixes it in the host (Settings, Cloud accounts). |
 | 500 | `interrupted_by_restart` | `server_error` | yes | Only in a job's `error`: the host stopped (crash or restart) while the job was running, or could not queue it again. Start the job again. |
 | 429 | `cloud_cap_reached` | `rate_limit_error` | no | Video jobs only, personal build: a cloud render would pass the per-job or per-day spend cap, so it was refused (`details.reason` is `cap`). Raise the cap in Settings, lower the job, or use `backend: "local"`. |
+| 403 | `confirmation_required_in_host` | `permission_error` | no | `POST /host/video/jobs/{id}/confirm` over HTTP: a cloud job is confirmed by the owner in the Host window only, never by an API caller. |
+| 409 | `price_changed` | `conflict_error` | no | A cloud job's price changed between what the owner was shown and what the Host would charge: nothing was sent; the owner sees the new price and confirms again in the Host window. |
+| 409 | `job_not_awaiting_confirmation` | `conflict_error` | no | The job is not waiting for the owner's confirmation (already confirmed, declined, expired or finished). |
 
 **Streaming errors:** if an error happens after a stream has started (HTTP 200 already sent), the host sends one
 final event `data: {"error":{...}}` and closes the stream **without** `data: [DONE]`.

@@ -24,7 +24,7 @@ public sealed class NonModalDialogsTests
     }
 
     [Fact]
-    public void Only_the_two_KEEP_ContentDialogs_remain_in_PortalAIHost_App()
+    public void Only_the_three_KEEP_ContentDialogs_remain_in_PortalAIHost_App()
     {
         var appDir = AppDir();
         var files = Directory.EnumerateFiles(appDir, "*.*", SearchOption.AllDirectories)
@@ -45,8 +45,10 @@ public sealed class NonModalDialogsTests
             }
         }
 
-        // Exactly 2 KEEP ContentDialogs (ConfirmAsync and ShowApprovalAsync in AppServices.cs); 0 CONVERT dialogs.
-        Assert.Equal(2, instantiations.Count);
+        // Exactly 3 KEEP ContentDialogs in AppServices.cs; 0 CONVERT dialogs. The third is the cloud-render confirmation: it
+        // charges the owner's money, so it must stay a blocking, modal yes/no that nothing else can answer (the owner's explicit
+        // confirmation is the one thing that releases the spend; a non-modal toast could be missed or dismissed by other UI).
+        Assert.Equal(3, instantiations.Count);
         Assert.All(instantiations, rel => Assert.Equal("Services/AppServices.cs", rel));
     }
 
