@@ -695,6 +695,9 @@ public static class CloudFailureReasons
 
     /// <summary>The cancel call to the provider failed: the remote job may still run and bill. The owner must check the provider.</summary>
     public const string CancelFailed = "cancel_failed";
+
+    /// <summary>The spend record could not be read or saved, so the caps cannot be enforced and nothing was sent.</summary>
+    public const string LedgerUnavailable = "ledger_unavailable";
     public const string Disabled = "disabled";
     public const string NoWorkflow = "no_workflow";
 }

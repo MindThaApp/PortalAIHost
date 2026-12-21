@@ -464,7 +464,7 @@ public class CloudSettingsCardViewModelTests
     [Theory]
     [InlineData("locked", CloudPrimaryAction.RecheckLedger, "close any program")]
     [InlineData("newer version", CloudPrimaryAction.RecheckLedger, "Update the Host")]
-    [InlineData("damaged", CloudPrimaryAction.StartNewRecord, "Start a new record")]
+    [InlineData("damaged", CloudPrimaryAction.RecheckLedger, "move the damaged file")]
     public void An_unusable_spend_record_names_its_real_cause_and_offers_the_action_that_can_fix_it(string problem, CloudPrimaryAction action, string words)
     {
         var c = Card(Answer(Facts(ledger: false, problem: problem)));

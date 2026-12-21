@@ -2333,5 +2333,4 @@ Tệp, mô hình và thiết bị đã ghép nối của bạn không bị ảnh
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Tôi đã kiểm tra nhà cung cấp</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kiểm tra lại</value></data>
-  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Bắt đầu bản ghi mới</value></data>
 </root>

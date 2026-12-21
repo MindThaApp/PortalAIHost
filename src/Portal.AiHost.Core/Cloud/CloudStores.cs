@@ -159,34 +159,12 @@ public sealed class CloudSpendStore
         }
     }
 
-    /// <summary>
-    /// The owner chose to start a new record after the old one was found damaged (a copy of the damaged file is kept by the
-    /// settings store). Only a damaged record can be replaced; a locked or newer one never is.
-    /// </summary>
-    public bool StartNewRecord()
-    {
-        lock (_gate)
-        {
-            if (_file.LoadState != SettingsLoadState.Corrupt) return false;
-            try
-            {
-                var fresh = new CloudSpendData();
-                _file.Save(fresh);
-                _data = fresh;
-                return true;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
-            {
-                return false;
-            }
-        }
-    }
-
     /// <summary>Saved BEFORE a request that may start a job: throws when it cannot be written, and then nothing may be sent.</summary>
     public void MarkPendingStrict(string id)
     {
         lock (_gate)
         {
+            if (LedgerProblem is not null) throw new InvalidOperationException("The spend record cannot be used.");
             var next = new CloudSpendData
             {
                 Days = new Dictionary<string, double>(_data.Days),
@@ -265,6 +243,12 @@ public sealed class CloudSpendStore
     private readonly Dictionary<Guid, double> _inFlight = new();
 
     /// <summary>Registers a cloud run that is starting: its cost so far counts against the caps of every other run.</summary>
+    /// <summary>True while a cloud run is in progress.</summary>
+    public bool HasRunInFlight
+    {
+        get { lock (_gate) return _inFlight.Count > 0; }
+    }
+
     /// <summary>Starts a run only when no other cloud run is in progress (one check and one insert under the lock); null otherwise.</summary>
     public Guid? TryBeginExclusiveRun(double reserveUsd)
     {
@@ -369,6 +353,8 @@ public sealed class CloudSpendStore
 
     private void SaveQuietly(CloudSpendData next)
     {
+        // A record that cannot be read, or that is damaged, is never written over (a save would turn "damaged" into "loaded").
+        if (_file.LoadState is SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema or SettingsLoadState.Corrupt) return;
         try
         {
             _file.Save(next);

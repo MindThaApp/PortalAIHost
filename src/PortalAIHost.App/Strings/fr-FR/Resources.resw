@@ -2333,5 +2333,4 @@ Vos fichiers, modèles et appareils associés ne sont pas touchés.</value></dat
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>J'ai vérifié le fournisseur</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Vérifier à nouveau</value></data>
-  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Démarrer un nouveau relevé</value></data>
 </root>

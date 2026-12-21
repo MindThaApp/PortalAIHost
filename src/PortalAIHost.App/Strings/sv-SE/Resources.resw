@@ -2333,5 +2333,4 @@ Dina filer, modeller och parkopplade enheter påverkas inte.</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Jag har kontrollerat leverantören</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Kontrollera igen</value></data>
-  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Starta en ny post</value></data>
 </root>

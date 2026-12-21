@@ -48,9 +48,6 @@ public sealed class CloudSettingsSaveCommand
 
     /// <summary>Read the spend record again after the owner fixed what blocked it.</summary>
     public bool? RecheckLedger { get; init; }
-
-    /// <summary>Start a new spend record because the old one is damaged (a copy is kept).</summary>
-    public bool? StartNewLedger { get; init; }
     public int? IdleCancelSeconds { get; init; }
 }
 
@@ -126,11 +123,6 @@ public static class CloudSettingsApi
             if (cmd.MaxDayUsd is { } day) s.MaxDayUsd = day;
             if (cmd.IdleCancelSeconds is { } idle) s.IdleCancelSeconds = idle;
         });
-        if (cmd.StartNewLedger == true)
-        {
-            service.StartNewLedger();
-        }
-
         if (cmd.RecheckLedger == true)
         {
             service.RecheckLedger();

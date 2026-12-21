@@ -48,8 +48,6 @@ public interface IMonthlyCloudBudget
     /// <summary>Why the record cannot be used ("locked", "newer version", "damaged", "too large"), or null.</summary>
     string? UnusableReason { get; }
 
-    /// <summary>The owner chose a new record after a damaged one; false when the record is not damaged.</summary>
-    bool StartNewRecord();
 
     /// <summary>Reads the record again after the owner fixed what blocked it.</summary>
     void Reload();
@@ -380,7 +378,7 @@ public sealed class CloudRenderService
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {
-                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The spend record could not be saved, so the job was not sent.") { NotAccepted = true };
+                throw new CloudProviderException(CloudFailureReasons.LedgerUnavailable, "The spend record could not be saved, so the job was not sent.") { NotAccepted = true };
             }
 
             try
@@ -397,8 +395,8 @@ public sealed class CloudRenderService
             catch (Exception ex) when (!(ex is CloudProviderException { Reason: CloudFailureReasons.CancelFailed }))
             {
                 // The request may have reached the provider and started a job we never got the id of.
+                _spend.AddUnresolvedCancel(UnknownSubmitId); // the hold first: if only one write lands, it must be this one
                 _spend.ClearPending(placeholder);
-                _spend.AddUnresolvedCancel(UnknownSubmitId);
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed,
                     "The provider did not answer the submit, so a job may be running and billing without being listed here. Check the provider's dashboard.");
             }
@@ -571,15 +569,9 @@ public sealed class CloudRenderService
         return p is null ? null : p.Contains("newer", StringComparison.Ordinal) ? "newer version" : p == "locked" ? "locked" : "damaged";
     }
 
-    /// <summary>The owner chose to start a new record because the old one is damaged (the old file is kept as a copy).</summary>
-    public void StartNewLedger()
-    {
-        _spend.StartNewRecord();
-        _o.Budget?.StartNewRecord();
-    }
-
     public void RecheckLedger()
     {
+        if (_spend.HasRunInFlight) return; // never swap the records under a running job
         _spend.Reload();
         _o.Budget?.Reload();
     }

@@ -27,7 +27,6 @@ public enum CloudPrimaryAction
     TestConnection,
     AcknowledgeCancel,
     RecheckLedger,
-    StartNewRecord,
 }
 
 /// <summary>What the model needs to know. No secrets: only whether a key exists.</summary>
@@ -92,15 +91,13 @@ public static class CloudBackendStateModel
         {
             var ledgerKey = f.UsesFake ? CloudControl.Off("The test provider needs no key.") : CloudControl.On;
             var ledgerEndpoint = f.UsesFake ? CloudControl.Off("The test provider needs no endpoint.") : CloudControl.On;
-            var damaged = f.LedgerProblem == "damaged";
             var line = f.LedgerProblem switch
             {
                 "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced. Update the Host; cloud jobs wait until then.",
-                "damaged" => "The cloud spend record is damaged, so the spending caps cannot be enforced. A copy of the file is kept. Start a new record (today's and this month's cloud spend then count from zero), or restore the file and check again.",
+                "damaged" => "The cloud spend record is damaged, so the spending caps cannot be enforced. Close the Host, move the damaged file (cloud-spend.json or cloud-routing.json in the Host's data folder) to a safe place, start the Host again and check; cloud jobs wait until then.",
                 _ => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced. Cloud jobs wait until it can: close any program that has the Host's data folder open.",
             };
-            return View(CloudBackendState.LedgerUnavailable, line,
-                damaged ? CloudPrimaryAction.StartNewRecord : CloudPrimaryAction.RecheckLedger, damaged ? "Start a new record" : "Check again",
+            return View(CloudBackendState.LedgerUnavailable, line, CloudPrimaryAction.RecheckLedger, "Check again",
                 false, "ledger_unavailable", CloudControl.On, ledgerKey, ledgerEndpoint, CloudControl.On, CloudControl.On);
         }
 

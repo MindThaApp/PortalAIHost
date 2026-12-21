@@ -552,7 +552,7 @@ public sealed class CloudRenderServiceTests
     }
 
     [Fact]
-    public void A_damaged_spend_record_holds_cloud_jobs_until_the_owner_starts_a_new_one()
+    public void A_damaged_spend_record_holds_cloud_jobs_and_is_never_written_over_until_the_owner_moves_it_away()
     {
         using var rig = new CloudRig();
         rig.Spend.AddUnresolvedCancel("job-keep");
@@ -565,22 +565,26 @@ public sealed class CloudRenderServiceTests
         var service = new CloudRenderService(rig.Store, bad, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
             new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1) });
         Assert.Equal(CloudBackendState.LedgerUnavailable, service.State().State);
-        Assert.Equal(CloudPrimaryAction.StartNewRecord, service.State().PrimaryAction);
+        Assert.Equal(CloudPrimaryAction.RecheckLedger, service.State().PrimaryAction);
+        Assert.Throws<InvalidOperationException>(() => bad.MarkPendingStrict("x"));
 
-        service.StartNewLedger();
+        // The damaged file is never written over; the owner moves it away and checks again.
+        bad.AddUnresolvedCancel("job-x");
+        Assert.Equal("{ not json", File.ReadAllText(Path.Combine(rig.Root, CloudSpendStore.FileName)));
+        File.Delete(Path.Combine(rig.Root, CloudSpendStore.FileName));
+        service.RecheckLedger();
         Assert.True(bad.LedgerUsable);
-        Assert.NotEqual(CloudBackendState.LedgerUnavailable, service.State().State);
     }
 
     [Fact]
-    public void A_newer_spend_record_is_never_replaced_by_starting_a_new_one()
+    public void A_newer_spend_record_is_never_written_over()
     {
         using var rig = new CloudRig();
         var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
         File.WriteAllText(path, """{"schema_version":99,"settings":{}}""");
         var store = new CloudSpendStore(rig.Root, rig.Time);
 
-        Assert.False(store.StartNewRecord());
+        store.AddUnresolvedCancel("job-y");
         Assert.False(store.LedgerUsable);
         Assert.Equal("""{"schema_version":99,"settings":{}}""", File.ReadAllText(path));
         Assert.Throws<InvalidOperationException>(() => store.MarkPendingStrict("x"));
@@ -637,6 +641,6 @@ public sealed class CloudRenderServiceTests
 
         Assert.Equal(CloudBackendState.LedgerUnavailable, view.State);
         Assert.False(view.Available);
-        Assert.Equal(reason == "damaged" ? CloudPrimaryAction.StartNewRecord : CloudPrimaryAction.RecheckLedger, view.PrimaryAction);
+        Assert.Equal(CloudPrimaryAction.RecheckLedger, view.PrimaryAction);
     }
 }

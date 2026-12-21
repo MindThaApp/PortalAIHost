@@ -76,21 +76,15 @@ public sealed class CloudSpendStoreGuardTests : IDisposable
     }
 
     [Fact]
-    public void Starting_a_new_record_replaces_only_a_damaged_file_and_the_copy_is_kept_once()
+    public void A_damaged_file_is_copied_once_and_never_replaced_even_after_many_checks()
     {
         File.WriteAllText(FilePath, "{ not json");
         var store = new CloudSpendStore(_dir.Path);
         store.Reload();
         store.Reload();
+        store.SetPolicy(RoutingPolicy.CloudFirst);
+
         Assert.Single(Directory.GetFiles(_dir.Path, "*.unreadable.bak*"));
-
-        Assert.True(store.StartNewRecord());
-        Assert.True(store.LedgerUsable);
-        Assert.True(store.SetMonthlyCap(5));
-
-        File.WriteAllText(FilePath, """{"schema_version":9,"monthly_cap":3}""");
-        var newer = new CloudSpendStore(_dir.Path);
-        Assert.False(newer.StartNewRecord());
-        Assert.Equal("""{"schema_version":9,"monthly_cap":3}""", File.ReadAllText(FilePath));
+        Assert.Equal("{ not json", File.ReadAllText(FilePath));
     }
 }
