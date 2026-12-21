@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
@@ -20,6 +21,23 @@ public sealed class ReplicateProvider : ICloudRenderProvider
     public const string DeliveryHost = "replicate.delivery";
     public const int MaxOutputBytes = 256 * 1024 * 1024;
     private const int MaxResponseBytes = 64 * 1024 * 1024;
+
+    private readonly record struct InputFieldNames(string Frames, string Fps, string Steps);
+
+    // Documented default input keys for bare version ids and unmapped owner/name slugs.
+    private static readonly InputFieldNames DefaultInputFields = new("num_frames", "fps", "num_inference_steps");
+
+    private static readonly FrozenDictionary<string, InputFieldNames> ModelInputFields =
+        new Dictionary<string, InputFieldNames>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["wavespeedai/wan-2.1-t2v-480p"] = new("num_frames", "frames_per_second", "sample_steps"),
+            ["wavespeedai/wan-2.1-i2v-480p"] = new("num_frames", "frames_per_second", "sample_steps"),
+            ["wan-video/wan-2.2-5b-fast"] = new("num_frames", "frames_per_second", "num_inference_steps"),
+            ["wan-video/wan-2.2-t2v-fast"] = new("num_frames", "frames_per_second", "num_inference_steps"),
+            ["wan-video/wan-2.2-i2v-fast"] = new("num_frames", "frames_per_second", "num_inference_steps"),
+            ["lightricks/ltx-video"] = new("length", "fps", "steps"),
+            ["cuuupid/cogvideox-5b"] = new("num_frames", "fps", "steps"),
+        }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     private readonly HttpClient _http;
     private readonly Func<string?> _key;
@@ -50,7 +68,7 @@ public sealed class ReplicateProvider : ICloudRenderProvider
     public double? PricePerGpuSecondUsd { get; }
 
     /// <summary>Accepts either a model (<c>owner/name</c>), <c>owner/name:version</c>, or a version id.</summary>
-    public static bool IsValidModelOrVersion(string? value) => TryParseModelOrVersion(value, out _, out _);
+    public static bool IsValidModelOrVersion(string? value) => TryParseModelOrVersion(value, out _, out _, out _);
 
     public static bool IsValidPredictionId(string? id) =>
         !string.IsNullOrEmpty(id) && id.Length <= 128 && id.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
@@ -64,7 +82,7 @@ public sealed class ReplicateProvider : ICloudRenderProvider
 
     public async Task<string> SubmitAsync(CloudRenderRequest request, CancellationToken ct)
     {
-        if (!TryParseModelOrVersion(_modelOrVersion, out var ownerModelPath, out var version))
+        if (!TryParseModelOrVersion(_modelOrVersion, out var ownerModelPath, out var version, out var modelSlug))
         {
             throw new CloudProviderException(CloudFailureReasons.NoEndpoint, "The Replicate model or version is not valid.")
             {
@@ -72,14 +90,15 @@ public sealed class ReplicateProvider : ICloudRenderProvider
             };
         }
 
+        var fields = ResolveInputFields(modelSlug);
         var input = new JsonObject
         {
             ["prompt"] = request.Prompt,
             ["width"] = request.Width,
             ["height"] = request.Height,
-            ["num_frames"] = request.Frames,
-            ["fps"] = request.Fps,
-            ["num_inference_steps"] = request.Steps,
+            [fields.Frames] = request.Frames,
+            [fields.Fps] = request.Fps,
+            [fields.Steps] = request.Steps,
         };
         if (request.Images.Count > 0)
         {
@@ -503,10 +522,20 @@ public sealed class ReplicateProvider : ICloudRenderProvider
         };
     }
 
-    private static bool TryParseModelOrVersion(string? value, out string? ownerModelPath, out string? version)
+    private static InputFieldNames ResolveInputFields(string? modelSlug) =>
+        !string.IsNullOrEmpty(modelSlug) && ModelInputFields.TryGetValue(modelSlug, out var mapped)
+            ? mapped
+            : DefaultInputFields;
+
+    private static bool TryParseModelOrVersion(
+        string? value,
+        out string? ownerModelPath,
+        out string? version,
+        out string? modelSlug)
     {
         ownerModelPath = null;
         version = null;
+        modelSlug = null;
         if (string.IsNullOrWhiteSpace(value))
         {
             return false;
@@ -522,11 +551,12 @@ public sealed class ReplicateProvider : ICloudRenderProvider
 
             var modelPart = value[..colon];
             var versionPart = value[(colon + 1)..];
-            if (!TryParseOwnerModel(modelPart, out _) || !IsValidIdSegment(versionPart))
+            if (!TryParseOwnerModel(modelPart, out var normalizedModel) || !IsValidIdSegment(versionPart))
             {
                 return false;
             }
 
+            modelSlug = normalizedModel;
             version = versionPart;
             return true;
         }
@@ -539,6 +569,7 @@ public sealed class ReplicateProvider : ICloudRenderProvider
             }
 
             ownerModelPath = normalized;
+            modelSlug = normalized;
             return true;
         }
 

@@ -378,6 +378,96 @@ public sealed class ReplicateProviderTests
             provider.SubmitAsync(CloudRig.Request(), cts.Token));
     }
 
+    [Theory]
+    [InlineData("wavespeedai/wan-2.1-t2v-480p", "num_frames", "frames_per_second", "sample_steps")]
+    [InlineData("wavespeedai/wan-2.1-i2v-480p", "num_frames", "frames_per_second", "sample_steps")]
+    [InlineData("wan-video/wan-2.2-5b-fast", "num_frames", "frames_per_second", "num_inference_steps")]
+    [InlineData("wan-video/wan-2.2-t2v-fast", "num_frames", "frames_per_second", "num_inference_steps")]
+    [InlineData("wan-video/wan-2.2-i2v-fast", "num_frames", "frames_per_second", "num_inference_steps")]
+    [InlineData("lightricks/ltx-video", "length", "fps", "steps")]
+    [InlineData("cuuupid/cogvideox-5b", "num_frames", "fps", "steps")]
+    public async Task Submit_maps_input_field_names_per_model_slug(
+        string modelSlug,
+        string expectedFramesKey,
+        string expectedFpsKey,
+        string expectedStepsKey)
+    {
+        var (p, h) = Make(modelOrVersion: modelSlug);
+
+        await p.SubmitAsync(CloudRig.Request(), CancellationToken.None);
+
+        var call = Assert.Single(h.Calls);
+        Assert.Equal($"/v1/models/{modelSlug}/predictions", call.Path);
+        using var doc = JsonDocument.Parse(call.Body);
+        var input = doc.RootElement.GetProperty("input");
+
+        Assert.Equal(33, input.GetProperty(expectedFramesKey).GetInt32());
+        Assert.Equal(16, input.GetProperty(expectedFpsKey).GetInt32());
+        Assert.Equal(8, input.GetProperty(expectedStepsKey).GetInt32());
+
+        if (expectedFramesKey != "num_frames")
+        {
+            Assert.False(input.TryGetProperty("num_frames", out _));
+        }
+
+        if (expectedFpsKey != "fps")
+        {
+            Assert.False(input.TryGetProperty("fps", out _));
+        }
+
+        if (expectedStepsKey != "num_inference_steps")
+        {
+            Assert.False(input.TryGetProperty("num_inference_steps", out _));
+        }
+    }
+
+    [Fact]
+    public async Task Unknown_model_slug_uses_default_input_field_names()
+    {
+        var (p, h) = Make(modelOrVersion: "example/custom-video-model");
+
+        await p.SubmitAsync(CloudRig.Request(), CancellationToken.None);
+
+        var call = Assert.Single(h.Calls);
+        Assert.Equal("/v1/models/example/custom-video-model/predictions", call.Path);
+        using var doc = JsonDocument.Parse(call.Body);
+        var input = doc.RootElement.GetProperty("input");
+        Assert.Equal(33, input.GetProperty("num_frames").GetInt32());
+        Assert.Equal(16, input.GetProperty("fps").GetInt32());
+        Assert.Equal(8, input.GetProperty("num_inference_steps").GetInt32());
+    }
+
+    [Fact]
+    public async Task Model_slug_mapping_is_case_insensitive_and_applies_with_version_suffix()
+    {
+        var (modelProvider, modelHandler) = Make(modelOrVersion: "Lightricks/LTX-Video");
+        await modelProvider.SubmitAsync(CloudRig.Request(), CancellationToken.None);
+
+        var modelCall = Assert.Single(modelHandler.Calls);
+        Assert.Equal("/v1/models/Lightricks/LTX-Video/predictions", modelCall.Path);
+        using (var doc = JsonDocument.Parse(modelCall.Body))
+        {
+            var input = doc.RootElement.GetProperty("input");
+            Assert.Equal(33, input.GetProperty("length").GetInt32());
+            Assert.Equal(16, input.GetProperty("fps").GetInt32());
+            Assert.Equal(8, input.GetProperty("steps").GetInt32());
+        }
+
+        var (versionProvider, versionHandler) = Make(modelOrVersion: $"lightricks/ltx-video:{DefaultVersion}");
+        await versionProvider.SubmitAsync(CloudRig.Request(), CancellationToken.None);
+
+        var versionCall = Assert.Single(versionHandler.Calls);
+        Assert.Equal("/v1/predictions", versionCall.Path);
+        using (var doc = JsonDocument.Parse(versionCall.Body))
+        {
+            Assert.Equal(DefaultVersion, doc.RootElement.GetProperty("version").GetString());
+            var input = doc.RootElement.GetProperty("input");
+            Assert.Equal(33, input.GetProperty("length").GetInt32());
+            Assert.Equal(16, input.GetProperty("fps").GetInt32());
+            Assert.Equal(8, input.GetProperty("steps").GetInt32());
+        }
+    }
+
     private sealed class SlowBodyHandler(bool bareOperationCanceled) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
