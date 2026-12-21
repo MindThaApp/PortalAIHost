@@ -26,8 +26,9 @@ public enum RouteReason
 public enum RouteAction { None, AddCloudKey, SetPrices, RaiseCap, ChangePolicy, StartLocalModel, CheckLedgerAgain }
 
 /// <summary>
-/// Texts for a spend record that cannot be read (<see cref="CloudSpendStore.UnusableReason"/>). One status line per
-/// cause; the fix is always the same action: read the file again.
+/// The one source of text for a spend record that cannot be used (<c>UnusableReason</c> of either spend store). One
+/// sentence per cause, shared by the cloud video card (<see cref="CauseLine"/>) and cloud routing
+/// (<see cref="StatusLine"/>, the same sentence plus what that means for requests). The fix is always "Check again".
 /// </summary>
 public static class CloudLedgerText
 {
@@ -37,17 +38,25 @@ public static class CloudLedgerText
     public const string CheckAgainLabel = "Check again";
 
     public const string CheckAgainTooltip =
-        "Read the cloud spend record again, after closing the program that holds it, or after moving a damaged file out of the data folder and restarting. Local models keep working.";
+        "Read the cloud spend record again, after closing the program that holds it or moving a damaged file out of the data folder. Local models keep working.";
 
-    public static string StatusLine(string? reason) => reason switch
+    private const string RoutingSuffix = " Until then cloud requests are refused. Local requests are not affected.";
+
+    /// <summary>The cause and its fix. <paramref name="file"/> is the file name of the record (named for a damaged file).</summary>
+    public static string CauseLine(string? reason, string? file = null)
     {
-        "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced and cloud requests are paused. Update the Host. Local requests are not affected.",
-        "damaged" => "The cloud spend record is damaged, so the spending caps cannot be enforced and cloud requests are paused. Move the file out of the Host's data folder, restart the Host, then check again. Local requests are not affected.",
-        "too large" => "The cloud spend record is too large to read safely, so the spending caps cannot be enforced and cloud requests are paused. Move the file out of the Host's data folder, restart the Host, then check again. Local requests are not affected.",
-        "locked" => "The cloud spend record is locked and cannot be read or saved, so the spending caps cannot be enforced and cloud requests are paused. Close any program that has the Host's data folder open, then check again. Local requests are not affected.",
-        null or "" => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced and cloud requests are paused. Check again in a moment. Local requests are not affected.",
-        _ => $"The cloud spend record cannot be used ({reason}), so the spending caps cannot be enforced and cloud requests are paused. Check again in a moment. Local requests are not affected.",
-    };
+        var name = string.IsNullOrEmpty(file) ? "cloud-spend.json or cloud-routing.json" : file;
+        return reason switch
+        {
+            "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced. Update the Host; cloud jobs wait until then.",
+            "damaged" => $"The cloud spend record ({name}) is damaged, so the spending caps cannot be enforced. Check the provider's dashboard for running jobs first: anything recorded in that file is no longer counted. Then move the file out of the Host's data folder and choose Check again.",
+            "too large" => $"The cloud spend record ({name}) is too large to read safely, so the spending caps cannot be enforced. Check the provider's dashboard for running jobs first: anything recorded in that file is no longer counted. Then move the file out of the Host's data folder and choose Check again.",
+            _ => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced. Cloud jobs wait until it can: close any program that has the Host's data folder open.",
+        };
+    }
+
+    /// <summary>The routing status line and error message: the cause line plus what it means for requests.</summary>
+    public static string StatusLine(string? reason, string? file = CloudSpendStore.FileName) => CauseLine(reason, file) + RoutingSuffix;
 }
 
 /// <summary>A cloud account that could take the request, with the use it would cost.</summary>

@@ -94,8 +94,15 @@ public sealed class CloudLedgerRoutingTests : IDisposable
         Assert.Equal(ErrorCodes.CloudRoutingBlocked, ex.Code);
         Assert.Equal(CloudLedgerText.ErrorParam, ex.Param);
         Assert.Equal(CloudLedgerText.StatusLine(reason), ex.Message);
-        Assert.Contains(reason, ex.Message);
+        Assert.Contains(reason switch
+        {
+            "newer version" => "Update the Host",
+            "damaged" => "provider's dashboard",
+            "too large" => "too large",
+            _ => "close any program",
+        }, ex.Message);
         Assert.Contains("Local requests are not affected", ex.Message);
+        Assert.StartsWith(CloudLedgerText.CauseLine(reason, CloudSpendStore.FileName), ex.Message);
         Assert.Equal(0, cloud.Calls);
         Assert.Equal(RouteReason.CloudBlockedLedgerUnreadable, svc.LastDecision!.Reason);
         Assert.Equal(RouteAction.CheckLedgerAgain, svc.LastDecision.PrimaryAction);
@@ -105,9 +112,10 @@ public sealed class CloudLedgerRoutingTests : IDisposable
     [Fact]
     public void Each_cause_has_its_own_status_line()
     {
-        var lines = new[] { "newer version", "damaged", "too large", "locked" }.Select(CloudLedgerText.StatusLine).ToList();
+        var lines = new[] { "newer version", "damaged", "too large", "locked" }.Select(r => CloudLedgerText.StatusLine(r)).ToList();
         Assert.Equal(lines.Count, lines.Distinct().Count());
-        Assert.All(lines, l => Assert.Contains("cloud requests are paused", l));
+        Assert.All(lines, l => Assert.Contains("cloud requests are refused", l));
+        Assert.Contains(CloudSpendStore.FileName, CloudLedgerText.StatusLine("damaged"));
     }
 
     [Fact]
@@ -133,11 +141,12 @@ public sealed class CloudLedgerRoutingTests : IDisposable
         var before = File.ReadAllBytes(FilePath);
         var svc = Service(new Recorder());
 
-        var a = Assert.Throws<ApiException>(() => svc.SetPolicy(RoutingPolicy.LocalOnly));
+        Assert.False(svc.SetPolicy(RoutingPolicy.LocalOnly));
+        Assert.Equal(CloudLedgerText.StatusLine("newer version"), svc.LedgerBlockedLine);
         var b = Assert.Throws<ApiException>(() => svc.SetMonthlyCap(50m));
 
-        Assert.Equal(ErrorCodes.CloudRoutingBlocked, a.Code);
         Assert.Equal(ErrorCodes.CloudRoutingBlocked, b.Code);
+        Assert.Equal(CloudLedgerText.ErrorParam, b.Param);
         Assert.Equal(CloudLedgerText.StatusLine("newer version"), b.Message);
         Assert.Equal(before, File.ReadAllBytes(FilePath));
     }
@@ -166,7 +175,8 @@ public sealed class CloudLedgerRoutingTests : IDisposable
         Assert.Equal(CloudAccountsStateKind.LedgerUnreadable, state.Kind);
         Assert.Equal(RouteAction.CheckLedgerAgain, state.PrimaryAction);
         Assert.DoesNotContain("monthly cap", state.StatusLine);
-        Assert.Contains("locked", state.StatusLine);
+        Assert.Contains("close any program", state.StatusLine);
+        Assert.Equal(CloudLedgerText.StatusLine("locked"), state.StatusLine);
     }
 
     [Fact]
