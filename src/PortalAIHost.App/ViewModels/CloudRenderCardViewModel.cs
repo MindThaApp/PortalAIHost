@@ -62,6 +62,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
     public bool EndpointBoxEnabled => Card.EndpointBoxEnabled && !Busy;
     public bool CanSaveEndpoint => Card.CanSaveEndpoint && !Busy;
     public bool CapsEnabled => Card.CapsEnabled && !Busy;
+    public bool MaxMonthEnabled => Card.MaxMonthEnabled && !Busy;
     public bool CanSaveCaps => Card.CanSaveCaps && !Busy;
     public bool CanTest => Card.CanTest && !Busy;
     public bool CanRunPrimary => Card.ShowPrimary && !Busy;
@@ -130,7 +131,7 @@ public sealed partial class CloudRenderCardViewModel : ObservableObject
         foreach (var name in new[]
         {
             nameof(NotBusy), nameof(SwitchEnabled), nameof(KeyBoxEnabled), nameof(CanSaveKey), nameof(CanClearKey), nameof(EndpointBoxEnabled),
-            nameof(CanSaveEndpoint), nameof(CapsEnabled), nameof(CanSaveCaps), nameof(CanTest), nameof(CanRunPrimary), nameof(ShowPrimary),
+            nameof(CanSaveEndpoint), nameof(CapsEnabled), nameof(MaxMonthEnabled), nameof(CanSaveCaps), nameof(CanTest), nameof(CanRunPrimary), nameof(ShowPrimary),
             nameof(SwitchTip), nameof(KeyTip), nameof(SaveKeyTip), nameof(ClearKeyTip), nameof(EndpointTip), nameof(SaveEndpointTip),
             nameof(CapsTip), nameof(MaxMonthTip), nameof(SaveCapsTip), nameof(TestTip), nameof(PrimaryLabel), nameof(PrimaryGlyph),
         })
