@@ -37,15 +37,16 @@ public static class CloudLedgerText
     public const string CheckAgainLabel = "Check again";
 
     public const string CheckAgainTooltip =
-        "Read the cloud spend record again, after closing the program that holds it or restoring a good copy. Local models keep working.";
+        "Read the cloud spend record again, after closing the program that holds it, or after moving a damaged file out of the data folder and restarting. Local models keep working.";
 
     public static string StatusLine(string? reason) => reason switch
     {
-        "newer version" => "The cloud spend record was saved by a newer version of Portal AI Host and cannot be read, so cloud requests are paused. Local requests are not affected.",
-        "damaged" => "The cloud spend record is damaged and cannot be read, so cloud requests are paused. Local requests are not affected.",
-        "too large" => "The cloud spend record is too large to read safely, so cloud requests are paused. Local requests are not affected.",
-        "locked" => "The cloud spend record is locked by another program and cannot be read, so cloud requests are paused. Local requests are not affected.",
-        _ => $"The cloud spend record cannot be read ({reason}), so cloud requests are paused. Local requests are not affected.",
+        "newer version" => "The cloud spend record was written by a newer version of the Host, so the spending caps cannot be enforced and cloud requests are paused. Update the Host. Local requests are not affected.",
+        "damaged" => "The cloud spend record is damaged, so the spending caps cannot be enforced and cloud requests are paused. Move the file out of the Host's data folder, restart the Host, then check again. Local requests are not affected.",
+        "too large" => "The cloud spend record is too large to read safely, so the spending caps cannot be enforced and cloud requests are paused. Move the file out of the Host's data folder, restart the Host, then check again. Local requests are not affected.",
+        "locked" => "The cloud spend record is locked and cannot be read or saved, so the spending caps cannot be enforced and cloud requests are paused. Close any program that has the Host's data folder open, then check again. Local requests are not affected.",
+        null or "" => "The cloud spend record cannot be read or saved, so the spending caps cannot be enforced and cloud requests are paused. Check again in a moment. Local requests are not affected.",
+        _ => $"The cloud spend record cannot be used ({reason}), so the spending caps cannot be enforced and cloud requests are paused. Check again in a moment. Local requests are not affected.",
     };
 }
 
