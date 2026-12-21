@@ -393,6 +393,8 @@ public static class ControlTypes
     public const string CloudRoutingSetPolicy = "cloud_routing.set_policy";
     /// <summary>Sets the monthly cap (must be above zero). Payload <see cref="CloudRoutingCapCommand"/>; answers <see cref="CloudRoutingInfo"/>.</summary>
     public const string CloudRoutingSetCap = "cloud_routing.set_cap";
+    /// <summary>The "Check again" action: reads the cloud spend record again. No payload; answers <see cref="CloudRoutingInfo"/>.</summary>
+    public const string CloudRoutingCheckLedger = "cloud_routing.check_ledger";
     public const string PeerHostsGet = "peers.get";
     public const string PeerHostsPair = "peers.pair";
     public const string PeerHostsRemove = "peers.remove";
@@ -1984,10 +1986,12 @@ public sealed class CloudRoutingInfo
     public string Policy { get; set; } = "local_first";
     public decimal MonthlyCap { get; set; }
     public decimal SpentThisMonth { get; set; }
-    /// <summary>local_only, no_keys, prices_missing, paused, warning or ready.</summary>
+    /// <summary>ledger_unreadable, local_only, no_keys, prices_missing, paused, warning or ready.</summary>
     public string State { get; set; } = "no_keys";
+    /// <summary>Why the cloud spend record cannot be read ("newer version", "damaged", "too large" or "locked"); null when it can.</summary>
+    public string? LedgerProblem { get; set; }
     public string StatusLine { get; set; } = "";
-    /// <summary>none, add_cloud_key, set_prices, raise_cap, change_policy or start_local_model.</summary>
+    /// <summary>none, add_cloud_key, set_prices, raise_cap, change_policy, start_local_model or check_ledger_again.</summary>
     public string PrimaryAction { get; set; } = "none";
     public string PrimaryActionLabel { get; set; } = "";
     public string PrimaryActionTooltip { get; set; } = "";

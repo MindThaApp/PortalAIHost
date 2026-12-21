@@ -16,6 +16,8 @@ public enum CloudAccountsStateKind
     /// <summary>At or above 80% of the cap.</summary>
     Warning,
     Ready,
+    /// <summary>The policy, cap and spend record cannot be read (newer version, damaged, too large or locked): cloud is refused.</summary>
+    LedgerUnreadable,
 }
 
 /// <summary>What the panel shows and which controls work right now.</summary>
@@ -45,6 +47,15 @@ public static class CloudAccountsStateBuilder
         var cap = store.MonthlyCap;
         string M(decimal d) => currencySymbol + d.ToString("0.00", CultureInfo.InvariantCulture);
         var anyKey = rows.Any(r => r.HasKey);
+
+        // Checked first: the policy and cap shown would be defaults, not the owner's, so they cannot be edited either
+        // (a save would be refused to keep the file on disk untouched).
+        if (!store.LedgerUsable)
+        {
+            return new(CloudAccountsStateKind.LedgerUnreadable, CloudLedgerText.StatusLine(store.UnusableReason),
+                RouteAction.CheckLedgerAgain, CloudLedgerText.CheckAgainLabel, CloudLedgerText.CheckAgainTooltip,
+                PolicyPickerEnabled: false, CapEditorEnabled: false, rows);
+        }
 
         if (store.Policy == RoutingPolicy.LocalOnly)
         {

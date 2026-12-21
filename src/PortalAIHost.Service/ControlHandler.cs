@@ -247,7 +247,9 @@ internal sealed class ControlHandler(HostShell shell)
 
                 if (!routing.SetPolicy(policy))
                 {
-                    throw new ApiException(ErrorCodes.CloudRoutingBlocked, "The cloud spend record cannot be used, so the routing policy was not changed. Open the cloud settings to see why.");
+                    throw new ApiException(ErrorCodes.CloudRoutingBlocked,
+                        "The routing policy was not changed. " + (routing.LedgerBlockedLine ?? "The cloud spend record cannot be used."),
+                        Portal.AiHost.Core.Routing.CloudLedgerText.ErrorParam);
                 }
                 return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
             }
@@ -258,6 +260,9 @@ internal sealed class ControlHandler(HostShell shell)
                 routing.SetMonthlyCap(Payload(r, AiHostJsonContext.Default.CloudRoutingCapCommand)!.MonthlyCap);
                 return Ok(id, routing.GetInfo(), AiHostJsonContext.Default.CloudRoutingInfo);
             }
+
+            case ControlTypes.CloudRoutingCheckLedger:
+                return Ok(id, CloudRouting(runtime).CheckLedgerAgain(), AiHostJsonContext.Default.CloudRoutingInfo);
 
             case ControlTypes.PeerHostsGet:
                 return Ok(id, PeerHosts(runtime).GetListing(), AiHostJsonContext.Default.PeerHostListing);

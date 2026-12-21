@@ -18,10 +18,36 @@ public enum RouteReason
     CloudBlockedCapPaused,
     CloudBlockedWouldExceedCap,
     NoLocalNoCloud,
+    /// <summary>The policy, cap and spend record cannot be read, so no cloud call may run.</summary>
+    CloudBlockedLedgerUnreadable,
 }
 
 /// <summary>The one button that fixes the current state.</summary>
-public enum RouteAction { None, AddCloudKey, SetPrices, RaiseCap, ChangePolicy, StartLocalModel }
+public enum RouteAction { None, AddCloudKey, SetPrices, RaiseCap, ChangePolicy, StartLocalModel, CheckLedgerAgain }
+
+/// <summary>
+/// Texts for a spend record that cannot be read (<see cref="CloudSpendStore.UnusableReason"/>). One status line per
+/// cause; the fix is always the same action: read the file again.
+/// </summary>
+public static class CloudLedgerText
+{
+    /// <summary>The <c>param</c> of a <c>cloud_routing_blocked</c> error caused by the spend record.</summary>
+    public const string ErrorParam = "cloud_spend_record";
+
+    public const string CheckAgainLabel = "Check again";
+
+    public const string CheckAgainTooltip =
+        "Read the cloud spend record again, after closing the program that holds it or restoring a good copy. Local models keep working.";
+
+    public static string StatusLine(string? reason) => reason switch
+    {
+        "newer version" => "The cloud spend record was saved by a newer version of Portal AI Host and cannot be read, so cloud requests are paused. Local requests are not affected.",
+        "damaged" => "The cloud spend record is damaged and cannot be read, so cloud requests are paused. Local requests are not affected.",
+        "too large" => "The cloud spend record is too large to read safely, so cloud requests are paused. Local requests are not affected.",
+        "locked" => "The cloud spend record is locked by another program and cannot be read, so cloud requests are paused. Local requests are not affected.",
+        _ => $"The cloud spend record cannot be read ({reason}), so cloud requests are paused. Local requests are not affected.",
+    };
+}
 
 /// <summary>A cloud account that could take the request, with the use it would cost.</summary>
 public sealed record CloudCandidate(string ProviderId, CloudUsage Usage);
@@ -84,6 +110,13 @@ public sealed class CloudRoutePlanner(CloudSpendStore store, ICloudKeyAvailabili
 
     private RouteDecision TryCloud(RouteRequest r, SpendLevel level, RouteReason ok)
     {
+        // Money first: without a trustworthy cap and spend record no cloud call may run, whatever else is set.
+        if (!store.LedgerUsable)
+        {
+            return Blocked(RouteReason.CloudBlockedLedgerUnreadable, level, RouteAction.CheckLedgerAgain,
+                CloudLedgerText.StatusLine(store.UnusableReason));
+        }
+
         var withKey = r.Candidates.Where(c => keys.HasKey(c.ProviderId)).ToList();
         if (withKey.Count == 0)
         {

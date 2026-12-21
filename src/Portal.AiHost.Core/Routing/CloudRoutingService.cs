@@ -35,12 +35,34 @@ public sealed class CloudRoutingService(
 
     public bool SetPolicy(RoutingPolicy policy) => store.SetPolicy(policy);
 
-    /// <summary>Saves the cap. Zero, negative and absurd amounts are refused with <c>invalid_request</c>.</summary>
+    /// <summary>The per-cause line for an unusable spend record, for errors that refuse a change; null when usable.</summary>
+    public string? LedgerBlockedLine => store.LedgerUsable ? null : CloudLedgerText.StatusLine(store.UnusableReason);
+
+    /// <summary>
+    /// Saves the cap. Zero, negative and absurd amounts are refused with <c>invalid_request</c>; any change is refused
+    /// with <c>cloud_routing_blocked</c> while the spend record cannot be read.
+    /// </summary>
     public void SetMonthlyCap(decimal cap)
     {
+        ThrowIfLedgerUnreadable();
         if (!store.SetMonthlyCap(cap))
         {
             throw new ApiException(ErrorCodes.InvalidRequest, "The monthly cap must be above zero.", "monthly_cap");
+        }
+    }
+
+    /// <summary>The "Check again" action: reads the spend record again. A repaired or restored file is used at once.</summary>
+    public CloudRoutingInfo CheckLedgerAgain()
+    {
+        store.Reload();
+        return GetInfo();
+    }
+
+    private void ThrowIfLedgerUnreadable()
+    {
+        if (!store.LedgerUsable)
+        {
+            throw new ApiException(ErrorCodes.CloudRoutingBlocked, LedgerBlockedLine!, CloudLedgerText.ErrorParam);
         }
     }
 
@@ -99,8 +121,10 @@ public sealed class CloudRoutingService(
                 CloudAccountsStateKind.PricesMissing => "prices_missing",
                 CloudAccountsStateKind.Paused => "paused",
                 CloudAccountsStateKind.Warning => "warning",
+                CloudAccountsStateKind.LedgerUnreadable => "ledger_unreadable",
                 _ => "ready",
             },
+            LedgerProblem = store.UnusableReason,
             StatusLine = s.StatusLine,
             PrimaryAction = s.PrimaryAction switch
             {
@@ -109,6 +133,7 @@ public sealed class CloudRoutingService(
                 RouteAction.RaiseCap => "raise_cap",
                 RouteAction.ChangePolicy => "change_policy",
                 RouteAction.StartLocalModel => "start_local_model",
+                RouteAction.CheckLedgerAgain => "check_ledger_again",
                 _ => "none",
             },
             PrimaryActionLabel = s.PrimaryActionLabel,

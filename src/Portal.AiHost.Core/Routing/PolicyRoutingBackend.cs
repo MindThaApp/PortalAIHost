@@ -45,7 +45,8 @@ public sealed class PolicyRoutingBackend(
                 store.Record(decision.ProviderId!, decision.Estimate ?? 0m);
                 return;
             default:
-                throw new ApiException(BlockedCode, decision.StatusLine);
+                throw new ApiException(BlockedCode, decision.StatusLine,
+                    decision.Reason == RouteReason.CloudBlockedLedgerUnreadable ? CloudLedgerText.ErrorParam : null);
         }
     }
 }
