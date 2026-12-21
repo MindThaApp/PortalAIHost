@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Net;
 using System.Text;
+using System.Text.Json;
 using Portal.AiHost.Core.Cloud;
 using Portal.AiHost.Core.Tests.Backends;
 using Portal.AiHost.Core.Backends;
@@ -64,6 +65,94 @@ internal sealed class ScriptedRunPod : HttpMessageHandler
             var exec = status == "IN_QUEUE" ? 0 : ExecutionMsPerStatus * n;
             var output = status == "COMPLETED" ? OutputJson ?? "null" : "null";
             return Json(HttpStatusCode.OK, $$"""{"id":"job-1","status":"{{status}}","executionTime":{{exec.ToString(System.Globalization.CultureInfo.InvariantCulture)}},"output":{{output}}}""");
+        }
+
+        return Json(HttpStatusCode.NotFound, "{}");
+    }
+
+    public int CallsTo(string part) { lock (Calls) { return Calls.Count(c => c.Path.Contains(part, StringComparison.Ordinal)); } }
+
+    private static HttpResponseMessage Json(HttpStatusCode code, string json) =>
+        new(code) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+}
+
+/// <summary>A scripted Replicate API: no network. Records every request (path, method, body, auth) and never sees a real key.</summary>
+internal sealed class ScriptedReplicate : HttpMessageHandler
+{
+    public ConcurrentQueue<string> Statuses { get; } = new();
+    public string FinalStatus { get; set; } = "succeeded";
+    public double? PredictTimeSeconds { get; set; }
+    public string? OutputJson { get; set; }
+    public string? ErrorText { get; set; }
+    public Action? OnDownload { get; set; }
+    public Action? OnCancel { get; set; }
+    public HttpStatusCode CreateStatus { get; set; } = HttpStatusCode.Created;
+    public HttpStatusCode GetStatus { get; set; } = HttpStatusCode.OK;
+    public HttpStatusCode CancelStatus { get; set; } = HttpStatusCode.OK;
+    public HttpStatusCode DownloadStatus { get; set; } = HttpStatusCode.OK;
+    public byte[]? DownloadBytes { get; set; }
+    public string DownloadContentType { get; set; } = "video/mp4";
+    public string PredictionId { get; set; } = "pred-1";
+    public List<(HttpMethod Method, string Path, string Body, string? Auth)> Calls { get; } = [];
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var body = request.Content is null ? "" : await request.Content.ReadAsStringAsync(ct);
+        lock (Calls)
+        {
+            Calls.Add((request.Method, request.RequestUri!.AbsolutePath, body, request.Headers.Authorization?.ToString()));
+        }
+
+        var host = request.RequestUri!.Host;
+        var path = request.RequestUri.AbsolutePath;
+
+        if (string.Equals(host, "replicate.delivery", StringComparison.OrdinalIgnoreCase) ||
+            host.EndsWith(".replicate.delivery", StringComparison.OrdinalIgnoreCase))
+        {
+            OnDownload?.Invoke();
+            var payload = DownloadBytes;
+            if (payload is null)
+            {
+                payload = new byte[64];
+                Encoding.ASCII.GetBytes("ftypisom").CopyTo(payload, 4);
+            }
+
+            var content = new ByteArrayContent(payload);
+            content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(DownloadContentType);
+            return new HttpResponseMessage(DownloadStatus) { Content = content };
+        }
+
+        if (request.Method == HttpMethod.Post &&
+            (path == "/v1/predictions" || (path.StartsWith("/v1/models/", StringComparison.Ordinal) && path.EndsWith("/predictions", StringComparison.Ordinal))))
+        {
+            return Json(CreateStatus, CreateStatus is HttpStatusCode.OK or HttpStatusCode.Created
+                ? $$"""{"id":"{{PredictionId}}","status":"starting"}"""
+                : "{}");
+        }
+
+        if (request.Method == HttpMethod.Post && path.StartsWith("/v1/predictions/", StringComparison.Ordinal) && path.EndsWith("/cancel", StringComparison.Ordinal))
+        {
+            OnCancel?.Invoke();
+            return Json(CancelStatus, CancelStatus == HttpStatusCode.OK
+                ? $$"""{"id":"{{PredictionId}}","status":"canceled"}"""
+                : "{}");
+        }
+
+        if (request.Method == HttpMethod.Get && path.StartsWith("/v1/predictions/", StringComparison.Ordinal))
+        {
+            if (GetStatus != HttpStatusCode.OK)
+            {
+                return Json(GetStatus, "{}");
+            }
+
+            var status = Statuses.TryDequeue(out var s) ? s : FinalStatus;
+            var metrics = PredictTimeSeconds is { } sec
+                ? $$"""{"predict_time":{{sec.ToString(System.Globalization.CultureInfo.InvariantCulture)}}}"""
+                : "null";
+            var output = status == "succeeded" ? OutputJson ?? "null" : "null";
+            var error = ErrorText is null ? "null" : JsonSerializer.Serialize(ErrorText);
+            return Json(HttpStatusCode.OK,
+                $$"""{"id":"{{PredictionId}}","status":"{{status}}","metrics":{{metrics}},"output":{{output}},"error":{{error}}}""");
         }
 
         return Json(HttpStatusCode.NotFound, "{}");

@@ -8,6 +8,7 @@ public static class CloudBackendIds
 {
     public const string Local = "local";
     public const string RunPod = "cloud:runpod";
+    public const string Replicate = "cloud:replicate";
     public const string Fake = "cloud:fake";
 
     /// <summary>The provider id under which cloud video GPU spend is recorded in the shared monthly ledger.</summary>
