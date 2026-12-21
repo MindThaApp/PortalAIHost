@@ -2333,4 +2333,5 @@ Tus archivos, modelos y dispositivos emparejados no se tocan.</value></data>
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>He comprobado el proveedor</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Comprobar de nuevo</value></data>
+  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Empezar un registro nuevo</value></data>
 </root>

@@ -2333,4 +2333,5 @@ Seus arquivos, modelos e dispositivos pareados não são alterados.</value></dat
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Verifiquei o provedor</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Verificar novamente</value></data>
+  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Iniciar um novo registro</value></data>
 </root>

@@ -45,6 +45,12 @@ public interface IMonthlyCloudBudget
     /// <summary>False when the budget's record cannot be read or saved (locked, newer version, damaged): no cloud job may be sent then.</summary>
     bool LedgerUsable { get; }
 
+    /// <summary>Why the record cannot be used ("locked", "newer version", "damaged", "too large"), or null.</summary>
+    string? UnusableReason { get; }
+
+    /// <summary>The owner chose a new record after a damaged one; false when the record is not damaged.</summary>
+    bool StartNewRecord();
+
     /// <summary>Reads the record again after the owner fixed what blocked it.</summary>
     void Reload();
 
@@ -110,7 +116,7 @@ public sealed class CloudRenderService
         var s = _store.Snapshot();
         return new CloudBackendFacts(PersonalBuild, s.Enabled, UsesFake(s), s.KeyProtected is { Length: > 0 }, s.EndpointId.Length > 0,
             _spend.SpentToday() + _spend.InFlightCostTotal(), s.MaxDayUsd, Volatile.Read(ref _failures), Volatile.Read(ref _lastFailure),
-            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true));
+            MonthSpent() + _spend.InFlightCostTotal(), MonthCap(), _spend.UnresolvedCancels().Count, _spend.LedgerUsable && (_o.Budget?.LedgerUsable ?? true), LedgerProblem());
     }
 
     public CloudBackendView State() => CloudBackendStateModel.From(Facts());
@@ -366,19 +372,37 @@ public sealed class CloudRenderService
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed, "A cloud job's cancel failed meanwhile. New cloud jobs wait until you have checked the provider.");
             }
 
+            // Saved before the request leaves: a power cut during the upload leaves this entry, and the next start holds new jobs.
+            var placeholder = "submit in progress " + runId.ToString("N");
+            try
+            {
+                _spend.MarkPendingStrict(placeholder);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                throw new CloudProviderException(CloudFailureReasons.ProviderFailed, "The spend record could not be saved, so the job was not sent.") { NotAccepted = true };
+            }
+
             try
             {
                 remote = await provider.SubmitAsync(input.Request, ct).ConfigureAwait(false);
+                _spend.MarkPending(remote);
+                _spend.ClearPending(placeholder);
             }
-            catch (Exception ex) when (!(ex is CloudProviderException { NotAccepted: true }) && !(ex is CloudProviderException { Reason: CloudFailureReasons.CancelFailed }))
+            catch (CloudProviderException notSent) when (notSent.NotAccepted)
+            {
+                _spend.ClearPending(placeholder);
+                throw;
+            }
+            catch (Exception ex) when (!(ex is CloudProviderException { Reason: CloudFailureReasons.CancelFailed }))
             {
                 // The request may have reached the provider and started a job we never got the id of.
+                _spend.ClearPending(placeholder);
                 _spend.AddUnresolvedCancel(UnknownSubmitId);
                 throw new CloudProviderException(CloudFailureReasons.CancelFailed,
                     "The provider did not answer the submit, so a job may be running and billing without being listed here. Check the provider's dashboard.");
             }
 
-            _spend.MarkPending(remote); // written before anything else can fail: a crash leaves it to be treated as unresolved
             var lastChange = started;
             var lastRaw = "";
             while (true)
@@ -541,6 +565,19 @@ public sealed class CloudRenderService
     public void AcknowledgeCancelFailures() => _spend.ClearUnresolvedCancels();
 
     /// <summary>The owner fixed what blocked the spend record: read it again.</summary>
+    private string? LedgerProblem()
+    {
+        var p = _spend.LedgerProblem ?? _o.Budget?.UnusableReason;
+        return p is null ? null : p.Contains("newer", StringComparison.Ordinal) ? "newer version" : p == "locked" ? "locked" : "damaged";
+    }
+
+    /// <summary>The owner chose to start a new record because the old one is damaged (the old file is kept as a copy).</summary>
+    public void StartNewLedger()
+    {
+        _spend.StartNewRecord();
+        _o.Budget?.StartNewRecord();
+    }
+
     public void RecheckLedger()
     {
         _spend.Reload();

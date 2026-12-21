@@ -2333,4 +2333,5 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>我已检查服务商</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>重新检查</value></data>
+  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>开始新记录</value></data>
 </root>

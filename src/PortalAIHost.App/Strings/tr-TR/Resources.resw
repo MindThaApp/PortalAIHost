@@ -2333,4 +2333,5 @@ Dosyalarınıza, modellerinize ve eşleştirilmiş cihazlarınıza dokunulmaz.</
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Sağlayıcıyı kontrol ettim</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Yeniden denetle</value></data>
+  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Yeni kayıt başlat</value></data>
 </root>

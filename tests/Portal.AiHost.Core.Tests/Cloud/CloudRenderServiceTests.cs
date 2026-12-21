@@ -550,4 +550,93 @@ public sealed class CloudRenderServiceTests
         Assert.False(view.Available);
         Assert.Throws<ApiException>(() => rig.Service.RequireReady());
     }
+
+    [Fact]
+    public void A_damaged_spend_record_holds_cloud_jobs_until_the_owner_starts_a_new_one()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.AddUnresolvedCancel("job-keep");
+        File.WriteAllText(Path.Combine(rig.Root, CloudSpendStore.FileName), "{ not json");
+        var bad = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.False(bad.LedgerUsable);
+        Assert.Equal("damaged", bad.LedgerProblem);
+        Assert.Empty(bad.UnresolvedCancels()); // the hold is in the kept copy, so the state must refuse until the owner decides
+        var service = new CloudRenderService(rig.Store, bad, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
+            new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1) });
+        Assert.Equal(CloudBackendState.LedgerUnavailable, service.State().State);
+        Assert.Equal(CloudPrimaryAction.StartNewRecord, service.State().PrimaryAction);
+
+        service.StartNewLedger();
+        Assert.True(bad.LedgerUsable);
+        Assert.NotEqual(CloudBackendState.LedgerUnavailable, service.State().State);
+    }
+
+    [Fact]
+    public void A_newer_spend_record_is_never_replaced_by_starting_a_new_one()
+    {
+        using var rig = new CloudRig();
+        var path = Path.Combine(rig.Root, CloudSpendStore.FileName);
+        File.WriteAllText(path, """{"schema_version":99,"settings":{}}""");
+        var store = new CloudSpendStore(rig.Root, rig.Time);
+
+        Assert.False(store.StartNewRecord());
+        Assert.False(store.LedgerUsable);
+        Assert.Equal("""{"schema_version":99,"settings":{}}""", File.ReadAllText(path));
+        Assert.Throws<InvalidOperationException>(() => store.MarkPendingStrict("x"));
+    }
+
+    [Fact]
+    public void A_pending_entry_saved_before_a_submit_survives_a_crash_and_holds_the_next_start()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPendingStrict("submit in progress abc");
+
+        Assert.Contains("submit in progress abc", new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels());
+    }
+
+    [Fact]
+    public async Task A_refused_send_leaves_no_pending_entry_behind()
+    {
+        using var rig = new CloudRig();
+        rig.Handler.RunStatus = HttpStatusCode.BadRequest;
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => rig.Service.RunAsync(Input(), Ignore, CancellationToken.None));
+
+        Assert.Empty(new CloudSpendStore(rig.Root, rig.Time).UnresolvedCancels());
+    }
+
+    [Fact]
+    public async Task A_crash_between_the_request_and_the_save_cannot_send_a_second_job()
+    {
+        using var rig = new CloudRig();
+        rig.Spend.MarkPendingStrict("submit in progress crashed"); // the Host died after the request left, before the answer was saved
+
+        var restarted = new CloudSpendStore(rig.Root, rig.Time);
+        var service = new CloudRenderService(rig.Store, restarted, new BackendStore(rig.Root, new XorKeyProtector()), rig.Http, () => null,
+            new CloudRenderOptions { PersonalBuild = () => true, Time = rig.Time, PollInterval = TimeSpan.FromSeconds(1) });
+
+        Assert.Equal(CloudBackendState.CancelFailed, service.State().State);
+        Assert.Throws<ApiException>(() => service.RequireReady());
+        var ex = await Assert.ThrowsAnyAsync<Exception>(() => service.RunAsync(Input(), Ignore, CancellationToken.None));
+        Assert.NotNull(ex);
+        Assert.Equal(0, rig.Handler.CallsTo("/run"));
+    }
+
+    [Theory]
+    [InlineData("locked")]
+    [InlineData("newer version")]
+    [InlineData("damaged")]
+    public void The_shared_budget_names_each_cause_and_refuses_cloud_jobs(string reason)
+    {
+        using var rig = new CloudRig();
+        rig.Budget.LedgerUsable = false;
+        rig.Budget.UnusableReason = reason;
+
+        var view = rig.Service.State();
+
+        Assert.Equal(CloudBackendState.LedgerUnavailable, view.State);
+        Assert.False(view.Available);
+        Assert.Equal(reason == "damaged" ? CloudPrimaryAction.StartNewRecord : CloudPrimaryAction.RecheckLedger, view.PrimaryAction);
+    }
 }

@@ -44,6 +44,24 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         Changed?.Invoke();
     }
 
+    /// <summary>
+    /// The owner chose to start a new record after the old file was found damaged (a timestamped copy of it was kept when it
+    /// was found). A newer or locked file is never replaced.
+    /// </summary>
+    public bool StartNewRecord()
+    {
+        lock (_gate)
+        {
+            if (UnusableReason is not ("damaged" or "too large")) return false;
+            _state = new RoutingStateFile();
+            UnusableReason = null;
+            Save();
+        }
+
+        Changed?.Invoke();
+        return true;
+    }
+
     public event Action? Changed;
 
     public RoutingPolicy Policy
@@ -69,7 +87,7 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
     /// <summary>Sets the cap. Zero or negative amounts are refused (returns false); raising it resumes paused calls.</summary>
     public bool SetMonthlyCap(decimal cap)
     {
-        if (cap <= 0m || cap > 1_000_000m) return false;
+        if (cap <= 0m || cap > 1_000_000m || UnusableReason is not null) return false; // never report a cap as saved that cannot be kept
         lock (_gate)
         {
             _state.MonthlyCap = cap;
@@ -158,10 +176,11 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
             var info = new FileInfo(path);
             if (!info.Exists) return new RoutingStateFile();
             if (info.Length > 256 * 1024) return Unusable(path, "too large");
-            var s = JsonSerializer.Deserialize(File.ReadAllBytes(path), RoutingJsonContext.Default.RoutingStateFile);
+            var s = JsonSerializer.Deserialize(ReadWithRetry(path), RoutingJsonContext.Default.RoutingStateFile);
             if (s is null || s.MonthlyCap <= 0m || s.SchemaVersion < 1) return Unusable(path, "damaged");
             if (s.SchemaVersion > 1) return Unusable(path, "newer version");
             s.Spend ??= new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
+            if (s.Spend.Values.Any(m => m is null || m.Keys.Any(k => string.IsNullOrEmpty(k)))) return Unusable(path, "damaged");
             return s;
         }
         catch (JsonException)
@@ -175,12 +194,34 @@ public sealed class CloudSpendStore : Portal.AiHost.Core.Cloud.IMonthlyCloudBudg
         }
     }
 
+    private static byte[] ReadWithRetry(string path)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                return File.ReadAllBytes(path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < 3)
+            {
+                Thread.Sleep(150);
+            }
+        }
+    }
+
     /// <summary>The file exists but cannot be understood: keep a timestamped copy, run on defaults in memory, never write over it.</summary>
     private RoutingStateFile Unusable(string path, string reason)
     {
         try
         {
-            AtomicFile.CopyToUniqueBackup(path, Path.GetFileNameWithoutExtension(path) + ".unreadable.bak");
+            // One copy per distinct content: starting the Host again or checking again must not fill the disk.
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+            var pattern = Path.GetFileNameWithoutExtension(path) + ".unreadable.bak*";
+            var dir = Path.GetDirectoryName(path)!;
+            var known = Directory.EnumerateFiles(dir, pattern).Any(f =>
+                new FileInfo(f).Length == new FileInfo(path).Length &&
+                Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f))) == hash);
+            if (!known) AtomicFile.CopyToUniqueBackup(path, Path.GetFileNameWithoutExtension(path) + ".unreadable.bak");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

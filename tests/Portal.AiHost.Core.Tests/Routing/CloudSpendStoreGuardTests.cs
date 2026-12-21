@@ -62,4 +62,35 @@ public sealed class CloudSpendStoreGuardTests : IDisposable
         Assert.Contains("added_later", text);
         Assert.Contains("12", text);
     }
+
+    [Fact]
+    public void A_null_month_is_a_damaged_file_not_a_crash_and_the_cap_is_not_reported_saved()
+    {
+        File.WriteAllText(FilePath, """{"schema_version":1,"policy":"local_first","monthly_cap":10,"spend":{"2026-12":null}}""");
+
+        var store = new CloudSpendStore(_dir.Path);
+
+        Assert.Equal("damaged", store.UnusableReason);
+        Assert.False(store.SetMonthlyCap(5));
+        Assert.Equal(0m, store.SpentThisMonth());
+    }
+
+    [Fact]
+    public void Starting_a_new_record_replaces_only_a_damaged_file_and_the_copy_is_kept_once()
+    {
+        File.WriteAllText(FilePath, "{ not json");
+        var store = new CloudSpendStore(_dir.Path);
+        store.Reload();
+        store.Reload();
+        Assert.Single(Directory.GetFiles(_dir.Path, "*.unreadable.bak*"));
+
+        Assert.True(store.StartNewRecord());
+        Assert.True(store.LedgerUsable);
+        Assert.True(store.SetMonthlyCap(5));
+
+        File.WriteAllText(FilePath, """{"schema_version":9,"monthly_cap":3}""");
+        var newer = new CloudSpendStore(_dir.Path);
+        Assert.False(newer.StartNewRecord());
+        Assert.Equal("""{"schema_version":9,"monthly_cap":3}""", File.ReadAllText(FilePath));
+    }
 }

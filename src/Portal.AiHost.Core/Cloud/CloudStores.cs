@@ -139,9 +139,63 @@ public sealed class CloudSpendStore
     /// False when the spend record could not be read (locked) or was written by a newer version: saving is refused then, so
     /// the day cap and the pending ids cannot be kept and no cloud job may be sent.
     /// </summary>
-    public bool LedgerUsable
+    public bool LedgerUsable => LedgerProblem is null;
+
+    /// <summary>Why the record cannot be used: "locked", "newer version" or "damaged"; null when it is in use.</summary>
+    public string? LedgerProblem
     {
-        get { lock (_gate) return _file.LoadState is not (SettingsLoadState.Unavailable or SettingsLoadState.NewerSchema); }
+        get
+        {
+            lock (_gate)
+            {
+                return _file.LoadState switch
+                {
+                    SettingsLoadState.Unavailable => "locked",
+                    SettingsLoadState.NewerSchema => "newer version",
+                    SettingsLoadState.Corrupt => "damaged",
+                    _ => null,
+                };
+            }
+        }
+    }
+
+    /// <summary>
+    /// The owner chose to start a new record after the old one was found damaged (a copy of the damaged file is kept by the
+    /// settings store). Only a damaged record can be replaced; a locked or newer one never is.
+    /// </summary>
+    public bool StartNewRecord()
+    {
+        lock (_gate)
+        {
+            if (_file.LoadState != SettingsLoadState.Corrupt) return false;
+            try
+            {
+                var fresh = new CloudSpendData();
+                _file.Save(fresh);
+                _data = fresh;
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+            {
+                return false;
+            }
+        }
+    }
+
+    /// <summary>Saved BEFORE a request that may start a job: throws when it cannot be written, and then nothing may be sent.</summary>
+    public void MarkPendingStrict(string id)
+    {
+        lock (_gate)
+        {
+            var next = new CloudSpendData
+            {
+                Days = new Dictionary<string, double>(_data.Days),
+                UnresolvedCancels = (_data.UnresolvedCancels ?? new()).ToList(),
+                PendingJobs = (_data.PendingJobs ?? new()).Append(id).Distinct().ToList(),
+            };
+            _file.Save(next);
+            _data = next;
+        }
     }
 
     /// <summary>Reads the file again (the owner closed what locked it). Ids held in memory are kept.</summary>
@@ -149,6 +203,7 @@ public sealed class CloudSpendStore
     {
         lock (_gate)
         {
+            if (_inFlight.Count > 0) return; // never swap the record under a running job
             var memory = (_data.UnresolvedCancels ?? new()).Concat(_data.PendingJobs ?? new()).ToList();
             var loaded = _file.Load();
             loaded.Days ??= new();
@@ -236,12 +291,17 @@ public sealed class CloudSpendStore
     }
 
     private readonly Dictionary<Guid, double> _reserved = new();
+    private readonly Dictionary<Guid, double> _cost = new();
 
     public void Progress(Guid run, double costUsd)
     {
         lock (_gate)
         {
-            if (_inFlight.ContainsKey(run)) _inFlight[run] = Math.Max(costUsd, _reserved.GetValueOrDefault(run));
+            if (_inFlight.ContainsKey(run))
+            {
+                _inFlight[run] = Math.Max(costUsd, _reserved.GetValueOrDefault(run));
+                _cost[run] = costUsd;
+            }
         }
     }
 
@@ -251,6 +311,7 @@ public sealed class CloudSpendStore
         {
             _inFlight.Remove(run);
             _reserved.Remove(run);
+            _cost.Remove(run);
         }
     }
 
@@ -259,7 +320,7 @@ public sealed class CloudSpendStore
     {
         lock (_gate)
         {
-            return _inFlight.Where(r => !_reserved.TryGetValue(r.Key, out var reserve) || r.Value > reserve).Sum(r => r.Value);
+            return _cost.Values.Sum();
         }
     }
 

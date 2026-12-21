@@ -168,16 +168,16 @@ public sealed class RunPodServerlessProvider : ICloudRenderProvider
         var key = _key();
         if (string.IsNullOrEmpty(key))
         {
-            throw new CloudProviderException(CloudFailureReasons.NoKey, "No provider key is saved.");
+            throw new CloudProviderException(CloudFailureReasons.NoKey, "No provider key is saved.") { NotAccepted = true };
         }
 
         if (!IsValidEndpointId(_endpointId))
         {
-            throw new CloudProviderException(CloudFailureReasons.NoEndpoint, "The endpoint id is not valid.");
+            throw new CloudProviderException(CloudFailureReasons.NoEndpoint, "The endpoint id is not valid.") { NotAccepted = true };
         }
 
         var uri = CloudGuard.ParseApi($"https://{ApiHost}/v2/{_endpointId}/{path}", ApiHost, out var error)
-            ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, error ?? "The address is not valid.");
+            ?? throw new CloudProviderException(CloudFailureReasons.ProviderFailed, error ?? "The address is not valid.") { NotAccepted = true };
         using var req = new HttpRequestMessage(method, uri);
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);
         if (json is not null)

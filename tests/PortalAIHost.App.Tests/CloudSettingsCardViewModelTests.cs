@@ -23,8 +23,8 @@ public class CloudSettingsCardViewModelTests
     };
 
     private static CloudBackendFacts Facts(bool personal = true, bool enabled = true, bool fake = false, bool key = true, bool endpoint = true,
-        double spent = 0, double maxDay = 10, int failures = 0, string? last = null, int unresolved = 0, bool ledger = true) =>
-        new(personal, enabled, fake, key, endpoint, spent, maxDay, failures, last, 0, 0, unresolved, ledger);
+        double spent = 0, double maxDay = 10, int failures = 0, string? last = null, int unresolved = 0, bool ledger = true, string? problem = null) =>
+        new(personal, enabled, fake, key, endpoint, spent, maxDay, failures, last, 0, 0, unresolved, ledger, problem);
 
     private static CloudSettingsCardModel Card(CloudSettingsAnswer a, CloudCardDraft? draft = null) =>
         CloudSettingsCardModel.From(a, draft ?? CloudCardDraft.Of(a));
@@ -459,5 +459,16 @@ public class CloudSettingsCardViewModelTests
         Assert.True(vm.CanSaveKey);
         vm.KeyHasText = false;
         Assert.False(vm.CanSaveKey);
+    }
+
+    [Theory]
+    [InlineData("locked", CloudPrimaryAction.RecheckLedger, "close any program")]
+    [InlineData("newer version", CloudPrimaryAction.RecheckLedger, "Update the Host")]
+    [InlineData("damaged", CloudPrimaryAction.StartNewRecord, "Start a new record")]
+    public void An_unusable_spend_record_names_its_real_cause_and_offers_the_action_that_can_fix_it(string problem, CloudPrimaryAction action, string words)
+    {
+        var c = Card(Answer(Facts(ledger: false, problem: problem)));
+        Assert.Equal(action, c.PrimaryAction);
+        Assert.Contains(words, c.StatusLine);
     }
 }

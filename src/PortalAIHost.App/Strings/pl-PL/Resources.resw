@@ -2333,4 +2333,5 @@ Twoje pliki, modele i sparowane urządzenia pozostają nietknięte.</value></dat
   <data name="Vm_CloudPrimaryTest" xml:space="preserve"><value>Test connection</value></data>
   <data name="Vm_CloudPrimaryAck" xml:space="preserve"><value>Sprawdziłem dostawcę</value></data>
   <data name="Vm_CloudPrimaryRecheck" xml:space="preserve"><value>Sprawdź ponownie</value></data>
+  <data name="Vm_CloudPrimaryNewRecord" xml:space="preserve"><value>Zacznij nowy rejestr</value></data>
 </root>
